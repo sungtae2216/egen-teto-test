@@ -16,19 +16,22 @@
 :root{
   --navy:#0F172A; --navy2:#1E293B; --blue:#2563EB; --blue-d:#1D4ED8; --sky:#38BDF8;
   --amber:#F59E0B; --green:#10B981; --red:#EF4444;
-  --bg:#F6F8FB; --surface:#FFFFFF; --surface2:#F1F5F9; --line:#E2E8F0;
-  --text:#0F172A; --muted:#64748B; --faint:#94A3B8;
-  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.18);
-  --r:16px; --r-s:12px;
+  /* V3.0-S7: 대비를 조금 더 올린 표면·글자 토큰 (라이트) */
+  --bg:#F4F7FB; --surface:#FFFFFF; --surface2:#EEF3F9; --line:#E1E8F1;
+  --text:#0D1726; --muted:#57677D; --faint:#7E8DA2;
+  --shadow:0 1px 2px rgba(13,23,38,.05),0 8px 24px -18px rgba(13,23,38,.32);
+  --shadow-2:0 2px 4px rgba(13,23,38,.06),0 20px 44px -26px rgba(13,23,38,.45);
+  --r:18px; --r-s:13px;
   --tab-h:64px; --top-h:56px;
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --num:"Barlow Condensed","Pretendard",system-ui,sans-serif;
 }
 html[data-theme="dark"]{
-  --bg:#0B1220; --surface:#111C2F; --surface2:#182437; --line:#243349;
-  --text:#E2E8F0; --muted:#94A3B8; --faint:#64748B;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.7);
+  --bg:#080F1A; --surface:#101A28; --surface2:#182534; --line:#27384D;
+  --text:#E9F0F8; --muted:#A7B6C9; --faint:#8194AA;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px -20px rgba(0,0,0,.9);
+  --shadow-2:0 2px 6px rgba(0,0,0,.5),0 22px 48px -26px #000;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -78,16 +81,24 @@ html[data-theme="dark"] .topbar{background:rgba(11,18,32,.86)}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--surface2);color:var(--muted);white-space:nowrap}
-.pill.blue{background:#E0EAFF;color:#1D4ED8}
-html[data-theme="dark"] .pill.blue{background:#172554;color:#93C5FD}
-.pill.green{background:#DCFCE7;color:#047857}
-html[data-theme="dark"] .pill.green{background:#052e21;color:#6EE7B7}
-.pill.amber{background:#FEF3C7;color:#B45309}
-html[data-theme="dark"] .pill.amber{background:#3b2a0a;color:#FCD34D}
-.pill.red{background:#FEE2E2;color:#B91C1C}
-html[data-theme="dark"] .pill.red{background:#3b1111;color:#FCA5A5}
-.pill.gray{background:var(--surface2);color:var(--faint)}
+.pill{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.2;background:var(--surface2);color:var(--muted);white-space:nowrap;border:1px solid transparent;letter-spacing:-.01em}
+.pill.blue{background:#E4EDFF;color:#1D4ED8;border-color:#CBDDFB}
+html[data-theme="dark"] .pill.blue{background:#12244A;color:#A9CBFF;border-color:#22406F}
+.pill.green{background:#DBFAEC;color:#03714F;border-color:#B6F0DA}
+html[data-theme="dark"] .pill.green{background:#06281E;color:#6EE7B7;border-color:#0E4436}
+.pill.amber{background:#FEF1D6;color:#9A5A05;border-color:#F7DFAC}
+html[data-theme="dark"] .pill.amber{background:#33240A;color:#FCD34D;border-color:#513A10}
+.pill.red{background:#FEE4E4;color:#B42323;border-color:#FBD0D0}
+html[data-theme="dark"] .pill.red{background:#3A1213;color:#FCA5A5;border-color:#5A1D1F}
+.pill.gray{background:var(--surface2);color:var(--faint);border-color:var(--line)}
+/* V3.0-S7: 의미 배지 — 무료/유료/최저가/추천은 색 모양을 통일한다 */
+.pill.free{background:#E3F8F6;color:#0F766E;border-color:#BEEBE6}
+html[data-theme="dark"] .pill.free{background:#082B2A;color:#5EEAD4;border-color:#0F4744}
+.pill.paid{background:#F1EAFE;color:#6D28D9;border-color:#DED0FB}
+html[data-theme="dark"] .pill.paid{background:#22143D;color:#C4B5FD;border-color:#3A2563}
+.pill.best{background:linear-gradient(135deg,#2563EB,#0EA5E9);color:#fff;border-color:transparent}
+.pill.pick{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#DBEAFE;border-color:transparent}
+html[data-theme="dark"] .pill.pick{background:linear-gradient(135deg,#1E293B,#1D4ED8);color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;font-size:14px;background:var(--blue);color:#fff;border:1px solid transparent;transition:transform .06s,filter .15s}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:var(--surface);color:var(--text);border-color:var(--line)}
@@ -106,9 +117,10 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
 textarea.input{min-height:72px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--muted)}
-.chip.on{border-color:var(--blue);background:#E0EAFF;color:#1D4ED8}
-html[data-theme="dark"] .chip.on{background:#172554;color:#93C5FD;border-color:#1E3A8A}
+.chip{padding:8px 12px;min-height:34px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.2}
+.chip:hover{border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
+.chip.on{border-color:var(--blue);background:#E4EDFF;color:#1D4ED8}
+html[data-theme="dark"] .chip.on{background:#12244A;color:#A9CBFF;border-color:#2A4C8F}
 .notice{display:flex;gap:9px;padding:11px 12px;border-radius:12px;background:var(--surface2);color:var(--muted);font-size:12.5px;line-height:1.45}
 .notice b{color:var(--text)}
 .divider{height:1px;background:var(--line);margin:14px 0}
@@ -384,6 +396,234 @@ html[data-wide] .sheet{max-width:560px}
   .card,.ticket,.itin .item{box-shadow:none;border-color:#ccc}
   .ticket{background:#0F172A!important;-webkit-print-color-adjust:exact}
 }
+
+/* =====================================================================
+   V3.0-S7 — 전체 디자인 정돈 · 아이폰(375/390/430) · PC 와이드(1280/1440)
+   · 색·여백·글자 위계를 한 벌의 토큰으로 맞추고, 모바일 터치 영역(44px),
+     다크 모드 대비, 와이드 다단 레이아웃을 이 블록에서 마무리한다.
+   ===================================================================== */
+
+/* ---------- 1. 타이포 · 여백 위계 ---------- */
+.view{padding:16px 16px 8px}
+.hello{padding:8px 2px 16px}
+.hello h1{font-size:clamp(21px,5.4vw,26px);letter-spacing:-.045em;line-height:1.25}
+.hello p{font-size:13px;line-height:1.55;margin-top:5px;overflow-wrap:anywhere}
+.sec{margin-top:24px}
+.sec-h{margin-bottom:10px;align-items:center}
+.sec-h h2{font-size:16.5px;letter-spacing:-.035em}
+.sec-h .more{min-height:24px;display:inline-flex;align-items:center;color:var(--blue-d)}
+html[data-theme="dark"] .sec-h .more{color:#8FB8FF}
+.tab{color:var(--muted)}
+.tab.on{color:var(--blue-d)}
+html[data-theme="dark"] .tab{color:var(--muted)}
+html[data-theme="dark"] .tab.on{color:#8FB8FF}
+html[data-theme="dark"] a:not(.btn):not(.pill),html[data-theme="dark"] .sec-h .more{color:#8FB8FF}
+.card{border-radius:var(--r)}
+.card.pad{padding:16px}
+.card.pad > .row:first-child + .kv, .card.pad > b:first-child{letter-spacing:-.02em}
+.empty{padding:30px 14px;line-height:1.6}
+.hr-dash{margin:13px 0}
+.tiny{font-size:11.5px;line-height:1.5}
+.small{font-size:13px;line-height:1.55}
+.muted{color:var(--muted)}
+/* 긴 값·긴 이름이 카드 밖으로 나가지 않게 */
+.kv{flex-wrap:nowrap;gap:10px;align-items:flex-start;line-height:1.45}
+.kv > span{flex:1 1 auto;min-width:0;color:var(--muted);font-weight:600}
+.kv > b{flex:0 1 62%;min-width:0;text-align:right;overflow-wrap:anywhere;word-break:keep-all}
+.svc .nm,.mod .tt b,.tl b,.tripcard .t b,.poi h3,.mini .tt b{overflow-wrap:anywhere}
+.stat3 .v{letter-spacing:-.02em}
+.stat3 .l{line-height:1.35;margin-top:2px}
+
+/* ---------- 2. 버튼 · 배지 · 입력의 일관성 ---------- */
+.btn{border-radius:13px;letter-spacing:-.02em;box-shadow:0 1px 2px rgba(13,23,38,.06)}
+.btn:not(.ghost):not(.soft){background:linear-gradient(180deg,#2E6BF0,var(--blue));border-color:#1D4ED8}
+.btn.ghost{background:var(--surface);border-color:var(--line)}
+.btn.soft{background:var(--surface2);color:var(--text)}
+.btn.block{width:100%}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+.input{border-radius:13px;background:var(--surface)}
+html[data-theme="dark"] .input::placeholder{color:#6E8099}
+.seg{border:1px solid var(--line)}
+.seg button{border-radius:9px}
+html[data-theme="dark"] .seg button.on{background:#22334A;color:#fff}
+.check{min-height:38px;border-radius:11px}
+.check.on{background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
+.notice{border:1px solid var(--line);line-height:1.5}
+html[data-theme="dark"] .notice{background:#131F2F}
+html[data-theme="dark"] .tablewrap{border-color:var(--line)}
+html[data-theme="dark"] table{background:var(--surface)}
+html[data-theme="dark"] th{background:#16233A;color:#B7C6D9}
+html[data-theme="dark"] td{border-color:var(--line)}
+html[data-theme="dark"] .tablehint{color:var(--muted)}
+
+/* ---------- 3. 아이폰 모바일: 터치 44px · 안전영역 · 가로 넘침 0 ---------- */
+@media (max-width:899px){
+  .btn{min-height:46px;padding:0 18px}
+  .btn.sm{min-height:44px;padding:0 13px;font-size:13px;border-radius:11px}
+  .chip{min-height:44px;padding:0 14px;font-size:13px}
+  .iconbtn{width:44px;height:44px;border-radius:13px}
+  .seg button{min-height:44px}
+  .check{min-height:44px}
+  .tab{min-height:44px}
+  a.pill{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px}
+  button.pill{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px}
+  .chips a.pill{min-height:44px}
+  .sec-h .more{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:flex-end;padding:0 4px;margin:-10px 0}
+  .whyd a,.whyline a,.poi .sub a{min-height:36px;display:inline-flex;align-items:center}
+  .whyacts button{min-height:44px;padding:8px 11px}
+  .itin .item{padding:10px 10px 10px 12px}
+  .itin .name{overflow:visible;text-overflow:clip;white-space:normal}
+  .itin .acts{gap:2px;flex:none}
+  .itin .acts button{width:44px;height:44px}
+  .btn.sm{min-width:44px}
+  .leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important}
+  .backbtn{min-height:44px;padding:8px 8px 8px 0}
+  .mapzoom button{width:44px;height:44px}
+  /* 상단 바: 노치·시계와 겹치지 않고, 좌우 여백 균형 */
+  .topbar{padding-left:14px;padding-right:10px;gap:6px}
+  .topbar .brand{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar .iconbtn{flex:none}
+  #view{padding:14px 14px 8px}
+  .view{padding:14px 14px 8px}
+  /* 시트: 키보드·홈 인디케이터 고려한 100dvh */
+  .sheet{max-height:min(94dvh,calc(100dvh - 6px));padding:16px 16px 0;border-radius:22px 22px 0 0}
+  .sheet-actions{margin:12px -16px 0;padding:10px 16px calc(12px + var(--sab))}
+  /* 하단 탭 · 토스트 위치 */
+  .toast{bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px);max-width:calc(100vw - 28px);white-space:normal}
+}
+/* 375px: 배지·버튼이 겹치지 않게 밀도 조절 */
+@media (max-width:389px){
+  .hello h1{font-size:21px}
+  .sec-h h2{font-size:16px}
+  .card.pad{padding:14px}
+  .kv{font-size:12.2px}
+  .pill{font-size:11px;padding:3px 8px}
+  .btn.sm{font-size:12.5px;padding:0 11px}
+  .catgrid{gap:7px}
+  .cat{font-size:11px;padding:10px 3px}
+  .cat .ic{width:34px;height:34px;border-radius:11px}
+  .ticket{padding:18px 16px 14px}
+  .ticket .dd b{font-size:46px}
+  .weather .t{font-size:34px}
+  .g2{gap:8px}
+  .stat3 .v{font-size:17px}
+}
+/* 430px: 여유가 생기면 조금 더 크게 */
+@media (min-width:391px) and (max-width:520px){
+  .view{padding-left:16px;padding-right:16px}
+}
+/* 홈 버전 스트립 — 375에서 버튼 3개가 한 줄에 눌리지 않게 균등 분할 */
+@media (max-width:520px){
+  .verbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .verbtns .btn{width:100%;padding:0 6px;font-size:12.5px;white-space:nowrap}
+}
+/** 3코스 카드의 일자 목록은 375 에서 2열로 접어 세로 길이를 줄인다 */@media (max-width:520px){
+  .daygrid{display:grid!important;grid-template-columns:1fr 1fr;gap:3px 12px}
+  .daygrid > div{font-size:11.8px}
+}
+/* 일정 카드: 375 에서 44px 버튼을 위해 제목을 다음 줄로 내리고 전체를 보여준다 */
+@media (max-width:520px){
+  .itin .top{flex-wrap:wrap;row-gap:2px}
+  .itin .time{min-width:52px}
+  .itin .acts{margin-left:auto}
+  .itin .name{flex:1 1 100%;order:3;margin-top:2px}
+}
+/* 가로 스크롤 스트립은 넘침이 아니라 의도된 스크롤 */.quick,.tripchips{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.quick a,.tripchips .chip{scroll-snap-align:start}
+
+/* ---------- 4. 홈 대시보드 정돈 ---------- */
+.ticket{border-radius:22px}
+.ticket .foot{gap:10px;flex-wrap:wrap}
+.ticket .foot b{font-size:19px;letter-spacing:-.01em}
+.ai3{display:grid;gap:8px}
+.homelow{display:block}
+.mini{border-radius:15px}
+.mini.linkcard{align-items:flex-start}
+.cat{border-radius:15px;transition:transform .15s,border-color .15s}
+.cat .ic{color:var(--blue)}
+html[data-theme="dark"] .cat .ic{background:#1A2A40;color:#8FB8FF}
+@media (hover:hover){.cat:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}.mini[data-poi]:hover,.mini[data-go]:hover{border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}}
+.side .card{position:static}
+
+/* ---------- 5. 다크 모드: 지도 · 카드 · 배지 대비 ---------- */
+html[data-theme="dark"] .leaflet-container{background:#0B1420}
+html[data-theme="dark"] .mapcanvas,html[data-theme="dark"] .mapcanvas .leaflet-container{background:#0B1420}
+html[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.86) contrast(.92) saturate(.7)}
+html[data-theme="dark"] .leaflet-bar a,html[data-theme="dark"] .leaflet-bar a:hover{background:var(--surface);color:var(--text);border-bottom-color:var(--line)}
+html[data-theme="dark"] .leaflet-control-attribution{background:rgba(16,26,40,.88)!important;color:var(--muted)!important}
+html[data-theme="dark"] .leaflet-control-attribution a{color:#8FB8FF!important}
+html[data-theme="dark"] .leaflet-popup-content-wrapper,html[data-theme="dark"] .leaflet-popup-tip{background:var(--surface);color:var(--text)}
+html[data-theme="dark"] .mapbadge{background:rgba(16,26,40,.9);color:var(--muted);border-color:var(--line)}
+html[data-theme="dark"] .mapwrap{background:linear-gradient(160deg,#0B1B33,#10233F)}
+html[data-theme="dark"] .mapcanvas .leaflet-container{background:#0B1420}
+html[data-theme="dark"] .score i{background:var(--surface)}
+html[data-theme="dark"] .daytabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+html[data-theme="dark"] .check.on .bx{background:var(--blue);border-color:var(--blue)}
+html[data-theme="dark"] .weight input[type=range]{accent-color:var(--sky)}
+html[data-theme="dark"] .bar{background:#1C2B3F}
+html[data-theme="dark"] .prog{background:#1C2B3F}
+html[data-theme="dark"] .summary{background:#13202F}
+html[data-theme="dark"] .wzstep .dotn{background:#1C2B3F;color:var(--muted)}
+html[data-theme="dark"] .pill.gray{color:#A0B1C6}
+html[data-theme="dark"] .tl li{color:var(--muted)}
+html[data-theme="dark"] .empty-hero{background:transparent}
+
+/* ---------- 6. PC 와이드 (≥900px): 2단·다단 그리드 ---------- */
+@media (min-width:900px){
+  #app{max-width:1360px;padding-bottom:28px}
+  .view{padding:22px 28px 12px}
+  .topbar{padding-left:28px;padding-right:28px}
+  .hello h1{font-size:27px}
+  .hello{padding:6px 2px 18px}
+  .sec{margin-top:26px}
+  .wide3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  .homegrid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:24px;align-items:start}
+  .homegrid .side{position:sticky;top:118px}
+  .view .list.ai3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .view .list.ai3 .mini{height:100%;align-items:flex-start}
+  .view .list.ai3 .mini .tt b{white-space:normal;overflow:visible}
+  .view .list.ai3 .mini svg{margin-top:2px;flex:none}
+  .catgrid{gap:10px}
+  .cat{padding:11px 4px;min-height:94px;justify-content:center}
+  .card .stat3{max-width:620px}
+  /* 목록 카드(숙소·맛집·관광지·여행·저장)는 2단 — 카드 안의 목록은 그대로 1단 */
+  .view .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .view .list > * + *{margin-top:0}
+  .view .card .list,.view .wide3 .list,.view .sheet .list,.view .side .list,.view .homelow .list,.view .setbody .list{display:block}
+  .view .card .list > * + *,.view .wide3 .list > * + *,.view .homelow .list > * + *,.view .setbody .list > * + *{margin-top:8px}
+  .poi{height:100%}
+  /* 지도 + 일정 2단 분할 */
+  .mapsplit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+  .mapsplit .mapcol{position:sticky;top:118px}
+  .mapsplit .mapcanvas,.mapsplit .mapwrap{height:auto}
+  .mapsplit .mapcanvas{height:min(62vh,560px)}
+  /* AI 여행 설계 폼 */
+  .planform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+  .planform > .span2{grid-column:1/-1}
+  .planform > .grid.g2{grid-column:1/-1}
+  .broadcast .card,.wide2{min-width:0}
+  .linkgrid{grid-template-columns:1fr 1fr}
+}
+/* 1240px 이상: 낮은 밀도의 3단 대시보드 */
+@media (min-width:1240px){
+  #app{max-width:1400px}
+  .view{padding:24px 32px 16px}
+  .topbar{padding-left:32px;padding-right:32px}
+  .homelow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+  .homelow > .sec{margin-top:0}
+  .homelow .list{display:block}
+  .setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .setgrid > .span2{grid-column:1/-1}
+  .setgrid > .setsec{margin-top:0}
+  .guidegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .guidegrid > *{margin-top:0}
+}
+@media (min-width:900px) and (max-width:1239px){
+  .setgrid,.guidegrid{display:block}
+}
+
+/* ---------- 7. 인쇄 · 모션 ---------- */
+@media (prefers-reduced-motion:reduce){.card,.mini,.cat{transition:none!important}}
 </style>
 </head>
 <body>
@@ -404,9 +644,9 @@ html[data-wide] .sheet{max-width:560px}
    ===================================================================== */
 'use strict';
 
-const APP_VERSION = 'V3.0-S6';
+const APP_VERSION = 'V3.0-S7';
 const SCHEMA_VERSION = 3;
-const BUILD_DATE = '2026-12-10';
+const BUILD_DATE = '2026-12-11';
 const CHECKED = '2026-12-07';
 const TRIP_ID = 'jeju-2026';
 /* 샘플(데모) 항공 조회 조건 — 이 날짜와 검색 조건이 일치할 때만 금액을 보여준다 */
@@ -1082,7 +1322,7 @@ function bindView(){
 function dday(t){ return D.diff(D.today(), t.start); }
 function tripChips(t){
   const list=tripsAll(); if(!list.length) return '';
-  return `<div class="chips" style="margin:-4px 0 14px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">${list.map(x=>`<button class="chip ${x.id===t.id?'on':''}" data-action="switchTrip" data-id="${x.id}" style="flex:none">${esc(x.title)}</button>`).join('')}<button class="chip" data-action="newTrip" style="flex:none">＋ 새 여행</button></div>`;
+  return `<div class="chips tripchips" style="margin:-4px 0 14px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">${list.map(x=>`<button class="chip ${x.id===t.id?'on':''}" data-action="switchTrip" data-id="${x.id}" style="flex:none">${esc(x.title)}</button>`).join('')}<button class="chip" data-action="newTrip" style="flex:none">＋ 새 여행</button></div>`;
 }
 function viewNoTrip(){
   return `<div class="hello"><h1>어디로 떠날까요?</h1><p>아직 등록된 여행이 없어요.</p></div>
@@ -1139,7 +1379,7 @@ function viewHome(){
     </div>
 
     <div class="sec"><div class="sec-h"><h2>AI가 설계하고 계산합니다</h2><span class="tiny muted">5단계</span></div>
-      <div class="list">
+      <div class="list ai3">
         <div class="mini" data-go="planner"><div class="th">🧠</div><div class="tt"><b>AI 여행 설계 — 3가지 코스</b><span>최저비용 · 가성비 · 프리미엄 비교 후 일정에 적용</span></div>${svgArrow()}</div>
         <div class="mini" data-go="budget"><div class="th">💰</div><div class="tt"><b>AI 자동 예산 추천</b><span>항공·숙박·식비·교통 내역과 산정 근거 · 원클릭 적용</span></div>${svgArrow()}</div>
         <div class="mini" data-go="value"><div class="th">⚖️</div><div class="tt"><b>가성비 분석 · 체감 비용</b><span>숙박비가 싸도 이동이 길면? 총 체감 비용 비교</span></div>${svgArrow()}</div>
@@ -1150,6 +1390,7 @@ function viewHome(){
       <div class="catgrid">${CATS.map(([n,ic,v,f])=>`<button class="cat" ${f?`data-staycat="${f}"`:`data-go="${v}"`}><span class="ic">${ic}</span>${n}</button>`).join('')}</div>
     </div>
 
+    <div class="homelow">
     <div class="sec"><div class="sec-h"><h2>최근 검색</h2><span class="more" data-go="saved">전체</span></div>
       <div class="quick">${recentSearches().slice(0,4).map(r=>`<a class="pill blue" href="#" data-action="recent" data-q="${esc(r.split(' ')[0])}">${esc(r)}</a>`).join('') || `<span class="tiny muted">아직 검색 기록이 없어요. 통합검색에서 시작해 보세요.</span>`}</div>
     </div>
@@ -1160,6 +1401,7 @@ function viewHome(){
 
     <div class="sec"><div class="sec-h"><h2>저장한 항공권 · 숙소</h2><span class="more" data-go="saved">전체</span></div>
       <div class="list">${favs.length?favs.slice(0,3).map(f=>`<div class="mini" data-poi="${f.id}"><div class="th">${POI[f.id]?POI[f.id].icon:'⭐'}</div><div class="tt"><b>${esc(POI[f.id]?POI[f.id].name:(f.id==='flight-out'?'가는 편 항공권':f.id==='flight-in'?'오는 편 항공권':f.id))}</b><span>${POI[f.id]?esc(POI[f.id].area):'저장한 항공권'} · 즐겨찾기</span></div>${svgArrow()}</div>`).join(''):`<div class="empty" style="padding:18px">아직 저장한 곳이 없어요.<br><span class="tiny">맛집·관광지 상세에서 ⭐를 눌러 저장하세요.</span></div>`}</div>
+    </div>
     </div>
    </div>
 
@@ -2073,7 +2315,7 @@ function viewCourse(){
       <p class="tiny muted" style="margin-top:5px;min-height:34px">${esc(c.desc)}</p>
       <div class="row" style="justify-content:space-between;margin-top:10px"><span class="tiny muted">예상 활동·식비(2인)</span><b>${won(courseCost(c))}</b></div>
       <div class="tiny muted" style="margin-top:2px">숙박·항공·렌터카 제외 · 일정에 입력된 식비·입장료 합계</div>
-      <div class="list" style="margin-top:10px">${c.days.map(d=>`<div class="row" style="justify-content:space-between;font-size:12px"><span class="muted">${D.label(d.date)}</span><span>${d.items.length}곳</span></div>`).join('')}</div>
+      <div class="list daygrid" style="margin-top:10px">${c.days.map(d=>`<div class="row" style="justify-content:space-between;font-size:12px"><span class="muted">${D.label(d.date)}</span><span>${d.items.length}곳</span></div>`).join('')}</div>
       <button class="btn block" style="margin-top:12px" data-action="applyCourse" data-key="${k}">이 코스 적용</button>
       <button class="btn ghost block sm" style="margin-top:6px" data-go="itinerary">현재 일정 보기</button>
     </div>`).join('')}</div>
@@ -2506,18 +2748,18 @@ function viewPlanner(){
   const dbOK=planDestHasDB(c.dest);
   const nightsOpt=[1,2,3,4,5,6,7,10];
   return `<div class="hello"><h1>AI 여행 설계</h1><p>조건을 고르면 3가지 코스를 만들어 예상 비용·이동거리·핵심 포인트로 비교합니다.</p></div>
-  <div class="card pad">
+  <div class="card pad planform">
     <div class="grid g2"><label class="field"><span>목적지</span><input class="input" id="pl-dest" value="${esc(c.dest)}" placeholder="예: 제주, 부산, 오사카"></label>
     <label class="field"><span>출발일</span><input class="input" type="date" id="pl-start" value="${c.start}"></label></div>
-    <div class="chips" style="margin-bottom:12px">${['제주','부산','강릉','오사카','다낭','방콕'].map(x=>`<button class="chip" data-action="planDest" data-id="${x}">${x}</button>`).join('')}</div>
-    <div class="field"><span>기간</span><div class="checkgrid">${nightsOpt.map(n=>`<button type="button" class="check ${c.nights===n?'on':''}" data-action="planNights" data-id="${n}">${n}박 ${n+1}일</button>`).join('')}</div></div>
+    <div class="chips span2" style="margin-bottom:12px">${['제주','부산','강릉','오사카','다낭','방콕'].map(x=>`<button class="chip" data-action="planDest" data-id="${x}">${x}</button>`).join('')}</div>
+    <div class="field span2"><span>기간</span><div class="checkgrid">${nightsOpt.map(n=>`<button type="button" class="check ${c.nights===n?'on':''}" data-action="planNights" data-id="${n}">${n}박 ${n+1}일</button>`).join('')}</div></div>
     <div class="grid g2"><label class="field"><span>성인</span><input class="input" type="number" min="1" id="pl-adults" value="${c.adults}"></label>
       <label class="field"><span>어린이</span><input class="input" type="number" min="0" id="pl-children" value="${c.children||0}"></label></div>
     <div class="field"><span>여행 유형 (복수 선택)</span><div class="checkgrid">${TRIP_TYPES.map(s=>`<button type="button" class="check ${(c.styles||[]).includes(s)?'on':''}" data-action="planStyle" data-id="${s}">${s}</button>`).join('')}</div></div>
     <div class="field"><span>예산 방식</span><div class="checkgrid">${BUDGET_MODES.map(([v,n])=>`<button type="button" class="check ${c.mode===v?'on':''}" data-action="planMode" data-id="${v}">${n}</button>`).join('')}</div></div>
-    <div class="notice" style="margin-bottom:10px"><span>ⓘ</span><div>${dbOK?'제주는 확인된 장소 23곳(좌표·운영시간·요금, 2026-12-07 확인)으로 코스를 짭니다.':'이 지역은 앱에 확인된 장소 DB가 없어 코스를 지어내지 않습니다. 동선·예산 틀과 피클 검색 요청으로 안내합니다.'}</div></div>
-    <button class="btn block" data-action="planBuild">3가지 코스 생성</button>
-    ${PLAN.builtAt?`<div class="tiny muted" style="margin-top:6px">${fmtAt(PLAN.builtAt)} 기준 · 같은 조건이면 같은 결과가 나옵니다</div>`:''}
+    <div class="notice span2" style="margin-bottom:10px"><span>ⓘ</span><div>${dbOK?'제주는 확인된 장소 23곳(좌표·운영시간·요금, 2026-12-07 확인)으로 코스를 짭니다.':'이 지역은 앱에 확인된 장소 DB가 없어 코스를 지어내지 않습니다. 동선·예산 틀과 피클 검색 요청으로 안내합니다.'}</div></div>
+    <button class="btn block span2" data-action="planBuild">3가지 코스 생성</button>
+    ${PLAN.builtAt?`<div class="tiny muted span2" style="margin-top:6px">${fmtAt(PLAN.builtAt)} 기준 · 같은 조건이면 같은 결과가 나옵니다</div>`:''}
   </div>
   ${PLAN.courses?planCompare(c):(PLAN.framework?planFramework(c):'')}`;
 }
@@ -2645,7 +2887,7 @@ function updateStrip(){
   return `<div class="card pad" style="margin-bottom:12px;border:1px solid ${u&&u.available?'color-mix(in srgb,var(--amber) 55%,var(--line))':'var(--line)'}">
     <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div style="min-width:0"><div class="tiny muted">앱 버전</div><b style="font-family:var(--num)">${APP_VERSION}</b> <span class="pill ${st.c}">${st.t}</span>${u&&u.checkedAt?`<div class="tiny muted" style="margin-top:3px">마지막 확인 ${fmtAt(u.checkedAt)}</div>`:''}</div>
-      <div class="row" style="gap:6px;flex-wrap:wrap">
+      <div class="row verbtns" style="gap:6px;flex-wrap:wrap">
         <button class="btn ghost sm" data-action="checkUpdate" ${UP.running?'disabled':''}>새 버전 확인</button>
         <button class="btn sm" data-action="applyUpdate" ${UP.running?'disabled':''}>새 버전 적용</button>
         <button class="btn ghost sm" data-action="openVersionHistory">내역</button>
@@ -3273,6 +3515,8 @@ function viewMap(){
 
   return `<div class="hello"><h1>지도 · 동선</h1><p>${useLeaflet?'OpenStreetMap 실제 지도 · OSRM 도로 경로':'오프라인/미니앱 모드 — 실제 도로 형태를 SVG로 그립니다'}</p></div>
   ${!ready?`<div class="card pad tiny muted" style="margin-bottom:10px">경로를 계산하는 중… ${RT.err?`<span class="pill amber">${esc(RT.err)}</span>`:''}</div>`:''}
+  <div class="mapsplit">
+  <div class="mapcol">
   <div class="mapwrap ${useLeaflet?'mapcanvas':''}" style="position:relative" id="${useLeaflet?'omap':'omapsvg'}">
     ${useLeaflet?'':svgRouteMap(days,stops)}
     ${useLeaflet?'':`<div class="mapzoom"><button data-mzoom="in" aria-label="확대">＋</button><button data-mzoom="out" aria-label="축소">－</button></div>`}
@@ -3288,8 +3532,10 @@ function viewMap(){
   <div class="tiny muted" style="margin-top:6px">${ready?`기준: <b>${srcText}</b>`:' '} · 차량 기준 · 정체·주차 시간 제외</div>
   ${src==='hav'?`<div class="notice" style="margin-top:10px"><span>ⓘ</span><div>외부망이 없어 <b>직선거리 추정치</b>입니다. 앱(PWA)에서 열면 OSRM 실제 도로 거리·시간이 표시됩니다.</div></div>`:''}
   <div class="chips" style="margin-top:12px"><button class="chip ${mapDay==='all'?'on':''}" data-mapday="all">전체 일정</button>${allDays.map(d=>`<button class="chip ${mapDay===d?'on':''}" data-mapday="${d}">${D.label(d).split('(')[0]}</button>`).join('')}</div>
+  </div>
+  <div class="mapside">
 
-  <div class="sec card pad">
+  <div class="sec card pad" style="margin-top:0">
     <div class="sec-h"><h2 style="font-size:15px">동선 최적화</h2><span class="tiny muted">지역 묶음 · 2-opt</span></div>
     <p class="tiny muted" style="margin-top:6px">하루 방문 순서를 다시 계산해 이동거리·시간을 비교합니다. 적용 전/후를 보고 결정하세요.</p>
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
@@ -3298,7 +3544,7 @@ function viewMap(){
     </div>
   </div>
 
-  <div class="sec"><div class="sec-h"><h2>일자별 경유지</h2><span class="tiny muted">${mapDay==='all'?all.length+'곳 · 전체':D.label(mapDay)}</span></div>
+  <div class="sec" style="margin-top:18px"><div class="sec-h"><h2>일자별 경유지</h2><span class="tiny muted">${mapDay==='all'?all.length+'곳 · 전체':D.label(mapDay)}</span></div>
     ${days.map((d,i)=>{
       const col=DAY_COLORS[allDays.indexOf(d)%DAY_COLORS.length];
       const r=RT.days[d]||{};
@@ -3307,6 +3553,8 @@ function viewMap(){
         <div style="margin-top:6px">${(stops[d]||[]).map((s,n)=>`<div class="routecard"><span class="numdot" style="background:${col}">${n+1}</span><div style="flex:1;min-width:0"><b class="small">${esc(s.name)}</b>${n>0&&r.legs&&r.legs[n-1]?`<div class="leg">${fmtKm(r.legs[n-1].km)} · ${fmtMin(r.legs[n-1].min)}</div>`:''}</div><button class="btn ghost sm" data-mpoi="${s.id}">정보</button></div>`).join('')||'<div class="tiny muted">이 날은 좌표가 있는 장소가 없어요.</div>'}</div>
       </div>`;
     }).join('')}
+  </div>
+  </div>
   </div>
 
   <div class="sec card pad">
@@ -3728,7 +3976,26 @@ async function testAllServices(silent){
 
 /* ---------- 3. 버전 · 업데이트 ---------- */
 const VERSION_HISTORY=[
-  { v:APP_VERSION, date:'2026-12-10', cur:true, title:'V3.0 6단계 — 무료 AI 우선 · OpenAI 선택 연결 · 비용 관리',
+  { v:APP_VERSION, date:'2026-12-11', cur:true, title:'V3.0 7단계 — 전체 디자인 개선 · 아이폰·PC 최적화',
+    added:['디자인 토큰을 한 벌로 정리 — 표면·선·글자 색과 카드 반경·여백·글자 위계를 모든 화면(여행·항공·숙박·지도·AI 설계·예산·설정)에 동일하게 적용',
+           '배지 규칙 통일 — 확인(초록)·추정(주황)·무료(청록)·유료(보라)·최저가(파랑 그라데이션)·추천(남색)을 의미별 색으로 구분하고 다크 모드용 배경·테두리를 별도 지정',
+           '아이폰 최적화 — 375·390·430px에서 상단 Safe Area, 하단 탭바 영역, 시트(100dvh), 입력 16px, 가로 넘침 0을 전 화면에서 재점검',
+           '모바일 터치 영역 — 주요 버튼·배지형 버튼·칩·아이콘 버튼·지도 확대/축소를 44×44px 이상으로 확대',
+           'PC 와이드 — 900px 이상에서 홈 대시보드 2단, 검색·숙박·맛집·관광지·여행 목록 2단, 지도+일정 2단 분할, AI 여행 설계 폼 2단, 1240px 이상에서 설정 카드·가이드 2단·홈 하단 3단',
+           '다크 모드 — 지도 타일·줌 컨트롤·표·배지·입력·진행바·칩의 대비를 조정해 밝은 회색 글자가 배경에 묻히지 않게 수정'],
+    improved:['업데이트 스트립의 버튼을 375px에서 3등분 그리드로 배치해 글자가 잘리지 않게 정리',
+              '긴 값(엔진 이름·연결 상태·최근 오류)이 두 줄로 어색하게 끊기지 않도록 키/값 행의 폭과 줄바꿈 규칙 정리',
+              '카드·섹션 제목·보조 글자의 크기와 자간을 화면 간 같은 비율로 맞춤',
+              '시트 저장 버튼을 홈 인디케이터 위에 오도록 유지하고, 키보드가 올라온 상태에서도 닫기·저장이 보이게 유지'],
+    fixed:['375px에서 지도 확대/축소 버튼이 34px로 작아 누르기 어렵던 문제 — 44px로 확대',
+           '다크 모드에서 지도 컨트롤·저작권 표시·표 헤더가 흰 배경으로 남아 눈에 튀던 문제',
+           '다크 모드에서 일부 배지(파랑·초록·주황)의 글자 대비가 낮던 문제 — 배경·테두리·글자색을 다시 지정',
+           'PC에서 목록 카드가 한 줄로 길게 늘어져 읽기 어렵던 문제 — 2단 배치로 정리'],
+    data:'변경 없음 — 기존 저장 키(mta:*)와 스키마 v3를 그대로 씀',
+    known:['지도 타일은 OpenStreetMap 밝은 타일을 다크 모드에서 반전 필터로 어둡게 보여줍니다(공식 다크 타일 아님)',
+           '가로 스크롤 목록(최근 검색·여행 전환 칩)은 의도된 스크롤이며 문서 자체의 가로 넘침은 0입니다',
+           '실시간 항공·숙박 가격 수집은 여전히 미연동 — 확인 가격은 앱에 등록된 2026-12-07 자료뿐']},
+  { v:'V3.0-S6', date:'2026-12-10', cur:false, title:'V3.0 6단계 — 무료 AI 우선 · OpenAI 선택 연결 · 비용 관리',
     added:['AI 엔진 · 비용 관리 화면 — 현재 사용 중인 AI, 운영 모드(무료 전용·자동 절약·가성비·정밀 분석·직접 선택), 오늘·이번 달 사용료, 모델별 사용량, 자동 전환·차단 기록',
            '실행 우선순위 엔진: ① 자체 엔진(규칙·확인 DB·OSRM) → ② 피클 무료 AI(prompt:) → ③ OpenAI 유료 API — 무료로 가능한 일은 유료를 부르지 않음',
            'OpenAI 선택 연결 — 유료 사용 동의 확인 시에만 ON, API 키 입력·저장·삭제·연결 테스트, 모델 선택(6종)',
@@ -4032,17 +4299,18 @@ function viewSettings(){
     <div class="tiny muted" style="margin-top:6px">업데이트 적용은 이전 앱 캐시를 지우고 서버의 최신 파일을 다시 받습니다. 저장된 여행·일정·설정은 지우지 않으며, 적용 전 스냅샷을 만듭니다.</div>
   </div>
 
+  <div class="setgrid">
   ${setsec('초기 설정 · 여행 시작','🧭',`
     <p class="tiny muted">마법사로 목적지·기간·인원·예산을 단계별로 설정합니다. 진행률은 마법사에서 표시됩니다.</p>
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-action="openWizard">초기 설정 다시 실행</button><button class="btn ghost sm" data-action="newTrip">새 여행 만들기</button><button class="btn ghost sm" data-action="startDemo">데모 둘러보기</button>${demoMode()?`<button class="btn ghost sm" data-action="leaveDemo">실사용으로 나가기</button>`:''}</div>
     <div class="kv" style="margin-top:10px"><span>데모 데이터</span><b>${demoMode()?'표시 중 (데모 여행)':'숨김 (실사용 여행)'}</b></div>
-    <div class="tiny muted">샘플 23곳·샘플 요금은 데모 여행에서만 열립니다. 테스트 데이터를 실제 검색 결과처럼 보이지 않게 하는 규칙입니다.</div>`, true)}
+    <div class="tiny muted">샘플 23곳·샘플 요금은 데모 여행에서만 열립니다. 테스트 데이터를 실제 검색 결과처럼 보이지 않게 하는 규칙입니다.</div>`, false)}
 
   ${setsec('외부 서비스 연결 관리','🔌',`
     ${SERVICES.map(s=>`<div class="svc"><span class="ic" style="width:32px;height:32px;border-radius:9px;background:var(--surface2);display:grid;place-items:center">${s.icon}</span><div><div class="nm">${esc(s.name)}${s.url?` <a class="tiny" href="${s.url}" target="_blank" rel="noopener">공식</a>`:''}</div><div class="ds">${esc(s.desc)}</div></div><div class="st">${svcPillHtml(s.k)}<div class="tm">${svcTime(s.k)||''}</div></div></div>`).join('')}
     <button class="btn ghost sm block" style="margin-top:10px" data-action="testServices">전체 연결 테스트</button>
     <button class="btn ghost sm block" style="margin-top:8px" data-action="aiOpenGuide">가입 · API 발급 안내 센터</button>
-    <div class="tiny muted" style="margin-top:6px">미니앱(피클 화면)에서는 페이지의 외부망 요청이 차단되어 날씨·환율이 '미니앱 외부망 차단'으로 표시됩니다. GitHub Pages(PWA)에서는 연결됩니다. API 키가 필요한 서비스는 키를 받기 전까지 미연동으로 둡니다.</div>`, true)}
+    <div class="tiny muted" style="margin-top:6px">미니앱(피클 화면)에서는 페이지의 외부망 요청이 차단되어 날씨·환율이 '미니앱 외부망 차단'으로 표시됩니다. GitHub Pages(PWA)에서는 연결됩니다. API 키가 필요한 서비스는 키를 받기 전까지 미연동으로 둡니다.</div>`, false)}
 
   ${setsec('화면 및 디자인','🎨',`
     <div class="seg">${[['light','라이트'],['dark','다크'],['system','시스템']].map(([v,n])=>`<button class="${(s.theme||'system')===v?'on':''}" data-set-theme="${v}">${n}</button>`).join('')}</div>
@@ -4066,14 +4334,14 @@ function viewSettings(){
 
   ${setsec('AI 엔진 · 비용 관리','🤖',`
     ${(()=>{ const c=aiCfg(), u=aiUsage(), b=aiBudget(0), ready=aiPaidReady();
-      const eng = c.mode==='free' ? '자체 엔진 · 피클 (유료 금지)' : (ready && aiProxy()) ? ('OpenAI '+(aiPickModel()||aiModel()).id) : ready ? 'OpenAI 설정됨 · 프록시 필요' : '자체 엔진 · 피클 (OpenAI 미연결)';
+      const eng = c.mode==='free' ? '자체 엔진 · 피클 (유료 금지)' : (ready && aiProxy()) ? ('OpenAI '+(aiPickModel()||aiModel()).id) : ready ? 'OpenAI 설정됨 · 프록시 필요' : '자체 엔진 · 피클 무료 AI';
       return `<div class="kv"><span>현재 AI</span><b style="text-align:right;max-width:62%">${esc(eng)}</b></div>
       <div class="kv"><span>OpenAI</span><b>${c.openai.on?'ON · '+aiModeLabel(c.mode):'OFF (기본 · 유료 0원)'}</b></div>
       <div class="kv"><span>오늘 / 이번 달</span><b>${won(u.today.krw)} / ${won(u.month.krw)}</b></div>
       <div class="kv"><span>예산 (일/월)</span><b>${won(b.dayLimit)} / ${won(b.monthLimit)}</b></div>
       <div class="prog"><i style="width:${b.monthPct}%"></i></div>
       <div class="tiny muted">1순위 자체 엔진 → 2순위 피클 무료 AI → 3순위 OpenAI(동의·키·예산 필요). 예산을 넘으면 요청 전 차단하고 무료 AI로 돌아갑니다.</div>`; })()}
-    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-action="aiOpenAi">AI 엔진 · 비용 관리</button><button class="btn ghost sm" data-action="aiOpenGuide">가입 · API 안내</button></div>`, true)}
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-action="aiOpenAi">AI 엔진 · 비용 관리</button><button class="btn ghost sm" data-action="aiOpenGuide">가입 · API 안내</button></div>`, false)}
 
   ${setsec('데이터 · 백업 / 복원','💾',`
     <div class="stat3"><div><div class="v">${trips.length}</div><div class="l">여행</div></div><div><div class="v">${itins}</div><div class="l">일정</div></div><div><div class="v">${led}</div><div class="l">지출</div></div></div>
@@ -4093,6 +4361,7 @@ function viewSettings(){
     <div class="kv"><span>캐시 사용량</span><b>${LS.get('mta:cacheMB',null)!=null?LS.get('mta:cacheMB')+'MB':'확인 전'}</b></div>
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost sm" data-action="testServices">연결 테스트</button><button class="btn ghost sm" data-action="checkCache">캐시 사용량 확인</button><button class="btn ghost sm" data-action="clearCache">캐시 정리</button><button class="btn ghost sm" data-action="openVersionHistory">업데이트 내역</button></div>
     <div class="tiny muted" style="margin-top:8px">캐시 정리는 앱 껍데기(서비스워커) 캐시만 지우고 저장된 여행·지출은 지우지 않습니다.</div>`)}
+  </div>
 
   <div class="sec tiny muted" style="text-align:center">설정 스키마 v${SCHEMA_VERSION} · ${APP_VERSION} · 데이터 확인 기준 ${CHECKED}</div>`;
 }
@@ -4462,10 +4731,10 @@ function viewAi(){
   const c = aiCfg(), u = aiUsage(), b = aiBudget(0), rate = aiUsdKrw(), reset = aiResetAt();
   const hasKey = !!aiKey(), test = c.openai.lastTest;
   const paidReady = aiPaidReady();
-  const engine = c.mode==='free' ? '자체 엔진 · 피클 무료 AI (유료 금지)'
+  const engine = c.mode==='free' ? '자체 엔진 · 피클 무료 AI'
     : (paidReady && aiProxy()) ? ('OpenAI '+ (aiPickModel()||aiModel()).id + ' · '+aiModeLabel(c.mode))
-    : paidReady ? 'OpenAI 설정됨 · 프록시 필요(직접 호출 차단)'
-    : '자체 엔진 · 피클 무료 AI (OpenAI 미연결)';
+    : paidReady ? 'OpenAI 설정됨 · 프록시 필요'
+    : '자체 엔진 · 피클 무료 AI';
   const mPct = b.monthPct, dPct = b.dayPct;
   const st = !c.openai.on ? {t:'꺼짐 (무료 모드)',c:'gray'}
     : !c.openai.consentAt ? {t:'동의 필요',c:'amber'}
@@ -4490,11 +4759,12 @@ function viewAi(){
     </div>
   </div>
 
+  <div class="setgrid">
   ${setsec('실행 우선순위 (무료 먼저)','①',`
     <div class="mod"><span class="ic">🧮</span><div class="tt"><b>1순위 · 자체 엔진</b><span>규칙·확인 장소 DB·예산 3안·OSRM 경로 — 기기에서 계산, 비용 0원</span></div><span class="pill green">항상 사용</span></div>
     <div class="mod"><span class="ic">💬</span><div class="tt"><b>2순위 · 피클 무료 AI</b><span>prompt: 링크로 요청을 피클 화면에 넘김 — 피클이 검색해 답합니다(앱이 답을 받아오지는 않음)</span></div><span class="pill amber">무료</span></div>
     <div class="mod"><span class="ic">🤖</span><div class="tt"><b>3순위 · OpenAI 유료 API</b><span>동의 + API 키 + 예산이 모두 갖춰지고, 요청할 때만 호출</span></div><span class="pill ${paidReady?'blue':'gray'}">${paidReady?'대기':'잠김'}</span></div>
-    <div class="tiny muted" style="margin-top:8px">피클의 무료 사용량·잔여량은 앱에서 확인할 수 없습니다(피클 앱 안에서 확인). OpenAI 잔액·청구는 <a href="${AI_CONSOLE_SRC}" target="_blank" rel="noopener">OpenAI 콘솔</a>에서 확인하세요. 앱이 임의로 잔여량을 표시하지 않습니다.</div>`, true)}
+    <div class="tiny muted" style="margin-top:8px">피클의 무료 사용량·잔여량은 앱에서 확인할 수 없습니다(피클 앱 안에서 확인). OpenAI 잔액·청구는 <a href="${AI_CONSOLE_SRC}" target="_blank" rel="noopener">OpenAI 콘솔</a>에서 확인하세요. 앱이 임의로 잔여량을 표시하지 않습니다.</div>`, false)}
 
   ${setsec('AI에게 요청','💬',`
     <label class="field"><span>요청 내용</span><textarea class="input" id="ai-q" placeholder="예: 부산 2박 3일, 성인 2명, 예산 60만원으로 동선과 숙소 후보를 정리해줘">${esc(AI_LAST&&AI_LAST.q?AI_LAST.q:'')}</textarea></label>
@@ -4524,7 +4794,7 @@ function viewAi(){
     <div class="kv" style="margin-top:8px"><span>현재 연결 주소</span><b style="text-align:right;max-width:62%">${esc(aiProxyHost()||'api.openai.com 직접 (CORS 차단)')}</b></div>
     <div class="notice" style="margin-top:10px"><span>🌐</span><div>2026-12-08 확인: 브라우저에서 OpenAI를 직접 호출하면 응답에 CORS 헤더가 없어 <b>앱이 응답을 읽지 못합니다</b>(요청은 도달). Cloudflare Worker나 개인 PC 서버가 <b>/v1/chat/completions</b>를 중계하면 동작하며, 그때 키를 프록시에 두고 앱에는 저장하지 않을 수 있습니다.</div></div>
     <div class="notice" style="margin-top:10px"><span>🔐</span><div>키는 <b>이 기기의 localStorage에만</b> 저장되고 JSON 백업·스냅샷에 포함되지 않습니다. 다만 브라우저 저장소는 앱 코드가 읽을 수 있어 금고는 아닙니다 — 공용 기기에서는 저장하지 마세요.</div></div>
-    <div class="tiny muted" style="margin-top:8px">키를 입력했다고 연결됨으로 표시하지 않습니다. 실제 요청이 성공한 경우에만 '연결됨'이 됩니다. 직접 호출은 CORS로 막혀 프록시 없이는 연결 테스트가 실패하며, 그 경우 무료 AI로 전환됩니다. 연결 테스트도 실제 호출이라 소액이 청구됩니다(최대 1토큰 출력).</div>`, true)}
+    <div class="tiny muted" style="margin-top:8px">키를 입력했다고 연결됨으로 표시하지 않습니다. 실제 요청이 성공한 경우에만 '연결됨'이 됩니다. 직접 호출은 CORS로 막혀 프록시 없이는 연결 테스트가 실패하며, 그 경우 무료 AI로 전환됩니다. 연결 테스트도 실제 호출이라 소액이 청구됩니다(최대 1토큰 출력).</div>`, false)}
 
   ${setsec('운영 모드 · 예산 한도','🛡️',`
     <div class="field"><span>운영 모드</span><div class="checkgrid">${AI_MODES.map(([v,n])=>`<button type="button" class="check ${c.mode===v?'on':''}" data-action="aiMode" data-id="${v}">${n}</button>`).join('')}</div></div>
@@ -4539,7 +4809,7 @@ function viewAi(){
     <div class="hr-dash"></div>
     <div class="kv"><span>월 예산 알림</span><b>50% · 80% · 90% · 100%</b></div>
     <div class="kv"><span>한도 도달 시</span><b>요청 전 자동 차단 → 무료 AI</b></div>
-    <div class="tiny muted" style="margin-top:6px">이 앱은 서버가 없어 기기에서 검사합니다. 진행 중인 요청의 예상 비용도 합산해 차단하지만, 기기 시계·저장소를 조작하면 우회될 수 있습니다. 정확한 청구액은 OpenAI 콘솔이 기준입니다.</div>`, true)}
+    <div class="tiny muted" style="margin-top:6px">이 앱은 서버가 없어 기기에서 검사합니다. 진행 중인 요청의 예상 비용도 합산해 차단하지만, 기기 시계·저장소를 조작하면 우회될 수 있습니다. 정확한 청구액은 OpenAI 콘솔이 기준입니다.</div>`, false)}
 
   ${setsec('사용량 · 비용','📊',`
     <div class="stat3"><div><div class="v">${aiKrwText(u.today.krw)}</div><div class="l">오늘</div></div><div><div class="v">${aiKrwText(u.month.krw)}</div><div class="l">이번 달</div></div><div><div class="v">${u.month.calls}</div><div class="l">호출</div></div></div>
@@ -4554,6 +4824,7 @@ function viewAi(){
     <div class="tiny muted">1M 토큰당 달러(표준). ${AI_PRICE_CHECKED} 확인 · <a href="${AI_PRICE_SRC}" target="_blank" rel="noopener">공식 가격표</a> — 가격은 바뀔 수 있습니다. 1회 열은 입력 2,000·출력 700토큰 기준 추정입니다.</div>
     <div style="margin-top:8px">${AI_MODELS.map(m=>`<div class="kv"><span>${m.id}<div class="tiny muted">${m.note}</div></span><b>$${m.inUsd.toFixed(2)} / $${m.outUsd.toFixed(2)}<div class="tiny muted">1회 약 ${aiKrwText(aiKrw(aiEstUsd(m,2000,700)))}</div></b></div>`).join('')}</div>
     <div class="tiny muted" style="margin-top:8px">모델 이름은 고정하지 않고 위 목록에서 바꿀 수 있습니다. 새 모델이 나오면 이 표에 추가하면 됩니다.</div>`, false)}
+  </div>
   <div class="sec tiny muted" style="text-align:center">${APP_VERSION} · 유료 호출은 동의·키·예산이 모두 있어야 실행됩니다</div>`;
 }
 function aiEstLine(q){
@@ -4677,7 +4948,7 @@ function viewGuide(){
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-action="aiOpenAi">AI 엔진·비용 관리</button><button class="btn ghost sm" data-action="testServices">연결 테스트</button></div>
   </div>
   <div class="sec-h" style="margin-top:18px"><h2 style="font-size:16px">서비스별 안내</h2><span class="tiny muted">1순위 무료 → 유료</span></div>
-  ${GUIDE.map(guideCard).join('')}
+  <div class="guidegrid">${GUIDE.map(guideCard).join('')}</div>
   <div class="sec tiny muted" style="text-align:center;margin-top:18px">${APP_VERSION} · 링크는 공식 페이지만 사용합니다</div>`;
 }
 
