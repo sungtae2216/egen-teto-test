@@ -219,7 +219,8 @@ html[data-theme="dark"] .daytabs button.on{background:var(--blue);border-color:v
 /* ---------- map ---------- */
 .mapwrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#DBEAFE,#EFF6FF)}
 html[data-theme="dark"] .mapwrap{background:linear-gradient(160deg,#0B1B33,#10233F)}
-.mapwrap svg{display:block;width:100%;height:auto}
+.mapwrap .svgmap{display:block;width:100%;height:auto}
+.mapwrap .leaflet-control-attribution svg{width:12px!important;height:12px!important;vertical-align:-1px;margin-right:3px}
 .pin{cursor:pointer}
 .routecard{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
 .routecard:last-child{border-bottom:0}
@@ -347,6 +348,32 @@ html[data-wide] .sheet{max-width:560px}
   .tab svg{width:19px;height:19px}
   .toast{bottom:88px}
 }
+/* ---------- V3.0-S3 지도·경로·모바일 표 ---------- */
+.mapcanvas{height:320px;background:linear-gradient(160deg,#DBEAFE,#EFF6FF)}
+.mapcanvas .leaflet-container{height:100%;width:100%;background:#EAF3FF;font:inherit}
+.mapcanvas .leaflet-control-attribution{font-size:9px}
+.svgmap{display:block;width:100%;height:auto}
+.mapzoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:500}
+.mapzoom button{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:15px;color:var(--text);box-shadow:var(--shadow)}
+.mapbadge{position:absolute;left:8px;bottom:8px;z-index:500;background:rgba(255,255,255,.92);border-radius:8px;padding:3px 7px;font-size:10px;color:#334155;border:1px solid var(--line)}
+.maplegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.maplegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.routebox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.routebox .cell{background:var(--surface2);border-radius:12px;padding:10px}
+.routebox .cell b{font-family:var(--num);font-size:17px;display:block;margin-top:2px}
+.leg{font-size:11px;color:var(--muted);margin-top:2px;padding-left:13px;position:relative}
+.leg:before{content:"↳";position:absolute;left:0;color:var(--blue);font-weight:700}
+@media(max-width:520px){
+  .tablewrap.rt{overflow:visible;border:0;border-radius:0}
+  table.rt{display:block;min-width:0;width:100%;background:none;font-size:13px}
+  table.rt thead{display:none}
+  table.rt tbody{display:block}
+  table.rt tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:8px}
+  table.rt td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal;text-align:right}
+  table.rt td:before{content:attr(data-l);color:var(--muted);font-weight:700;font-size:11.5px;text-align:left;flex:none}
+  table.rt td:first-child{font-weight:800;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:5px;margin-bottom:3px}
+  .tablehint.rt{display:none}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
   .topbar,.tabbar,.toast,.modal,.no-print{display:none!important}
@@ -376,7 +403,7 @@ html[data-wide] .sheet{max-width:560px}
    ===================================================================== */
 'use strict';
 
-const APP_VERSION = 'V3.0-S2';
+const APP_VERSION = 'V3.0-S3';
 const SCHEMA_VERSION = 3;
 const BUILD_DATE = '2026-12-08';
 const CHECKED = '2026-12-07';
@@ -396,147 +423,147 @@ const POIS = [
    hours:'11~2월 06:00~18:00 (매표 마감 17:00)', closed:'매월 첫째 월요일 (공휴일이면 다음 날)',
    fee:5000, feeNote:'성인 5,000원 / 청소년·어린이 2,500원 (단체 4,000원)', tel:'064-783-0959',
    src:'한국관광공사 VISITKOREA', url:'https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110731', checked:CHECKED,
-   tags:['필수','자연','사진','일출'], dur:'2시간', mapq:'성산일출봉',
+   lat:33.462101, lon:126.936202, tags:['필수','자연','사진','일출'], dur:'2시간', mapq:'성산일출봉',
    sub:{visitor:92,buzz:95,value:75,access:70,fresh:95}, conf:'높음',
    note:'유네스코 세계자연유산. 12/31 제주 일출 07:38, 일몰 17:36 (한국천문연구원).'},
   {id:'manjanggul', type:'sight', icon:'🕳️', name:'만장굴', area:'구좌', addr:'제주특별자치도 제주시 구좌읍 만장굴길 182',
    hours:'09:00~18:00 (매표·입장 마감 17:00)', closed:'매월 첫째 수요일',
    fee:4000, feeNote:'성인 4,000원 / 청소년·군인·어린이 2,000원', tel:'064-710-7903',
    src:'제주특별자치도 세계유산본부', url:'https://www.jeju.go.kr/jejuwnh/heritage/lavatube/manjanggul.htm', checked:CHECKED,
-   tags:['자연','실내','비오는날'], dur:'1시간 30분', mapq:'만장굴',
+   lat:33.528197, lon:126.771762, tags:['자연','실내','비오는날'], dur:'1시간 30분', mapq:'만장굴',
    sub:{visitor:80,buzz:82,value:80,access:62,fresh:90}, conf:'높음',
    note:'2026-05-30 재개방. 제2입구에서 약 1km 왕복 탐방. 실내 기온이 낮아 겉옷 필요.'},
   {id:'seopjikoji', type:'sight', icon:'🌊', name:'섭지코지', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 섭지코지로 262',
    hours:'상시 개방 (낮 방문 권장)', closed:'연중무휴',
    fee:0, feeNote:'입장 무료 / 주차 30분 1,000원, 이후 15분마다 500원, 1일 최대 3,000원', tel:'064-784-2810',
    src:'한국관광공사 VISITKOREA', url:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=110723', checked:CHECKED,
-   tags:['무료','자연','사진','일출'], dur:'1시간 30분', mapq:'섭지코지',
+   lat:33.423695, lon:126.929602, tags:['무료','자연','사진','일출'], dur:'1시간 30분', mapq:'섭지코지',
    sub:{visitor:85,buzz:88,value:95,access:70,fresh:95}, conf:'높음',
    note:'성산일출봉이 배경으로 보이는 해안 산책로. 겨울 바람이 강해 방풍 필수.'},
   {id:'udo', type:'sight', icon:'⛴️', name:'우도', area:'성산', addr:'제주특별자치도 제주시 우도면 (성산포항 출발)',
    hours:'11~2월 성산발 08:00~17:00, 30분 간격 (약 15분 소요)', closed:'기상에 따라 결항',
    fee:11000, feeNote:'성인 왕복 11,000원 (우도해양도립공원 입장료 포함, 2026-01-10 인상)', tel:'064-782-5671',
    src:'성산포항 종합여객터미널 안내 (지금 성산)', url:'https://chengshan.kr/ko/udo', checked:CHECKED,
-   tags:['섬','자연','사진','액티비티'], dur:'반나절', mapq:'우도',
+   lat:33.505421, lon:126.955483, tags:['섬','자연','사진','액티비티'], dur:'반나절', mapq:'우도',
    sub:{visitor:88,buzz:90,value:70,access:45,fresh:90}, conf:'높음',
    note:'온라인 예약 불가, 현장 발권. 신분증 필수. 승선신고서 왕복 2장 작성. 렌터카 차량 선적은 별도 요금.'},
   {id:'osulloc', type:'sight', icon:'🍵', name:'오설록 티뮤지엄', area:'안덕', addr:'제주특별자치도 서귀포시 안덕면 신화역사로 15',
    hours:'09:00~18:00 (하절기 19:00까지)', closed:'연중무휴',
    fee:0, feeNote:'관람 무료 (체험 프로그램 별도)', tel:'064-794-5312',
    src:'한국관광공사 VISITKOREA', url:'https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=56949', checked:CHECKED,
-   tags:['무료','실내','카페','사진'], dur:'1시간 30분', mapq:'오설록 티뮤지엄',
+   lat:33.30601, lon:126.290131, tags:['무료','실내','카페','사진'], dur:'1시간 30분', mapq:'오설록 티뮤지엄',
    sub:{visitor:82,buzz:85,value:95,access:75,fresh:95}, conf:'높음',
    note:'차밭 산책 + 티카페. 주차 무료, 외부 음식 반입 금지.'},
   {id:'aquaplanet', type:'sight', icon:'🐠', name:'아쿠아플라넷 제주', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 섭지코지로 95',
    hours:'09:30~18:00 (매표 17:00 / 입장 17:30)', closed:'연중무휴',
    fee:45500, feeNote:'대인 45,500원 / 청소년·경로 43,600원 / 어린이 41,400원', tel:'1833-7001',
    src:'아쿠아플라넷 제주 공식', url:'https://www.aquaplanet.co.kr/jeju/information/use_price.do', checked:CHECKED,
-   tags:['실내','비오는날','가족','액티비티'], dur:'2시간 20분', mapq:'아쿠아플라넷 제주',
+   lat:33.432528, lon:126.927211, tags:['실내','비오는날','가족','액티비티'], dur:'2시간 20분', mapq:'아쿠아플라넷 제주',
    sub:{visitor:78,buzz:80,value:55,access:70,fresh:95}, conf:'높음',
    note:'오션아레나 공연 10:50·12:50·14:50·16:20 (지역 블로그 안내, 현장 확인 권장). 온라인 사전구매가 현장가보다 저렴.'},
   {id:'camellia', type:'sight', icon:'🌺', name:'카멜리아힐', area:'안덕', addr:'제주특별자치도 서귀포시 안덕면 병악로 166',
    hours:'11~2월 08:30~18:00 (입장 마감 17:00)', closed:'연중무휴',
    fee:12000, feeNote:'성인 12,000원 / 청소년·경로·군인 10,000원 / 어린이 9,000원', tel:'064-759-0088',
    src:'오늘여행 (한국관광공사 데이터)', url:'https://travel.makka.co.kr/place/741109/', checked:CHECKED,
-   tags:['자연','사진','겨울'], dur:'1시간 30분', mapq:'카멜리아힐',
+   lat:33.289783, lon:126.369805, tags:['자연','사진','겨울'], dur:'1시간 30분', mapq:'카멜리아힐',
    sub:{visitor:80,buzz:75,value:70,access:60,fresh:90}, conf:'높음',
    note:'겨울 동백 개화 시기. 개화 상황은 방문 전 공식 안내 확인.'},
   {id:'hallasan', type:'sight', icon:'⛰️', name:'한라산 성판악 탐방로', area:'제주시', addr:'제주특별자치도 제주시 조천읍 성판악',
    hours:'입산 05:00~ / 동절기 진달래밭 통제 11:30', closed:'기상 특보 시 통제',
    fee:0, feeNote:'탐방 무료 (예약제)', tel:'064-713-9950',
    src:'한라산탐방 예약시스템', url:'https://visithalla.jeju.go.kr/contents/contents.do?id=49&language=ko_KR', checked:CHECKED,
-   tags:['자연','등산','필수'], dur:'6~9시간', mapq:'성판악 탐방로',
+   lat:33.384931, lon:126.619185, tags:['자연','등산','필수'], dur:'6~9시간', mapq:'성판악 탐방로',
    sub:{visitor:90,buzz:85,value:95,access:55,fresh:90}, conf:'높음',
    note:'성판악 9.6km 편도 4시간 30분. 정상 하산 13:30, 진달래밭 대피소 15:30 통제. 아이젠·방한 필수. 예약 확인.'},
   {id:'jusang', type:'sight', icon:'🪨', name:'대포해안 주상절리대', area:'중문', addr:'제주특별자치도 서귀포시 이어도로 36-30',
    hours:'09:00~17:50 (입장 마감 17:30, 일몰에 따라 변동)', closed:'연중무휴',
    fee:2000, feeNote:'성인 2,000원 / 청소년·어린이 1,000원', tel:'064-738-1521',
    src:'서귀포시 E-Ticket', url:'https://eticket.seogwipo.go.kr/contents?bmcode=joosang', checked:CHECKED,
-   tags:['자연','사진','중문'], dur:'1시간', mapq:'주상절리대',
+   lat:33.238016, lon:126.426326, tags:['자연','사진','중문'], dur:'1시간', mapq:'주상절리대',
    sub:{visitor:82,buzz:80,value:88,access:75,fresh:95}, conf:'높음',
    note:'중문관광단지와 가까워 호텔 일정과 묶기 좋음. 파도 치는 날 통제 가능.'},
   {id:'donsadon', type:'food', icon:'🥩', name:'돈사돈 본점', area:'제주시', addr:'제주특별자치도 제주시 우평로 19',
    hours:'12:00~22:00', closed:'매주 화요일', fee:66000, feeNote:'흑돼지 600g 66,000원 (방문 후기 기준, 변동 가능)',
    tel:'064-746-8989', src:'Visit Jeju', url:'https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020104', checked:CHECKED,
-   tags:['흑돼지','저녁','인기','현지인'], dur:'1시간 30분', mapq:'돈사돈',
+   lat:33.478828, lon:126.464105, tags:['흑돼지','저녁','인기','현지인'], dur:'1시간 30분', mapq:'돈사돈',
    sub:{visitor:90,buzz:95,value:60,access:75,fresh:90}, conf:'중간',
    note:'근고기 400g/600g 단위 판매. 예약 원칙적으로 받지 않음, 웨이팅 있음. 주차 가능.'},
   {id:'ollae', type:'food', icon:'🍜', name:'올래국수 본점', area:'제주시', addr:'제주특별자치도 제주시 귀아랑길 24',
    hours:'08:00~15:00', closed:'매주 일요일', fee:11000, feeNote:'고기국수 11,000원 (단일 메뉴)',
    tel:'064-742-7355', src:'Visit Jeju / 맛집노트', url:'https://jeju.matjipnote.com/jejusi/ollae-guksu/', checked:CHECKED,
-   tags:['고기국수','아침','가성비','현지인'], dur:'1시간', mapq:'올래국수',
+   lat:33.491519, lon:126.497258, tags:['고기국수','아침','가성비','현지인'], dur:'1시간', mapq:'올래국수',
    sub:{visitor:88,buzz:92,value:88,access:80,fresh:90}, conf:'높음',
    note:'오픈 직후부터 웨이팅. 주차 불가(주변 유료주차). 공항 출발 전 아침 식사로 동선이 좋음.'},
   {id:'greunbada', type:'food', icon:'🐟', name:'그리운바다성산포', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 성산등용로 94',
    hours:'08:00~21:30', closed:'매주 화요일', fee:null, feeNote:'활고등어회·전복해물뚝배기 등 (가격 미확인)',
    tel:'064-782-0505', src:'지금 성산', url:'https://chengshan.kr/ko/places/greun-seongsanpo', checked:CHECKED,
-   tags:['해산물','성산','점심','저녁'], dur:'1시간 30분', mapq:'그리운바다성산포',
+   lat:33.469803, lon:126.929996, tags:['해산물','성산','점심','저녁'], dur:'1시간 30분', mapq:'그리운바다성산포',
    sub:{visitor:82,buzz:78,value:78,access:65,fresh:88}, conf:'중간',
    note:'성산항에서 600m. 오후 2시 이전 점심특선 3,000원 할인 안내. 네이버 리뷰 3,473개(8/10 확인).'},
   {id:'seongsanpo', type:'food', icon:'🍤', name:'성산포자연산회센타', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 한도로 67',
    hours:'11:00~23:00', closed:'연중무휴', fee:60000, feeNote:'부채새우회 60,000원 / 고등어회 30,000원 / 모둠회 (시가)',
    tel:'0507-1400-1572', src:'오늘제주 (평점 4.2·리뷰 453)', url:'https://onuljeju.com/place/cmp00iwog0psgf2kfon020xpq', checked:CHECKED,
-   tags:['해산물','성산','저녁','회'], dur:'1시간 30분', mapq:'성산포자연산회센타',
+   lat:33.468295, lon:126.915266, tags:['해산물','성산','저녁','회'], dur:'1시간 30분', mapq:'성산포자연산회센타',
    rating:4.2, reviews:453, sub:{visitor:84,buzz:75,value:65,access:60,fresh:85}, conf:'중간',
    note:'자연산 활어회. 부채새우가 시그니처. 저녁 피크 대기 가능.'},
   {id:'jeonmang', type:'food', icon:'🍣', name:'전망좋은횟집&흑돼지 성산본점', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 성산리 399-8',
    hours:'영업시간 확인 필요 (Google 12:00~22:00 표기)', closed:'확인 필요', fee:null, feeNote:'가격대 높음($$$), 가격 미확인',
    tel:'064-784-1568', src:'Google Maps 장소 정보', url:'https://www.catchtable.net/shop/viewgoodsushiandblackpig', checked:CHECKED,
-   tags:['회','흑돼지','성산','예약'], dur:'1시간 30분', mapq:'전망좋은횟집 성산본점',
+   lat:33.46068, lon:126.932414, tags:['회','흑돼지','성산','예약'], dur:'1시간 30분', mapq:'전망좋은횟집 성산본점',
    rating:4.4, reviews:1693, sub:{visitor:88,buzz:90,value:55,access:72,fresh:85}, conf:'중간',
    note:'캐치테이블 예약 링크 확인. 성산일출봉 인근, 리뷰 1,693건으로 성산권 최다.'},
   {id:'baekrok', type:'food', icon:'🐠', name:'백록 횟집', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 고성리 216-1',
    hours:'09:00~21:30', closed:'확인 필요', fee:null, feeNote:'가격 미확인',
    tel:'064-784-5353', src:'Google Maps 장소 정보', url:'https://www.google.com/maps/search/?api=1&query=%EB%B0%B1%EB%A1%9D%ED%9A%9F%EC%A7%91%20%EC%84%B1%EC%82%B0', checked:CHECKED,
-   tags:['회','성산','가성비'], dur:'1시간 30분', mapq:'백록횟집',
+   lat:33.439988, lon:126.92065, tags:['회','성산','가성비'], dur:'1시간 30분', mapq:'백록횟집',
    rating:4.0, reviews:205, sub:{visitor:80,buzz:72,value:70,access:65,fresh:85}, conf:'중간',
    note:'섭지코지 방향. 4.0점·205건.'},
   {id:'haenyeo', type:'food', icon:'🦑', name:'해녀엄마의집', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 신양로 76',
    hours:'10:00~21:00', closed:'확인 필요', fee:null, feeNote:'가격 미확인',
    tel:'064-783-3534', src:'Google Maps 장소 정보', url:'https://www.google.com/maps/search/?api=1&query=%ED%95%B4%EB%85%80%EC%97%84%EB%A7%88%EC%9D%98%EC%A7%91', checked:CHECKED,
-   tags:['해산물','성산','현지인'], dur:'1시간 30분', mapq:'해녀엄마의집',
+   lat:33.436133, lon:126.917854, tags:['해산물','성산','현지인'], dur:'1시간 30분', mapq:'해녀엄마의집',
    rating:4.2, reviews:152, sub:{visitor:82,buzz:70,value:75,access:60,fresh:85}, conf:'중간',
    note:'성산 신양리. 해산물 위주. 4.2점·152건.'},
   {id:'bomnal', type:'food', icon:'☕', name:'카페 봄날', area:'애월', addr:'제주특별자치도 제주시 애월읍 애월로1길 25',
    hours:'09:00~21:30 (라스트오더 21:00)', closed:'연중무휴', fee:null, feeNote:'음료 가격 미확인 (선주문 후입장)',
    tel:'0507-1494-4999', src:'다이닝코드 / 링크드맵', url:'https://www.linkedmap.co.kr/explore/ai-food/jeju/%EC%A0%9C%EC%A3%BC%EC%8B%9C/%EB%B4%84%EB%82%A0', checked:CHECKED,
-   tags:['카페','오션뷰','애월','사진'], dur:'1시간', mapq:'카페 봄날 애월',
+   lat:33.462515, lon:126.30947, tags:['카페','오션뷰','애월','사진'], dur:'1시간', mapq:'카페 봄날 애월',
    sub:{visitor:85,buzz:95,value:60,access:68,fresh:90}, conf:'중간',
    note:'한담해변 바로 옆. 선주문·후입장. 주차 소형 15대.'},
   {id:'heestay', type:'stay', kind:'펜션', icon:'🏡', name:'희스테이 (성산 독채 풀빌라)', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 온평서로 28-7',
    hours:'입실 16:00 / 퇴실 11:00', closed:'-', fee:190000, feeNote:'평일 190,000원 / 주말·공휴일 210,000원 (기본 4인, 3박 이상, 공과금 별도)',
    tel:'070-7954-1417', src:'희스테이 공식', url:'https://www.jejuheestay.co.kr/', checked:CHECKED,
-   tags:['독채','풀빌라','성산','가족'], dur:'숙박', mapq:'희스테이 성산',
+   lat:33.41093, lon:126.897445, tags:['독채','풀빌라','성산','가족'], dur:'숙박', mapq:'희스테이 성산',
    sub:{visitor:80,buzz:65,value:60,access:55,fresh:90}, conf:'중간',
    note:'수영장·자쿠지·바베큐 추가비 없음. 보증금 20만원, 공과금 실비 정산. 3박 이상 예약.'},
   {id:'stanford', type:'stay', kind:'호텔', icon:'🏨', name:'스탠포드호텔제주', area:'애월', addr:'제주특별자치도 제주시 애월읍 애월해안로 406',
    hours:'체크인 15:00 / 체크아웃 11:00', closed:'-', fee:168150, feeNote:'12/14 1박 최저 168,150원 (제주닷컴 조회) — 여행 날짜 재확인 필요',
    tel:'064-799-6020', src:'제주닷컴', url:'https://www.jeju.com/hotel/poolvilla', checked:CHECKED,
-   tags:['호텔','애월','오션뷰','조식'], dur:'숙박', mapq:'스탠포드호텔제주',
+   lat:33.472621, lon:126.352122, tags:['호텔','애월','오션뷰','조식'], dur:'숙박', mapq:'스탠포드호텔제주',
    rating:4.4, reviews:79, sub:{visitor:82,buzz:70,value:70,access:75,fresh:85}, conf:'중간',
    note:'전 객실 바다 조망. 조식 15,000원(사전예약 할인). 엘리베이터 없는 저층 동 있음.'},
   {id:'shilla', type:'stay', kind:'리조트', icon:'🏨', name:'제주신라호텔', area:'중문', addr:'제주특별자치도 서귀포시 중문관광로72번길 75',
    hours:'체크인 15:00 / 체크아웃 11:00', closed:'-', fee:null, feeNote:'가격 미확인 (예약 1588-1142)',
    tel:'064-735-5114', src:'신라호텔 공식', url:'https://www.shillahotels.com/ko/theshilla/jeju/introduction/about.do', checked:CHECKED,
-   tags:['5성','중문','리조트','수영장'], dur:'숙박', mapq:'제주신라호텔',
+   lat:33.247163, lon:126.407955, tags:['5성','중문','리조트','수영장'], dur:'숙박', mapq:'제주신라호텔',
    sub:{visitor:85,buzz:80,value:45,access:70,fresh:90}, conf:'중간',
    note:'중문관광단지. 600번 리무진 신라호텔입구 정류장 이용.'},
   {id:'lotte', type:'stay', kind:'리조트', icon:'🏨', name:'롯데호텔 제주', area:'중문', addr:'제주특별자치도 서귀포시 중문관광로72번길 35',
    hours:'체크인 15:00 / 체크아웃 11:00', closed:'-', fee:202821, feeNote:'KAYAK 노출 최저 202,821원부터 (조회 시점·날짜 변동)',
    tel:'1577-0360', src:'KAYAK / 롯데호텔', url:'https://www.kayak.co.kr/%EC%84%9C%EA%B7%80%ED%8F%AC-%ED%98%B8%ED%85%94-%EB%A1%AF%EB%8D%B0-%ED%98%B8%ED%85%94-%EC%A0%9C%EC%A3%BC.95803.ksp', checked:CHECKED,
-   tags:['5성','중문','리조트','수영장'], dur:'숙박', mapq:'롯데호텔 제주',
+   lat:33.24827, lon:126.410413, tags:['5성','중문','리조트','수영장'], dur:'숙박', mapq:'롯데호텔 제주',
    sub:{visitor:85,buzz:80,value:45,access:70,fresh:85}, conf:'중간',
    note:'사계절 야외 온수풀(해온) 투숙객 무료. 600번 리무진 켄싱턴리조트 중문점입구(롯데호텔입구) 하차.'},
   {id:'suwaki', type:'stay', kind:'펜션', icon:'🏊', name:'수와키 풀빌라 (성산)', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 수산리 2364-1',
    hours:'입실 15:30 / 퇴실 10:30', closed:'-', fee:263200, feeNote:'여기어때 노출 263,200원 (날짜 미지정, 확인 필요)',
    tel:'-', src:'여기어때', url:'https://www.yeogi.com/domestic-accommodations/72486', checked:CHECKED,
-   tags:['독채','온수풀','성산','프라이빗'], dur:'숙박', mapq:'수와키 풀빌라',
+   lat:33.444501, lon:126.865693, tags:['독채','온수풀','성산','프라이빗'], dur:'숙박', mapq:'수와키 풀빌라',
    rating:9.7, reviews:12, sub:{visitor:90,buzz:55,value:55,access:55,fresh:90}, conf:'중간',
    note:'10점 만점 9.7·12개 평가. 24시간 온수풀 무료, 바베큐 30,000원.'},
   {id:'cju', type:'airport', icon:'✈️', name:'제주국제공항', area:'제주시', addr:'제주특별자치도 제주시 공항로 2',
    hours:'24시간', closed:'-', fee:null, feeNote:'', tel:'1661-2626',
    src:'한국공항공사', url:'https://www.airport.co.kr/jeju/', checked:CHECKED,
-   tags:['공항','교통'], dur:'-', mapq:'제주국제공항',
+   lat:33.507781, lon:126.493133, tags:['공항','교통'], dur:'-', mapq:'제주국제공항',
    sub:{visitor:80,buzz:80,value:90,access:90,fresh:95}, conf:'높음',
    note:'렌터카 셔틀은 렌터카하우스로 이동. 600번 리무진 GATE 5, 급행 101·111 GATE 1.'}
 ];
@@ -1245,6 +1272,9 @@ function handleAction(name, el){
   if(name==='resetRange'){ render(); return; }
   if(name==='toggleCheck'){{ const k=prepKey(id); const v=!LS.get(k,false); LS.set(k,v); render(); return; }}
   if(name==='geo'){ geoNearby(); return; }
+  if(name==='openOptimize'){ openOptimize(); return; }
+  if(name==='applyOpt'){ applyOptimize(); return; }
+  if(name==='undoOptimize'){ undoOptimize(); return; }
   if(name==='saveMemo'){ LS.set('mta:memo:'+(curTripId()||'none'), val('tripMemo')); toast('메모를 저장했어요'); return; }
   if(name==='recordPrice'){ recordPrice(); return; }
   if(name==='saveSettings'){ saveSettings(); return; }
@@ -1558,7 +1588,7 @@ function candCard(c, f){
     ${c.verified?`<div style="text-align:right"><div class="tiny muted" style="white-space:nowrap">왕복 1인</div><b class="price">${won(c.flight*2)}</b></div>`:`<span class="pill gray">미확인</span>`}</div>
     ${whyLine(c)}${whyDetails(c)}
     <div class="row" style="margin-top:9px;gap:6px;flex-wrap:wrap">
-      <a class="btn ghost sm" href="https://flight.naver.com/flights/${f.scope==='국내'?'domestic':'international'}/${f.fromCode||'GMP'}-${c.link}-${f.start.replace(/-/g,'')}-${f.end.replace(/-/g,'')}?adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">항공 검색</a>
+      <a class="btn ghost sm" href="https://flight.naver.com/flights/${f.scope==='국내'?'domestic':'international'}/${f.fromCode||'GMP'}-${c.link}-${f.start.replace(/-/g,'')}/${c.link}-${f.fromCode||'GMP'}-${f.end.replace(/-/g,'')}?adult=${f.adults||2}&child=0&infant=0&fareType=Y" target="_blank" rel="noopener noreferrer">항공 검색</a>
       <a class="btn ghost sm" href="https://www.yeogi.com/domestic-accommodations?keyword=${q}&checkIn=${f.start}&checkOut=${f.end}&adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">숙소 검색</a>
       ${c.verified?`<button class="btn sm" data-go="flights">확인된 항공권</button>`:''}
     </div>
@@ -1665,14 +1695,18 @@ function viewResultLegacy(){
 }
 function linkRow(l){ return `<a class="mini linkcard" href="${l.url}" target="_blank" rel="noopener noreferrer"><div class="th">${l.icon}</div><div class="tt"><b>${esc(l.name)}</b><span>${esc(l.note)}</span></div>${svgArrow()}</a>`; }
 function buildLinks(f){
-  const a=f.adults, c=f.children, r=f.rooms, nights=Math.max(0,D.diff(f.start,f.end));
+  const a=f.adults, c=f.children||0, r=f.rooms||1, nights=Math.max(0,D.diff(f.start,f.end));
   const d1=f.start.replace(/-/g,''), d2=f.end.replace(/-/g,'');
   const y1=d1.slice(2), y2=d2.slice(2);
   const from=f.fromCode||airportCode(f.from)||'GMP', to=f.destCode||airportCode(f.dest)||'';
   const q=x=>encodeURIComponent(x);
   const domestic = f.scope==='국내';
+  /* V3.0-S3: 네이버 항공권은 지점을 '/'로 나눠 두 구간을 주는 형식이어야 왕복으로 열린다.
+     (실측 2026-12-08: GMP-CJU-20261230-20270105 는 편도로 열림,
+      GMP-CJU-20261230/CJU-GMP-20270105 는 왕복·두 날짜·인원 모두 반영) */
+  const nvRound = to ? `https://flight.naver.com/flights/${domestic?'domestic':'international'}/${from}-${to}-${d1}/${to}-${from}-${d2}?adult=${a}&child=${c}&infant=0&fareType=Y` : null;
   const flightLinks = to ? [
-    {k:'flight',icon:'🟢',name:'네이버 항공권',note:(domestic?'국내선':'국제선')+' · 날짜/인원 반영',url:`https://flight.naver.com/flights/${domestic?'domestic':'international'}/${from}-${to}-${d1}-${d2}?adult=${a}&child=${c}&infant=0&fareType=Y`},
+    {k:'flight',icon:'🟢',name:'네이버 항공권',note:(domestic?'국내선':'국제선')+' 왕복 · 가는/오는 날짜·인원 반영',url:nvRound},
     {k:'flight',icon:'🌐',name:'스카이스캐너',note:'왕복 · 인원 반영 (가격은 사이트에서)',url:`https://www.skyscanner.co.kr/transport/flights/${from.toLowerCase()}/${to.toLowerCase()}/${y1}/${y2}/?adults=${a}&rooms=${r}&currency=KRW&locale=ko-KR`},
     {k:'flight',icon:'🔵',name:'구글 플라이트',note:'날짜·인원 질의 반영',url:`https://www.google.com/travel/flights?q=${q(`Flights to ${f.dest} from ${f.from} on ${f.start} through ${f.end} for ${a} adults`)}&curr=KRW&hl=ko`}
   ] : [
@@ -1682,16 +1716,24 @@ function buildLinks(f){
   return [
     ...flightLinks,
     {k:'flight',icon:'✈️',name:'대한항공 · 아시아나 · LCC',note:'항공사 공식 홈페이지',url:'https://www.koreanair.com/ko/ko.html'},
-    {k:'stay',icon:'🟣',name:'야놀자',note:`${f.dest} · 체크인/아웃 반영`,url:`https://www.yanolja.com/search/${q(f.dest)}?checkIn=${f.start}&checkOut=${f.end}&adult=${a}`},
-    {k:'stay',icon:'🟠',name:'여기어때',note:`${f.dest} · 날짜/인원 반영`,url:`https://www.yeogi.com/domestic-accommodations?keyword=${q(f.dest)}&checkIn=${f.start}&checkOut=${f.end}&adult=${a}`},
-    {k:'stay',icon:'🔴',name:'아고다',note:`${nights}박 · 인원 반영`,url:`https://www.agoda.com/ko-kr/search?textToSearch=${q(f.dest)}&checkIn=${f.start}&los=${nights}&adults=${a}&rooms=${r}`},
+    /* V3.0-S3: 야놀자(지금의 NOL)는 checkInDate/checkOutDate 형식만 반영된다. (실측 12.30~01.05 6박 적용) */
+    {k:'stay',icon:'🟣',name:'야놀자(NOL)',note:`${f.dest} · ${nights}박 · 성인 ${a}명 반영`,url:`https://nol.yanolja.com/discovery/list/search/PRODUCT_CATEGORY_KOREA_ACCOMMODATION?q=${q(f.dest)}&checkInDate=${f.start}&checkOutDate=${f.end}&adult=${a}`},
+    {k:'stay',icon:'🟠',name:'여기어때',note:`${f.dest} · 체크인/아웃·인원 반영`,url:`https://www.yeogi.com/domestic-accommodations?keyword=${q(f.dest)}&checkIn=${f.start}&checkOut=${f.end}&adult=${a}`},
+    {k:'stay',icon:'🔴',name:'아고다',note:agodaNote(f.dest),url:agodaUrl(f.dest)},
     {k:'stay',icon:'🔵',name:'부킹닷컴',note:'날짜·객실 수 반영',url:`https://www.booking.com/searchresults.ko.html?ss=${q(f.dest)}&checkin=${f.start}&checkout=${f.end}&group_adults=${a}&no_rooms=${r}`},
     {k:'stay',icon:'🟢',name:'네이버 여행·숙소',note:'네이버 검색 결과',url:`https://search.naver.com/search.naver?where=nexearch&query=${q(f.dest+' 숙소 '+f.start)}`},
     {k:'local',icon:'🍽️',name:'네이버 지도 맛집',note:`${f.dest} 맛집 검색`,url:`https://map.naver.com/p/search/${q(f.dest+' 맛집')}`},
-    {k:'local',icon:'📍',name:'구글 지도 관광지',note:`${f.dest} 관광지`,url:`https://www.google.com/maps/search/?api=1&query=${q(f.dest+' 관광지')}`},
-    {k:'local',icon:'📝',name:'네이버 블로그 후기',note:'최신 후기 교차 확인',url:`https://search.naver.com/search.naver?where=blog&query=${q(f.dest+' 여행 후기 '+D.today())}`}
+    {k:'local',icon:'📍',name:'카카오맵',note:`${f.dest} 맛집·관광지`,url:`https://map.kakao.com/link/search/${q(f.dest+' 맛집')}`},
+    {k:'local',icon:'🗺️',name:'구글 지도 관광지',note:`${f.dest} 관광지`,url:`https://www.google.com/maps/search/?api=1&query=${q(f.dest+' 관광지')}`},
+    {k:'local',icon:'📝',name:'네이버 블로그 후기',note:`${f.dest} 최신 후기 교차 확인`,url:`https://search.naver.com/search.naver?where=blog&query=${q(f.dest+' 여행 후기')}`}
   ];
 }
+/* 아고다: 웹 URL로 목적지+날짜를 함께 넘기는 형식이 없어(실측 4종 모두 조건 유실)
+   도시 페이지로 목적지만 정확히 연결하고, 날짜는 아고다 화면에서 고르도록 안내한다. */
+const AGODA_CITY={'제주':'jeju-kr','서울':'seoul-kr','부산':'busan-kr','강릉':'gangneung-si-kr','속초':'sokcho-si-kr','인천':'incheon-kr','다낭':'da-nang-vn','도쿄':'tokyo-jp','오사카':'osaka-jp','방콕':'bangkok-th','후쿠오카':'fukuoka-jp','세부':'cebu-ph','하노이':'hanoi-vn','타이베이':'taipei-tw'};
+function agodaSlug(dest){ const k=String(dest||'').replace(/\s/g,''); for(const key in AGODA_CITY){ if(k.includes(key)) return AGODA_CITY[key]; } return null; }
+function agodaUrl(dest){ const s=agodaSlug(dest); return s?`https://www.agoda.com/ko-kr/city/${s}.html`:'https://www.agoda.com/ko-kr/'; }
+function agodaNote(dest){ return agodaSlug(dest)?`${dest} 도시 페이지 · 날짜는 아고다에서 선택`:'아고다에서 목적지·날짜 직접 입력'; }
 function runSearchLegacy(){
   const f = defaultForm(); if(f.dest) { LS.set('mta:lastSearch', {...f, at:Date.now()}); }
   go(f.undecided?'recommend':'result');
@@ -1736,7 +1778,7 @@ function viewRecommend(){
       <div class="tiny muted" style="margin-top:8px">${esc(c.note)}</div>
       ${whyLine(c)}${whyDetails(c)}
       <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap">
-        <a class="btn ghost sm" href="https://flight.naver.com/flights/${f.scope==='국내'?'domestic':'international'}/${f.fromCode||'GMP'}-${c.link}-${f.start.replace(/-/g,'')}-${f.end.replace(/-/g,'')}?adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">항공 검색</a>
+        <a class="btn ghost sm" href="https://flight.naver.com/flights/${f.scope==='국내'?'domestic':'international'}/${f.fromCode||'GMP'}-${c.link}-${f.start.replace(/-/g,'')}/${c.link}-${f.fromCode||'GMP'}-${f.end.replace(/-/g,'')}?adult=${f.adults||2}&child=0&infant=0&fareType=Y" target="_blank" rel="noopener noreferrer">항공 검색</a>
         <a class="btn ghost sm" href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent(c.city)}&checkIn=${f.start}&checkOut=${f.end}&adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">숙소 검색</a>
         ${c.verified?`<button class="btn sm" data-go="flights">확인된 항공권</button>`:''}
       </div>
@@ -1780,10 +1822,10 @@ function viewFlights(){
     <div class="tiny muted" style="margin-top:8px">막대는 수집 최저가 기준. 12/31·1/1은 연말 성수기로 가격이 크게 오릅니다. 날짜를 바꾸면 <a href="#" data-go="search">통합검색</a>에서 다시 조회하세요.</div>
   </div>
   <div class="sec"><div class="sec-h"><h2>실질 최저가 비교</h2></div>
-    <div class="tablewrap"><table><thead><tr><th>구분</th><th>항공사</th><th>편명</th><th>출발→도착</th><th>소요</th><th>편도(1인)</th><th>비고</th></tr></thead><tbody>
-    ${[...FLIGHTS_OUT.map(f=>['가는 편',f]),...FLIGHTS_IN.map(f=>['오는 편',f])].map(([k,f])=>`<tr><td>${k}</td><td>${f.airline}</td><td>${f.no}</td><td>${f.dep}→${f.arr}</td><td>${f.dur}</td><td><b>${won(f.price)}</b></td><td>${f.tag||'-'}</td></tr>`).join('')}
+    <div class="tablewrap rt"><table class="rt"><thead><tr><th>구분</th><th>항공사</th><th>편명</th><th>출발→도착</th><th>소요</th><th>편도(1인)</th><th>비고</th></tr></thead><tbody>
+    ${[...FLIGHTS_OUT.map(f=>['가는 편',f]),...FLIGHTS_IN.map(f=>['오는 편',f])].map(([k,f])=>`<tr><td data-l="구분">${k}</td><td data-l="항공사">${f.airline}</td><td data-l="편명">${f.no}</td><td data-l="출발→도착">${f.dep}→${f.arr}</td><td data-l="소요">${f.dur}</td><td data-l="편도(1인)"><b>${won(f.price)}</b></td><td data-l="비고">${f.tag||'-'}</td></tr>`).join('')}
     </tbody></table></div>
-    <div class="tablehint">표를 좌우로 넘겨 보세요</div>
+    <div class="tablehint rt">표를 좌우로 넘겨 보세요</div>
     <div class="tiny muted" style="margin-top:8px">2인 왕복 합계(선택 기준): ${won(COST.flights.krw)} — 이 값은 <b>참고 모델</b>이며 예상 총비용에는 일정에 넣은 항목만 반영됩니다.</div>
   </div>
   <div class="sec card pad"><div class="sec-h"><h2 style="font-size:15px">더 넓게 검색</h2></div><div class="linkgrid">${links.map(linkRow).join('')}</div></div>`;
@@ -1885,10 +1927,10 @@ function viewStays(){
     <span class="chip ${stayF.sort==='추천'?'on':''}" data-ssort="추천">AI 추천순</span><span class="chip ${stayF.sort==='가격'?'on':''}" data-ssort="가격">가격순</span></div>`:''}
   ${list.length?`<div class="wide3">${list.map(stayCard).join('')}</div>`:`<div class="card pad empty">${demo?'이 유형에서 실제로 확인된 업소가 아직 없어요.':'이 여행에서 확인된 숙소 데이터가 없어요.'}<br><span class="tiny">미확인 업소를 추천처럼 보여주지 않습니다. 아래 검색 링크에서 직접 확인하세요.</span><div class="chips" style="justify-content:center;margin-top:12px"><a class="pill blue" target="_blank" rel="noopener" href="https://www.yanolja.com/search/${encodeURIComponent(t.dest+' '+stayF.type)}?checkIn=${t.start}&checkOut=${t.end}&adult=${t.adults}">야놀자에서 ${stayF.type} 검색</a><a class="pill blue" target="_blank" rel="noopener" href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent(t.dest+' '+stayF.type)}&checkIn=${t.start}&checkOut=${t.end}&adult=${t.adults}">여기어때에서 검색</a></div></div>`}
   ${list.length?`<div class="sec"><div class="sec-h"><h2>같은 숙소, 판매처별 가격</h2><span class="tiny muted">조건이 다른 상품은 분리 표기</span></div>
-    <div class="tablewrap"><table><thead><tr><th>숙소</th><th>기준</th><th>1박 가격</th><th>가격 기준일</th><th>확인 상태</th><th>예약</th></tr></thead><tbody>
-    ${list.map(p=>{const c=p.meta.condition; return `<tr><td>${esc(p.name)}</td><td>${esc(c&&c.note?c.note:'날짜 미지정')}</td><td><b>${p.fee?won(p.fee):'미확인'}</b></td><td>${p.meta.checkedAt} 조회</td><td>${p.fee?'<span class="pill amber">날짜 재확인</span>':'<span class="pill gray">미확인</span>'}</td><td><a href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent(p.name)}&checkIn=${t.start}&checkOut=${t.end}&adult=${t.adults}" target="_blank" rel="noopener">검색</a></td></tr>`;}).join('')}
+    <div class="tablewrap rt"><table class="rt"><thead><tr><th>숙소</th><th>기준</th><th>1박 가격</th><th>가격 기준일</th><th>확인 상태</th><th>예약</th></tr></thead><tbody>
+    ${list.map(p=>{const c=p.meta.condition; return `<tr><td data-l="숙소">${esc(p.name)}</td><td data-l="기준">${esc(c&&c.note?c.note:'날짜 미지정')}</td><td data-l="1박 가격"><b>${p.fee?won(p.fee):'미확인'}</b></td><td data-l="가격 기준일">${p.meta.checkedAt} 조회</td><td data-l="확인 상태">${p.fee?'<span class="pill amber">날짜 재확인</span>':'<span class="pill gray">미확인</span>'}</td><td data-l="예약"><a href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent(p.name)}&checkIn=${t.start}&checkOut=${t.end}&adult=${t.adults}" target="_blank" rel="noopener">검색</a></td></tr>`;}).join('')}
     </tbody></table></div>
-    <div class="tablehint">표를 좌우로 넘겨 보세요</div>
+    <div class="tablehint rt">표를 좌우로 넘겨 보세요</div>
     <div class="tiny muted" style="margin-top:8px">표시 가격은 제주닷컴·여기어때·KAYAK에 노출된 값으로, <b>기준일이 다르거나 날짜 미지정</b>입니다. ${t.start}~${t.end} 실제 요금은 예약 화면에서 확인해야 합니다.</div>
   </div>`:''}
   <div class="sec"><div class="sec-h"><h2>숙소 검색 링크</h2><span class="tiny muted">${D.label(t.start)}~${D.label(t.end)} · ${t.adults}명</span></div><div class="linkgrid">${links.filter(l=>l.k==='stay').map(linkRow).join('')}</div></div>`;
@@ -2210,19 +2252,371 @@ function saveExpense(){
   closeSheet(); toast('지출을 기록했어요'); render();
 }
 /* =====================================================================
-   MAP
+   MAP · ROUTE  (V3.0-S3)
+   - PWA: Leaflet + OpenStreetMap 타일, OSRM 도로 경로 직접 호출
+   - 미니앱/오프라인: OSRM 폴리라인 SVG 지도 + 1핀 embed/googlemap
+   - 실패 시: 하버사인 직선 거리(추정)로 명시
    ===================================================================== */
 const AREA_POS = {제주시:[33.4996,126.5312],애월:[33.463,126.33],성산:[33.462,126.936],구좌:[33.53,126.85],안덕:[33.30,126.29],중문:[33.25,126.41],서귀포:[33.254,126.56]};
 const DAY_COLORS=['#2563EB','#10B981','#F59E0B','#8B5CF6','#EF4444','#06B6D4','#EC4899'];
-function xy(lat,lon){ return [Math.round((lon-126.10)/(127.00-126.10)*340+10), Math.round((33.60-lat)/(33.60-33.15)*160+20)]; }
+const OSRM_HOST='https://router.project-osrm.org/route/v1/driving/';
+/* 배포 시 미리 계산해 둔 실제 도로 경로(미니앱·오프라인용). key = 경유지 poiId 순서 */
+const ROUTE_SEED_RAW = {"ollae>jusang>jeonmang>camellia>bomnal":{"km":191.6,"min":222,"legs":[{"km":39.0,"min":45},{"km":61.0,"min":69},{"km":63.7,"min":75},{"km":27.7,"min":33}],"geom":[[33.4915,126.4974],[33.4893,126.4849],[33.4833,126.4754],[33.4751,126.4655],[33.4642,126.4556],[33.4586,126.4449],[33.4366,126.4239],[33.4195,126.4059],[33.4005,126.3794],[33.3683,126.3682],[33.3452,126.3574],[33.3104,126.3451],[33.2979,126.3477],[33.28,126.3575],[33.2696,126.3672],[33.2647,126.3742],[33.2643,126.3858],[33.2632,126.3963],[33.2592,126.403],[33.2544,126.4138],[33.2465,126.4171],[33.2429,126.4249],[33.2394,126.4266],[33.2467,126.4296],[33.2522,126.4424],[33.2534,126.4557],[33.2527,126.4702],[33.2505,126.4796],[33.2501,126.4997],[33.247,126.5233],[33.2497,126.5347],[33.2552,126.5419],[33.252,126.5525],[33.2539,126.5644],[33.2548,126.5772],[33.2582,126.588],[33.2598,126.5966],[33.2606,126.6085],[33.261,126.6195],[33.2634,126.6275],[33.2652,126.6397],[33.2739,126.6501],[33.2778,126.6643],[33.2802,126.6898],[33.2835,126.7203],[33.2888,126.7429],[33.2937,126.7583],[33.3058,126.7738],[33.3072,126.786],[33.3074,126.808],[33.3267,126.8215],[33.3333,126.8316],[33.3434,126.8477],[33.3579,126.8635],[33.3672,126.8675],[33.3795,126.8757],[33.3858,126.881],[33.3904,126.8888],[33.4005,126.8952],[33.4132,126.8999],[33.4233,126.9056],[33.4352,126.9097],[33.444,126.9128],[33.4474,126.9152],[33.4517,126.9235],[33.4588,126.9294],[33.4595,126.9299],[33.4541,126.9249],[33.4482,126.9185],[33.4477,126.9149],[33.4456,126.902],[33.4427,126.8862],[33.441,126.8807],[33.4382,126.8721],[33.4279,126.8547],[33.4213,126.8447],[33.4126,126.8324],[33.4064,126.8189],[33.3947,126.801],[33.3888,126.796],[33.3815,126.7921],[33.3779,126.7882],[33.371,126.7631],[33.3662,126.7589],[33.3605,126.7417],[33.3561,126.735],[33.3504,126.727],[33.3455,126.7222],[33.3425,126.7168],[33.3442,126.7071],[33.3363,126.6932],[33.3306,126.6744],[33.3245,126.6576],[33.3194,126.639],[33.316,126.6303],[33.3172,126.6077],[33.3167,126.5974],[33.313,126.5896],[33.3087,126.5877],[33.3054,126.5868],[33.3031,126.5775],[33.299,126.5728],[33.2962,126.5668],[33.2935,126.5631],[33.2919,126.5564],[33.2899,126.5402],[33.2906,126.5293],[33.2914,126.5137],[33.2916,126.4994],[33.2898,126.4864],[33.2926,126.4796],[33.2906,126.469],[33.2907,126.4603],[33.2935,126.445],[33.2945,126.4124],[33.2968,126.4069],[33.3133,126.392],[33.3094,126.3864],[33.3075,126.3787],[33.2952,126.3697],[33.2898,126.37],[33.2875,126.3667],[33.2782,126.3612],[33.2841,126.3541],[33.3004,126.346],[33.3098,126.3408],[33.3103,126.3407],[33.319,126.3341],[33.3332,126.329],[33.345,126.3164],[33.3483,126.3104],[33.3503,126.3034],[33.3533,126.2989],[33.3567,126.2976],[33.3581,126.2943],[33.3634,126.2914],[33.3702,126.2837],[33.3704,126.2838],[33.3812,126.2846],[33.3939,126.2801],[33.4057,126.2907],[33.4063,126.2919],[33.4112,126.2961],[33.419,126.2968],[33.428,126.2982],[33.4361,126.2971],[33.4436,126.2958],[33.4469,126.3061],[33.4574,126.31],[33.4622,126.3105]]},"udo>heestay>seongsanpo":{"km":21.1,"min":58,"legs":[{"km":13.5,"min":48},{"km":7.7,"min":11}],"geom":[[33.5057,126.9555],[33.5054,126.9545],[33.5037,126.9539],[33.5008,126.954],[33.4984,126.9537],[33.4975,126.9536],[33.4963,126.9533],[33.4949,126.9529],[33.4935,126.9516],[33.4932,126.9514],[33.493,126.9512],[33.4928,126.9512],[33.4927,126.9513],[33.4926,126.9513],[33.492,126.9497],[33.4846,126.9401],[33.4735,126.9334],[33.4714,126.9309],[33.4698,126.9297],[33.4692,126.9292],[33.4687,126.9288],[33.4687,126.9287],[33.4686,126.9287],[33.4674,126.929],[33.4669,126.9294],[33.4661,126.931],[33.4657,126.9316],[33.4654,126.9319],[33.465,126.9321],[33.4645,126.9321],[33.4639,126.9319],[33.4634,126.9316],[33.4622,126.9304],[33.4611,126.9292],[33.4605,126.9289],[33.4592,126.929],[33.4585,126.929],[33.4576,126.9284],[33.4566,126.9275],[33.4557,126.9266],[33.4546,126.9255],[33.4535,126.9244],[33.4528,126.924],[33.4517,126.9235],[33.4512,126.923],[33.4506,126.9215],[33.4501,126.9208],[33.4492,126.9196],[33.4482,126.9185],[33.4477,126.9162],[33.4476,126.9153],[33.4477,126.9151],[33.4477,126.9151],[33.4477,126.915],[33.4477,126.915],[33.4477,126.915],[33.4476,126.9149],[33.4476,126.9149],[33.4475,126.9145],[33.4472,126.9125],[33.4464,126.9126],[33.4456,126.9127],[33.4444,126.9128],[33.4438,126.9127],[33.4434,126.9125],[33.4427,126.9121],[33.4411,126.9111],[33.4405,126.9108],[33.4398,126.9105],[33.4392,126.9104],[33.4369,126.9099],[33.4349,126.9096],[33.4342,126.9094],[33.4326,126.9089],[33.4303,126.9082],[33.4281,126.9075],[33.4254,126.9065],[33.4246,126.9062],[33.4229,126.9053],[33.4201,126.9039],[33.4185,126.9032],[33.4177,126.9027],[33.4162,126.9016],[33.4156,126.9011],[33.414,126.9002],[33.4132,126.8998],[33.4115,126.899],[33.4104,126.8986],[33.4096,126.8978],[33.4096,126.8973],[33.41,126.897],[33.4102,126.8969],[33.4104,126.8968],[33.4106,126.8972],[33.4111,126.8977],[33.4111,126.8977],[33.4106,126.8971],[33.4104,126.8968],[33.4101,126.897],[33.4099,126.8971],[33.4096,126.8973],[33.4096,126.8981],[33.4104,126.8986],[33.4115,126.8992],[33.4132,126.8999],[33.4142,126.9004],[33.4156,126.9012],[33.4164,126.9018],[33.4177,126.9028],[33.4183,126.9032],[33.4193,126.9037],[33.4223,126.9051],[33.4243,126.9061],[33.4252,126.9065],[33.4271,126.9072],[33.4291,126.9079],[33.4302,126.9082],[33.4322,126.9089],[33.4344,126.9095],[33.4352,126.9097],[33.4381,126.9103],[33.4394,126.9105],[33.4402,126.9107],[33.4407,126.911],[33.4415,126.9114],[33.4429,126.9123],[33.4435,126.9127],[33.4442,126.9129],[33.4456,126.9128],[33.4466,126.9127],[33.4481,126.9125],[33.4502,126.9121],[33.4506,126.9121],[33.4516,126.9119],[33.4527,126.9118],[33.4545,126.9115],[33.456,126.9113],[33.4575,126.9111],[33.4597,126.9108],[33.4614,126.9105],[33.4622,126.9104],[33.4627,126.9102],[33.4633,126.9099],[33.4646,126.909],[33.4655,126.9091],[33.4671,126.9133]]},"cju>ollae>heestay>seopjikoji>greunbada":{"km":60.9,"min":79,"legs":[{"km":2.7,"min":6},{"km":44.7,"min":51},{"km":6.7,"min":11},{"km":6.8,"min":10}],"geom":[[33.5067,126.4933],[33.5052,126.4917],[33.5035,126.4913],[33.5027,126.4919],[33.5038,126.4947],[33.5034,126.4964],[33.4965,126.4968],[33.4918,126.4967],[33.4935,126.4988],[33.4931,126.5063],[33.4925,126.5154],[33.4922,126.5247],[33.4923,126.5295],[33.494,126.5325],[33.4962,126.5358],[33.4998,126.542],[33.5027,126.5474],[33.5073,126.556],[33.5049,126.5617],[33.5031,126.5658],[33.5017,126.5687],[33.501,126.5702],[33.4988,126.5766],[33.4972,126.5806],[33.4947,126.5857],[33.4922,126.5911],[33.4904,126.5949],[33.4887,126.5976],[33.4868,126.6007],[33.4861,126.6025],[33.4854,126.6051],[33.4842,126.6097],[33.4841,126.6115],[33.4847,126.6154],[33.4846,126.6175],[33.4833,126.6219],[33.4827,126.6232],[33.4804,126.6252],[33.4785,126.6271],[33.4772,126.6305],[33.4752,126.6373],[33.4742,126.6393],[33.4716,126.6432],[33.471,126.645],[33.4704,126.6489],[33.4697,126.6552],[33.4697,126.6597],[33.4699,126.6632],[33.47,126.667],[33.4698,126.67],[33.4688,126.6781],[33.4682,126.6824],[33.4674,126.6888],[33.4666,126.6909],[33.4651,126.693],[33.4638,126.6949],[33.4608,126.6986],[33.4594,126.7005],[33.4575,126.703],[33.4552,126.7062],[33.4534,126.7083],[33.4518,126.7099],[33.4504,126.7119],[33.4498,126.7136],[33.4489,126.7177],[33.4481,126.7192],[33.4466,126.721],[33.4437,126.7242],[33.4426,126.7261],[33.4416,126.7281],[33.4397,126.7305],[33.4376,126.7329],[33.4362,126.7352],[33.4363,126.7371],[33.4376,126.7408],[33.4409,126.7489],[33.4426,126.7527],[33.4451,126.757],[33.4476,126.7634],[33.447,126.7683],[33.4438,126.7755],[33.4425,126.7832],[33.442,126.7922],[33.4393,126.8],[33.4385,126.8082],[33.4341,126.8165],[33.4331,126.8246],[33.4338,126.8284],[33.4367,126.8383],[33.4375,126.8405],[33.438,126.8446],[33.4379,126.8489],[33.4375,126.8513],[33.438,126.8537],[33.4385,126.8575],[33.4385,126.8609],[33.4387,126.8619],[33.4396,126.865],[33.4393,126.8687],[33.4388,126.8722],[33.4385,126.8731],[33.4389,126.8743],[33.4394,126.8776],[33.4413,126.8812],[33.4417,126.8827],[33.4381,126.8822],[33.4364,126.8813],[33.4346,126.8804],[33.4324,126.8805],[33.4313,126.8797],[33.4291,126.8772],[33.425,126.8848],[33.4181,126.8899],[33.4137,126.8929],[33.413,126.8954],[33.4115,126.8964],[33.4109,126.8967],[33.4107,126.8975],[33.4106,126.8972],[33.4101,126.897],[33.4096,126.8974],[33.4108,126.8988],[33.414,126.9003],[33.4164,126.9018],[33.4185,126.9033],[33.4233,126.9056],[33.4266,126.9071],[33.4302,126.9082],[33.4347,126.9096],[33.4356,126.9141],[33.4358,126.9166],[33.4366,126.9212],[33.4363,126.9226],[33.4344,126.9246],[33.4334,126.9245],[33.4313,126.9257],[33.4296,126.9261],[33.4282,126.9247],[33.4282,126.9236],[33.4273,126.9236],[33.4252,126.9263],[33.4242,126.9287],[33.4234,126.9304],[33.4239,126.929],[33.4246,126.927],[33.4266,126.9248],[33.4278,126.9234],[33.4283,126.9242],[33.4286,126.9255],[33.4302,126.9261],[33.4322,126.9249],[33.4338,126.9247],[33.4363,126.9229],[33.4365,126.9225],[33.439,126.9208],[33.4419,126.9192],[33.4466,126.9184],[33.4494,126.92],[33.4508,126.9219],[33.4525,126.9239],[33.4546,126.9255],[33.4569,126.9277],[33.4588,126.9291],[33.461,126.9291],[33.4634,126.9316],[33.4646,126.9321],[33.4656,126.9317],[33.4668,126.9296],[33.4685,126.9288],[33.4691,126.9291]]},"udo>seongsanpo>heestay":{"km":14.0,"min":48,"legs":[{"km":6.5,"min":39},{"km":7.5,"min":9}],"geom":[[33.5057,126.9555],[33.506,126.955],[33.5054,126.9545],[33.505,126.9539],[33.5037,126.9539],[33.5023,126.9539],[33.5008,126.954],[33.4992,126.9537],[33.4984,126.9537],[33.4981,126.9537],[33.4975,126.9536],[33.4972,126.9535],[33.4963,126.9533],[33.4953,126.953],[33.4949,126.9529],[33.4941,126.9521],[33.4935,126.9516],[33.4934,126.9515],[33.4932,126.9514],[33.4931,126.9513],[33.493,126.9512],[33.4929,126.9512],[33.4928,126.9512],[33.4928,126.9513],[33.4927,126.9513],[33.4926,126.9513],[33.4926,126.9513],[33.4925,126.9512],[33.492,126.9497],[33.4912,126.9485],[33.4846,126.9401],[33.4765,126.9349],[33.4735,126.9334],[33.4727,126.9322],[33.4714,126.9309],[33.4711,126.9306],[33.4698,126.9297],[33.4695,126.9295],[33.4692,126.9292],[33.4688,126.9289],[33.4687,126.9288],[33.4687,126.9288],[33.4687,126.9287],[33.4686,126.9287],[33.4687,126.9282],[33.4688,126.928],[33.4688,126.9244],[33.4688,126.9242],[33.4688,126.9237],[33.4688,126.9233],[33.4688,126.9227],[33.4688,126.9223],[33.4688,126.9211],[33.4688,126.9189],[33.4688,126.9178],[33.4688,126.9176],[33.4687,126.9172],[33.468,126.9155],[33.4669,126.9129],[33.4655,126.9092],[33.4654,126.909],[33.4652,126.9085],[33.4644,126.9091],[33.4636,126.9096],[33.4631,126.9099],[33.4628,126.91],[33.4626,126.9102],[33.4625,126.9102],[33.4622,126.9103],[33.4615,126.9104],[33.4611,126.9105],[33.4601,126.9106],[33.4592,126.9107],[33.4584,126.9109],[33.4575,126.911],[33.4564,126.9112],[33.4559,126.9112],[33.455,126.9114],[33.4545,126.9114],[33.4537,126.9115],[33.4527,126.9117],[33.4524,126.9117],[33.4516,126.9118],[33.451,126.9119],[33.4505,126.912],[33.4503,126.912],[33.4501,126.912],[33.4486,126.9123],[33.4484,126.9123],[33.4481,126.9124],[33.4472,126.9125],[33.4469,126.9125],[33.4464,126.9126],[33.446,126.9127],[33.4456,126.9127],[33.4448,126.9127],[33.4444,126.9128],[33.4441,126.9127],[33.4438,126.9127],[33.4436,126.9126],[33.4434,126.9125],[33.4431,126.9124],[33.4427,126.9121],[33.4417,126.9115],[33.4411,126.9111],[33.4408,126.9109],[33.4405,126.9108],[33.4402,126.9106],[33.4398,126.9105],[33.4395,126.9104],[33.4392,126.9104],[33.4381,126.9102],[33.4369,126.9099],[33.4361,126.9098],[33.4349,126.9096],[33.4347,126.9095],[33.4342,126.9094],[33.4334,126.9091],[33.4326,126.9089],[33.4315,126.9086],[33.4303,126.9082],[33.4292,126.9078],[33.4281,126.9075],[33.4267,126.907],[33.4254,126.9065],[33.4251,126.9064],[33.4246,126.9062],[33.424,126.9059],[33.4229,126.9053],[33.4216,126.9047],[33.4201,126.9039],[33.419,126.9034],[33.4185,126.9032],[33.4182,126.903],[33.4177,126.9027],[33.4167,126.9019],[33.4162,126.9016],[33.4158,126.9013],[33.4156,126.9011],[33.4149,126.9007],[33.414,126.9002],[33.4138,126.9001],[33.4132,126.8998],[33.4119,126.8992],[33.4115,126.899],[33.4109,126.8988],[33.4104,126.8986],[33.4097,126.8982],[33.4096,126.8978],[33.4096,126.8974],[33.4096,126.8973],[33.4098,126.8971],[33.41,126.897],[33.4101,126.897],[33.4102,126.8969],[33.4103,126.8968],[33.4104,126.8968],[33.4106,126.8969],[33.4106,126.8972],[33.4107,126.8975]]},"hallasan>stanford":{"km":33.4,"min":44,"legs":[{"km":33.4,"min":44}],"geom":[[33.3849,126.6192],[33.3854,126.6202],[33.3858,126.6193],[33.387,126.6184],[33.3876,126.618],[33.39,126.6181],[33.3905,126.6179],[33.3921,126.6166],[33.393,126.6162],[33.3934,126.6157],[33.3943,126.6155],[33.3965,126.6172],[33.3982,126.618],[33.3986,126.6189],[33.3993,126.6193],[33.4,126.62],[33.4007,126.6201],[33.4013,126.6205],[33.4019,126.6214],[33.4032,126.6214],[33.4039,126.6211],[33.4062,126.6198],[33.407,126.6196],[33.4083,126.6204],[33.409,126.6205],[33.4101,126.6204],[33.4119,126.6201],[33.413,126.6193],[33.4145,126.619],[33.417,126.6177],[33.4191,126.6167],[33.4204,126.6167],[33.4216,126.6143],[33.4223,126.6128],[33.423,126.6098],[33.4245,126.6074],[33.426,126.6055],[33.4277,126.6009],[33.4294,126.5981],[33.4297,126.5969],[33.4296,126.5956],[33.4292,126.5937],[33.4302,126.5923],[33.4306,126.5904],[33.4301,126.5893],[33.4306,126.5884],[33.4318,126.5873],[33.4325,126.5857],[33.4339,126.5846],[33.4358,126.5831],[33.436,126.5812],[33.437,126.5805],[33.4377,126.5798],[33.4385,126.5766],[33.4385,126.5747],[33.4388,126.5719],[33.4384,126.5699],[33.4389,126.5684],[33.4402,126.5675],[33.4425,126.5656],[33.4435,126.564],[33.444,126.5602],[33.445,126.5592],[33.4457,126.5584],[33.4463,126.5576],[33.447,126.557],[33.4489,126.5537],[33.45,126.5531],[33.4513,126.5523],[33.4524,126.5517],[33.4533,126.5513],[33.454,126.5513],[33.455,126.5514],[33.456,126.5512],[33.4573,126.5509],[33.4589,126.5509],[33.4596,126.5506],[33.4609,126.5498],[33.462,126.5495],[33.4636,126.5488],[33.4627,126.5473],[33.4622,126.5403],[33.462,126.5347],[33.4618,126.532],[33.4614,126.5283],[33.4612,126.5258],[33.4608,126.5219],[33.4605,126.5182],[33.461,126.5132],[33.4616,126.5112],[33.4634,126.5069],[33.4641,126.5051],[33.4645,126.5035],[33.4647,126.5019],[33.4647,126.4996],[33.464,126.493],[33.4638,126.4906],[33.4637,126.489],[33.464,126.4849],[33.4645,126.4763],[33.4649,126.4695],[33.465,126.4638],[33.4651,126.4593],[33.4665,126.4545],[33.4675,126.4509],[33.4682,126.4464],[33.4689,126.4427],[33.4697,126.4401],[33.4723,126.4333],[33.4727,126.4302],[33.4725,126.4232],[33.4723,126.4177],[33.4727,126.4148],[33.4737,126.4105],[33.4734,126.4086],[33.4719,126.4021],[33.4713,126.3969],[33.4714,126.3941],[33.4725,126.3913],[33.4755,126.3882],[33.4775,126.3855],[33.4765,126.3835],[33.4761,126.382],[33.4757,126.3801],[33.4752,126.3783],[33.4744,126.3761],[33.4736,126.3736],[33.4732,126.3726],[33.4723,126.3699],[33.4718,126.3683],[33.471,126.3661],[33.4698,126.3635],[33.4683,126.3601],[33.4679,126.3588],[33.4682,126.358],[33.4694,126.3563],[33.4703,126.3553],[33.4711,126.355],[33.4719,126.3541],[33.4727,126.3535],[33.4731,126.3527],[33.4729,126.352]]},"ollae>bomnal>camellia>jusang>jeonmang":{"km":118.0,"min":139,"legs":[{"km":18.7,"min":22},{"km":27.6,"min":33},{"km":10.7,"min":16},{"km":61.0,"min":69}],"geom":[[33.4915,126.4974],[33.4937,126.4895],[33.4936,126.4762],[33.4953,126.4596],[33.4952,126.4523],[33.4932,126.442],[33.4939,126.4346],[33.4923,126.4247],[33.4867,126.4143],[33.4844,126.408],[33.4819,126.4008],[33.4794,126.3952],[33.4778,126.3877],[33.4757,126.3801],[33.4736,126.3736],[33.4718,126.3683],[33.4683,126.3601],[33.4674,126.3557],[33.4656,126.3471],[33.4632,126.34],[33.4625,126.3357],[33.4631,126.3287],[33.4639,126.3223],[33.4641,126.3153],[33.4625,126.3114],[33.4629,126.3087],[33.4653,126.3099],[33.4654,126.3129],[33.4645,126.3167],[33.4623,126.3206],[33.4577,126.3233],[33.4539,126.3272],[33.4512,126.329],[33.4489,126.3317],[33.4475,126.3324],[33.4458,126.3354],[33.445,126.336],[33.4423,126.3388],[33.4388,126.3413],[33.4359,126.3433],[33.4332,126.3477],[33.4297,126.352],[33.4266,126.3578],[33.423,126.3617],[33.4192,126.3647],[33.4133,126.3717],[33.4093,126.3733],[33.4061,126.3752],[33.4016,126.378],[33.3972,126.3775],[33.3757,126.3695],[33.3639,126.3664],[33.3492,126.3587],[33.3249,126.3522],[33.3096,126.3446],[33.3026,126.3446],[33.2952,126.3507],[33.2808,126.3569],[33.2768,126.3612],[33.2821,126.3633],[33.2875,126.3667],[33.2897,126.3688],[33.2903,126.3693],[33.2892,126.3675],[33.2831,126.3637],[33.2777,126.3611],[33.2719,126.3653],[33.2662,126.3709],[33.2645,126.3748],[33.264,126.3818],[33.2645,126.3888],[33.2637,126.3947],[33.262,126.4008],[33.2591,126.4032],[33.2573,126.4079],[33.2516,126.4131],[33.2483,126.4157],[33.2436,126.4206],[33.2429,126.4251],[33.239,126.4265],[33.2419,126.4263],[33.246,126.429],[33.2512,126.4317],[33.2523,126.4433],[33.2528,126.4527],[33.2542,126.4596],[33.2529,126.4671],[33.2526,126.475],[33.2503,126.4802],[33.2505,126.4899],[33.2497,126.5075],[33.2476,126.5178],[33.2475,126.5293],[33.2498,126.5349],[33.2548,126.5404],[33.2553,126.5443],[33.2521,126.552],[33.2526,126.5578],[33.254,126.5654],[33.2548,126.5723],[33.2559,126.5809],[33.2577,126.5866],[33.2588,126.5922],[33.2599,126.5978],[33.2605,126.6033],[33.2606,126.6125],[33.2607,126.6188],[33.263,126.6219],[33.2634,126.6283],[33.2642,126.6358],[33.2663,126.6417],[33.2724,126.6486],[33.2764,126.6539],[33.278,126.6663],[33.2794,126.6818],[33.2813,126.701],[33.2829,126.7181],[33.2852,126.728],[33.2889,126.7439],[33.2901,126.7523],[33.2966,126.7623],[33.3039,126.7712],[33.3072,126.7768],[33.3071,126.7876],[33.3066,126.8029],[33.3096,126.8134],[33.3184,126.8197],[33.3318,126.825],[33.3339,126.8347],[33.3384,126.8434],[33.3458,126.8508],[33.3556,126.8614],[33.3637,126.8653],[33.3682,126.8682],[33.3751,126.8725],[33.3819,126.8769],[33.3856,126.8804],[33.3878,126.8854],[33.3911,126.8892],[33.3985,126.8944],[33.4053,126.8966],[33.4115,126.8992],[33.4174,126.9025],[33.4243,126.9061],[33.4313,126.9086],[33.4394,126.9105],[33.4433,126.9126],[33.4474,126.9151],[33.4475,126.9154],[33.4503,126.921],[33.4535,126.9244],[33.4582,126.9289],[33.4609,126.9326]]},"heestay>manjanggul>ollae>donsadon>stanford":{"km":72.3,"min":89,"legs":[{"km":24.5,"min":32},{"km":31.4,"min":36},{"km":3.8,"min":5},{"km":12.6,"min":16}],"geom":[[33.4109,126.8976],[33.4108,126.8968],[33.4115,126.8965],[33.4129,126.8955],[33.4136,126.895],[33.4177,126.8901],[33.4247,126.8851],[33.4288,126.877],[33.4312,126.8795],[33.4322,126.8805],[33.4343,126.8803],[33.4362,126.8812],[33.438,126.8821],[33.4409,126.8825],[33.4421,126.883],[33.443,126.8838],[33.4458,126.8851],[33.4462,126.8852],[33.4471,126.8841],[33.4484,126.882],[33.449,126.8805],[33.4491,126.8788],[33.4483,126.8757],[33.4491,126.8736],[33.4501,126.8713],[33.4505,126.868],[33.4507,126.8629],[33.4511,126.8598],[33.4505,126.857],[33.4502,126.8556],[33.4504,126.8521],[33.4504,126.8509],[33.4506,126.8477],[33.4516,126.8439],[33.4528,126.8372],[33.454,126.8352],[33.4558,126.8303],[33.4572,126.8262],[33.4587,126.8218],[33.4607,126.8195],[33.46,126.8156],[33.4592,126.8112],[33.4628,126.8029],[33.4651,126.7996],[33.4678,126.7929],[33.4709,126.7862],[33.4718,126.7834],[33.4718,126.7824],[33.4721,126.7811],[33.4716,126.7785],[33.4711,126.7767],[33.4708,126.7732],[33.4712,126.7715],[33.474,126.7727],[33.4783,126.7721],[33.4811,126.7706],[33.4841,126.7692],[33.4887,126.7662],[33.4908,126.7646],[33.4937,126.7631],[33.4952,126.7634],[33.4981,126.7626],[33.4991,126.7613],[33.5016,126.7615],[33.5031,126.7647],[33.5032,126.7672],[33.5025,126.7707],[33.5053,126.7721],[33.5117,126.7715],[33.5177,126.7699],[33.5218,126.7698],[33.5247,126.7694],[33.5278,126.7721],[33.5304,126.7736],[33.5313,126.7725],[33.533,126.772],[33.5369,126.7733],[33.5409,126.7739],[33.5445,126.7756],[33.547,126.7771],[33.5493,126.7775],[33.5496,126.7754],[33.5506,126.7716],[33.5516,126.7682],[33.5516,126.7639],[33.5514,126.7596],[33.5511,126.7534],[33.5511,126.7506],[33.5512,126.7473],[33.5514,126.7443],[33.5521,126.7422],[33.5535,126.7398],[33.5546,126.7379],[33.5556,126.7353],[33.556,126.732],[33.556,126.729],[33.5548,126.7241],[33.5534,126.7191],[33.5524,126.7164],[33.5519,126.7142],[33.5508,126.7098],[33.5455,126.7033],[33.5422,126.7],[33.5355,126.6941],[33.5316,126.6863],[33.5312,126.6763],[33.5297,126.6616],[33.5278,126.6482],[33.5277,126.6372],[33.5274,126.6295],[33.5259,126.6229],[33.525,126.6173],[33.5253,126.6136],[33.5254,126.6101],[33.5239,126.6074],[33.5218,126.6041],[33.5213,126.6018],[33.5207,126.5983],[33.5199,126.5968],[33.5156,126.5898],[33.5138,126.5869],[33.5126,126.5848],[33.5121,126.5807],[33.5119,126.573],[33.5114,126.5637],[33.509,126.5592],[33.5071,126.5558],[33.502,126.5462],[33.4995,126.5415],[33.4959,126.5352],[33.4938,126.5322],[33.4922,126.5293],[33.4922,126.5216],[33.4925,126.515],[33.4931,126.5062],[33.4935,126.4975],[33.4901,126.4966],[33.4897,126.4958],[33.49,126.4894],[33.489,126.4844],[33.487,126.4813],[33.4856,126.4787],[33.4834,126.4756],[33.4806,126.4722],[33.4787,126.469],[33.4794,126.4651],[33.4793,126.4584],[33.4796,126.4525],[33.4816,126.4462],[33.4823,126.4423],[33.4838,126.4361],[33.4841,126.4302],[33.4854,126.4267],[33.4903,126.4266],[33.4921,126.424],[33.4889,126.419],[33.4866,126.414],[33.4851,126.4103],[33.4841,126.4067],[33.4833,126.4035],[33.4816,126.4001],[33.4802,126.3974],[33.4792,126.394],[33.4785,126.3902],[33.4774,126.3866],[33.4761,126.3825],[33.4755,126.3794],[33.4746,126.3766],[33.4735,126.3733],[33.4723,126.3701],[33.4714,126.3672],[33.4701,126.364],[33.4682,126.3599],[33.468,126.358],[33.4695,126.3556],[33.4711,126.3551],[33.4722,126.3537],[33.473,126.3528],[33.4726,126.3518]]},"heestay>manjanggul>ollae>stanford>donsadon":{"km":84.3,"min":104,"legs":[{"km":24.5,"min":32},{"km":31.4,"min":36},{"km":15.3,"min":19},{"km":13.1,"min":17}],"geom":[[33.4109,126.8976],[33.411,126.8966],[33.4123,126.8961],[33.4136,126.895],[33.4198,126.8888],[33.4281,126.8782],[33.4312,126.8795],[33.4329,126.8804],[33.4354,126.8807],[33.438,126.8821],[33.4419,126.8829],[33.4423,126.8829],[33.4458,126.8851],[33.4464,126.8851],[33.4471,126.883],[33.449,126.8805],[33.4488,126.8777],[33.4487,126.8743],[33.4501,126.8713],[33.4507,126.8651],[33.451,126.8604],[33.4505,126.857],[33.4504,126.8549],[33.4504,126.8514],[33.4506,126.8477],[33.452,126.8424],[33.4537,126.8358],[33.4558,126.8303],[33.4579,126.8248],[33.4603,126.82],[33.46,126.8156],[33.4598,126.8101],[33.4643,126.8002],[33.4678,126.7929],[33.4712,126.7851],[33.4719,126.7828],[33.4721,126.7811],[33.4715,126.7782],[33.4708,126.7737],[33.4712,126.7715],[33.4756,126.7725],[33.4805,126.7708],[33.4841,126.7692],[33.4892,126.7657],[33.4922,126.7639],[33.4952,126.7634],[33.4985,126.7622],[33.5003,126.7614],[33.5031,126.7647],[33.5028,126.7683],[33.5037,126.7717],[33.5117,126.7715],[33.5197,126.7699],[33.5244,126.7693],[33.5278,126.7721],[33.5309,126.7734],[33.5316,126.7721],[33.5369,126.7733],[33.5432,126.7746],[33.5463,126.7768],[33.5493,126.7775],[33.5499,126.7742],[33.5513,126.7692],[33.5516,126.7639],[33.5513,126.758],[33.5511,126.7515],[33.5512,126.7473],[33.5515,126.7437],[33.5533,126.7401],[33.5546,126.7379],[33.5557,126.7348],[33.5561,126.7296],[33.5548,126.7241],[33.5531,126.7183],[33.5521,126.7155],[33.5508,126.7098],[33.5441,126.7018],[33.5371,126.6957],[33.5316,126.6863],[33.531,126.6708],[33.5281,126.6512],[33.5277,126.6372],[33.527,126.6274],[33.5251,126.6187],[33.5253,126.6136],[33.5253,126.6096],[33.5225,126.6052],[33.5213,126.6018],[33.5207,126.598],[33.5173,126.5925],[33.5138,126.5869],[33.5124,126.5841],[33.512,126.5772],[33.5114,126.5637],[33.5087,126.5587],[33.5036,126.5492],[33.4995,126.5415],[33.4949,126.5338],[33.4925,126.5301],[33.4922,126.5216],[33.4926,126.5136],[33.4934,126.5013],[33.4924,126.4967],[33.4938,126.4913],[33.4937,126.4839],[33.4939,126.4709],[33.4949,126.4619],[33.4954,126.4556],[33.495,126.4513],[33.4932,126.4434],[33.4941,126.438],[33.4934,126.4329],[33.4925,126.4261],[33.4894,126.4198],[33.4859,126.4124],[33.4847,126.409],[33.4835,126.4042],[33.4814,126.3997],[33.4796,126.3962],[33.4787,126.3913],[33.4771,126.3859],[33.4759,126.3812],[33.475,126.3778],[33.4734,126.3732],[33.472,126.369],[33.4704,126.3648],[33.4682,126.3597],[33.4691,126.3578],[33.4706,126.3549],[33.4723,126.3535],[33.4731,126.3523],[33.4719,126.3525],[33.4721,126.3526],[33.4731,126.3525],[33.4721,126.3539],[33.4704,126.3552],[33.4682,126.358],[33.468,126.3595],[33.4701,126.3643],[33.4717,126.3684],[33.4732,126.3726],[33.4744,126.3761],[33.4757,126.3805],[33.4768,126.3854],[33.4786,126.3909],[33.4795,126.396],[33.4809,126.3989],[33.4832,126.4035],[33.4843,126.408],[33.4853,126.411],[33.4881,126.4175],[33.4921,126.424],[33.4883,126.4267],[33.484,126.4289],[33.4838,126.4361],[33.4821,126.4439],[33.4798,126.4518],[33.4793,126.4584]]},"cju>ollae>seopjikoji>heestay>greunbada":{"km":64.9,"min":82,"legs":[{"km":2.7,"min":6},{"km":47.0,"min":54},{"km":6.8,"min":11},{"km":8.4,"min":12}],"geom":[[33.5067,126.4933],[33.5047,126.4909],[33.5031,126.4916],[33.5038,126.4947],[33.4995,126.4968],[33.493,126.4967],[33.4935,126.4988],[33.4928,126.5113],[33.4922,126.5211],[33.4923,126.5295],[33.4946,126.5334],[33.4993,126.5411],[33.5027,126.5474],[33.5072,126.5567],[33.5039,126.564],[33.5017,126.5687],[33.5006,126.5713],[33.4978,126.5792],[33.4947,126.5857],[33.4918,126.5919],[33.489,126.597],[33.4868,126.6007],[33.486,126.603],[33.4843,126.6089],[33.4841,126.6115],[33.4847,126.616],[33.484,126.6197],[33.4827,126.6232],[33.4796,126.6259],[33.4778,126.6288],[33.4752,126.6373],[33.4733,126.6406],[33.4711,126.6444],[33.4704,126.6489],[33.4696,126.6567],[33.4697,126.6616],[33.47,126.667],[33.4693,126.674],[33.4685,126.6794],[33.4674,126.6888],[33.4662,126.6916],[33.4644,126.6941],[33.4608,126.6986],[33.4584,126.7019],[33.4562,126.7047],[33.4534,126.7083],[33.4509,126.7109],[33.45,126.7128],[33.4489,126.7177],[33.4476,126.7199],[33.4442,126.7236],[33.4426,126.7261],[33.4409,126.7289],[33.4382,126.7321],[33.4362,126.7352],[33.4365,126.7377],[33.4392,126.7453],[33.4426,126.7527],[33.4464,126.7602],[33.4477,126.7648],[33.4438,126.7755],[33.4423,126.7851],[33.4396,126.7983],[33.4385,126.8082],[33.4337,126.8178],[33.4334,126.8266],[33.4367,126.8383],[33.4376,126.841],[33.4381,126.8469],[33.4375,126.8513],[33.4381,126.8551],[33.4385,126.8598],[33.4387,126.8619],[33.4397,126.867],[33.4389,126.8712],[33.4385,126.8731],[33.4392,126.8758],[33.4405,126.8797],[33.4421,126.8827],[33.4422,126.883],[33.4437,126.8845],[33.4424,126.885],[33.4436,126.8897],[33.4447,126.8965],[33.4458,126.9034],[33.4468,126.9103],[33.4453,126.9127],[33.4443,126.9133],[33.4404,126.9167],[33.4385,126.9212],[33.4364,126.9224],[33.4347,126.9243],[33.4331,126.9245],[33.4302,126.9261],[33.4282,126.9249],[33.4281,126.9235],[33.4266,126.9248],[33.4243,126.9284],[33.4235,126.9304],[33.4243,126.9286],[33.4264,126.9252],[33.428,126.9234],[33.4282,126.9247],[33.43,126.9262],[33.4329,126.9245],[33.4344,126.9246],[33.4366,126.9226],[33.4364,126.9195],[33.4356,126.9158],[33.4348,126.9097],[33.4303,126.9082],[33.4246,126.9062],[33.4185,126.9032],[33.4156,126.9011],[33.4115,126.899],[33.4096,126.8973],[33.4104,126.8968],[33.4111,126.8977],[33.4101,126.897],[33.4096,126.8981],[33.4132,126.8999],[33.4164,126.9018],[33.4193,126.9037],[33.4252,126.9065],[33.4302,126.9082],[33.4352,126.9097],[33.4402,126.9107],[33.4429,126.9123],[33.4463,126.9145],[33.4474,126.9152],[33.4474,126.9152],[33.4484,126.9188],[33.4508,126.9219],[33.4533,126.9243],[33.4562,126.9271],[33.4588,126.9291],[33.4619,126.93],[33.4641,126.932],[33.4656,126.9317],[33.467,126.9292],[33.4687,126.9289]]},"seopjikoji>aquaplanet>bomnal":{"km":65.2,"min":78,"legs":[{"km":1.5,"min":5},{"km":63.7,"min":73}],"geom":[[33.4236,126.9296],[33.4243,126.9285],[33.4258,126.9268],[33.4276,126.9274],[33.4291,126.928],[33.4302,126.9289],[33.4315,126.9286],[33.4316,126.9276],[33.432,126.9272],[33.4323,126.9261],[33.4343,126.9251],[33.4364,126.9227],[33.4373,126.9222],[33.4389,126.9196],[33.4404,126.9167],[33.4443,126.9135],[33.4466,126.9127],[33.4466,126.9083],[33.4458,126.9034],[33.445,126.8978],[33.444,126.892],[33.4432,126.888],[33.4424,126.885],[33.4422,126.883],[33.4422,126.8827],[33.4405,126.8797],[33.4393,126.8771],[33.4387,126.8731],[33.4389,126.8708],[33.4396,126.8676],[33.4391,126.8633],[33.4385,126.8614],[33.4385,126.8593],[33.4383,126.8565],[33.4376,126.8519],[33.4376,126.8506],[33.4382,126.8465],[33.4377,126.8419],[33.4373,126.8399],[33.4351,126.8318],[33.4333,126.8261],[33.4336,126.8191],[33.436,126.8128],[33.4395,126.8062],[33.44,126.7973],[33.4422,126.79],[33.4432,126.7785],[33.4442,126.7744],[33.4477,126.7647],[33.4481,126.7643],[33.4477,126.7636],[33.4452,126.7571],[33.4427,126.7528],[33.441,126.7492],[33.4378,126.7414],[33.4364,126.7372],[33.4361,126.7354],[33.4377,126.733],[33.4397,126.7305],[33.4417,126.7281],[33.4427,126.7262],[33.444,126.724],[33.4479,126.7197],[33.4489,126.7178],[33.4496,126.715],[33.4503,126.7122],[33.4513,126.7106],[33.4527,126.7091],[33.4548,126.7069],[33.4574,126.7032],[33.4588,126.7014],[33.4606,126.699],[33.4634,126.6955],[33.4645,126.6939],[33.4662,126.6918],[33.4672,126.6899],[33.468,126.6854],[33.4687,126.6783],[33.4697,126.6716],[33.4701,126.668],[33.4699,126.6644],[33.4698,126.6609],[33.4697,126.6569],[33.4699,126.6528],[33.4708,126.6461],[33.4714,126.6439],[33.4739,126.6399],[33.4752,126.6375],[33.4771,126.6313],[33.4784,126.6276],[33.4794,126.6261],[33.4823,126.6238],[33.4832,126.6226],[33.4844,126.619],[33.4849,126.6167],[33.4848,126.615],[33.4843,126.6117],[33.4844,126.6091],[33.4857,126.6041],[33.4864,126.6017],[33.4875,126.5995],[33.4893,126.5969],[33.4913,126.5931],[33.4931,126.5892],[33.4963,126.5825],[33.4978,126.5792],[33.4995,126.5744],[33.5012,126.5697],[33.502,126.5681],[33.5039,126.564],[33.5058,126.5597],[33.5059,126.5533],[33.5015,126.5452],[33.4993,126.5411],[33.495,126.534],[33.4933,126.5313],[33.4921,126.5281],[33.4922,126.5211],[33.4926,126.5137],[33.4932,126.5043],[33.4936,126.4967],[33.4938,126.4913],[33.4937,126.4849],[33.4936,126.4774],[33.494,126.468],[33.4949,126.4619],[33.4955,126.4582],[33.4953,126.4529],[33.4942,126.4476],[33.4932,126.4434],[33.4939,126.4387],[33.4941,126.4358],[33.4931,126.4313],[33.4925,126.4261],[33.4904,126.4212],[33.4876,126.4163],[33.4854,126.4113],[33.4847,126.409],[33.4838,126.4054],[33.4824,126.4016],[33.4809,126.3987],[33.4796,126.3962],[33.4789,126.3922],[33.4781,126.3885],[33.4766,126.3843],[33.4759,126.3812],[33.4752,126.3783],[33.4738,126.3744],[33.4732,126.3726],[33.472,126.369],[33.471,126.3661],[33.4691,126.3617],[33.4679,126.3588],[33.4675,126.3566],[33.4669,126.3517],[33.4662,126.3487],[33.4648,126.3448],[33.4633,126.3404],[33.4627,126.3387],[33.4624,126.3371],[33.4626,126.3335],[33.4629,126.3296],[33.4633,126.3267],[33.4637,126.3233],[33.4646,126.3197],[33.4645,126.3168],[33.4635,126.3136],[33.4624,126.312],[33.4622,126.3105]]}};
+const ROUTE_SEED = {};
+Object.keys(ROUTE_SEED_RAW).forEach(k=>{ const r=ROUTE_SEED_RAW[k]; ROUTE_SEED[k]={km:r.km,min:r.min,legs:r.legs,geom:r.geom,src:'seed'}; });
 let mapDay='all';
+let mapZoom=1;
+const RT = {key:'', loading:false, days:{}, err:'', leafletKey:'', map:null, mode:''};
+const OPT = {day:null, before:null, after:null, b:null, a:null, src:''};
+
+/* ---------- 환경 감지: 외부망(타일·OSRM) 사용 가능 여부 ---------- */
+function netState(){
+  const r = LS.get('mta:env:net', null);
+  if(r && r.state) return r.state;
+  const w = svcRec('weather');
+  if(w) return w.state==='ok' ? 'online' : 'blocked';
+  return 'unknown';
+}
+async function detectNet(force){
+  const st = netState();
+  if(!force && st!=='unknown') return st;
+  try{
+    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(), 3500);
+    const res=await fetch('https://tile.openstreetmap.org/3/4/4.png',{mode:'cors',cache:'no-store',signal:ctl.signal});
+    clearTimeout(to);
+    LS.set('mta:env:net',{state:res.ok?'online':'blocked',at:Date.now()});
+  }catch(e){
+    LS.set('mta:env:net',{state:'blocked',at:Date.now()});
+  }
+  return netState();
+}
+
+/* ---------- Leaflet 로더 (PWA 전용) ---------- */
+const LEAFLET_BASE='https://unpkg.com/leaflet@1.9.4/dist/';
+function ensureLeaflet(cb){
+  if(window.L) return cb(true);
+  if(RT.leafletState==='loading'){ RT.leafletCbs.push(cb); return; }
+  RT.leafletCbs=[cb]; RT.leafletState='loading';
+  const css=document.createElement('link'); css.rel='stylesheet'; css.href=LEAFLET_BASE+'leaflet.css';
+  document.head.appendChild(css);
+  const sc=document.createElement('script'); sc.src=LEAFLET_BASE+'leaflet.js'; sc.async=true;
+  sc.onload=()=>{ RT.leafletState='ok'; (RT.leafletCbs||[]).splice(0).forEach(f=>f(true)); };
+  sc.onerror=()=>{ RT.leafletState='fail'; (RT.leafletCbs||[]).splice(0).forEach(f=>f(false)); };
+  document.head.appendChild(sc);
+}
+
+/* ---------- 거리 계산 ---------- */
+function havKm(a,b){
+  const R=6371, t=Math.PI/180;
+  const dLat=(b.lat-a.lat)*t, dLon=(b.lon-a.lon)*t;
+  const x=Math.sin(dLat/2)**2 + Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.min(1,Math.sqrt(x)));
+}
+function fmtKm(km){ return km>=10 ? Math.round(km).toLocaleString('ko-KR')+'km' : (Math.round(km*10)/10).toLocaleString('ko-KR')+'km'; }
+function fmtMin(min){ const m=Math.round(min); return m>=60 ? Math.floor(m/60)+'시간 '+(m%60?m%60+'분':'') : m+'분'; }
+
+function mapItems(){
+  return allItin().filter(i=>i.poiId && POI[i.poiId] && POI[i.poiId].lat!=null);
+}
+function dayStops(items, day){
+  const out=[];
+  items.filter(i=>i.day===day).sort((a,b)=>(a.order||0)-(b.order||0)||String(a.time).localeCompare(String(b.time))).forEach(i=>{
+    const p=POI[i.poiId]; if(!p||p.lat==null) return;
+    const last=out[out.length-1];
+    if(last && last.id===p.id) return;
+    out.push({id:p.id, name:p.name, lat:p.lat, lon:p.lon, itId:i.id});
+  });
+  return out;
+}
+function stopsKey(stops){ return stops.map(s=>s.id).join('>'); }
+
+function havRoute(stops){
+  const legs=[]; let km=0, min=0;
+  for(let i=1;i<stops.length;i++){
+    const d=havKm(stops[i-1],stops[i]); const t=d/32*60 + 3; // 도로 없는 직선 추정(평균 32km/h + 정차 3분)
+    legs.push({km:d,min:t}); km+=d; min+=t;
+  }
+  return {km, min, legs, src:'hav', geom:stops.map(s=>[s.lat,s.lon])};
+}
+
+async function fetchOSRM(stops){
+  const path=stops.map(s=>s.lon.toFixed(6)+','+s.lat.toFixed(6)).join(';');
+  const online = netState()==='online';
+  const url = online
+    ? OSRM_HOST+path+'?overview=full&geometries=geojson&steps=false'
+    : 'api/route?coords='+encodeURIComponent(path);
+  const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(), 9000);
+  let res;
+  try{ res=await fetch(url,{cache:'no-store',signal:ctl.signal}); }
+  finally{ clearTimeout(to); }
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const j=await res.json();
+  if(j.code!=='Ok' || !j.routes || !j.routes[0]) throw new Error('no route');
+  const r=j.routes[0];
+  const raw = Array.isArray(j.geometry) ? j.geometry : (r.geometry&&r.geometry.coordinates)||[];
+  return {
+    km: r.distance/1000, min: r.duration/60,
+    legs: (r.legs||[]).map(l=>({km:l.distance/1000,min:l.duration/60})),
+    src: online?'osrm':'proxy',
+    geom: raw.map(c=>Array.isArray(c)?[c[1],c[0]]:[c.lat,c.lon])
+  };
+}
+
+async function routeForDay(stops){
+  const k=stopsKey(stops);
+  if(netState()==='online'){
+    try{ return await fetchOSRM(stops); }catch(e){ RT.err=String(e.message||e); }
+  }
+  /* 오프라인·미니앱: ① 내장 실제 도로 경로 → ② 백엔드 api/route → ③ 직선거리 추정 */
+  if(ROUTE_SEED[k]) return {...ROUTE_SEED[k], src:'seed'};
+  if(!RT.proxyDown){
+    try{ return await fetchOSRM(stops); }
+    catch(e){ RT.proxyDown=true; RT.err=String(e.message||e); }
+  }
+  return havRoute(stops);
+}
+
+async function loadRoutes(days, stops, key){
+  RT.loading=true; RT.err='';
+  await detectNet();
+  const out={};
+  for(const d of days){
+    const s=stops[d]||[];
+    if(s.length<2){ out[d]={km:0,min:0,legs:[],geom:[],src:'none'}; continue; }
+    out[d]=await routeForDay(s);
+  }
+  RT.days=out; RT.key=key; RT.loading=false;
+  render();
+}
+
+/* ---------- 좌표 투영(SVG) ---------- */
+function projBounds(pts){
+  const lats=pts.map(p=>p.lat), lons=pts.map(p=>p.lon);
+  const minLat=Math.min(...lats), maxLat=Math.max(...lats), minLon=Math.min(...lons), maxLon=Math.max(...lons);
+  const kx=Math.cos((minLat+maxLat)/2*Math.PI/180)||1;
+  const padLat=Math.max((maxLat-minLat)*0.18, 0.006), padLon=Math.max((maxLon-minLon)*0.18, 0.006);
+  return {minLat:minLat-padLat, maxLat:maxLat+padLat, minLon:minLon-padLon/kx, maxLon:maxLon+padLon/kx, kx};
+}
+function makeProj(b,W,H,zoom){
+  const spanX=(b.maxLon-b.minLon)*b.kx, spanY=(b.maxLat-b.minLat);
+  const s=Math.min(W/spanX, H/spanY)*zoom;
+  const cx=(b.minLon+b.maxLon)/2, cy=(b.minLat+b.maxLat)/2;
+  return p=>[W/2+(p.lon-cx)*b.kx*s, H/2-(p.lat-cy)*s];
+}
+
+function svgRouteMap(days, stops){
+  const pts=[];
+  days.forEach(d=>{ ((RT.days[d]||{}).geom||[]).forEach(c=>pts.push({lat:c[0],lon:c[1]})); (stops[d]||[]).forEach(s=>pts.push(s)); });
+  if(pts.length<2) return '';
+  const W=360,H=Math.max(220,Math.min(320, Math.round(360*0.72)));
+  const b=projBounds(pts); const pr=makeProj(b,W,H,mapZoom);
+  let paths='', pins='', labels='';
+  days.forEach((d,di)=>{
+    const col=DAY_COLORS[allMapDays().indexOf(d)%DAY_COLORS.length];
+    const g=((RT.days[d]||{}).geom)||[];
+    if(g.length>1){
+      const dstr=g.map((c,i)=>{const [x,y]=pr({lat:c[0],lon:c[1]}); return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ');
+      paths+=`<path d="${dstr}" fill="none" stroke="${col}" stroke-width="${mapDay==='all'?2.4:3}" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`;
+    }
+    (stops[d]||[]).forEach((s,i)=>{
+      const [x,y]=pr(s);
+      pins+=`<g data-mpoi="${s.id}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+3.2).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${i+1}</text></g>`;
+      if(mapDay!=='all') labels+=`<text x="${x.toFixed(1)}" y="${(y-13).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0F172A">${esc(s.name.length>9?s.name.slice(0,9)+'…':s.name)}</text>`;
+    });
+  });
+  return `<svg class="svgmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="일자별 동선 지도">
+    <rect width="${W}" height="${H}" fill="#EAF3FF"/>
+    <g opacity=".5">${Array.from({length:9},(_,i)=>`<line x1="0" y1="${i*H/8}" x2="${W}" y2="${i*H/8}" stroke="#CBD5E1" stroke-width=".5"/>`).join('')}
+    ${Array.from({length:9},(_,i)=>`<line x1="${i*W/8}" y1="0" x2="${i*W/8}" y2="${H}" stroke="#CBD5E1" stroke-width=".5"/>`).join('')}</g>
+    ${paths}${pins}${labels}
+    <text x="8" y="${H-8}" font-size="7.5" fill="#64748B">회색 격자 = 위치 참고용 (타일 없음)</text>
+  </svg>`;
+}
+
+/* ---------- 일자별 지도 HTML (PWA=Leaflet / 그 외=SVG) ---------- */
+function drawLeaflet(days, stops, key){
+  const host=document.getElementById('omap');
+  if(!host) return;
+  ensureLeaflet(ok=>{
+    if(!ok || !document.getElementById('omap')){ RT.map=null; RT.leafletKey=''; RT.mode='svg'; render(); return; }
+    if(RT.map){ try{ RT.map.remove(); }catch(e){} RT.map=null; }
+    const map=L.map('omap',{zoomControl:false,scrollWheelZoom:false,attributionControl:true});
+    L.control.zoom({position:'topright'}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19, attribution:'© OpenStreetMap'
+    }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).on('tileerror',()=>{
+      RT.mode='svg'; if(!RT.tileFailWarned){ RT.tileFailWarned=true; toast('타일을 불러오지 못해 개략 지도로 표시합니다'); }
+    });
+    const bounds=[];
+    days.forEach(d=>{
+      const col=DAY_COLORS[allMapDays().indexOf(d)%DAY_COLORS.length];
+      const g=((RT.days[d]||{}).geom)||[];
+      if(g.length>1){
+        const line=g.map(c=>[c[0],c[1]]);
+        L.polyline(line,{color:col,weight:mapDay==='all'?3.5:4.5,opacity:.9}).addTo(map);
+        line.forEach(p=>bounds.push(p));
+      }
+      (stops[d]||[]).forEach((s,i)=>{
+        const p=POI[s.id];
+        L.circleMarker([s.lat,s.lon],{radius:mapDay==='all'?6:8,color:'#fff',weight:2,fillColor:col,fillOpacity:1})
+          .addTo(map).bindTooltip(String(i+1)+' · '+s.name,{direction:'top'})
+          .on('click',()=>openPoiSheet(s.id, d));
+        bounds.push([s.lat,s.lon]);
+      });
+    });
+    if(bounds.length){ map.fitBounds(bounds,{padding:[26,26],maxZoom:14}); }
+    else map.setView([33.45,126.5],10);
+    RT.map=map; RT.leafletKey=key; RT.mode='leaflet';
+  });
+}
+
+function allMapDays(){ return [...new Set(mapItems().map(i=>i.day))].sort(); }
+
+function openPoiSheet(id, day){
+  const p=POI[id]; if(!p) return;
+  const s=aiScore(p);
+  /* 미니앱(외부망 차단)에서는 pickl 앱이 그리는 1핀 구글 지도 embed/googlemap/위도,경도,zoom 규격을 쓴다.
+     (PWA에서는 타일 지도가 있으므로 빈 프레임을 넣지 않는다) */
+  const embed = (netState()!=='online' && p.lat!=null)
+    ? `<iframe src="embed/googlemap/${Number(p.lat.toFixed(5))},${Number(p.lon.toFixed(5))},15" style="width:100%;height:220px;border:0;border-radius:12px;margin-top:10px" loading="lazy" title="${esc(p.name)} 위치"></iframe>`
+    : '';
+  openSheet(`<h3>${p.icon||'📍'} ${esc(p.name)}</h3>
+    <div class="tiny muted" style="margin-top:2px">${esc(p.area)} · ${esc(p.type==='stay'?'숙소':p.type==='food'?'맛집':p.type==='airport'?'공항':'관광지')}${p.rating?` · ★${p.rating}${p.reviews?' ('+p.reviews+')':''}`:''}</div>
+    <p class="small" style="margin-top:8px">${esc(p.addr||'')}</p>${embed}
+    <p class="tiny muted">${esc(p.hours||'')}${p.closed&&p.closed!=='-'?' · 휴무 '+esc(p.closed):''}</p>
+    ${p.feeNote?`<p class="tiny muted">${esc(p.feeNote)}</p>`:''}
+    ${p.note?`<div class="summary" style="margin-top:8px"><b class="tiny">추천 사유</b><div class="small" style="margin-top:4px">${esc(p.note)}</div></div>`:''}
+    <div class="tiny muted" style="margin-top:6px">AI 산식 ${s.score??'—'} · ${esc(s.note)} · ${esc(p.src||'')}</div>
+    <div class="row" style="gap:6px;margin-top:12px;flex-wrap:wrap">${mapLinks(p).map(m=>`<a class="pill blue" href="${m.url}" target="_blank" rel="noopener noreferrer">${m.name}</a>`).join('')}</div>
+    ${day?`<div class="tiny muted" style="margin-top:8px">${D.label(day)} 일정에 추가</div>`:''}
+    <div class="sheet-actions"><button class="btn block" data-action="addItin" data-id="${p.id}">일정에 추가</button>
+    <button class="btn ghost block" style="margin-top:8px" data-action="close">닫기</button></div>`);
+}
+
+/* ---------- 동선 최적화 ---------- */
+function pathKm(seq){ let d=0; for(let i=1;i<seq.length;i++) d+=havKm(seq[i-1],seq[i]); return d; }
+function twoOpt(seq){
+  let best=seq.slice(), improved=true, guard=0;
+  const cost=a=>pathKm(a);
+  let bc=cost(best);
+  while(improved && guard++<120){
+    improved=false;
+    for(let i=0;i<best.length-2;i++){
+      for(let j=i+2;j<best.length;j++){
+        const cand=best.slice(0,i+1).concat(best.slice(i+1,j+1).reverse(), best.slice(j+1));
+        const c=cost(cand);
+        if(c < bc-1e-9){ best=cand; bc=c; improved=true; }
+      }
+    }
+  }
+  return best;
+}
+function nearestNeighbor(seq){
+  if(seq.length<3) return seq.slice();
+  const rest=seq.slice(1), out=[seq[0]];
+  while(rest.length){
+    let bi=0, bd=Infinity;
+    rest.forEach((p,i)=>{ const d=havKm(out[out.length-1],p); if(d<bd){bd=d;bi=i;} });
+    out.push(rest.splice(bi,1)[0]);
+  }
+  return out;
+}
+function optimizeSeq(seq){ return twoOpt(nearestNeighbor(seq)); }
+
+function openOptimize(){
+  const days=allMapDays();
+  if(!days.length){ toast('좌표가 있는 일정이 없어요'); return; }
+  const counts={}; days.forEach(d=>counts[d]=dayStops(mapItems(),d).length);
+  const cand=days.filter(d=>counts[d]>=3);
+  if(!cand.length){ toast('한 날짜에 장소가 3곳 이상 있어야 최적화할 수 있어요'); return; }
+  const d0 = (mapDay!=='all' && cand.includes(mapDay)) ? mapDay : cand.sort((a,b)=>counts[b]-counts[a])[0];
+  openSheet(`<h3>동선 최적화</h3>
+    <p class="tiny muted">가장 가까운 다음 장소 순회(nearest neighbor) 후 2-opt로 개선합니다. 실제 도로가 아니라 직선거리 기준으로 순서를 계산하고, 비교는 가능하면 OSRM 실제 도로 거리로 표시합니다. 고정(🔒) 일정은 자리를 지킵니다.</p>
+    <div class="chips" style="margin-top:10px">${cand.map(d=>`<button class="chip ${d===d0?'on':''}" data-optday="${d}">${D.label(d)} · ${counts[d]}곳</button>`).join('')}</div>
+    <div id="optBody" style="margin-top:12px"><div class="tiny muted">계산 중…</div></div>
+    <div class="sheet-actions" id="optActions"><button class="btn ghost block" data-action="close">닫기</button></div>`);
+  runOptimize(d0);
+}
+
+async function runOptimize(day){
+  const items=mapItems().filter(i=>i.day===day);
+  const all=dayStops(mapItems(),day);
+  if(all.length<2){ const b=document.getElementById('optBody'); if(b) b.innerHTML='<div class="tiny muted">이 날은 이동할 장소가 부족합니다.</div>'; return; }
+  /* 고정 일정은 움직이지 않도록 구간별로 나눠 최적화 */
+  const lockedIds=new Set(items.filter(i=>i.lock && i.poiId).map(i=>POI[i.poiId]&&POI[i.poiId].id));
+  const segs=[]; let cur=[];
+  all.forEach(s=>{ if(lockedIds.has(s.id)){ if(cur.length) segs.push(cur); segs.push([s]); cur=[]; } else cur.push(s); });
+  if(cur.length) segs.push(cur);
+  const before=all.map(s=>s.id);
+  const after=[].concat(...segs.map(seg=> seg.length>1 && !lockedIds.has(seg[0].id) ? optimizeSeq(seg).map(s=>s.id) : seg.map(s=>s.id)));
+  const byId=Object.fromEntries(all.map(s=>[s.id,s]));
+  const seqBefore=before.map(id=>byId[id]), seqAfter=after.map(id=>byId[id]);
+  let b=null, a=null, src='hav';
+  if(netState()==='online'){
+    try{ b=await fetchOSRM(seqBefore); a=await fetchOSRM(seqAfter); src=b.src; }
+    catch(e){ b=null; a=null; }
+  }
+  if(!b){
+    const kb=stopsKey(seqBefore), ka=stopsKey(seqAfter);
+    if(ROUTE_SEED[kb] && ROUTE_SEED[ka]){ b={...ROUTE_SEED[kb]}; a={...ROUTE_SEED[ka]}; src='seed'; }
+  }
+  if(!b){ b=havRoute(seqBefore); a=havRoute(seqAfter); src='hav'; }
+  OPT.day=day; OPT.before=before; OPT.after=after; OPT.b=b; OPT.a=a; OPT.src=src;
+  const same=after.join('>')===before.join('>');
+  const diffKm=b.km-a.km, diffMin=b.min-a.min;
+  const srcLabel = src==='osrm'?'OSRM 실제 도로 경로':src==='proxy'?'OSRM(백엔드 경유)':src==='seed'?'내장 실제 도로 경로':'직선거리 추정(오프라인)';
+  const body=document.getElementById('optBody'); if(!body) return;
+  body.innerHTML=`
+    <div class="routebox">
+      <div class="cell"><div class="tiny muted">최적화 전</div><b>${fmtKm(b.km)}</b><div class="tiny muted">${fmtMin(b.min)}</div></div>
+      <div class="cell" style="background:#ECFDF5"><div class="tiny muted">최적화 후</div><b style="color:#047857">${fmtKm(a.km)}</b><div class="tiny muted">${fmtMin(a.min)}</div></div>
+    </div>
+    <div class="small" style="margin-top:8px">${same?'<b class="pill green">이미 최적 순서입니다</b>':diffKm>0.05?`<b class="pill green">${fmtKm(diffKm)} · ${fmtMin(diffMin)} 단축</b>`:'<span class="pill amber">거의 차이 없음</span>'}</div>
+    <div class="tiny muted" style="margin-top:6px">기준: ${srcLabel}${lockedIds.size?' · 고정 '+lockedIds.size+'곳 유지':''}</div>
+    <div class="list" style="margin-top:10px">${seqAfter.map((s,i)=>`<div class="routecard"><span class="numdot" style="background:${DAY_COLORS[allMapDays().indexOf(day)%DAY_COLORS.length]}">${i+1}</span><div style="flex:1;min-width:0"><b class="small">${esc(s.name)}</b>${i>0?`<div class="leg">${fmtKm(a.legs[i-1]?a.legs[i-1].km:havKm(seqAfter[i-1],s))} · ${fmtMin(a.legs[i-1]?a.legs[i-1].min:0)}</div>`:''}</div></div>`).join('')}</div>
+    <div class="tiny muted" style="margin-top:8px">적용하면 이 날 일정의 시간은 이른 순서대로 다시 배정됩니다. 되돌리기는 지도 화면에서 1회 가능합니다.</div>`;
+  const acts=document.getElementById('optActions');
+  if(acts) acts.innerHTML=`${same?'':`<button class="btn block" data-action="applyOpt">최적 동선으로 순서 적용</button>`}<button class="btn ghost block" style="margin-top:8px" data-action="close">닫기</button>`;
+}
+
+function applyOptimize(){
+  const t=activeTrip(); if(!t || !OPT.day) return;
+  const day=OPT.day;
+  const items=allItin().filter(i=>i.day===day && i.poiId && POI[i.poiId]);
+  const used=new Set(); const ordered=[];
+  (OPT.after||[]).forEach(pid=>{
+    const it=items.find(i=>!used.has(i.id) && i.poiId===pid);
+    if(it){ used.add(it.id); ordered.push(it); }
+  });
+  items.forEach(it=>{ if(!used.has(it.id)) ordered.push(it); });
+  if(!ordered.length) return;
+  const snapshot=ordered.map(it=>({id:it.id, order:it.order, time:it.time}));
+  LS.set('mta:routeopt:undo:'+t.id, {day, at:Date.now(), items:snapshot});
+  const orders=ordered.map(it=>it.order||0).sort((a,b)=>a-b);
+  const times=ordered.map(it=>it.time||'').sort();
+  ordered.forEach((it,i)=>{ it.order=orders[i]; it.time=times[i]||it.time; saveItin(it); });
+  closeSheet(); toast('최적 동선으로 순서를 적용했어요');
+  RT.key=''; RT.leafletKey=''; render();
+}
+function undoOptimize(){
+  const t=activeTrip(); if(!t) return;
+  const snap=LS.get('mta:routeopt:undo:'+t.id, null);
+  if(!snap || !snap.items) { toast('되돌릴 최적화 기록이 없어요'); return; }
+  snap.items.forEach(s=>{ const it=LS.get('mta:itin:'+s.id, null); if(it){ it.order=s.order; it.time=s.time; saveItin(it); } });
+  LS.del('mta:routeopt:undo:'+t.id);
+  RT.key=''; RT.leafletKey=''; toast('적용 전 순서로 되돌렸어요'); render();
+}
+
+/* ---------- 지도 화면 ---------- */
 function viewMap(){
   const mt=activeTrip();
   if(!mt) return `<div class="hello"><h1>지도 · 동선</h1><p>여행을 먼저 만들어 주세요</p></div>`+noTripCard();
-  if(!demoMode() || !/제주/.test(mt.dest)){
-    const q=encodeURIComponent(mt.dest+' 여행');
+  const q=encodeURIComponent(mt.dest+' 여행');
+  const all=mapItems();
+  if(!all.length){
     return `<div class="hello"><h1>지도 · 동선</h1><p>${esc(mt.title)}</p></div>
-    <div class="notice" style="margin-bottom:12px"><span>ⓘ</span><div>${demoMode()?`이 앱의 동선 지도는 <b>제주 확인 장소</b> 기준입니다. ${esc(mt.dest)}의 지도는 아래 링크로 연결합니다.`:`실사용 여행에서는 <b>데모 장소 지도를 표시하지 않습니다.</b> 아래는 이 여행의 일정과 지도 앱 링크입니다. <button class="btn ghost sm" style="margin-left:6px" data-action="startDemo">데모 둘러보기</button>`}</div></div>
+    <div class="notice" style="margin-bottom:12px"><span>ⓘ</span><div>${demoMode()?`이 앱의 지도에는 <b>제주 확인 장소 23곳</b>의 좌표가 있습니다. ${esc(mt.dest)}의 좌표는 아직 없습니다.`:`실사용 여행의 장소 좌표가 아직 없어 지도를 그리지 않습니다. 일정에 확인된 장소를 넣으면 지도·동선이 표시됩니다.`} 아래 링크로 지도 앱을 엽니다.${demoMode()?'':' <button class="btn ghost sm" data-action="startDemo">데모 둘러보기</button>'}</div></div>
     <div class="card pad"><div class="chips">
       <a class="pill blue" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버 지도</a>
       <a class="pill blue" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${q}">카카오맵</a>
@@ -2231,27 +2625,60 @@ function viewMap(){
     <div class="sec"><div class="sec-h"><h2>이 여행 일정</h2><span class="tiny muted">${allItin().length}개</span></div>
     <div class="list">${allItin().map(i=>`<div class="card pad"><div class="row" style="justify-content:space-between"><b class="small">${esc(i.title)}</b><span class="tiny muted">${D.label(i.day)} ${esc(i.time)}</span></div></div>`).join('')||'<div class="empty card">일정이 없어요.</div>'}</div></div>`;
   }
-  const all=allItin().filter(i=>i.poiId&&POI[i.poiId]);
-  const allDays=[...new Set(all.map(i=>i.day))].sort();
+  const allDays=allMapDays();
   if(mapDay!=='all' && !allDays.includes(mapDay)) mapDay='all';
-  const items=mapDay==='all'?all:all.filter(i=>i.day===mapDay);
   const days=mapDay==='all'?allDays:[mapDay];
-  const counts={}; items.forEach(i=>{const a=POI[i.poiId].area; counts[a]=(counts[a]||0)+1;});
-  const seqs=days.map(d=>{const arr=[]; items.filter(i=>i.day===d).forEach(i=>{const a=POI[i.poiId].area; if(arr[arr.length-1]!==a) arr.push(a);}); return arr;});
-  return `<div class="hello"><h1>지도 · 동선</h1><p>지역 단위 개략 동선입니다. 실제 축척·도로가 아니며, 지역을 누르면 장소 목록이 열립니다.</p></div>
-  <div class="mapwrap"><svg viewBox="0 0 360 200" role="img" aria-label="제주 지역별 동선도">
-    <rect width="360" height="200" fill="#EAF3FF"/>
-    <path d="M48 96 C52 84 72 70 98 62 C130 52 168 48 205 49 C242 50 278 55 308 63 C326 68 338 76 341 86 C344 96 334 105 318 113 C296 124 268 137 238 146 C208 155 178 159 148 156 C118 153 90 144 72 131 C55 119 45 107 48 96 Z" fill="#E8F1E6" stroke="#93C5FD" stroke-width="1.4"/>
-    <text x="176" y="110" text-anchor="middle" font-size="9" fill="#94A3B8" font-weight="700" letter-spacing="2">JEJU</text>
-    ${seqs.map((seq,di)=>{ if(seq.length<2) return ''; const pts=seq.map(a=>{const pos=AREA_POS[a]||[33.45,126.5]; return xy(pos[0],pos[1]);}); const path=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' '); return `<path d="${path}" fill="none" stroke="${DAY_COLORS[di%DAY_COLORS.length]}" stroke-width="1.7" stroke-dasharray="4 2" opacity=".65" stroke-linejoin="round"/>`; }).join('')}
-    ${Object.entries(counts).map(([a,n])=>{ const pos=AREA_POS[a]||[33.45,126.5]; const [x,y]=xy(pos[0],pos[1]); return `<g class="pin" data-map-area="${a}"><circle cx="${x}" cy="${y}" r="10" fill="var(--surface)" stroke="var(--blue)" stroke-width="2"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8" fill="var(--blue)" font-weight="800">${n}</text><text x="${x}" y="${y-14}" text-anchor="middle" font-size="7.5" fill="#334155" font-weight="700">${a}</text></g>`; }).join('')}
-    <g><rect x="8" y="8" width="112" height="15" rx="7" fill="#fff" opacity=".9"/><text x="15" y="18.5" font-size="7" fill="#475569">원 숫자 = 이 지역 일정 수</text></g>
-  </svg></div>
-  <div class="tiny muted" style="margin-top:6px">지역 대표 좌표에 찍힌 개략 위치입니다. 실제 위치·경로는 아래 길찾기 링크로 확인하세요.</div>
-  <div class="chips" style="margin-top:10px"><button class="chip ${mapDay==='all'?'on':''}" data-mapday="all">전체</button>${allDays.map((d,i)=>`<button class="chip ${mapDay===d?'on':''}" data-mapday="${d}">${D.label(d)}</button>`).join('')}</div>
+  const stops={}; days.forEach(d=>stops[d]=dayStops(all,d));
+  const key=days.map(d=>d+'|'+stopsKey(stops[d]||[])).join(';');
+  if(RT.key!==key && !RT.loading){ RT.loading=true; setTimeout(()=>loadRoutes(days,stops,key),0); }
+  const ready=RT.key===key;
+  const net=netState();
+  const totalKm=ready?days.reduce((s,d)=>s+((RT.days[d]||{}).km||0),0):0;
+  const totalMin=ready?days.reduce((s,d)=>s+((RT.days[d]||{}).min||0),0):0;
+  const srcs=ready?days.map(d=>(RT.days[d]||{}).src):[];
+  const src=srcs.includes('osrm')?'osrm':srcs.includes('proxy')?'proxy':srcs.includes('seed')?'seed':'hav';
+  const srcText = src==='osrm'?'OSRM 실제 도로 경로':src==='proxy'?'OSRM (미니앱 백엔드 경유)':src==='seed'?'미리 계산한 실제 도로 경로(내장)':src==='hav'?'직선거리 추정 — 실제 도로 아님':'계산 중';
+  const useLeaflet = net==='online';
+  if(useLeaflet && ready && RT.leafletKey!==key) setTimeout(()=>drawLeaflet(days,stops,key),0);
+  if(!useLeaflet) RT.leafletKey='';
+  const undoRec=LS.get('mta:routeopt:undo:'+(activeTrip()||{}).id, null);
 
-  <div class="sec"><div class="sec-h"><h2>일자별 장소</h2><span class="tiny muted">${items.length}개${mapDay==='all'?'':' · '+D.label(mapDay)}</span></div>
-    ${days.map((d,i)=>`<div class="card pad" style="margin-bottom:8px"><b class="small" style="color:${DAY_COLORS[i%DAY_COLORS.length]}">${D.label(d)}</b><div style="margin-top:6px">${items.filter(x=>x.day===d).map((it,n)=>{const p=POI[it.poiId]; return `<div class="routecard"><span class="numdot" style="background:${DAY_COLORS[i%DAY_COLORS.length]}">${n+1}</span><div style="flex:1;min-width:0"><b class="small">${esc(it.title)}</b><div class="tiny muted">${esc(p.area)} · ${esc(it.time)}</div></div><button class="btn ghost sm" data-map-open="${p.id}">길찾기</button></div>`;}).join('')}</div></div>`).join('')}
+  return `<div class="hello"><h1>지도 · 동선</h1><p>${useLeaflet?'OpenStreetMap 실제 지도 · OSRM 도로 경로':'오프라인/미니앱 모드 — 실제 도로 형태를 SVG로 그립니다'}</p></div>
+  ${!ready?`<div class="card pad tiny muted" style="margin-bottom:10px">경로를 계산하는 중… ${RT.err?`<span class="pill amber">${esc(RT.err)}</span>`:''}</div>`:''}
+  <div class="mapwrap ${useLeaflet?'mapcanvas':''}" style="position:relative" id="${useLeaflet?'omap':'omapsvg'}">
+    ${useLeaflet?'':svgRouteMap(days,stops)}
+    ${useLeaflet?'':`<div class="mapzoom"><button data-mzoom="in" aria-label="확대">＋</button><button data-mzoom="out" aria-label="축소">－</button></div>`}
+    <div class="mapbadge">${useLeaflet?'Ⓜ OpenStreetMap · OSRM':'SVG 동선 · 외부 타일 차단'}</div>
+  </div>
+  <div class="maplegend">${days.map(d=>`<span><i style="background:${DAY_COLORS[allDays.indexOf(d)%DAY_COLORS.length]}"></i>${D.label(d).split('(')[0]}</span>`).join('')}</div>
+  <div class="row" style="justify-content:space-between;margin-top:10px;gap:8px">
+    <div class="routebox" style="flex:1">
+      <div class="cell"><div class="tiny muted">총 이동거리</div><b>${ready?fmtKm(totalKm):'—'}</b></div>
+      <div class="cell"><div class="tiny muted">예상 이동시간</div><b>${ready?fmtMin(totalMin):'—'}</b></div>
+    </div>
+  </div>
+  <div class="tiny muted" style="margin-top:6px">${ready?`기준: <b>${srcText}</b>`:' '} · 차량 기준 · 정체·주차 시간 제외</div>
+  ${src==='hav'?`<div class="notice" style="margin-top:10px"><span>ⓘ</span><div>외부망이 없어 <b>직선거리 추정치</b>입니다. 앱(PWA)에서 열면 OSRM 실제 도로 거리·시간이 표시됩니다.</div></div>`:''}
+  <div class="chips" style="margin-top:12px"><button class="chip ${mapDay==='all'?'on':''}" data-mapday="all">전체 일정</button>${allDays.map(d=>`<button class="chip ${mapDay===d?'on':''}" data-mapday="${d}">${D.label(d).split('(')[0]}</button>`).join('')}</div>
+
+  <div class="sec card pad">
+    <div class="sec-h"><h2 style="font-size:15px">동선 최적화</h2><span class="tiny muted">지역 묶음 · 2-opt</span></div>
+    <p class="tiny muted" style="margin-top:6px">하루 방문 순서를 다시 계산해 이동거리·시간을 비교합니다. 적용 전/후를 보고 결정하세요.</p>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn" data-action="openOptimize">동선 최적화 실행</button>
+      ${undoRec?`<button class="btn ghost" data-action="undoOptimize">최적화 적용 되돌리기</button>`:''}
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-h"><h2>일자별 경유지</h2><span class="tiny muted">${mapDay==='all'?all.length+'곳 · 전체':D.label(mapDay)}</span></div>
+    ${days.map((d,i)=>{
+      const col=DAY_COLORS[allDays.indexOf(d)%DAY_COLORS.length];
+      const r=RT.days[d]||{};
+      return `<div class="card pad" style="margin-bottom:8px">
+        <div class="row" style="justify-content:space-between"><b class="small" style="color:${col}">${D.label(d)}</b><span class="tiny muted">${r.km!=null?fmtKm(r.km)+' · '+fmtMin(r.min):'—'}</span></div>
+        <div style="margin-top:6px">${(stops[d]||[]).map((s,n)=>`<div class="routecard"><span class="numdot" style="background:${col}">${n+1}</span><div style="flex:1;min-width:0"><b class="small">${esc(s.name)}</b>${n>0&&r.legs&&r.legs[n-1]?`<div class="leg">${fmtKm(r.legs[n-1].km)} · ${fmtMin(r.legs[n-1].min)}</div>`:''}</div><button class="btn ghost sm" data-mpoi="${s.id}">정보</button></div>`).join('')||'<div class="tiny muted">이 날은 좌표가 있는 장소가 없어요.</div>'}</div>
+      </div>`;
+    }).join('')}
   </div>
 
   <div class="sec card pad">
@@ -2273,9 +2700,12 @@ function geoNearby(){
   },err=>{ box.textContent='위치 권한이 거부되었거나 확인할 수 없어요. 지도에서 직접 지역을 선택해 주세요.'; },{timeout:8000,maximumAge:60000});
 }
 document.addEventListener('click', e=>{
+  const z=e.target.closest('[data-mzoom]'); if(z){ mapZoom = z.dataset.mzoom==='in' ? Math.min(2.6,mapZoom*1.35) : Math.max(1,mapZoom/1.35); render(); return; }
+  const od=e.target.closest('[data-optday]'); if(od){ document.querySelectorAll('[data-optday]').forEach(x=>x.classList.toggle('on', x===od)); runOptimize(od.dataset.optday); return; }
   const ar=e.target.closest('[data-map-area]'); if(ar){ const area=ar.dataset.mapArea; const list=allItin().filter(i=>i.poiId&&POI[i.poiId]&&POI[i.poiId].area===area); openSheet(`<h3>${esc(area)} 일정 ${list.length}개</h3>`+list.map(i=>`<div class="routecard"><span class="numdot">${i.time}</span><div style="flex:1"><b class="small">${esc(i.title)}</b><div class="tiny muted">${D.label(i.day)}</div></div><button class="btn ghost sm" data-map-open="${i.poiId}">길찾기</button></div>`).join('')+`<div class="sheet-actions"><button class="btn ghost block" data-action="close">닫기</button></div>`); return; }
-  const a=e.target.closest('[data-map-open]'); if(a){ const p=POI[a.dataset.mapOpen]; if(p){ openSheet(`<h3>${p.icon} ${esc(p.name)}</h3><p class="small muted">${esc(p.addr)}</p><div class="chips" style="margin-top:12px">${mapLinks(p).map(m=>`<a class="pill blue" href="${m.url}" target="_blank" rel="noopener">${m.name}</a>`).join('')}</div><div class="sheet-actions"><button class="btn ghost block" data-action="close">닫기</button></div>`); } }
-  const c=e.target.closest('[data-map-poi]'); if(c){ const p=POI[c.dataset.mapPoi]; if(p){ openSheet(`<h3>${p.icon} ${esc(p.name)}</h3><p class="small muted">${esc(p.hours)}</p><div class="chips" style="margin-top:12px">${mapLinks(p).map(m=>`<a class="pill blue" href="${m.url}" target="_blank" rel="noopener">${m.name}</a>`).join('')}</div><div class="sheet-actions"><button class="btn ghost block" data-action="close">닫기</button></div>`); } }
+  const a=e.target.closest('[data-map-open]'); if(a){ const p=POI[a.dataset.mapOpen]; if(p){ openPoiSheet(p.id,null); } return; }
+  const c=e.target.closest('[data-mpoi]'); if(c){ openPoiSheet(c.dataset.mpoi, mapDay==='all'?null:mapDay); return; }
+  const d=e.target.closest('[data-map-poi]'); if(d){ const p=POI[d.dataset.mapPoi]; if(p){ openPoiSheet(p.id,null); } return; }
 });
 
 /* =====================================================================
@@ -2646,7 +3076,23 @@ async function testAllServices(silent){
 
 /* ---------- 3. 버전 · 업데이트 ---------- */
 const VERSION_HISTORY=[
-  { v:APP_VERSION, date:'2026-12-08', cur:true, title:'V3.0 2단계 — 설정·마법사·업데이트·백업',
+  { v:APP_VERSION, date:'2026-12-08', cur:true, title:'V3.0 3단계 — 실제 지도·도로 동선·딥링크',
+    added:['지도 탭에 Leaflet + OpenStreetMap 실제 지도(확대·축소·이동, 일자별 색상 핀, 핀 정보 팝업·일정 추가)',
+           '장소 23곳에 실제 좌표를 넣고 지도·경로에 사용 (출처: Google/카카오 지도 조회)',
+           '지도 핀 팝업에서 장소 정보·추천 사유·네이버/카카오/구글 지도로 바로 열기',
+           '일자별 경유지 목록에 구간별 도로 거리·시간 표시'],
+    improved:['지도·경로를 이원화 — PWA는 Leaflet+OSM 타일, 미니앱·오프라인은 OSRM 폴리라인 SVG 지도',
+              'OSRM 무료 API로 실제 도로 거리·예상 이동시간·도로 폴리라인 계산 (직접 호출 → 내장 경로 → 미니앱 백엔드 api/route → 직선 추정 순)',
+              '이동거리·시간이 실제 도로가 아닐 때는 “직선거리 추정”으로 화면에 명시',
+              '숙소·항공 표를 모바일(≤520px)에서 카드형 목록으로 전환 — 가로 스크롤 없이 읽기',
+              '통합검색·숙소·지도 링크의 목적지·날짜·인원 반영 정확도 개선'],
+    fixed:['네이버 항공권 왕복 딥링크 — 편도로 열리던 GMP-CJU-날짜-날짜 형식을 GMP-CJU-날짜/CJU-GMP-날짜 왕복 형식으로 수정(실측: 왕복 탭·12.30→1.5·성인 2명 선택됨)',
+           '야놀자 딥링크 — 날짜가 무시되던 yanolja.com/search 형식을 nol.yanolja.com …checkInDate·checkOutDate 형식으로 수정(실측: 12.30~01.05 6박 적용)',
+           '지도 SVG의 지역 대표 좌표 표시 → 장소 실제 좌표 기반으로 대체',
+           '여기어때·아고다 링크 점검(여기어때는 목적지·날짜·인원 반영 확인, 아고다는 웹 URL로 조건 전달 불가 확인)'],
+    data:'mta:env:net (외부망 판정), mta:routeopt:undo:<tripId> (최적화 되돌리기 1회), ROUTE_SEED (내장 도로 경로)',
+    known:['미니앱에서 날짜 변경 후에는 내장 경로가 없어 직선거리 추정으로 표시될 수 있습니다','실시간 항공·숙박 수집은 여전히 미연동','아고다 웹은 링크로 목적지·날짜를 넘길 수 없어 지도/도시 페이지만 연결합니다'] },
+  { v:'V3.0-S2', date:'2026-12-08', title:'V3.0 2단계 — 설정·마법사·업데이트·백업',
     added:['초기 시작 마법사(목적지·기간·인원/객실·유형·예산)','통합 설정·시스템 관리 화면(테마·날씨 지역·AI 가중치·데모 전환·외부 연결·백업·진단)','앱 버전·스키마 표기, version.json 기반 업데이트 확인·적용·재시도','JSON 전체 백업·복원 미리보기·직전 상태 1회 되돌리기','외부 서비스 연결 상태 표시(연결됨/미니앱 외부망 차단/미연동)'],
     improved:['예산 합계 단일화 — 일정 항목 + 일정 외 예상 항목을 홈·일정·예산이 같은 숫자로 사용','검색 조건을 여행별로 분리 — 검색이 내 여행 날짜를 덮어쓰지 않음','항공·숙소 화면이 여행 날짜·목적지를 사용'],
     fixed:['상단 헤더가 아이폰 상태 표시줄(시계)과 겹침 — env(safe-area-inset-top) 적용','입력 포커스 시 화면 확대·가로 밀림 — 모든 입력 16px','모달 주 버튼이 키보드 아래로 — 100dvh + 하단 고정 버튼','일정 날짜 탭·표 가로 잘림 — 날짜 탭 줄바꿈, 표 스크롤 힌트','SAMPLE_ID is not defined 오류','여행 날짜를 줄이면 일정이 사라짐 — 기간 밖 일정 경고·이동·삭제','데모 데이터가 실사용 화면에 섞임 — 데모 여행에서만 표시'],

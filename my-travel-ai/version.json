@@ -1,7 +1,7 @@
 {
   "app": "MY TRAVEL AI",
-  "version": "V3.0-S2",
+  "version": "V3.0-S3",
   "schemaVersion": 3,
   "releasedAt": "2026-12-08",
-  "notes": "V3.0 2단계 — 통합 설정·초기 마법사·업데이트·백업/복원·외부 연결 상태·데모 분리·P0 레이아웃 수정"
+  "notes": "V3.0 3단계 — Leaflet·OpenStreetMap 실제 지도(미니앱은 SVG 동선), OSRM 실제 도로 경로·이동시간, 동선 최적화(전/후 비교·적용·되돌리기), 네이버 항공권 왕복·야놀자 딥링크 수정, 모바일 표 카드형 전환"
 }

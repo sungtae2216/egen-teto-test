@@ -1,7 +1,7 @@
 /* MY TRAVEL AI service worker — offline shell, never caches API responses
-   V3.0-S2: 캐시 이름을 올려(v3 → v4) 이전 껍데기가 계속 보이는 문제를 막는다.
+   V3.0-S3: 캐시 이름을 올려(v4 → v5) 이전 껍데기가 계속 보이는 문제를 막는다.
    새 버전 배포 시 이 값과 APP_VERSION(index.html)·version.json 을 함께 올린다. */
-const CACHE = 'mta-v4';
+const CACHE = 'mta-v5';
 const ASSETS = ['./', './index.html', './version.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
