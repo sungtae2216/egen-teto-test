@@ -251,6 +251,14 @@ input[type=range]{width:100%;accent-color:var(--blue)}
   .toast{bottom:88px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .topbar,.tabbar,.toast,.modal,.no-print{display:none!important}
+  body{background:#fff;color:#000}
+  #app{padding:0;max-width:none}
+  .view{padding:0}
+  .card,.ticket,.itin .item{box-shadow:none;border-color:#ccc}
+  .ticket{background:#0F172A!important;-webkit-print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -392,31 +400,31 @@ const POIS = [
    tags:['카페','오션뷰','애월','사진'], dur:'1시간', mapq:'카페 봄날 애월',
    sub:{visitor:85,buzz:95,value:60,access:68,fresh:90}, conf:'중간',
    note:'한담해변 바로 옆. 선주문·후입장. 주차 소형 15대.'},
-  {id:'heestay', type:'stay', icon:'🏡', name:'희스테이 (성산 독채 풀빌라)', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 온평서로 28-7',
+  {id:'heestay', type:'stay', kind:'펜션', icon:'🏡', name:'희스테이 (성산 독채 풀빌라)', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 온평서로 28-7',
    hours:'입실 16:00 / 퇴실 11:00', closed:'-', fee:190000, feeNote:'평일 190,000원 / 주말·공휴일 210,000원 (기본 4인, 3박 이상, 공과금 별도)',
    tel:'070-7954-1417', src:'희스테이 공식', url:'https://www.jejuheestay.co.kr/', checked:CHECKED,
    tags:['독채','풀빌라','성산','가족'], dur:'숙박', mapq:'희스테이 성산',
    sub:{visitor:80,buzz:65,value:60,access:55,fresh:90}, conf:'중간',
    note:'수영장·자쿠지·바베큐 추가비 없음. 보증금 20만원, 공과금 실비 정산. 3박 이상 예약.'},
-  {id:'stanford', type:'stay', icon:'🏨', name:'스탠포드호텔제주', area:'애월', addr:'제주특별자치도 제주시 애월읍 애월해안로 406',
+  {id:'stanford', type:'stay', kind:'호텔', icon:'🏨', name:'스탠포드호텔제주', area:'애월', addr:'제주특별자치도 제주시 애월읍 애월해안로 406',
    hours:'체크인 15:00 / 체크아웃 11:00', closed:'-', fee:168150, feeNote:'12/14 1박 최저 168,150원 (제주닷컴 조회) — 여행 날짜 재확인 필요',
    tel:'064-799-6020', src:'제주닷컴', url:'https://www.jeju.com/hotel/poolvilla', checked:CHECKED,
    tags:['호텔','애월','오션뷰','조식'], dur:'숙박', mapq:'스탠포드호텔제주',
    rating:4.4, reviews:79, sub:{visitor:82,buzz:70,value:70,access:75,fresh:85}, conf:'중간',
    note:'전 객실 바다 조망. 조식 15,000원(사전예약 할인). 엘리베이터 없는 저층 동 있음.'},
-  {id:'shilla', type:'stay', icon:'🏨', name:'제주신라호텔', area:'중문', addr:'제주특별자치도 서귀포시 중문관광로72번길 75',
+  {id:'shilla', type:'stay', kind:'리조트', icon:'🏨', name:'제주신라호텔', area:'중문', addr:'제주특별자치도 서귀포시 중문관광로72번길 75',
    hours:'체크인 15:00 / 체크아웃 11:00', closed:'-', fee:null, feeNote:'가격 미확인 (예약 1588-1142)',
    tel:'064-735-5114', src:'신라호텔 공식', url:'https://www.shillahotels.com/ko/theshilla/jeju/introduction/about.do', checked:CHECKED,
    tags:['5성','중문','리조트','수영장'], dur:'숙박', mapq:'제주신라호텔',
    sub:{visitor:85,buzz:80,value:45,access:70,fresh:90}, conf:'중간',
    note:'중문관광단지. 600번 리무진 신라호텔입구 정류장 이용.'},
-  {id:'lotte', type:'stay', icon:'🏨', name:'롯데호텔 제주', area:'중문', addr:'제주특별자치도 서귀포시 중문관광로72번길 35',
+  {id:'lotte', type:'stay', kind:'리조트', icon:'🏨', name:'롯데호텔 제주', area:'중문', addr:'제주특별자치도 서귀포시 중문관광로72번길 35',
    hours:'체크인 15:00 / 체크아웃 11:00', closed:'-', fee:202821, feeNote:'KAYAK 노출 최저 202,821원부터 (조회 시점·날짜 변동)',
    tel:'1577-0360', src:'KAYAK / 롯데호텔', url:'https://www.kayak.co.kr/%EC%84%9C%EA%B7%80%ED%8F%AC-%ED%98%B8%ED%85%94-%EB%A1%AF%EB%8D%B0-%ED%98%B8%ED%85%94-%EC%A0%9C%EC%A3%BC.95803.ksp', checked:CHECKED,
    tags:['5성','중문','리조트','수영장'], dur:'숙박', mapq:'롯데호텔 제주',
    sub:{visitor:85,buzz:80,value:45,access:70,fresh:85}, conf:'중간',
    note:'사계절 야외 온수풀(해온) 투숙객 무료. 600번 리무진 켄싱턴리조트 중문점입구(롯데호텔입구) 하차.'},
-  {id:'suwaki', type:'stay', icon:'🏊', name:'수와키 풀빌라 (성산)', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 수산리 2364-1',
+  {id:'suwaki', type:'stay', kind:'펜션', icon:'🏊', name:'수와키 풀빌라 (성산)', area:'성산', addr:'제주특별자치도 서귀포시 성산읍 수산리 2364-1',
    hours:'입실 15:30 / 퇴실 10:30', closed:'-', fee:263200, feeNote:'여기어때 노출 263,200원 (날짜 미지정, 확인 필요)',
    tel:'-', src:'여기어때', url:'https://www.yeogi.com/domestic-accommodations/72486', checked:CHECKED,
    tags:['독채','온수풀','성산','프라이빗'], dur:'숙박', mapq:'수와키 풀빌라',
@@ -460,9 +468,9 @@ const COST = {
 
 const STYLES = ['가성비','맛집','휴양','자연','관광','쇼핑','사진','야경','술집','역사','문화','액티비티','가족여행','혼자 여행','커플 여행','친구 여행'];
 const CATS = [
-  ['항공권','✈️','flights'],['호텔','🏨','stays'],['모텔·펜션','🏡','stays'],['리조트','🌴','stays'],
-  ['캠핑·글램핑','🏕️','stays'],['게스트하우스','🛏️','stays'],['맛집','🍽️','food'],['관광지','📍','sights'],
-  ['AI 일정','🧭','course'],['가계부','🧾','ledger'],['준비물','🎒','prep'],['여행 지도','🗺️','map']
+  ['항공권','✈️','flights',''],['호텔','🏨','stays','호텔'],['모텔·펜션','🏡','stays','모텔·펜션'],['리조트','🌴','stays','리조트'],
+  ['캠핑·글램핑','🏕️','stays','캠핑·글램핑'],['게스트하우스','🛏️','stays','게스트하우스'],['맛집','🍽️','food',''],['관광지','📍','sights',''],
+  ['AI 일정','🧭','course',''],['가계부','🧾','ledger',''],['준비물','🎒','prep',''],['여행 지도','🗺️','map','']
 ];
 
 /* =====================================================================
@@ -683,11 +691,15 @@ function viewHome(){
     </div>
 
     <div class="sec"><div class="sec-h"><h2>무엇을 찾으세요?</h2><span class="tiny muted">카테고리 ${CATS.length}</span></div>
-      <div class="catgrid">${CATS.map(([n,ic,v])=>`<button class="cat" data-go="${v}"><span class="ic">${ic}</span>${n}</button>`).join('')}</div>
+      <div class="catgrid">${CATS.map(([n,ic,v,f])=>`<button class="cat" ${f?`data-staycat="${f}"`:`data-go="${v}"`}><span class="ic">${ic}</span>${n}</button>`).join('')}</div>
     </div>
 
     <div class="sec"><div class="sec-h"><h2>최근 검색</h2><span class="more" data-go="saved">전체</span></div>
       <div class="quick">${recentSearches().slice(0,4).map(r=>`<a class="pill blue" href="#" data-action="recent" data-q="${esc(r.split(' ')[0])}">${esc(r)}</a>`).join('') || `<span class="tiny muted">아직 검색 기록이 없어요. 통합검색에서 시작해 보세요.</span>`}</div>
+    </div>
+
+    <div class="sec"><div class="sec-h"><h2>최근 본 숙소</h2><span class="more" data-go="stays">숙소</span></div>
+      <div class="list">${recentStays().length?recentStays().map(f=>`<div class="mini" data-poi="${f.id}"><div class="th">${f.icon}</div><div class="tt"><b>${esc(f.name)}</b><span>${esc(f.area)} · ${f.fee?won(f.fee)+' 기준':'가격 미확인'}</span></div>${svgArrow()}</div>`).join(''):`<div class="empty" style="padding:18px">숙소를 열어 보면 여기에 표시돼요.</div>`}</div>
     </div>
 
     <div class="sec"><div class="sec-h"><h2>저장한 항공권 · 숙소</h2><span class="more" data-go="saved">전체</span></div>
@@ -719,6 +731,7 @@ function budgetBar(){
   <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
   <div class="tiny ${est>t.budget?'':''}" style="margin-top:5px;color:${est>t.budget?'var(--red)':'var(--green)'}">${est>t.budget?'예산 '+won(est-t.budget)+' 초과':'예산 '+won(t.budget-est)+' 여유'} · ${pct}%</div>`;
 }
+function recentStays(){ return LS.keys('mta:recent:stay:').map(k=>{const id=k.replace('mta:recent:stay:','');const p=POI[id];return p?{...p,at:LS.get(k,0)}:null;}).filter(Boolean).sort((a,b)=>b.at-a.at).slice(0,3); }
 function recentSearches(){ return LS.keys('mta:search:').map(k=>LS.get(k)).filter(Boolean).sort((a,b)=>b.at-a.at).map(x=>x.label); }
 function homeModals(){ return ''; }
 
@@ -763,7 +776,9 @@ document.addEventListener('click', (e)=>{
   const b = e.target.closest('[data-back]');
   if(b){ e.preventDefault(); if(history.length>1) history.back(); else go('home'); return; }
   const p = e.target.closest('[data-poi]');
-  if(p){ e.preventDefault(); go('poi', p.dataset.poi); return; }
+  if(p){ e.preventDefault(); const pid=p.dataset.poi; if(POI[pid]&&POI[pid].type==='stay') LS.set('mta:recent:stay:'+pid, Date.now()); go('poi', pid); return; }
+  const sc = e.target.closest('[data-staycat]');
+  if(sc){ e.preventDefault(); stayF={area:'전체',sort:'추천',am:'전체',type:sc.dataset.staycat}; go('stays'); return; }
   const a = e.target.closest('[data-action]');
   if(a){ e.preventDefault(); handleAction(a.dataset.action, a); }
 });
@@ -796,6 +811,8 @@ function handleAction(name, el){
   if(name==='searchNow'){ runSearch(); return; }
   if(name==='recent'){ const q=el.dataset.q; LS.set('mta:searchform',{dest:q}); go('search'); return; }
   if(name==='copyItin'){ copyItinerary(); return; }
+  if(name==='ics'){ exportICS(); return; }
+  if(name==='print'){ printItinerary(); return; }
   if(name==='openMaps'){ /* anchor handles it */ return; }
 }
 function setTheme(mode){
@@ -832,6 +849,7 @@ function viewSearch(){
       <label class="field"><span>출발일</span><input class="input" type="date" id="f-start" value="${f.start}"></label>
       <label class="field"><span>귀국일</span><input class="input" type="date" id="f-end" value="${f.end}"></label>
     </div>
+    <div class="chips" style="margin-bottom:10px">${[['1박2일',1],['2박3일',2],['3박4일',3],['4박5일',4],['6박7일',6]].map(([l,n])=>`<button class="chip" data-duration="${n}">${l}</button>`).join('')}</div>
     <div class="notice" id="nightsHint" style="margin-bottom:12px">여행 기간 <b>${nights}박 ${nights+1}일</b> · 자동 계산</div>
     <div class="grid g3">
       <label class="field"><span>성인</span><input class="input" type="number" min="1" id="f-adults" value="${f.adults}"></label>
@@ -842,6 +860,7 @@ function viewSearch(){
       <label class="field"><span>1인 예산 (원)</span><input class="input" type="number" id="f-budgetPer" value="${f.budgetPer}"></label>
       <label class="field"><span>선호 이동수단</span><select class="input" id="f-transport"><option ${f.transport==='렌터카'?'selected':''}>렌터카</option><option ${f.transport==='대중교통'?'selected':''}>대중교통</option><option ${f.transport==='도보'?'selected':''}>도보</option></select></label>
     </div>
+    <div class="notice" id="totalBudgetHint" style="margin-bottom:12px">전체 예산 <b>${won(f.budgetPer*(f.adults||1))}</b> · 1인 예산 × 성인 ${f.adults}명</div>
     <div class="field"><span>여행 스타일 (복수 선택)</span><div class="chips" id="f-styles">${STYLES.map(s=>`<button class="chip ${f.styles.includes(s)?'on':''}" data-style="${s}">${s}</button>`).join('')}</div></div>
     <button class="btn block" data-action="searchNow">${svgPlane(16)} 통합검색 실행</button>
     <button class="btn ghost block" style="margin-top:8px" data-go="recommend">목적지 미정 추천 보기</button>
@@ -1038,21 +1057,26 @@ function saveItinForm(){
 /* =====================================================================
    STAYS / FOOD / SIGHTS
    ===================================================================== */
-let stayF={area:'전체',sort:'추천',am:'전체'};
+let stayF={area:'전체',sort:'추천',am:'전체',type:'전체'};
 let foodF={area:'전체',meal:'전체',sort:'추천'};
 function viewStays(){
   let list=POIS.filter(p=>p.type==='stay');
+  if(stayF.type!=='전체'){
+    if(stayF.type==='모텔·펜션') list=list.filter(p=>p.kind==='펜션'||p.kind==='모텔');
+    else list=list.filter(p=>p.kind===stayF.type);
+  }
   if(stayF.area!=='전체') list=list.filter(p=>p.area===stayF.area);
   if(stayF.am!=='전체') list=list.filter(p=>(p.tags||[]).includes(stayF.am));
   if(stayF.sort==='가격') list=[...list].sort((a,b)=>(a.fee||9e9)-(b.fee||9e9));
   else list=[...list].sort((a,b)=>(aiScore(b).score||0)-(aiScore(a).score||0));
   const areas=['전체',...new Set(POIS.filter(p=>p.type==='stay').map(p=>p.area))];
   const ams=['전체','수영장','온수풀','조식','주차','오션뷰','독채'];
-  return `<div class="hello"><h1>숙소</h1><p>실제 확인된 숙소 정보 + 예약처별 검색 링크 · 가격은 기준일을 표시합니다</p></div>
+  return `<div class="hello"><h1>숙소${stayF.type!=='전체'?' · '+stayF.type:''}</h1><p>실제 확인된 숙소 정보 + 예약처별 검색 링크 · 가격은 기준일을 표시합니다</p></div>
+  ${stayF.type!=='전체'?`<div class="notice" style="margin-bottom:10px"><span>🔎</span><div><b>${stayF.type}</b> 필터가 적용되어 있습니다. 확인된 업소가 없으면 미확인으로 표시하고 검색 링크를 제공합니다. <button class="pill blue" data-staytype="전체" style="border:0">필터 해제</button></div></div>`:''}
   <div class="chips" style="margin-bottom:8px">${areas.map(a=>`<button class="chip ${stayF.area===a?'on':''}" data-sarea="${a}">${a}</button>`).join('')}</div>
   <div class="chips" style="margin-bottom:12px">${ams.map(a=>`<button class="chip ${stayF.am===a?'on':''}" data-sam="${a}">${a==='전체'?'전체 편의':a}</button>`).join('')}
     <span class="chip ${stayF.sort==='추천'?'on':''}" data-ssort="추천">AI 추천순</span><span class="chip ${stayF.sort==='가격'?'on':''}" data-ssort="가격">가격순</span></div>
-  <div class="wide3">${list.map(stayCard).join('')}</div>
+  ${list.length?`<div class="wide3">${list.map(stayCard).join('')}</div>`:`<div class="card pad empty">이 유형에서 실제로 확인된 업소가 아직 없어요.<br><span class="tiny">미확인 업소를 추천처럼 보여주지 않습니다. 아래 검색 링크에서 직접 확인하세요.</span><div class="chips" style="justify-content:center;margin-top:12px"><a class="pill blue" target="_blank" rel="noopener" href="https://www.yanolja.com/search/${encodeURIComponent('제주 '+stayF.type)}?checkIn=2026-12-30&checkOut=2027-01-05&adult=2">야놀자에서 ${stayF.type} 검색</a><a class="pill blue" target="_blank" rel="noopener" href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent('제주 '+stayF.type)}&checkIn=2026-12-30&checkOut=2027-01-05&adult=2">여기어때에서 검색</a></div></div>`}
   <div class="sec"><div class="sec-h"><h2>같은 숙소, 판매처별 가격</h2><span class="tiny muted">조건이 다른 상품은 분리 표기</span></div>
     <div class="tablewrap"><table><thead><tr><th>숙소</th><th>기준</th><th>1박 가격</th><th>가격 기준일</th><th>확인 상태</th><th>예약</th></tr></thead><tbody>
     ${list.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.hours.includes('체크인')?p.hours.split('/')[0].trim():'기준 상이')}</td><td><b>${p.fee?won(p.fee):'미확인'}</b></td><td>${p.fee?'2026-12-07 조회':'—'}</td><td>${p.fee?'<span class="pill amber">날짜 재확인</span>':'<span class="pill gray">미확인</span>'}</td><td><a href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent(p.name)}&checkIn=2026-12-30&checkOut=2027-01-05&adult=2" target="_blank" rel="noopener">검색</a></td></tr>`).join('')}
@@ -1104,6 +1128,7 @@ function poiRow(p){
 }
 function viewPoi(){
   const p=POI[route.param]; if(!p) return `<div class="empty">장소를 찾을 수 없어요.</div>`;
+  if(p.type==='stay'){ const rk='mta:recent:stay:'+p.id; if(Date.now()-(LS.get(rk,0)||0)>60000) LS.set(rk,Date.now()); }
   const s=aiScore(p); const t=trip();
   const maps=mapLinks(p);
   return `<div class="hello"><div class="row" style="justify-content:space-between"><h1 style="font-size:22px">${p.icon} ${esc(p.name)}</h1><button class="iconbtn" data-action="fav" data-id="${p.id}" style="font-size:22px;color:var(--amber)">${isFav(p.id)?'★':'☆'}</button></div><p>${esc(p.area)} · ${esc(p.addr)}</p></div>
@@ -1189,7 +1214,7 @@ function viewItinerary(){
   </div>`;}).join('')}</div>`:`<div class="card pad empty">이 날은 일정이 없어요.<br><button class="btn sm" style="margin-top:10px" data-action="addItin">일정 추가</button></div>`}
   <div class="row" style="gap:8px;margin-top:14px"><button class="btn" style="flex:1" data-action="addItin">＋ 일정 추가</button><button class="btn ghost" style="flex:1" data-go="course">3코스 보기</button></div>
   <div class="notice" style="margin-top:14px"><span>🔒</span><div>고정(Lock)한 일정은 코스 적용·순서 변경·삭제가 되지 않습니다. 예약이 확정된 일정은 고정해 두세요.</div></div>
-  <div class="sec card pad"><div class="sec-h"><h2 style="font-size:15px">일정 전체 내보내기</h2></div><div class="row" style="gap:8px"><button class="btn ghost sm" data-action="copyItin">텍스트로 복사</button><button class="btn ghost sm" data-go="data">JSON 백업</button></div><div class="tiny muted" style="margin-top:8px">PDF·카카오톡 공유는 기기 공유 시트(복사 후 붙여넣기)로 이용할 수 있습니다.</div></div>`;
+  <div class="sec card pad"><div class="sec-h"><h2 style="font-size:15px">일정 전체 내보내기</h2></div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-action="copyItin">텍스트로 복사</button><button class="btn ghost sm" data-action="ics">달력(.ics)</button><button class="btn ghost sm" data-action="print">인쇄/PDF</button><button class="btn ghost sm" data-go="data">JSON 백업</button></div><div class="tiny muted" style="margin-top:8px">PDF는 인쇄/PDF로 저장하고, 카카오톡 공유는 텍스트 복사 후 붙여넣기로 보낼 수 있습니다.</div></div>`;
 }
 function copyItinerary(){
   const items=allItin(); const lines=[`[MY TRAVEL AI] ${trip().title}`];
@@ -1197,6 +1222,16 @@ function copyItinerary(){
   const text=lines.join('\n');
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>toast('일정을 복사했어요')).catch(()=>fallbackCopy(text)); } else fallbackCopy(text);
 }
+function exportICS(){
+  const t=trip(); const d=x=>x.replace(/-/g,''); const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MY TRAVEL AI//KO','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+    'UID:'+t.id+'@mytravelai','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d(t.start),'DTEND;VALUE=DATE:'+d(D.add(t.end,1)),
+    'SUMMARY:'+t.title,'LOCATION:'+t.dest,'DESCRIPTION:'+t.title+' · MY TRAVEL AI','END:VEVENT','END:VCALENDAR'];
+  const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='my-travel-ai-'+t.start+'.ics'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500); toast('달력 파일(.ics)을 만들었어요');
+}
+function printItinerary(){ window.print(); }
 function fallbackCopy(text){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('일정을 복사했어요');}catch(e){toast('복사에 실패했어요');} ta.remove(); }
 
 /* =====================================================================
@@ -1210,6 +1245,7 @@ function viewBudget(){
     <div class="row" style="justify-content:space-between"><div><div class="tiny muted">예상 총비용</div><b style="font-size:24px">${won(est)}</b></div><div style="text-align:right"><div class="tiny muted">예산</div><b style="font-size:16px">${won(t.budget)}</b></div></div>
     <div class="bar" style="margin:10px 0"><i style="width:${Math.min(100,est/t.budget*100)}%;background:${over?'var(--red)':'linear-gradient(90deg,var(--blue),var(--sky))'}"></i></div>
     <div class="tiny" style="color:${over?'var(--red)':'var(--green)'}">${over?'예산보다 '+won(est-t.budget)+' 많아요':'예산 안에서 '+won(t.budget-est)+' 남아요'}</div>
+    <div class="tiny muted" style="margin-top:8px">일정에 입력된 활동·식비 합계 <b>${won(allItin().reduce((a,i)=>a+(i.cost||0),0))}</b> · 모델의 식비+관광 예상 ${won(COST.food.krw+COST.tickets.krw)}</div>
     <div class="row" style="margin-top:12px;gap:8px"><input class="input" id="budgetInput" type="number" value="${t.budget}" style="flex:1"><button class="btn sm" data-action="saveBudget">예산 저장</button></div>
   </div>
   <div class="sec"><div class="sec-h"><h2>항목별 내역</h2><span class="tiny muted">근거 표시</span></div>
@@ -1526,6 +1562,7 @@ function bindViewExtra(v){
   v.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{ v.querySelectorAll('[data-scope]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); const f=defaultForm(); f.scope=b.dataset.scope; LS.set('mta:searchform',f); render(); });
   v.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
   v.querySelectorAll('[data-sarea]').forEach(b=>b.onclick=()=>{stayF.area=b.dataset.sarea; render();});
+  v.querySelectorAll('[data-staytype]').forEach(b=>b.onclick=()=>{stayF.type=b.dataset.staytype; render();});
   v.querySelectorAll('[data-sam]').forEach(b=>b.onclick=()=>{stayF.am=b.dataset.sam; render();});
   v.querySelectorAll('[data-ssort]').forEach(b=>b.onclick=()=>{stayF.sort=b.dataset.ssort; render();});
   v.querySelectorAll('[data-farea]').forEach(b=>b.onclick=()=>{foodF.area=b.dataset.farea; render();});
@@ -1534,9 +1571,12 @@ function bindViewExtra(v){
   v.querySelectorAll('[data-stag]').forEach(b=>b.onclick=()=>{sightF=b.dataset.stag; render();});
   v.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{itinDay=b.dataset.day; render();});
   v.querySelectorAll('[data-mapday]').forEach(b=>b.onclick=()=>{mapDay=b.dataset.mapday; render();});
+  v.querySelectorAll('[data-duration]').forEach(b=>b.onclick=()=>{const st=document.getElementById('f-start'); const en=document.getElementById('f-end'); if(st&&en){ en.value=D.add(st.value, Number(b.dataset.duration)); const n=D.diff(st.value,en.value); const h=document.getElementById('nightsHint'); if(h) h.innerHTML='여행 기간 <b>'+n+'박 '+(n+1)+'일</b> · 자동 계산'; toast(n+'박 '+(n+1)+'일로 맞췄어요'); }});
   v.querySelectorAll('[data-set-theme]').forEach(b=>b.onclick=()=>setTheme(b.dataset.setTheme));
   v.querySelectorAll('[data-w]').forEach(r=>r.oninput=()=>{ const el=document.getElementById('wv-'+r.dataset.w); if(el) el.textContent=r.value; });
   const imp=document.getElementById('importFile'); if(imp) imp.onchange=()=>{ if(imp.files[0]) importJSON(imp.files[0]); };
+  const bp=document.getElementById('f-budgetPer'), bAd=document.getElementById('f-adults');
+  if(bp&&bAd){ const updB=()=>{ const h=document.getElementById('totalBudgetHint'); if(h) h.innerHTML='전체 예산 <b>'+won((Number(bp.value)||0)*(Number(bAd.value)||1))+'</b> · 1인 예산 × 성인 '+(Number(bAd.value)||1)+'명'; }; bp.oninput=updB; bAd.oninput=updB; }
   const start=document.getElementById('f-start'), end=document.getElementById('f-end');
   if(start&&end){ const upd=()=>{ const n=D.diff(start.value,end.value); const nEl=document.getElementById('nightsHint'); if(nEl) nEl.innerHTML='여행 기간 <b>'+n+'박 '+(n+1)+'일</b> · 자동 계산'; }; start.onchange=upd; end.onchange=upd; }
 }
