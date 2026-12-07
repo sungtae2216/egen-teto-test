@@ -2442,11 +2442,11 @@ function drawLeaflet(days, stops, key){
     if(RT.map){ try{ RT.map.remove(); }catch(e){} RT.map=null; }
     const map=L.map('omap',{zoomControl:false,scrollWheelZoom:false,attributionControl:true});
     L.control.zoom({position:'topright'}).addTo(map);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:19, attribution:'© OpenStreetMap'
     }).addTo(map);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).on('tileerror',()=>{
-      RT.mode='svg'; if(!RT.tileFailWarned){ RT.tileFailWarned=true; toast('타일을 불러오지 못해 개략 지도로 표시합니다'); }
+    tiles.on('tileerror',()=>{
+      if(!RT.tileFailWarned){ RT.tileFailWarned=true; toast('타일을 불러오지 못해 개략 지도로 표시합니다'); }
     });
     const bounds=[];
     days.forEach(d=>{
