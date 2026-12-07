@@ -2770,7 +2770,7 @@ function planCompare(c){
   return `<div class="sec"><div class="sec-h"><h2>3가지 코스 비교</h2><span class="tiny muted">${D.label(c.start)}~${D.label(D.add(c.start,c.nights))} · ${c.adults}명${c.children?'·어린이 '+c.children:''}</span></div>
   <div class="wide3">${list.map(pl=>`
     <div class="card pad">
-      <div class="row" style="justify-content:space-between"><b style="font-size:15.5px">${pl.icon} ${esc(pl.name)}</b><span>${pl.kind==='value'?'<span class="pill green">추천</span>':(pl.total===cheapest.total?'<span class="pill blue">최저가</span>':(pl===fastest?'<span class="pill blue">최단 이동</span>':''))}</span></div>
+      <div class="row" style="justify-content:space-between"><b style="font-size:15.5px">${pl.icon} ${esc(pl.name)}</b><span>${pl.kind==='value'?'<span class="pill pick">추천</span>':(pl.total===cheapest.total?'<span class="pill best">최저가</span>':(pl===fastest?'<span class="pill blue">최단 이동</span>':''))}</span></div>
       <p class="tiny muted" style="margin-top:5px;min-height:36px">${esc((PLAN_KINDS.find(k=>k.key===pl.kind)||{}).desc||'')}</p>
       <div class="kv"><span>예상 비용</span><b>${won(pl.total)}</b></div>
       <div class="kv"><span>1인당</span><b>${won(pl.perPerson)}</b></div>
@@ -2808,7 +2808,7 @@ function planFramework(c){
   <div class="sec"><div class="sec-h"><h2>예산 프레임워크</h2><span class="tiny muted">추정 단가 · 실제 검색 필요</span></div>
   <div class="wide3">${tiers.map((p,i)=>`
     <div class="card pad">
-      <div class="row" style="justify-content:space-between"><b>${p.name}</b>${i===1?'<span class="pill green">추천</span>':''}</div>
+      <div class="row" style="justify-content:space-between"><b>${p.name}</b>${i===1?'<span class="pill pick">추천</span>':''}</div>
       <div style="margin-top:6px"><b style="font-size:20px">${won(p.total)}</b><div class="tiny muted">1인 ${won(p.perPerson)}</div></div>
       ${budgetItemRows(p)}
       <button class="btn ghost sm block" style="margin-top:8px" data-action="planBudgetApply" data-tier="${p.tier}">이 예산 적용</button>
@@ -2998,7 +2998,7 @@ function viewBudget(){
     <div class="chips" style="margin-bottom:10px">${BUDGET_MODES.map(([v,n])=>`<button class="chip ${bmode===v?'on':''}" data-action="setBudgetMode" data-id="${v}">${n}</button>`).join('')}</div>
     <div class="wide3">${plans.map((p,i)=>`
       <div class="card pad" style="${p.tier==='value'?'border:1px solid color-mix(in srgb,var(--blue) 40%,var(--line))':''}">
-        <div class="row" style="justify-content:space-between"><b style="font-size:15px">${p.name}</b><span>${p.tier==='value'?'<span class="pill green">추천</span>':(applied&&applied.tier===p.tier?'<span class="pill blue">적용됨</span>':'')}</span></div>
+        <div class="row" style="justify-content:space-between"><b style="font-size:15px">${p.name}</b><span>${p.tier==='value'?'<span class="pill pick">추천</span>':(applied&&applied.tier===p.tier?'<span class="pill blue">적용됨</span>':'')}</span></div>
         <div style="margin-top:6px"><b style="font-size:20px">${won(p.total)}</b><div class="tiny muted">1인 ${won(p.perPerson)} · ${p.pax}명 기준</div></div>
         ${budgetItemRows(p)}
         <div class="tiny muted" style="margin-top:6px">확인 가격: ${p.checkedLabels.length?p.checkedLabels.join('·'):'없음'}${p.estimatedLabels.length?' · 추정: '+p.estimatedLabels.join('·'):''}</div>
@@ -4762,7 +4762,7 @@ function viewAi(){
   <div class="setgrid">
   ${setsec('실행 우선순위 (무료 먼저)','①',`
     <div class="mod"><span class="ic">🧮</span><div class="tt"><b>1순위 · 자체 엔진</b><span>규칙·확인 장소 DB·예산 3안·OSRM 경로 — 기기에서 계산, 비용 0원</span></div><span class="pill green">항상 사용</span></div>
-    <div class="mod"><span class="ic">💬</span><div class="tt"><b>2순위 · 피클 무료 AI</b><span>prompt: 링크로 요청을 피클 화면에 넘김 — 피클이 검색해 답합니다(앱이 답을 받아오지는 않음)</span></div><span class="pill amber">무료</span></div>
+    <div class="mod"><span class="ic">💬</span><div class="tt"><b>2순위 · 피클 무료 AI</b><span>prompt: 링크로 요청을 피클 화면에 넘김 — 피클이 검색해 답합니다(앱이 답을 받아오지는 않음)</span></div><span class="pill free">무료</span></div>
     <div class="mod"><span class="ic">🤖</span><div class="tt"><b>3순위 · OpenAI 유료 API</b><span>동의 + API 키 + 예산이 모두 갖춰지고, 요청할 때만 호출</span></div><span class="pill ${paidReady?'blue':'gray'}">${paidReady?'대기':'잠김'}</span></div>
     <div class="tiny muted" style="margin-top:8px">피클의 무료 사용량·잔여량은 앱에서 확인할 수 없습니다(피클 앱 안에서 확인). OpenAI 잔액·청구는 <a href="${AI_CONSOLE_SRC}" target="_blank" rel="noopener">OpenAI 콘솔</a>에서 확인하세요. 앱이 임의로 잔여량을 표시하지 않습니다.</div>`, false)}
 
