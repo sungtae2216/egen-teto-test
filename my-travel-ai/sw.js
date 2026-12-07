@@ -1,5 +1,5 @@
 /* MY TRAVEL AI service worker — offline shell, never caches API responses */
-const CACHE = 'mta-v2';
+const CACHE = 'mta-v3'; /* V1.1: bump clears the old app shell on iPhone */
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

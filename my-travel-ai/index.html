@@ -232,6 +232,35 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .sheet{width:100%;max-width:560px;background:var(--surface);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .22s ease}
 @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
 .sheet h3{font-size:17px;font-weight:800;margin-bottom:12px}
+/* ---------- V1.1: trips · reasons · conditions ---------- */
+.check{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.check .bx{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;color:#fff;background:var(--surface);flex:none}
+.check.on{border-color:var(--blue);color:var(--text);background:color-mix(in srgb,var(--blue) 7%,var(--surface))}
+.check.on .bx{background:var(--blue);border-color:var(--blue)}
+.check.on .bx:after{content:"✓"}
+.checkgrid{display:flex;flex-wrap:wrap;gap:7px}
+.whyline{font-size:11.8px;color:var(--muted);margin-top:7px;line-height:1.55}
+.whyline b{color:var(--text)}
+.whyd{margin-top:5px}
+.whyd summary{font-size:11.5px;font-weight:700;color:var(--blue);cursor:pointer;list-style:none}
+.whyd summary::-webkit-details-marker{display:none}
+.whyd summary:before{content:"▾ "}
+.whyd[open] summary:before{content:"▴ "}
+.whyd .pros,.whyd .cons{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+.whyd .pros b{color:var(--green)}
+.whyd .cons b{color:var(--red)}
+.whyd .caution{font-size:11.5px;color:var(--amber);margin-top:5px}
+.whyacts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.whyacts button{font-size:11.5px;padding:4px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-weight:700}
+.tripcard .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tripcard.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.13)}
+.danger{color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 34%,var(--line))!important}
+.empty-hero{padding:28px 18px;text-align:center}
+.empty-hero .ic{font-size:44px;line-height:1}
+.empty-hero h2{font-size:19px;margin-top:10px}
+.empty-hero p{font-size:13px;color:var(--muted);margin-top:6px}
+.condsum{display:flex;flex-wrap:wrap;gap:6px}
+.resultcount{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--surface2);font-family:var(--num);font-size:12.5px;font-weight:700}
 /* ---------- PC wide ---------- */
 @media(min-width:760px){
   .catgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -273,7 +302,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
 /* =====================================================================
-   MY TRAVEL AI V1.0 — single-file PWA
+   MY TRAVEL AI V1.1 — single-file PWA
    All travel facts below were checked on 2026-12-07 (see src/checked).
    Prices that could not be verified for the exact travel dates are marked
    as 추정 or 미확인 and are never shown as confirmed prices.
@@ -285,8 +314,8 @@ const TRIP_ID = 'jeju-2026';
 const DEFAULT_TRIP = {
   id: TRIP_ID, title: '제주 겨울 6박 7일', dest: '제주', country: '대한민국',
   start: '2026-12-30', end: '2027-01-05', adults: 2, children: 0, rooms: 1,
-  budget: 2500000, styles: ['맛집','자연','사진','휴양'],
-  departFrom: '김포', base: '성산 3박 + 애월 3박'
+  budget: 2500000, styles: ['맛집','자연','사진','휴양'], sample: true,
+  departFrom: '김포', fromCode: 'GMP', destCode: 'CJU', base: '성산 3박 + 애월 3박'
 };
 
 /* ---------- verified place data ---------- */
@@ -442,6 +471,140 @@ const POIS = [
 
 const POI = Object.fromEntries(POIS.map(p=>[p.id,p]));
 
+/* =====================================================================
+   V1.1 — recommendation reasons (앱 자체 분석)
+   확인된 정보(운영시간·요금·출처·리뷰 수)와 앱 지표(방문객 평가·후기
+   빈도·가격 만족·접근성·최신성)만으로 작성했습니다. 확인되지 않은
+   블로그 인용문구·없는 리뷰는 만들지 않습니다.
+   ===================================================================== */
+const REASONS = {
+  seongsan:{styles:['자연','사진','가성비','커플 여행','친구 여행'],
+    line:'유네스코 세계자연유산으로 확인된 대표 일출 명소. 12/31 일출 07:38에 맞추기 좋고, 성인 5,000원으로 가격 만족도가 높습니다.',
+    pros:['유네스코 자연유산 · 사진·일출 태그 최다','성인 5,000원으로 가격 만족도 높음','정상까지 40~50분, 반나절 일정에 맞음'],
+    cons:['겨울 세벽 바람 강함 · 방한 필수','주차장에서 매표소까지 도보'],
+    caution:'매월 첫째 월요일 휴무(공휴일이면 다음 날), 11~2월 매표 마감 17:00.'},
+  manjanggul:{styles:['자연','가성비','가족 여행','친구 여행'],
+    line:'비·눈이 오는 날에도 일정을 지킬 수 있는 실내 용암동굴. 2026-05-30 재개방 후 입장이 가능한 상태입니다.',
+    pros:['실내라 겨울 비·눈에 강함','성인 4,000원으로 저렴','약 1km 왕복으로 1시간 30분'],
+    cons:['내부 기온이 낮아 겉옷 필요','매월 첫째 수요일 휴관'],
+    caution:'매월 첫째 수요일 휴무. 매표·입장 마감 17:00.'},
+  seopjikoji:{styles:['가성비','자연','사진','커플 여행','혼자 여행'],
+    line:'입장 무료로 성산일출봉을 배경으로 걷는 해안 산책로. 무료 관광지 중 사진 만족도가 가장 높습니다.',
+    pros:['입장 무료(주차만 유료)','성산일출봉 뷰 · 일출 코스','1시간 30분이면 충분'],
+    cons:['겨울 바람이 매우 강함','그늘·실내 대피 공간 없음'],
+    caution:'주차 30분 1,000원, 이후 15분마다 500원, 1일 최대 3,000원.'},
+  udo:{styles:['자연','사진','액티비티','친구 여행','커플 여행'],
+    line:'배로 15분이면 닿는 섬 일주. 겨울에도 성산발 08:00~17:00 30분 간격 운항을 확인했고, 차 없이 버스로도 일주할 수 있습니다.',
+    pros:['섬 일주 · 해안 사진','현장 발권이라 계획이 단순','반나절 코스로 적당'],
+    cons:['기상에 따라 결항','현장 발권 대기 · 신분증 필수'],
+    caution:'온라인 예약 불가, 승선신고서 왕복 2장 작성. 렌터카 차량 선적은 별도 요금. 2026-01-10부터 성인 왕복 11,000원.'},
+  osulloc:{styles:['가성비','휴양','커플 여행','가족 여행','혼자 여행'],
+    line:'관람 무료에 차밭 산책과 티카페를 함께. 실내 위주라 겨울 일정의 쉼표로 넣기 좋습니다.',
+    pros:['관람·주차 무료','실내 카페 + 차밭 산책','비 오는 날 대체 일정'],
+    cons:['시음·체험은 별도 요금','주말 오후 혼잡'],
+    caution:'외부 음식 반입 금지. 09:00~18:00(하절기 19:00).'},
+  aquaplanet:{styles:['가족 여행','액티비티','휴양'],
+    line:'겨울 제주에서 아이와 갈 수 있는 대표 실내 액티비티. 대인 45,500원으로 가격 부담은 있지만 2시간 20분을 채웁니다.',
+    pros:['전부 실내 · 날씨 영향 없음','가족 태그 · 아이 동반 적합','온라인 사전구매가 현장가보다 저렴'],
+    cons:['2인 91,000원으로 일정 중 가장 비쌈','주말 오후 인파'],
+    caution:'오션아레나 공연 시간은 지역 블로그 안내(10:50·12:50·14:50·16:20)로 현장 확인 권장.'},
+  camellia:{styles:['자연','사진','가족 여행','커플 여행'],
+    line:'겨울 동백 개화 시기에 맞춘 정원. 사진 목적이면 1시간 30분으로 충분합니다.',
+    pros:['겨울 동백 · 사진','연중무휴','산책로가 평탄해 가족과 함께'],
+    cons:['개화 상황에 따라 만족도 차이','성인 12,000원'],
+    caution:'개화 상황은 방문 전 공식 안내 확인. 입장 마감 17:00.'},
+  hallasan:{styles:['자연','액티비티','혼자 여행','친구 여행'],
+    line:'탐방 무료로 제주를 가장 크게 느끼는 코스. 성판악 9.6km 편도 4시간 30분이라 체력·장비가 준비된 경우에만 권합니다.',
+    pros:['탐방 무료(예약제)','겨울 설경 · 등산 만족도 최상','하루를 온전히 쓰는 일정'],
+    cons:['왕복 6~9시간 · 체력 소모 큼','동절기 진달래밭 11:30 통제'],
+    caution:'아이젠·방한 필수, 예약 확인. 정상 하산 13:30, 진달래밭 대피소 15:30 통제.'},
+  jusang:{styles:['가성비','자연','사진','커플 여행','가족 여행'],
+    line:'중문관광단지와 가까워 호텔 일정과 묶기 좋은 해안 절경. 성인 2,000원으로 가격 부담이 거의 없습니다.',
+    pros:['2,000원 · 1시간 코스','중문 숙소와 동선 짧음','파도·주상절리 사진'],
+    cons:['파도 치는 날 출입 통제 가능','그늘 없음'],
+    caution:'입장 마감 17:30(일몰에 따라 변동).'},
+  donsadon:{styles:['맛집','친구 여행','커플 여행','가족 여행'],
+    line:'제주 흑돼지 근고기를 400g·600g 단위로 파는 대표 맛집. 후기 언급량이 가장 많아 첫 흑돼지로 무난합니다.',
+    pros:['흑돼지 후기·언급 최다','주차 가능','제주시 동선에 있음'],
+    cons:['예약 불가 · 웨이팅','600g 66,000원(후기 기준)'],
+    caution:'매주 화요일 휴무. 가격은 방문 후기 기준이라 변동 가능.'},
+  ollae:{styles:['맛집','가성비','혼자 여행','친구 여행','가족 여행'],
+    line:'단일 메뉴 고기국수 11,000원. 공항 출발 전 아침으로 동선이 좋고 가성비 만족도가 높습니다.',
+    pros:['11,000원 단일 메뉴','아침 08:00 오픈','공항 가는 길에 위치'],
+    cons:['주차 불가(주변 유료)','일요일 휴무 · 오픈 직후 웨이팅'],
+    caution:'08:00~15:00, 매주 일요일 휴무.'},
+  greunbada:{styles:['맛집','친구 여행','가족 여행','커플 여행'],
+    line:'성산항 600m 해산물 식당. 점심특선 3,000원 할인 안내가 있어 점심에 넣기 좋습니다.',
+    pros:['성산 숙소에서 도보권','점심특선 할인','활고등어회·전복뚝배기'],
+    cons:['화요일 휴무','회 가격은 시가'],
+    caution:'가격 미확인 메뉴 있음. 08:00~21:30, 매주 화요일 휴무.'},
+  seongsanpo:{styles:['맛집','친구 여행','커플 여행'],
+    line:'부채새우회가 시그니처인 성산 횟집. 저녁 해산물을 원할 때 후보로 올렸습니다.',
+    pros:['부채새우회 60,000원','연중무휴','성산 중심'],
+    cons:['저녁 피크 대기','모둠회는 시가'],
+    caution:'가격은 2026-12-07 확인 기준. 저녁 대기 가능.'},
+  jeonmang:{styles:['맛집','커플 여행','가족 여행','친구 여행'],
+    line:'성산권 리뷰 1,693건·4.4점으로 후기 표본이 가장 많은 곳. 회와 흑돼지를 함께 파는 예약제 식당입니다.',
+    pros:['리뷰 1,693건 · 4.4점','캐치테이블 예약 링크','성산일출봉 인근'],
+    cons:['가격대 높음($$$)','영업시간 확인 필요'],
+    caution:'Google 12:00~22:00 표기, 휴무 확인 필요.'},
+  baekrok:{styles:['맛집','가성비','가족 여행'],
+    line:'섭지코지 방향 횟집으로 4.0점·205건. 무난한 가격대의 회를 원할 때 후보입니다.',
+    pros:['섭지코지 동선','회 메뉴 중심','주차 가능'],
+    cons:['평점 4.0으로 상대적으로 낮음','휴무 확인 필요'],
+    caution:'휴무일 확인 필요. 09:00~21:30.'},
+  haenyeo:{styles:['맛집','혼자 여행','가족 여행'],
+    line:'성산 신양리 해산물 위주 식당, 4.2점·152건. 현지인 태그가 붙은 곳입니다.',
+    pros:['현지인 태그','신양리 해안 동선','4.2점'],
+    cons:['리뷰 표본 적음','가격 미확인'],
+    caution:'휴무일 확인 필요. 10:00~21:00.'},
+  bomnal:{styles:['휴양','사진','커플 여행','혼자 여행','친구 여행'],
+    line:'한담해변 바로 옆 오션뷰 카페. 애월 일정의 사진·휴식 지점으로 넣었습니다.',
+    pros:['오션뷰 · 사진','09:00~21:30 연중무휴','애월 해안 산책과 연결'],
+    cons:['선주문 후입장','주차 15대 소형'],
+    caution:'음료 가격 미확인. 라스트오더 21:00.'},
+  heestay:{styles:['가족 여행','휴양','친구 여행','커플 여행'],
+    line:'성산 독채 풀빌라. 수영장·자쿠지·바베큐 추가비가 없고 기본 4인이라 가족·친구 단위에 맞습니다.',
+    pros:['독채 · 수영장·자쿠지 추가비 없음','기본 4인 · 가족 태그','3박 이상 예약 가능'],
+    cons:['3박 이상 조건','보증금 20만원 · 공과금 실비','가격은 날짜별 확인 필요'],
+    caution:'평일 190,000원/주말 210,000원(기본 4인, 3박 이상). 보증금 20만원.'},
+  stanford:{styles:['휴양','커플 여행','가족 여행'],
+    line:'전 객실 바다 조망 호텔. 애월 해안에 있어 카페·해안 산책과 묶기 좋습니다.',
+    pros:['전 객실 오션뷰','조식 사전예약 할인','애월 해안 동선'],
+    cons:['12/30~1/5 실제 요금 미확인(12/14 기준)','엘리베이터 없는 저층 동'],
+    caution:'표시가는 12/14 1박 168,150원으로 여행 날짜 재확인 필요. 조식 15,000원.'},
+  shilla:{styles:['휴양','가족 여행','커플 여행'],
+    line:'중문관광단지 5성 호텔. 수영장·리조트 시설을 우선할 때 후보입니다.',
+    pros:['5성 · 중문관광단지','600번 리무진 접근','수영장'],
+    cons:['가격 미확인(1588-1142)','가격대 높음'],
+    caution:'요금 미확인 — 공식 예약처 확인 필요.'},
+  lotte:{styles:['휴양','가족 여행','커플 여행'],
+    line:'사계절 야외 온수풀(해온)이 투숙객 무료인 중문 5성 호텔. 겨울 수영이 목적이면 1순위입니다.',
+    pros:['해온 온수풀 무료','중문관광단지','600번 리무진 하차 지점'],
+    cons:['1박 202,821원부터(KAYAK 노출)','날짜별 변동 큼'],
+    caution:'표시가는 KAYAK 노출 최저가로 조회 시점·날짜에 따라 달라집니다.'},
+  suwaki:{styles:['휴양','커플 여행','친구 여행','가족 여행'],
+    line:'24시간 온수풀 무료 독채. 평가 9.7(12건)로 표본은 적지만 만족도가 높게 기록된 곳입니다.',
+    pros:['24시간 온수풀 무료','독채 프라이빗','평가 9.7'],
+    cons:['평가 12건으로 표본 적음','1박 263,200원(날짜 미지정)'],
+    caution:'여기어때 노출가로 날짜 미지정 — 실제 날짜 요금 확인 필요. 바베큐 30,000원.'},
+  cju:{styles:[],
+    line:'제주 도착·출발 거점. 렌터카하우스 셔틀과 600번 리무진 위치를 확인해 두면 동선이 짧아집니다.',
+    pros:['24시간','렌터카 셔틀·리무진 안내 확인','공항 출발 전 마지막 식사 동선'],
+    cons:['우도·성산까지 차로 1시간 이상'],
+    caution:'렌터카 셔틀은 렌터카하우스로 이동. 600번 리무진 GATE 5.'}
+};
+POIS.forEach(p=>{
+  const r = REASONS[p.id];
+  if(r){ p.why = r; p.styles = r.styles || []; }
+  if(p.rating) p.reviewSummary = `외부 평점 ${p.rating}점 · 리뷰 ${p.reviews||0}건 확인`;
+  else p.reviewSummary = `외부 리뷰 수 미확인 · 앱 지표(방문객 ${p.sub?p.sub.visitor:'—'}, 후기 빈도 ${p.sub?p.sub.buzz:'—'})`;
+});
+
+/* ---------- airport codes (search links) ---------- */
+const AIRPORT = {김포:'GMP',서울:'SEL',인천:'ICN',제주:'CJU',부산:'PUS',김해:'PUS',강릉:'KAG',여수:'RSU',대구:'TAE',청주:'CJJ',포항:'KPO',군산:'KUV',후쿠오카:'FUK',오사카:'KIX',도쿄:'TYO',삿포로:'CTS',타이베이:'TPE',다낭:'DAD',방콕:'BKK',세부:'CEB',하노이:'HAN',호치민:'SGN',파리:'PAR',런던:'LON',뉴욕:'NYC',싱가포르:'SIN',발리:'DPS',코타키나발루:'BKI'};
+function airportCode(name){ if(!name) return ''; const n=String(name).replace(/\s/g,''); for(const k in AIRPORT){ if(n.includes(k)) return AIRPORT[k]; } return ''; }
+
 /* ---------- verified flights (2026-12-30 / 2027-01-05) ---------- */
 const FLIGHTS_OUT = [
   {airline:'파라타항공', no:'WE6503', dep:'19:10', arr:'20:25', dur:'1시간 15분', price:50200, tag:'12/30 전체 최저', note:'저녁 도착 — 첫날 일정은 공항 근처로'},
@@ -469,6 +632,7 @@ const COST = {
 };
 
 const STYLES = ['가성비','맛집','휴양','자연','관광','쇼핑','사진','야경','술집','역사','문화','액티비티','가족여행','혼자 여행','커플 여행','친구 여행'];
+const TRIP_TYPES = ['혼자 여행','가족 여행','커플 여행','친구 여행','가성비','휴양','맛집','자연','사진','액티비티','쇼핑','야경'];
 const CATS = [
   ['항공권','✈️','flights',''],['호텔','🏨','stays','호텔'],['모텔·펜션','🏡','stays','모텔·펜션'],['리조트','🌴','stays','리조트'],
   ['캠핑·글램핑','🏕️','stays','캠핑·글램핑'],['게스트하우스','🛏️','stays','게스트하우스'],['맛집','🍽️','food',''],['관광지','📍','sights',''],
@@ -503,7 +667,73 @@ const D = {
 /* =====================================================================
    app state
    ===================================================================== */
-const trip = () => LS.get('mta:trip:'+TRIP_ID, DEFAULT_TRIP);
+/* =====================================================================
+   trips — V1.1 multi-trip registry
+   mta:trips (array) + mta:activeTrip + mta:trip:<id> (same object)
+   itinerary / ledger keys each belong to a trip through tripId
+   ===================================================================== */
+function sampleTrip(){ return JSON.parse(JSON.stringify(DEFAULT_TRIP)); }
+function tripsAll(){
+  let list = LS.get('mta:trips', null);
+  if(!Array.isArray(list)){
+    const legacy = LS.keys('mta:trip:').map(k=>LS.get(k)).filter(t=>t&&t.id);
+    list = legacy;
+  }
+  return list.filter(t=>t&&t.id);
+}
+function saveTrips(list){ LS.set('mta:trips', list); }
+function activeId(){ return LS.get('mta:activeTrip', null); }
+function activeTrip(){
+  const list = tripsAll();
+  return list.find(t=>t.id===activeId()) || list[0] || null;
+}
+function trip(){ return activeTrip() || sampleTrip(); }
+function isSample(t){ return !!t && t.sample === true; }
+function curTripId(){ const t=activeTrip(); return t?t.id:null; }
+function upsertTrip(t, makeActive){
+  const list = tripsAll();
+  const i = list.findIndex(x=>x.id===t.id);
+  if(i>=0) list[i]=t; else list.push(t);
+  saveTrips(list);
+  LS.set('mta:trip:'+t.id, t);
+  if(makeActive!==false) LS.set('mta:activeTrip', t.id);
+}
+function setActiveTrip(id){
+  LS.set('mta:activeTrip', id);
+  const t = tripsAll().find(x=>x.id===id);
+  if(t && REGION_XY[t.dest]){
+    const s=LS.get('mta:settings',{region:'성산',theme:'system'});
+    s.region=t.dest; LS.set('mta:settings',s);
+  }
+  itinDay=null; mapDay='all';
+}
+function deleteTripData(id, listLen){
+  LS.keys('mta:itin:').forEach(k=>{ const it=LS.get(k); if(it && (it.tripId===id || (!it.tripId && listLen<=1))) LS.del(k); });
+  LS.keys('mta:ledger:').forEach(k=>{ const e=LS.get(k); if(e && (e.tripId===id || (!e.tripId && listLen<=1))) LS.del(k); });
+  LS.del('mta:course:'+id); LS.del('mta:trip:'+id);
+}
+function removeTrip(id){
+  const before = tripsAll();
+  const list = before.filter(t=>t.id!==id);
+  saveTrips(list);
+  deleteTripData(id, before.length);
+  if(activeId()===id) LS.set('mta:activeTrip', list[0]?list[0].id:'');
+}
+function resetItinOf(id){
+  LS.keys('mta:itin:').forEach(k=>{ const it=LS.get(k); if(it && (it.tripId===id || (!it.tripId && !tripsAll().some(t=>t.id!==id)))) LS.del(k); });
+  LS.del('mta:course:'+id);
+}
+function restoreSampleTrip(){
+  const existing = tripsAll().find(t=>t.id===SAMPLE_ID);
+  if(existing){ setActiveTrip(existing.id); toast('샘플 제주 여행으로 전환했어요'); go('home'); return; }
+  const t = sampleTrip();
+  upsertTrip(t, true);
+  LS.set('mta:budget:'+TRIP_ID, {total:t.budget, spentNote:'예상 비용은 항목으로 자동 계산됩니다'});
+  applyCourseNow('optimal', true);
+  PREP.forEach((p,i)=> LS.set('mta:check:'+TRIP_ID+':'+p.id, i<3));
+  toast('샘플 제주 여행을 다시 불러왔어요'); go('home');
+}
+
 const weights = () => LS.get('mta:weights', {visitor:30,buzz:25,value:20,access:15,fresh:10});
 function aiScore(p){
   const w = weights();
@@ -513,10 +743,21 @@ function aiScore(p){
   if(!tw) return {score:null, note:'자료 부족'};
   return {score: Math.round(sum/tw), note: p.conf==='높음'?'신뢰도 높음':'신뢰도 중간'};
 }
-function allItin(){ return LS.keys('mta:itin:').map(k=>LS.get(k)).filter(Boolean).sort((a,b)=> (a.order||0)-(b.order||0)); }
+function allItin(tripId){
+  const tid = tripId || curTripId();
+  const first = tripsAll()[0];
+  return LS.keys('mta:itin:').map(k=>LS.get(k)).filter(Boolean)
+    .filter(i=> i.tripId ? i.tripId===tid : (first && first.id===tid))
+    .sort((a,b)=> (a.order||0)-(b.order||0));
+}
 function saveItin(it){ LS.set('mta:itin:'+it.id, it); }
 function delItin(id){ LS.del('mta:itin:'+id); }
-function allLedger(){ return LS.keys('mta:ledger:').map(k=>LS.get(k)).filter(Boolean); }
+function allLedger(tripId){
+  const tid = tripId || curTripId();
+  const first = tripsAll()[0];
+  return LS.keys('mta:ledger:').map(k=>LS.get(k)).filter(Boolean)
+    .filter(e=> e.tripId ? e.tripId===tid : (first && first.id===tid));
+}
 function allFav(){ return LS.keys('mta:fav:').map(k=>({id:k.replace('mta:fav:','')})).filter(f=>f.id); }
 function isFav(id){ return LS.get('mta:fav:'+id, false); }
 function toggleFav(id){ const v=!isFav(id); if(v) LS.set('mta:fav:'+id, true); else LS.del('mta:fav:'+id); return v; }
@@ -526,15 +767,35 @@ function toggleFav(id){ const v=!isFav(id); if(v) LS.set('mta:fav:'+id, true); e
    ===================================================================== */
 function seed(){
   if(LS.get('mta:seed:v1', false)) return;
-  LS.set('mta:trip:'+TRIP_ID, DEFAULT_TRIP);
-  LS.set('mta:budget:'+TRIP_ID, {total:DEFAULT_TRIP.budget, spentNote:'예상 비용은 아래 항목으로 자동 계산됩니다'});
+  const t = sampleTrip();
+  LS.set('mta:trip:'+TRIP_ID, t);
+  LS.set('mta:trips', [t]);
+  LS.set('mta:activeTrip', TRIP_ID);
+  LS.set('mta:budget:'+TRIP_ID, {total:t.budget, spentNote:'예상 비용은 아래 항목으로 자동 계산됩니다'});
   LS.set('mta:settings', {region:'성산', theme:'system'});
   LS.set('mta:weights', {visitor:30,buzz:25,value:20,access:15,fresh:10});
-  // optimal course as the starting itinerary
+  // optimal course as the starting itinerary — every item starts unlocked
   applyCourseNow('optimal', true);
   // prep checklist
-  PREP.forEach((p,i)=> LS.set('mta:check:'+p.id, i<3));
+  PREP.forEach((p,i)=> LS.set('mta:check:'+TRIP_ID+':'+p.id, i<3));
   LS.set('mta:seed:v1', true);
+}
+
+/* V1.0 → V1.1: one registry, items belong to a trip, all locks released once */
+function migrateV11(){
+  if(LS.get('mta:mig:v11', false)) return;
+  let list = LS.get('mta:trips', null);
+  if(!Array.isArray(list)){
+    list = LS.keys('mta:trip:').map(k=>LS.get(k)).filter(t=>t&&t.id);
+  }
+  list = list.map(t=> t.id===TRIP_ID ? {...t, sample:true} : t);
+  saveTrips(list);
+  const first = list[0] ? list[0].id : TRIP_ID;
+  if(list.length && !activeId()) LS.set('mta:activeTrip', first);
+  LS.keys('mta:itin:').forEach(k=>{ const it=LS.get(k,null); if(it){ if(!it.tripId) it.tripId=first; if(it.lock) it.lock=false; LS.set(k,it); } });
+  LS.keys('mta:ledger:').forEach(k=>{ const e=LS.get(k,null); if(e && !e.tripId){ e.tripId=first; LS.set(k,e); } });
+  PREP.forEach(p=>{ const old=LS.get('mta:check:'+p.id, null); if(old!==null && LS.get('mta:check:'+first+':'+p.id, null)===null) LS.set('mta:check:'+first+':'+p.id, old); });
+  LS.set('mta:mig:v11', true);
 }
 
 /* =====================================================================
@@ -592,6 +853,23 @@ const PREP = [
   {id:'cash', cat:'기타', label:'현금 소액 (우도 매표소)'}
 ];
 
+/* 직접 만든 여행용 기본 준비물 (특정 지역에 묶이지 않는 항목만) */
+const PREP_GENERIC = [
+  {id:'id', cat:'서류', label:'신분증 (국내선) · 여권 (해외)'},
+  {id:'booking', cat:'예약', label:'항공·숙소 예약 확인서'},
+  {id:'transport', cat:'예약', label:'교통·렌터카 예약 확인 (운전면허증)'},
+  {id:'clothes', cat:'의류', label:'출발지·목적지 기온에 맞는 옷'},
+  {id:'shoes', cat:'의류', label:'편한 신발 · 여분 양말'},
+  {id:'charger', cat:'장비', label:'충전기 · 보조배터리'},
+  {id:'adapter', cat:'장비', label:'해외 여행 시 멀티 어댑터'},
+  {id:'medicine', cat:'기타', label:'상비약 · 멀미약'},
+  {id:'umbrella', cat:'기타', label:'우산 또는 방수 재킷'},
+  {id:'cash', cat:'기타', label:'현금·카드 소액'}
+];
+function prepList(){ return isSample(activeTrip()) ? PREP : PREP_GENERIC; }
+function prepKey(id){ const t=activeTrip(); return 'mta:check:'+(t?t.id:'none')+':'+id; }
+function prepDone(id){ return LS.get(prepKey(id), false); }
+
 /* =====================================================================
    router
    ===================================================================== */
@@ -623,7 +901,7 @@ function renderTop(){
       <button class="iconbtn" data-action="theme" aria-label="테마">${svgMoon()}</button>`;
   } else {
     t.innerHTML = `<button class="backbtn" data-back>${svgBack()} 뒤로</button><div class="sp"></div>
-      <span class="tiny muted" style="padding-right:4px">확인 ${CHECKED}</span>`;
+      <span class="tiny muted" style="padding-right:4px">V1.1 · 확인 ${CHECKED}</span>`;
   }
 }
 function renderTabs(){
@@ -651,8 +929,21 @@ function bindView(){
    HOME
    ===================================================================== */
 function dday(t){ return D.diff(D.today(), t.start); }
+function tripChips(t){
+  const list=tripsAll(); if(!list.length) return '';
+  return `<div class="chips" style="margin:-4px 0 14px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">${list.map(x=>`<button class="chip ${x.id===t.id?'on':''}" data-action="switchTrip" data-id="${x.id}" style="flex:none">${esc(x.title)}</button>`).join('')}<button class="chip" data-action="newTrip" style="flex:none">＋ 새 여행</button></div>`;
+}
+function viewNoTrip(){
+  return `<div class="hello"><h1>어디로 떠날까요?</h1><p>아직 등록된 여행이 없어요.</p></div>
+  <div class="card pad empty-hero"><div class="ic">✈️</div><h2>첫 여행을 만들어 보세요</h2>
+    <p>여행 이름·출발지·목적지·기간만 넣으면 일정·예산·검색이 바로 열립니다.</p>
+    <button class="btn block" style="margin-top:16px" data-action="newTrip">＋ 새 여행 만들기</button>
+    <button class="btn ghost block" style="margin-top:8px" data-action="restoreSample">샘플 제주 여행 다시 불러오기</button></div>
+  <div class="sec card pad"><b class="small">샘플 여행에는 무엇이 들어 있나요?</b><p class="tiny muted" style="margin-top:6px">12/30~1/5 제주 6박 7일. 실제 확인한 항공·숙소·맛집·관광지와 3개 코스(가성비·인기·최적)가 들어 있습니다.</p></div>`;
+}
 function viewHome(){
-  const t = trip();
+  const t = activeTrip();
+  if(!t) return viewNoTrip();
   const d = dday(t);
   const nights = D.diff(t.start,t.end);
   const itin = allItin();
@@ -668,14 +959,15 @@ function viewHome(){
   <div class="homegrid">
    <div>
     <div class="hello"><h1>어디로 떠날까요?</h1><p>${D.label(t.start)} 출발 · ${nights}박 ${nights+1}일 · ${t.adults}명</p></div>
+    ${tripChips(t)}
     <div class="ticket">
       <span class="jet">${svgPlane(150)}</span>
       <div class="k">NEXT TRIP · ${esc(t.dest)}</div>
       <div class="dd"><b>${d>0?'D-'+d:(d===0?'D-DAY':'D+'+Math.abs(d))}</b><span>${D.label(t.start)} → ${D.label(t.end)}</span></div>
       <div class="dest">${esc(t.title)}</div>
-      <div class="meta"><span>${esc(t.departFrom)} 출발</span><span>${t.adults}명 · ${t.rooms}실</span><span>${esc(t.base)}</span></div>
+      <div class="meta"><span>${esc(t.departFrom)} 출발</span><span>${t.adults}명 · ${t.rooms}실</span>${t.base?`<span>${esc(t.base)}</span>`:''}</div>
       <div class="cut"></div>
-      <div class="foot"><span>예상 총비용<br><b>${wonShort(estimateTotal())}원</b></span><span>예산<br><b>${wonShort(t.budget)}원</b></span><span>왕복 항공<br><b>${wonShort(COST.flights.krw)}원</b></span></div>
+      <div class="foot"><span>예상 총비용<br><b>${wonShort(estimateTotal(t))}원</b></span><span>예산<br><b>${wonShort(t.budget)}원</b></span><span>왕복 항공<br><b>${isSample(t)?wonShort(COST.flights.krw)+'원':'—'}</b></span></div>
     </div>
 
     <div class="grid g2" style="margin-top:12px">
@@ -713,23 +1005,27 @@ function viewHome(){
     <div class="card pad" style="margin-bottom:12px">
       <div class="sec-h"><h2 style="font-size:15px">예산 현황</h2><span class="tiny muted">자동 계산</span></div>
       ${budgetBar()}
-      <div class="tiny muted" style="margin-top:9px">${esc(COST.lodging.note)}</div>
+      <div class="tiny muted" style="margin-top:9px">${isSample(t)?esc(COST.lodging.note):'일정에 입력한 비용 합계로 계산합니다. 항공·숙박 표준 모델은 샘플 제주 여행에만 있습니다.'}</div>
       <button class="btn soft sm block" style="margin-top:10px" data-go="budget">가계부 · 비용 보기</button>
     </div>
     <div class="card pad">
       <div class="sec-h"><h2 style="font-size:15px">실시간 AI에게 물어보기</h2></div>
       <p class="tiny muted" style="margin-bottom:10px">피클이 실제 검색·블로그 교차분석을 합니다. 아래 버튼은 이 페이지의 조건을 담아 요청을 엽니다.</p>
-      <a class="btn block" href="prompt:MY TRAVEL AI에서 제주 2026년 12월 30일~2027년 1월 5일, 성인 2명 조건으로 항공권 최저가와 숙소 후보를 실제로 검색하고, 블로그 후기를 교차 분석해서 최적 코스를 다시 짜줘">${svgPlane(16)} 정밀 검색 요청</a>
+      <a class="btn block" href="prompt:MY TRAVEL AI에서 ${esc(t.dest)} ${t.start}~${t.end}, 성인 ${t.adults}명 조건으로 항공권 최저가와 숙소 후보를 실제로 검색하고, 블로그 후기를 교차 분석해서 최적 코스를 다시 짜줘">${svgPlane(16)} 정밀 검색 요청</a>
       <button class="btn ghost block" style="margin-top:8px" data-go="saved">가격 변동 기록 보기</button>
     </div>
    </div>
   </div>${homeModals()}`;
 }
 
-function estimateTotal(){ return Object.values(COST).reduce((a,c)=>a+c.krw,0); }
+function estimateTotal(t){
+  const tr = t || activeTrip();
+  if(tr && !isSample(tr)) return allItin(tr.id).reduce((s,i)=>s+(i.cost||0),0);
+  return Object.values(COST).reduce((a,c)=>a+c.krw,0);
+}
 function budgetBar(){
-  const t=trip(); const est=estimateTotal(); const pct=Math.min(100,Math.round(est/t.budget*100));
-  return `<div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="tiny muted">예상</div><b style="font-size:19px">${won(est)}</b></div><div style="text-align:right"><div class="tiny muted">예산</div><b style="font-size:14px">${won(t.budget)}</b></div></div>
+  const t=trip(); const est=estimateTotal(t); const pct=Math.min(100,Math.round(est/(t.budget||1)*100));
+  return `<div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="tiny muted">${isSample(t)?'예상':'일정 합계'}</div><b style="font-size:19px">${won(est)}</b></div><div style="text-align:right"><div class="tiny muted">예산</div><b style="font-size:14px">${won(t.budget)}</b></div></div>
   <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
   <div class="tiny ${est>t.budget?'':''}" style="margin-top:5px;color:${est>t.budget?'var(--red)':'var(--green)'}">${est>t.budget?'예산 '+won(est-t.budget)+' 초과':'예산 '+won(t.budget-est)+' 여유'} · ${pct}%</div>`;
 }
@@ -739,7 +1035,9 @@ function homeModals(){ return ''; }
 
 /* weather */
 const WX = {0:['☀️','맑음'],1:['🌤️','대체로 맑음'],2:['⛅','구름 조금'],3:['☁️','흐림'],45:['🌫️','안개'],48:['🌫️','안개'],51:['🌦️','이슬비'],53:['🌦️','이슬비'],55:['🌧️','이슬비'],61:['🌧️','비'],63:['🌧️','비'],65:['🌧️','강한 비'],71:['🌨️','눈'],73:['🌨️','눈'],75:['❄️','강한 눈'],80:['🌦️','소나기'],81:['🌧️','소나기'],82:['⛈️','강한 소나기'],95:['⛈️','뇌우'],96:['⛈️','뇌우']};
-const REGION_XY = {성산:[33.462,126.936],제주시:[33.4996,126.5312],서귀포:[33.254,126.56],중문:[33.25,126.41],애월:[33.463,126.33]};
+const REGION_XY = {성산:[33.462,126.936],제주시:[33.4996,126.5312],서귀포:[33.254,126.56],중문:[33.25,126.41],애월:[33.463,126.33],
+  서울:[37.5665,126.978],부산:[35.1796,129.0756],강릉:[37.7519,128.8761],여수:[34.7604,127.6622],대구:[35.8714,128.6014],인천:[37.4563,126.7052],경주:[35.8562,129.2247],
+  후쿠오카:[33.5904,130.4017],오사카:[34.6937,135.5023],도쿄:[35.6762,139.6503],타이베이:[25.033,121.5654],다낭:[16.0544,108.2022],방콕:[13.7563,100.5018],세부:[10.3157,123.8854],하노이:[21.0278,105.8342]};
 function weatherText(code){ return WX[code]||['🌡️','—']; }
 async function loadWeather(){
   const s = LS.get('mta:settings',{region:'성산'});
@@ -777,45 +1075,161 @@ document.addEventListener('click', (e)=>{
   if(g){ e.preventDefault(); go(g.dataset.go); return; }
   const b = e.target.closest('[data-back]');
   if(b){ e.preventDefault(); if(history.length>1) history.back(); else go('home'); return; }
-  const p = e.target.closest('[data-poi]');
-  if(p){ e.preventDefault(); const pid=p.dataset.poi; if(POI[pid]&&POI[pid].type==='stay') LS.set('mta:recent:stay:'+pid, Date.now()); go('poi', pid); return; }
+  const a = e.target.closest('[data-action]');
+  if(a){ e.preventDefault(); handleAction(a.dataset.action, a); return; }
+  const nd = e.target.closest('[data-ntdur]');
+  if(nd){ e.preventDefault();
+    document.querySelectorAll('[data-ntdur]').forEach(x=>x.classList.remove('on')); nd.classList.add('on');
+    const st=document.getElementById('nt-start'), en=document.getElementById('nt-end');
+    if(st&&en) en.value=D.add(st.value||D.today(), Number(nd.dataset.ntdur));
+    return;
+  }
+  const ns = e.target.closest('[data-ntstyle]');
+  if(ns){ e.preventDefault(); ns.classList.toggle('on'); return; }
   const sc = e.target.closest('[data-staycat]');
   if(sc){ e.preventDefault(); stayF={area:'전체',sort:'추천',am:'전체',type:sc.dataset.staycat}; go('stays'); return; }
-  const a = e.target.closest('[data-action]');
-  if(a){ e.preventDefault(); handleAction(a.dataset.action, a); }
+  const p = e.target.closest('[data-poi]');
+  if(p){
+    if(e.target.closest('details')||e.target.closest('summary')) return;
+    e.preventDefault(); const pid=p.dataset.poi; if(POI[pid]&&POI[pid].type==='stay') LS.set('mta:recent:stay:'+pid, Date.now()); go('poi', pid); return;
+  }
 });
 function handleAction(name, el){
+  const id = el && el.dataset ? el.dataset.id : null;
   if(name==='theme'){ const cur=document.documentElement.getAttribute('data-theme')==='dark'; setTheme(cur?'light':'dark'); return; }
   if(name==='close'){ closeSheet(); return; }
-  if(name==='fav'){ const id=el.dataset.id; const v=toggleFav(id); toast(v?'저장했어요':'저장을 해제했어요'); el.textContent=v?'★':'☆'; return; }
-  if(name==='addItin'){ openAddItin(el.dataset.id); return; }
+  if(name==='fav'){ const v=toggleFav(id); toast(v?'저장했어요':'저장을 해제했어요'); el.textContent=v?'★':'☆'; return; }
+  if(name==='addItin'){ openAddItin(id); return; }
   if(name==='saveItin'){ saveItinForm(); return; }
-  if(name==='delItin'){ const id=el.dataset.id; const it=LS.get('mta:itin:'+id,null); if(it&&it.lock){ toast('고정된 일정은 삭제할 수 없어요'); return; } delItin(id); toast('일정을 삭제했어요'); render(); return; }
-  if(name==='lockItin'){ const id=el.dataset.id; const it=LS.get('mta:itin:'+id,null); if(it){ it.lock=!it.lock; saveItin(it); toast(it.lock?'고정했어요 — 코스 적용 시 유지됩니다':'고정을 해제했어요'); render(); } return; }
-  if(name==='moveUp'){ moveItin(el.dataset.id,-1); return; }
-  if(name==='moveDown'){ moveItin(el.dataset.id,1); return; }
+  if(name==='delItin'){ const it=LS.get('mta:itin:'+id,null); if(it&&it.lock){ toast('고정된 일정은 삭제할 수 없어요'); return; } delItin(id); toast('일정을 삭제했어요'); render(); return; }
+  if(name==='lockItin'){ const it=LS.get('mta:itin:'+id,null); if(it){ it.lock=!it.lock; saveItin(it); toast(it.lock?'고정했어요 — 코스 적용 시 유지됩니다':'고정을 해제했어요'); render(); } return; }
+  if(name==='unlockAll'){ const items=allItin(); let n=0; items.forEach(i=>{ if(i.lock){ i.lock=false; saveItin(i); n++; } }); toast(n?n+'개 고정을 풀었어요':'고정된 일정이 없어요'); render(); return; }
+  if(name==='moveUp'){ moveItin(id,-1); return; }
+  if(name==='moveDown'){ moveItin(id,1); return; }
   if(name==='addExpense'){ openExpense(); return; }
   if(name==='saveExpense'){ saveExpense(); return; }
-  if(name==='delExpense'){ LS.del('mta:ledger:'+el.dataset.id); toast('지출을 삭제했어요'); render(); return; }
+  if(name==='delExpense'){ LS.del('mta:ledger:'+id); toast('지출을 삭제했어요'); render(); return; }
   if(name==='applyCourse'){ askCourse(el.dataset.key); return; }
   if(name==='applyCourseNow'){ applyCourseNow(el.dataset.key); closeSheet(); return; }
   if(name==='export'){ exportJSON(); return; }
   if(name==='import'){ document.getElementById('importFile').click(); return; }
   if(name==='resetRange'){ render(); return; }
-  if(name==='toggleCheck'){{ const id=el.dataset.id; const v=!LS.get('mta:check:'+id,false); LS.set('mta:check:'+id,v); render(); return; }}
+  if(name==='toggleCheck'){{ const k=prepKey(id); const v=!LS.get(k,false); LS.set(k,v); render(); return; }}
   if(name==='geo'){ geoNearby(); return; }
-  if(name==='saveMemo'){ LS.set('mta:memo', val('tripMemo')); toast('메모를 저장했어요'); return; }
+  if(name==='saveMemo'){ LS.set('mta:memo:'+(curTripId()||'none'), val('tripMemo')); toast('메모를 저장했어요'); return; }
   if(name==='recordPrice'){ recordPrice(); return; }
   if(name==='saveSettings'){ saveSettings(); return; }
   if(name==='saveWeights'){ saveWeights(); return; }
-  if(name==='saveBudget'){ const v=Number(document.getElementById('budgetInput').value); if(v>0){ const t=trip(); t.budget=v; LS.set('mta:trip:'+TRIP_ID,t); toast('예산을 '+won(v)+'로 저장했어요'); render(); } return; }
+  if(name==='saveBudget'){ const v=Number(document.getElementById('budgetInput').value); const t=activeTrip(); if(t&&v>0){ t.budget=v; upsertTrip(t,false); toast('예산을 '+won(v)+'로 저장했어요'); render(); } return; }
   if(name==='saveTrip'){ saveTripForm(); return; }
+  if(name==='searchCopy'){
+    const durs=[...document.querySelectorAll('#f-dur .check.on')].map(x=>Number(x.dataset.duration)).sort((a,b)=>a-b);
+    const styles=[...document.querySelectorAll('#f-styles .check.on')].map(x=>x.dataset.style);
+    const txt=`MY TRAVEL AI 검색 조건: ${val('f-dest')||'목적지 미정'} ${val('f-start')}부터 ${durs.map(n=>n+'박 '+(n+1)+'일').join(' / ')||'-'} · 성인 ${val('f-adults')}명 · 1인 예산 ${val('f-budgetPer')}원 · 유형 ${styles.join('/')||'지정 없음'}`;
+    copyText(txt, '검색 조건을 복사했어요'); return;
+  }
   if(name==='searchNow'){ runSearch(); return; }
-  if(name==='recent'){ const q=el.dataset.q; LS.set('mta:searchform',{dest:q}); go('search'); return; }
+  if(name==='recent'){ const q=el.dataset.q; const f=defaultForm(); f.dest=q; f.__tripId=curTripId(); LS.set('mta:searchform',f); go('search'); return; }
   if(name==='copyItin'){ copyItinerary(); return; }
   if(name==='ics'){ exportICS(); return; }
   if(name==='print'){ printItinerary(); return; }
-  if(name==='openMaps'){ /* anchor handles it */ return; }
+  if(name==='openMaps'){ return; }
+  /* ---- V1.1 trips ---- */
+  if(name==='newTrip'){ openTripForm(); return; }
+  if(name==='editTrip'){ openTripForm(id); return; }
+  if(name==='saveNewTrip'){ saveNewTrip(); return; }
+  if(name==='switchTrip'){ setActiveTrip(id); toast('여행을 전환했어요'); go('home'); return; }
+  if(name==='askDeleteTrip'){ const t=tripsAll().find(x=>x.id===id); confirmSheet('여행 삭제', `<b>${esc(t?t.title:'')}</b>를 삭제하면 이 여행의 일정·지출도 함께 지워집니다. 되돌릴 수 없습니다.`, '이 여행 삭제', 'deleteTrip', `data-id="${id}"`); return; }
+  if(name==='deleteTrip'){ removeTrip(id); closeSheet(); toast('여행을 삭제했어요'); render(); return; }
+  if(name==='askDeleteAll'){ confirmSheet('여행 전체 삭제', '등록된 여행 '+tripsAll().length+'개와 일정·지출을 모두 삭제합니다. 되돌릴 수 없습니다. 샘플 제주 여행은 나중에 다시 불러올 수 있습니다.', '전체 삭제', 'deleteAllTrips'); return; }
+  if(name==='deleteAllTrips'){
+    const before=tripsAll();
+    before.forEach(t=>deleteTripData(t.id, before.length));
+    saveTrips([]); LS.set('mta:activeTrip','');
+    closeSheet(); toast('모든 여행을 삭제했어요'); go('trip'); return;
+  }
+  if(name==='askResetItin'){ const t=tripsAll().find(x=>x.id===id)||activeTrip(); confirmSheet('일정 초기화', `<b>${esc(t?t.title:'')}</b>의 일정을 모두 비울까요? 코스는 3코스 화면에서 다시 적용할 수 있습니다.`, '일정 비우기', 'resetItin', `data-id="${id||''}"`); return; }
+  if(name==='resetItin'){ resetItinOf(id||curTripId()); closeSheet(); toast('일정을 비웠어요'); render(); return; }
+  if(name==='restoreSample'){ restoreSampleTrip(); return; }
+  if(name==='copyWhy'){ const p=anyPlace(id); if(p) shareText(reasonText(p), '추천 사유를 복사했어요'); return; }
+  if(name==='shareWhy'){ const p=anyPlace(id); if(p) shareText(reasonText(p), '추천 사유를 복사했어요'); return; }
+  if(name==='saveWhyTxt'){ const p=anyPlace(id); if(p){ downloadText('mytravelai-'+(p.id||p.city)+'-추천사유.txt', reasonText(p)); } return; }
+  if(name==='copyCond'){ shareText(el.dataset.text||'', '검색 조건을 복사했어요'); return; }
+}
+function confirmSheet(title, bodyHtml, label, action, data){
+  openSheet(`<h3>${esc(title)}</h3><p class="small muted">${bodyHtml}</p>
+  <button class="btn block danger" style="margin-top:14px" data-action="${action}" ${data||''}>${esc(label)}</button>
+  <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button>`);
+}
+
+/* ---------- trip form ---------- */
+const KR_CITIES=['제주','부산','강릉','여수','대구','서울','인천','경주','전주','속초','춘천','포항','군산','목포','통영','거제','울릉도','수원','청주'];
+const DUR_PRESETS=[[0,'당일치기'],[1,'1박2일'],[2,'2박3일'],[3,'3박4일'],[4,'4박5일'],[5,'5박6일'],[6,'6박7일'],[7,'7박8일'],[10,'10박11일']];
+function openTripForm(id){
+  const editing = id ? tripsAll().find(t=>t.id===id) : null;
+  const t = editing || {title:'',dest:'',departFrom:'김포',start:D.today(),end:D.add(D.today(),2),adults:2,children:0,rooms:1,budget:1600000,styles:[],sample:false};
+  const nights = Math.max(0,D.diff(t.start,t.end));
+  openSheet(`<h3>${editing?'여행 정보 수정':'새 여행 만들기'}</h3>
+  <label class="field"><span>여행 이름</span><input class="input" id="nt-title" value="${esc(t.title)}" placeholder="예: 부산 겨울 2박 3일"></label>
+  <div class="grid g2"><label class="field"><span>출발지</span><input class="input" id="nt-from" value="${esc(t.departFrom||'')}" placeholder="예: 김포"></label>
+  <label class="field"><span>목적지</span><input class="input" id="nt-dest" value="${esc(t.dest)}" placeholder="예: 부산"></label></div>
+  <div class="grid g2"><label class="field"><span>출발일</span><input class="input" type="date" id="nt-start" value="${t.start}"></label>
+  <label class="field"><span>귀국일</span><input class="input" type="date" id="nt-end" value="${t.end}"></label></div>
+  <div class="field"><span>기간으로 맞추기 (몇 박 며칠)</span><div class="checkgrid" id="nt-dur">${DUR_PRESETS.map(([n,l])=>`<button type="button" class="check ${nights===n?'on':''}" data-ntdur="${n}">${l}</button>`).join('')}</div></div>
+  <div class="grid g3"><label class="field"><span>성인</span><input class="input" type="number" min="1" id="nt-adults" value="${t.adults||1}"></label><label class="field"><span>어린이</span><input class="input" type="number" min="0" id="nt-children" value="${t.children||0}"></label><label class="field"><span>객실</span><input class="input" type="number" min="1" id="nt-rooms" value="${t.rooms||1}"></label></div>
+  <label class="field"><span>1인 예산 (원)</span><input class="input" type="number" id="nt-budget" value="${Math.round((t.budget||1600000)/(t.adults||1))}"></label>
+  <div class="field"><span>여행 유형 (복수 선택)</span><div class="checkgrid" id="nt-styles">${TRIP_TYPES.map(s=>`<button type="button" class="check ${(t.styles||[]).includes(s)?'on':''}" data-ntstyle="${s}"><span class="bx"></span>${s}</button>`).join('')}</div></div>
+  <input type="hidden" id="nt-id" value="${editing?editing.id:''}">
+  <button class="btn block" data-action="saveNewTrip">${editing?'저장':'여행 만들기'}</button>
+  <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button>`);
+}
+function saveNewTrip(){
+  const id = val('nt-id');
+  const dest = val('nt-dest').trim();
+  const start = val('nt-start')||D.today();
+  let end = val('nt-end')||D.add(start,2);
+  if(!dest){ toast('목적지를 입력해 주세요'); return; }
+  if(D.diff(start,end)<0) end=start;
+  const adults=Math.max(1,+val('nt-adults')||1);
+  const budgetPer=Math.max(0,+val('nt-budget')||0);
+  const styles=[...document.querySelectorAll('#nt-styles .check.on')].map(x=>x.dataset.ntstyle);
+  const from=val('nt-from').trim()||'서울';
+  const country=KR_CITIES.some(k=>dest.includes(k))?'대한민국':'해외';
+  const title=val('nt-title').trim()||(dest+' 여행');
+  const base={title,dest,country,departFrom:from,start,end,adults,children:Math.max(0,+val('nt-children')||0),rooms:Math.max(1,+val('nt-rooms')||1),budget:budgetPer*adults,styles,fromCode:airportCode(from),destCode:airportCode(dest)};
+  if(id){
+    const old=tripsAll().find(x=>x.id===id)||{};
+    upsertTrip({...old,...base}, false);
+    closeSheet(); toast('여행 정보를 저장했어요'); go('trip');
+  } else {
+    const t={...base, id:uid('trip'), sample:false, base:'', createdAt:Date.now()};
+    upsertTrip(t, true);
+    setActiveTrip(t.id);
+    closeSheet(); toast('새 여행을 만들었어요 — 일정을 추가해 보세요'); go('trip');
+  }
+}
+
+/* ---------- reason text / share ---------- */
+function reasonText(p){
+  const w=p.why;
+  const head=`[MY TRAVEL AI] ${p.name||p.city}${p.area?' ('+p.area+')':''}`;
+  if(!w) return head;
+  const info = p.hours ? `\n정보: ${p.hours} · ${p.fee===0?'무료':p.fee?won(p.fee)+'부터':(p.season||p.note||'가격 미확인')}` : (p.season?`\n시즌: ${p.season} · ${p.fit||''}`:'\n가격: 미확인');
+  const src = p.src ? `\n출처: ${p.src} (확인 ${p.checked||CHECKED})` : '\n출처: 앱 확인 데이터 없음 — 검색 링크로 확인';
+  return `${head}\n추천 사유: ${w.line}\n장점: ${w.pros.join(' / ')}\n단점: ${w.cons.join(' / ')}\n주의: ${w.caution}\n후기: ${p.reviewSummary||'외부 리뷰 수 미확인'}${info}${src}`;
+}
+function shareText(text, msg){
+  if(navigator.share){ navigator.share({text}).catch(()=>{}); return; }
+  copyText(text, msg);
+}
+function copyText(text, msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>toast(msg||'복사했어요')).catch(()=>fallbackCopy(text,msg)); }
+  else fallbackCopy(text,msg);
+}
+function downloadText(name, text){
+  const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500); toast('텍스트 파일로 저장했어요');
 }
 function setTheme(mode){
   const s=LS.get('mta:settings',{region:'성산'}); s.theme=mode; LS.set('mta:settings',s);
@@ -831,8 +1245,26 @@ document.getElementById('modal').addEventListener('click', e=>{ if(e.target.id==
 /* =====================================================================
    SEARCH / RESULT / RECOMMEND
    ===================================================================== */
-function defaultForm(){ return LS.get('mta:searchform', {scope:'국내', from:'김포', fromCode:'GMP', dest:'제주', destCode:'CJU', country:'대한민국', undecided:false, start:'2026-12-30', end:'2027-01-05', adults:2, children:0, rooms:1, budgetPer:1250000, styles:['맛집','자연','사진'], transport:'렌터카'}); }
-function viewSearch(){
+function defaultForm(){
+  const t = activeTrip();
+  const base = {
+    scope: (t && t.country && t.country!=='대한민국')?'해외':'국내',
+    from: t?(t.departFrom||'서울'):'김포',
+    fromCode: t?(t.fromCode||airportCode(t.departFrom)||''):'GMP',
+    dest: t?t.dest:'제주',
+    destCode: t?(t.destCode||airportCode(t.dest)||''):'CJU',
+    country: t?(t.country||'대한민국'):'대한민국',
+    undecided:false, start:t?t.start:'2026-12-30', end:t?t.end:'2027-01-05',
+    adults:t?(t.adults||1):2, children:t?(t.children||0):0, rooms:t?(t.rooms||1):1,
+    budgetPer: t?Math.round((t.budget||0)/(t.adults||1)):1250000,
+    styles: t&&t.styles&&t.styles.length?t.styles:['맛집','자연','사진'],
+    durations:[], keyword:'', transport:'렌터카'
+  };
+  const stored = LS.get('mta:searchform', null);
+  if(stored && (!t || stored.__tripId===t.id)) return {...base, ...stored};
+  return base;
+}
+function viewSearchLegacy(){
   const f = defaultForm();
   const nights = D.diff(f.start,f.end);
   return `<div class="hello"><h1>여행 통합검색</h1><p>한 번 입력하면 항공·숙소·맛집·관광지 검색 링크와 예상 비용을 한꺼번에 만듭니다.</p></div>
@@ -871,7 +1303,199 @@ function viewSearch(){
     <div class="list">${['네이버 항공권','스카이스캐너','구글 플라이트','야놀자','여기어때','아고다','네이버 여행'].map(n=>`<div class="mini"><div class="th">🔗</div><div class="tt"><b>${n}</b><span>날짜·인원·목적지가 URL에 반영된 검색 링크</span></div></div>`).join('')}</div>
   </div>`;
 }
+/* =====================================================================
+   V1.1 — 정밀 조건 검색 (체크박스) + 앱 자체 검색
+   ===================================================================== */
+function viewSearch(){
+  const f = defaultForm();
+  const nights = Math.max(0,D.diff(f.start,f.end));
+  const durSel = (f.durations&&f.durations.length)?f.durations:[nights];
+  return `<div class="hello"><h1>여행 정밀 검색</h1><p>여행 유형과 기간을 체크하면 앱 안의 확인된 데이터로 바로 걸러 보여줍니다.</p></div>
+  <div class="card pad">
+    <div class="seg" style="margin-bottom:14px">
+      <button class="${f.scope==='국내'?'on':''}" data-scope="국내">국내여행</button>
+      <button class="${f.scope==='해외'?'on':''}" data-scope="해외">해외여행</button>
+    </div>
+    <div class="grid g2">
+      <label class="field"><span>출발 지역</span><input class="input" id="f-from" value="${esc(f.from)}" placeholder="예: 김포"></label>
+      <label class="field"><span>출발 공항 코드</span><input class="input" id="f-fromCode" value="${esc(f.fromCode)}" placeholder="GMP"></label>
+    </div>
+    <label class="field"><span>여행지</span><input class="input" id="f-dest" value="${esc(f.dest)}" placeholder="예: 제주, 부산, 오사카"></label>
+    <label class="field" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="f-undecided" ${f.undecided?'checked':''}> <span style="margin:0">여행지 미정 — 예산·기간·유형으로 추천받기</span></label>
+    <div class="grid g2">
+      <label class="field"><span>출발일</span><input class="input" type="date" id="f-start" value="${f.start}"></label>
+      <label class="field"><span>귀국일</span><input class="input" type="date" id="f-end" value="${f.end}"></label>
+    </div>
+    <div class="field"><span>기간 (복수 선택 가능 · 몇 박 며칠)</span>
+      <div class="checkgrid" id="f-dur">${DUR_PRESETS.map(([n,l])=>`<button type="button" class="check ${durSel.includes(n)?'on':''}" data-duration="${n}"><span class="bx"></span>${l}</button>`).join('')}</div></div>
+    <div class="notice" id="nightsHint" style="margin-bottom:12px">선택 기간 <b>${durSel.map(n=>n+'박 '+(n+1)+'일').join(' · ')}</b></div>
+    <div class="grid g3">
+      <label class="field"><span>성인</span><input class="input" type="number" min="1" id="f-adults" value="${f.adults}"></label>
+      <label class="field"><span>어린이</span><input class="input" type="number" min="0" id="f-children" value="${f.children}"></label>
+      <label class="field"><span>객실</span><input class="input" type="number" min="1" id="f-rooms" value="${f.rooms}"></label>
+    </div>
+    <div class="grid g2">
+      <label class="field"><span>1인 예산 (원)</span><input class="input" type="number" id="f-budgetPer" value="${f.budgetPer}"></label>
+      <label class="field"><span>선호 이동수단</span><select class="input" id="f-transport"><option ${f.transport==='렌터카'?'selected':''}>렌터카</option><option ${f.transport==='대중교통'?'selected':''}>대중교통</option><option ${f.transport==='도보'?'selected':''}>도보</option><option ${f.transport==='기차'?'selected':''}>기차</option></select></label>
+    </div>
+    <div class="notice" id="totalBudgetHint" style="margin-bottom:12px">전체 예산 <b>${won(f.budgetPer*(f.adults||1))}</b> · 1인 예산 × 성인 ${f.adults}명</div>
+    <label class="field"><span>키워드 (선택)</span><input class="input" id="f-keyword" value="${esc(f.keyword||'')}" placeholder="예: 흑돼지, 오름, 온수풀, 야경"></label>
+    <div class="field"><span>여행 유형 (체크박스 · 복수 선택)</span><div class="checkgrid" id="f-styles">${TRIP_TYPES.map(s=>`<button type="button" class="check ${f.styles.includes(s)?'on':''}" data-style="${s}"><span class="bx"></span>${s}</button>`).join('')}</div></div>
+    <button class="btn block" data-action="searchNow">${svgPlane(16)} 정밀 검색 실행</button>
+    <button class="btn ghost block" style="margin-top:8px" data-action="searchCopy">조건만 복사</button>
+    <button class="btn ghost block" style="margin-top:8px" data-go="recommend">목적지 미정 추천 보기</button>
+  </div>
+  <div class="sec card pad"><b class="small">검색 버튼을 누르면 나오는 것</b>
+    <div class="small muted" style="margin-top:6px;line-height:1.75">① 앱 자체 검색 — 앱에 확인된 여행지·숙소·맛집·관광지·항공 데이터를 유형·기간·예산·키워드로 바로 필터<br>② 외부 사이트 검색 링크 — 날짜·인원·목적지가 반영된 네이버 항공권·스카이스케너·야놀자·여기어때·아고다<br>③ 피클 실시간 정밀 분석 요청 — 미니앱은 외부망이 차단되어 앱이 직접 웹·블로그를 크롤링하지 못합니다. 이 버튼이 피클(PC 서버 2단계 포함)로 연결됩니다.</div>
+  </div>
+  <div class="sec"><div class="sec-h"><h2>검색하면 열리는 곳</h2></div>
+    <div class="list">${['네이버 항공권','스카이스케너','구글 플라이트','야놀자','여기어때','아고다','네이버 지도·블로그'].map(n=>`<div class="mini"><div class="th">🔗</div><div class="tt"><b>${n}</b><span>날짜·인원·목적지가 URL에 반영된 검색 링크</span></div></div>`).join('')}</div>
+  </div>`;
+}
+function runSearch(){
+  const f = defaultForm();
+  f.scope = document.querySelector('[data-scope].on')?.dataset.scope || f.scope;
+  f.from = val('f-from'); f.fromCode = (val('f-fromCode')||airportCode(f.from)).toUpperCase();
+  f.dest = val('f-dest'); f.destCode = (airportCode(f.dest)||f.destCode||'').toUpperCase();
+  f.undecided = !!document.getElementById('f-undecided')?.checked;
+  f.start = val('f-start')||f.start; 
+  f.durations = [...document.querySelectorAll('#f-dur .check.on')].map(x=>Number(x.dataset.duration));
+  f.end = f.durations.length ? D.add(f.start, f.durations[0]) : (val('f-end')||f.end);
+  if(D.diff(f.start,f.end)<0) f.end=f.start;
+  f.adults = Math.max(1,+val('f-adults')||1); f.children = Math.max(0,+val('f-children')||0); f.rooms = Math.max(1,+val('f-rooms')||1);
+  f.budgetPer = Math.max(0,+val('f-budgetPer')||0); f.transport = val('f-transport');
+  f.keyword = val('f-keyword').trim();
+  f.styles = [...document.querySelectorAll('#f-styles .check.on')].map(x=>x.dataset.style);
+  f.__tripId = curTripId();
+  if(!f.dest && !f.undecided){ toast('여행지를 입력하거나 "여행지 미정"을 체크해 주세요'); return; }
+  LS.set('mta:searchform', f);
+  const nights=Math.max(0,D.diff(f.start,f.end));
+  const condLabel = `${f.dest||'목적지 미정'} ${f.start}~${f.end} ${nights}박 · ${f.adults}명 · ${f.styles.join('/')||'유형 없음'}`;
+  LS.set('mta:search:'+Date.now(), {label:condLabel, at:Date.now()});
+  LS.set('mta:lastSearch', {...f, nights, at:Date.now()});
+  if(f.undecided) go('recommend'); else go('result');
+}
+const CAND_STYLES = {
+  '제주':['자연','맛집','사진','가성비','가족 여행','커플 여행','친구 여행','혼자 여행','휴양'],
+  '부산':['맛집','사진','야경','가족 여행','커플 여행','친구 여행','가성비'],
+  '강릉':['자연','사진','휴양','커플 여행','혼자 여행','가성비'],
+  '여수':['야경','맛집','커플 여행','가족 여행'],
+  '후쿠오카':['맛집','쇼핑','휴양','커플 여행','친구 여행'],
+  '오사카':['맛집','쇼핑','야경','친구 여행','커플 여행'],
+  '타이베이':['맛집','쇼핑','야경','혼자 여행','친구 여행'],
+  '다낭':['휴양','자연','가족 여행','커플 여행'],
+  '방콕':['맛집','쇼핑','야경','친구 여행','가성비']
+};
+const CAND_WHY = {
+  '부산':{line:'항공 최저가 미확인. 겨울 평균 3.6도로 맛집·해변·야경을 1박2일~2박3일에 담기 좋은 국내 후보입니다.',pros:['맛집·야경·해변을 한 번에','KTX·항공 선택지','1박2일부터 가능'],cons:['항공·숙소 가격 미확인','바다 바람 강한 겨울'],caution:'가격은 검색 링크에서 직접 확인해야 합니다.'},
+  '강릉':{line:'항공 미확인. 겨울 건조·강풍이지만 카페·자연·사진 목적이면 1박2일~2박3일이 맞습니다.',pros:['카페·해변·자연','사진 목적 적합','KTX로 접근'],cons:['항공편 적음','겨울 강풍'],caution:'항공·숙소 가격 미확인.'},
+  '여수':{line:'항공 미확인. 겨울이 온화해 야경·해산물 위주 1박2일 코스로 무난합니다.',pros:['야경·해산물','겨울 온화','KTX 접근'],cons:['항공편 적음','가격 미확인'],caution:'항공·숙소 가격 미확인.'},
+  '후쿠오카':{line:'해외선 항공·숙소 미확인. 겨울 7도 내외로 맛집·쇼핑·온천을 2박3일에 담기 좋습니다.',pros:['비행 1시간대','맛집·쇼핑·온천','2박3일 적합'],cons:['가격 미확인','주말 혼잡'],caution:'해외 항공·숙소 가격은 검색 링크에서 확인.'},
+  '오사카':{line:'해외선 항공·숙소 미확인. 겨울 6도 내외, 맛집·쇼핑·야경을 3박4일에 담기 좋습니다.',pros:['맛집·쇼핑·야경','도시 이동 편리','3박4일 적합'],cons:['가격 미확인','관광지 혼잡'],caution:'해외 항공·숙소 가격 미확인.'},
+  '타이베이':{line:'해외선 항공·숙소 미확인. 겨울 16도로 따뜻해 2박3일~3박4일 맛집·야시장 여행에 맞습니다.',pros:['겨울 16도','야시장·온천','비행 2시간대'],cons:['가격 미확인','비 오는 날 있음'],caution:'해외 항공·숙소 가격 미확인.'},
+  '다낭':{line:'해외선 항공·숙소 미확인. 건기 22~26도로 휴양·해변을 3박4일 이상에 담기 좋습니다.',pros:['건기 22~26도','해변·리조트','휴양 적합'],cons:['가격 미확인','장거리 비행'],caution:'해외 항공·숙소 가격 미확인.'},
+  '방콕':{line:'해외선 항공·숙소 미확인. 건기 27~32도로 맛집·쇼핑·야경을 3박4일에 담기 좋습니다.',pros:['건기 27~32도','맛집·쇼핑·야경','물가 저렴'],cons:['가격 미확인','더위·공기'],caution:'해외 항공·숙소 가격 미확인.'}
+};
+function anyPlace(id){ return POI[id] || CANDIDATES.find(c=>c.id===id); }
+function whyDetails(p){
+  const w=p.why; if(!w) return '';
+  const id=p.id||p.city;
+  return `<details class="whyd"><summary>장단점 · 주의사항 · 후기</summary>
+    <div class="pros"><b>장점</b> ${w.pros.map(x=>esc(x)).join(' · ')}</div>
+    <div class="cons"><b>단점</b> ${w.cons.map(x=>esc(x)).join(' · ')}</div>
+    <div class="caution">⚠ ${esc(w.caution)}</div>
+    <div class="tiny muted" style="margin-top:4px">후기 교차 요약: ${esc(p.reviewSummary||'외부 리뷰 수 미확인')}</div>
+    <div class="whyacts"><button data-action="copyWhy" data-id="${esc(id)}">📋 사유 복사</button><button data-action="shareWhy" data-id="${esc(id)}">📤 공유</button><button data-action="saveWhyTxt" data-id="${esc(id)}">💾 텍스트 저장</button></div>
+  </details>`;
+}
+function whyLine(p){
+  if(!p.why) return '';
+  return `<div class="whyline"><b>💡 추천 사유</b> ${esc(p.why.line)}</div>`;
+}
+function candCard(c, f){
+  const q=encodeURIComponent(c.city);
+  return `<div class="card pad">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="row" style="gap:8px"><b style="font-size:16px">${esc(c.city)}</b><span class="pill ${c.verified?'green':'gray'}">${c.verified?'가격 확인':'가격 미확인'}</span></div>
+    <div class="tiny muted" style="margin-top:4px">${esc(c.country)} · ${esc(c.season)} · ${esc(c.fit)}</div></div>
+    ${c.verified?`<div style="text-align:right"><div class="tiny muted" style="white-space:nowrap">왕복 1인</div><b class="price">${won(c.flight*2)}</b></div>`:`<span class="pill gray">미확인</span>`}</div>
+    ${whyLine(c)}${whyDetails(c)}
+    <div class="row" style="margin-top:9px;gap:6px;flex-wrap:wrap">
+      <a class="btn ghost sm" href="https://flight.naver.com/flights/${f.scope==='국내'?'domestic':'international'}/${f.fromCode||'GMP'}-${c.link}-${f.start.replace(/-/g,'')}-${f.end.replace(/-/g,'')}?adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">항공 검색</a>
+      <a class="btn ghost sm" href="https://www.yeogi.com/domestic-accommodations?keyword=${q}&checkIn=${f.start}&checkOut=${f.end}&adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">숙소 검색</a>
+      ${c.verified?`<button class="btn sm" data-go="flights">확인된 항공권</button>`:''}
+    </div>
+  </div>`;
+}
+function inappSearch(f){
+  const styles=f.styles||[];
+  const kw=(f.keyword||'').trim();
+  const dest=(f.dest||'').trim();
+  const nights=Math.max(0,D.diff(f.start,f.end));
+  const budgetPer=f.budgetPer||0;
+  const destIsJeju=/제주/.test(dest)||!dest;
+  const all=POIS.filter(p=>p.type!=='airport');
+  const inDest=destIsJeju?all:[];
+  const styleHit=p=>!styles.length||(p.styles||[]).some(s=>styles.includes(s));
+  const kwHit=p=>!kw||(p.name+' '+p.area+' '+(p.tags||[]).join(' ')).includes(kw);
+  const budgetHit=p=>!budgetPer||p.fee==null||p.fee<=budgetPer*0.25;
+  const base=inDest.filter(p=>styleHit(p)&&kwHit(p));
+  const budgetOk=base.filter(budgetHit);
+  const over=base.filter(p=>!budgetHit(p));
+  const sortS=a=>a.slice().sort((x,y)=>(aiScore(y).score||0)-(aiScore(x).score||0));
+  const sights=sortS(budgetOk.filter(p=>p.type==='sight'));
+  const foods=sortS(budgetOk.filter(p=>p.type==='food'));
+  const stays=sortS(budgetOk.filter(p=>p.type==='stay'));
+  const dests=(styles.length?CANDIDATES.filter(c=>(c.styles||[]).some(s=>styles.includes(s))):CANDIDATES.slice())
+    .filter(c=>!dest||c.city.includes(dest)||dest.includes(c.city));
+  const flights=(destIsJeju&&f.start==='2026-12-30'&&f.end==='2027-01-05');
+  const cap=Math.min(6,Math.max(2,(nights+1)*2));
+  return {styles,kw,dest,nights,budgetPer,destIsJeju,dests:dests.slice(0,4),sights:sights.slice(0,cap),foods:foods.slice(0,cap),stays:stays.slice(0,cap),sightsN:sights.length,foodsN:foods.length,staysN:stays.length,over,flights,cap};
+}
 function viewResult(){
+  const f=defaultForm();
+  const nights=Math.max(0,D.diff(f.start,f.end));
+  const r=inappSearch(f);
+  const links=buildLinks(f);
+  const durTxt=(f.durations&&f.durations.length?f.durations:[nights]).map(n=>n+'박 '+(n+1)+'일').join(' · ');
+  const condText=`${f.dest||'목적지 미정'} ${f.start}~${f.end} (${durTxt}) · 성인 ${f.adults}명${f.children?'·어린이 '+f.children+'명':''} · 1인 예산 ${won(f.budgetPer)} · 유형 ${r.styles.join('/')||'지정 없음'}${r.kw?' · 키워드 '+r.kw:''}`;
+  const promptText=`MY TRAVEL AI에서 ${f.dest||'목적지 미정'} ${f.start}~${f.end} ${nights}박${nights+1}일, 성인 ${f.adults}명, 1인 예산 ${won(f.budgetPer)}, 여행 유형 ${r.styles.join('/')||'지정 없음'} 조건으로 실제 항공권·숙소 최저가와 최신 후기를 검색하고, 블로그 후기를 교차 분석해서 일정과 예상 비용을 정리해줘.`;
+  const total=r.sights.length+r.foods.length+r.stays.length+r.dests.length;
+  return `<div class="hello"><h1>${esc(f.dest||'추천')} 검색 결과</h1><p>${f.start} → ${f.end} · ${nights}박 ${nights+1}일 · 성인 ${f.adults}명${f.children?' · 어린이 '+f.children+'명':''}</p></div>
+  <div class="card pad" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b class="small">검색 조건</b><span class="pill ${r.styles.length?'blue':'gray'}">${r.styles.length?'유형 '+r.styles.length+'개':'유형 지정 없음'}</span></div>
+    <div class="condsum">${[f.dest||'목적지 미정', durTxt, '성인 '+f.adults, '1인 '+won(f.budgetPer), ...r.styles, ...(r.kw?['“'+r.kw+'”']:[])].map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
+    <button class="btn ghost sm" style="margin-top:10px" data-action="copyCond" data-text="${esc(condText)}">검색 조건 복사</button>
+  </div>
+
+  <div class="sec" style="margin-top:0"><div class="sec-h"><h2>① 앱 자체 검색 결과</h2><span class="tiny muted">확인된 데이터 ${total}개 · 기간 최대 ${r.cap}곳 표시</span></div>
+  ${total?`
+    ${r.dests.length?`<div class="sec-h" style="margin-top:4px"><h2 style="font-size:14px">여행지 후보</h2><span class="tiny muted">유형 일치 ${r.dests.length}곳</span></div><div class="list">${r.dests.map(c=>candCard(c,f)).join('')}</div>`:''}
+    ${r.stays.length?`<div class="sec-h" style="margin-top:14px"><h2 style="font-size:14px">숙소</h2><span class="tiny muted">${r.stays.length}곳 / 조건 일치 ${r.staysN}곳</span></div><div class="wide3">${r.stays.map(stayCard).join('')}</div>`:''}
+    ${r.foods.length?`<div class="sec-h" style="margin-top:14px"><h2 style="font-size:14px">맛집</h2><span class="tiny muted">${r.foods.length}곳 / 조건 일치 ${r.foodsN}곳</span></div><div class="list">${r.foods.map(poiRow).join('')}</div>`:''}
+    ${r.sights.length?`<div class="sec-h" style="margin-top:14px"><h2 style="font-size:14px">관광지 · 액티비티</h2><span class="tiny muted">${r.sights.length}곳 / 조건 일치 ${r.sightsN}곳</span></div><div class="list">${r.sights.map(poiRow).join('')}</div>`:''}
+    ${r.flights?`<div class="sec-h" style="margin-top:14px"><h2 style="font-size:14px">항공권 (12/30·1/5 확인 최저가)</h2><span class="tiny muted">가는 편 / 오는 편</span></div><div class="wide3">${FLIGHTS_OUT.slice(0,2).map(x=>flightCard(x,'out')).join('')}${FLIGHTS_IN.slice(0,1).map(x=>flightCard(x,'in')).join('')}</div>`:''}
+    ${r.over.length?`<div class="notice" style="margin-top:12px"><span>💰</span><div>1인 예산 ${won(r.budgetPer)}의 25%(=${won(r.budgetPer*0.25)})를 넘는 곳 ${r.over.length}곳은 뺐습니다: <b>${r.over.map(p=>esc(p.name)).join(', ')}</b>. 예산을 올리면 다시 포함됩니다.</div></div>`:''}
+  `:`<div class="card pad empty">이 조건에 맞는 확인된 장소가 없어요.<br><span class="tiny">유형을 줄이거나 키워드를 지우고 다시 검색해 보세요. 아래 외부 검색 링크는 조건이 반영되어 있습니다.</span></div>`}
+  ${!r.destIsJeju?`<div class="notice" style="margin-top:12px"><span>ⓘ</span><div><b>${esc(f.dest)}</b>의 장소·숙소·요금은 앱에 확인된 데이터가 없습니다. 확인되지 않은 추천을 만들지 않고, 아래 외부 검색 링크와 피클 요청으로 연결합니다. 제주는 22곳이 확인되어 있습니다.</div></div>`:''}
+  </div>
+
+  <div class="sec"><div class="sec-h"><h2>② 외부 사이트 조건 검색</h2><span class="tiny muted">날짜·인원 반영</span></div>
+    <div class="wide3">
+      <div class="card pad"><div class="row" style="justify-content:space-between"><b>항공권</b><span class="pill blue">${f.adults}명</span></div><div class="list" style="margin-top:10px">${links.filter(l=>l.k==='flight').map(linkRow).join('')}</div></div>
+      <div class="card pad"><div class="row" style="justify-content:space-between"><b>숙소</b><span class="pill blue">${nights}박</span></div><div class="list" style="margin-top:10px">${links.filter(l=>l.k==='stay').map(linkRow).join('')}</div></div>
+      <div class="card pad"><div class="row" style="justify-content:space-between"><b>맛집 · 관광지</b><span class="pill blue">지역</span></div><div class="list" style="margin-top:10px">${links.filter(l=>l.k==='local').map(linkRow).join('')}</div></div>
+    </div>
+    <div class="tiny muted" style="margin-top:8px">가격·잔여석은 각 사이트에서 확인하세요. 이 앱은 대신 예약하거나 결제하지 않습니다.</div>
+  </div>
+
+  <div class="sec card pad">
+    <div class="sec-h"><h2 style="font-size:15px">③ 피클 실시간 정밀 분석 요청</h2></div>
+    <div class="notice" style="margin-bottom:10px"><span>🔒</span><div><b>미니앱 안에서는 외부망이 차단됩니다.</b> 앱이 직접 웹·블로그를 크롤링할 수 없어, 아래 버튼이 지금 체크한 조건을 담아 피클에게 요청을 보냅니다. 앱이 직접 수집하려면 2단계 PC 서버(Playwright·SQLite)가 필요합니다.</div></div>
+    <div class="small muted" style="margin-bottom:10px">요청에 담기는 조건: ${esc(condText)}</div>
+    <a class="btn block" href="prompt:${esc(promptText)}">${svgPlane(16)} 이 조건으로 피클에게 정밀 분석 요청</a>
+    <button class="btn ghost block" style="margin-top:8px" data-action="copyCond" data-text="${esc(promptText)}">요청 문구 복사</button>
+  </div>`;
+}
+function viewResultLegacy(){
   const f = defaultForm();
   const nights = D.diff(f.start,f.end);
   const links = buildLinks(f);
@@ -895,16 +1519,22 @@ function viewResult(){
 }
 function linkRow(l){ return `<a class="mini linkcard" href="${l.url}" target="_blank" rel="noopener noreferrer"><div class="th">${l.icon}</div><div class="tt"><b>${esc(l.name)}</b><span>${esc(l.note)}</span></div>${svgArrow()}</a>`; }
 function buildLinks(f){
-  const a=f.adults, c=f.children, r=f.rooms, nights=D.diff(f.start,f.end);
+  const a=f.adults, c=f.children, r=f.rooms, nights=Math.max(0,D.diff(f.start,f.end));
   const d1=f.start.replace(/-/g,''), d2=f.end.replace(/-/g,'');
   const y1=d1.slice(2), y2=d2.slice(2);
-  const from=f.fromCode||'GMP', to=f.destCode||'CJU';
+  const from=f.fromCode||airportCode(f.from)||'GMP', to=f.destCode||airportCode(f.dest)||'';
   const q=x=>encodeURIComponent(x);
   const domestic = f.scope==='국내';
-  return [
-    {k:'flight',icon:'🟢',name:'네이버 항공권',note:'국내선 · 날짜/인원 반영',url:`https://flight.naver.com/flights/${domestic?'domestic':'international'}/${from}-${to}-${d1}-${d2}?adult=${a}&child=${c}&infant=0&fareType=Y`},
+  const flightLinks = to ? [
+    {k:'flight',icon:'🟢',name:'네이버 항공권',note:(domestic?'국내선':'국제선')+' · 날짜/인원 반영',url:`https://flight.naver.com/flights/${domestic?'domestic':'international'}/${from}-${to}-${d1}-${d2}?adult=${a}&child=${c}&infant=0&fareType=Y`},
     {k:'flight',icon:'🌐',name:'스카이스캐너',note:'왕복 · 인원 반영 (가격은 사이트에서)',url:`https://www.skyscanner.co.kr/transport/flights/${from.toLowerCase()}/${to.toLowerCase()}/${y1}/${y2}/?adults=${a}&rooms=${r}&currency=KRW&locale=ko-KR`},
-    {k:'flight',icon:'🔵',name:'구글 플라이트',note:'날짜·인원 질의 반영',url:`https://www.google.com/travel/flights?q=${q(`Flights to ${f.dest} from ${f.from} on ${f.start} through ${f.end} for ${a} adults`)}&curr=KRW&hl=ko`},
+    {k:'flight',icon:'🔵',name:'구글 플라이트',note:'날짜·인원 질의 반영',url:`https://www.google.com/travel/flights?q=${q(`Flights to ${f.dest} from ${f.from} on ${f.start} through ${f.end} for ${a} adults`)}&curr=KRW&hl=ko`}
+  ] : [
+    {k:'flight',icon:'🔎',name:'네이버 항공권 검색',note:`${f.dest} · 공항 코드 미확인 — 검색으로 연결`,url:`https://search.naver.com/search.naver?query=${q(f.dest+' 항공권 '+f.start)}`},
+    {k:'flight',icon:'🔵',name:'구글 플라이트',note:'날짜·인원 질의 반영',url:`https://www.google.com/travel/flights?q=${q(`Flights to ${f.dest} from ${f.from} on ${f.start} through ${f.end} for ${a} adults`)}&curr=KRW&hl=ko`}
+  ];
+  return [
+    ...flightLinks,
     {k:'flight',icon:'✈️',name:'대한항공 · 아시아나 · LCC',note:'항공사 공식 홈페이지',url:'https://www.koreanair.com/ko/ko.html'},
     {k:'stay',icon:'🟣',name:'야놀자',note:`${f.dest} · 체크인/아웃 반영`,url:`https://www.yanolja.com/search/${q(f.dest)}?checkIn=${f.start}&checkOut=${f.end}&adult=${a}`},
     {k:'stay',icon:'🟠',name:'여기어때',note:`${f.dest} · 날짜/인원 반영`,url:`https://www.yeogi.com/domestic-accommodations?keyword=${q(f.dest)}&checkIn=${f.start}&checkOut=${f.end}&adult=${a}`},
@@ -916,20 +1546,9 @@ function buildLinks(f){
     {k:'local',icon:'📝',name:'네이버 블로그 후기',note:'최신 후기 교차 확인',url:`https://search.naver.com/search.naver?where=blog&query=${q(f.dest+' 여행 후기 '+D.today())}`}
   ];
 }
-function runSearch(){
-  const f = defaultForm();
-  f.scope = document.querySelector('[data-scope].on')?.dataset.scope || f.scope;
-  f.from = val('f-from'); f.fromCode = val('f-fromCode').toUpperCase(); f.dest = val('f-dest');
-  f.undecided = document.getElementById('f-undecided').checked;
-  f.start = val('f-start'); f.end = val('f-end');
-  f.adults = Math.max(1,+val('f-adults')||1); f.children = Math.max(0,+val('f-children')||0); f.rooms = Math.max(1,+val('f-rooms')||1);
-  f.budgetPer = Math.max(0,+val('f-budgetPer')||0); f.transport = val('f-transport');
-  f.styles = [...document.querySelectorAll('#f-styles .chip.on')].map(x=>x.dataset.style);
-  if(!f.dest){ toast('여행지를 입력해 주세요'); return; }
-  LS.set('mta:searchform', f);
-  LS.set('mta:search:'+Date.now(), {label:`${f.dest} ${f.start}~${f.end} ${f.adults}명`, at:Date.now()});
-  LS.set('mta:search:last', {label:`${f.dest} ${f.start}~${f.end} · 성인 ${f.adults}명 · ${f.styles.join('/')}`, at:Date.now()});
-  if(f.undecided) go('recommend'); else go('result');
+function runSearchLegacy(){
+  const f = defaultForm(); if(f.dest) { LS.set('mta:lastSearch', {...f, at:Date.now()}); }
+  go(f.undecided?'recommend':'result');
 }
 function val(id){ const el=document.getElementById(id); return el?el.value:''; }
 
@@ -944,33 +1563,55 @@ const CANDIDATES = [
   {city:'다낭', country:'베트남', flight:null, verified:false, note:'해외선 항공·숙소 미확인', season:'건기 22~26도', fit:'휴양·해변·맛집', link:'DAD'},
   {city:'방콕', country:'태국', flight:null, verified:false, note:'해외선 항공·숙소 미확인', season:'건기 27~32도', fit:'맛집·쇼핑·야경', link:'BKK'}
 ];
+CANDIDATES.forEach(c=>{
+  c.id = 'cand-' + c.city;
+  c.styles = CAND_STYLES[c.city]||[];
+  c.why = c.city==='제주' ? {
+    line:'12/30 김포→제주 50,200원, 1/5 귀국 38,200원을 실제로 확인한 유일한 후보. 겨울 자연·맛집·사진이 모두 가능합니다.',
+    pros:['항공 최저가 확인(50,200/38,200원)','관광지·맛집·숙소 22곳 확인','6박7일 코스 3종 준비'],
+    cons:['겨울 강풍·비·눈','렌터카 없으면 이동이 길다'],
+    caution:'숙소의 12/30~1/5 실제 요금은 미확인입니다.'
+  } : CAND_WHY[c.city];
+  c.reviewSummary = c.city==='제주' ? '제주 장소 22곳의 외부 평점·리뷰 수를 각 카드에 표시' : '외부 리뷰·가격 미확인 — 검색 링크로 확인';
+});
 function viewRecommend(){
-  const f=defaultForm(); const nights=D.diff(f.start,f.end); const budget=f.budgetPer*(f.adults||1);
+  const f=defaultForm(); const nights=Math.max(0,D.diff(f.start,f.end)); const budget=f.budgetPer*(f.adults||1);
+  const match=c=>(f.styles||[]).filter(s=>(c.styles||[]).includes(s)).length;
+  const list=[...CANDIDATES].sort((a,b)=>match(b)-match(a)||(b.verified?1:0)-(a.verified?1:0));
   return `<div class="hello"><h1>목적지 미정 추천</h1><p>${f.from} 출발 · ${nights}박 ${nights+1}일 · 총 예산 ${won(budget)} 기준</p></div>
   <div class="notice" style="margin-bottom:14px"><span>ⓘ</span><div><b>정직하게 구분합니다.</b> 실제로 가격을 확인한 후보만 금액을 표시하고, 나머지는 “미확인”으로 두고 검색 링크를 제공합니다. 확인되지 않은 가격을 추천 근거로 쓰지 않습니다.</div></div>
-  <div class="list">${CANDIDATES.map((c,i)=>`
+  <div class="list">${list.map((c,i)=>`
     <div class="card pad">
       <div class="row" style="justify-content:space-between;align-items:flex-start">
-        <div><div class="row" style="gap:8px"><b style="font-size:16px">${c.city}</b><span class="pill ${c.verified?'green':'gray'}">${c.verified?'가격 확인':'가격 미확인'}</span></div>
-        <div class="tiny muted" style="margin-top:4px">${c.country} · ${c.season} · ${c.fit}</div></div>
-        ${c.verified?`<div style="text-align:right"><div class="tiny muted">왕복 항공(1인)</div><b class="price">${won(c.flight*2)}</b></div>`:`<span class="pill gray">미확인</span>`}
+        <div><div class="row" style="gap:8px"><b style="font-size:16px">${esc(c.city)}</b><span class="pill ${c.verified?'green':'gray'}">${c.verified?'가격 확인':'가격 미확인'}</span>${match(c)?`<span class="pill blue">유형 일치 ${match(c)}</span>`:''}</div>
+        <div class="tiny muted" style="margin-top:4px">${esc(c.country)} · ${esc(c.season)} · ${esc(c.fit)}</div></div>
+        ${c.verified?`<div style="text-align:right"><div class="tiny muted" style="white-space:nowrap">왕복 1인</div><b class="price">${won(c.flight*2)}</b></div>`:`<span class="pill gray">미확인</span>`}
       </div>
-      <div class="tiny muted" style="margin-top:8px">${c.note}</div>
-      <div class="row" style="margin-top:10px;gap:6px">
-        <a class="btn ghost sm" href="https://flight.naver.com/flights/${f.scope==='국내'?'domestic':'international'}/${f.fromCode}-${c.link}-${f.start.replace(/-/g,'')}-${f.end.replace(/-/g,'')}?adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">항공 검색</a>
+      <div class="tiny muted" style="margin-top:8px">${esc(c.note)}</div>
+      ${whyLine(c)}${whyDetails(c)}
+      <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap">
+        <a class="btn ghost sm" href="https://flight.naver.com/flights/${f.scope==='국내'?'domestic':'international'}/${f.fromCode||'GMP'}-${c.link}-${f.start.replace(/-/g,'')}-${f.end.replace(/-/g,'')}?adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">항공 검색</a>
         <a class="btn ghost sm" href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent(c.city)}&checkIn=${f.start}&checkOut=${f.end}&adult=${f.adults||2}" target="_blank" rel="noopener noreferrer">숙소 검색</a>
         ${c.verified?`<button class="btn sm" data-go="flights">확인된 항공권</button>`:''}
       </div>
     </div>`).join('')}</div>
   <div class="sec card pad"><b class="small">예산에 맞는지 계산하려면</b><p class="tiny muted" style="margin-top:6px">항공·숙소 실시간 가격을 모아야 정확한 비교가 됩니다. 피클에게 검색을 요청하면 실제 자료로 비교표를 만들어 드립니다.</p>
-  <a class="btn block" style="margin-top:10px" href="prompt:목적지 미정 상태야. ${f.from} 출발 ${nights}박 ${nights+1}일, 성인 ${f.adults}명, 총 예산 ${budget}원, 스타일 ${f.styles.join('/')} 조건으로 실제 항공권·숙소를 검색해서 예산 내 후보와 조금 초과하는 후보를 비교해줘">${svgPlane(16)} 예산 기반 정밀 추천 요청</a></div>`;
+  <a class="btn block" style="margin-top:10px" href="prompt:목적지 미정 상태야. ${esc(f.from)} 출발 ${nights}박 ${nights+1}일, 성인 ${f.adults}명, 총 예산 ${budget}원, 유형 ${esc(f.styles.join('/'))} 조건으로 실제 항공권·숙소를 검색해서 예산 내 후보와 조금 초과하는 후보를 비교해줘">${svgPlane(16)} 예산 기반 정밀 추천 요청</a></div>`;
 }
 
 /* =====================================================================
    FLIGHTS
    ===================================================================== */
 function viewFlights(){
-  const t=trip();
+  const t=activeTrip();
+  if(!t) return `<div class="hello"><h1>항공권</h1><p>여행을 먼저 만들어 주세요</p></div>`+noTripCard();
+  if(!isSample(t)){
+    const f={...t, scope:t.country==='대한민국'?'국내':'해외', fromCode:t.fromCode||airportCode(t.departFrom), destCode:t.destCode||airportCode(t.dest), children:t.children||0};
+    return `<div class="hello"><h1>항공권</h1><p>${esc(t.departFrom)} → ${esc(t.dest)} · ${D.label(t.start)} 출발 / ${D.label(t.end)} 귀국</p></div>
+    <div class="notice" style="margin-bottom:14px"><span>ⓘ</span><div>확인된 최저가(50,200원 등)는 <b>샘플 제주 여행 12/30·1/5</b> 조회값입니다. 이 여행은 확인된 요금이 없어 검색 링크로 연결합니다.</div></div>
+    <div class="card pad"><div class="sec-h"><h2 style="font-size:15px">이 여행 항공 검색</h2></div><div class="linkgrid">${buildLinks(f).filter(l=>l.k==='flight').map(linkRow).join('')}</div></div>
+    <div class="sec card pad"><b class="small">가격을 확인하려면</b><p class="tiny muted" style="margin-top:6px">피클에게 요청하면 실제 검색으로 최저가를 비교해 드립니다. 앱이 직접 수집하려면 PC 서버가 필요합니다.</p><a class="btn block" style="margin-top:10px" href="prompt:MY TRAVEL AI에서 ${esc(t.departFrom)} 출발 ${esc(t.dest)} ${t.start}~${t.end} 성인 ${t.adults}명 항공권 최저가를 실제로 검색해서 비교해줘">피클에게 항공권 검색 요청</a></div>`;
+  }
   return `<div class="hello"><h1>항공권</h1><p>${esc(t.departFrom)} → 제주 · ${D.label(t.start)} 출발 / ${D.label(t.end)} 귀국 · 성인 ${t.adults}명</p></div>
   <div class="notice" style="margin-bottom:14px"><span>ⓘ</span><div>가격은 <b>FlyToJeju가 2026-12-07 07:40에 수집한 성인 1명 편도 최저가</b>입니다. 실시간 잔여석·최종 결제액은 아닙니다. 결제 전 항공사·판매처에서 확인하세요.</div></div>
   <div class="sec-h"><h2>가는 편 · ${D.label(t.start)}</h2><span class="tiny muted">김포 GMP → 제주 CJU</span></div>
@@ -1016,15 +1657,16 @@ function askCourse(key){
 }
 function applyCourseNow(key, silent){
   const c=COURSES[key]; if(!c) return;
+  const tid=curTripId(); if(!tid){ toast('먼저 여행을 만들어 주세요'); return; }
   const existing=allItin();
   const lockedDays=new Set(existing.filter(i=>i.lock).map(i=>i.day));
   existing.forEach(i=>{ if(!i.lock) delItin(i.id); });
   let order=0;
   c.days.forEach(d=>{ if(lockedDays.has(d.date)) return; d.items.forEach(it=>{
     const [time,title,poiId,cost,transport]=it; const p=POI[poiId];
-    saveItin({id:uid('it'), day:d.date, time, title, poiId, cost:cost||0, transport, dur:p?p.dur:'', lock:false, order:order++});
+    saveItin({id:uid('it'), tripId:tid, day:d.date, time, title, poiId, cost:cost||0, transport, dur:p?p.dur:'', lock:false, order:order++});
   });});
-  LS.set('mta:course:'+TRIP_ID,key);
+  LS.set('mta:course:'+tid,key);
   if(!silent){ toast(c.name+'를 일정에 적용했어요'); go('itinerary'); }
 }
 function moveItin(id,dir){
@@ -1036,7 +1678,8 @@ function moveItin(id,dir){
   const o=it.order; it.order=target.order; target.order=o; saveItin(it); saveItin(target); render();
 }
 function openAddItin(poiId){
-  const p=poiId?POI[poiId]:null; const t=trip();
+  const p=poiId?POI[poiId]:null; const t=activeTrip();
+  if(!t){ toast('먼저 여행을 만들어 주세요'); return; }
   const days=[]; for(let i=0;i<=D.diff(t.start,t.end);i++) days.push(D.add(t.start,i));
   openSheet(`<h3>일정 추가</h3>
     <label class="field"><span>날짜</span><select class="input" id="ai-day">${days.map(d=>`<option value="${d}">${D.label(d)}</option>`).join('')}</select></label>
@@ -1051,8 +1694,9 @@ function openAddItin(poiId){
 function saveItinForm(){
   const day=val('ai-day'), time=val('ai-time'), title=val('ai-title').trim();
   if(!title){ toast('제목을 입력해 주세요'); return; }
+  const tid=curTripId(); if(!tid){ toast('먼저 여행을 만들어 주세요'); return; }
   const items=allItin(); const order=items.length?Math.max(...items.map(i=>i.order||0))+1:0;
-  saveItin({id:uid('it'),day,time,title,cost:Number(val('ai-cost'))||0,transport:val('ai-transport')||'-',poiId:val('ai-poi')||null,dur:'',lock:false,order});
+  saveItin({id:uid('it'), tripId:tid, day,time,title,cost:Number(val('ai-cost'))||0,transport:val('ai-transport')||'-',poiId:val('ai-poi')||null,dur:'',lock:false,order});
   closeSheet(); toast('일정을 추가했어요'); render();
 }
 
@@ -1093,6 +1737,7 @@ function stayCard(p){
     <div class="row" style="justify-content:space-between;align-items:flex-start"><div><b style="font-size:15px">${esc(p.name)}</b><div class="tiny muted" style="margin-top:3px">${esc(p.area)} · ${esc(p.addr.split(' ').slice(0,4).join(' '))}</div></div><div class="score" style="--s:${s.score||0}"><i>${s.score??'—'}</i></div></div>
     <div class="tags tags">${p.tags.map(t=>`<span class="pill blue">${t}</span>`).join('')}</div>
     <div class="row" style="justify-content:space-between;margin-top:10px;align-items:flex-end"><div><div class="tiny muted">1박</div><b class="price">${p.fee?won(p.fee):'미확인'}</b><div class="tiny" style="color:var(--amber)">${p.fee?'기준일 다름 · 재확인':'가격 미확인'}</div></div><div class="tiny muted" style="text-align:right">${p.hours}</div></div>
+    ${whyLine(p)}${whyDetails(p)}
   </div>`;
 }
 function viewFood(){
@@ -1124,7 +1769,8 @@ function poiRow(p){
       <h3>${esc(p.name)} ${isFav(p.id)?'<span class="tiny" style="color:var(--amber)">★</span>':''}</h3>
       <div class="sub">${esc(p.area)} · ${esc(p.hours)}</div>
       <div class="tags">${(p.tags||[]).slice(0,3).map(t=>`<span class="pill ${t==='무료'?'green':t==='실내'?'amber':'blue'}">${t}</span>`).join('')}${p.rating?`<span class="pill">★ ${p.rating} (${p.reviews})</span>`:''}</div>
-      <div class="row" style="justify-content:space-between;margin-top:6px"><span class="tiny muted">${p.fee===0?'무료':p.fee?won(p.fee)+'~':'가격 미확인'}</span><span tiny class="tiny muted">AI ${s.score??'—'}</span></div>
+      <div class="row" style="justify-content:space-between;margin-top:6px"><span class="tiny muted">${p.fee===0?'무료':p.fee?won(p.fee)+'~':'가격 미확인'}</span><span class="tiny muted">AI ${s.score??'—'}</span></div>
+      ${whyLine(p)}${whyDetails(p)}
     </div>
   </div>`;
 }
@@ -1155,6 +1801,17 @@ function viewPoi(){
       <button class="btn sm" data-action="addItin" data-id="${p.id}">＋ 일정에 추가</button>
     </div>
   </div>
+  ${p.why?`<div class="sec card pad">
+    <div class="sec-h"><h2 style="font-size:15px">왜 추천하나요?</h2><span class="tiny muted">앱 자체 분석</span></div>
+    <p class="small" style="line-height:1.65">${esc(p.why.line)}</p>
+    <div class="grid g2" style="gap:10px;margin-top:10px">
+      <div class="pros" style="font-size:12px;color:var(--muted);line-height:1.6"><b style="color:var(--green)">장점</b><br>${p.why.pros.map(x=>'· '+esc(x)).join('<br>')}</div>
+      <div class="cons" style="font-size:12px;color:var(--muted);line-height:1.6"><b style="color:var(--red)">단점</b><br>${p.why.cons.map(x=>'· '+esc(x)).join('<br>')}</div>
+    </div>
+    <div class="caution" style="font-size:12px;color:var(--amber);margin-top:8px">⚠ ${esc(p.why.caution)}</div>
+    <div class="tiny muted" style="margin-top:6px">후기 교차 요약: ${esc(p.reviewSummary||'외부 리뷰 수 미확인')}</div>
+    <div class="whyacts"><button data-action="copyWhy" data-id="${p.id}">📋 추천 사유 복사</button><button data-action="shareWhy" data-id="${p.id}">📤 공유</button><button data-action="saveWhyTxt" data-id="${p.id}">💾 텍스트 저장</button></div>
+  </div>`:''}
   <div class="sec"><div class="sec-h"><h2>길찾기</h2><span class="tiny muted">앱/웹 딥링크</span></div><div class="grid g2">${maps.map(m=>`<a class="mini" href="${m.url}" target="_blank" rel="noopener noreferrer"><div class="th">${m.icon}</div><div class="tt"><b>${m.name}</b><span>${esc(p.mapq)}</span></div>${svgArrow()}</a>`).join('')}</div></div>
   <div class="sec"><div class="sec-h"><h2>AI 점수 구성</h2><span class="tiny muted">설정에서 가중치 변경</span></div>
     <div class="card pad">${['visitor','buzz','value','access','fresh'].map(k=>{const w=weights()[k]; const v=p.sub?p.sub[k]:null; return `<div class="weight"><span>${({visitor:'방문객 평가',buzz:'후기 빈도',value:'가격 만족',access:'접근성',fresh:'최신성'})[k]} ${w}%</span><div class="bar"><i style="width:${v||0}%"></i></div><b style="text-align:right;font-family:var(--num)">${v??'—'}</b></div>`;}).join('')}
@@ -1182,11 +1839,16 @@ function mapLinks(p){
    ===================================================================== */
 function courseCost(c){ let sum=0; c.days.forEach(d=>d.items.forEach(i=>{const p=POI[i[2]]; if(p&&(p.type==='stay'||p.type==='airport')) return; sum+=(i[3]||0);})); return sum; }
 function viewCourse(){
+  const ct=activeTrip();
+  if(!ct) return `<div class="hello"><h1>AI 여행 일정 3코스</h1><p>여행을 먼저 만들어 주세요</p></div>`+noTripCard();
+  if(!isSample(ct)) return `<div class="hello"><h1>AI 여행 일정 3코스</h1><p>3코스는 샘플 제주 여행(12/30~1/5)의 확인된 장소로 만든 일정입니다.</p></div>
+  <div class="card pad"><b class="small">${esc(ct.title)}에는 아직 코스가 없습니다</b><p class="tiny muted" style="margin-top:6px">다른 지역의 코스는 앱에 확인된 장소가 있어야 만들 수 있습니다. 지금은 일정에 직접 추가하거나 샘플 제주 여행으로 전환해 보세요.</p>
+  <button class="btn block" style="margin-top:12px" data-go="itinerary">내 일정에 직접 추가</button><button class="btn ghost block" style="margin-top:8px" data-action="restoreSample">샘플 제주 여행 다시 불러오기</button></div>`;
   return `<div class="hello"><h1>AI 여행 일정 3코스</h1><p>검증된 장소·운영시간·요금을 기준으로 짠 7일 일정. 적용 후 자유롭게 수정하세요.</p></div>
   <div class="notice" style="margin-bottom:14px"><span>ⓘ</span><div>일정 간 이동시간은 렌터카 기준의 <b>대략값</b>이며, 실시간 교통·주차 상황에 따라 달라집니다. 영업시간·휴무일은 2026-12-07 확인 기준입니다.</div></div>
   <div class="wide3">${Object.entries(COURSES).map(([k,c])=>`
     <div class="card pad">
-      <div class="row" style="justify-content:space-between"><b style="font-size:16px">${c.icon} ${c.name}</b>${LS.get('mta:course:'+TRIP_ID,'')===k?'<span class="pill green">적용 중</span>':''}</div>
+      <div class="row" style="justify-content:space-between"><b style="font-size:16px">${c.icon} ${c.name}</b>${LS.get('mta:course:'+curTripId(),'')===k?'<span class="pill green">적용 중</span>':''}</div>
       <p class="tiny muted" style="margin-top:5px;min-height:34px">${esc(c.desc)}</p>
       <div class="row" style="justify-content:space-between;margin-top:10px"><span class="tiny muted">예상 활동·식비(2인)</span><b>${won(courseCost(c))}</b></div>
       <div class="tiny muted" style="margin-top:2px">숙박·항공·렌터카 제외 · 일정에 입력된 식비·입장료 합계</div>
@@ -1200,13 +1862,22 @@ function viewCourse(){
    ITINERARY
    ===================================================================== */
 let itinDay = null;
+function noTripCard(msg){
+  return `<div class="card pad empty-hero" style="margin-top:4px"><div class="ic">✈️</div><h2>여행이 없어요</h2><p>${esc(msg||'새 여행을 만들거나 샘플 제주 여행을 불러와 주세요.')}</p>
+  <button class="btn block" style="margin-top:16px" data-action="newTrip">＋ 새 여행 만들기</button>
+  <button class="btn ghost block" style="margin-top:8px" data-action="restoreSample">샘플 제주 여행 다시 불러오기</button></div>`;
+}
 function viewItinerary(){
-  const t=trip(); const items=allItin();
+  const t=activeTrip();
+  if(!t) return `<div class="hello"><h1>내 여행 일정</h1><p>여행을 먼저 만들어 주세요</p></div>`+noTripCard();
+  const items=allItin();
+  const locked=items.filter(i=>i.lock).length;
   const days=[]; for(let i=0;i<=D.diff(t.start,t.end);i++) days.push(D.add(t.start,i));
   if(!itinDay || !days.includes(itinDay)) itinDay = days[0];
   const dayItems=items.filter(i=>i.day===itinDay).sort((a,b)=>a.order-b.order||a.time.localeCompare(b.time));
   const dayCost=dayItems.reduce((s,i)=>s+(i.cost||0),0);
   return `<div class="hello"><h1>내 여행 일정</h1><p>${esc(t.title)} · ${D.label(t.start)}~${D.label(t.end)} · ${items.length}개 일정</p></div>
+  <div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="pill ${locked?'amber':'green'}">고정 ${locked}개</span><button class="btn ghost sm" data-action="unlockAll">${locked?'초기 고정 일괄 해제 ('+locked+')':'고정 전체 해제'}</button><button class="btn ghost sm danger" data-action="askResetItin" data-id="${t.id}">일정 초기화</button></div>
   <div class="daytabs" style="margin-bottom:12px">${days.map((d,i)=>{const c=items.filter(x=>x.day===d).length; return `<button class="${d===itinDay?'on':''}" data-day="${d}">${D.label(d).split('(')[0]}<b>${i===0?'출발':i===days.length-1?'귀가':'DAY '+(i+1)}</b>${c}개</button>`;}).join('')}</div>
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><div><b>${D.label(itinDay)}</b> <span class="tiny muted">일정 ${dayItems.length}개</span></div><span class="pill blue">일정 비용 ${won(dayCost)}</span></div>
   ${dayItems.length?`<div class="itin">${dayItems.map(it=>{const p=POI[it.poiId]; return `<div class="item ${it.lock?'locked':''}">
@@ -1241,15 +1912,20 @@ function fallbackCopy(text){ const ta=document.createElement('textarea'); ta.val
    ===================================================================== */
 const COST_LABEL={flights:'왕복 항공',lodging:'숙박',car:'렌터카',fuel:'유류·주차',food:'식비',tickets:'관광·액티비티',misc:'기타·비상'}
 function viewBudget(){
-  const t=trip(); const est=estimateTotal(); const over=est>t.budget;
-  return `<div class="hello"><h1>예상 비용 · 예산</h1><p>확인된 가격과 추정치를 구분해 계산합니다. 2인 기준.</p></div>
+  const t=activeTrip();
+  if(!t) return `<div class="hello"><h1>예상 비용 · 예산</h1><p>여행을 먼저 만들어 주세요</p></div>`+noTripCard();
+  const sample=isSample(t);
+  const est=estimateTotal(t); const over=est>(t.budget||1);
+  const itinSum=allItin().reduce((a,i)=>a+(i.cost||0),0);
+  return `<div class="hello"><h1>예상 비용 · 예산</h1><p>${sample?'확인된 가격과 추정치를 구분해 계산합니다. 샘플 제주 여행 2인 기준.':'일정에 입력한 비용 합계로 계산합니다. 확인·추정 표시는 샘플 제주 여행에만 있습니다.'}</p></div>
   <div class="card pad">
-    <div class="row" style="justify-content:space-between"><div><div class="tiny muted">예상 총비용</div><b style="font-size:24px">${won(est)}</b></div><div style="text-align:right"><div class="tiny muted">예산</div><b style="font-size:16px">${won(t.budget)}</b></div></div>
-    <div class="bar" style="margin:10px 0"><i style="width:${Math.min(100,est/t.budget*100)}%;background:${over?'var(--red)':'linear-gradient(90deg,var(--blue),var(--sky))'}"></i></div>
+    <div class="row" style="justify-content:space-between"><div><div class="tiny muted">${sample?'예상 총비용':'일정 합계'}</div><b style="font-size:24px">${won(est)}</b></div><div style="text-align:right"><div class="tiny muted">예산</div><b style="font-size:16px">${won(t.budget)}</b></div></div>
+    <div class="bar" style="margin:10px 0"><i style="width:${Math.min(100,est/(t.budget||1)*100)}%;background:${over?'var(--red)':'linear-gradient(90deg,var(--blue),var(--sky))'}"></i></div>
     <div class="tiny" style="color:${over?'var(--red)':'var(--green)'}">${over?'예산보다 '+won(est-t.budget)+' 많아요':'예산 안에서 '+won(t.budget-est)+' 남아요'}</div>
-    <div class="tiny muted" style="margin-top:8px">일정에 입력된 활동·식비 합계 <b>${won(allItin().reduce((a,i)=>a+(i.cost||0),0))}</b> · 모델의 식비+관광 예상 ${won(COST.food.krw+COST.tickets.krw)}</div>
+    <div class="tiny muted" style="margin-top:8px">일정에 입력된 활동·식비 합계 <b>${won(itinSum)}</b>${sample?` · 모델의 식비+관광 예상 ${won(COST.food.krw+COST.tickets.krw)}`:''}</div>
     <div class="row" style="margin-top:12px;gap:8px"><input class="input" id="budgetInput" type="number" value="${t.budget}" style="flex:1"><button class="btn sm" data-action="saveBudget">예산 저장</button></div>
   </div>
+  ${sample?`
   <div class="sec"><div class="sec-h"><h2>항목별 내역</h2><span class="tiny muted">근거 표시</span></div>
     <div class="card" style="padding:2px 14px">
     ${Object.entries(COST).map(([k,c])=>`<div class="mod"><span class="ic">${({flights:'✈️',lodging:'🏨',car:'🚗',fuel:'⛽',food:'🍽️',tickets:'🎟️',misc:'🧾'})[k]}</span><span class="tt"><b>${COST_LABEL[k]} · ${won(c.krw)}</b><span>${esc(c.note)}</span></span><span class="pill ${c.basis==='확인'?'green':c.basis==='추정'?'amber':'blue'}">${c.basis}</span></div>`).join('')}
@@ -1258,8 +1934,9 @@ function viewBudget(){
   </div>
   <div class="sec"><div class="sec-h"><h2>${over?'예산을 맞추려면':'지금 여유가 있는 항목'}</h2></div>
     <div class="list">${savings().map(s=>`<div class="card pad"><div class="row" style="justify-content:space-between"><b class="small">${esc(s.title)}</b><span class="pill ${s.basis==='확인'?'green':'amber'}">${s.basis==='확인'?'확인 요금':'추정'}</span></div><div class="tiny muted" style="margin-top:4px">${esc(s.desc)}</div><div class="small" style="margin-top:6px;color:var(--green);font-weight:700">최대 ${won(s.save)} 절감</div></div>`).join('')}</div>
-  </div>
-  <div class="sec"><div class="sec-h"><h2>예상 vs 실제</h2><span class="more" data-go="ledger">가계부</span></div><div class="card pad">실제 지출 ${won(ledgerTotal())} / 예상 ${won(est)}<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,ledgerTotal()/est*100)}%"></i></div></div></div>`;
+  </div>`:`
+  <div class="sec card pad"><b class="small">직접 만든 여행의 예산</b><p class="tiny muted" style="margin-top:6px">항공·숙박 표준 모델은 샘플 제주 여행에만 있습니다. 이 여행은 일정에 입력한 비용(입장료·식비 등)과 실제 지출로 계산합니다. 숙박·항공은 가계부에 기록하면 실제 지출에 반영됩니다.</p><button class="btn ghost sm block" style="margin-top:10px" data-go="itinerary">일정에 비용 입력하기</button></div>`}
+  <div class="sec"><div class="sec-h"><h2>예상 vs 실제</h2><span class="more" data-go="ledger">가계부</span></div><div class="card pad">실제 지출 ${won(ledgerTotal())} / ${sample?'예상':'일정 합계'} ${won(est)}<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,ledgerTotal()/(est||1)*100)}%"></i></div></div></div>`;
 }
 function savings(){
   const t=trip();
@@ -1286,10 +1963,12 @@ async function loadFX(){
 }
 function ledgerTotal(){ return allLedger().reduce((s,e)=>s+(e.krw||0),0); }
 function viewLedger(){
+  const t=activeTrip();
+  if(!t) return `<div class="hello"><h1>여행 가계부</h1><p>여행을 먼저 만들어 주세요</p></div>`+noTripCard();
   const rows=allLedger().sort((a,b)=>b.ts-a.ts); const total=ledgerTotal();
   const shared=rows.filter(r=>r.shared).reduce((s,r)=>s+(r.krw||0),0);
   const personal=total-shared;
-  const per=Math.round(shared/(trip().adults||1));
+  const per=Math.round(shared/(t.adults||1));
   const fx=fxRates();
   return `<div class="hello"><h1>여행 가계부</h1><p>실제 지출을 기록하면 예상 비용과 자동 비교합니다.</p></div>
   <div class="card pad">
@@ -1323,7 +2002,7 @@ function saveExpense(){
   let krw=cur==='KRW'?Math.round(amount):toKRW(amount,cur);
   if(krw==null){ krw=Math.round(amount); toast('환율을 불러오지 못해 원화로 저장했어요'); }
   const id=uid('ex');
-  LS.set('mta:ledger:'+id, {id,date:val('ex-date'),title,amount,cur,krw,cat:val('ex-cat'),method:val('ex-method'),shared:val('ex-shared')==='1',note:val('ex-note'),ts:Date.now()});
+  LS.set('mta:ledger:'+id, {id,tripId:curTripId(),date:val('ex-date'),title,amount,cur,krw,cat:val('ex-cat'),method:val('ex-method'),shared:val('ex-shared')==='1',note:val('ex-note'),ts:Date.now()});
   closeSheet(); toast('지출을 기록했어요'); render();
 }
 /* =====================================================================
@@ -1334,6 +2013,20 @@ const DAY_COLORS=['#2563EB','#10B981','#F59E0B','#8B5CF6','#EF4444','#06B6D4','#
 function xy(lat,lon){ return [Math.round((lon-126.10)/(127.00-126.10)*340+10), Math.round((33.60-lat)/(33.60-33.15)*160+20)]; }
 let mapDay='all';
 function viewMap(){
+  const mt=activeTrip();
+  if(!mt) return `<div class="hello"><h1>지도 · 동선</h1><p>여행을 먼저 만들어 주세요</p></div>`+noTripCard();
+  if(!/제주/.test(mt.dest)){
+    const q=encodeURIComponent(mt.dest+' 여행');
+    return `<div class="hello"><h1>지도 · 동선</h1><p>${esc(mt.title)}</p></div>
+    <div class="notice" style="margin-bottom:12px"><span>ⓘ</span><div>이 앱의 동선 지도는 <b>제주 확인 장소</b> 기준입니다. ${esc(mt.dest)}의 지도는 아래 링크로 연결합니다.</div></div>
+    <div class="card pad"><div class="chips">
+      <a class="pill blue" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버 지도</a>
+      <a class="pill blue" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/${q}">카카오맵</a>
+      <a class="pill blue" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">구글 지도</a>
+      <a class="pill blue" target="_blank" rel="noopener" href="https://maps.apple.com/?q=${q}">애플 지도</a></div></div>
+    <div class="sec"><div class="sec-h"><h2>이 여행 일정</h2><span class="tiny muted">${allItin().length}개</span></div>
+    <div class="list">${allItin().map(i=>`<div class="card pad"><div class="row" style="justify-content:space-between"><b class="small">${esc(i.title)}</b><span class="tiny muted">${D.label(i.day)} ${esc(i.time)}</span></div></div>`).join('')||'<div class="empty card">일정이 없어요.</div>'}</div></div>`;
+  }
   const all=allItin().filter(i=>i.poiId&&POI[i.poiId]);
   const allDays=[...new Set(all.map(i=>i.day))].sort();
   if(mapDay!=='all' && !allDays.includes(mapDay)) mapDay='all';
@@ -1385,12 +2078,15 @@ document.addEventListener('click', e=>{
    PREP
    ===================================================================== */
 function viewPrep(){
-  const groups={}; PREP.forEach(p=>{ (groups[p.cat]=groups[p.cat]||[]).push(p); });
-  const done=PREP.filter(p=>LS.get('mta:check:'+p.id,false)).length;
-  return `<div class="hello"><h1>여행 준비물</h1><p>국내선 · 신분증만 있으면 우도 승선도 가능합니다.</p></div>
-  <div class="card pad"><div class="row" style="justify-content:space-between"><b>준비 진행</b><span class="pill green" id="prepCount">${done}/${PREP.length}</span></div><div class="bar" style="margin-top:8px"><i style="width:${done/PREP.length*100}%"></i></div></div>
-  ${Object.entries(groups).map(([cat,arr])=>`<div class="sec"><div class="sec-h"><h2>${cat}</h2><span class="tiny muted">${arr.filter(p=>LS.get('mta:check:'+p.id,false)).length}/${arr.length}</span></div><div class="card" style="padding:4px 14px">${arr.map(p=>`<button class="mod" data-action="toggleCheck" data-id="${p.id}" data-cat="${cat}" style="width:100%;text-align:left"><span class="ic" style="${LS.get('mta:check:'+p.id,false)?'background:#DCFCE7;color:#047857':''}"><span class="box">${LS.get('mta:check:'+p.id,false)?'✓':''}</span></span><span class="tt"><b style="${LS.get('mta:check:'+p.id,false)?'text-decoration:line-through;color:var(--muted)':''}">${esc(p.label)}</b></span></button>`).join('')}</div></div>`).join('')}
-  <div class="sec"><div class="sec-h"><h2>국가 정보 · 대한민국 (제주)</h2></div><div class="tablewrap"><table><tbody>
+  const t=activeTrip();
+  if(!t) return `<div class="hello"><h1>여행 준비물</h1><p>여행을 먼저 만들어 주세요</p></div>`+noTripCard();
+  const list=prepList(); const sample=isSample(t);
+  const groups={}; list.forEach(p=>{ (groups[p.cat]=groups[p.cat]||[]).push(p); });
+  const done=list.filter(p=>prepDone(p.id)).length;
+  return `<div class="hello"><h1>여행 준비물</h1><p>${esc(t.title)} · ${sample?'국내선 · 신분증만 있으면 우도 승선도 가능합니다.':'목적지·일정에 맞춘 기본 항목입니다. 필요한 것을 일정에 맞게 추가하세요.'}</p></div>
+  <div class="card pad"><div class="row" style="justify-content:space-between"><b>준비 진행</b><span class="pill green" id="prepCount">${done}/${list.length}</span></div><div class="bar" style="margin-top:8px"><i style="width:${done/list.length*100}%"></i></div></div>
+  ${Object.entries(groups).map(([cat,arr])=>`<div class="sec"><div class="sec-h"><h2>${cat}</h2><span class="tiny muted">${arr.filter(p=>prepDone(p.id)).length}/${arr.length}</span></div><div class="card" style="padding:4px 14px">${arr.map(p=>`<button class="mod" data-action="toggleCheck" data-id="${p.id}" data-cat="${cat}" style="width:100%;text-align:left"><span class="ic" style="${prepDone(p.id)?'background:#DCFCE7;color:#047857':''}"><span class="box">${prepDone(p.id)?'✓':''}</span></span><span class="tt"><b style="${prepDone(p.id)?'text-decoration:line-through;color:var(--muted)':''}">${esc(p.label)}</b></span></button>`).join('')}</div></div>`).join('')}
+  ${sample?`<div class="sec"><div class="sec-h"><h2>국가 정보 · 대한민국 (제주)</h2></div><div class="tablewrap"><table><tbody>
     <tr><th>신분증</th><td>주민등록증·운전면허증·여권 중 하나. 우도 승선권 발권 시 필수</td></tr>
     <tr><th>비자</th><td>국내선 — 해당 없음</td></tr>
     <tr><th>전압</th><td>220V / 60Hz (C형 콘센트)</td></tr>
@@ -1398,52 +2094,70 @@ function viewPrep(){
     <tr><th>긴급</th><td>119(구급·소방) · 112(경찰) · 1330(관광 통역)</td></tr>
     <tr><th>여행자보험</th><td>국내선 필수 아님. 렌터카 자차·휴대품 보상은 별도 확인</td></tr>
   </tbody></table></div>
-  <div class="tiny muted" style="margin-top:8px">출처: 제주버스정보시스템 요금표(2026-10 기준 보도), 성산포항 이용안내.</div></div>
-  <div class="sec"><div class="sec-h"><h2>긴급 연락처 · 예약</h2></div><div class="grid g2">
+  <div class="tiny muted" style="margin-top:8px">출처: 제주버스정보시스템 요금표(2026-10 기준 보도), 성산포항 이용안내.</div></div>`:`<div class="sec card pad"><b class="small">출국 전 확인</b><p class="tiny muted" style="margin-top:6px">여권 유효기간 6개월 이상, 비자·전자여행허가(국가별), 전압과 콘센트, 해외 결제 카드 사용 중지 여부를 확인하세요.</p></div>`}
+  <div class="sec"><div class="sec-h"><h2>긴급 연락처</h2></div><div class="grid g2">
     <a class="mini" href="tel:119"><div class="th">🚑</div><div class="tt"><b>119</b><span>구급·소방</span></div></a>
-    <a class="mini" href="tel:1330"><div class="th">📞</div><div class="tt"><b>1330</b><span>관광 통역 안내</span></div></a>
+    <a class="mini" href="tel:112"><div class="th">🚓</div><div class="tt"><b>112</b><span>경찰</span></div></a>
+    ${sample?`<a class="mini" href="tel:1330"><div class="th">📞</div><div class="tt"><b>1330</b><span>관광 통역 안내</span></div></a>
     <a class="mini" href="tel:0647825671"><div class="th">⛴️</div><div class="tt"><b>성산포항 여객터미널</b><span>064-782-5671</span></div></a>
-    <a class="mini" href="tel:0647139950"><div class="th">⛰️</div><div class="tt"><b>한라산 탐방 예약</b><span>064-713-9950</span></div></a>
+    <a class="mini" href="tel:0647139950"><div class="th">⛰️</div><div class="tt"><b>한라산 탐방 예약</b><span>064-713-9950</span></div></a>`:`<a class="mini" href="tel:1345"><div class="th">🇰🇷</div><div class="tt"><b>1345</b><span>외국인종합안내센터</span></div></a>`}
   </div>
-  <div class="card pad" style="margin-top:8px"><label class="field" style="margin:0"><span>예약번호·메모 저장</span><textarea class="input" id="tripMemo" placeholder="항공·숙소·렌터카 예약번호">${esc(LS.get('mta:memo', ''))}</textarea></label><button class="btn ghost sm block" style="margin-top:8px" data-action="saveMemo">메모 저장</button></div></div>`;
+  <div class="card pad" style="margin-top:8px"><label class="field" style="margin:0"><span>예약번호·메모 저장</span><textarea class="input" id="tripMemo" placeholder="항공·숙소·렌터카 예약번호">${esc(LS.get('mta:memo:'+t.id, ''))}</textarea></label><button class="btn ghost sm block" style="margin-top:8px" data-action="saveMemo">메모 저장</button></div></div>`;
 }
-function updatePrepCount(){ const done=PREP.filter(p=>LS.get('mta:check:'+p.id,false)).length; const el=document.getElementById('prepCount'); if(el) el.textContent=done+'/'+PREP.length; }
+function updatePrepCount(){ const list=prepList(); const done=list.filter(p=>prepDone(p.id)).length; const el=document.getElementById('prepCount'); if(el) el.textContent=done+'/'+list.length; }
 
 /* =====================================================================
    TRIP
    ===================================================================== */
-function viewTrip(){
-  const t=trip(); const items=allItin(); const est=estimateTotal(); const spent=ledgerTotal(); const d=dday(t);
-  const nights=D.diff(t.start,t.end);
-  return `<div class="hello"><h1>내 여행</h1><p>예정된 여행과 기록을 한곳에서</p></div>
-  <div class="card pad" style="background:linear-gradient(150deg,var(--surface),color-mix(in srgb,var(--blue) 6%,var(--surface)))">
-    <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div><span class="pill ${d>0?'blue':'green'}">${d>0?'예정':'진행/완료'}</span><h2 style="font-size:19px;margin-top:8px">${esc(t.title)}</h2><div class="small muted" style="margin-top:4px">${D.label(t.start)} → ${D.label(t.end)} · ${nights}박 ${nights+1}일</div></div>
-      <div style="text-align:right"><div class="tiny muted">D-DAY</div><b style="font-family:var(--num);font-size:26px">${d>0?'D-'+d:d===0?'D-DAY':'D+'+Math.abs(d)}</b></div>
+function tripCard(x, active){
+  const nights=Math.max(0,D.diff(x.start,x.end)); const d=dday(x);
+  const cnt=allItin(x.id).length;
+  return `<div class="card pad tripcard ${active?'on':''}">
+    <div class="t"><div style="min-width:0">
+      <div class="row" style="gap:6px;flex-wrap:wrap"><b style="font-size:16px">${esc(x.title)}</b>${active?'<span class="pill blue">현재</span>':''}${x.sample?'<span class="pill green">샘플</span>':''}</div>
+      <div class="tiny muted" style="margin-top:3px">${D.label(x.start)} → ${D.label(x.end)} · ${nights}박 ${nights+1}일 · ${x.adults}명</div>
+      <div class="tiny muted">${esc(x.departFrom||'-')} → ${esc(x.dest)} · 일정 ${cnt}개</div>
+    </div><b style="font-family:var(--num);font-size:20px">${d>0?'D-'+d:d===0?'D-DAY':'D+'+Math.abs(d)}</b></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      ${active?'':`<button class="btn sm" data-action="switchTrip" data-id="${x.id}">이 여행으로</button>`}
+      <button class="btn ghost sm" data-action="editTrip" data-id="${x.id}">수정</button>
+      <button class="btn ghost sm" data-action="askResetItin" data-id="${x.id}">일정 초기화</button>
+      <button class="btn ghost sm danger" data-action="askDeleteTrip" data-id="${x.id}">삭제</button>
     </div>
-    <div class="grid g3" style="margin-top:14px;text-align:center"><div><div class="tiny muted">일정</div><b>${items.length}</b></div><div><div class="tiny muted">예상 비용</div><b>${wonShort(est)}원</b></div><div><div class="tiny muted">실제 지출</div><b>${wonShort(spent)}원</b></div></div>
-    <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm" style="flex:1" data-go="itinerary">일정 보기</button><button class="btn ghost sm" style="flex:1" data-go="budget">예산</button><button class="btn ghost sm" style="flex:1" data-go="ledger">가계부</button></div>
+  </div>`;
+}
+function viewTrip(){
+  const list=tripsAll(); const t=activeTrip();
+  const items=t?allItin():[]; const est=estimateTotal(t); const spent=t?ledgerTotal():0;
+  const pl=prepList();
+  return `<div class="hello"><h1>내 여행</h1><p>여행 ${list.length}개 · 추가·수정·일부/전체 삭제</p></div>
+  <div class="row" style="gap:8px;margin-bottom:12px"><button class="btn" style="flex:1" data-action="newTrip">＋ 새 여행 만들기</button>${list.length?`<button class="btn ghost danger" data-action="askDeleteAll">전체 삭제</button>`:''}</div>
+  ${list.length?`<div class="list">${list.map(x=>tripCard(x, t&&x.id===t.id)).join('')}</div>`:`<div class="card pad empty-hero"><div class="ic">🧳</div><h2>등록된 여행이 없어요</h2><p>새 여행을 만들거나 샘플 제주 여행을 불러오세요.</p><button class="btn ghost block" style="margin-top:14px" data-action="restoreSample">샘플 제주 여행 다시 불러오기</button></div>`}
+  ${t?`
+  <div class="sec"><div class="sec-h"><h2>현재 여행 요약</h2><span class="tiny muted">${esc(t.title)}</span></div>
+    <div class="card pad">
+      <div class="grid g3" style="text-align:center"><div><div class="tiny muted">일정</div><b>${items.length}</b></div><div><div class="tiny muted">${isSample(t)?'예상 비용':'일정 합계'}</div><b>${wonShort(est)}원</b></div><div><div class="tiny muted">실제 지출</div><b>${wonShort(spent)}원</b></div></div>
+      <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" style="flex:1" data-go="itinerary">일정 보기</button><button class="btn ghost sm" style="flex:1" data-go="budget">예산</button><button class="btn ghost sm" style="flex:1" data-go="ledger">가계부</button></div>
+      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-action="editTrip" data-id="${t.id}">여행 정보 수정</button><button class="btn ghost sm danger" data-action="askDeleteTrip" data-id="${t.id}">이 여행 삭제</button></div>
+    </div>
   </div>
   <div class="sec"><div class="sec-h"><h2>여행 준비</h2><span class="more" data-go="prep">체크리스트</span></div>
-    <div class="grid g2"><button class="mini" data-go="course" style="text-align:left"><div class="th">🧭</div><div class="tt"><b>AI 3코스</b><span>가성비·인기·최적</span></div></button>
-    <button class="mini" data-go="prep" style="text-align:left"><div class="th">🎒</div><div class="tt"><b>준비물</b><span>${PREP.filter(p=>LS.get('mta:check:'+p.id,false)).length}/${PREP.length} 완료</span></div></button>
+    <div class="grid g2"><button class="mini" data-go="course" style="text-align:left"><div class="th">🧭</div><div class="tt"><b>AI 3코스</b><span>가성비·인기·최적 (샘플 제주)</span></div></button>
+    <button class="mini" data-go="prep" style="text-align:left"><div class="th">🎒</div><div class="tt"><b>준비물</b><span>${pl.filter(p=>prepDone(p.id)).length}/${pl.length} 완료</span></div></button>
     <button class="mini" data-go="map" style="text-align:left"><div class="th">🗺️</div><div class="tt"><b>동선 지도</b><span>장소별 길찾기</span></div></button>
     <button class="mini" data-go="data" style="text-align:left"><div class="th">💾</div><div class="tt"><b>백업</b><span>JSON 내보내기</span></div></button></div>
-  </div>
-  <div class="sec"><div class="sec-h"><h2>지난 여행 기록</h2><span class="tiny muted">0건</span></div><div class="empty card">아직 기록된 지난 여행이 없어요.<br><span class="tiny">여행이 끝나면 비용·방문 장소·평가를 여기에 남길 수 있습니다.</span></div></div>
-  <div class="sec"><div class="sec-h"><h2>여행 정보 수정</h2></div><div class="card pad">
-    <div class="grid g2"><label class="field"><span>여행 이름</span><input class="input" id="t-title" value="${esc(t.title)}"></label><label class="field"><span>목적지</span><input class="input" id="t-dest" value="${esc(t.dest)}"></label></div>
-    <div class="grid g2"><label class="field"><span>출발일</span><input class="input" type="date" id="t-start" value="${t.start}"></label><label class="field"><span>귀국일</span><input class="input" type="date" id="t-end" value="${t.end}"></label></div>
-    <div class="grid g3"><label class="field"><span>성인</span><input class="input" type="number" id="t-adults" value="${t.adults}"></label><label class="field"><span>어린이</span><input class="input" type="number" id="t-children" value="${t.children}"></label><label class="field"><span>객실</span><input class="input" type="number" id="t-rooms" value="${t.rooms}"></label></div>
-    <button class="btn sm block" data-action="saveTrip">저장</button>
-  </div></div>`;
+  </div>`:''}
+  <div class="sec"><div class="sec-h"><h2>지난 여행 기록</h2><span class="tiny muted">${list.filter(x=>D.diff(x.end,D.today())>0).length}건</span></div><div class="empty card">기간이 지난 여행은 목록에 D+로 표시됩니다.${list.filter(x=>D.diff(x.end,D.today())>0).length?' 기록은 목록에서 계속 볼 수 있습니다.':''}</div></div>
+  <div class="sec card pad"><b class="small">일부만 지우려면</b><p class="tiny muted" style="margin-top:6px">여행 카드의 <b>일정 초기화</b>는 그 여행의 일정만 비우고, <b>삭제</b>는 그 여행의 일정·지출을 함께 지웁니다. <b>전체 삭제</b>는 모든 여행을 지웁니다(샘플는 다시 불러올 수 있음).</p></div>`;
 }
 function saveTripForm(){
-  const t=trip();
+  const t=activeTrip(); if(!t) return;
   t.title=val('t-title')||t.title; t.dest=val('t-dest')||t.dest;
   t.start=val('t-start')||t.start; t.end=val('t-end')||t.end;
+  if(D.diff(t.start,t.end)<0) t.end=t.start;
   t.adults=Math.max(1,+val('t-adults')||1); t.children=Math.max(0,+val('t-children')||0); t.rooms=Math.max(1,+val('t-rooms')||1);
-  LS.set('mta:trip:'+TRIP_ID,t); toast('여행 정보를 저장했어요'); render();
+  t.fromCode=airportCode(t.departFrom); t.destCode=airportCode(t.dest);
+  upsertTrip(t,false); toast('여행 정보를 저장했어요'); go('trip');
 }
 
 /* =====================================================================
@@ -1458,8 +2172,8 @@ function viewSaved(){
     ${favs.length?`<div class="list">${favs.map(f=>{ if(f.id==='flight-out') return flightSaveCard('flight-out','가는 편',FLIGHTS_OUT[1]); if(f.id==='flight-in') return flightSaveCard('flight-in','오는 편',FLIGHTS_IN[0]); const p=POI[f.id]; return p?poiRow(p):''; }).join('')}</div>`:`<div class="empty card">저장한 곳이 없어요. 관광지·맛집 상세에서 ☆를 눌러 보세요.</div>`}
   </div>
   <div class="sec"><div class="sec-h"><h2>최근 검색</h2></div>${recs.length?`<div class="list">${recs.map(r=>`<div class="card pad row" style="justify-content:space-between"><div><b class="small">${esc(r.label)}</b><div class="tiny muted">${new Date(r.at).toLocaleString('ko-KR')}</div></div><button class="btn ghost sm" data-action="recent" data-q="${esc(r.label.split(' ')[0])}">다시 검색</button></div>`).join('')}</div>`:`<div class="empty card">검색 기록이 없어요.</div>`}</div>
-  <div class="sec"><div class="sec-h"><h2>가격 기록</h2><span class="tiny muted">직접 기록한 값만</span></div>
-    <div class="card pad"><p class="tiny muted">현재 수집 최저가: 가는 편 ${won(FLIGHTS_OUT[0].price)} · 오는 편 ${won(FLIGHTS_IN[0].price)}</p>
+  <div class="sec"><div class="sec-h"><h2>가격 기록</h2><span class="tiny muted">샘플 제주 여행 · 직접 기록한 값만</span></div>
+    <div class="card pad"><p class="tiny muted">현재 수집 최저가: 가는 편 ${won(FLIGHTS_OUT[0].price)} · 오는 편 ${won(FLIGHTS_IN[0].price)}${activeTrip()&&!isSample(activeTrip())?' — 샘플 제주 여행 12/30·1/5 기준입니다.':''}</p>
     <button class="btn sm" style="margin-top:8px" data-action="recordPrice">오늘 가격 기록</button>
     ${prices.length?`<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>기록일</th><th>가는 편</th><th>오는 편</th><th>합계(2인)</th></tr></thead><tbody>${prices.map(p=>`<tr><td>${p.date}</td><td>${won(p.out)}</td><td>${won(p.in)}</td><td><b>${won((p.out+p.in)*2)}</b></td></tr>`).join('')}</tbody></table></div>`:`<div class="tiny muted" style="margin-top:10px">아직 기록이 없어요. 기록이 2회 이상 쌓이면 증감을 표시합니다. (가상의 과거 가격은 만들지 않습니다)</div>`}
     <div class="hr-dash"></div><div class="tiny muted">자동 감시·목표가 알림은 <b>미연동</b>입니다. 가격을 주기적으로 확인하려면 Windows PC 서버(스케줄러)가 필요합니다.</div>
@@ -1476,17 +2190,20 @@ function recordPrice(){
    MY / SETTINGS / DATA
    ===================================================================== */
 function viewMy(){
-  const t=trip(); const est=estimateTotal(); const items=allItin();
+  const t=activeTrip(); const est=estimateTotal(t); const items=t?allItin():[];
+  const list=tripsAll();
   return `<div class="hello"><h1>MY</h1><p>김성태 · @kimseongtae63</p></div>
-  <div class="card pad">
-    <div class="row" style="justify-content:space-between"><div><b style="font-size:17px">${esc(t.title)}</b><div class="tiny muted" style="margin-top:3px">${D.label(t.start)} → ${D.label(t.end)} · ${t.adults}명</div></div><span class="pill blue">D-${dday(t)}</span></div>
+  ${t?`<div class="card pad">
+    <div class="row" style="justify-content:space-between"><div><b style="font-size:17px">${esc(t.title)}</b><div class="tiny muted" style="margin-top:3px">${D.label(t.start)} → ${D.label(t.end)} · ${t.adults}명</div></div><span class="pill ${dday(t)>=0?'blue':'gray'}">${dday(t)>0?'D-'+dday(t):dday(t)===0?'D-DAY':'D+'+Math.abs(dday(t))}</span></div>
     <div class="hr-dash"></div>
-    <div class="grid g3" style="text-align:center"><div><div class="tiny muted">일정</div><b>${items.length}</b></div><div><div class="tiny muted">예상 비용</div><b>${wonShort(est)}원</b></div><div><div class="tiny muted">실제 지출</div><b>${wonShort(ledgerTotal())}원</b></div></div>
-  </div>
+    <div class="grid g3" style="text-align:center"><div><div class="tiny muted">일정</div><b>${items.length}</b></div><div><div class="tiny muted">${isSample(t)?'예상 비용':'일정 합계'}</div><b>${wonShort(est)}원</b></div><div><div class="tiny muted">실제 지출</div><b>${wonShort(ledgerTotal())}원</b></div></div>
+    <div class="tiny muted" style="margin-top:8px">등록된 여행 ${list.length}개 · <button class="pill blue" style="border:0" data-go="trip">여행 관리</button></div>
+  </div>`:`<div class="card pad empty-hero"><b>등록된 여행이 없어요</b><button class="btn block" style="margin-top:12px" data-action="newTrip">＋ 새 여행 만들기</button></div>`}
   <div class="sec list">
+    <div class="mini" data-go="trip"><div class="th">🧳</div><div class="tt"><b>내 여행 관리</b><span>추가 · 수정 · 일부/전체 삭제</span></div>${svgArrow()}</div>
     <div class="mini" data-go="settings"><div class="th">⚙️</div><div class="tt"><b>설정 · 모듈 연결 상태</b><span>무료 연동 / 미연동을 정직하게 표시</span></div>${svgArrow()}</div>
     <div class="mini" data-go="data"><div class="th">💾</div><div class="tt"><b>데이터 백업 · 복원</b><span>JSON 내보내기 / 불러오기</span></div>${svgArrow()}</div>
-    <div class="mini" data-go="prep"><div class="th">🎒</div><div class="tt"><b>준비물 · 국가정보</b><span>체크리스트 · 긴급 연락처</span></div>${svgArrow()}</div>
+    <div class="mini" data-go="prep"><div class="th">🎒</div><div class="tt"><b>준비물 · 긴급 연락처</b><span>체크리스트 · 메모</span></div>${svgArrow()}</div>
     <div class="mini" data-go="course"><div class="th">🧭</div><div class="tt"><b>AI 3코스 다시 보기</b><span>가성비 / 인기 / 최적</span></div>${svgArrow()}</div>
     <div class="mini" data-go="saved"><div class="th">⭐</div><div class="tt"><b>저장 · 가격 기록</b><span>즐겨찾기 · 최근 검색</span></div>${svgArrow()}</div>
   </div>
@@ -1494,7 +2211,7 @@ function viewMy(){
     <div class="sec-h"><h2 style="font-size:15px">연결 상태 요약</h2><span class="more" data-go="settings">자세히</span></div>
     ${MODULES.slice(0,5).map(m=>`<div class="mod"><span class="ic">${m.icon}</span><div class="tt"><b>${m.name}</b><span>${m.desc}</span></div><span class="pill ${m.state==='무료 연동'?'green':m.state==='링크 연동'?'blue':'gray'}">${m.state}</span></div>`).join('')}
   </div>
-  <div class="sec tiny muted" style="text-align:center">MY TRAVEL AI V1.0 · 데이터 확인 기준 ${CHECKED}</div>`;
+  <div class="sec tiny muted" style="text-align:center">MY TRAVEL AI V1.1 · 데이터 확인 기준 ${CHECKED}</div>`;
 }
 const MODULES=[
   {icon:'🌤️',name:'날씨 (Open-Meteo)',desc:'무료 API · 실시간 현재/최고/최저',state:'무료 연동'},
@@ -1525,7 +2242,7 @@ function viewSettings(){
   <div class="sec"><div class="sec-h"><h2>모듈 연결 상태</h2><span class="tiny muted">정직한 구분</span></div><div class="card" style="padding:2px 14px">${MODULES.map(m=>`<div class="mod"><span class="ic">${m.icon}</span><div class="tt"><b>${m.name}</b><span>${m.desc}</span></div><span class="pill ${m.state==='무료 연동'?'green':m.state==='링크 연동'?'blue':m.state==='피클 연동'?'amber':'gray'}">${m.state}</span></div>`).join('')}</div>
   <div class="notice" style="margin-top:10px"><span>🖥️</span><div><b>개인 PC 서버가 필요한 항목:</b> 실시간 가격 수집, 가격 변동 감시·알림, 기기 간 동기화. Windows 32GB PC에 Python·Playwright·FastAPI·SQLite·Ollama를 설치하면 연결할 수 있습니다. 이 버전에는 서버 설치 파일이 포함되어 있지 않습니다.</div></div>
   <div class="grid g2" style="margin-top:10px"><button class="btn ghost" data-go="data">백업 · 복원</button><button class="btn ghost" data-go="prep">준비물</button></div></div>
-  <div class="sec tiny muted" style="text-align:center">MY TRAVEL AI V1.0 · 단일 HTML PWA · 데이터는 이 기기에만 저장됩니다.</div>`;
+  <div class="sec tiny muted" style="text-align:center">MY TRAVEL AI V1.1 · 단일 HTML PWA · 데이터는 이 기기에만 저장됩니다.</div>`;
 }
 function saveSettings(){
   const s=LS.get('mta:settings',{region:'성산',theme:'system'}); s.region=val('regionSelect')||s.region; LS.set('mta:settings',s); toast('설정을 저장했어요'); render();
@@ -1542,10 +2259,10 @@ function viewData(){
     <input type="file" id="importFile" accept="application/json" hidden>
     <div class="tiny muted" style="margin-top:10px">불러오기는 같은 이름의 저장 항목을 덮어씁니다. 먼저 내보내기로 백업해 두세요.</div>
   </div>
-  <div class="sec card pad"><b class="small">저장 키 구조</b><div class="tiny muted" style="margin-top:6px;line-height:1.9">mta:trip:${TRIP_ID} · mta:itin:* · mta:ledger:* · mta:check:* · mta:fav:* · mta:search:* · mta:price:* · mta:weights · mta:settings · mta:fx · mta:weather:*</div><p class="tiny muted" style="margin-top:8px">항목별로 키를 나눠 한 번에 덮어쓰지 않습니다. 페이지를 열 때 기존 값을 초기화하지 않습니다.</p></div>`;
+  <div class="sec card pad"><b class="small">저장 키 구조</b><div class="tiny muted" style="margin-top:6px;line-height:1.9">mta:trips · mta:activeTrip · mta:trip:* · mta:itin:* (tripId) · mta:ledger:* · mta:check:* · mta:fav:* · mta:search:* · mta:price:* · mta:weights · mta:settings · mta:fx · mta:weather:*</div><p class="tiny muted" style="margin-top:8px">항목별로 키를 나눠 한 번에 덮어쓰지 않습니다. 페이지를 열 때 기존 값을 초기화하지 않습니다.</p></div>`;
 }
 function exportJSON(){
-  const data={app:'MY TRAVEL AI',version:'1.0',exportedAt:new Date().toISOString(),keys:{}};
+  const data={app:'MY TRAVEL AI',version:'1.1',exportedAt:new Date().toISOString(),keys:{}};
   LS.keys('mta:').forEach(k=>data.keys[k]=LS.get(k));
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='my-travel-ai-backup-'+D.today()+'.json'; document.body.appendChild(a); a.click(); a.remove();
@@ -1573,7 +2290,19 @@ function bindViewExtra(v){
   v.querySelectorAll('[data-stag]').forEach(b=>b.onclick=()=>{sightF=b.dataset.stag; render();});
   v.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{itinDay=b.dataset.day; render();});
   v.querySelectorAll('[data-mapday]').forEach(b=>b.onclick=()=>{mapDay=b.dataset.mapday; render();});
-  v.querySelectorAll('[data-duration]').forEach(b=>b.onclick=()=>{const st=document.getElementById('f-start'); const en=document.getElementById('f-end'); if(st&&en){ en.value=D.add(st.value, Number(b.dataset.duration)); const n=D.diff(st.value,en.value); const h=document.getElementById('nightsHint'); if(h) h.innerHTML='여행 기간 <b>'+n+'박 '+(n+1)+'일</b> · 자동 계산'; toast(n+'박 '+(n+1)+'일로 맞췄어요'); }});
+  v.querySelectorAll('[data-duration]').forEach(b=>b.onclick=()=>{
+    b.classList.toggle('on');
+    const st=document.getElementById('f-start'), en=document.getElementById('f-end');
+    const on=[...v.querySelectorAll('#f-dur .check.on')].map(x=>Number(x.dataset.duration)).sort((a,b)=>a-b);
+    if(st&&en&&on.length) en.value=D.add(st.value||D.today(),on[0]);
+    const h=document.getElementById('nightsHint'); if(h) h.innerHTML='선택 기간 <b>'+(on.length?on.map(n=>n+'박 '+(n+1)+'일').join(' · '):'없음')+'</b>';
+  });
+  v.querySelectorAll('[data-ntdur]').forEach(b=>b.onclick=()=>{
+    v.querySelectorAll('[data-ntdur]').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    const st=document.getElementById('nt-start'), en=document.getElementById('nt-end');
+    if(st&&en) en.value=D.add(st.value||D.today(), Number(b.dataset.ntdur));
+  });
+  v.querySelectorAll('[data-ntstyle]').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
   v.querySelectorAll('[data-set-theme]').forEach(b=>b.onclick=()=>setTheme(b.dataset.setTheme));
   v.querySelectorAll('[data-w]').forEach(r=>r.oninput=()=>{ const el=document.getElementById('wv-'+r.dataset.w); if(el) el.textContent=r.value; });
   const imp=document.getElementById('importFile'); if(imp) imp.onchange=()=>{ if(imp.files[0]) importJSON(imp.files[0]); };
@@ -1591,6 +2320,7 @@ function init(){
   const s=LS.get('mta:settings',{region:'성산',theme:'system'});
   if(s.theme==='dark' || (s.theme!=='light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme','dark');
   seed();
+  migrateV11();
   const r=parseHash(); if(r.name!=='home'||r.param) route=r;
   render();
   loadWeather(); loadFX();
