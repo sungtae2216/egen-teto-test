@@ -4535,6 +4535,7 @@ function viewAi(){
     </div>
     <label class="field"><span>환율 (원/달러 · 실시간 환율을 못 받을 때 사용)</span><input class="input" type="number" min="500" step="10" id="ai-rate" value="${c.budget.usdKRW}"></label>
     <button class="btn sm block" data-action="aiSaveBudget">예산 저장</button>
+    <div class="kv" style="margin-top:8px"><span>한도 환산 (${rate.v.toLocaleString('ko-KR')}원/달러)</span><b>월 ≈ $${(b.monthLimit/(rate.v||1)).toFixed(2)} · 일 ≈ $${(b.dayLimit/(rate.v||1)).toFixed(2)}</b></div>
     <div class="hr-dash"></div>
     <div class="kv"><span>월 예산 알림</span><b>50% · 80% · 90% · 100%</b></div>
     <div class="kv"><span>한도 도달 시</span><b>요청 전 자동 차단 → 무료 AI</b></div>
