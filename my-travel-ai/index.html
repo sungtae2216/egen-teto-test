@@ -147,6 +147,8 @@ html[data-theme="dark"] .chip.on{background:#172554;color:#93C5FD;border-color:#
 .quick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .quick::-webkit-scrollbar{display:none}
 .quick a{flex:none}
+.linkgrid{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:760px){.linkgrid{grid-template-columns:1fr 1fr}}
 /* ---------- tabbar ---------- */
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--tab-h) + env(safe-area-inset-bottom));
@@ -659,7 +661,7 @@ function viewHome(){
   const wc = LS.get('mta:weather:'+s.region,null);
   const wxi = wc ? weatherText(wc.code)[0] : '⛅';
   const wxt = wc ? wc.temp+'°' : '—';
-  const wxm = wc ? `${weatherText(wc.code)[1]} · 최고 ${wc.max}° / 최저 ${wc.min}°<br><span class="tiny">바람 ${Math.round(wc.wind)}m/s</span>` : 'Open-Meteo 무료 API';
+  const wxm = wc ? `${weatherText(wc.code)[1]} · 최고 ${wc.max}°<br>최저 ${wc.min}° · 바람 ${Math.round(wc.wind)}m/s` : 'Open-Meteo 무료 API';
   const wxat = wc ? (()=>{const d=new Date(wc.at);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' 기준';})() : '불러오는 중…';
   const favs = allFav();
   return `
@@ -761,7 +763,7 @@ function paintWeather(v,stale){
   const i=document.getElementById('wx-icon'), t=document.getElementById('wx-temp'), m=document.getElementById('wx-meta'), tm=document.getElementById('wx-time');
   if(i) i.textContent=ic;
   if(t) t.textContent=v.temp+'°';
-  if(m) m.innerHTML=`${txt} · 최고 ${v.max}° / 최저 ${v.min}°<br><span class="tiny">바람 ${Math.round(v.wind)}m/s</span>`;
+  if(m) m.innerHTML=`${txt} · 최고 ${v.max}°<br>최저 ${v.min}° · 바람 ${Math.round(v.wind)}m/s`;
   const d=new Date(v.at);
   if(tm) tm.textContent=(stale?'저장값 · ':'')+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' 기준';
 }
@@ -988,7 +990,7 @@ function viewFlights(){
     </tbody></table></div>
     <div class="tiny muted" style="margin-top:8px">2인 왕복 합계(선택 기준): ${won(COST.flights.krw)} · 수하물·좌석 지정·결제 수수료 별도일 수 있음.</div>
   </div>
-  <div class="sec card pad"><div class="sec-h"><h2 style="font-size:15px">더 넓게 검색</h2></div><div class="grid g2">${buildLinks({...trip(),fromCode:'GMP',destCode:'CJU',scope:'국내',from:'김포',dest:'제주',children:0}).filter(l=>l.k==='flight').map(linkRow).join('')}</div></div>`;
+  <div class="sec card pad"><div class="sec-h"><h2 style="font-size:15px">더 넓게 검색</h2></div><div class="linkgrid">${buildLinks({...trip(),fromCode:'GMP',destCode:'CJU',scope:'국내',from:'김포',dest:'제주',children:0}).filter(l=>l.k==='flight').map(linkRow).join('')}</div></div>`;
 }
 function flightCard(f,dir){
   const t=trip();
@@ -1077,13 +1079,13 @@ function viewStays(){
   <div class="chips" style="margin-bottom:12px">${ams.map(a=>`<button class="chip ${stayF.am===a?'on':''}" data-sam="${a}">${a==='전체'?'전체 편의':a}</button>`).join('')}
     <span class="chip ${stayF.sort==='추천'?'on':''}" data-ssort="추천">AI 추천순</span><span class="chip ${stayF.sort==='가격'?'on':''}" data-ssort="가격">가격순</span></div>
   ${list.length?`<div class="wide3">${list.map(stayCard).join('')}</div>`:`<div class="card pad empty">이 유형에서 실제로 확인된 업소가 아직 없어요.<br><span class="tiny">미확인 업소를 추천처럼 보여주지 않습니다. 아래 검색 링크에서 직접 확인하세요.</span><div class="chips" style="justify-content:center;margin-top:12px"><a class="pill blue" target="_blank" rel="noopener" href="https://www.yanolja.com/search/${encodeURIComponent('제주 '+stayF.type)}?checkIn=2026-12-30&checkOut=2027-01-05&adult=2">야놀자에서 ${stayF.type} 검색</a><a class="pill blue" target="_blank" rel="noopener" href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent('제주 '+stayF.type)}&checkIn=2026-12-30&checkOut=2027-01-05&adult=2">여기어때에서 검색</a></div></div>`}
-  <div class="sec"><div class="sec-h"><h2>같은 숙소, 판매처별 가격</h2><span class="tiny muted">조건이 다른 상품은 분리 표기</span></div>
+  ${list.length?`<div class="sec"><div class="sec-h"><h2>같은 숙소, 판매처별 가격</h2><span class="tiny muted">조건이 다른 상품은 분리 표기</span></div>
     <div class="tablewrap"><table><thead><tr><th>숙소</th><th>기준</th><th>1박 가격</th><th>가격 기준일</th><th>확인 상태</th><th>예약</th></tr></thead><tbody>
     ${list.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.hours.includes('체크인')?p.hours.split('/')[0].trim():'기준 상이')}</td><td><b>${p.fee?won(p.fee):'미확인'}</b></td><td>${p.fee?'2026-12-07 조회':'—'}</td><td>${p.fee?'<span class="pill amber">날짜 재확인</span>':'<span class="pill gray">미확인</span>'}</td><td><a href="https://www.yeogi.com/domestic-accommodations?keyword=${encodeURIComponent(p.name)}&checkIn=2026-12-30&checkOut=2027-01-05&adult=2" target="_blank" rel="noopener">검색</a></td></tr>`).join('')}
     </tbody></table></div>
     <div class="tiny muted" style="margin-top:8px">표시 가격은 제주닷컴·여기어때·KAYAK에 노출된 값으로, <b>12/14 등 다른 날짜 기준</b>이거나 날짜 미지정입니다. 12/30~1/5 실제 요금은 예약 화면에서 확인해야 합니다.</div>
-  </div>
-  <div class="sec"><div class="sec-h"><h2>숙소 검색 링크</h2></div><div class="grid g2">${buildLinks({...trip(),fromCode:'GMP',destCode:'CJU',scope:'국내',from:'김포',dest:'제주',children:0}).filter(l=>l.k==='stay').map(linkRow).join('')}</div></div>`;
+  </div>`:''}
+  <div class="sec"><div class="sec-h"><h2>숙소 검색 링크</h2></div><div class="linkgrid">${buildLinks({...trip(),fromCode:'GMP',destCode:'CJU',scope:'국내',from:'김포',dest:'제주',children:0}).filter(l=>l.k==='stay').map(linkRow).join('')}</div></div>`;
 }
 function stayCard(p){
   const s=aiScore(p);
