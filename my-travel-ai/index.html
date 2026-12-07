@@ -2465,6 +2465,7 @@ function planPrompt(cfg){
 function applyPlan(kind, newTrip){
   const c=planCfg();
   const pl=jejuPlan(kind,c);
+  try{ snapshot('AI 코스 적용'); }catch(e){}
   let t=activeTrip();
   if(newTrip || !t || !/제주/.test(String(t.dest||''))){
     t={ id:uid('trip'), title:'제주 '+c.nights+'박 '+(c.nights+1)+'일 · '+pl.name, dest:'제주', country:'대한민국',
