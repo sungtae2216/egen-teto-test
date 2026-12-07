@@ -1,0 +1,7 @@
+{
+  "app": "MY TRAVEL AI",
+  "version": "V3.0-S2",
+  "schemaVersion": 3,
+  "releasedAt": "2026-12-08",
+  "notes": "V3.0 2단계 — 통합 설정·초기 마법사·업데이트·백업/복원·외부 연결 상태·데모 분리·P0 레이아웃 수정"
+}
