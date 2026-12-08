@@ -672,7 +672,7 @@ html[data-theme="dark"] .empty-hero{background:transparent}
    ===================================================================== */
 'use strict';
 
-const APP_VERSION = 'V3.3';
+const APP_VERSION = 'V3.4';
 const SCHEMA_VERSION = 3;
 const BUILD_DATE = '2026-12-08';
 const CHECKED = '2026-12-07';
@@ -1310,7 +1310,7 @@ function prepDone(id){ return LS.get(prepKey(id), false); }
    ===================================================================== */
 let route = {name:'home', param:null};
 const TABS = [['home','홈','M3 10.5 12 3l9 7.5V21H3z'],['search','통합검색','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4'],['trip','내 여행','M4 6h16v14H4zM8 3v6M16 3v6'],['map','지도','M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14'],['my','MY','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0']];
-const TAB_FOR = {home:'home', search:'search', flights:'search', stays:'search', food:'search', sights:'search', recommend:'search', result:'search', trip:'trip', itinerary:'trip', budget:'trip', ledger:'trip', prep:'trip', course:'trip', planner:'trip', value:'trip', saved:'trip', map:'map', my:'my', settings:'my', module:'my', data:'my', poi:'search', wizard:'home', ai:'my', guide:'my', 'multi-ai':'my', server:'my'};
+const TAB_FOR = {home:'home', search:'search', flights:'search', stays:'search', food:'search', sights:'search', recommend:'search', result:'search', trip:'trip', itinerary:'trip', budget:'trip', ledger:'trip', prep:'trip', course:'trip', planner:'trip', value:'trip', saved:'trip', map:'map', my:'my', settings:'my', module:'my', data:'my', poi:'search', wizard:'home', ai:'my', guide:'my', 'multi-ai':'my', server:'my', 'flight-deals':'search'};
 
 function go(name, param){ route={name,param:param??null}; const target='#/'+name+(param?'/'+encodeURIComponent(param):''); if(location.hash!==target){ location.hash=target; } render(); window.scrollTo({top:0}); }
 function parseHash(){ const h=location.hash.replace(/^#\/?/,'')||'home'; const [n,p]=h.split('/'); return {name:n||'home', param:p?decodeURIComponent(p):null}; }
@@ -1321,7 +1321,7 @@ function render(){
   renderTop();
   renderTabs();
   const el = document.getElementById('view');
-  const map = {home:viewHome, search:viewSearch, result:viewResult, recommend:viewRecommend, flights:viewFlights, stays:viewStays, food:viewFood, sights:viewSights, course:viewCourse, trip:viewTrip, itinerary:viewItinerary, budget:viewBudget, ledger:viewLedger, map:viewMap, prep:viewPrep, saved:viewSaved, my:viewMy, settings:viewSettings, poi:viewPoi, data:viewData, wizard:viewWizard, planner:viewPlanner, value:viewValue, ai:viewAi, guide:viewGuide, 'multi-ai':viewMultiAi, server:viewServer};
+  const map = {home:viewHome, search:viewSearch, result:viewResult, recommend:viewRecommend, flights:viewFlights, stays:viewStays, food:viewFood, sights:viewSights, course:viewCourse, trip:viewTrip, itinerary:viewItinerary, budget:viewBudget, ledger:viewLedger, map:viewMap, prep:viewPrep, saved:viewSaved, my:viewMy, settings:viewSettings, poi:viewPoi, data:viewData, wizard:viewWizard, planner:viewPlanner, value:viewValue, ai:viewAi, guide:viewGuide, 'multi-ai':viewMultiAi, server:viewServer, 'flight-deals':viewFlightDeals};
   try{ el.innerHTML = (map[v]||viewHome)(); }catch(e){ el.innerHTML = `<div class="empty">화면을 불러오지 못했어요.<br><span class="tiny">${esc(e.message)}</span></div>`; }
   bindView();
   renderBanner();
@@ -1374,6 +1374,10 @@ function tripChips(t){
 function viewNoTrip(){
   return `<div class="hello"><h1>어디로 떠날까요?</h1><p>아직 등록된 여행이 없어요.</p></div>
   ${updateStrip()}
+  <div class="card pad" style="margin:0 0 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <div style="min-width:0"><div class="row" style="gap:6px;flex-wrap:wrap"><b>✈️ 항공권 초특가 센터</b><span class="pill best">NEW</span></div><div class="tiny muted">여행을 만들지 않아도 특가 검색·관심 등록·가격 추적</div></div>
+    <button class="btn sm" data-go="flight-deals" style="flex:none">열기</button>
+  </div>
   <div class="card pad empty-hero"><div class="ic">✈️</div><h2>첫 여행을 만들어 보세요</h2>
     <p>목적지·기간·인원만 넣으면 일정·예산·검색이 바로 열립니다.</p>
     <button class="btn block" style="margin-top:16px" data-action="openWizard">초기 설정 마법사로 시작</button>
@@ -1400,6 +1404,10 @@ function viewHome(){
    <div>
     <div class="hello"><h1>어디로 떠날까요?</h1><p>${D.label(t.start)} 출발 · ${nights}박 ${nights+1}일 · ${t.adults}명</p></div>
     ${updateStrip()}
+    <div class="card pad" style="margin:0 0 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div style="min-width:0"><div class="row" style="gap:6px;flex-wrap:wrap"><b>✈️ 항공권 초특가 센터</b><span class="pill best">NEW</span></div><div class="tiny muted">회원 전용 특가·쿠폰·카드 할인까지 실제 결제금액으로 비교</div></div>
+      <button class="btn sm" data-go="flight-deals" style="flex:none">열기</button>
+    </div>
     ${tripChips(t)}
     <div class="ticket">
       <span class="jet">${svgPlane(150)}</span>
@@ -2100,7 +2108,11 @@ function viewFlights(){
   const destCode=t.destCode||airportCode(t.dest)||'';
   const f={...t, scope:t.country==='대한민국'?'국내':'해외', fromCode, destCode, from:t.departFrom, dest:t.dest, children:t.children||0};
   const links=buildLinks(f).filter(l=>l.k==='flight');
-  const header=`<div class="hello"><h1>항공권</h1><p>${esc(t.departFrom)} → ${esc(t.dest)} · ${D.label(t.start)} 출발 / ${D.label(t.end)} 귀국 · 성인 ${t.adults}명</p></div>`;
+  const header=`<div class="hello"><h1>항공권</h1><p>${esc(t.departFrom)} → ${esc(t.dest)} · ${D.label(t.start)} 출발 / ${D.label(t.end)} 귀국 · 성인 ${t.adults}명</p></div>
+  <div class="card pad" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <div style="min-width:0"><div class="row" style="gap:6px;flex-wrap:wrap"><b>✈️ 항공권 초특가 센터</b><span class="pill best">V3.4</span></div><div class="tiny muted">회원 전용 특가·쿠폰·카드 할인·실측 가격 추적</div></div>
+    <button class="btn sm" data-go="flight-deals" style="flex:none">초특가 센터</button>
+  </div>`;
   /* V3.0-S2: 저장된 항공 요금은 조건(김포→제주, 12/30, 1/5)이 정확히 일치할 때만 금액을 보여준다. */
   const cond = t.start===FLIGHT_CONDITION.start && t.end===FLIGHT_CONDITION.end && fromCode===FLIGHT_CONDITION.from && destCode===FLIGHT_CONDITION.to;
   if(!isSample(t) || !cond){
@@ -4041,7 +4053,32 @@ async function testAllServices(silent){
 
 /* ---------- 3. 버전 · 업데이트 ---------- */
 const VERSION_HISTORY=[
-  { v:'V3.3', date:'2026-12-08', cur:true, title:'V3.3 — 멀티 AI 협업 + 24시간 개인 PC 서버 통합',
+  { v:'V3.4', date:'2026-12-08', cur:true, title:'V3.4 — 항공권 초특가 센터 · 회원 전용 특가·쿠폰·카드할인 통합',
+    added:['독립 메뉴 ✈️ 항공권 초특가 센터(#/flight-deals) — 등록된 여행과 무관하게 검색·저장하고, 결과를 기존 여행에 넣거나 새 여행으로 만들 수 있음(홈·항공권 화면에서 바로 진입)',
+           '국내 11개 항공사 실측 등록 — 에어프레미아·대한항공·아시아나항공·제주항공·진에어·트리니티항공(옛 티웨이항공, 2026-09-10 사명 변경)·에어부산·에어서울·이스타항공·에어로케이·파라타항공. 공식 명칭·운영 상태·홈페이지·회원가입·로그인·이벤트 링크와 프로그램·혜택을 2026-12-08에 확인해 등록',
+           '해외·기타 항공사 직접 추가·삭제, 즐겨찾기, 검색 대상 ON/OFF',
+           '항공사 회원 관리 — 가입·로그인 상태 8종(가입 완료/기존 회원/미가입/로그인 필요/본인인증 필요/사용자 확인 필요/자동 연결 미지원/수동 확인 필요), 회원 등급, 마일리지·소멸 예정, 회원 전용 운임·수하물 메모. 비밀번호·인증번호는 저장하지 않음',
+           '쿠폰·프로모션 코드 통합 관리 — 할인율·최대 할인·최소 결제·노선·판매/탑승 기간·회원/신규/앱 전용·카드 조건·중복 가능·출처. 판매 종료·사용 완료 쿠폰은 사용 가능 목록에서 자동 제외, 코드 복사 버튼, 만료 7·3·1일 전 알림',
+           '카드 할인 혜택 관리 — 카드사·상품명만 등록(카드번호·유효기간·CVC 수집·저장 안 함), 즉시할인/청구할인/캐시백/무이자/마일리지/포인트/간편결제 구분, 전월 실적·한도·기간 조건. 즉시 결제금액과 추후 혜택 반영 실질 부담을 분리 계산',
+           '실제 최종 결제금액 계산기 — 기본 운임+세금/유류할증+수하물+좌석+부가서비스−회원할인−쿠폰−카드할인. 1인/총액, 즉시/실질, 직항·이동시간·새벽 도착 조건까지 견적 A/B 비교',
+           '오늘의 초특가·신규취항·땡처리 허브 — 2026-12-08 확인분 17건(트리니티 DEC26, 진에어 제철코어, 제주항공 시즈오카·나리타, 대한항공 고마쓰·뉴어크, 아시아나 마일리지 특별기, 에어프레미아 닝보·전 노선 25%, 파라타 양양–상하이·인천–LA 등)을 출처·판매/탑승 기간과 함께 표시. 판매 종료 특가는 자동 제외, 미확인 가격은 "미확인"',
+           '관심 항공권 가격 추적 — 노선·날짜·인원·항공사·직항·수하물·목표가·추적 기간·검색 주기 등록, 최초/현재/최저/최고/평균/변동률/절약 가능액 표시',
+           '실측 가격 변화 차트(SVG) — 7일/30일/90일/전체, 목표가 기준선, 최저·현재 표시. 사용자가 기록했거나 PC 서버가 실제로 읽은 값만 사용(추적 이전 과거 가격 생성 금지)',
+           '구매 시점 분석 — 목표가 도달/추적 최저가/평균보다 저렴·비쌈/상승·하락 중/데이터 부족/마감 임박 상태와 신뢰도, 장단점 안내, 멀티 AI 허브 연동 프롬프트',
+           '특가·목표가 알림 후보 — 목표가 도달, 추적 최저가 갱신, 설정 비율 이상 하락, 쿠폰 만료 임박, 특가 마감 임박, 신규 취항. 같은 특가·가격은 fingerprint로 중복 기록 방지',
+           'PC 서버 V3.4 — /api/flights/watch(관심 항공권 가격 이력 저장·조회), /api/flights/deals(robots.txt 준수 공식 특가 페이지 확인) 추가'],
+    improved:['항공권 화면 상단과 홈에 초특가 센터 진입 버튼을 두어 여행을 만들지 않아도 바로 검색·저장',
+              '판매 종료일·쿠폰 만료일을 한국시간 날짜 기준으로 계산해 지난 특가·쿠폰을 목록에서 자동 제외',
+              '출처를 "공식 확인"과 "보도·수집"으로 구분 — 언론 보도 기반 특가는 공식 페이지 확인 전까지 그렇게 표시'],
+    fixed:['에어서울 공식 도메인을 airseoul.com이 아닌 flyairseoul.com으로 등록(확인 결과 airseoul.com은 공식 사이트가 아님)',
+           '티웨이항공이 2026-09-10 트리니티항공으로 사명·브랜드를 바꾼 사실과 항공사 코드(TW)·기존 예약 유지 조건 반영'],
+    data:'추가 키: mta:flight:airlines · coupons · cards · watch · quotes · alerts · cfg · deals · last — 기존 mta:* 키와 여행·일정·가계부 데이터는 그대로',
+    known:['항공사 실시간 최저가는 무료 공개 API가 없어 앱이 직접 만들지 않습니다 — 검색 링크와 내가 기록한 가격만 사용',
+           '에어로케이·파라타항공 등 자동 접속을 차단하는 사이트는 링크만 제공하고 회원가입·로그인은 사용자가 직접 합니다',
+           '항공사 로그인 자동화·CAPTCHA 우회·자동 예약·결제는 구현하지 않았습니다',
+           '아시아나항공은 2026-12-17 대한항공과 합병 — 이후 마일리지·회원 제도가 통합됩니다',
+           'PC 서버의 공식 페이지 점검은 robots.txt가 허용한 페이지만 읽고, 막힌 곳은 사유와 직접 링크를 표시합니다']},
+  { v:'V3.3', date:'2026-12-08', cur:false, title:'V3.3 — 멀티 AI 협업 + 24시간 개인 PC 서버 통합',
     added:['멀티 AI 협업 허브(#/multi-ai) — 피클·ChatGPT·Grok·로컬 AI(Ollama)·OpenAI의 역할을 나누고, 같은 여행 조건으로 AI별 맞춤 프롬프트를 만들어 복사·공식 페이지 열기·답변 붙여넣기까지 한 화면에서 처리',
            '붙여넣은 답변을 실제로 분석해 공통 합의(2개 이상 AI)·불일치(수치 차이)·단일 출처·공통 장소·최종 추천안을 정리 — 여러 AI가 같은 말을 했다고 사실로 처리하지 않음',
            '운영 모드 6가지(무료 전용·자동 절약·정밀 검색·전문가 분석·직접 선택·로컬 AI)와 AI 호출 우선순위 변경, 자동 전환·무료 복귀 기록',
@@ -6551,6 +6588,1376 @@ function init(){
   }
 }
 init();
+
+/* ===================== V3.4 — 항공권 초특가 센터 (삽입) ===================== */
+/* =====================================================================
+   V3.4 — 항공권 초특가 센터 (#/flight-deals)
+   기존 V3.0·V3.3 기능과 데이터(mta:*)는 그대로 두고, 새 화면과 새 키만 더한다.
+   원칙:
+   · 실제로 확인한 값만 표시한다. 확인하지 못한 가격·쿠폰·마일리지는 만들지 않는다.
+   · 항공사 로그인/비밀번호/CAPTCHA 우회/자동 예약·결제는 구현하지 않는다(링크만 제공).
+   · 가격 차트는 사용자가 기록했거나 PC 서버가 실제로 읽은 값만 그린다.
+   ===================================================================== */
+
+const FD_VER = 'V3.4';
+const FD_CHECKED = '2026-12-08';
+const FD_K = {
+  ali: 'mta:flight:airlines',   /* 사용자 상태(가입/로그인/마일리지 메모) + 직접 추가한 항공사 */
+  cpn: 'mta:flight:coupons',    /* 보유 쿠폰·프로모션 코드 */
+  card: 'mta:flight:cards',     /* 카드 할인 조건(카드번호 등 결제정보 저장 안 함) */
+  watch: 'mta:flight:watch',    /* 관심 항공권 + 실제 기록 가격 */
+  quote: 'mta:flight:quotes',   /* 최종 결제금액 비교에 저장한 견적 */
+  alert: 'mta:flight:alerts',   /* 알림 기록(중복 방지 fingerprint) */
+  cfg: 'mta:flight:cfg',        /* 알림 시점·기본 인원 등 */
+  last: 'mta:flight:last',      /* 마지막 새로고침/서버 확인 시각 */
+  deals: 'mta:flight:deals'     /* PC 서버가 실제로 읽은 공식 특가 페이지 점검 결과 */
+};
+
+/* 화면 상태(저장하지 않음) */
+let FDUI = { tab:'home', filter:'all', chartDays:30, search:null, draftQuote:null, editQuote:null };
+
+/* ---------- 1. 국내 11개 항공사 — 2026-12-08 실접속·공식 페이지 확인 ---------- */
+const FD_AIRLINES = [
+  { id:'airpremia', name:'에어프레미아', en:'Air Premia', code:'YP', country:'대한민국', kind:'하이브리드(FSC+LCC)',
+    program:'에어프레미아 포인트 (BLUE·GOLD·DIAMOND)',
+    home:'https://www.airpremia.com/', join:'https://www.airpremia.com/user/signup', login:'https://www.airpremia.com/login',
+    events:'https://www.airpremia.com/event/promotionList',
+    benefit:'운임 1,000원당 7P(라이트 70%·스탠다드 100%·플렉스 120%). GOLD +약 60%·DIAMOND +약 115% 추가 적립, 포인트 유효 3년. GOLD 위탁수하물 무상 추가 2회·DIAMOND 4회, DIAMOND 좌석 무상 지정 2회·업그레이드 2회.',
+    joinNote:'만 14세 이상 가입, 본인인증 필요. 가입 즉시 BLUE 등급.', joinFee:'무료',
+    status:'운항 중', route:'인천 장거리(미주·유럽·동남아) 중심, 2026-12-06 인천–닝보 첫 중국 정기선 취항',
+    src:'공식 홈페이지·회원가입·로그인·이벤트 페이지 실접속 확인(HTTP 200)', checked:FD_CHECKED, linkLevel:'확인' },
+
+  { id:'koreanair', name:'대한항공', en:'Korean Air', code:'KE', country:'대한민국', kind:'FSC(대형 항공사)',
+    program:'스카이패스 (SKYPASS)',
+    home:'https://www.koreanair.com/kr/ko', join:'https://www.koreanair.com/kr/ko', login:'https://www.koreanair.com/kr/ko',
+    events:'',
+    benefit:'스카이패스 마일리지 적립·보너스 항공권·좌석 승급. 2026-12-17 아시아나항공 합병 후 통합 마일리지 제도 시행 — 아시아나 마일리지는 10년간 별도 운영되며 원할 때 전량 전환(탑승 1:1, 제휴 1:0.82).',
+    joinNote:'홈페이지 우측 상단 로그인/회원가입에서 스카이패스 가입. 본인인증 필요.', joinFee:'무료',
+    status:'운항 중 (아시아나 합병 2026-12-17)', route:'국내선 + 전 세계 노선',
+    src:'공식 홈페이지 확인 · 마일리지 통합 안내(oneskypass.koreanair.com, 2026-09-15 보도자료). 회원가입·로그인은 공식 메인에서 진입', checked:FD_CHECKED, linkLevel:'홈' },
+
+  { id:'asiana', name:'아시아나항공', en:'Asiana Airlines', code:'OZ', country:'대한민국', kind:'FSC(대형 항공사)',
+    program:'아시아나클럽 (Asiana Club) — 2026-12-17 이후 통합 대한항공 스카이패스로 이관·병행',
+    home:'https://flyasiana.com/C/KR/KO/main.do', join:'https://flyasiana.com/I/KR/KO/JoinMembership.do', login:'https://flyasiana.com/C/KR/KO/main.do',
+    events:'',
+    benefit:'신규 가입 시 실버(일반) 회원. 탑승·제휴 실적으로 골드·다이아몬드·다이아몬드 플러스·플래티넘 승급. 2026-12-17 합병 후 아시아나 마일리지는 10년간 기존 공제 기준·유효기간 그대로 사용 가능.',
+    joinNote:'홈페이지·모바일·앱에서 가입, 본인인증 필요. 가입비·연회비 없음. 12세 미만은 매직마일즈.', joinFee:'무료',
+    status:'운항 중 · 2026-12-17 대한항공과 합병(법인 소멸, 운항은 통합 대한항공으로)',
+    route:'국내선 + 아시아·미주·유럽 (스타얼라이언스)',
+    src:'공식 회원가입 페이지·회원제도 안내·마일리지 통합 공지(2026-09-15) 확인', checked:FD_CHECKED, linkLevel:'확인' },
+
+  { id:'jejuair', name:'제주항공', en:'Jeju Air', code:'7C', country:'대한민국', kind:'LCC',
+    program:'J 멤버스 · J 포인트',
+    home:'https://www.jejuair.net/', join:'https://www.jejuair.net/', login:'https://www.jejuair.net/',
+    events:'',
+    benefit:'가입 시 1,000P, 앱 푸시 수신 첫 동의 시 1,000P 추가(유효 90일). 신규 회원 첫 예약 국내선 운임 7%·국제선 5% 할인(가입 후 30일 내 예약·90일 내 탑승, 성인 운임).',
+    joinNote:'홈페이지·앱 회원가입, 본인인증(휴대폰/아이핀) 필요. 영문명은 여권과 동일하게.', joinFee:'무료',
+    status:'운항 중', route:'국내선 + 일본·중국·동남아·괌 등 단거리',
+    src:'공식 홈페이지 확인 · J 포인트 안내(2026-11-18 확인 자료) · 신규 회원 혜택 안내', checked:FD_CHECKED, linkLevel:'홈' },
+
+  { id:'jinair', name:'진에어', en:'Jin Air', code:'LJ', country:'대한민국', kind:'LCC',
+    program:'나비포인트',
+    home:'https://www.jinair.com/', join:'https://www.jinair.com/login/login', login:'https://www.jinair.com/login/login',
+    events:'',
+    benefit:'나비포인트 적립·사용, 회원 전용 특가·쿠폰. 특가 항공권에도 위탁수하물 15kg 기본 포함(국내선 제철코어 특집 기준).',
+    joinNote:'홈페이지 상단 로그인·회원가입, 본인인증 필요.', joinFee:'무료',
+    status:'운항 중', route:'국내선 + 일본·중국·동남아·괌',
+    src:'공식 도메인 확인 · 로그인 주소는 공개 안내 기준(사이트가 해외 IP 자동 접속을 차단해 심층 페이지는 직접 열기 필요)', checked:FD_CHECKED, linkLevel:'홈' },
+
+  { id:'trinity', name:'트리니티항공', en:'Trinity Airways', code:'TW', country:'대한민국', kind:'LCC → SSC(선택적 서비스)',
+    program:'트리니티항공 회원 (마일리지 프로그램 도입 추진 중)',
+    home:'https://www.trinityairways.com/', join:'https://www.trinityairways.com/app/joinus/joinMain/Join', login:'https://www.trinityairways.com/app/login/memberLogin',
+    events:'https://www.trinityairways.com/app/promotion/event/being',
+    benefit:'신규 가입 시 APP 전용 쿠폰팩 총 10만원(국제선 50,000원·30,000원·15,000원 + 국내선 5,000원). 회원 전용 특가·할인코드 적용.',
+    joinNote:'만 14세 이상 내국인/외국인 선택 후 본인인증. 가입 즉시 쿠폰 자동 발급.', joinFee:'무료',
+    status:'운항 중 · 옛 티웨이항공 (2026-09-10 사명·브랜드 전환, 항공사 코드 TW·편명·예약 조건 동일)',
+    route:'국내선 + 일본·중국·동남아·괌. 2026-12-01 인천·제주–마카오 매일 취항',
+    src:'공식 회원가입/로그인 페이지·보도자료(2026-09-09)·FAQ 확인', checked:FD_CHECKED, linkLevel:'확인' },
+
+  { id:'airbusan', name:'에어부산', en:'Air Busan', code:'BX', country:'대한민국', kind:'LCC',
+    program:'에어부산 회원 (플라이앤시티 제휴)',
+    home:'https://www.airbusan.com/', join:'https://www.airbusan.com/web/common/join/', login:'https://www.airbusan.com/web/common/login/',
+    events:'',
+    benefit:'회원 예매 시 요금 할인·이벤트 응모·마이페이지 예약 관리. 부산·인천 출발 국제선 특가 빈도 높음.',
+    joinNote:'개인회원가입, 본인인증 필요. 비회원 예매는 할인·이벤트 혜택 제외.', joinFee:'무료',
+    status:'운항 중 (아시아나항공 계열)', route:'부산(김해) 중심 국내선 + 일본·중국·동남아',
+    src:'공식 회원가입·로그인 페이지 확인', checked:FD_CHECKED, linkLevel:'확인' },
+
+  { id:'airseoul', name:'에어서울', en:'Air Seoul', code:'RS', country:'대한민국', kind:'LCC',
+    program:'에어서울 회원 (마이페이지 쿠폰·예약 관리)',
+    home:'https://flyairseoul.com/CW/KO/main.do', join:'https://flyairseoul.com/CW/KO/I/ko/viewTwoLoginPnr2', login:'https://flyairseoul.com/CW/KO/I/ko/viewTwoLoginPnr2',
+    events:'https://flyairseoul.com/CW/ko/ingEvent.do',
+    benefit:'회원 전용 운임·쿠폰, 마이페이지 예약·쿠폰 관리. 인천 출발 일본·동남아 노선 중심.',
+    joinNote:'공식 홈페이지 상단 로그인 화면에서 회원가입. 공식 도메인은 flyairseoul.com 입니다(airseoul.com 아님).', joinFee:'무료',
+    status:'운항 중 (아시아나항공 계열)', route:'인천 출발 일본·중국·동남아 단거리',
+    src:'공식 홈페이지 실접속(200)·로그인/이벤트 링크 확인', checked:FD_CHECKED, linkLevel:'확인' },
+
+  { id:'eastar', name:'이스타항공', en:'Eastar Jet', code:'ZE', country:'대한민국', kind:'LCC',
+    program:'이스타항공 회원',
+    home:'https://main.eastarjet.com/', join:'https://main.eastarjet.com/sign-up', login:'https://main.eastarjet.com/',
+    events:'',
+    benefit:'회원 예약 관리·특가·쿠폰. 국제선 임박 특가(21개 노선)에서 편도 총액 최저 운임을 자주 공개.',
+    joinNote:'공식 회원가입 페이지 확인. 만 14세 이상.', joinFee:'무료',
+    status:'운항 중', route:'인천·청주·부산 출발 일본·동남아·중화권',
+    src:'공식 회원가입 페이지·홈페이지 확인(200)', checked:FD_CHECKED, linkLevel:'확인' },
+
+  { id:'aerok', name:'에어로케이', en:'Aero K', code:'RF', country:'대한민국', kind:'LCC',
+    program:'에어로케이 회원',
+    home:'https://www.aerok.com/', join:'https://www.aerok.com/', login:'https://www.aerok.com/',
+    events:'',
+    benefit:'회원 전용 운임·쿠폰. 청주 기반 국제선 중심.',
+    joinNote:'공식 사이트가 해외 IP·자동화 접속을 차단(Cloudflare)합니다. 앱에서는 링크만 열고, 회원가입은 사용자가 직접 진행하세요.', joinFee:'무료',
+    status:'운항 중', route:'청주(청주국제공항) 기반 일본·동남아',
+    src:'공식 도메인 확인 · 자동 접속 차단으로 심층 페이지 미확인(공식 페이지 직접 확인)', checked:FD_CHECKED, linkLevel:'직접 확인' },
+
+  { id:'parata', name:'파라타항공', en:'Parata Air', code:'PA', country:'대한민국', kind:'FSC 지향 신생 항공사',
+    program:'파라타항공 마일리지 (2025-11-17 도입, 2027-01-05부터 홈페이지 회원 자동 적립 예정)',
+    home:'https://www.parataair.com/ko', join:'https://www.parataair.com/ko', login:'https://www.parataair.com/ko',
+    events:'https://www.parataair.com/ko/contents/news',
+    benefit:'2027-01-05부터 탑승일 5일 후 마일리지 자동 적립(홈페이지 회원). 마일리지 조회·사용·등급별 혜택은 단계적 도입 예정. 2026-12-08 홈페이지 전면 개편(환승·다구간 예약, 비즈니스 라이트 운임).',
+    joinNote:'홈페이지 우측 상단 회원가입. 자동 접속 차단(Cloudflare)으로 심층 페이지는 사용자가 직접 확인.', joinFee:'무료',
+    status:'운항 중 (2025-09 상업 운항 시작, A320 3대·A330 3대)',
+    route:'양양·인천 허브 — 일본(나리타·오사카·삿포로), 베트남(하노이·다낭·냐짱·푸꾸옥), 중국(선전·상하이), 2027-05-01 인천–LA 예정',
+    src:'공식 홈페이지·공지사항·보도자료(2026-10-30, 2026-11-21, 2026-12-08 개편 보도) 확인', checked:FD_CHECKED, linkLevel:'홈' }
+];
+
+/* ---------- 2. 오늘의 초특가·신규취항·땡처리 (2026-12-08 확인분만) ---------- */
+/* kind: 특가 | 회원전용 | 신규취항 | 땡처리 | 타임세일 | 마일리지
+   official: 항공사 공식 페이지/보도자료로 확인했는지, 아니면 언론·수집 블로그인지 구분 */
+const FD_DEALS = [
+  { id:'tw-dec26', air:'trinity', airName:'트리니티항공', kind:'타임세일', title:'연말연초 국제선 최대 12% 할인 + 결제액 따라 최대 3만원 쿠폰',
+    route:'국제선 전 노선(일부 비즈니스석 포함)', price:null, priceNote:'할인율 기준 — 노선별 최저 운임은 공식 예약 화면에서 확인',
+    code:'DEC26', saleStart:'2026-12-01', saleEnd:'2026-12-13', flyFrom:'2026-12-01', flyTo:'2027-02-28',
+    bag:'운임 종류에 따라 다름 — 예약 화면 표시 확인', memberOnly:false, newOnly:false,
+    src:'신아일보 2026-12-05 · 스트레이트뉴스 2026-12-02 (항공사 발표 인용)', srcUrl:'https://www.shinailbo.co.kr/news/articleView.html?idxno=5091550',
+    checked:FD_CHECKED, official:false, note:'방콕·치앙마이는 별도 프로모션으로 최대 20% 할인 언급. 제휴 혜택(유럽 기차 8%·빅버스 20%)도 함께 발표.' },
+
+  { id:'tw-macau', air:'trinity', airName:'트리니티항공', kind:'신규취항', title:'인천·제주–마카오 정기편 매일 신규 취항',
+    route:'인천(ICN)·제주(CJU) → 마카오(MFM)', price:null, priceNote:'취항 기념 운임은 공식 예약 화면에서 확인',
+    code:'', saleStart:'2026-12-01', saleEnd:'', flyFrom:'2026-12-01', flyTo:'',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'한국정경신문 2026-12-01 (항공사 발표 인용)', srcUrl:'https://kpenews.com/View.aspx?No=4337152',
+    checked:FD_CHECKED, official:false, note:'인천–마카오 매일 06:50 출발, 귀국편은 요일별 20:20/21:30 출발.' },
+
+  { id:'lj-cheol', air:'jinair', airName:'진에어', kind:'특가', title:'12월 제철코어 국내선 특집 — 제주 2만원대, 15kg 위탁수하물 포함',
+    route:'김포·청주·부산·광주·대구·포항경주·원주·군산–제주 / 김포–여수·사천', price:29400, priceNote:'청주–제주 편도 총액 29,400원~ (김포–제주 29,800원~)',
+    code:'', saleStart:'2026-11-26', saleEnd:'2026-12-13', flyFrom:'2026-12-01', flyTo:'2026-12-23',
+    bag:'위탁수하물 15kg 기본 포함', memberOnly:false, newOnly:false,
+    src:'신아일보 2026-12-05 · 한국정경신문 2026-12-01 (항공사 발표 인용)', srcUrl:'https://www.shinailbo.co.kr/news/articleView.html?idxno=5091550',
+    checked:FD_CHECKED, official:false, note:'내륙 노선은 여수 34,200원~·사천 45,200원~. 특가 좌석 소진 시 조기 종료.' },
+
+  { id:'lj-majin', air:'jinair', airName:'진에어', kind:'특가', title:'12월 매진특가 — 국제선 최대 15% 자동할인, 국내선 10% 할인코드',
+    route:'국내선 10% 코드 / 국제선 자동 할인', price:null, priceNote:'할인 적용 후 금액은 예약 화면에서 확인',
+    code:'MJIN2612', saleStart:'2026-12-03', saleEnd:'2026-12-13', flyFrom:'', flyTo:'',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'항공사 공식 이벤트 페이지 수집 자료(airtip 2026-12-03)', srcUrl:'https://airtip.tistory.com/119',
+    checked:FD_CHECKED, official:false, note:'2차 수집 자료입니다. 결제 전 진에어 공식 이벤트 페이지에서 코드 유효 여부를 확인하세요.' },
+
+  { id:'7c-tokyo', air:'jejuair', airName:'제주항공', kind:'특가', title:'시즈오카 & 도쿄 한 번에 특가 — 최대 20% 할인코드',
+    route:'인천–시즈오카 / 인천·부산–나리타', price:117000, priceNote:'편도 총액 나리타 117,000원~ · 시즈오카 122,000원~',
+    code:'도쿄찬스 · 시즈오카찬스', saleStart:'2026-12-02', saleEnd:'2026-12-08', flyFrom:'', flyTo:'',
+    bag:'운임 종류에 따라 다름 — 특가 운임은 위탁수하물 별도일 수 있음', memberOnly:false, newOnly:false,
+    src:'항공사 공식 이벤트 페이지 수집 자료(airtip 2026-12-03)', srcUrl:'https://airtip.tistory.com/119',
+    checked:FD_CHECKED, official:false, note:'판매 종료일이 오늘(2026-12-08)입니다. 코드가 한글이라 복사 후 예약 화면에서 그대로 붙여넣으세요.' },
+
+  { id:'7c-sendai', air:'jejuair', airName:'제주항공', kind:'신규취항', title:'인천–센다이 신규 취항 (주 3회)',
+    route:'인천(ICN) → 센다이(SDJ)', price:null, priceNote:'취항 기념 운임은 공식 예약 화면에서 확인',
+    code:'', saleStart:'', saleEnd:'2026-12-06', flyFrom:'2027-01-08', flyTo:'',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'이데일리 2026-11-30 (항공사 발표 인용)', srcUrl:'https://www.edaily.co.kr/News/Read?newsId=03070086645650968',
+    checked:FD_CHECKED, official:false, note:'일본 8개 지방 공항을 모두 연결하게 됩니다. 취항 기념 할인코드는 판매 종료(12-06).' },
+
+  { id:'7c-manila', air:'jejuair', airName:'제주항공', kind:'신규취항', title:'부산–마닐라 신규 취항 (주 5회)',
+    route:'부산(PUS) → 마닐라(MNL)', price:null, priceNote:'취항 기념 운임은 공식 예약 화면에서 확인',
+    code:'', saleStart:'', saleEnd:'', flyFrom:'2026-12-17', flyTo:'',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'이데일리 2026-11-30 (항공사 발표 인용)', srcUrl:'https://www.edaily.co.kr/News/Read?newsId=03070086645650968',
+    checked:FD_CHECKED, official:false, note:'국적사 단독 노선이 15개로 늘어납니다.' },
+
+  { id:'ke-welcome', air:'koreanair', airName:'대한항공', kind:'특가', title:'새로운 대한항공을 환영합니다 — 전 세계 주요 노선 최대 10% 할인',
+    route:'전 세계 주요 노선', price:null, priceNote:'쿠폰 할인율 기준 — 적용 후 금액은 예약 화면에서 확인',
+    code:'', saleStart:'2026-12-01', saleEnd:'2026-12-31', flyFrom:'', flyTo:'',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'항공사 공식 이벤트 페이지 수집 자료(airtip 2026-12-03)', srcUrl:'https://airtip.tistory.com/119',
+    checked:FD_CHECKED, official:false, note:'홈페이지·모바일에서 쿠폰 발급 후 적용. 일부 예약등급 제외.' },
+
+  { id:'ke-komatsu', air:'koreanair', airName:'대한항공', kind:'특가', title:'인천–고마쓰 일반석 10% 할인 + 경품 이벤트',
+    route:'인천(ICN) → 고마쓰(KMQ)', price:null, priceNote:'10% 쿠폰 할인',
+    code:'', saleStart:'2026-11-20', saleEnd:'2026-12-20', flyFrom:'', flyTo:'2027-03-31',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'스트레이트뉴스 2026-12-02 · 항공사 이벤트 페이지 수집 자료', srcUrl:'https://www.straightnews.co.kr/news/articleView.html?idxno=316750',
+    checked:FD_CHECKED, official:false, note:'12-20까지 구매, 2027-03-31까지 탑승. 일부 예약등급 한정.' },
+
+  { id:'ke-newark', air:'koreanair', airName:'대한항공', kind:'신규취항', title:'인천–뉴어크 신규 취항 기념 일반석 8% 할인',
+    route:'인천(ICN) → 뉴어크(EWR)', price:null, priceNote:'8% 쿠폰 할인',
+    code:'', saleStart:'2026-11-20', saleEnd:'2026-12-20', flyFrom:'', flyTo:'',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'항공사 공식 이벤트 페이지 수집 자료(airtip 2026-11-26)', srcUrl:'https://airtip.tistory.com/118',
+    checked:FD_CHECKED, official:false, note:'신규 취항 노선. 미주 노선은 여행 허가(ESTA/비자) 확인 필요.' },
+
+  { id:'oz-mileage', air:'asiana', airName:'아시아나항공', kind:'마일리지', title:'국제선 마일리지 특별기 73편 — 도쿄·오사카·베이징·하노이·마닐라',
+    route:'일본(도쿄·오사카)·중국(베이징)·베트남(하노이)·필리핀(마닐라) 5개 노선', price:null, priceNote:'마일리지 차감 기준 — 유상 운임 할인 아님',
+    code:'', saleStart:'', saleEnd:'', flyFrom:'', flyTo:'2026-12-10',
+    bag:'마일리지 항공권도 세금·유류할증료는 별도 부담', memberOnly:true, newOnly:false,
+    src:'스트레이트뉴스 2026-12-02 (항공사 발표 인용)', srcUrl:'https://www.straightnews.co.kr/news/articleView.html?idxno=316750',
+    checked:FD_CHECKED, official:false, note:'하노이 일부 항공편은 12-10까지 탑승. 지정 항공편만 대상이며 12-17 합병 이후 제도가 바뀝니다.' },
+
+  { id:'ze-imminent', air:'eastar', airName:'이스타항공', kind:'땡처리', title:'12~1월 임박 특가 — 일본·동남아·중화권 21개 노선',
+    route:'인천–옌타이 85,900원~ · 부산–구마모토 87,500원~ · 인천–가고시마 92,500원~ · 인천–후쿠오카 96,000원~', price:85900, priceNote:'편도 총액 기준 최저 운임(노선별)',
+    code:'', saleStart:'2026-11-25', saleEnd:'2026-12-07', flyFrom:'', flyTo:'2027-01-31',
+    bag:'일부 노선 제외 위탁수하물 미포함 — 최종 결제금액 확인 필요', memberOnly:false, newOnly:false,
+    src:'스트레이트뉴스 2026-12-02 (항공사 발표 인용)', srcUrl:'https://www.straightnews.co.kr/news/articleView.html?idxno=316750',
+    checked:FD_CHECKED, official:false, note:'판매가 12-07에 종료된 특가입니다. 남은 좌석은 예약 화면에서 확인하세요.' },
+
+  { id:'bx-winter', air:'airbusan', airName:'에어부산', kind:'특가', title:'겨울맞이 국제선 28개 노선 특가',
+    route:'부산발 일본 86,900원~·중국 111,900원~·동남아 157,900원~ / 인천발 일본 109,900원~·동남아 179,900원~', price:86900, priceNote:'편도 총액 기준 최저 운임',
+    code:'', saleStart:'2026-11-26', saleEnd:'2026-11-30', flyFrom:'', flyTo:'2027-03-27',
+    bag:'부가서비스·호텔 예약 할인 별도 제공', memberOnly:false, newOnly:false,
+    src:'매일경제 2026-12-01 (항공사 발표 인용)', srcUrl:'https://www.mk.co.kr/news/business/12222910',
+    checked:FD_CHECKED, official:false, note:'판매가 종료된 특가입니다. 탑승 기간(2027-03-27) 내 잔여 좌석만 해당.' },
+
+  { id:'yp-ningbo', air:'airpremia', airName:'에어프레미아', kind:'신규취항', title:'인천–닝보 첫 중국 정기노선 취항 (주 3회) — 최대 20% 할인',
+    route:'인천(ICN) → 닝보(NGB)', price:358760, priceNote:'왕복 총액 기준 이코노미 최저 358,760원~',
+    code:'', saleStart:'', saleEnd:'', flyFrom:'2026-12-06', flyTo:'',
+    bag:'운임 종류에 따라 다름(라이트/스탠다드/플렉스)', memberOnly:false, newOnly:false,
+    src:'이데일리 2026-11-30 (항공사 발표 인용)', srcUrl:'https://www.edaily.co.kr/News/Read?newsId=03070086645650968',
+    checked:FD_CHECKED, official:false, note:'취항 기념 최대 20% 할인 적용가. 중국 입국 비자·여권 조건은 별도 확인.' },
+
+  { id:'yp-final25', air:'airpremia', airName:'에어프레미아', kind:'특가', title:'2026 전 노선 마지막 할인 최대 25% OFF',
+    route:'전 노선', price:null, priceNote:'할인율 기준 — 노선·운임별 적용',
+    code:'', saleStart:'', saleEnd:'', flyFrom:'', flyTo:'',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'에어프레미아 공식 이벤트 페이지(실접속 확인)', srcUrl:'https://www.airpremia.com/event/promotionDetail?detailId=409',
+    checked:FD_CHECKED, official:true, note:'공식 페이지에서 진행 중인 이벤트로 확인했습니다. 판매·탑승 기간은 공식 페이지 본문에서 확인하세요(자동 수집값 아님).' },
+
+  { id:'pa-shanghai', air:'parata', airName:'파라타항공', kind:'신규취항', title:'양양–상하이 신규 취항 (주 2회)',
+    route:'양양(YNY) → 상하이(PVG)', price:null, priceNote:'취항 기념 운임은 공식 예약 화면에서 확인',
+    code:'', saleStart:'', saleEnd:'', flyFrom:'2026-12-21', flyTo:'',
+    bag:'운임 종류에 따라 다름(비즈니스 라이트·컴포트 플러스 선택 가능)', memberOnly:false, newOnly:false,
+    src:'파라타항공 보도자료 2026-10-30 · 위키백과 노선표', srcUrl:'https://www.parataair.com/ko/contents/press-release/80',
+    checked:FD_CHECKED, official:true, note:'양양국제공항 국제선 정기편 운항 재개 노선입니다.' },
+
+  { id:'pa-lax', air:'parata', airName:'파라타항공', kind:'신규취항', title:'인천–로스앤젤레스 취항 예정 (2027-05-01, 매일) — 항공권 판매 개시',
+    route:'인천(ICN) → 로스앤젤레스(LAX)', price:null, priceNote:'운임은 공식 예약 화면에서 확인',
+    code:'', saleStart:'2026-11-17', saleEnd:'', flyFrom:'2027-05-01', flyTo:'',
+    bag:'운임 종류에 따라 다름', memberOnly:false, newOnly:false,
+    src:'파라타항공 공식 홈페이지 · 이투데이 2026-12-08', srcUrl:'https://www.etoday.co.kr/news/view/2658029',
+    checked:FD_CHECKED, official:true, note:'미주 첫 노선. 2026-12-08 홈페이지 개편으로 환승·다구간 예약이 열렸습니다.' }
+];
+
+/* ---------- 3. 항공권 판매처(검색 링크) — 앱이 직접 가격을 만들지 않고 실제 검색으로 보낸다 ---------- */
+const FD_AIRPORTS = [
+  ['ICN','인천'],['GMP','김포'],['PUS','부산(김해)'],['CJU','제주'],['TAE','대구'],['CJJ','청주'],['KWJ','광주'],['RSU','여수'],['YNY','양양'],['KPO','포항경주'],['USN','울산'],['MWX','무안']
+];
+const FD_SELLERS = [
+  { id:'naver', name:'네이버 항공권', url:(f)=>`https://flight.naver.com/flights/domestic/${f.fromCode}-${f.toCode}-${f.start}?adult=${f.pax}&fareType=Y`, intl:(f)=>`https://flight.naver.com/flights/international/${f.fromCode}-${f.toCode}-${f.start}?adult=${f.pax}&fareType=Y`, note:'국내선·국제선 검색' },
+  { id:'skyscanner', name:'스카이스캐너', url:(f)=>`https://www.skyscanner.co.kr/transport/flights/${(f.fromCode||'').toLowerCase()}/${(f.toCode||'').toLowerCase()}/${f.start.replace(/-/g,'').slice(2)}/?adults=${f.pax}`, note:'가격 비교(판매처 이동)' },
+  { id:'google', name:'구글 플라이트', url:(f)=>`https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${f.fromCode} to ${f.toCode} on ${f.start}${f.end?' returning '+f.end:''} for ${f.pax} adults`)}&hl=ko`, note:'가격 추세 참고' },
+  { id:'trip', name:'트립닷컴', url:(f)=>`https://kr.trip.com/flights/showfarefirst?dcity=${f.fromCode}&acity=${f.toCode}&ddate=${f.start}${f.end?'&rdate='+f.end:''}&triptype=${f.end?'rt':'ow'}&class=y&quantity=${f.pax}&locale=ko-KR`, note:'국제선 특가·쿠폰' },
+  { id:'myreal', name:'마이리얼트립', url:(f)=>`https://www.myrealtrip.com/air/search?from=${f.fromCode}&to=${f.toCode}&departureDate=${f.start}${f.end?'&returnDate='+f.end:''}&adult=${f.pax}`, note:'국내 여행사' },
+  { id:'kayak', name:'카약', url:(f)=>`https://www.kayak.co.kr/flights/${f.fromCode}-${f.toCode}/${f.start}${f.end?'/'+f.end:''}?adults=${f.pax}`, note:'가격 비교' },
+  { id:'expedia', name:'익스피디아', url:(f)=>`https://www.expedia.co.kr/Flights-Search?leg1=from:${f.fromCode},to:${f.toCode},departure:${f.start}TANYT&passengers=adults:${f.pax}&trip=oneway`, note:'해외 OTA' }
+];
+
+/* ---------- 4. 저장·상태 ---------- */
+function fdCfg(){
+  return Object.assign({ alertDays:[7,3,1], dropPct:10, pax:1, notifyPm:true, serverDealsAt:0 }, LS.get(FD_K.cfg, {}) || {});
+}
+function fdCfgSave(p){ LS.set(FD_K.cfg, Object.assign(fdCfg(), p||{})); }
+function fdAliStore(){
+  const s = LS.get(FD_K.ali, null);
+  if(s && typeof s==='object') return Object.assign({ state:{}, custom:[] }, s);
+  return { state:{}, custom:[] };
+}
+function fdAliSave(patch){ LS.set(FD_K.ali, Object.assign(fdAliStore(), patch||{})); }
+function fdAliAll(){
+  const st = fdAliStore();
+  return FD_AIRLINES.concat((st.custom||[]).map(a=>Object.assign({ custom:true, kind:a.kind||'직접 추가', src:'사용자가 직접 추가', linkLevel:a.linkLevel||'직접 확인' }, a)));
+}
+function fdAliState(id){
+  const st = fdAliStore();
+  return Object.assign({ status:'미가입', fav:false, active:true, tier:'', mileage:'', mileageExp:'', memo:'', checkedAt:null }, (st.state||{})[id]||{});
+}
+function fdAliSet(id, patch){
+  const st = fdAliStore();
+  st.state = st.state||{};
+  st.state[id] = Object.assign(fdAliState(id), patch||{});
+  LS.set(FD_K.ali, st);
+}
+function fdAli(id){ return fdAliAll().find(a=>a.id===id) || { id:id, name:id, code:'', home:'', program:'' }; }
+function fdAliLabel(id){ const a=fdAli(id); return a.name+(a.code?` (${a.code})`:''); }
+
+const FD_ALI_STATUS = ['가입 완료','기존 회원','미가입','로그인 필요','본인인증 필요','사용자 확인 필요','자동 연결 미지원','수동 확인 필요'];
+function fdStatusCls(s){
+  if(s==='가입 완료'||s==='기존 회원') return 'green';
+  if(s==='로그인 필요'||s==='본인인증 필요') return 'amber';
+  if(s==='미가입') return 'gray';
+  return 'blue';
+}
+
+function fdCoupons(){ const a=LS.get(FD_K.cpn, []); return Array.isArray(a)?a:[]; }
+function fdCouponsSave(a){ LS.set(FD_K.cpn, a||[]); }
+function fdCouponAlive(c){
+  if(c.used) return false;
+  const t=D.today();
+  if(c.saleEnd && c.saleEnd < t) return false;
+  return true;
+}
+function fdCouponDday(c){ return c.saleEnd ? D.diff(D.today(), c.saleEnd) : null; }
+
+function fdCards(){ const a=LS.get(FD_K.card, []); return Array.isArray(a)?a:[]; }
+function fdCardsSave(a){ LS.set(FD_K.card, a||[]); }
+
+function fdWatches(){ const a=LS.get(FD_K.watch, []); return Array.isArray(a)?a:[]; }
+function fdWatchesSave(a){ LS.set(FD_K.watch, a||[]); }
+function fdWatch(id){ return fdWatches().find(w=>w.id===id) || null; }
+function fdWatchSave(w){
+  const list = fdWatches();
+  const i = list.findIndex(x=>x.id===w.id);
+  if(i>=0) list[i]=w; else list.unshift(w);
+  fdWatchesSave(list);
+}
+function fdQuotes(){ const a=LS.get(FD_K.quote, []); return Array.isArray(a)?a:[]; }
+function fdQuotesSave(a){ LS.set(FD_K.quote, a||[]); }
+function fdAlertLog(){ const a=LS.get(FD_K.alert, []); return Array.isArray(a)?a:[]; }
+
+function fdFmtAt(ts){
+  if(!ts) return '기록 없음';
+  const d=new Date(ts);
+  return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+/* ---------- 5. 특가 상태·요약 ---------- */
+function fdDealState(d){
+  const t = D.today();
+  if(d.saleEnd && d.saleEnd < t) return { t:'판매 종료', c:'gray', ended:true };
+  if(d.saleEnd === t) return { t:'오늘 마감', c:'red', ended:false, dday:0 };
+  const dd = d.saleEnd ? D.diff(t, d.saleEnd) : null;
+  if(dd!=null && dd<=3) return { t:'D-'+dd+' 마감 임박', c:'amber', ended:false, dday:dd };
+  return { t:'진행 중', c:'green', ended:false, dday:dd };
+}
+function fdDealKindCls(k){
+  if(k==='회원전용') return 'paid';
+  if(k==='신규취항') return 'blue';
+  if(k==='땡처리') return 'amber';
+  if(k==='마일리지') return 'free';
+  return 'gray';
+}
+function fdDealsAlive(){ return FD_DEALS.filter(d=>!fdDealState(d).ended); }
+function fdNextRun(){
+  const now = new Date();
+  const cands = [9, 18].map(h=>{ const d=new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, 0, 0); if(d<=now) d.setDate(d.getDate()+1); return d; });
+  cands.sort((a,b)=>a-b);
+  return cands[0];
+}
+function fdSummary(){
+  const alive = fdDealsAlive();
+  const rush = alive.filter(d=>{ const s=fdDealState(d); return s.dday!=null && s.dday<=3; });
+  const member = alive.filter(d=>d.memberOnly);
+  const ali = fdAliAll();
+  const joined = ali.filter(a=>['가입 완료','기존 회원'].includes(fdAliState(a.id).status)).length;
+  const cpn = fdCoupons().filter(fdCouponAlive).length;
+  const ws = fdWatches();
+  let minNow=null, lastAt=0;
+  ws.forEach(w=>{
+    const p=(w.prices||[]);
+    if(p.length){ const last=[...p].sort((a,b)=>a.at-b.at).pop(); if(minNow==null||last.price<minNow) minNow=last.price; lastAt=Math.max(lastAt,last.at); }
+  });
+  const srv = srvStatusPill();
+  return `<div class="card pad" style="margin-bottom:12px">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><b class="small">오늘의 요약</b><span class="pill ${srv.c}">PC 서버 ${srv.t}</span></div>
+    <div class="stat3">
+      <div><div class="v">${alive.length}</div><div class="l">확인된 특가</div></div>
+      <div><div class="v">${member.length}</div><div class="l">회원 전용</div></div>
+      <div><div class="v">${rush.length}</div><div class="l">마감 임박</div></div>
+    </div>
+    <div class="stat3" style="margin-top:8px">
+      <div><div class="v">${joined}<span class="tiny muted">/${ali.length}</span></div><div class="l">가입 완료 항공사</div></div>
+      <div><div class="v">${cpn}</div><div class="l">보유 쿠폰</div></div>
+      <div><div class="v" style="font-size:15px">${minNow!=null?won(minNow):'—'}</div><div class="l">관심 최저 확인가</div></div>
+    </div>
+    <div class="kv" style="margin-top:8px"><span>마지막 가격 기록</span><b>${lastAt?fdFmtAt(lastAt):'기록 없음'}</b></div>
+    <div class="kv"><span>다음 자동 검색</span><b>${fdNextRun().getMonth()+1}/${fdNextRun().getDate()} ${String(fdNextRun().getHours()).padStart(2,'0')}:00 · PC 서버</b></div>
+    <div class="tiny muted" style="margin-top:6px">특가는 2026-12-08에 확인한 발표·공식 페이지만 올렸고, 가격이 숫자로 확인된 것만 금액을 표시합니다. 판매가 끝난 특가는 자동으로 목록에서 빠집니다.</div>
+  </div>`;
+}
+
+/* ---------- 6. 탭 1 — 오늘의 특가 ---------- */
+function fdDealCard(d){
+  const st=fdDealState(d);
+  const w = fdWatches().find(x=>x.dealId===d.id);
+  const src = d.srcUrl ? `<a class="btn ghost sm" href="${esc(d.srcUrl)}" target="_blank" rel="noopener noreferrer">출처</a>` : '';
+  const air = fdAli(d.air);
+  const links = [`<a class="btn ghost sm" href="${esc(air.home||'https://www.koreanair.com')}" target="_blank" rel="noopener noreferrer">${esc(air.name)} 공식</a>`].join('');
+  return `<div class="card pad" style="margin-bottom:10px">
+    <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <div class="row" style="gap:6px;flex-wrap:wrap"><span class="pill ${fdDealKindCls(d.kind)}">${esc(d.kind)}</span><span class="pill ${st.c}">${esc(st.t)}</span>${d.official?'<span class="pill green">공식 확인</span>':'<span class="pill gray">보도·수집</span>'}</div>
+      ${d.memberOnly?'<span class="pill paid">회원 전용</span>':''}
+    </div>
+    <div style="margin-top:9px;font-weight:800;font-size:15px;line-height:1.35">${esc(d.title)}</div>
+    <div class="tiny muted" style="margin-top:5px">${esc(d.route)}</div>
+    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:9px;gap:8px">
+      <div><div class="tiny muted">${d.price?'공시 최저 운임':'가격'}</div><b class="price" style="font-size:17px">${d.price?won(d.price)+'~':'미확인'}</b></div>
+      <div class="tiny muted" style="text-align:right;max-width:58%">${esc(d.priceNote||'')}</div>
+    </div>
+    ${d.code?`<div class="row" style="margin-top:9px;gap:6px;flex-wrap:wrap"><span class="pill blue">코드 ${esc(d.code)}</span><button class="btn ghost sm" data-action="fdCopy" data-code="${esc(d.code)}">복사</button></div>`:''}
+    <div class="kv" style="margin-top:8px"><span>판매</span><b>${d.saleStart?D.label(d.saleStart)+' ~ ':''}${d.saleEnd?D.label(d.saleEnd):'기간 미확인'}</b></div>
+    <div class="kv"><span>탑승</span><b>${d.flyFrom||d.flyTo?((d.flyFrom?D.label(d.flyFrom):'')+(d.flyTo?' ~ '+D.label(d.flyTo):'')):'기간 미확인'}</b></div>
+    <div class="kv"><span>수하물</span><b>${esc(d.bag||'운임 조건 확인')}</b></div>
+    <div class="kv"><span>출처 · 확인</span><b>${esc(d.src)} · ${d.checked}</b></div>
+    ${d.note?`<div class="tiny" style="margin-top:6px;color:var(--muted)">${esc(d.note)}</div>`:''}
+    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm" style="flex:1;min-width:120px" data-action="fdWatchFromDeal" data-id="${esc(d.id)}">${w?'관심 등록됨 · 가격 추가':'관심 항공권으로 등록'}</button>
+      ${links}${src}
+    </div>
+  </div>`;
+}
+function fdViewHome(){
+  const f = FDUI.filter||'all';
+  const all = FD_DEALS.slice();
+  const alive = all.filter(d=>!fdDealState(d).ended);
+  let list = all;
+  if(f==='live') list = alive;
+  else if(f==='member') list = alive.filter(d=>d.memberOnly);
+  else if(f==='new') list = alive.filter(d=>d.kind==='신규취항');
+  else if(f==='rush') list = alive.filter(d=>{ const s=fdDealState(d); return s.dday!=null&&s.dday<=3; });
+  else if(f==='ended') list = all.filter(d=>fdDealState(d).ended);
+  else if(f==='deal') list = alive.filter(d=>['특가','타임세일','땡처리'].includes(d.kind));
+  const chips=[['all','전체'],['live','진행 중'],['deal','특가·타임세일'],['member','회원 전용'],['new','신규 취항'],['rush','마감 임박'],['ended','지난 특가']];
+  return `
+  <div class="card pad" style="margin-bottom:14px">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">오늘의 초특가·신규취항·땡처리</h2><span class="tiny muted">${FD_CHECKED} 확인</span></div>
+    <div class="chips" style="margin-bottom:10px">${chips.map(([id,label])=>`<button class="chip ${f===id?'on':''}" data-action="fdFilter" data-id="${id}">${label}${id==='live'?' '+alive.length:''}</button>`).join('')}</div>
+    ${list.length?list.map(fdDealCard).join(''):`<div class="empty">이 조건의 특가가 없습니다.<br><span class="tiny">판매가 끝난 특가는 '지난 특가'에서 확인할 수 있어요.</span></div>`}
+  </div>
+
+  <div class="card pad" style="margin-bottom:14px">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">최저가 탐색 · 검색 링크</h2><span class="tiny muted">앱이 가격을 만들지 않습니다</span></div>
+    <div class="grid g2">
+      <label class="field"><span>출발</span><select class="input" id="fd-from" data-fd="search">${FD_AIRPORTS.map(([c,n])=>`<option value="${c}" ${fdSearch().fromCode===c?'selected':''}>${n} (${c})</option>`).join('')}</select></label>
+      <label class="field"><span>도착</span><select class="input" id="fd-to" data-fd="search">${FD_AIRPORTS.map(([c,n])=>`<option value="${c}" ${fdSearch().toCode===c?'selected':''}>${n} (${c})</option>`).join('')}</select></label>
+      <label class="field"><span>출발일</span><input class="input" type="date" id="fd-start" data-fd="search" value="${fdSearch().start}"></label>
+      <label class="field"><span>귀국일 (비우면 편도)</span><input class="input" type="date" id="fd-end" data-fd="search" value="${fdSearch().end||''}"></label>
+      <label class="field"><span>인원</span><input class="input" type="number" min="1" max="9" id="fd-pax" data-fd="search" value="${fdSearch().pax}"></label>
+      <label class="field"><span>조건 저장</span><button class="btn soft block" data-action="fdSaveSearch" style="margin-top:2px">관심 항공권으로 저장</button></label>
+    </div>
+    <div class="tiny muted" style="margin-bottom:8px">아래 링크는 실제 검색 결과로 이동합니다. 앱에 저장된 금액이 아니므로 결제 전 판매처에서 최종 금액을 확인하세요.</div>
+    <div class="chips">${FD_SELLERS.map(s=>`<a class="chip" href="${esc(fdSellerUrl(s))}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`).join('')}</div>
+    <div class="row" style="gap:6px;margin-top:10px"><button class="btn ghost sm" data-action="fdOpenStays">🏨 항공+숙박 결합 보기</button><button class="btn ghost sm" data-action="fdOpenFlights">✈️ 기존 항공권 화면</button></div>
+  </div>
+
+  <div class="card pad" style="margin-bottom:14px">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">항공사 공식 이벤트·특가 페이지</h2><span class="tiny muted">확인된 공식 페이지만</span></div>
+    <div class="chips">${fdAliAll().filter(a=>a.events).map(a=>`<a class="chip" href="${esc(a.events)}" target="_blank" rel="noopener noreferrer">${esc(a.name)}</a>`).join('')}</div>
+    <div class="tiny muted" style="margin-top:8px">자동 접속을 막는 사이트는 이벤트 페이지 대신 항공사 카드의 홈·회원가입 링크로 안내합니다. 링크는 2026-12-08에 확인한 공식 페이지만 씁니다.</div>
+  </div>
+
+  <div class="card pad">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">알림 후보</h2><span class="tiny muted">중복 알림 방지</span></div>
+    ${fdAlertListHtml()}
+    <div class="tiny muted" style="margin-top:8px">앱을 켰을 때 보이는 알림입니다. 아이폰 푸시는 PC 서버·PWA 알림 설정이 함께 필요합니다.</div>
+  </div>`;
+}
+function fdSearch(){
+  const d = FDUI.search || {};
+  return { fromCode:d.fromCode||'ICN', toCode:d.toCode||'CJU', start:d.start||D.add(D.today(),7), end:d.end||'', pax:Math.max(1,Number(d.pax)||1) };
+}
+function fdSearchRead(){
+  FDUI.search = { fromCode: val('fd-from')||fdSearch().fromCode, toCode: val('fd-to')||fdSearch().toCode,
+    start: val('fd-start')||fdSearch().start, end: val('fd-end')||'', pax: Math.max(1,Number(val('fd-pax'))||1) };
+  return fdSearch();
+}
+const FD_DOMESTIC = ['ICN','GMP','PUS','CJU','TAE','CJJ','KWJ','RSU','YNY','KPO','USN','MWX'];
+function fdSellerUrl(s){
+  const c = fdSearch();
+  if(s.id==='naver' && !(FD_DOMESTIC.includes(c.fromCode)&&FD_DOMESTIC.includes(c.toCode))) return s.intl(c);
+  return s.url(c);
+}
+
+/* ---------- 7. 탭 2 — 항공사·회원 관리 ---------- */
+function fdAirlineCard(a){
+  const s = fdAliState(a.id);
+  const cpn = fdCoupons().filter(c=>c.airlineId===a.id && fdCouponAlive(c)).length;
+  const links = [
+    a.home?`<a class="btn ghost sm" href="${esc(a.home)}" target="_blank" rel="noopener noreferrer">홈</a>`:'',
+    a.join?`<a class="btn ghost sm" href="${esc(a.join)}" target="_blank" rel="noopener noreferrer">회원가입</a>`:'',
+    a.login?`<a class="btn ghost sm" href="${esc(a.login)}" target="_blank" rel="noopener noreferrer">로그인</a>`:'',
+    a.events?`<a class="btn ghost sm" href="${esc(a.events)}" target="_blank" rel="noopener noreferrer">이벤트</a>`:''
+  ].filter(Boolean).join('');
+  return `<div class="card pad" style="margin-bottom:10px;${s.active?'':'opacity:.62'}">
+    <div class="row" style="justify-content:space-between;gap:8px">
+      <div style="min-width:0">
+        <div class="row" style="gap:6px;flex-wrap:wrap"><b>${esc(a.name)}</b><span class="tiny muted">${esc(a.en||'')} · ${esc(a.code||'')}</span>${a.custom?'<span class="pill blue">직접 추가</span>':''}</div>
+        <div class="tiny muted" style="margin-top:2px">${esc(a.kind)} · ${esc(a.status)}</div>
+      </div>
+      <div class="row" style="gap:2px;flex:none">
+        <button class="chip ${s.fav?'on':''}" data-action="fdAliFav" data-id="${a.id}" aria-label="즐겨찾기" style="min-width:44px;justify-content:center">${s.fav?'★':'☆'}</button>
+        <button class="chip ${s.active?'on':''}" data-action="fdAliToggle" data-id="${a.id}" aria-label="검색 대상" style="min-width:44px;justify-content:center">${s.active?'ON':'OFF'}</button>
+      </div>
+    </div>
+    <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+      <span class="pill ${fdStatusCls(s.status)}">${esc(s.status)}</span>
+      ${a.linkLevel==='확인'?'<span class="pill green">링크 확인</span>':a.linkLevel==='홈'?'<span class="pill gray">공식 홈에서 진입</span>':'<span class="pill amber">공식 페이지 직접 확인</span>'}
+      ${cpn?`<span class="pill blue">쿠폰 ${cpn}</span>`:''}
+    </div>
+    <div class="kv" style="margin-top:8px"><span>프로그램</span><b>${esc(a.program||'—')}</b></div>
+    <div class="kv"><span>회원 등급 · 마일리지</span><b>${esc([s.tier,s.mileage].filter(Boolean).join(' · ')||'기록 없음')}</b></div>
+    ${s.mileageExp?`<div class="kv"><span>마일리지 소멸 예정</span><b>${esc(s.mileageExp)}</b></div>`:''}
+    ${s.memo?`<div class="kv"><span>메모</span><b>${esc(s.memo)}</b></div>`:''}
+    ${a.benefit?`<div class="tiny" style="margin-top:6px;color:var(--muted)">${esc(a.benefit)}</div>`:''}
+    <div class="tiny" style="margin-top:6px;color:var(--faint)">${esc(a.src||'')} · ${esc(a.checked||'')}</div>
+    <div class="row" style="gap:6px;margin-top:9px;flex-wrap:wrap">${links}</div>
+    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">
+      <button class="btn soft sm" style="flex:1;min-width:130px" data-action="fdAliEdit" data-id="${a.id}">회원 정보 기록</button>
+      ${a.custom?`<button class="btn ghost sm" data-action="fdAliDel" data-id="${a.id}">삭제</button>`:''}
+    </div>
+  </div>`;
+}
+function fdViewAirlines(){
+  const list = fdAliAll().slice().sort((x,y)=>{
+    const sx=fdAliState(x.id), sy=fdAliState(y.id);
+    if(sx.fav!==sy.fav) return sx.fav?-1:1;
+    if(sx.active!==sy.active) return sx.active?-1:1;
+    return 0;
+  });
+  const joined = list.filter(a=>['가입 완료','기존 회원'].includes(fdAliState(a.id).status)).length;
+  return `
+  <div class="notice" style="margin-bottom:12px"><span>ℹ️</span><div>가입·로그인 상태는 <b>사용자가 직접 확인해 체크</b>하는 값입니다. 앱이 항공사 계정에 로그인하거나 비밀번호를 저장하지 않습니다. 링크는 공식 페이지만 엽니다.</div></div>
+  <div class="card pad" style="margin-bottom:12px">
+    <div class="stat3">
+      <div><div class="v">${list.length}</div><div class="l">관리 항공사</div></div>
+      <div><div class="v">${joined}</div><div class="l">가입 완료</div></div>
+      <div><div class="v">${list.filter(a=>!fdAliState(a.id).active).length}</div><div class="l">검색 제외</div></div>
+    </div>
+    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm" data-action="fdAliAdd">＋ 해외·기타 항공사 추가</button>
+      <button class="btn ghost sm" data-action="fdAliRecommend">노선 기준 가입 추천</button>
+    </div>
+  </div>
+  ${list.map(fdAirlineCard).join('')}`;
+}
+function fdAliRecommendHtml(){
+  const ws = fdWatches();
+  const deals = FD_DEALS.filter(d=>!fdDealState(d).ended);
+  const freq = {};
+  ws.forEach(w=>{ if(w.airlineId) freq[w.airlineId]=(freq[w.airlineId]||0)+1; });
+  deals.forEach(d=>{ freq[d.air]=(freq[d.air]||0)+0.5; });
+  const rows = Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,n])=>{
+    const a=fdAli(id); const s=fdAliState(id);
+    return `<div class="kv"><span>${esc(a.name)} <span class="tiny muted">관심·특가 ${n}건</span></span><b>${s.status==='가입 완료'||s.status==='기존 회원'?'가입됨':(a.join?'가입 페이지 있음':'홈에서 확인')}</b></div>`;
+  }).join('');
+  return `<h3>가입 우선순위 (내 관심 노선 기준)</h3>
+    <p class="small muted" style="margin:8px 0 10px">관심 항공권과 진행 중 특가에 많이 나온 항공사 순서입니다. 모든 항공사에 가입할 필요는 없고, 실제로 탈 항공사만 가입하세요.</p>
+    ${rows||'<div class="empty">관심 항공권을 먼저 등록하면 우선순위를 계산합니다.</div>'}
+    <div class="tiny muted" style="margin-top:8px">예상 혜택은 항공사별 공식 안내(신규 쿠폰·회원 운임·마일리지)를 항공사 카드에서 확인하세요. 가입비는 국내 11개사 모두 무료입니다.</div>`;
+}
+
+/* ---------- 8. 탭 3 — 쿠폰·프로모션·카드 ---------- */
+function fdCouponCard(c){
+  const dd = fdCouponDday(c);
+  const alive = fdCouponAlive(c);
+  const air = fdAli(c.airlineId);
+  const off = c.rate ? `${c.rate}%` : (c.maxOff?won(c.maxOff):'혜택');
+  const ddayTxt = dd==null?'기간 미확인':(dd<0?'만료':dd===0?'오늘 마감':'D-'+dd);
+  return `<div class="card pad" style="margin-bottom:9px;${alive?'':'opacity:.6'}">
+    <div class="row" style="justify-content:space-between;gap:8px">
+      <div style="min-width:0"><b class="small">${esc(c.name||'이름 없는 쿠폰')}</b>
+        <div class="tiny muted">${esc(c.airlineName||air.name)} ${c.memberOnly?'· 회원 전용':''}${c.newOnly?' · 신규 회원':''}${c.appOnly?' · 앱 전용':''}</div></div>
+      <span class="pill ${alive?(dd!=null&&dd<=3?'amber':'green'):'gray'}">${c.used?'사용 완료':ddayTxt}</span>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:8px;align-items:flex-end">
+      <div><div class="tiny muted">할인</div><b style="font-size:16px">${esc(off)}</b>${c.maxOff&&c.rate?`<span class="tiny muted"> · 최대 ${won(c.maxOff)}</span>`:''}</div>
+      ${c.code?`<div class="row" style="gap:5px"><span class="pill blue">${esc(c.code)}</span><button class="btn ghost sm" data-action="fdCopy" data-code="${esc(c.code)}">복사</button></div>`:''}
+    </div>
+    <div class="kv" style="margin-top:8px"><span>조건</span><b>${esc([c.minPay?won(c.minPay)+' 이상':'' , c.routes||'', c.cardCond||''].filter(Boolean).join(' · ')||'조건 미기록')}</b></div>
+    <div class="kv"><span>판매 기간</span><b>${c.saleStart||c.saleEnd?((c.saleStart?D.label(c.saleStart):'')+(c.saleEnd?' ~ '+D.label(c.saleEnd):'')):'미확인'}</b></div>
+    <div class="kv"><span>출처</span><b>${esc(c.source||'직접 등록')}${c.checkedAt?' · '+esc(c.checkedAt):''}</b></div>
+    <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn ghost sm" data-action="fdCouponEdit" data-id="${c.id}">수정</button>
+      <button class="btn ghost sm" data-action="fdCouponUse" data-id="${c.id}">${c.used?'사용 취소':'사용 완료'}</button>
+      <button class="btn ghost sm" data-action="fdCouponDel" data-id="${c.id}">삭제</button>
+    </div>
+  </div>`;
+}
+function fdCardCard(c){
+  const val = c.unit==='%' ? `${c.value}%` : won(c.value);
+  return `<div class="card pad" style="margin-bottom:9px">
+    <div class="row" style="justify-content:space-between;gap:8px"><div style="min-width:0"><b class="small">${esc(c.issuer)} ${esc(c.product)}</b><div class="tiny muted">${esc(c.type)} · ${esc(c.payMethod||'결제 방식 무관')}</div></div><span class="pill blue">${esc(val)}</span></div>
+    <div class="kv" style="margin-top:8px"><span>한도 · 조건</span><b>${esc([c.cap?'최대 '+won(c.cap):'', c.prevSpend?('전월 '+won(c.prevSpend)):'', c.cond||''].filter(Boolean).join(' · ')||'조건 미기록')}</b></div>
+    <div class="kv"><span>적용 기간</span><b>${c.from||c.to?((c.from?D.label(c.from):'')+(c.to?' ~ '+D.label(c.to):'')):'미확인'}</b></div>
+    <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost sm" data-action="fdCardEdit" data-id="${c.id}">수정</button><button class="btn ghost sm" data-action="fdCardDel" data-id="${c.id}">삭제</button></div>
+  </div>`;
+}
+function fdViewCoupons(){
+  const all = fdCoupons();
+  const alive = all.filter(fdCouponAlive);
+  const dead = all.filter(c=>!fdCouponAlive(c));
+  const cfg = fdCfg();
+  return `
+  <div class="card pad" style="margin-bottom:12px">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">보유 쿠폰 · 프로모션 코드</h2><span class="tiny muted">${alive.length}개 사용 가능</span></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-action="fdCouponAdd">＋ 쿠폰·코드 등록</button><button class="btn ghost sm" data-action="fdCouponExpiry">만료 알림 ${cfg.alertDays.join('·')}일 전</button></div>
+    <div class="tiny muted" style="margin-top:8px">판매 종료일이 지난 쿠폰은 사용 가능 목록에서 자동으로 빠집니다. 실제로 적용되는지는 결제 화면에서 확인하세요.</div>
+  </div>
+  ${alive.length?alive.sort((a,b)=>(fdCouponDday(a)??9999)-(fdCouponDday(b)??9999)).map(fdCouponCard).join(''):'<div class="empty">등록한 쿠폰이 없습니다.<br><span class="tiny">항공사 이벤트의 할인코드를 등록해 두면 만료 전에 알려드려요.</span></div>'}
+  ${dead.length?`<div class="sec-h" style="margin-top:16px"><h2 style="font-size:15px">만료·사용 완료</h2><span class="tiny muted">${dead.length}개</span></div>${dead.map(fdCouponCard).join('')}`:''}
+
+  <div class="card pad" style="margin-top:16px">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">카드 할인 혜택</h2><span class="tiny muted">${fdCards().length}장</span></div>
+    <div class="notice" style="margin-bottom:10px"><span>🔒</span><div>카드사·상품명과 혜택 조건만 저장합니다. <b>카드번호·유효기간·CVC는 받지도 저장하지도 않습니다.</b></div></div>
+    <button class="btn sm" data-action="fdCardAdd" style="margin-bottom:10px">＋ 카드 혜택 등록</button>
+    ${fdCards().length?fdCards().map(fdCardCard).join(''):'<div class="empty">등록한 카드가 없습니다.<br><span class="tiny">즉시할인·청구할인·캐시백을 구분해 넣으면 최종 결제금액 계산에 반영됩니다.</span></div>'}
+  </div>`;
+}
+
+/* ---------- 9. 탭 4 — 실제 최종 결제금액 계산기 ---------- */
+function fdNum(id){ const n=Number(String(val(id)||'').replace(/[^0-9.\-]/g,'')); return isFinite(n)?n:0; }
+function fdQuoteRead(){
+  const cpnId = val('fdq-coupon');
+  return {
+    id: FDUI.editQuote||uid('fq'),
+    label: (val('fdq-label')||'').trim() || '이름 없는 견적',
+    airlineId: val('fdq-airline')||'',
+    pax: Math.max(1,Number(val('fdq-pax'))||1),
+    base: fdNum('fdq-base'), tax: fdNum('fdq-tax'), fuel: fdNum('fdq-fuel'),
+    bag: fdNum('fdq-bag'), cabin: fdNum('fdq-cabin'), seat: fdNum('fdq-seat'), extra: fdNum('fdq-extra'),
+    memberOff: fdNum('fdq-member'),
+    couponId: cpnId||'', couponVal: fdNum('fdq-couponval'), promoAmt: fdNum('fdq-promo'),
+    cardId: val('fdq-card')||'',
+    stops: val('fdq-stops')||'직항', duration: (val('fdq-dur')||'').trim(), night: !!val('fdq-night'),
+    fareType: val('fdq-faretype')||'왕복',
+    note: (val('fdq-note')||'').trim(),
+    at: Date.now()
+  };
+}
+function fdQuoteCalc(q){
+  const sub = (q.base||0)+(q.tax||0)+(q.fuel||0)+(q.bag||0)+(q.cabin||0)+(q.seat||0)+(q.extra||0);
+  let coupon = q.couponVal||0;
+  const c = q.couponId ? fdCoupons().find(x=>x.id===q.couponId) : null;
+  if(c){
+    if(c.rate){ coupon = Math.round(sub*(Number(c.rate)||0)/100); if(c.maxOff) coupon = Math.min(coupon, Number(c.maxOff)); }
+    else if(c.maxOff) coupon = Number(c.maxOff);
+  }
+  const memberOff = q.memberOff||0;
+  const promo = q.promoAmt||0;
+  const afterDisc = Math.max(0, sub - memberOff - coupon - promo);
+  let immediate = afterDisc, later = 0, cardNote = '';
+  const card = q.cardId ? fdCards().find(x=>x.id===q.cardId) : null;
+  let cardOff = 0;
+  if(card){
+    cardOff = card.unit==='%' ? Math.round(afterDisc*(Number(card.value)||0)/100) : (Number(card.value)||0);
+    if(card.cap) cardOff = Math.min(cardOff, Number(card.cap));
+    if(card.type==='즉시할인') immediate = Math.max(0, afterDisc - cardOff);
+    else if(card.type==='청구할인'||card.type==='캐시백') later = cardOff;
+    else cardNote = card.type+' — 금액 반영 없이 조건만 표시';
+  }
+  const pax = Math.max(1,q.pax||1);
+  return { sub:sub, coupon:coupon, memberOff:memberOff, promo:promo, afterDisc:afterDisc, cardOff:cardOff, cardNote:cardNote,
+    immediate:immediate, real:Math.max(0, immediate-later),
+    perNow:Math.round(immediate), totalNow:Math.round(immediate*pax), totalReal:Math.round(Math.max(0,immediate-later)*pax), pax:pax };
+}
+function fdQuoteResultHtml(q){
+  const r = fdQuoteCalc(q);
+  const missing = [];
+  if(!q.base) missing.push('기본 운임');
+  if(!q.tax && !q.fuel) missing.push('세금·유류할증료');
+  return `<div class="notice" style="margin-bottom:10px"><span>ⓘ</span><div>입력한 값은 <b>내가 확인한 금액을 직접 적은 것</b>입니다. 앱이 임의로 채우지 않습니다. 비어 있는 항목은 0원으로 계산합니다.</div></div>
+  <div class="kv"><span>운임 합계(1인)</span><b>${won(r.sub)}</b></div>
+  <div class="kv"><span>회원 할인 + 쿠폰(${esc((fdCoupons().find(x=>x.id===q.couponId)||{}).name||'직접 입력')}) + 프로모션</span><b>-${won(r.memberOff+r.coupon+r.promo)}</b></div>
+  <div class="kv"><span>카드 혜택(${esc((fdCards().find(x=>x.id===q.cardId)||{}).product||'없음')})</span><b>${r.cardOff?('-'+won(r.cardOff)):'0원'}</b></div>
+  <div class="kv"><span><b>즉시 결제금액(1인)</b></span><b>${won(r.perNow)}</b></div>
+  <div class="kv"><span>추후 청구할인·캐시백 반영 실질 부담(1인)</span><b>${won(r.real)}</b></div>
+  <div class="kv"><span>전체 인원(${r.pax}명) 즉시 결제</span><b style="color:var(--blue)">${won(r.totalNow)}</b></div>
+  <div class="kv"><span>전체 인원 실질 부담</span><b>${won(r.totalReal)}</b></div>
+  ${r.cardNote?`<div class="tiny muted" style="margin-top:6px">${esc(r.cardNote)}</div>`:''}
+  ${q.night?`<div class="tiny" style="margin-top:6px;color:var(--amber)">새벽 도착 — 공항 이동 택시비·추가 숙박비를 여행 예산에 따로 더하세요.</div>`:''}
+  ${q.stops!=='직항'?`<div class="tiny muted" style="margin-top:6px">경유 ${esc(q.stops)} — 총 이동시간 ${esc(q.duration||'미기록')}까지 비교하세요.</div>`:''}
+  ${missing.length?`<div class="tiny" style="margin-top:6px;color:var(--faint)">비어 있는 항목: ${esc(missing.join(', '))}</div>`:''}
+  <div class="tiny muted" style="margin-top:8px">쿠폰·카드 할인 중복 적용 여부가 확인되지 않으면 겹쳐 계산하지 마세요. 실제 확인된 할인만 넣으세요.</div>`;
+}
+function fdQuoteCompareHtml(){
+  const list = fdQuotes();
+  if(!list.length) return '<div class="empty">저장한 견적이 없습니다.<br><span class="tiny">항공권 A·B를 각각 계산해 저장하면 실제 결제금액으로 비교합니다.</span></div>';
+  const rows = list.map(q=>{ const r=fdQuoteCalc(q); return {q:q, r:r}; });
+  const minTotal = Math.min(...rows.map(x=>x.r.totalNow));
+  return `<div class="tablewrap rt"><table class="rt"><thead><tr><th>견적</th><th>항공사</th><th>1인 즉시</th><th>총액</th><th>실질 총액</th><th>조건</th><th></th></tr></thead><tbody>
+    ${rows.map(({q,r})=>`<tr>
+      <td data-l="견적"><b>${esc(q.label)}</b>${r.totalNow===minTotal?' <span class="pill best">최저</span>':''}</td>
+      <td data-l="항공사">${esc(fdAliLabel(q.airlineId))}</td>
+      <td data-l="1인 즉시">${won(r.perNow)}</td>
+      <td data-l="총액"><b>${won(r.totalNow)}</b></td>
+      <td data-l="실질 총액">${won(r.totalReal)}</td>
+      <td data-l="조건">${esc(q.stops)}${q.duration?' · '+esc(q.duration):''}${q.bag?' · 수하물 '+won(q.bag):''}${q.night?' · 새벽 도착':''}</td>
+      <td data-l=""><button class="btn ghost sm" data-action="fdQuoteLoad" data-id="${q.id}">불러오기</button> <button class="btn ghost sm" data-action="fdQuoteDel" data-id="${q.id}">삭제</button></td>
+    </tr>`).join('')}
+  </tbody></table></div>
+  <div class="tablehint rt">표를 좌우로 넘겨 보세요</div>`;
+}
+function fdViewCalc(){
+  const ali = fdAliAll();
+  const cps = fdCoupons().filter(fdCouponAlive);
+  const cards = fdCards();
+  const q = FDUI.draftQuote || {};
+  return `
+  <div class="notice" style="margin-bottom:12px"><span>🧾</span><div>표시 운임만으로 최저가를 정하지 마세요. <b>기본 운임 + 세금·유류할증 + 수하물 + 좌석 − 쿠폰 − 카드 할인</b>을 같은 조건(날짜·인원·수하물)으로 비교합니다.</div></div>
+  <div class="card pad" style="margin-bottom:12px">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">견적 입력</h2><span class="tiny muted">내가 확인한 금액</span></div>
+    <div class="grid g2">
+      <label class="field"><span>견적 이름</span><input class="input" id="fdq-label" value="${esc(q.label||'A안')}" placeholder="예: A안 — 트리니티 직항"></label>
+      <label class="field"><span>항공사</span><select class="input" id="fdq-airline">${ali.map(a=>`<option value="${a.id}" ${q.airlineId===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>인원</span><input class="input" type="number" min="1" max="9" id="fdq-pax" value="${q.pax||1}"></label>
+      <label class="field"><span>기본 운임(1인)</span><input class="input" type="number" id="fdq-base" value="${q.base||''}" placeholder="예: 189000"></label>
+      <label class="field"><span>공항세·세금(1인)</span><input class="input" type="number" id="fdq-tax" value="${q.tax||''}" placeholder="예: 28000"></label>
+      <label class="field"><span>유류할증료(1인)</span><input class="input" type="number" id="fdq-fuel" value="${q.fuel||''}" placeholder="예: 39000"></label>
+      <label class="field"><span>위탁수하물</span><input class="input" type="number" id="fdq-bag" value="${q.bag||''}"></label>
+      <label class="field"><span>기내수하물</span><input class="input" type="number" id="fdq-cabin" value="${q.cabin||''}"></label>
+      <label class="field"><span>좌석 지정</span><input class="input" type="number" id="fdq-seat" value="${q.seat||''}"></label>
+      <label class="field"><span>기타 부가서비스</span><input class="input" type="number" id="fdq-extra" value="${q.extra||''}"></label>
+      <label class="field"><span>회원 전용 할인(1인)</span><input class="input" type="number" id="fdq-member" value="${q.memberOff||''}"></label>
+      <label class="field"><span>보유 쿠폰 적용</span><select class="input" id="fdq-coupon"><option value="">적용 안 함</option>${cps.map(c=>`<option value="${c.id}" ${q.couponId===c.id?'selected':''}>${esc((c.airlineName||'')+' '+c.name)} ${c.rate?c.rate+'%':''}</option>`).join('')}</select></label>
+    </div>
+    <label class="field"><span>할인금액 직접 입력(쿠폰 미등록 시)</span><input class="input" type="number" id="fdq-couponval" value="${q.couponVal||''}"></label>
+    <div class="grid g2">
+      <label class="field"><span>프로모션 코드 할인</span><input class="input" type="number" id="fdq-promo" value="${q.promoAmt||''}"></label>
+      <label class="field"><span>카드</span><select class="input" id="fdq-card"><option value="">적용 안 함</option>${cards.map(c=>`<option value="${c.id}" ${q.cardId===c.id?'selected':''}>${esc(c.issuer+' '+c.product)}</option>`).join('')}</select></label>
+      <label class="field"><span>직항/경유</span><select class="input" id="fdq-stops"><option ${q.stops==='직항'?'selected':''}>직항</option><option ${q.stops==='경유 1회'?'selected':''}>경유 1회</option><option ${q.stops==='경유 2회 이상'?'selected':''}>경유 2회 이상</option></select></label>
+      <label class="field"><span>총 이동시간</span><input class="input" id="fdq-dur" value="${esc(q.duration||'')}" placeholder="예: 2시간 15분"></label>
+      <label class="field"><span>가격 기준</span><select class="input" id="fdq-faretype"><option ${q.fareType==='왕복'?'selected':''}>왕복</option><option ${q.fareType==='편도'?'selected':''}>편도</option></select></label>
+      <label class="field"><span>새벽 도착 여부</span><select class="input" id="fdq-night"><option value="">아니오</option><option value="1" ${q.night?'selected':''}>예 — 택시·숙박 추가</option></select></label>
+    </div>
+    <label class="field"><span>메모</span><input class="input" id="fdq-note" value="${esc(q.note||'')}" placeholder="예: 위탁 15kg 포함, 변경 불가"></label>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-action="fdCalcRun">계산하기</button><button class="btn ghost sm" data-action="fdCalcSave">견적 저장</button><button class="btn ghost sm" data-action="fdCalcReset">입력 비우기</button></div>
+    <div id="fdq-out" style="margin-top:12px"></div>
+  </div>
+  <div class="card pad">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">견적 비교</h2><span class="tiny muted">즉시 결제 vs 실질 부담</span></div>
+    ${fdQuoteCompareHtml()}
+  </div>`;
+}
+
+/* ---------- 10. 탭 5 — 관심 항공권 가격 추적 · 실측 차트 ---------- */
+function fdPriceStats(w){
+  const ps = (w.prices||[]).slice().sort((a,b)=>a.at-b.at);
+  if(!ps.length) return null;
+  const vals = ps.map(p=>p.price);
+  const now = ps[ps.length-1];
+  const first = ps[0];
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const avg = Math.round(vals.reduce((s,v)=>s+v,0)/vals.length);
+  const prev = ps.length>1?ps[ps.length-2]:null;
+  return { n:ps.length, first:first, now:now, min:min, max:max, avg:avg,
+    changePct: first.price?Math.round((now.price-first.price)/first.price*1000)/10:null,
+    dropPct: max?Math.round((max-now.price)/max*1000)/10:0,
+    prevPct: prev?Math.round((now.price-prev.price)/prev.price*1000)/10:null,
+    save: w.target?Math.max(0,now.price-w.target):null };
+}
+function fdAnalyze(w){
+  const st = fdPriceStats(w);
+  const cfg = fdCfg();
+  if(!st) return { state:'데이터 부족', cls:'gray', conf:'없음', st:null,
+    lines:['아직 실제로 기록된 가격이 없습니다.','항공사·판매처에서 확인한 금액을 [가격 기록]으로 남기면 그때부터 차트와 분석이 시작됩니다.'] };
+  const lines = [];
+  let state='평균 수준', cls='blue';
+  if(w.target && st.now.price<=w.target){ state='목표 가격 도달'; cls='green'; lines.push('설정한 목표가 '+won(w.target)+' 이하입니다.'); }
+  else if(st.n>=2 && st.now.price===st.min){ state='추적 기간 내 최저가'; cls='green'; lines.push('기록한 '+st.n+'회 중 가장 낮은 가격입니다.'); }
+  else if(st.n<3){ state='데이터 부족'; cls='gray'; lines.push('기록이 '+st.n+'회뿐이라 판단 신뢰도가 낮습니다.'); }
+  else if(st.now.price<=st.avg*0.95){ state='평균보다 저렴'; cls='green'; }
+  else if(st.now.price>=st.avg*1.05){ state='평균보다 비쌈'; cls='amber'; }
+  if(st.n>=2 && st.prevPct!=null){
+    if(st.prevPct>=3) lines.push('직전 기록보다 '+st.prevPct+'% 올랐습니다(가격 상승 중).');
+    else if(st.prevPct<=-3) lines.push('직전 기록보다 '+Math.abs(st.prevPct)+'% 내렸습니다(가격 하락 중).');
+  }
+  const dLeft = w.start?D.diff(D.today(), w.start):null;
+  if(dLeft!=null && dLeft>=0 && dLeft<=14){ lines.push('출발까지 '+dLeft+'일 남았습니다 — 마감 임박 구간입니다.'); }
+  if(w.until){ const u=D.diff(D.today(), w.until); if(u<0) lines.push('설정한 추적 기간이 지났습니다.'); }
+  const spanDays = Math.max(1, Math.round((st.now.at-st.first.at)/86400000));
+  const conf = st.n>=10?'보통':st.n>=4?'낮음':'매우 낮음';
+  lines.push('기록 '+st.n+'회 · '+spanDays+'일치 실제 확인값 기준입니다. AI도 앞으로의 하락을 보장하지 못합니다.');
+  if(st.now.price>st.avg) lines.push('지금 사면 평균보다 '+won(st.now.price-st.avg)+' 더 냅니다. 급하지 않다면 목표가 '+won(w.target||Math.round(st.avg*0.9))+'까지 기다릴 수 있습니다.');
+  else lines.push('지금 가격은 기록 평균보다 '+won(st.avg-st.now.price)+' 낮습니다. 좌석·환불 조건을 확인하고 결정하세요.');
+  return { state:state, cls:cls, conf:conf, st:st, lines:lines };
+}
+function fdChartSvg(w, days){
+  const all = (w.prices||[]).slice().sort((a,b)=>a.at-b.at);
+  const cut = days?Date.now()-days*86400000:0;
+  const ps = all.filter(p=>p.at>=cut);
+  if(!ps.length) return `<div class="empty" style="padding:22px">${days&&all.length?'최근 '+days+'일 기록이 없습니다.':'기록된 가격이 없습니다.'}<br><span class="tiny">확인한 가격을 기록하면 여기에 실제 값만 그립니다.</span></div>`;
+  const W=340,H=150,P=26;
+  const t0=ps[0].at, t1=ps[ps.length-1].at;
+  const vals=ps.map(p=>p.price);
+  let lo=Math.min(...vals), hi=Math.max(...vals);
+  if(w.target) { lo=Math.min(lo,w.target); hi=Math.max(hi,w.target); }
+  if(hi===lo){ hi=lo+1; }
+  const x = t=> t1===t0 ? (P+ (W-P-6)/2) : (P + (t-t0)/(t1-t0)*(W-P-6));
+  const y = v=> (H-P) - (v-lo)/(hi-lo)*(H-P-14);
+  const pts = ps.map(p=>`${x(p.at).toFixed(1)},${y(p.price).toFixed(1)}`);
+  const area = `M${x(ps[0].at).toFixed(1)},${(H-P).toFixed(1)} L`+pts.join(' L')+` L${x(ps[ps.length-1].at).toFixed(1)},${(H-P).toFixed(1)} Z`;
+  const minP = ps.reduce((a,b)=>b.price<a.price?b:a, ps[0]);
+  const last = ps[ps.length-1];
+  const targetLine = w.target?`<line x1="${P}" x2="${W-6}" y1="${y(w.target).toFixed(1)}" y2="${y(w.target).toFixed(1)}" stroke="var(--amber)" stroke-width="1" stroke-dasharray="4 3"/><text x="${P}" y="${(y(w.target)-4).toFixed(1)}" font-size="8.5" fill="var(--amber)">목표 ${Math.round(w.target/1000)}천</text>`:'';
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="150" role="img" aria-label="실제 확인 가격 변화 차트" style="overflow:visible">
+    <path d="${area}" fill="var(--surface2)" opacity=".9"/>
+    <polyline points="${pts.join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${targetLine}
+    <circle cx="${x(minP.at).toFixed(1)}" cy="${y(minP.price).toFixed(1)}" r="3.2" fill="var(--green)"/>
+    <circle cx="${x(last.at).toFixed(1)}" cy="${y(last.price).toFixed(1)}" r="3.6" fill="var(--blue)"/>
+    <text x="${P}" y="${H-6}" font-size="9" fill="var(--muted)">${D.label(D.fmt(new Date(t0)))}</text>
+    <text x="${W-6}" y="${H-6}" font-size="9" fill="var(--muted)" text-anchor="end">${D.label(D.fmt(new Date(t1)))}</text>
+    <text x="${P+2}" y="12" font-size="9" fill="var(--muted)">최고 ${won(hi)}</text>
+    <text x="${W-6}" y="12" font-size="9" fill="var(--muted)" text-anchor="end">현재 ${won(last.price)}</text>
+  </svg>`;
+}
+function fdWatchCard(w){
+  const st = fdPriceStats(w);
+  const a = fdAnalyze(w);
+  const air = fdAli(w.airlineId);
+  const dLeft = w.start?D.diff(D.today(), w.start):null;
+  return `<div class="card pad" style="margin-bottom:12px">
+    <div class="row" style="justify-content:space-between;gap:8px">
+      <div style="min-width:0"><b>${esc(w.from)} → ${esc(w.to)}</b>
+        <div class="tiny muted">${D.label(w.start)}${w.end?' ~ '+D.label(w.end):' (편도)'} · ${w.pax}명 · ${esc(air.name)}${w.direct?' · 직항':''}${w.bag==='포함'?' · 수하물 포함':''}</div></div>
+      <span class="pill ${a.cls}">${esc(a.state)}</span>
+    </div>
+    <div class="stat3" style="margin-top:10px">
+      <div><div class="v" style="font-size:15px">${st?won(st.now.price):'—'}</div><div class="l">현재 확인가</div></div>
+      <div><div class="v" style="font-size:15px">${st?won(st.min):'—'}</div><div class="l">추적 최저</div></div>
+      <div><div class="v" style="font-size:15px">${w.target?won(w.target):'—'}</div><div class="l">목표가</div></div>
+    </div>
+    ${st?`<div class="row" style="justify-content:space-between;margin-top:6px"><span class="tiny muted">최초 ${won(st.first.price)} ${fdFmtAt(st.first.at)}</span><span class="tiny ${st.changePct<0?'':''}" style="color:${st.changePct<0?'var(--green)':st.changePct>0?'var(--red)':'var(--muted)'}">${st.changePct==null?'—':(st.changePct>0?'+':'')+st.changePct+'%'}</span></div>`:''}
+    <div class="row" style="gap:6px;margin:-2px 0 8px;flex-wrap:wrap">
+      ${[[7,'7일'],[30,'30일'],[90,'90일'],[0,'전체']].map(([d,l])=>`<button class="chip ${(FDUI.chartDays||30)===d?'on':''}" data-action="fdRange" data-id="${w.id}" data-days="${d}">${l}</button>`).join('')}
+    </div>
+    ${fdChartSvg(w, FDUI.chartDays||30)}
+    <div class="kv" style="margin-top:8px"><span>평균 · 최고</span><b>${st?won(st.avg)+' · '+won(st.max):'—'}</b></div>
+    <div class="kv"><span>기록 · 마지막 확인</span><b>${st?st.n+'회 · '+fdFmtAt(st.now.at):'0회'}</b></div>
+    <div class="kv"><span>출발까지</span><b>${dLeft!=null?(dLeft>=0?'D-'+dLeft:'출발 지남'):'미기록'}</b></div>
+    <div class="kv"><span>목표가까지</span><b>${st&&w.target?(st.now.price<=w.target?'도달':won(st.now.price-w.target)+' 남음'):'—'}</b></div>
+    <div class="notice" style="margin-top:10px"><span>📊</span><div><b>${esc(a.state)}</b> · 신뢰도 ${esc(a.conf)}<br>${a.lines.map(esc).join('<br>')}</div></div>
+    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm" data-action="fdPriceAdd" data-id="${w.id}">＋ 가격 기록</button>
+      <button class="btn ghost sm" data-action="fdWatchSync" data-id="${w.id}">PC 서버 동기화</button>
+      <button class="btn ghost sm" data-action="fdWatchAI" data-id="${w.id}">AI 분석</button>
+      <button class="btn ghost sm" data-action="fdWatchToTrip" data-id="${w.id}">여행에 추가</button>
+      <button class="btn ghost sm" data-action="fdWatchDel" data-id="${w.id}">삭제</button>
+    </div>
+  </div>`;
+}
+function fdViewWatch(){
+  const ws = fdWatches();
+  return `
+  <div class="card pad" style="margin-bottom:12px">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">관심 항공권 가격 추적</h2><span class="tiny muted">${ws.length}건</span></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-action="fdWatchAdd">＋ 관심 항공권 추가</button><button class="btn ghost sm" data-action="fdWatchPull">PC 서버 기록 가져오기</button></div>
+    <div class="tiny muted" style="margin-top:8px">차트에는 <b>내가 기록한 가격</b>과 <b>PC 서버가 실제로 읽은 가격</b>만 들어갑니다. 추적 시작 전 과거 가격은 만들지 않습니다.</div>
+  </div>
+  ${ws.length?ws.map(fdWatchCard).join(''):'<div class="empty">등록한 관심 항공권이 없습니다.<br><span class="tiny">노선·날짜·목표가를 등록하면 확인한 가격만 쌓아 차트를 그립니다.</span></div>'}`;
+}
+
+/* ---------- 11. 알림 후보 · 기록 ---------- */
+function fdAlertCandidates(){
+  const cfg = fdCfg();
+  const out = [];
+  fdWatches().forEach(w=>{
+    const st = fdPriceStats(w);
+    if(!st) return;
+    const route = `${w.from}→${w.to} ${D.label(w.start)}`;
+    if(w.target && st.now.price<=w.target){
+      out.push({ icon:'🎯', title:'목표 가격 도달 — '+route, body:won(st.now.price)+' (목표 '+won(w.target)+')', fp:'t|'+w.id+'|'+st.now.price, at:st.now.at });
+    }
+    if(st.n>=2 && st.now.price===st.min && st.first.price!==st.now.price){
+      out.push({ icon:'📉', title:'추적 기간 내 최저가 갱신 — '+route, body:won(st.now.price)+' · '+st.n+'회 기록 중 최저', fp:'m|'+w.id+'|'+st.now.price, at:st.now.at });
+    }
+    if(st.prevPct!=null && st.prevPct<=-Math.abs(cfg.dropPct||10)){
+      out.push({ icon:'🔻', title:'가격 '+Math.abs(st.prevPct)+'% 하락 — '+route, body:won(st.now.price)+' (직전 대비)', fp:'d|'+w.id+'|'+st.now.price, at:st.now.at });
+    }
+  });
+  fdCoupons().filter(fdCouponAlive).forEach(c=>{
+    const dd = fdCouponDday(c);
+    if(dd!=null && (cfg.alertDays||[]).includes(dd)){
+      out.push({ icon:'🎟️', title:(dd===0?'오늘 만료':dd+'일 후 만료')+' — '+(c.name||'쿠폰'), body:(c.airlineName||'')+' '+won(c.maxOff||0), fp:'c|'+c.id+'|'+dd, at:Date.now() });
+    }
+  });
+  FD_DEALS.forEach(d=>{
+    const s = fdDealState(d);
+    if(s.ended) return;
+    if(s.dday!=null && s.dday<=1){
+      out.push({ icon:'⏳', title:(s.dday===0?'오늘 마감':'내일 마감')+' — '+d.airName, body:d.title, fp:'p|'+d.id+'|'+s.dday, at:Date.now() });
+    }
+    if(d.kind==='신규취항'){
+      out.push({ icon:'🆕', title:'신규 취항 — '+d.airName, body:d.title, fp:'n|'+d.id, at:Date.now() });
+    }
+  });
+  const seen = new Set();
+  return out.filter(a=>{ if(seen.has(a.fp)) return false; seen.add(a.fp); return true; });
+}
+function fdAlertListHtml(){
+  const cands = fdAlertCandidates();
+  const logged = new Map(fdAlertLog().map(a=>[a.fp,a]));
+  if(!cands.length) return '<div class="empty" style="padding:18px">지금 조건에 맞는 알림이 없습니다.<br><span class="tiny">관심 항공권·쿠폰을 등록하면 목표가·만료·마감을 알려드려요.</span></div>';
+  return cands.slice(0,8).map(a=>{
+    const done = logged.has(a.fp);
+    return `<div class="kv"><span>${a.icon} ${esc(a.title)}<br><span class="tiny">${esc(a.body)}</span></span><b><button class="btn ghost sm" data-action="fdAlertSave" data-fp="${esc(a.fp)}" data-title="${esc(a.title)}" data-body="${esc(a.body)}" ${done?'disabled':''}>${done?'기록됨':'기록'}</button></b></div>`;
+  }).join('')+`<div class="tiny muted" style="margin-top:6px">같은 특가·같은 가격은 fingerprint로 한 번만 기록합니다.</div>`;
+}
+
+/* ---------- 12. 화면 조립 ---------- */
+function viewFlightDeals(){
+  const tabs = [['home','오늘의 특가'],['ali','항공사·회원'],['coupon','쿠폰·카드'],['calc','최종금액'],['watch','가격 추적']];
+  const t = FDUI.tab||'home';
+  const body = t==='ali'?fdViewAirlines():t==='coupon'?fdViewCoupons():t==='calc'?fdViewCalc():t==='watch'?fdViewWatch():fdViewHome();
+  return `<div class="hello"><h1>✈️ 항공권 초특가 센터</h1><p>등록된 여행과 상관없이 검색·저장 · ${FD_CHECKED} 확인 자료</p></div>
+  ${fdSummary()}
+  <div class="chips" style="margin-bottom:14px">${tabs.map(([id,label])=>`<button class="chip ${t===id?'on':''}" data-action="fdTab" data-id="${id}">${label}</button>`).join('')}</div>
+  ${body}
+  <div class="card pad" style="margin-top:14px">
+    <div class="sec-h" style="margin-bottom:8px"><h2 style="font-size:15px">자동 검색·알림 (PC 서버)</h2><span class="pill ${srvStatusPill().c}">${srvStatusPill().t}</span></div>
+    <div class="kv"><span>자동 검색 시간</span><b>매일 09:00 · 18:00 (한국시간)</b></div>
+    <div class="kv"><span>관심 항공권 검색 주기</span><b>항목별 설정(기본 6시간)</b></div>
+    <div class="kv"><span>마지막 서버 점검</span><b>${LS.get(FD_K.deals,{}).at?fdFmtAt(LS.get(FD_K.deals,{}).at):'없음'}</b></div>
+    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm" data-action="fdServerDeals">공식 특가 페이지 점검</button>
+      <button class="btn ghost sm" data-go="server">PC 서버 설정</button>
+      <button class="btn ghost sm" data-action="fdDealSettings">알림 설정</button>
+    </div>
+    <div id="fd-srv-out" class="tiny muted" style="margin-top:8px">서버가 없어도 이 화면의 저장·계산·차트는 모두 동작합니다. 서버는 실제 페이지 확인과 24시간 수집에만 씁니다.</div>
+  </div>
+  <div class="sec tiny muted" style="text-align:center;margin-top:14px">${APP_VERSION} · 항공사 로그인·자동 예약·CAPTCHA 우회는 하지 않습니다</div>`;
+}
+
+/* ---------- 13. 액션 ---------- */
+function fdAirportName(code){ const f=FD_AIRPORTS.find(a=>a[0]===code); return f?f[1]:code; }
+function fdCopyText(txt){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); toast('복사했어요: '+txt); return; }
+  }catch(e){}
+  const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('복사했어요: '+txt); }catch(e){ toast('복사하지 못했어요 — 길게 눌러 선택하세요'); }
+  setTimeout(()=>ta.remove(), 50);
+}
+function fdAliFormHtml(a){
+  const s = a?fdAliState(a.id):{status:'미가입',tier:'',mileage:'',mileageExp:'',memo:''};
+  const isNew = !a;
+  return `<h3>${isNew?'항공사 추가':'회원 정보 기록'}${a?' · '+esc(a.name):''}</h3>
+  ${isNew?`<label class="field"><span>항공사 이름</span><input class="input" id="fda-name" placeholder="예: 타이항공"></label>
+  <div class="grid g2"><label class="field"><span>영문명</span><input class="input" id="fda-en" placeholder="Thai Airways"></label>
+  <label class="field"><span>IATA 코드</span><input class="input" id="fda-code" maxlength="3" placeholder="TG"></label></div>
+  <label class="field"><span>공식 홈페이지</span><input class="input" id="fda-home" placeholder="https://..."></label>
+  <div class="grid g2"><label class="field"><span>회원가입 페이지(선택)</span><input class="input" id="fda-join" placeholder="https://..."></label>
+  <label class="field"><span>로그인 페이지(선택)</span><input class="input" id="fda-login" placeholder="https://..."></label></div>
+  <label class="field"><span>마일리지 프로그램</span><input class="input" id="fda-program" placeholder="예: Royal Orchid Plus"></label>`:''}
+  <label class="field"><span>가입·로그인 상태</span><select class="input" id="fda-status">${FD_ALI_STATUS.map(x=>`<option ${s.status===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <div class="grid g2"><label class="field"><span>회원 등급</span><input class="input" id="fda-tier" value="${esc(s.tier||'')}" placeholder="예: GOLD"></label>
+  <label class="field"><span>마일리지</span><input class="input" id="fda-mileage" value="${esc(s.mileage||'')}" placeholder="예: 12,400"></label></div>
+  <label class="field"><span>마일리지 소멸 예정</span><input class="input" id="fda-mexp" value="${esc(s.mileageExp||'')}" placeholder="예: 2027-03-31"></label>
+  <label class="field"><span>메모 (회원 전용 운임·쿠폰·수하물 혜택)</span><textarea class="input" id="fda-memo" placeholder="예: 회원 전용 운임 국제선 5% / 위탁 23kg 1개 포함">${esc(s.memo||'')}</textarea></label>
+  <div class="notice" style="margin-bottom:10px"><span>🔒</span><div>비밀번호·인증번호는 적지 마세요. 이 앱은 그 값을 저장하지 않습니다.</div></div>
+  <div class="sheet-actions"><button class="btn block" data-action="${isNew?'fdAliSaveAdd':'fdAliSave'}" ${a?`data-id="${a.id}"`:''}>저장</button>
+  <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`;
+}
+function fdCouponFormHtml(c){
+  const isNew=!c;
+  const v = c||{};
+  const ali = fdAliAll();
+  return `<h3>${isNew?'쿠폰·프로모션 코드 등록':'쿠폰 수정'}</h3>
+  <label class="field"><span>항공사</span><select class="input" id="fdc-air">${ali.map(a=>`<option value="${a.id}" ${v.airlineId===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>
+  <label class="field"><span>쿠폰 이름</span><input class="input" id="fdc-name" value="${esc(v.name||'')}" placeholder="예: 연말 국제선 12% 할인"></label>
+  <div class="grid g2"><label class="field"><span>할인코드</span><input class="input" id="fdc-code" value="${esc(v.code||'')}" placeholder="예: DEC26"></label>
+  <label class="field"><span>할인율 %</span><input class="input" type="number" id="fdc-rate" value="${v.rate||''}"></label>
+  <label class="field"><span>최대 할인금액</span><input class="input" type="number" id="fdc-max" value="${v.maxOff||''}"></label>
+  <label class="field"><span>최소 결제금액</span><input class="input" type="number" id="fdc-min" value="${v.minPay||''}"></label>
+  <label class="field"><span>판매 시작일</span><input class="input" type="date" id="fdc-sstart" value="${v.saleStart||''}"></label>
+  <label class="field"><span>판매 종료일</span><input class="input" type="date" id="fdc-send" value="${v.saleEnd||''}"></label>
+  <label class="field"><span>탑승 시작일</span><input class="input" type="date" id="fdc-fstart" value="${v.flyFrom||''}"></label>
+  <label class="field"><span>탑승 종료일</span><input class="input" type="date" id="fdc-fend" value="${v.flyTo||''}"></label></div>
+  <label class="field"><span>적용 노선</span><input class="input" id="fdc-routes" value="${esc(v.routes||'')}" placeholder="예: 인천–마카오 제외 전 노선"></label>
+  <div class="grid g2"><label class="field"><span>회원 전용</span><select class="input" id="fdc-member"><option value="">아니오</option><option value="1" ${v.memberOnly?'selected':''}>예</option></select></label>
+  <label class="field"><span>신규 회원 전용</span><select class="input" id="fdc-new"><option value="">아니오</option><option value="1" ${v.newOnly?'selected':''}>예</option></select></label>
+  <label class="field"><span>앱 전용</span><select class="input" id="fdc-app"><option value="">아니오</option><option value="1" ${v.appOnly?'selected':''}>예</option></select></label>
+  <label class="field"><span>중복 할인</span><select class="input" id="fdc-stack"><option value="">확인 안 됨</option><option value="1" ${v.stackable?'selected':''}>가능</option></select></label></div>
+  <label class="field"><span>카드 결제 조건</span><input class="input" id="fdc-card" value="${esc(v.cardCond||'')}" placeholder="예: 카카오페이 카드 결제 시"></label>
+  <label class="field"><span>출처 (공식 페이지 주소)</span><input class="input" id="fdc-src" value="${esc(v.source||'')}" placeholder="예: 항공사 이벤트 페이지 URL"></label>
+  <div class="sheet-actions"><button class="btn block" data-action="fdCouponSave" ${c?`data-id="${c.id}"`:''}>저장</button>
+  <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`;
+}
+function fdCardFormHtml(c){
+  const isNew=!c; const v=c||{};
+  return `<h3>${isNew?'카드 혜택 등록':'카드 혜택 수정'}</h3>
+  <div class="notice" style="margin-bottom:10px"><span>🔒</span><div>카드번호·유효기간·CVC는 입력하지 마세요. 저장하지 않습니다.</div></div>
+  <div class="grid g2"><label class="field"><span>카드사</span><input class="input" id="fdcard-issuer" value="${esc(v.issuer||'')}" placeholder="예: 신한카드"></label>
+  <label class="field"><span>상품명</span><input class="input" id="fdcard-product" value="${esc(v.product||'')}" placeholder="예: Air One"></label>
+  <label class="field"><span>혜택 유형</span><select class="input" id="fdcard-type">${['즉시할인','청구할인','캐시백','무이자할부','마일리지','포인트','간편결제 할인','해외수수료 면제'].map(x=>`<option ${v.type===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label class="field"><span>값</span><input class="input" type="number" id="fdcard-value" value="${v.value||''}" placeholder="예: 5"></label>
+  <label class="field"><span>단위</span><select class="input" id="fdcard-unit"><option ${v.unit==='원'?'selected':''}>원</option><option ${v.unit==='%'?'selected':''}>%</option></select></label>
+  <label class="field"><span>할인 한도</span><input class="input" type="number" id="fdcard-cap" value="${v.cap||''}"></label></div>
+  <label class="field"><span>전월 실적</span><input class="input" type="number" id="fdcard-prev" value="${v.prevSpend||''}"></label>
+  <label class="field"><span>적용 조건</span><input class="input" id="fdcard-cond" value="${esc(v.cond||'')}" placeholder="예: 항공사 공식 홈페이지 결제, 1인 1회"></label>
+  <div class="grid g2"><label class="field"><span>행사 시작</span><input class="input" type="date" id="fdcard-from" value="${v.from||''}"></label>
+  <label class="field"><span>행사 종료</span><input class="input" type="date" id="fdcard-to" value="${v.to||''}"></label></div>
+  <label class="field"><span>결제 방식</span><input class="input" id="fdcard-pay" value="${esc(v.payMethod||'')}" placeholder="예: 카카오페이 카드"></label>
+  <div class="sheet-actions"><button class="btn block" data-action="fdCardSave" ${c?`data-id="${c.id}"`:''}>저장</button>
+  <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`;
+}
+function fdWatchFormHtml(){
+  const ali = fdAliAll();
+  const s = fdSearch();
+  return `<h3>관심 항공권 추가</h3>
+  <div class="grid g2"><label class="field"><span>출발</span><select class="input" id="fdw-from">${FD_AIRPORTS.map(([c,n])=>`<option value="${c}" ${s.fromCode===c?'selected':''}>${n} (${c})</option>`).join('')}</select></label>
+  <label class="field"><span>도착</span><select class="input" id="fdw-to">${FD_AIRPORTS.map(([c,n])=>`<option value="${c}" ${s.toCode===c?'selected':''}>${n} (${c})</option>`).join('')}</select></label>
+  <label class="field"><span>출발일</span><input class="input" type="date" id="fdw-start" value="${s.start}"></label>
+  <label class="field"><span>귀국일 (비우면 편도)</span><input class="input" type="date" id="fdw-end" value="${s.end||''}"></label>
+  <label class="field"><span>인원</span><input class="input" type="number" min="1" max="9" id="fdw-pax" value="${s.pax}"></label>
+  <label class="field"><span>항공사</span><select class="input" id="fdw-air">${ali.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></label>
+  <label class="field"><span>직항 여부</span><select class="input" id="fdw-direct"><option value="1">직항</option><option value="">무관</option></select></label>
+  <label class="field"><span>수하물</span><select class="input" id="fdw-bag"><option value="">무관</option><option value="포함">포함</option><option value="별도">별도</option></select></label>
+  <label class="field"><span>목표 가격(1인)</span><input class="input" type="number" id="fdw-target" placeholder="예: 180000"></label>
+  <label class="field"><span>추적 기간(까지)</span><input class="input" type="date" id="fdw-until" value="${D.add(D.today(),60)}"></label>
+  <label class="field"><span>검색 주기</span><select class="input" id="fdw-cycle"><option value="6">6시간</option><option value="12">12시간</option><option value="24">24시간</option></select></label>
+  <label class="field"><span>가격 기준</span><select class="input" id="fdw-fare"><option>왕복</option><option>편도</option></select></label></div>
+  <div class="grid g2"><label class="field"><span>지금 확인한 가격(선택)</span><input class="input" type="number" id="fdw-price" placeholder="숫자만"></label>
+  <label class="field"><span>확인처</span><select class="input" id="fdw-src"><option>항공사 공식 홈페이지</option><option>판매처(네이버·스카이스캐너 등)</option><option>PC 서버 수집</option><option>직접 확인</option></select></label></div>
+  <div class="notice" style="margin-bottom:10px"><span>ℹ️</span><div>지금 확인한 가격을 넣으면 첫 기록이 됩니다. 넣지 않으면 빈 차트로 시작하고, 기록할 때마다 값이 쌓입니다.</div></div>
+  <div class="sheet-actions"><button class="btn block" data-action="fdWatchSave">등록</button>
+  <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`;
+}
+
+/* ---------- 14. 액션 등록 (V3.4) ---------- */
+Object.assign(NEW_ACTIONS, {
+  /* 탭·필터 */
+  fdTab:(el)=>{ FDUI.tab = el.dataset.id; render(); window.scrollTo({top:0}); },
+  fdFilter:(el)=>{ FDUI.filter = el.dataset.id; render(); },
+  fdRange:(el)=>{ FDUI.chartDays = Number(el.dataset.days)||0; render(); },
+  fdCopy:(el)=>{ fdCopyText(el.dataset.code||''); },
+  fdOpenStays:()=>go('stays'),
+  fdOpenFlights:()=>go('flights'),
+  fdSaveSearch:()=>{
+    const c = fdSearchRead();
+    if(c.end && c.end < c.start){ toast('귀국일이 출발일보다 빠릅니다'); return; }
+    const w = { id:uid('fw'), from:fdAirportName(c.fromCode), to:fdAirportName(c.toCode), fromCode:c.fromCode, toCode:c.toCode,
+      start:c.start, end:c.end, pax:c.pax, airlineId:'', direct:false, bag:'', target:0, until:D.add(D.today(),60), cycle:6,
+      fareType:'왕복', createdAt:Date.now(), prices:[], dealId:null };
+    fdWatchSave(w); fdCfgSave({pax:c.pax});
+    FDUI.tab='watch'; render();
+    toast('관심 항공권으로 저장했어요 — [가격 기록]으로 확인한 금액을 남기세요');
+  },
+
+  /* 항공사 */
+  fdAliFav:(el)=>{ const id=el.dataset.id; const s=fdAliState(id); fdAliSet(id,{fav:!s.fav}); render(); },
+  fdAliToggle:(el)=>{ const id=el.dataset.id; const s=fdAliState(id); fdAliSet(id,{active:!s.active}); render(); },
+  fdAliEdit:(el)=>{ const a=fdAli(el.dataset.id); openSheet(fdAliFormHtml(a)); },
+  fdAliAdd:()=>{ openSheet(fdAliFormHtml(null)); },
+  fdAliSave:(el)=>{
+    const id=el.dataset.id;
+    fdAliSet(id,{ status:val('fda-status'), tier:(val('fda-tier')||'').trim(), mileage:(val('fda-mileage')||'').trim(),
+      mileageExp:(val('fda-mexp')||'').trim(), memo:(val('fda-memo')||'').trim(), checkedAt:Date.now() });
+    closeSheet(); toast('회원 정보를 저장했어요'); render();
+  },
+  fdAliSaveAdd:()=>{
+    const name=(val('fda-name')||'').trim();
+    if(!name){ toast('항공사 이름을 입력해 주세요'); return; }
+    const home=(val('fda-home')||'').trim();
+    if(home && !/^https?:\/\//i.test(home)){ toast('홈페이지 주소는 http:// 또는 https://로 시작해야 합니다'); return; }
+    const st=fdAliStore();
+    const id='x_'+Date.now().toString(36);
+    st.custom=(st.custom||[]).concat([{ id:id, name:name, en:(val('fda-en')||'').trim(), code:(val('fda-code')||'').trim().toUpperCase(),
+      country:'직접 추가', kind:'직접 추가', program:(val('fda-program')||'').trim(),
+      home:home, join:(val('fda-join')||'').trim(), login:(val('fda-login')||'').trim(), events:'',
+      benefit:'', joinNote:'사용자가 직접 추가한 항공사 — 링크는 직접 확인한 주소만 저장됩니다.', joinFee:'',
+      status:'직접 추가', route:'', src:'사용자 직접 추가', checked:D.today(), linkLevel:'직접 확인' }]);
+    st.state=st.state||{};
+    st.state[id]={ status:val('fda-status')||'미가입', tier:(val('fda-tier')||'').trim(), mileage:(val('fda-mileage')||'').trim(),
+      mileageExp:(val('fda-mexp')||'').trim(), memo:(val('fda-memo')||'').trim(), checkedAt:Date.now(), fav:false, active:true };
+    LS.set(FD_K.ali, st); closeSheet(); toast(name+'를 추가했어요'); render();
+  },
+  fdAliDel:(el)=>{
+    const id=el.dataset.id; const st=fdAliStore();
+    st.custom=(st.custom||[]).filter(a=>a.id!==id);
+    if(st.state) delete st.state[id];
+    LS.set(FD_K.ali, st); toast('항공사를 목록에서 뺐어요'); render();
+  },
+  fdAliRecommend:()=>{ openSheet(fdAliRecommendHtml()); },
+
+  /* 쿠폰 */
+  fdCouponAdd:()=>openSheet(fdCouponFormHtml(null)),
+  fdCouponEdit:(el)=>{ const c=fdCoupons().find(x=>x.id===el.dataset.id); if(c) openSheet(fdCouponFormHtml(c)); },
+  fdCouponSave:(el)=>{
+    const id=el.dataset.id||null;
+    const c = {
+      id: id||uid('fc'),
+      airlineId: val('fdc-air')||'',
+      airlineName: (fdAliAll().find(a=>a.id===val('fdc-air'))||{}).name||'',
+      name:(val('fdc-name')||'').trim()||'이름 없는 쿠폰',
+      code:(val('fdc-code')||'').trim(),
+      rate:Number(val('fdc-rate'))||0, maxOff:Number(val('fdc-max'))||0, minPay:Number(val('fdc-min'))||0,
+      saleStart:val('fdc-sstart')||'', saleEnd:val('fdc-send')||'', flyFrom:val('fdc-fstart')||'', flyTo:val('fdc-fend')||'',
+      routes:(val('fdc-routes')||'').trim(), memberOnly:!!val('fdc-member'), newOnly:!!val('fdc-new'), appOnly:!!val('fdc-app'),
+      stackable:!!val('fdc-stack'), cardCond:(val('fdc-card')||'').trim(), source:(val('fdc-src')||'').trim(),
+      used:false, checkedAt:D.today()
+    };
+    const list=fdCoupons(); const i=list.findIndex(x=>x.id===c.id);
+    if(i>=0){ c.used=list[i].used; list[i]=c; } else list.unshift(c);
+    fdCouponsSave(list); closeSheet(); toast('쿠폰을 저장했어요'); render();
+  },
+  fdCouponUse:(el)=>{ const list=fdCoupons().map(c=>c.id===el.dataset.id?Object.assign({},c,{used:!c.used}):c); fdCouponsSave(list); render(); },
+  fdCouponDel:(el)=>{ fdCouponsSave(fdCoupons().filter(c=>c.id!==el.dataset.id)); toast('삭제했어요'); render(); },
+  fdCouponExpiry:()=>{
+    const cfg=fdCfg();
+    openSheet(`<h3>쿠폰 만료 알림</h3><p class="small muted">사용 가능한 쿠폰의 판매 종료일 기준으로 알려줍니다.</p>
+      <div class="chips" style="margin:12px 0">${[7,3,1].map(d=>`<button class="chip ${cfg.alertDays.includes(d)?'on':''}" data-action="fdExpiryPick" data-id="${d}">${d}일 전</button>`).join('')}</div>
+      <div class="notice"><span>ℹ️</span><div>앱을 열었을 때 [알림 후보]에 표시됩니다. 아이폰 푸시는 PC 서버 알림과 함께 동작합니다.</div></div>
+      <button class="btn block" style="margin-top:12px" data-action="close">닫기</button>`);
+  },
+  fdExpiryPick:(el)=>{
+    const d=Number(el.dataset.id); const cfg=fdCfg();
+    const set=new Set(cfg.alertDays||[]);
+    set.has(d)?set.delete(d):set.add(d);
+    fdCfgSave({alertDays:[...set].sort((a,b)=>b-a)});
+    el.classList.toggle('on'); render();
+  },
+  fdDealSettings:()=>{
+    const cfg=fdCfg();
+    openSheet(`<h3>특가 알림 설정</h3>
+      <label class="field"><span>가격 하락 알림 기준(%)</span><input class="input" type="number" id="fdcfg-drop" value="${cfg.dropPct||10}"></label>
+      <label class="field"><span>기본 인원</span><input class="input" type="number" id="fdcfg-pax" value="${cfg.pax||1}"></label>
+      <div class="notice"><span>ℹ️</span><div>알림은 실제 기록된 가격·확인된 특가에만 발생합니다. 같은 특가·같은 가격은 한 번만 알립니다.</div></div>
+      <div class="sheet-actions"><button class="btn block" data-action="fdCfgSave">저장</button><button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`);
+  },
+  fdCfgSave:()=>{
+    fdCfgSave({ dropPct: Math.max(1,Number(val('fdcfg-drop'))||10), pax: Math.max(1,Number(val('fdcfg-pax'))||1) });
+    closeSheet(); toast('알림 설정을 저장했어요'); render();
+  },
+  fdAlertSave:(el)=>{
+    const fp=el.dataset.fp; const log=fdAlertLog();
+    if(log.some(a=>a.fp===fp)){ toast('이미 기록된 알림입니다'); return; }
+    log.unshift({ fp:fp, title:el.dataset.title||'', body:el.dataset.body||'', at:Date.now() });
+    LS.set(FD_K.alert, log.slice(0,200)); toast('알림 기록에 남겼어요'); render();
+  },
+
+  /* 카드 */
+  fdCardAdd:()=>openSheet(fdCardFormHtml(null)),
+  fdCardEdit:(el)=>{ const c=fdCards().find(x=>x.id===el.dataset.id); if(c) openSheet(fdCardFormHtml(c)); },
+  fdCardSave:(el)=>{
+    const id=el.dataset.id||null;
+    const c={ id:id||uid('fcard'), issuer:(val('fdcard-issuer')||'').trim()||'카드사 미기록', product:(val('fdcard-product')||'').trim()||'상품 미기록',
+      type:val('fdcard-type')||'즉시할인', value:Number(val('fdcard-value'))||0, unit:val('fdcard-unit')||'원',
+      cap:Number(val('fdcard-cap'))||0, prevSpend:Number(val('fdcard-prev'))||0, cond:(val('fdcard-cond')||'').trim(),
+      from:val('fdcard-from')||'', to:val('fdcard-to')||'', payMethod:(val('fdcard-pay')||'').trim(), checkedAt:D.today() };
+    const list=fdCards(); const i=list.findIndex(x=>x.id===c.id);
+    if(i>=0) list[i]=c; else list.unshift(c);
+    fdCardsSave(list); closeSheet(); toast('카드 혜택을 저장했어요'); render();
+  },
+  fdCardDel:(el)=>{ fdCardsSave(fdCards().filter(c=>c.id!==el.dataset.id)); toast('삭제했어요'); render(); },
+
+  /* 최종 결제금액 */
+  fdCalcRun:()=>{
+    const q=fdQuoteRead();
+    const out=document.getElementById('fdq-out');
+    if(out) out.innerHTML=fdQuoteResultHtml(q);
+    FDUI.draftQuote=q;
+  },
+  fdCalcSave:()=>{
+    const q=fdQuoteRead();
+    const r=fdQuoteCalc(q);
+    if(!r.sub){ toast('기본 운임 등 금액을 먼저 입력해 주세요'); return; }
+    const list=fdQuotes(); const i=list.findIndex(x=>x.id===q.id);
+    if(i>=0) list[i]=q; else list.unshift(q);
+    fdQuotesSave(list); FDUI.draftQuote=null; FDUI.editQuote=null;
+    toast('견적을 저장했어요'); render();
+  },
+  fdCalcReset:()=>{ FDUI.draftQuote=null; FDUI.editQuote=null; render(); },
+  fdQuoteLoad:(el)=>{
+    const q=fdQuotes().find(x=>x.id===el.dataset.id); if(!q) return;
+    FDUI.draftQuote=q; FDUI.editQuote=q.id; FDUI.tab='calc'; render(); toast('견적을 불러왔어요 — 수정 후 다시 저장할 수 있습니다');
+  },
+  fdQuoteDel:(el)=>{ fdQuotesSave(fdQuotes().filter(q=>q.id!==el.dataset.id)); render(); },
+
+  /* 관심 항공권 */
+  fdWatchAdd:()=>openSheet(fdWatchFormHtml()),
+  fdWatchSave:()=>{
+    const from=val('fdw-from'), to=val('fdw-to');
+    const start=val('fdw-start'), end=val('fdw-end')||'';
+    if(!start){ toast('출발일을 넣어 주세요'); return; }
+    if(end && end<start){ toast('귀국일이 출발일보다 빠릅니다'); return; }
+    if(from===to){ toast('출발과 도착이 같습니다'); return; }
+    const price=Number(val('fdw-price'))||0;
+    const w={ id:uid('fw'), from:fdAirportName(from), to:fdAirportName(to), fromCode:from, toCode:to,
+      start:start, end:end, pax:Math.max(1,Number(val('fdw-pax'))||1), airlineId:val('fdw-air')||'', direct:!!val('fdw-direct'),
+      bag:val('fdw-bag')||'', target:Number(val('fdw-target'))||0, until:val('fdw-until')||'', cycle:Number(val('fdw-cycle'))||6,
+      fareType:val('fdw-fare')||'왕복', createdAt:Date.now(), dealId:null,
+      prices: price?[{ at:Date.now(), price:price, source:val('fdw-src')||'직접 확인', note:'등록 시 확인한 가격', kind:'manual' }]:[] };
+    fdWatchSave(w); closeSheet(); FDUI.tab='watch'; render();
+    toast(price?'관심 항공권을 등록하고 첫 가격을 기록했어요':'관심 항공권을 등록했어요 — 확인한 가격을 기록하세요');
+  },
+  fdWatchFromDeal:(el)=>{
+    const d=FD_DEALS.find(x=>x.id===el.dataset.id); if(!d) return;
+    const exist=fdWatches().find(w=>w.dealId===d.id);
+    if(exist){ FDUI.tab='watch'; render(); toast('이미 관심 등록된 특가입니다'); return; }
+    const seg=(d.route.match(/([가-힣]+)\(([A-Z]{3})\).*?([가-힣]+)\(([A-Z]{3})\)/)||[]);
+    const fromCode=seg[2]||'ICN', toCode=seg[4]||'';
+    const w={ id:uid('fw'), from:seg[1]||'출발지 미정', to:seg[3]||d.airName, fromCode:fromCode, toCode:toCode,
+      start:d.flyFrom||D.add(D.today(),30), end:'', pax:fdCfg().pax||1, airlineId:d.air, direct:false, bag:'',
+      target:d.price?Math.round(d.price*0.9):0, until:d.saleEnd||'', cycle:6, fareType:'왕복',
+      createdAt:Date.now(), dealId:d.id, note:d.title,
+      prices:d.price?[{ at:Date.now(), price:d.price, source:'공시 최저 운임('+d.src.split(' ')[0]+')', note:d.title, kind:'deal' }]:[] };
+    fdWatchSave(w); FDUI.tab='watch'; render();
+    toast(d.price?'특가 운임을 첫 기록으로 등록했어요 — 실제 결제액은 판매처에서 확인하세요':'관심 항공권으로 등록했어요');
+  },
+  fdPriceAdd:(el)=>{
+    const w=fdWatch(el.dataset.id); if(!w) return;
+    openSheet(`<h3>가격 기록 · ${esc(w.from)}→${esc(w.to)}</h3>
+      <p class="small muted" style="margin-bottom:10px">${D.label(w.start)}${w.end?' ~ '+D.label(w.end):''} · ${w.pax}명 · ${esc(w.fareType)}</p>
+      <label class="field"><span>확인한 가격(1인)</span><input class="input" type="number" id="fdp-price" placeholder="예: 189000"></label>
+      <label class="field"><span>확인처</span><select class="input" id="fdp-src"><option>항공사 공식 홈페이지</option><option>판매처(네이버·스카이스캐너 등)</option><option>PC 서버 수집</option><option>직접 확인</option></select></label>
+      <label class="field"><span>메모(선택)</span><input class="input" id="fdp-note" placeholder="예: DEC26 적용 후, 위탁 15kg 포함"></label>
+      <div class="notice" style="margin-bottom:10px"><span>ℹ️</span><div>실제로 확인한 금액만 적어 주세요. 앱이 대신 가격을 만들어 채우지 않습니다.</div></div>
+      <div class="sheet-actions"><button class="btn block" data-action="fdPriceSave" data-id="${w.id}">기록</button>
+      <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`);
+  },
+  fdPriceSave:(el)=>{
+    const w=fdWatch(el.dataset.id); if(!w) return;
+    const price=Number(val('fdp-price'))||0;
+    if(price<=0){ toast('가격을 숫자로 넣어 주세요'); return; }
+    w.prices=(w.prices||[]).concat([{ at:Date.now(), price:price, source:val('fdp-src')||'직접 확인', note:(val('fdp-note')||'').trim(), kind:'manual' }]).sort((a,b)=>a.at-b.at);
+    fdWatchSave(w); closeSheet(); render(); toast('가격을 기록했어요');
+  },
+  fdWatchDel:(el)=>{
+    if(!confirm('이 관심 항공권과 기록한 가격을 삭제할까요?')) return;
+    fdWatchesSave(fdWatches().filter(w=>w.id!==el.dataset.id)); render(); toast('삭제했어요');
+  },
+  fdWatchSync:async(el)=>{ await fdWatchSyncOne(el.dataset.id); },
+  fdWatchPull:async()=>{ await fdWatchPullAll(); },
+  fdWatchAI:(el)=>{
+    const w=fdWatch(el.dataset.id); if(!w) return;
+    const a=fdAnalyze(w);
+    const st=fdPriceStats(w);
+    const q=[`${w.from}(${w.fromCode})→${w.to}(${w.toCode}) ${w.start}${w.end?'~'+w.end:''} ${w.pax}명 ${w.fareType} 항공권 구매 시점을 분석해줘.`,
+      st?`지금까지 내가 실제로 확인한 가격: 최초 ${st.first.price}원(${D.fmt(new Date(st.first.at))}), 현재 ${st.now.price}원, 최저 ${st.min}원, 최고 ${st.max}원, 평균 ${st.avg}원, 기록 ${st.n}회.`:'아직 실제 확인 가격 기록이 없어.',
+      `목표가 ${w.target||'미설정'}원.`, `지금 사는 게 나은지, 더 기다리는 게 나은지 장단점만 알려줘. 가격 하락을 확정하지는 마.`,
+      `이 노선의 현재 실제 최저가와 취소·변경 조건, 수하물 조건도 함께 확인해줘.`].join(' ');
+    openSheet(`<h3>AI 구매 시점 분석</h3>
+      <div class="notice" style="margin-bottom:10px"><span>📊</span><div>${esc(a.state)} · 신뢰도 ${esc(a.conf)}<br>${a.lines.map(esc).join('<br>')}</div></div>
+      <p class="small muted">멀티 AI 허브로 보낼 프롬프트입니다. 피클·ChatGPT·Grok 중 쓰는 AI에 붙여넣으세요.</p>
+      <textarea class="input" id="fd-ai-q" style="min-height:140px;margin-top:8px">${esc(q)}</textarea>
+      <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn sm" data-action="fdAiCopy">프롬프트 복사</button>
+        <a class="btn ghost sm" href="prompt:${esc(q)}">피클에게 묻기</a>
+        <button class="btn ghost sm" data-go="multi-ai">멀티 AI 허브</button>
+      </div>
+      <button class="btn ghost block" style="margin-top:8px" data-action="close">닫기</button>`);
+  },
+  fdAiCopy:()=>{ const t=document.getElementById('fd-ai-q'); if(t) fdCopyText(t.value); },
+
+  /* 여행 연결 */
+  fdWatchToTrip:(el)=>{
+    const w=fdWatch(el.dataset.id); if(!w) return;
+    const list=tripsAll();
+    openSheet(`<h3>여행에 추가</h3>
+      <p class="small muted" style="margin-bottom:10px">${esc(w.from)}→${esc(w.to)} ${D.label(w.start)}${w.end?' ~ '+D.label(w.end):''} · ${w.pax}명</p>
+      ${list.length?`<label class="field"><span>기존 여행</span><select class="input" id="fd-trip">${list.map(t=>`<option value="${t.id}">${esc(t.title)} (${D.label(t.start)}~${D.label(t.end)})</option>`).join('')}</select></label>
+      <button class="btn block" data-action="fdWatchAddToTrip" data-id="${w.id}">선택한 여행 일정에 항공권 추가</button>`:'<div class="empty">등록된 여행이 없습니다.</div>'}
+      <div class="notice" style="margin:10px 0"><span>ℹ️</span><div>새 여행을 만들면 항공권 날짜·인원으로 여행을 만들고 첫날 일정에 항공편을 넣습니다.</div></div>
+      <button class="btn ghost block" data-action="fdWatchNewTrip" data-id="${w.id}">＋ 새 여행으로 만들기</button>
+      <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button>`);
+  },
+  fdWatchAddToTrip:(el)=>{
+    const w=fdWatch(el.dataset.id); if(!w) return;
+    const tid=val('fd-trip'); const t=tripsAll().find(x=>x.id===tid);
+    if(!t){ toast('여행을 선택해 주세요'); return; }
+    const price=(w.prices||[]).slice(-1)[0];
+    const items=allItin(t.id); const order=items.length?Math.max(...items.map(i=>i.order||0))+1:0;
+    const day=(w.start>=t.start && w.start<=t.end)?w.start:t.start;
+    saveItin({ id:uid('it'), tripId:t.id, day:day, time:'', title:`항공권 ${w.from}→${w.to}`,
+      cost: price?price.price*w.pax:0, transport:'항공', poiId:null, dur:'', lock:false, order:order,
+      note: price?`${w.fareType} · ${won(price.price)}×${w.pax}명 · ${price.source} (실제 결제액 아님)`:'가격 미기록' });
+    w.tripId=t.id; fdWatchSave(w);
+    closeSheet(); toast(t.title+' 일정에 항공권을 추가했어요'); go('itinerary');
+  },
+  fdWatchNewTrip:(el)=>{
+    const w=fdWatch(el.dataset.id); if(!w) return;
+    const nights=w.end?Math.max(0,D.diff(w.start,w.end)):1;
+    const t={ id:uid('trip'), title:`${w.to} ${nights}박 ${nights+1}일`, dest:w.to, country:FD_DOMESTIC.includes(w.toCode)?'대한민국':'',
+      start:w.start, end:w.end||D.add(w.start,1), adults:w.pax, children:0, rooms:1, budget:0, styles:[],
+      departFrom:w.from, fromCode:w.fromCode, destCode:w.toCode, base:'' };
+    upsertTrip(t,true);
+    const price=(w.prices||[]).slice(-1)[0];
+    saveItin({ id:uid('it'), tripId:t.id, day:t.start, time:'', title:`항공권 ${w.from}→${w.to}`,
+      cost: price?price.price*w.pax:0, transport:'항공', poiId:null, dur:'', lock:false, order:0,
+      note: price?`${w.fareType} · ${won(price.price)}×${w.pax}명 · ${price.source} (실제 결제액 아님)`:'가격 미기록' });
+    w.tripId=t.id; fdWatchSave(w);
+    closeSheet(); toast('새 여행을 만들었어요'); go('trip');
+  },
+
+  /* PC 서버 */
+  fdServerDeals:async()=>{ await fdServerDealsCheck(); }
+});
+
+/* ---------- 15. PC 서버 연동 ---------- */
+async function fdWatchSyncOne(id){
+  const w=fdWatch(id); if(!w) return;
+  const last=(w.prices||[]).slice().sort((a,b)=>a.at-b.at).slice(-1)[0];
+  try{
+    const r=await srvCall('/api/flights/watch',{ method:'POST', timeout:20000, body:{
+      id: w.id, title: `${w.from}→${w.to} ${w.start}`,
+      route: { from:w.from, to:w.to, fromCode:w.fromCode, toCode:w.toCode, start:w.start, end:w.end, pax:w.pax,
+               airline:w.airlineId, direct:!!w.direct, bag:w.bag, fareType:w.fareType },
+      targetPrice: w.target||null, price: last?last.price:null, source: last?last.source:null, note: last?last.note:null
+    }});
+    w.serverId=(r&&r.id)||w.id; w.lastSyncAt=Date.now(); fdWatchSave(w);
+    toast('PC 서버에 기록을 보냈어요'); render();
+  }catch(e){ toast(srvErrText(e)); }
+}
+async function fdWatchPullAll(){
+  try{
+    const j=await srvCall('/api/flights/watch',{ timeout:20000 });
+    const items=(j&&j.items)||[];
+    let added=0;
+    items.forEach(it=>{
+      const w=fdWatches().find(x=>x.id===it.id || x.serverId===it.id);
+      if(!w) return;
+      (it.prices||[]).forEach(p=>{
+        if(!(w.prices||[]).some(q=>q.at===p.at && q.price===p.price)){
+          w.prices=(w.prices||[]).concat([{ at:p.at, price:p.price, source:p.source||'PC 서버', note:'PC 서버가 실제로 읽은 값', kind:'server' }]).sort((a,b)=>a.at-b.at);
+          added++;
+        }
+      });
+      if(added) fdWatchSave(w);
+    });
+    toast(added?'서버 기록 '+added+'건을 가져왔어요':'새로 가져올 서버 기록이 없습니다');
+    if(added) render();
+  }catch(e){ toast(srvErrText(e)); }
+}
+async function fdServerDealsCheck(){
+  const out=document.getElementById('fd-srv-out');
+  const urls=fdAliAll().map(a=>a.events).filter(u=>u&&/^https:\/\//.test(u)).slice(0,12);
+  if(!urls.length){ if(out) out.textContent='점검할 공식 이벤트 페이지가 없습니다.'; return; }
+  if(out) out.textContent='공식 특가 페이지 '+urls.length+'곳을 확인하는 중… (robots.txt 허용 범위에서만 읽습니다)';
+  try{
+    const j=await srvCall('/api/flights/deals?urls='+encodeURIComponent(urls.join(',')),{ timeout:90000 });
+    LS.set(FD_K.deals,{ at:Date.now(), data:j });
+    const items=(j&&j.items)||[];
+    const read=items.filter(x=>x.status==='allowed');
+    const blocked=items.filter(x=>x.status!=='allowed');
+    if(out){
+      out.innerHTML = `공식 페이지 ${items.length}곳 확인 — 읽음 ${read.length} · 차단/실패 ${blocked.length}`+
+        (read.length?`<br>${read.slice(0,4).map(x=>esc(x.host)+': '+esc((x.title||'').slice(0,40))).join('<br>')}`:'')+
+        (blocked.length?`<br><span style="color:var(--faint)">${blocked.slice(0,4).map(x=>esc(x.host)+' — '+esc(x.reason||x.status)).join('<br>')}</span>`:'')+
+        `<br>읽은 내용은 참고용이며, 가격·기간은 공식 페이지에서 직접 확인하세요.`;
+    }
+    toast('공식 페이지 점검을 마쳤어요');
+  }catch(e){
+    if(out) out.textContent='서버 확인 실패: '+srvErrText(e);
+    toast('서버에 연결하지 못했어요');
+  }
+}
+
+/* ---------- 16. 입력 바인딩 ---------- */
+document.addEventListener('change', (e)=>{
+  const el = e.target && e.target.closest ? e.target.closest('[data-fd]') : null;
+  if(!el) return;
+  const kind = el.dataset.fd;
+  if(kind==='search'){ fdSearchRead(); render(); return; }
+  if(kind==='ali'){ fdAliSet(el.dataset.id,{ status: el.value }); render(); return; }
+});
+
 </script>
 </body>
 </html>
