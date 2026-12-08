@@ -1060,7 +1060,7 @@ function lsTomb(key, ts){
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); lsStamp(k); const d=lsMetaRead(LS_DEL); if(d[k]){ delete d[k]; lsMetaWrite(LS_DEL,d); } }catch(e){ toast('저장 공간이 부족해 저장하지 못했어요'); } },
-  setAt(k, v, ts){ try{ localStorage.setItem(k, JSON.stringify(v)); lsStamp(k, ts); }catch(e){} },
+  setAt(k, v, ts){ try{ localStorage.setItem(k, JSON.stringify(v)); lsStamp(k, ts); const d=lsMetaRead(LS_DEL); if(d[k]){ delete d[k]; lsMetaWrite(LS_DEL,d); } }catch(e){} },
   del(k){ try{ localStorage.removeItem(k); lsTomb(k); }catch(e){} },
   delAt(k, ts){ try{ localStorage.removeItem(k); lsTomb(k, ts); }catch(e){} },
   keys(prefix){ try{ return Object.keys(localStorage).filter(k=>k.startsWith(prefix)); }catch(e){ return []; } }
