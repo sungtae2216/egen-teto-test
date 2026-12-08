@@ -3805,7 +3805,7 @@ const MODULES=[
   {icon:'🔔',name:'가격 감시·푸시 알림',desc:'서버 스케줄러·푸시 필요',state:'미연동'},
   {icon:'🔄',name:'기기 간 동기화',desc:'로그인·서버 저장소 필요',state:'미연동'},
   {icon:'💾',name:'백업·복원',desc:'기기 내 JSON 파일',state:'로컬'},
-  {icon:'🖥️',name:'개인 PC 서버',desc:'FastAPI·SQLite·Ollama · 설치 패키지 포함(V3.3)',state:'설치 파일'},
+  {icon:'🖥️',name:'개인 PC 서버',desc:'FastAPI·SQLite·Ollama · 설치 패키지 포함(V3.4)',state:'설치 파일'},
   {icon:'🤝',name:'멀티 AI 협업',desc:'피클·ChatGPT·Grok·로컬 AI 비교 · 프롬프트 자동 생성',state:'무료 연동'}
 ];
 function modulesNow(){
@@ -5333,7 +5333,7 @@ function srvAgo(ts){ if(!ts) return '없음'; const s=Math.max(0,Math.round((Dat
 function srvStatusPill(){
   const t=srvTestInfo();
   if(!t) return {t:'확인 전', c:'gray'};
-  if(t.ok) return {t:'연결됨 · '+esc(t.version||'V3.3'), c:'green'};
+  if(t.ok) return {t:'연결됨 · '+esc(t.version||'V3.4'), c:'green'};
   return {t:'미연결', c:'amber'};
 }
 
