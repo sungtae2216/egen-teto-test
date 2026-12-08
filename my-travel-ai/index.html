@@ -624,6 +624,31 @@ html[data-theme="dark"] .empty-hero{background:transparent}
 
 /* ---------- 7. 인쇄 · 모션 ---------- */
 @media (prefers-reduced-motion:reduce){.card,.mini,.cat{transition:none!important}}
+/* V3.3 — 멀티 AI · 서버 · 5개 엔진 */
+.eng{border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin-bottom:8px;background:var(--surface)}
+.eng.off{opacity:.62}
+.eng-h{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.eng-h b{font-size:13.5px;flex:1;min-width:110px}
+.eng-h .rank{width:22px;height:22px;border-radius:7px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;font-family:var(--num)}
+.eng.off .rank{background:var(--muted)}
+.eng-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.eng .kv{padding:3px 0;border-bottom:1px dashed var(--line)}
+.eng .kv:last-of-type{border-bottom:0}
+.eng .kv span,.eng .kv b{font-size:11.5px}
+@media(min-width:900px){ .eng-list{display:grid;grid-template-columns:1fr 1fr;gap:9px} .eng{margin-bottom:0} }
+/* V3.3 — 멀티 AI · 서버 */
+.ma-ai{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);margin-bottom:10px}
+.ma-ai .hd{display:flex;gap:10px;align-items:flex-start}
+.ma-ai .hd .em{font-size:20px;line-height:1.2}
+.ma-ai .hd .tt{flex:1;min-width:0}
+.ma-ai .hd .tt b{display:block;font-size:14px}
+.ma-ai .hd .tt span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.ma-row{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ma-row:last-child{border-bottom:0}
+.ma-order{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ma-order .tt{flex:1;font-size:13px}
+.iconbtn:disabled{opacity:.35}
+.setgrid .kv b{max-width:62%}
 </style>
 </head>
 <body>
@@ -644,7 +669,7 @@ html[data-theme="dark"] .empty-hero{background:transparent}
    ===================================================================== */
 'use strict';
 
-const APP_VERSION = 'V3.0';
+const APP_VERSION = 'V3.3';
 const SCHEMA_VERSION = 3;
 const BUILD_DATE = '2026-12-08';
 const CHECKED = '2026-12-07';
@@ -1012,10 +1037,29 @@ const CATS = [
 /* =====================================================================
    storage — one key per item, never overwritten at load
    ===================================================================== */
+/* V3.3: 값마다 바뀐 시각을 mta:_ts 에, 삭제는 mta:_del 에 남겨 PC 서버와 항목별로 맞춘다. */
+const LS_META='mta:_ts', LS_DEL='mta:_del';
+function lsMetaRead(k){ try{ return JSON.parse(localStorage.getItem(k)||'{}')||{}; }catch(e){ return {}; } }
+function lsMetaWrite(k,m){ try{ localStorage.setItem(k, JSON.stringify(m)); }catch(e){} }
+function lsStamp(key, ts){
+  if(!key.startsWith('mta:') || key===LS_META || key===LS_DEL) return;
+  const m=lsMetaRead(LS_META); m[key]=Number(ts)||Date.now();
+  const keys=Object.keys(m); if(keys.length>4000){ keys.sort((a,b)=>m[a]-m[b]).slice(0,1000).forEach(k=>delete m[k]); }
+  lsMetaWrite(LS_META,m);
+}
+function lsTomb(key, ts){
+  if(!key.startsWith('mta:') || key===LS_META || key===LS_DEL) return;
+  const d=lsMetaRead(LS_DEL); d[key]=Number(ts)||Date.now();
+  const keys=Object.keys(d); if(keys.length>2000){ keys.sort((a,b)=>d[a]-d[b]).slice(0,500).forEach(k=>delete d[k]); }
+  lsMetaWrite(LS_DEL,d);
+  const m=lsMetaRead(LS_META); delete m[key]; lsMetaWrite(LS_META,m);
+}
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ toast('저장 공간이 부족해 저장하지 못했어요'); } },
-  del(k){ try{ localStorage.removeItem(k); }catch(e){} },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); lsStamp(k); const d=lsMetaRead(LS_DEL); if(d[k]){ delete d[k]; lsMetaWrite(LS_DEL,d); } }catch(e){ toast('저장 공간이 부족해 저장하지 못했어요'); } },
+  setAt(k, v, ts){ try{ localStorage.setItem(k, JSON.stringify(v)); lsStamp(k, ts); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); lsTomb(k); }catch(e){} },
+  delAt(k, ts){ try{ localStorage.removeItem(k); lsTomb(k, ts); }catch(e){} },
   keys(prefix){ try{ return Object.keys(localStorage).filter(k=>k.startsWith(prefix)); }catch(e){ return []; } }
 };
 const uid = (p='id') => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
@@ -1263,7 +1307,7 @@ function prepDone(id){ return LS.get(prepKey(id), false); }
    ===================================================================== */
 let route = {name:'home', param:null};
 const TABS = [['home','홈','M3 10.5 12 3l9 7.5V21H3z'],['search','통합검색','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4'],['trip','내 여행','M4 6h16v14H4zM8 3v6M16 3v6'],['map','지도','M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14'],['my','MY','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0']];
-const TAB_FOR = {home:'home', search:'search', flights:'search', stays:'search', food:'search', sights:'search', recommend:'search', result:'search', trip:'trip', itinerary:'trip', budget:'trip', ledger:'trip', prep:'trip', course:'trip', planner:'trip', value:'trip', saved:'trip', map:'map', my:'my', settings:'my', module:'my', data:'my', poi:'search', wizard:'home', ai:'my', guide:'my'};
+const TAB_FOR = {home:'home', search:'search', flights:'search', stays:'search', food:'search', sights:'search', recommend:'search', result:'search', trip:'trip', itinerary:'trip', budget:'trip', ledger:'trip', prep:'trip', course:'trip', planner:'trip', value:'trip', saved:'trip', map:'map', my:'my', settings:'my', module:'my', data:'my', poi:'search', wizard:'home', ai:'my', guide:'my', 'multi-ai':'my', server:'my'};
 
 function go(name, param){ route={name,param:param??null}; const target='#/'+name+(param?'/'+encodeURIComponent(param):''); if(location.hash!==target){ location.hash=target; } render(); window.scrollTo({top:0}); }
 function parseHash(){ const h=location.hash.replace(/^#\/?/,'')||'home'; const [n,p]=h.split('/'); return {name:n||'home', param:p?decodeURIComponent(p):null}; }
@@ -1274,7 +1318,7 @@ function render(){
   renderTop();
   renderTabs();
   const el = document.getElementById('view');
-  const map = {home:viewHome, search:viewSearch, result:viewResult, recommend:viewRecommend, flights:viewFlights, stays:viewStays, food:viewFood, sights:viewSights, course:viewCourse, trip:viewTrip, itinerary:viewItinerary, budget:viewBudget, ledger:viewLedger, map:viewMap, prep:viewPrep, saved:viewSaved, my:viewMy, settings:viewSettings, poi:viewPoi, data:viewData, wizard:viewWizard, planner:viewPlanner, value:viewValue, ai:viewAi, guide:viewGuide};
+  const map = {home:viewHome, search:viewSearch, result:viewResult, recommend:viewRecommend, flights:viewFlights, stays:viewStays, food:viewFood, sights:viewSights, course:viewCourse, trip:viewTrip, itinerary:viewItinerary, budget:viewBudget, ledger:viewLedger, map:viewMap, prep:viewPrep, saved:viewSaved, my:viewMy, settings:viewSettings, poi:viewPoi, data:viewData, wizard:viewWizard, planner:viewPlanner, value:viewValue, ai:viewAi, guide:viewGuide, 'multi-ai':viewMultiAi, server:viewServer};
   try{ el.innerHTML = (map[v]||viewHome)(); }catch(e){ el.innerHTML = `<div class="empty">화면을 불러오지 못했어요.<br><span class="tiny">${esc(e.message)}</span></div>`; }
   bindView();
   renderBanner();
@@ -1417,6 +1461,7 @@ function viewHome(){
       <p class="tiny muted" style="margin-bottom:10px">피클이 실제 검색·블로그 교차분석을 합니다. 아래 버튼은 이 페이지의 조건을 담아 요청을 엽니다.</p>
       <a class="btn block" href="prompt:MY TRAVEL AI에서 ${esc(t.dest)} ${t.start}~${t.end}, 성인 ${t.adults}명 조건으로 항공권 최저가와 숙소 후보를 실제로 검색하고, 블로그 후기를 교차 분석해서 최적 코스를 다시 짜줘">${svgPlane(16)} 정밀 검색 요청</a>
       <button class="btn ghost block" style="margin-top:8px" data-go="saved">가격 변동 기록 보기</button>
+      <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost sm" style="flex:1" data-go="multi-ai">🤝 멀티 AI</button><button class="btn ghost sm" style="flex:1" data-go="server">🖥️ PC 서버</button></div>
     </div>
    </div>
   </div>${homeModals()}`;
@@ -3712,6 +3757,8 @@ function viewMy(){
   <div class="sec list">
     <div class="mini" data-go="trip"><div class="th">🧳</div><div class="tt"><b>내 여행 관리</b><span>추가 · 수정 · 일부/전체 삭제</span></div>${svgArrow()}</div>
     <div class="mini" data-go="settings"><div class="th">⚙️</div><div class="tt"><b>설정 · 시스템 관리</b><span>버전·업데이트·외부 연결·백업·진단</span></div>${svgArrow()}</div>
+    <div class="mini" data-go="multi-ai"><div class="th">🤝</div><div class="tt"><b>멀티 AI 협업</b><span>피클·ChatGPT·Grok·로컬 AI 비교 · 프롬프트 자동 생성</span></div>${svgArrow()}</div>
+    <div class="mini" data-go="server"><div class="th">🖥️</div><div class="tt"><b>개인 PC 서버 · 동기화</b><span>${srvIsOn()?'연결됨 · '+srvAgo((srvTestInfo()||{}).at):'미연결 · 24시간 검색·가격 추적'}</span></div>${svgArrow()}</div>
     <div class="mini" data-action="startDemo"><div class="th">🧪</div><div class="tt"><b>데모(샘플) 둘러보기</b><span>제주 23곳·샘플 요금을 따로 열기</span></div>${svgArrow()}</div>
     <div class="mini" data-go="data"><div class="th">💾</div><div class="tt"><b>데이터 백업 · 복원</b><span>JSON 내보내기 / 불러오기</span></div>${svgArrow()}</div>
     <div class="mini" data-go="prep"><div class="th">🎒</div><div class="tt"><b>준비물 · 긴급 연락처</b><span>체크리스트 · 메모</span></div>${svgArrow()}</div>
@@ -3722,9 +3769,14 @@ function viewMy(){
     <div class="mini" data-go="guide"><div class="th">🔐</div><div class="tt"><b>가입 · API 안내</b><span>공식 링크 · 무료 범위 · 발급 절차</span></div>${svgArrow()}</div>
     <div class="mini" data-go="saved"><div class="th">⭐</div><div class="tt"><b>저장 · 가격 기록</b><span>즐겨찾기 · 최근 검색</span></div>${svgArrow()}</div>
   </div>
+  <div class="sec">
+    <div class="sec-h"><h2>AI 5개 엔진 · 실행 우선순위</h2><span class="more" data-go="ai">상세 관리</span></div>
+    ${engineTableHtml(true)}
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-go="multi-ai">멀티 AI 협업 열기</button><button class="btn ghost sm" data-go="ai">AI 엔진 · 비용 관리</button></div>
+  </div>
   <div class="sec card pad">
     <div class="sec-h"><h2 style="font-size:15px">연결 상태 요약</h2><span class="more" data-go="settings">자세히</span></div>
-    ${MODULES.slice(0,5).map(m=>`<div class="mod"><span class="ic">${m.icon}</span><div class="tt"><b>${m.name}</b><span>${m.desc}</span></div><span class="pill ${m.state==='무료 연동'?'green':m.state==='링크 연동'?'blue':'gray'}">${m.state}</span></div>`).join('')}
+    ${modulesNow().slice(0,5).map(m=>`<div class="mod"><span class="ic">${m.icon}</span><div class="tt"><b>${m.name}</b><span>${m.desc}</span></div><span class="pill ${m.state==='무료 연동'?'green':m.state==='링크 연동'?'blue':'gray'}">${m.state}</span></div>`).join('')}
   </div>
   <div class="sec tiny muted" style="text-align:center">MY TRAVEL AI ${APP_VERSION} · 스키마 v${SCHEMA_VERSION} · 데이터 확인 기준 ${CHECKED}</div>`;
 }
@@ -3738,8 +3790,18 @@ const MODULES=[
   {icon:'🔔',name:'가격 감시·푸시 알림',desc:'서버 스케줄러·푸시 필요',state:'미연동'},
   {icon:'🔄',name:'기기 간 동기화',desc:'로그인·서버 저장소 필요',state:'미연동'},
   {icon:'💾',name:'백업·복원',desc:'기기 내 JSON 파일',state:'로컬'},
-  {icon:'🖥️',name:'개인 PC 서버',desc:'FastAPI·Playwright·SQLite·Ollama (설치 안내)',state:'미연동'}
+  {icon:'🖥️',name:'개인 PC 서버',desc:'FastAPI·SQLite·Ollama · 설치 패키지 포함(V3.3)',state:'설치 파일'},
+  {icon:'🤝',name:'멀티 AI 협업',desc:'피클·ChatGPT·Grok·로컬 AI 비교 · 프롬프트 자동 생성',state:'무료 연동'}
 ];
+function modulesNow(){
+  return MODULES.map(m=>{
+    if(m.name==='개인 PC 서버') return {...m, state: srvIsOn()?'연결됨':'미연결'};
+    if(m.name==='기기 간 동기화') return {...m, desc:'아이폰↔PC · 서버 연결 시 사용', state: srvIsOn()?'연결됨':'미연결'};
+    if(m.name==='가격 감시·푸시 알림') return {...m, desc:'PC 서버가 24시간 검색 · 앱에서 확인', state: srvIsOn()?'연결됨':'미연동'};
+    if(m.name==='항공권 실시간 수집') return {...m, desc:'PC 서버 검색 엔진 · 판매처 허용 범위', state: srvIsOn()?'연결됨':'미연동'};
+    return m;
+  });
+}
 function viewSettings(){
   const s=LS.get('mta:settings',{region:'성산',theme:'system'}); const w=weights(); const vc=valueCfg();
   return `<div class="hello"><h1>설정</h1><p>화면·지역·AI 점수 가중치·모듈 연결 상태</p></div>
@@ -3754,7 +3816,7 @@ function viewSettings(){
     <button class="btn sm block" style="margin-top:6px" data-action="saveWeights">가중치 저장</button>
     <div class="tiny muted" style="margin-top:6px">AI 점수는 자체 산식입니다. 외부 평점·리뷰 수와 구분해서 표시합니다.</div>
   </div>
-  <div class="sec"><div class="sec-h"><h2>모듈 연결 상태</h2><span class="tiny muted">정직한 구분</span></div><div class="card" style="padding:2px 14px">${MODULES.map(m=>`<div class="mod"><span class="ic">${m.icon}</span><div class="tt"><b>${m.name}</b><span>${m.desc}</span></div><span class="pill ${m.state==='무료 연동'?'green':m.state==='링크 연동'?'blue':m.state==='피클 연동'?'amber':'gray'}">${m.state}</span></div>`).join('')}</div>
+  <div class="sec"><div class="sec-h"><h2>모듈 연결 상태</h2><span class="tiny muted">정직한 구분</span></div><div class="card" style="padding:2px 14px">${modulesNow().map(m=>`<div class="mod"><span class="ic">${m.icon}</span><div class="tt"><b>${m.name}</b><span>${m.desc}</span></div><span class="pill ${m.state==='무료 연동'?'green':m.state==='링크 연동'?'blue':m.state==='피클 연동'?'amber':m.state==='연결됨'?'green':m.state==='설치 파일'?'blue':'gray'}">${m.state}</span></div>`).join('')}</div>
   <div class="notice" style="margin-top:10px"><span>🖥️</span><div><b>개인 PC 서버가 필요한 항목:</b> 실시간 가격 수집, 가격 변동 감시·알림, 기기 간 동기화. Windows 32GB PC에 Python·Playwright·FastAPI·SQLite·Ollama를 설치하면 연결할 수 있습니다. 이 버전에는 서버 설치 파일이 포함되어 있지 않습니다.</div></div>
   <div class="grid g2" style="margin-top:10px"><button class="btn ghost" data-go="data">백업 · 복원</button><button class="btn ghost" data-go="prep">준비물</button></div></div>
   <div class="sec tiny muted" style="text-align:center">MY TRAVEL AI V1.1 · 단일 HTML PWA · 데이터는 이 기기에만 저장됩니다.</div>`;
@@ -3976,7 +4038,27 @@ async function testAllServices(silent){
 
 /* ---------- 3. 버전 · 업데이트 ---------- */
 const VERSION_HISTORY=[
-  { v:APP_VERSION, date:'2026-12-08', cur:true, title:'V3.0 정식 — 8단계 전체 통합 테스트 · 최종 완성',
+  { v:'V3.3', date:'2026-12-08', cur:true, title:'V3.3 — 멀티 AI 협업 + 24시간 개인 PC 서버 통합',
+    added:['멀티 AI 협업 허브(#/multi-ai) — 피클·ChatGPT·Grok·로컬 AI(Ollama)·OpenAI의 역할을 나누고, 같은 여행 조건으로 AI별 맞춤 프롬프트를 만들어 복사·공식 페이지 열기·답변 붙여넣기까지 한 화면에서 처리',
+           '붙여넣은 답변을 실제로 분석해 공통 합의(2개 이상 AI)·불일치(수치 차이)·단일 출처·공통 장소·최종 추천안을 정리 — 여러 AI가 같은 말을 했다고 사실로 처리하지 않음',
+           '운영 모드 6가지(무료 전용·자동 절약·정밀 검색·전문가 분석·직접 선택·로컬 AI)와 AI 호출 우선순위 변경, 자동 전환·무료 복귀 기록',
+           '5개 AI 엔진 실행 우선순위(1 자체 엔진 → 2 피클 → 3 ChatGPT 구독 → 4 Grok 구독 → 5 OpenAI 유료) — MY 탭과 AI 엔진·비용 관리 화면 모두에 엔진별 우선순위·ON/OFF·연결 상태(자동/반자동)·비용 구분·마지막 실행 결과·확인 가능한 사용량·개별 실행 버튼을 표시하고 순서 변경 지원. OpenAI는 기본 OFF이며 무료·구독 실패 시에도 자동 호출하지 않음',
+           '엔진 답변을 내 여행 일정에 반영 — Day1~DayN 형식을 실제 일정으로 추가하고 AI 출처(aiSource)를 기록, 중복 일정은 건너뜀',
+           '개인 PC 서버 연동(#/server) — 주소·접속 토큰 입력, 연결 테스트, PC 사양(CPU/RAM/저장공간/GPU/DB) 실측 표시, 서버 재시작·종료·지금 백업',
+           '아이폰↔PC 동기화 — 여행·일정·가계부·즐겨찾기·설정을 항목별 최신값으로 보내기/가져오기, 삭제 반영, 비밀 키(API 키·서버 토큰)는 제외',
+           '24시간 특가 검색·가격 추적 작업 등록·조회 — 단계별 진행률, 접근 제한/실패 사유와 직접 검색 링크, 일시정지·재개·취소·재시도, 특가 알림 확인',
+           '로컬 AI(Ollama) 연결 상태·설치 모델·PC 사양에 맞는 추천 모델(메모리 추정) 안내, 서버 프록시를 통한 OpenAI 호출(서버 측 월 예산 차단)'],
+    improved:['서버 미연결 상태에서도 기존 V3.0 기능이 100% 동작 — 서버가 필요한 항목만 "미연결"로 정직 표시',
+              '동기화 충돌을 항목별로 감지해 "서버 값이 더 최신"이면 덮어쓰지 않고 가져오기를 권장',
+              'ChatGPT·Grok은 일반 구독이 외부 앱 API 권한을 주지 않는다는 점을 화면에 명시 — 공식 API가 아닌 자동 호출을 "연결됨"으로 표시하지 않음'],
+    fixed:['백업·스냅샷에 서버 토큰이 섞이지 않도록 수집 키에서 비밀값 제외',
+           '동기화 삭제가 다른 기기에서 되살아나는 문제 — 삭제 표시(tombstone)를 함께 전송'],
+    data:'추가 키: mta:multi:cfg · mta:multi:<tripId> · mta:srv · mta:_ts · mta:_del — 기존 mta:* 키와 여행·일정·가계부 데이터는 그대로',
+    known:['ChatGPT·Grok 자동 호출은 공식 API가 없어 지원하지 않습니다(반자동: 프롬프트 복사 → 공식 페이지 → 답변 붙여넣기)',
+           'PC 서버의 판매처 가격은 사이트가 허용한 범위에서만 읽으며, 첫 화면 가격이라 입력한 날짜·인원 조건이 적용되지 않을 수 있습니다',
+           '항공권 실시간 최저가 무료 공개 API는 없습니다 — 판매처 허용/제휴가 필요합니다',
+           'Ollama는 인터넷 검색을 하지 못합니다(검색은 서버 검색 엔진이 별도 처리)']},
+  { v:'V3.0', date:'2026-12-08', cur:false, title:'V3.0 정식 — 8단계 전체 통합 테스트 · 최종 완성',
     added:['전체 통합 E2E 테스트 시나리오를 앱과 함께 기록 — 초기 마법사 3단계 → 실사용 빈 화면 → 새 여행 만들기 → AI 3코스 생성 → 내 일정 적용 → OSRM 동선 최적화 → 가계부 기록 → 백업 내보내기(API 키 제외) → 전체 초기화 → 백업 복원까지 한 줄로 이어서 검증',
            '데모 둘러보기와 실사용 데이터가 섞이지 않는지, 375·390·1280 라이트/다크 전 화면에서 가로 넘침·콘솔 오류가 없는지, 새 버전 확인·적용이 실제로 동작하는지 정식 버전 기준으로 재검수'],
     improved:['버전 표기를 정식 V3.0으로 승격 — 앱 버전·version.json·서비스워커 캐시(mta-v9)를 한 벌로 올려 새 버전 확인이 V3.0을 최신으로 인식',
@@ -4151,7 +4233,9 @@ function collectKeys(forBackup){
   LS.keys('mta:').forEach(k=>{
     if(k==='mta:snapshot:last') return;
     if(k===AI_KEY) return;                 /* API 키는 백업·스냅샷에 넣지 않는다 */
-    if(forBackup && (k.startsWith('mta:svc:')||k==='mta:update')) return;
+    if(k===SRV_TOKEN) return;              /* 서버 접속 토큰도 넣지 않는다 */
+    if(k===LS_META || k===LS_DEL) return;
+    if(forBackup && (k.startsWith('mta:svc:')||k.startsWith('mta:srv:')||k==='mta:update')) return;
     o[k]=LS.get(k);
   });
   return o;
@@ -4313,6 +4397,17 @@ function viewSettings(){
   </div>
 
   <div class="setgrid">
+  ${setsec('멀티 AI 협업 · 개인 PC 서버','🤝',`
+    <div class="kv"><span>운영 모드</span><b>${maModeLabel(maCfg().mode)}</b></div>
+    <div class="kv"><span>AI 답변</span><b>${AI_ROSTER.filter(a=>maStatus(a.id).t==='답변 있음').length} / ${AI_ROSTER.length}</b></div>
+    <div class="kv"><span>PC 서버</span><b>${srvIsOn()?'연결됨 · '+esc((srvTestInfo()||{}).version||''):'미연결'}</b></div>
+    <div class="kv"><span>마지막 동기화</span><b>${(srvCfg().lastSync||{}).at?fmtAt(srvCfg().lastSync.at):'없음'}</b></div>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm" data-go="multi-ai">멀티 AI 열기</button>
+      <button class="btn ghost sm" data-go="server">PC 서버 열기</button>
+    </div>
+    <div class="tiny muted" style="margin-top:6px">ChatGPT·Grok 구독은 공식 API 권한을 주지 않으므로 반자동(프롬프트 복사)으로 씁니다. 서버가 없어도 앱의 기존 기능은 그대로 동작합니다.</div>`, false)}
+
   ${setsec('초기 설정 · 여행 시작','🧭',`
     <p class="tiny muted">마법사로 목적지·기간·인원·예산을 단계별로 설정합니다. 진행률은 마법사에서 표시됩니다.</p>
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-action="openWizard">초기 설정 다시 실행</button><button class="btn ghost sm" data-action="newTrip">새 여행 만들기</button><button class="btn ghost sm" data-action="startDemo">데모 둘러보기</button>${demoMode()?`<button class="btn ghost sm" data-action="leaveDemo">실사용으로 나가기</button>`:''}</div>
@@ -4772,6 +4867,11 @@ function viewAi(){
     </div>
   </div>
 
+  <div class="sec">
+    <div class="sec-h"><h2>5개 엔진 실행 우선순위 · 개별 실행</h2><span class="tiny muted">ON/OFF · 연결 상태 · 비용 · 사용량</span></div>
+    ${engineTableHtml(false)}
+  </div>
+
   <div class="setgrid">
   ${setsec('실행 우선순위 (무료 먼저)','①',`
     <div class="mod"><span class="ic">🧮</span><div class="tt"><b>1순위 · 자체 엔진</b><span>규칙·확인 장소 DB·예산 3안·OSRM 경로 — 기기에서 계산, 비용 0원</span></div><span class="pill green">항상 사용</span></div>
@@ -5118,6 +5218,1295 @@ function bindViewExtra(v){
   if(start&&end){ const upd=()=>{ const n=D.diff(start.value,end.value); const nEl=document.getElementById('nightsHint'); if(nEl) nEl.innerHTML='여행 기간 <b>'+n+'박 '+(n+1)+'일</b> · 자동 계산'; }; start.onchange=upd; end.onchange=upd; }
 }
 let sightF='전체';
+
+/* =====================================================================
+   V3.3 — 파트 B: 멀티 AI 협업 허브 + 개인 PC 서버 연동
+   - 기존 V3.0 함수·데이터 키(mta:*)는 그대로 두고 새 키만 추가한다.
+   - 서버가 없어도 이 파일의 모든 화면이 열리고, 연결이 필요한 곳만
+     "서버 미연결"로 정직하게 표시한다.
+   ===================================================================== */
+
+/* ---------------- 공통: 서버 접속 ---------------- */
+const SRV_CFG = 'mta:srv';
+const SRV_TOKEN = 'mta:srv:token';
+const SRV_KEYS = ['mta:srv:health','mta:srv:spec','mta:srv:jobs','mta:srv:alerts','mta:srv:errors','mta:srv:backups','mta:srv:ai','mta:srv:conflicts'];
+const SRV_SCOPE_SKIP = /^mta:(srv:|_ts$|_del$|ai:key$|svc:|snapshot:|update$|cacheMB$|lastError$|env:net$|onboarded$)/;
+
+function srvCfg(){
+  const c = LS.get(SRV_CFG, {}) || {};
+  return {url: (c.url||'http://127.0.0.1:8787'), lastTest: c.lastTest||null, lastSync: c.lastSync||null,
+    lastPullAt: c.lastPullAt||0, deviceId: c.deviceId||null, tokenSet: !!srvToken()};
+}
+function srvSave(patch){ LS.set(SRV_CFG, {...srvCfg(), ...(patch||{})}); }
+function srvToken(){ try{ return localStorage.getItem(SRV_TOKEN)||''; }catch(e){ return ''; } }
+function srvTokenSet(t){ try{ if(t) localStorage.setItem(SRV_TOKEN, String(t)); else localStorage.removeItem(SRV_TOKEN); }catch(e){} }
+function srvDeviceId(){
+  const c=srvCfg();
+  if(c.deviceId) return c.deviceId;
+  const id='dev_'+Math.random().toString(36).slice(2,10);
+  srvSave({deviceId:id}); return id;
+}
+function srvBase(){ return String(srvCfg().url||'').trim().replace(/\/+$/,''); }
+async function srvCall(path, opt){
+  opt = opt||{};
+  const base = srvBase();
+  if(!base) throw Object.assign(new Error('서버 주소가 비어 있습니다'), {kind:'config'});
+  if(!/^https?:\/\//i.test(base)) throw Object.assign(new Error('http:// 또는 https://로 시작하는 주소를 넣어 주세요'), {kind:'config'});
+  const ctl=new AbortController();
+  const timer=setTimeout(()=>ctl.abort(), opt.timeout||15000);
+  const headers={'Accept':'application/json'};
+  if(opt.body!==undefined) headers['Content-Type']='application/json';
+  const tok=srvToken(); if(tok) headers['X-MTA-Token']=tok;
+  let res;
+  try{
+    res = await fetch(base+path, {method:opt.method||'GET', headers, signal:ctl.signal, cache:'no-store',
+      body: opt.body!==undefined ? JSON.stringify(opt.body) : undefined});
+  }catch(e){
+    clearTimeout(timer);
+    const aborted = e && e.name==='AbortError';
+    throw Object.assign(new Error(aborted?'timeout':'network'), {kind: aborted?'timeout':'network', raw:e});
+  }
+  clearTimeout(timer);
+  let j=null; try{ j=await res.json(); }catch(e){}
+  if(!res.ok){
+    const d = j && (j.detail!==undefined ? j.detail : j.message);
+    const msg = typeof d==='string' ? d : (d?JSON.stringify(d):'HTTP '+res.status);
+    throw Object.assign(new Error(msg), {kind:'http', status:res.status, body:j});
+  }
+  return j;
+}
+function srvErrText(e){
+  const k=e && e.kind;
+  if(k==='timeout') return '응답 시간 초과 — 서버가 꺼져 있거나 주소가 다릅니다(status.bat으로 확인).';
+  if(k==='network') return '서버에 닿지 못했습니다 — ① PC에서 start.bat 실행 ② 주소 확인 ③ HTTPS 앱에서 http:// 주소는 브라우저가 막을 수 있음(Tailscale https 주소 사용) ④ CORS 설정 확인.';
+  if(k==='config') return e.message;
+  if(e && e.status===401) return '접속 토큰이 맞지 않습니다 — PC의 .env(MTA_TOKEN)와 앱의 토큰을 같게 하세요.';
+  if(e && e.status===402) return '서버 예산 한도로 차단: '+(e.message||'');
+  if(e && e.status===404) return '요청한 항목을 서버에서 찾지 못했습니다: '+(e.message||'');
+  if(e && e.status>=500) return '서버 내부 오류('+e.status+') — logs/server.log 를 확인하세요. '+(e.message||'');
+  return (e && e.message) || '알 수 없는 오류';
+}
+function srvHealth(){ const h=LS.get('mta:srv:health',null); return (h&&h.data)?h:null; }
+function srvTestInfo(){ return srvCfg().lastTest; }
+function srvIsOn(){ const t=srvTestInfo(); return !!(t && t.ok); }
+function srvAgo(ts){ if(!ts) return '없음'; const s=Math.max(0,Math.round((Date.now()-ts)/1000)); if(s<60) return s+'초 전'; if(s<3600) return Math.round(s/60)+'분 전'; if(s<86400) return Math.round(s/3600)+'시간 전'; return Math.round(s/86400)+'일 전'; }
+function srvStatusPill(){
+  const t=srvTestInfo();
+  if(!t) return {t:'확인 전', c:'gray'};
+  if(t.ok) return {t:'연결됨 · '+esc(t.version||'V3.3'), c:'green'};
+  return {t:'미연결', c:'amber'};
+}
+
+/* ---------------- 공통: 동기화 ---------------- */
+function syncStampMap(){ return LS.get('mta:_ts', {}) || {}; }
+function syncDelMap(){ return LS.get('mta:_del', {}) || {}; }
+function syncTs(key){ const m=syncStampMap(); return Number(m[key]||0); }
+function syncCollect(){
+  const ts=syncStampMap();
+  const items=[];
+  LS.keys('mta:').forEach(k=>{
+    if(SRV_SCOPE_SKIP.test(k)) return;
+    if(k==='mta:_ts'||k==='mta:_del') return;
+    if(k===AI_KEY) return;
+    const v=LS.get(k);
+    items.push({key:k, value:v, updatedAt: Number(ts[k]||0)});
+  });
+  const deleted=Object.entries(syncDelMap()).filter(([k])=>!SRV_SCOPE_SKIP.test(k)).map(([k,t])=>({key:k, updatedAt:Number(t||0)}));
+  return {items, deleted};
+}
+function syncApply(items, deleted){
+  let applied=0, skipped=0, removed=0;
+  (items||[]).forEach(it=>{
+    if(!it || !it.key) return;
+    if(it.key===AI_KEY || SRV_SCOPE_SKIP.test(it.key)) return;
+    const local=syncTs(it.key);
+    if(Number(it.updatedAt||0) > local){
+      LS.setAt(it.key, Uncle(it.value), Number(it.updatedAt||Date.now()));
+      applied++;
+    } else skipped++;
+  });
+  (deleted||[]).forEach(d=>{
+    if(!d || !d.key) return;
+    if(Number(d.updatedAt||0) >= syncTs(d.key)){ LS.delAt(d.key, Number(d.updatedAt||Date.now())); removed++; }
+  });
+  return {applied, skipped, removed};
+}
+function Uncle(v){ return v; } /* 값 그대로 — 구조를 바꾸지 않는다는 표시 */
+
+/* ---------------- 멀티 AI: 상태 ---------------- */
+const AI_ROSTER = [
+  {id:'self',    name:'자체 엔진',    icon:'🧮', badge:'무료',   cls:'free',  mode:'self',
+   role:'규칙·확인 장소 DB·예산 3안·동선 계산 — 인터넷 검색 없이 앱이 직접 계산'},
+  {id:'pickle',  name:'피클 AI',      icon:'💬', badge:'무료',   cls:'free',  mode:'free',
+   role:'기본 검색 · 여행 조건 분석 · 한국 정보(날씨·환율·지도) 확인 · 기본 계획 초안'},
+  {id:'chatgpt', name:'ChatGPT',      icon:'🟢', badge:'내 구독', cls:'blue',  mode:'sub',
+   role:'일정·예산 구조화 · 가성비 비교 · 여러 조건 종합 분석'},
+  {id:'grok',    name:'Grok',         icon:'⚡', badge:'내 구독', cls:'blue',  mode:'sub',
+   role:'최신 트렌드·현지 후기 교차검증 · 빠진 정보 지적'},
+  {id:'local',   name:'로컬 AI (Ollama)', icon:'🧠', badge:'무료', cls:'free', mode:'local',
+   role:'수집 결과 분류 · 후기 요약 · 반복 저비용 분석'},
+  {id:'openai',  name:'OpenAI API',   icon:'🤖', badge:'유료(선택)', cls:'amber', mode:'paid',
+   role:'정밀 구조화 분석 · 긴 문서 비교 (동의 + 키 + 예산 필요)'}
+];
+const MA_MODES = [
+  ['free','무료 전용'], ['save','자동 절약'], ['precise','정밀 검색'],
+  ['expert','전문가 분석'], ['manual','직접 선택'], ['local','로컬 AI']
+];
+const MA_DEFAULT_CFG = {mode:'save', order:['self','pickle','chatgpt','grok','openai'],
+  enabled:{self:true,pickle:true,chatgpt:true,grok:true,local:true,openai:false}, roles:{}};
+function maCfg(){
+  const c = LS.get('mta:multi:cfg', {}) || {};
+  return maNormalizeCfg(c);
+}
+function maSaveCfg(patch){ LS.set('mta:multi:cfg', {...maCfg(), ...(patch||{})}); }
+function maModeLabel(m){ const x=MA_MODES.find(v=>v[0]===(m||maCfg().mode)); return x?x[1]:'자동 절약'; }
+function maKey(){ const t=activeTrip(); return 'mta:multi:'+(t?t.id:'none'); }
+function maCondFromTrip(){
+  const t=activeTrip(); if(!t) return {dest:'',from:'김포',start:D.today(),end:D.add(D.today(),2),adults:2,children:0,rooms:1,budget:0,styles:[]};
+  return {dest:t.dest||'', from:t.departFrom||'김포', start:t.start, end:t.end, adults:t.adults||2,
+    children:t.children||0, rooms:t.rooms||1, budget:t.budget||0, styles:(t.styles||[]).slice()};
+}
+function maState(){
+  const t=activeTrip(); const id=t?t.id:'none';
+  const d=LS.get(maKey(), null);
+  const s = d && typeof d==='object' ? d : {};
+  const cond = s.cond || maCondFromTrip();
+  return {tripId:id, cond, condHash: s.condHash || maHash(cond), answers: s.answers||{}, analysis: s.analysis||null,
+    engines: s.engines||{}, aiLog: s.aiLog||[], reqAt: s.reqAt||{}, createdAt: s.createdAt||Date.now(), updatedAt: s.updatedAt||0};
+}
+function maSave(patch){
+  const cur=maState();
+  const next={...cur, ...(patch||{}), updatedAt:Date.now()};
+  LS.set(maKey(), next);
+  return next;
+}
+function maHash(o){ return JSON.stringify(o||{}).split('').reduce((h,c)=>((h<<5)-h+c.charCodeAt(0))|0, 0).toString(36); }
+function maRole(id){ const r=maCfg().roles||{}; return r[id] || (AI_ROSTER.find(a=>a.id===id)||{}).role || ''; }
+function maAnswer(id){ const s=maState(); return s.answers[id]||null; }
+function maStatus(id){
+  const a=maAnswer(id);
+  if(a && String(a.text||'').trim().length>=20) return {t:'답변 있음', c:'green'};
+  const s=maState(); if(s.reqAt&&s.reqAt[id]) return {t:'요청함', c:'blue'};
+  return {t:'미요청', c:'gray'};
+}
+function maLogAdd(from,to,reason){
+  const s=maState(); const log=[{at:Date.now(),from,to,reason}].concat(s.aiLog||[]).slice(0,20);
+  maSave({aiLog:log});
+}
+function maRemaining(){
+  const s=maState(); const out=[];
+  AI_ROSTER.forEach(a=>{
+    if(!maCfg().enabled[a.id]) return;
+    const st=maStatus(a.id);
+    if(st.t==='미요청') out.push(a.name+' 프롬프트 복사 후 답변 받기');
+    else if(st.t==='요청함') out.push(a.name+' 답변 붙여넣기');
+  });
+  if(s.analysis && s.condHash!==maHash(s.cond)) out.push('여행 조건이 바뀌었습니다 — 바뀐 항목만 다시 확인');
+  if(!s.analysis) out.push('답변 2개 이상 모이면 [결과 정리] 실행');
+  return out;
+}
+
+/* ---------------- 멀티 AI: 프롬프트 ---------------- */
+function maCondLines(c){
+  const nights=Math.max(0,D.diff(c.start,c.end));
+  return [
+    '- 여행지: '+(c.dest||'미정'),
+    '- 출발지: '+(c.from||'미정'),
+    '- 날짜: '+c.start+' ~ '+c.end+' ('+nights+'박 '+(nights+1)+'일)',
+    '- 인원: 성인 '+(c.adults||1)+'명'+(c.children?(' · 어린이 '+c.children+'명'):'')+' · 객실 '+(c.rooms||1)+'실',
+    '- 예산: '+(Number(c.budget)?won(c.budget):'AI 추천(미정)'),
+    '- 스타일: '+((c.styles&&c.styles.length)?c.styles.join(', '):'지정 없음')
+  ].join('\n');
+}
+function maPrompt(id){
+  const c=maState().cond;
+  const head = '[MY TRAVEL AI 공통 작업]\n'+maCondLines(c)+'\n기준일: '+D.today()+' (대한민국 원화)\n';
+  const rules = '\n[지켜줄 것]\n'
+    + '1) 확인하지 않은 가격·평점·영업시간·재고를 만들지 말고 "미확인"으로 표시해줘.\n'
+    + '2) 가격은 "123,000원"처럼 숫자+원으로, 가능하면 판매처와 확인 시점을 함께 적어줘.\n'
+    + '3) 예약·결제는 하지 말고 후보와 링크만 알려줘.\n'
+    + '4) 개인정보(이름·전화번호)는 쓰지 마.\n';
+  const tail = '\n[출력 형식]\n'
+    + 'A. 최종 추천안 (한 문단)\n'
+    + 'B. 항공: 후보 2개 — 가격(원)/출처/확인시점\n'
+    + 'C. 숙소: 후보 2개 — 1박 가격(원)/위치/출처\n'
+    + 'D. 일정: Day1~DayN, 하루 4줄 이내\n'
+    + 'E. 예산: 항공/숙소/식비/교통/관광 합계(원)\n'
+    + 'F. 불확실한 정보와 추가 확인이 필요한 것\n';
+  const roles = {
+    pickle: '너는 한국 여행 정보에 강한 무료 AI다. 실제 검색으로 날씨·환율·지도·교통과 한국 사이트 정보를 확인하고, 확인된 것과 추정을 구분해 기본 계획을 만들어라.',
+    chatgpt: '너는 여행 일정·예산 설계 전문가다. 위 조건에서 일정 충돌을 찾아 구조화하고, 가성비를 비교해 예산을 항목별로 배분하라. 이동 시간을 과소평가하지 마라.',
+    grok: '너는 최신 정보와 현지 후기를 교차검증하는 역할이다. 최근 후기·트렌드·주의사항을 확인하고, 다른 AI가 놓치기 쉬운 점(휴무·공사·계절·예약 난이도)을 지적하라. 확인된 출처와 시점을 적어라.',
+    local: '너는 수집된 자료를 정리하는 역할이다. 검색은 하지 말고, 주어진 정보의 중복·모순을 정리하고 읽기 쉬운 목록으로 만들어라. 모르는 값은 "미확인"이라고 써라.',
+    openai: '너는 정밀 분석가다. 조건을 항목별로 쪼개 비교표를 만들고, 예산·동선·가성비의 트레이드오프를 근거와 함께 설명하라. 불확실한 값은 추정임을 명시하라.'
+  };
+  return head + '\n[역할] '+(roles[id]||maRole(id))+'\n' + rules + tail;
+}
+function maPicklePrompt(){ return maPrompt('pickle'); }
+async function maCopy(text, label){
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); }
+    else{
+      const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    toast((label||'프롬프트')+'를 복사했어요 — 해당 AI 페이지에 붙여넣으세요');
+  }catch(e){
+    openSheet(`<h3>${esc(label||'프롬프트')}</h3><p class="tiny muted">자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 직접 복사하세요.</p>
+      <textarea class="input" rows="12" readonly>${esc(text)}</textarea>
+      <div class="sheet-actions"><button class="btn ghost block" data-action="close">닫기</button></div>`);
+  }
+}
+
+/* ---------------- 멀티 AI: 답변 붙여넣기 · 파일 ---------------- */
+function maOpenPaste(id){
+  const a=AI_ROSTER.find(x=>x.id===id); if(!a) return;
+  const cur=maAnswer(id);
+  openSheet(`<h3>${esc(a.name)} 답변 붙여넣기</h3>
+    <p class="tiny muted">해당 AI의 답변을 그대로 붙여넣으세요. 앱은 이 글에서 수치·장소·일정만 뽑아 비교합니다.</p>
+    <textarea class="input" id="ma-paste" rows="10" placeholder="예: B. 항공: 김포→부산 왕복 98,000원 (네이버 항공권, 12/8 확인)">${esc(cur&&cur.text?cur.text:'')}</textarea>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm" data-action="maSavePaste" data-id="${id}">저장</button>
+      <button class="btn ghost sm" data-action="maPasteFile" data-id="${id}">파일에서 불러오기</button>
+      ${cur?`<button class="btn ghost sm danger" data-action="maDelAnswer" data-id="${id}">삭제</button>`:''}
+    </div>
+    <input type="file" id="ma-file" accept=".txt,.md,.json,text/plain" hidden data-id="${id}">
+    <div class="tiny muted" style="margin-top:10px">저장 시각·AI 이름은 함께 보관됩니다. 답변은 이 기기에만 저장되고 서버 동기화에는 사용자 데이터로 포함됩니다.</div>
+    <div class="sheet-actions"><button class="btn ghost block" data-action="close">닫기</button></div>`);
+  const f=document.getElementById('ma-file');
+  if(f) f.onchange=()=>{ const fl=f.files&&f.files[0]; if(!fl) return; const r=new FileReader(); r.onload=()=>{ const ta=document.getElementById('ma-paste'); if(ta) ta.value=String(r.result||'').slice(0,40000); toast('파일 내용을 불러왔어요 — 저장을 눌러 주세요'); }; r.readAsText(fl); };
+}
+
+/* ---------------- 멀티 AI: 결과 정리 (규칙 기반, 실제 텍스트 분석) ---------------- */
+const MA_CATS=[['flight','항공권'],['stay','숙소'],['food','식비'],['transport','교통'],['activity','관광·액티비티'],['total','총예산']];
+const MA_STOP=/^(여행|일정|추천|가격|확인|미확인|예산|항공|숙소|호텔|당일|오전|오후|저녁|점심|아침|이동|숙박|총액|합계|최저|최고)$/;
+const MA_CAT_RE = [
+  ['flight', /항공|비행기|왕복|편도|flight|air/gi],
+  ['stay', /숙소|호텔|숙박|1박|펜션|리조트|게하|stay/gi],
+  ['food', /식비|식사|맛집|한\s*끼|meal|food/gi],
+  ['transport', /교통|렌터카|버스|택시|지하철|기차|주유/gi],
+  ['activity', /관광|입장|티켓|액티비티|체험/gi],
+  ['total', /총|합계|전체\s*예산|예산/gi]
+];
+function maCatOf(text, idx){
+  /* 같은 줄에서 금액 바로 앞에 나온 가장 가까운 항목 이름으로 분류한다.
+     ('항공 210,000원, 숙소 360,000원' 이 둘 다 항공으로 잡히던 문제를 막음) */
+  const lineStart=text.lastIndexOf('\n', idx-1)+1;
+  const lineEnd=text.indexOf('\n', idx);
+  const end=lineEnd<0?text.length:lineEnd;
+  const before=text.slice(Math.max(lineStart, idx-30), idx);
+  let best='other', bestPos=-1;
+  MA_CAT_RE.forEach(([cat,re])=>{
+    re.lastIndex=0; let m;
+    while((m=re.exec(before))){ if(m.index>bestPos){ best=cat; bestPos=m.index; } }
+  });
+  if(best!=='other') return best;
+  const after=text.slice(idx, Math.min(end, idx+20));
+  for(const [cat,re] of MA_CAT_RE){ re.lastIndex=0; if(re.test(after)) return cat; }
+  return 'other';
+}
+function maParseText(t){
+  const text=String(t||'');
+  const money=[];
+  const re=/([0-9][0-9,\.]{2,})\s*(원|KRW|₩)/g; let m;
+  while((m=re.exec(text))){
+    const v=Number(String(m[1]).replace(/[,\.]/g,''));
+    if(v>=1000 && v<=100000000) money.push({v, cat:maCatOf(text,m.index), at:m.index});
+  }
+  const usd=/\$\s?([0-9][0-9,\.]*)/g;
+  while((m=usd.exec(text))){
+    const v=Math.round(Number(String(m[1]).replace(/,/g,'')) * (rateOf('USD')||aiCfg().budget.usdKRW));
+    if(v>=1000 && v<=100000000) money.push({v, cat:maCatOf(text,m.index), at:m.index, usd:true});
+  }
+  const places=new Set();
+  const qre=/["'“”『』「」]([가-힣A-Za-z0-9][^"'“”『』「」\n]{1,24})["'“”『』「」]/g;
+  while((m=qre.exec(text))){ const p=m[1].trim(); if(p.length>=2 && !MA_STOP.test(p)) places.add(p); }
+  const sre=/([가-힣A-Za-z0-9]{2,14})(해변|해수욕장|시장|공원|박물관|미술관|사찰|전망대|항구|거리|골목|카페|식당|국수|횟집|온천|성|탑|섬|호수|계곡)/g;
+  while((m=sre.exec(text))){ const p=m[1]+m[2]; if(!MA_STOP.test(p)) places.add(p); }
+  const days=(text.match(/(?:day\s*\d+|\d+\s*일차)/gi)||[]).length;
+  const unverified=(text.match(/미확인/g)||[]).length;
+  return {money, places:[...places].slice(0,30), days, unverified};
+}
+function maAnalyze(){
+  const s=maState(); const ids=AI_ROSTER.map(a=>a.id).filter(id=>{
+    const a=s.answers[id]; return a && String(a.text||'').trim().length>=40;
+  });
+  if(ids.length<2){ toast('AI 답변을 2개 이상 붙여넣어 주세요 (지금 '+ids.length+'개)'); return; }
+  const per={}; ids.forEach(id=>per[id]=maParseText(s.answers[id].text));
+  const consensus=[], conflicts=[], singles=[];
+  MA_CATS.forEach(([cat,label])=>{
+    const vals={}; ids.forEach(id=>{ const arr=per[id].money.filter(x=>x.cat===cat).map(x=>x.v); if(arr.length) vals[id]=arr; });
+    const vids=Object.keys(vals); if(!vids.length) return;
+    const all=[]; vids.forEach(id=>vals[id].forEach(v=>all.push({id,v})));
+    all.sort((a,b)=>a.v-b.v);
+    const clusters=[];
+    all.forEach(x=>{
+      const c=clusters[clusters.length-1];
+      if(c && x.v<=c.max*1.10){ c.items.push(x); c.max=Math.max(c.max,x.v); c.ids.add(x.id); }
+      else clusters.push({items:[x],min:x.v,max:x.v,ids:new Set([x.id])});
+    });
+    const agree=clusters.filter(c=>c.ids.size>=2).sort((a,b)=>b.ids.size-a.ids.size)[0];
+    if(agree){
+      const vs=agree.items.map(x=>x.v);
+      consensus.push({cat,label,low:Math.min(...vs),high:Math.max(...vs),ais:[...agree.ids]});
+    }else if(vids.length>=2){
+      conflicts.push({cat,label,values:vids.map(id=>({ai:id,v:Math.min(...vals[id])}))});
+    }else{
+      singles.push({cat,label,ai:vids[0],v:Math.min(...vals[vids[0]])});
+    }
+  });
+  const pm={}; ids.forEach(id=>per[id].places.forEach(p=>{ if(!pm[p]) pm[p]={ais:new Set(),n:0}; pm[p].ais.add(id); pm[p].n++; }));
+  const placesShared=Object.entries(pm).filter(([p,o])=>o.ais.size>=2).map(([p,o])=>({p,ais:[...o.ais]})).slice(0,12);
+  const placesSingle=Object.entries(pm).filter(([p,o])=>o.ais.size===1).map(([p,o])=>({p,ai:[...o.ais][0]})).slice(0,12);
+  const final={}; consensus.forEach(c=>{ final[c.cat]={low:c.low,high:c.high,ais:c.ais}; });
+  const unver={}; ids.forEach(id=>unver[id]=per[id].unverified);
+  const analysis={at:Date.now(), ais:ids, condHash:maHash(s.cond), consensus, conflicts, singles,
+    placesShared, placesSingle, final, unverified:unver,
+    engine:'자체 규칙 분석 — 붙여넣은 글에서 수치·장소·일정만 추출해 비교합니다(사실 검증 아님)'};
+  maSave({analysis});
+  maLogAdd('자체 분석','결과 정리', ids.length+'개 AI 답변 비교');
+  toast('결과를 정리했어요 — 합의 '+consensus.length+' · 불일치 '+conflicts.length+'건');
+  render();
+}
+function maAnalysisCard(){
+  const s=maState(); const a=s.analysis;
+  if(!a) return `<div class="empty" style="padding:20px">아직 정리한 결과가 없어요.<br><span class="tiny">AI 답변을 2개 이상 붙여넣고 [결과 정리]를 누르면 공통 합의·불일치·최종 추천안을 만들어 줍니다.</span></div>`;
+  const stale = a.condHash!==maHash(s.cond);
+  const labelOf=id=>{ const r=AI_ROSTER.find(x=>x.id===id); return r?r.name:id; };
+  return `
+  ${stale?`<div class="notice" style="margin-bottom:10px"><span>⚠️</span><div>여행 조건이 바뀌었습니다. 이 정리는 <b>이전 조건</b> 기준입니다 — 바뀐 항목만 다시 물어보고 [결과 정리]를 다시 실행하세요.</div></div>`:''}
+  <div class="kv"><span>정리한 AI</span><b>${a.ais.map(labelOf).map(esc).join(' · ')}</b></div>
+  <div class="kv"><span>정리 시각</span><b>${fmtAt(a.at)}</b></div>
+  <div class="kv"><span>방식</span><b style="text-align:right;max-width:62%">${esc(a.engine)}</b></div>
+  <div class="hr-dash"></div>
+  <b class="small">① 공통 합의 (2개 이상 AI가 같은 범위)</b>
+  ${a.consensus.length?a.consensus.map(c=>`<div class="ma-row"><span class="pill green">합의</span><div><b>${esc(c.label)}</b><div class="tiny muted">${won(c.low)} ~ ${won(c.high)} · ${c.ais.map(labelOf).map(esc).join(', ')}</div></div></div>`).join(''):`<div class="tiny muted">합의된 항목이 없습니다.</div>`}
+  <div class="hr-dash"></div>
+  <b class="small">② 불일치 (AI마다 다른 값 — 실제 판매처 확인 필요)</b>
+  ${a.conflicts.length?a.conflicts.map(c=>`<div class="ma-row"><span class="pill amber">불일치</span><div><b>${esc(c.label)}</b><div class="tiny muted">${c.values.map(v=>labelOf(v.ai)+' '+won(v.v)).map(esc).join(' · ')}</div></div></div>`).join(''):`<div class="tiny muted">수치가 충돌하는 항목은 없습니다.</div>`}
+  <div class="hr-dash"></div>
+  <b class="small">③ 한 AI만 말한 값 (교차 확인 필요)</b>
+  ${a.singles.length?a.singles.map(c=>`<div class="ma-row"><span class="pill gray">단일</span><div><b>${esc(c.label)}</b><div class="tiny muted">${esc(labelOf(c.ai))} · ${won(c.v)}</div></div></div>`).join(''):`<div class="tiny muted">없음</div>`}
+  <div class="hr-dash"></div>
+  <b class="small">④ 장소</b>
+  <div class="tiny muted" style="margin-top:6px">${a.placesShared.length?a.placesShared.map(p=>`<span class="pill green" style="display:inline-block;margin:2px 4px 2px 0">${esc(p.p)}</span>`).join(''):'공통으로 나온 장소가 없습니다.'}</div>
+  ${a.placesSingle.length?`<div class="tiny muted" style="margin-top:6px">한 AI만 언급: ${a.placesSingle.map(p=>esc(p.p)).join(', ')}</div>`:''}
+  <div class="hr-dash"></div>
+  <b class="small">⑤ 최종 추천안 (합의된 값만 사용)</b>
+  ${a.consensus.length?`<div class="tiny" style="margin-top:6px;line-height:1.8">${a.consensus.map(c=>`${esc(c.label)} <b>${won(Math.round((c.low+c.high)/2))}</b> 내외`).join('<br>')}</div>`:`<div class="tiny muted" style="margin-top:6px">합의된 값이 없어 최종안을 확정하지 않았습니다. 아래 '피클에 확인 요청'으로 실제 판매처 확인을 먼저 하세요.</div>`}
+  <div class="notice" style="margin-top:10px"><span>ℹ️</span><div>이 정리는 <b>붙여넣은 글을 비교한 것</b>이지 사실 검증이 아닙니다. 여러 AI가 같은 값이라고 사실이 되지 않습니다. 최종 항공·숙박 가격은 판매처의 확인된 값이 우선입니다. 자동 예약·결제는 하지 않습니다.</div></div>
+  <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+    <button class="btn sm" data-action="maCopySummary">요약 복사</button>
+    <button class="btn ghost sm" data-action="maVerifyPickle">피클에 확인 요청</button>
+    <button class="btn ghost sm" data-action="maApplyBudget">예산 참고값 적용</button>
+  </div>`;
+}
+function maSummaryText(){
+  const a=maState().analysis; if(!a) return '';
+  const labelOf=id=>{ const r=AI_ROSTER.find(x=>x.id===id); return r?r.name:id; };
+  const L=[];
+  L.push('MY TRAVEL AI — 멀티 AI 비교 요약 ('+fmtAt(a.at)+')');
+  L.push('참여: '+a.ais.map(labelOf).join(', '));
+  L.push('');
+  L.push('[공통 합의]');
+  if(!a.consensus.length) L.push('- 없음');
+  a.consensus.forEach(c=>L.push('- '+c.label+': '+won(c.low)+' ~ '+won(c.high)+' ('+c.ais.map(labelOf).join(', ')+')'));
+  L.push(''); L.push('[불일치]');
+  if(!a.conflicts.length) L.push('- 없음');
+  a.conflicts.forEach(c=>L.push('- '+c.label+': '+c.values.map(v=>labelOf(v.ai)+' '+won(v.v)).join(' / ')));
+  L.push(''); L.push('[한 AI만 언급]');
+  a.singles.forEach(c=>L.push('- '+c.label+': '+labelOf(c.ai)+' '+won(c.v)));
+  L.push(''); L.push('[공통 장소] '+(a.placesShared.map(p=>p.p).join(', ')||'없음'));
+  L.push('');
+  L.push('※ 붙여넣은 글을 비교한 결과이며 사실 검증이 아닙니다. 실제 판매처 확인이 필요합니다.');
+  return L.join('\n');
+}
+function maVerifyPrompt(){
+  const a=maState().analysis;
+  return '[MY TRAVEL AI 검증 요청]\n'+maCondLines(maState().cond)+'\n\n아래는 ChatGPT/Grok 등에서 받은 답변을 정리한 것입니다.\n'
+    + maSummaryText()
+    + '\n\n요청: 위 값 중 실제 판매처(항공사·야놀자·여기어때·아고다·부킹 등)에서 확인 가능한 것만 확인하고, 확인한 값은 판매처·확인 시각과 함께, 확인하지 못한 값은 "미확인"으로 알려줘. 예약은 하지 마.';
+}
+
+/* ---------------- 멀티 AI: 화면 ---------------- */
+function viewMultiAi(){
+  const c=maCfg(), s=maState(), t=activeTrip();
+  const cond=s.cond;
+  const modeNote = {
+    free:'무료 자체 엔진·피클·로컬 AI만 제안합니다. 유료 호출 버튼은 잠깁니다.',
+    save:'무료 우선. 필요할 때만 다음 AI로 넘어갑니다(기본값).',
+    precise:'2개 이상 AI에 같은 조건을 물어 교차 검증합니다. 자동 호출은 무료만.',
+    expert:'연결된 AI가 각자 분석하고 서로의 결과를 검토하는 흐름을 안내합니다.',
+    manual:'원하는 AI만 직접 고릅니다.',
+    local:'로컬 AI(Ollama)를 먼저 사용하고, 없으면 피클로 넘어갑니다.'
+  }[c.mode]||'';
+  const answered=AI_ROSTER.filter(a=>maStatus(a.id).t==='답변 있음').length;
+  return `<div class="hello"><h1>멀티 AI 협업</h1><p>피클 · ChatGPT · Grok · 로컬 AI가 같은 여행 조건으로 각자 분석하고, 앱이 합의·불일치를 정리합니다</p></div>
+
+  <div class="notice"><span>💡</span><div><b>구독은 그대로, 비용 0원</b> — ChatGPT·Grok 일반 구독은 외부 앱에 API 권한을 자동으로 주지 않습니다. 그래서 앱은 <b>AI별 맞춤 프롬프트를 만들어 복사</b>하고 <b>공식 페이지를 열어</b> 주며, 답변을 붙여넣으면 비교합니다. 공식 API 자동 호출은 OpenAI(동의·키·예산)와 로컬 AI(무료)만 지원합니다.</div></div>
+
+  <div class="card pad" style="margin-top:12px">
+    <div class="sec-h"><h2 style="font-size:15px">공통 작업 데이터</h2><span class="pill blue">${t?esc(t.title):'여행 없음'}</span></div>
+    <div class="grid g2">
+      <label class="field"><span>여행지</span><input class="input" id="ma-dest" value="${esc(cond.dest||'')}" placeholder="예: 부산"></label>
+      <label class="field"><span>출발지</span><input class="input" id="ma-from" value="${esc(cond.from||'')}" placeholder="예: 김포"></label>
+      <label class="field"><span>출발일</span><input class="input" type="date" id="ma-start" value="${esc(cond.start||'')}"></label>
+      <label class="field"><span>귀국일</span><input class="input" type="date" id="ma-end" value="${esc(cond.end||'')}"></label>
+      <label class="field"><span>성인</span><input class="input" type="number" min="1" id="ma-adults" value="${cond.adults||1}"></label>
+      <label class="field"><span>예산 (원 · 0이면 AI 추천)</span><input class="input" type="number" min="0" step="10000" id="ma-budget" value="${cond.budget||0}"></label>
+    </div>
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn sm" data-action="maSaveCond">조건 저장</button>
+      <button class="btn ghost sm" data-action="maResetCond">내 여행에서 다시 가져오기</button>
+      <span class="tiny muted">이 조건이 모든 AI 프롬프트에 들어갑니다 · 마지막 저장 ${s.updatedAt?fmtAt(s.updatedAt):'없음'}</span>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-top:12px">
+    <div class="sec-h"><h2 style="font-size:15px">운영 모드</h2><span class="tiny muted">기본: 자동 절약</span></div>
+    <div class="seg">${MA_MODES.map(([v,n])=>`<button class="${c.mode===v?'on':''}" data-action="maMode" data-id="${v}">${n}</button>`).join('')}</div>
+    <div class="tiny muted" style="margin-top:8px">${esc(modeNote)}</div>
+    <div class="hr-dash"></div>
+    <b class="small">AI 호출 우선순위</b>
+    <div class="tiny muted" style="margin-top:4px">무료 자체 엔진 → 피클 → ChatGPT(내 구독·반자동) → Grok(내 구독·반자동) → 로컬 AI → OpenAI(선택 유료). 화살표로 순서를 바꿀 수 있습니다.</div>
+    <div style="margin-top:8px">${(()=>{
+      const five=MA_ENGINES.map(e=>e.id).sort((a,b)=>{ const ia=c.order.indexOf(a), ib=c.order.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); });
+      return five.map((id,i)=>{
+        const e=MA_ENGINES.find(x=>x.id===id);
+        const conn=maEngineConn(id); const on=!!c.enabled[id];
+        return `<div class="ma-order"><span class="numdot">${i+1}</span><span class="tt">${e.icon} ${esc(e.name)} <span class="pill ${e.costCls}" style="font-size:10px">${esc(e.cost)}</span></span>
+          <span class="pill ${conn.c}" style="font-size:10px">${esc(conn.t)}</span>
+          <button class="chip tiny ${on?'on':''}" data-action="maEngineToggle" data-id="${id}">${on?'ON':'OFF'}</button>
+          <button class="iconbtn" data-action="maEngineUpDown" data-id="${id}" data-dir="-1" aria-label="위로" ${i===0?'disabled':''}>↑</button>
+          <button class="iconbtn" data-action="maEngineUpDown" data-id="${id}" data-dir="1" aria-label="아래로" ${i===five.length-1?'disabled':''}>↓</button></div>`;
+      }).join('');
+    })()}</div>
+    <div class="tiny muted" style="margin-top:6px">선택 엔진: ${MA_LOCAL_ENGINE.icon} ${esc(MA_LOCAL_ENGINE.name)} — 순위 5개에는 포함되지 않지만 무료로 함께 쓸 수 있습니다(PC 서버 + Ollama 실행 시).</div>
+    <div class="tiny muted" style="margin-top:8px">일시적 오류와 무료 사용량 소진은 구분해서 기록합니다. 유료 한도에 걸리면 자체 엔진·피클로 돌아가고, 사용자가 승인하지 않은 유료 API로는 자동 전환하지 않습니다.</div>
+  </div>
+
+  <div class="sec"><div class="sec-h"><h2>AI별 역할 · 프롬프트</h2><span class="tiny muted">답변 ${answered}/${AI_ROSTER.length}</span></div>
+    <div class="list">${AI_ROSTER.map(a=>{
+      const st=maStatus(a.id); const on=!!c.enabled[a.id];
+      return `<div class="ma-ai">
+        <div class="hd"><span class="em">${a.icon}</span><div class="tt"><b>${esc(a.name)} <span class="pill ${a.cls}" style="font-size:10px">${a.badge}</span></b><span>${esc(maRole(a.id))}</span></div>
+          <span class="pill ${st.c}">${st.t}</span></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">
+          ${a.id==='self'?`<button class="btn sm" data-action="maEngineRun" data-id="self">지금 계산</button>`:`<button class="btn sm" data-action="maCopyPrompt" data-id="${a.id}">프롬프트 복사</button>`}
+          ${a.id==='chatgpt'?`<a class="btn ghost sm" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a>`:''}
+          ${a.id==='grok'?`<a class="btn ghost sm" href="https://grok.com/" target="_blank" rel="noopener">Grok 열기</a>`:''}
+          ${a.id==='pickle'?`<a class="btn ghost sm" href="prompt:${esc(maPicklePrompt())}">피클에 요청</a>`:''}
+          ${a.id==='local'?`<button class="btn ghost sm" data-action="maRunLocal">로컬 AI로 실행</button>`:''}
+          ${a.id==='openai'?`<button class="btn ghost sm" data-action="maRunOpenAI">OpenAI로 실행</button>`:''}
+          ${a.id!=='self'?`<button class="btn ghost sm" data-action="maOpenPaste" data-id="${a.id}">답변 붙여넣기</button>`:''}
+          ${maEngineAnswer(a.id)?`<button class="btn ghost sm" data-action="maEngineApply" data-id="${a.id}">일정에 반영</button>`:''}
+          <button class="chip tiny" data-action="maToggleAi" data-id="${a.id}">${on?'사용 ON':'사용 OFF'}</button>
+          <button class="chip tiny" data-action="maEditRole" data-id="${a.id}">역할 바꾸기</button>
+        </div>
+        ${a.id==='local'?`<div class="tiny muted" style="margin-top:6px">${srvIsOn()?'PC 서버 연결됨 — Ollama가 실행 중이면 자동 호출합니다.':(srvTestInfo()?'PC 서버 미연결 — 로컬 AI를 쓰려면 서버를 연결하세요.':'PC 서버 확인 전 — 설정 → 개인 PC 서버에서 연결하세요.')}</div>`:''}
+        ${a.id==='openai'?`<div class="tiny muted" style="margin-top:6px">기본 OFF · 유료 호출은 동의+키+월 예산(기본 10,000원) 안에서만. PC 서버 프록시를 쓰면 키를 앱에 두지 않아도 됩니다.</div>`:''}
+        ${maAnswer(a.id)?`<div class="tiny" style="margin-top:6px;color:var(--muted)">답변 ${fmtAt(maAnswer(a.id).at)} · ${String(maAnswer(a.id).text||'').length.toLocaleString()}자 · ${esc(maAnswer(a.id).engine||'붙여넣기')}</div>`:''}
+      </div>`;
+    }).join('')}</div>
+  </div>
+
+  <div class="sec card pad">
+    <div class="sec-h"><h2>결과 정리 · 교차 검증</h2><span class="tiny muted">${s.analysis?fmtAt(s.analysis.at):'아직 없음'}</span></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-action="maAnalyze">결과 정리</button>
+      <button class="btn ghost sm" data-action="maCopyRemaining">남은 작업 복사</button></div>
+    <div class="tiny muted" style="margin-top:6px">AI 답변을 2개 이상 붙여넣으면 공통 합의·불일치·단일 출처·최종 추천안을 만들어 줍니다. 같은 답을 여러 AI가 했다고 사실로 판단하지 않습니다.</div>
+    <div class="hr-dash"></div>
+    ${maAnalysisCard()}
+  </div>
+
+  <div class="sec card pad">
+    <div class="sec-h"><h2>이어서 처리 · AI 전환 기록</h2><span class="tiny muted">처음부터 다시 하지 않음</span></div>
+    <div class="tiny muted" style="margin-bottom:6px">여행 조건·검색 결과·AI별 답변을 한 곳(이 여행의 작업 카드)에 모아 두어, 피클→ChatGPT→Grok으로 바뀌어도 필요한 부분만 이어서 합니다.</div>
+    ${(()=>{const r=maRemaining(); return r.length?`<div style="line-height:1.9">${r.map(x=>`<div class="tiny">• ${esc(x)}</div>`).join('')}</div>`:`<div class="tiny" style="color:var(--muted)">남은 작업이 없습니다 — 결과 정리와 검증만 하면 됩니다.</div>`;})()}
+    ${s.aiLog&&s.aiLog.length?`<div class="hr-dash"></div><b class="small">전환 기록</b>${s.aiLog.slice(0,8).map(l=>`<div class="kv"><span>${esc(l.from||'-')} → ${esc(l.to||'-')}</span><b style="text-align:right;max-width:60%">${esc(l.reason||'')}<div class="tiny muted">${fmtAt(l.at)}</div></b></div>`).join('')}`:''}
+  </div>
+
+  <div class="sec tiny muted" style="text-align:center">${APP_VERSION} · 프롬프트·답변은 이 기기에 저장되고, PC 서버 연결 시 동기화 대상에 포함됩니다</div>`;
+}
+
+/* ---------------- 멀티 AI: 액션 ---------------- */
+async function maRunLocal(){
+  const a=maCfg();
+  if(!a.enabled.local){ toast('로컬 AI가 OFF입니다 — 사용 ON으로 바꿔 주세요'); return; }
+  if(!srvTestInfo()){ toast('먼저 PC 서버를 연결하세요'); go('server'); return; }
+  const prompt=maPrompt('local');
+  toast('로컬 AI에 보내는 중… (모델에 따라 1~3분)');
+  try{
+    const st=await srvCall('/api/ai/ollama/models',{timeout:20000}).catch(()=>null);
+    const model=(st&&st.installed&&st.installed[0])||'';
+    const r=await srvCall('/api/ai/ollama',{method:'POST',body:{model, prompt, system:'한국어로 간결하게. 확인하지 않은 값은 "미확인"으로 표시.'},timeout:220000});
+    const cur=maState();
+    const ans={text:r.response||'', at:Date.now(), engine:'Ollama '+(r.model||model), auto:true};
+    maSave({answers:{...cur.answers, local:ans}});
+    maEngineSet('local',{at:Date.now(), ok:true, note:'Ollama '+(r.model||model)+' 답변 저장 ('+(r.ms||0)+'ms)', calls:(maEngineState('local').calls||0)+1, answer:ans});
+    maLogAdd('로컬 AI','답변 저장',' Ollama '+(r.model||model)+' '+(r.ms||0)+'ms');
+    toast('로컬 AI 답변을 저장했어요'); render();
+  }catch(e){
+    maEngineSet('local',{at:Date.now(), ok:false, note:'실패 — '+srvErrText(e).slice(0,80)});
+    maLogAdd('로컬 AI','피클(무료)','로컬 AI 실패: '+srvErrText(e));
+    toast('로컬 AI 실패 — 피클로 넘깁니다: '+srvErrText(e).slice(0,80));
+    render();
+  }
+}
+async function maRunOpenAI(){
+  const c=aiCfg();
+  if(!maCfg().enabled.openai){ toast('OpenAI 엔진이 OFF입니다 — ON으로 바꾸면 조건 확인 후 실행할 수 있습니다'); return; }
+  if(!aiPaidReady()){
+    maEngineSet('openai',{at:Date.now(), ok:false, note:'차단 — 사용자 동의·API 키·예산 미충족 (자동 호출 안 함)'});
+    openAiToggle(); return;
+  }
+  if(c.mode==='free'){ toast('무료 전용 모드입니다 — AI 엔진에서 모드를 바꾸세요'); return; }
+  toast('OpenAI에 보내는 중…');
+  const out=await aiCallOpenAI(maPrompt('openai'), {maxOut:900, system:'한국어 여행 분석가. 확인하지 않은 값은 "미확인". 출력 형식 A~F를 지켜라.'});
+  if(out.ok){
+    const cur=maState();
+    const ans={text:out.text, at:Date.now(), engine:'OpenAI '+out.model, usd:out.usd, krw:out.krw, auto:true};
+    maSave({answers:{...cur.answers, openai:ans}});
+    maEngineSet('openai',{at:Date.now(), ok:true, note:'OpenAI '+out.model+' 답변 저장 · '+aiKrwText(out.krw), calls:(maEngineState('openai').calls||0)+1, answer:ans});
+    maLogAdd('OpenAI','답변 저장',out.model+' · '+aiKrwText(out.krw));
+    toast('OpenAI 답변을 저장했어요'); render(); return;
+  }
+  maEngineSet('openai',{at:Date.now(), ok:false, note:'실패 — '+(out.reason||'호출 실패').slice(0,90)});
+  maLogAdd('OpenAI','피클(무료)',out.reason||'호출 실패');
+  toast('OpenAI 실패 — 피클로 전환: '+(out.reason||'').slice(0,70));
+  render();
+}
+
+/* ---------------- 서버: 화면 조각 ---------------- */
+function fmtBytes(n){ if(n==null) return '미확인'; const u=['B','KB','MB','GB','TB']; let i=0, v=Number(n); while(v>=1024&&i<u.length-1){v/=1024;i++;} return (Math.round(v*10)/10)+u[i]; }
+function srvUptime(sec){ if(sec==null) return '미확인'; const d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60); return (d?d+'일 ':'')+(h?h+'시간 ':'')+m+'분'; }
+function srvJobStatusPill(st){
+  const m={queued:{t:'대기',c:'blue'},running:{t:'실행 중',c:'amber'},paused:{t:'일시정지',c:'gray'},
+    scheduled:{t:'예약됨',c:'blue'},done:{t:'완료',c:'green'},canceled:{t:'취소',c:'gray'}};
+  return m[st]||{t:st||'—',c:'gray'};
+}
+function srvStepPill(st){
+  const m={ok:{t:'완료',c:'green'},mock:{t:'모의',c:'blue'},skipped:{t:'건너뜀',c:'gray'},blocked:{t:'접근 제한',c:'amber'},
+    http_error:{t:'실패',c:'red'},network:{t:'실패',c:'red'},timeout:{t:'시간 초과',c:'red'},pending:{t:'대기',c:'gray'},running:{t:'진행',c:'amber'}};
+  return m[st]||{t:st||'—',c:'gray'};
+}
+function srvJobsHtml(){
+  const c=LS.get('mta:srv:jobs',null);
+  if(!c||!c.data) return `<div class="empty" style="padding:18px">작업 목록을 아직 불러오지 않았어요.<br><span class="tiny">[서버 연결 테스트]를 누르면 함께 불러옵니다.</span></div>`;
+  const items=c.data.items||[];
+  if(!items.length) return `<div class="empty" style="padding:18px">등록된 작업이 없습니다.<br><span class="tiny">아래에서 첫 24시간 특가 감시를 등록해 보세요.</span></div>`;
+  return `<div class="list">${items.slice(0,8).map(j=>{
+    const p=j.progress||{}; const st=srvJobStatusPill(j.status);
+    return `<div class="card pad" style="margin-bottom:8px">
+      <div class="row" style="justify-content:space-between"><b class="small">${esc(j.title||'작업')}</b><span class="pill ${st.c}">${st.t}</span></div>
+      <div class="tiny muted" style="margin-top:4px">${esc(j.conditions.destination||'목적지 미정')} · ${esc(j.conditions.start||'?')}~${esc(j.conditions.end||'?')} · ${j.cycleMinutes?('주기 '+j.cycleMinutes+'분'):'1회'} · 우선순위 ${j.priority}</div>
+      <div class="prog" style="margin-top:8px"><i style="width:${p.percent||0}%"></i></div>
+      <div class="tiny muted" style="margin-top:4px">${p.percent||0}% · 완료 ${p.doneSteps||0} / 접근제한 ${p.blockedSteps||0} / 실패 ${p.failedSteps||0} · 가격 ${(p.collectedFlights||0)+(p.collectedStays||0)}건${p.currentSite?(' · 지금: '+esc(p.currentSite)):''}</div>
+      <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn ghost sm" data-action="srvJobDetail" data-id="${j.id}">단계 보기</button>
+        ${j.status==='running'||j.status==='queued'?`<button class="btn ghost sm" data-action="srvJobAct" data-id="${j.id}" data-act="pause">일시정지</button>`:''}
+        ${j.status==='paused'?`<button class="btn ghost sm" data-action="srvJobAct" data-id="${j.id}" data-act="resume">재개</button>`:''}
+        ${j.status!=='done'&&j.status!=='canceled'?`<button class="btn ghost sm danger" data-action="srvJobAct" data-id="${j.id}" data-act="cancel">취소</button>`:''}
+        ${j.status==='done'||j.status==='canceled'?`<button class="btn ghost sm" data-action="srvJobAct" data-id="${j.id}" data-act="retry">다시 실행</button>`:''}
+      </div></div>`;
+  }).join('')}</div>`;
+}
+function srvAlertsHtml(){
+  const c=LS.get('mta:srv:alerts',null);
+  if(!c||!c.data) return `<div class="tiny muted">알림을 아직 불러오지 않았습니다.</div>`;
+  const items=c.data.items||[];
+  if(!items.length) return `<div class="empty" style="padding:16px">새 특가 알림이 없습니다.<br><span class="tiny">판매처가 자동 접근을 막으면 '접근 제한'만 기록되고 가격 알림은 생기지 않습니다(없는 특가를 만들지 않음).</span></div>`;
+  return items.slice(0,8).map(a=>`<div class="kv"><span>${a.read_at?'':'<b class="pill amber" style="font-size:10px">NEW</b> '}${esc(a.title)}<div class="tiny muted">${esc(a.body||'')}</div></span><b class="tiny">${fmtAt(a.created_at)}</b></div>`).join('');
+}
+function srvSpecCard(){
+  const h=LS.get('mta:srv:health',null), s=LS.get('mta:srv:spec',null), b=LS.get('mta:srv:backups',null);
+  if(!h||!h.data) return `<div class="empty" style="padding:18px">연결하면 PC 사양·가동 상태가 여기에 표시됩니다.</div>`;
+  const d=h.data; const sp=s&&s.data; const ba=b&&b.data;
+  const mem=sp&&sp.memory; const cpu=sp&&sp.cpu; const disk=sp&&sp.disk; const gpu=sp&&sp.gpu;
+  return `
+  <div class="stat3"><div><div class="v" style="font-size:14px">${esc(d.version)}</div><div class="l">서버 버전</div></div>
+    <div><div class="v" style="font-size:14px">${srvUptime(d.uptimeSec)}</div><div class="l">가동 시간</div></div>
+    <div><div class="v" style="font-size:14px">${fmtBytes(d.db&&d.db.sizeBytes)}</div><div class="l">DB 용량</div></div></div>
+  <div class="kv" style="margin-top:8px"><span>주소</span><b style="text-align:right;max-width:64%;word-break:break-all">${esc(srvBase())}</b></div>
+  <div class="kv"><span>마지막 연결</span><b>${srvAgo(h.at)}</b></div>
+  <div class="kv"><span>DB 상태</span><b>${d.db&&d.db.ok?'정상':'확인 필요'}${d.db&&d.db.integrity&&d.db.integrity!=='ok'?' · '+esc(d.db.integrity):''}</b></div>
+  <div class="kv"><span>CPU</span><b>${cpu?(cpu.cores+'코어 · '+(cpu.percent!=null?cpu.percent+'%':'측정 중')):'미확인'}</b></div>
+  <div class="kv"><span>RAM</span><b>${mem&&mem.total?(fmtBytes(mem.available)+' 여유 / '+fmtBytes(mem.total)+' · '+mem.percent+'%'):'미확인'}</b></div>
+  <div class="kv"><span>저장 공간</span><b>${disk&&disk.total?(fmtBytes(disk.free)+' 여유 / '+fmtBytes(disk.total)):'미확인'}</b></div>
+  <div class="kv"><span>GPU</span><b style="text-align:right;max-width:62%">${gpu&&gpu.available?gpu.items.map(g=>esc(g.name)+' · VRAM '+Math.round(g.vramTotalMb/1024)+'GB · '+g.utilPercent+'%').join('<br>'):'미확인 (GPU 없음 또는 드라이버 없음)'}</b></div>
+  <div class="kv"><span>현재 실행 중인 검색</span><b>${d.jobs&&d.jobs.running?d.jobs.running+'건':'없음'}</b></div>
+  <div class="kv"><span>대기 중인 검색</span><b>${d.jobs?d.jobs.queued+'건':'미확인'}</b></div>
+  <div class="kv"><span>로컬 AI(Ollama)</span><b>${d.ollama&&d.ollama.reachable?'연결됨 · 모델 '+d.ollama.models+'개':'미연결 (선택)'}</b></div>
+  <div class="kv"><span>Playwright</span><b>${d.playwright&&d.playwright.installed?'설치됨':'미설치 (선택)'}</b></div>
+  <div class="kv"><span>마지막 자동 백업</span><b>${ba&&ba.lastBackup?fmtAt(ba.lastBackup):(ba?'기록 없음':'미확인')}</b></div>
+  <div class="kv"><span>다음 자동 백업</span><b>${ba&&ba.nextBackupAt?fmtAt(ba.nextBackupAt):'미확인'}</b></div>
+  <div class="kv"><span>최근 오류</span><b style="text-align:right;max-width:62%">${(()=>{const e=LS.get('mta:srv:errors',null); const it=e&&e.data&&e.data.items||[]; return it.length?esc(String(it[0].message||'').slice(0,60))+' · '+fmtAt(it[0].at):'없음';})()}</b></div>
+  <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+    <button class="btn sm" data-action="srvRefresh">새로고침</button>
+    <button class="btn ghost sm" data-action="srvRestart">서버 재시작</button>
+    <button class="btn ghost sm danger" data-action="srvStop">서버 종료</button>
+    <button class="btn ghost sm" data-action="srvBackupNow">지금 백업</button>
+  </div>
+  <div class="tiny muted" style="margin-top:8px">꺼진 서버는 앱에서 켤 수 없습니다 — PC에서 <b>start.bat</b>을 실행하세요. 측정하지 못한 값은 '미확인'으로 표시하며 임의 수치를 만들지 않습니다.</div>`;
+}
+function viewServer(){
+  const c=srvCfg(); const sp=srvStatusPill(); const h=LS.get('mta:srv:health',null);
+  const t=activeTrip();
+  const sync=(c.lastSync||null);
+  const ai=LS.get('mta:srv:ai',null);
+  return `<div class="hello"><h1>개인 PC 서버</h1><p>24시간 켜 둔 내 Windows PC와 아이폰을 연결합니다</p></div>
+
+  <div class="card pad">
+    <div class="row" style="justify-content:space-between"><b>서버 상태</b><span class="pill ${sp.c}">${sp.t}</span></div>
+    <label class="field" style="margin-top:10px"><span>서버 주소</span><input class="input" id="srv-url" value="${esc(c.url||'')}" placeholder="http://127.0.0.1:8787 또는 https://내PC.xxxx.ts.net"></label>
+    <label class="field"><span>접속 토큰 (선택 · .env의 MTA_TOKEN과 같게)</span><input class="input" id="srv-token" type="password" autocomplete="off" placeholder="${c.tokenSet?'저장됨 — 바꾸려면 새 값 입력':'비어 있으면 인증 없이 접속'}"></label>
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn sm" data-action="srvTest">연결 테스트</button>
+      <button class="btn ghost sm" data-action="srvSaveCfg">주소·토큰 저장</button>
+      <button class="btn ghost sm" data-action="srvRefresh">상태 새로고침</button>
+      ${c.tokenSet?`<button class="btn ghost sm danger" data-action="srvClearToken">토큰 삭제</button>`:''}
+    </div>
+    <div class="tiny muted" style="margin-top:8px">아이폰에서 밖에서 접속할 때는 <b>Tailscale</b> 주소(100.x.y.z:8787) 또는 <b>tailscale serve</b>의 https 주소를 쓰세요. 공유기 포트를 열지 마세요. 자세한 설치 방법은 PC 서버 폴더의 <b>README_설치안내.md</b>에 있습니다.</div>
+    ${SRV.busy?`<div class="tiny" style="margin-top:8px;color:var(--blue)">${esc(SRV.busy)}</div>`:''}
+    ${SRV.msg?`<div class="notice" style="margin-top:10px"><span>${SRV.ok?'✅':'⚠️'}</span><div>${esc(SRV.msg)}</div></div>`:''}
+  </div>
+
+  <div class="card pad" style="margin-top:12px">
+    <div class="sec-h"><h2 style="font-size:15px">PC 사양 · 가동 상태</h2><span class="tiny muted">${h?fmtAt(h.at):'연결 전'}</span></div>
+    ${srvSpecCard()}
+  </div>
+
+  <div class="card pad" style="margin-top:12px">
+    <div class="sec-h"><h2 style="font-size:15px">데이터 동기화</h2><span class="pill ${sync&&sync.ok?'green':'gray'}">${sync&&sync.ok?'마지막 성공 '+srvAgo(sync.at):'기록 없음'}</span></div>
+    <div class="kv"><span>이 기기</span><b>${esc(srvDeviceId())}</b></div>
+    <div class="kv"><span>동기화 항목</span><b>${sync?esc((sync.push||0)+'개 보냄 · '+(sync.pull||0)+'개 받음'):'—'}</b></div>
+    <div class="kv"><span>충돌</span><b>${sync&&sync.conflicts?sync.conflicts+'건 (서버 값이 더 최신 — 가져오기 권장)':'없음'}</b></div>
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm" data-action="srvPush">PC로 보내기</button>
+      <button class="btn ghost sm" data-action="srvPull">PC에서 가져오기</button>
+    </div>
+    <div class="tiny muted" style="margin-top:8px">여행·일정·가계부·즐겨찾기·설정을 항목별 <b>최신값</b> 기준으로 맞춥니다(삭제도 반영). API 키·서버 토큰은 동기화하지 않습니다. 서버가 꺼져 있어도 앱의 기존 기능은 그대로 동작합니다.</div>
+  </div>
+
+  <div class="card pad" style="margin-top:12px">
+    <div class="sec-h"><h2 style="font-size:15px">24시간 특가 검색·가격 추적</h2><span class="tiny muted">PC가 계속 실행</span></div>
+    <div class="grid g2">
+      <label class="field"><span>목적지</span><input class="input" id="srv-dest" value="${esc(t?t.dest:'')}" placeholder="예: 부산"></label>
+      <label class="field"><span>출발지</span><input class="input" id="srv-from" value="${esc(t?t.departFrom:'김포')}" placeholder="예: 김포"></label>
+      <label class="field"><span>출발일</span><input class="input" type="date" id="srv-start" value="${esc(t?t.start:D.today())}"></label>
+      <label class="field"><span>귀국일</span><input class="input" type="date" id="srv-end" value="${esc(t?t.end:D.add(D.today(),2))}"></label>
+      <label class="field"><span>성인</span><input class="input" type="number" min="1" id="srv-adults" value="${t?t.adults:2}"></label>
+      <label class="field"><span>객실</span><input class="input" type="number" min="1" id="srv-rooms" value="${t?t.rooms:1}"></label>
+      <label class="field"><span>목표 항공가 (원)</span><input class="input" type="number" min="0" step="10000" id="srv-tflight" placeholder="예: 120000"></label>
+      <label class="field"><span>목표 숙박가 (1박, 원)</span><input class="input" type="number" min="0" step="10000" id="srv-tstay" placeholder="예: 120000"></label>
+      <label class="field"><span>전체 예산 (원)</span><input class="input" type="number" min="0" step="10000" id="srv-budget" value="${t&&t.budget?t.budget:0}"></label>
+      <label class="field"><span>검색 주기</span><select class="input" id="srv-cycle"><option value="0">1회만</option><option value="60">1시간</option><option value="180">3시간</option><option value="360">6시간</option><option value="720">12시간</option><option value="1440">하루</option></select></label>
+    </div>
+    <div class="checkgrid" style="margin-top:6px">
+      <button type="button" class="check ${LS.get('mta:srv:anyDest',false)?'on':''}" id="srv-any" data-action="srvToggleAny"><span class="bx"></span>목적지 상관없음</button>
+      <button type="button" class="check ${LS.get('mta:srv:localAi',false)?'on':''}" id="srv-localai" data-action="srvToggleLocal"><span class="bx"></span>로컬 AI로 결과 정리</button>
+    </div>
+    <button class="btn sm block" style="margin-top:10px" data-action="srvJobCreate">24시간 감시 작업 등록</button>
+    <div class="tiny muted" style="margin-top:8px">작업은 PC에서 계속 실행됩니다. 앱을 닫아도 멈추지 않고, PC를 재부팅해도 남은 단계부터 이어서 합니다. 판매처가 자동 접근을 막으면 '접근 제한 + 직접 검색 링크'로 표시하며 검색 완료로 표시하지 않습니다.</div>
+    <div class="hr-dash"></div>
+    ${srvJobsHtml()}
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-action="srvJobsReload">작업 새로고침</button></div>
+  </div>
+
+  <div class="card pad" style="margin-top:12px">
+    <div class="sec-h"><h2 style="font-size:15px">특가 알림</h2><span class="pill ${(LS.get('mta:srv:alerts',null)||{}).data&&LS.get('mta:srv:alerts',null).data.unread?'amber':'gray'}">${(LS.get('mta:srv:alerts',null)||{}).data?((LS.get('mta:srv:alerts',null).data.unread||0)+'건 읽지 않음'):'—'}</span></div>
+    ${srvAlertsHtml()}
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn ghost sm" data-action="srvAlertsReload">알림 새로고침</button>
+      <button class="btn ghost sm" data-action="srvAlertsRead">모두 읽음</button>
+    </div>
+    <div class="tiny muted" style="margin-top:6px">같은 상품의 같은 가격대는 한 번만 알립니다. 자동 예약·자동 결제는 하지 않습니다.</div>
+  </div>
+
+  <div class="card pad" style="margin-top:12px">
+    <div class="sec-h"><h2 style="font-size:15px">로컬 AI (Ollama)</h2><span class="pill ${(h&&h.data&&h.data.ollama&&h.data.ollama.reachable)?'green':'gray'}">${(h&&h.data&&h.data.ollama&&h.data.ollama.reachable)?'연결됨':'미연결'}</span></div>
+    ${ai&&ai.data?`<div class="kv"><span>설치된 모델</span><b style="text-align:right;max-width:62%">${(ai.data.installed&&ai.data.installed.length)?ai.data.installed.map(esc).join(', '):'없음 — ollama pull 로 받으세요'}</b></div>
+      <div class="kv"><span>이 PC</span><b>RAM ${ai.data.spec.ramGb||'?'}GB · VRAM ${ai.data.spec.vramGb?ai.data.spec.vramGb+'GB':'미확인'}</b></div>
+      <div class="tiny muted" style="margin-top:6px">추천 모델(4비트 기준 추정): ${(ai.data.recommended||[]).filter(m=>m.fitsRam).slice(0,3).map(m=>esc(m.model)+' ('+m.ramGb+'GB, '+esc(m.speed)+')').join(' · ')||'없음'}</div>`:`<div class="tiny muted">연결하면 설치된 모델과 PC 사양에 맞는 추천 모델을 보여줍니다.</div>`}
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-action="srvAiLoad">모델·사양 불러오기</button><button class="btn ghost sm" data-action="srvOllamaTest">연결 테스트</button></div>
+    <div class="tiny muted" style="margin-top:6px">Ollama는 인터넷 검색을 하지 못합니다. 검색은 서버의 검색 엔진이 따로 처리합니다.</div>
+  </div>
+
+  <div class="card pad" style="margin-top:12px">
+    <div class="sec-h"><h2 style="font-size:15px">백업</h2><span class="tiny muted">매일 자동</span></div>
+    ${(()=>{const b=LS.get('mta:srv:backups',null); const it=b&&b.data&&b.data.items||[]; return it.length?it.slice(0,5).map(x=>`<div class="kv"><span>${esc(x.name)}</span><b>${fmtBytes(x.bytes)} · ${fmtAt(x.at)}</b></div>`).join(''):'<div class="tiny muted">백업 목록을 불러오지 않았습니다.</div>';})()}
+    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-action="srvBackupNow">지금 백업</button><button class="btn ghost sm" data-action="srvBackupsLoad">목록 새로고침</button></div>
+    <div class="tiny muted" style="margin-top:6px">복원은 PC 서버 폴더의 README와 앱 안내를 따릅니다. 복원 전 현재 상태를 자동으로 먼저 백업하고, 손상된 백업은 복원하지 않습니다.</div>
+  </div>
+
+  <div class="notice" style="margin-top:12px"><span>📴</span><div><b>서버 미연결 상태에서도</b> 여행·일정·가계부·지도·AI 3코스·예산·가성비·검색 링크·백업은 전부 이 기기에서 그대로 동작합니다. 서버가 필요한 것은 <b>기기 간 동기화, 24시간 자동 검색, 가격 추적·알림, 로컬 AI</b>입니다.</div></div>
+  <div class="sec tiny muted" style="text-align:center">${APP_VERSION} · 서버 주소·토큰은 이 기기에만 저장되고 백업·동기화에 포함되지 않습니다</div>`;
+}
+
+/* ---------------- 서버: 동작 ---------------- */
+let SRV = {busy:'', msg:'', ok:false};
+async function srvLoadAll(){
+  SRV.busy='서버 상태를 불러오는 중…'; render();
+  const jobs=[];
+  const safe=async(path,opt)=>{ try{ return await srvCall(path,opt); }catch(e){ return {__err:srvErrText(e)}; } };
+  const [health, spec, jobsR, alerts, backups, errors, ai] = await Promise.all([
+    safe('/api/health',{timeout:8000}), safe('/api/system/spec',{timeout:15000}), safe('/api/jobs',{timeout:15000}),
+    safe('/api/alerts',{timeout:10000}), safe('/api/backups',{timeout:10000}), safe('/api/errors',{timeout:10000}),
+    safe('/api/ai/ollama/models',{timeout:25000})
+  ]);
+  const now=Date.now();
+  if(health.__err){ SRV={busy:'',ok:false,msg:'연결 실패 — '+health.__err}; srvSave({lastTest:{ok:false,at:now,error:health.__err}}); render(); return; }
+  LS.set('mta:srv:health',{at:now,data:health});
+  if(!spec.__err) LS.set('mta:srv:spec',{at:now,data:spec});
+  if(!jobsR.__err) LS.set('mta:srv:jobs',{at:now,data:jobsR});
+  if(!alerts.__err) LS.set('mta:srv:alerts',{at:now,data:alerts});
+  if(!backups.__err) LS.set('mta:srv:backups',{at:now,data:backups});
+  if(!errors.__err) LS.set('mta:srv:errors',{at:now,data:errors});
+  if(!ai.__err) LS.set('mta:srv:ai',{at:now,data:ai});
+  srvSave({lastTest:{ok:true,at:now,version:health.version,authRequired:health.authRequired}});
+  SRV={busy:'',ok:true,msg:'연결됨 · '+health.name+' '+health.version+(health.authRequired?' · 토큰 인증 사용':'')};
+  render();
+}
+async function srvTest(){
+  const url=(val('srv-url')||'').trim();
+  const tok=(val('srv-token')||'').trim();
+  if(url) srvSave({url:url.replace(/\/+$/,'')});
+  if(tok) srvTokenSet(tok);
+  srvSave({lastTest:null});
+  await srvLoadAll();
+}
+function srvSaveCfgAct(){
+  const url=(val('srv-url')||'').trim();
+  const tok=(val('srv-token')||'').trim();
+  if(url && !/^https?:\/\//i.test(url)){ toast('http:// 또는 https://로 시작하는 주소를 넣어 주세요'); return; }
+  srvSave({url:url.replace(/\/+$/,'')});
+  if(tok) srvTokenSet(tok);
+  toast('주소'+(tok?'·토큰':'')+'을 저장했어요 — 연결 테스트로 확인하세요'); render();
+}
+async function srvPush(){
+  const {items, deleted}=syncCollect();
+  if(!items.length){ toast('보낼 데이터가 없습니다'); return; }
+  SRV.busy='PC로 보내는 중… ('+items.length+'개 항목)'; render();
+  try{
+    const r=await srvCall('/api/sync/push',{method:'POST',timeout:45000,body:{deviceId:srvDeviceId(),appVersion:APP_VERSION,items,deleted}});
+    const c=srvCfg();
+    const conflicts=(r.conflicts||[]).length;
+    srvSave({lastSync:{ok:true,at:Date.now(),push:(r.accepted||[]).length,pull:(c.lastSync&&c.lastSync.pull)||0,conflicts}});
+    LS.set('mta:srv:conflicts',{at:Date.now(),items:(r.conflicts||[]).slice(0,50)});
+    SRV={busy:'',ok:true,msg:'보냈습니다 — 수락 '+(r.accepted||[]).length+'건'+(conflicts?(' · 충돌 '+conflicts+'건(서버 값이 더 최신 — 가져오기 권장)'):'')+(r.refused&&r.refused.length?(' · 거부 '+(r.refused.length)+'건'):'')};
+    render();
+  }catch(e){ SRV={busy:'',ok:false,msg:'보내기 실패 — '+srvErrText(e)}; render(); }
+}
+async function srvPull(){
+  const last=Number(srvCfg().lastPullAt||0);
+  SRV.busy='PC에서 가져오는 중…'; render();
+  try{
+    const r=await srvCall('/api/sync/pull?since='+last,{timeout:45000});
+    const ap=syncApply(r.items, r.deleted);
+    srvSave({lastPullAt:Number(r.serverTime||Date.now())});
+    const c=srvCfg();
+    srvSave({lastSync:{ok:true,at:Date.now(),push:(c.lastSync&&c.lastSync.push)||0,pull:ap.applied,conflicts:0}});
+    srvSave({lastPullAt:Number(r.serverTime||Date.now())});
+    SRV={busy:'',ok:true,msg:'가져왔습니다 — 반영 '+ap.applied+'건 · 그대로 '+ap.skipped+'건 · 삭제 '+ap.removed+'건'};
+    render();
+  }catch(e){ SRV={busy:'',ok:false,msg:'가져오기 실패 — '+srvErrText(e)}; render(); }
+}
+async function srvJobCreate(){
+  const any=LS.get('mta:srv:anyDest',false), localAi=LS.get('mta:srv:localAi',false);
+  const cond={destination:any?'':(val('srv-dest')||'').trim(), anyDestination:any,
+    departure:(val('srv-from')||'').trim(), start:val('srv-start'), end:val('srv-end'),
+    adults:Number(val('srv-adults'))||2, rooms:Number(val('srv-rooms'))||1,
+    targetFlight:Number(val('srv-tflight'))||0, targetStay:Number(val('srv-tstay'))||0,
+    budget:Number(val('srv-budget'))||0, localAi};
+  if(!any && !cond.destination){ toast('목적지를 입력하거나 [목적지 상관없음]을 선택하세요'); return; }
+  if(cond.start&&cond.end&&cond.end<cond.start){ toast('귀국일이 출발일보다 빠릅니다'); return; }
+  const cycle=Number(val('srv-cycle'))||0;
+  const t=activeTrip();
+  SRV.busy='작업을 등록하는 중…'; render();
+  try{
+    const r=await srvCall('/api/jobs',{method:'POST',timeout:25000,body:{type:'deal-watch',tripId:t?t.id:null,
+      title:(cond.destination||'목적지 미정')+' 특가 감시', conditions:cond, cycleMinutes:cycle, priority:5}});
+    SRV={busy:'',ok:true,msg:'작업을 등록했습니다 — PC가 '+(cycle?('매 '+cycle+'분'):'1회')+' 검색합니다 (단계 '+r.steps+'개)'};
+    render(); srvJobsReload();
+  }catch(e){ SRV={busy:'',ok:false,msg:'등록 실패 — '+srvErrText(e)}; render(); }
+}
+async function srvJobAct(id, act){
+  SRV.busy='작업 상태를 바꾸는 중…'; render();
+  try{
+    await srvCall('/api/jobs/'+encodeURIComponent(id)+'/action',{method:'POST',body:{action:act},timeout:20000});
+    SRV={busy:'',ok:true,msg:'작업을 '+({pause:'일시정지',resume:'재개',cancel:'취소',retry:'다시 실행',retry_failed:'실패만 재시도'}[act]||act)+'했습니다'};
+    render(); srvJobsReload();
+  }catch(e){ SRV={busy:'',ok:false,msg:'변경 실패 — '+srvErrText(e)}; render(); }
+}
+async function srvJobsReload(){
+  try{ const r=await srvCall('/api/jobs',{timeout:15000}); LS.set('mta:srv:jobs',{at:Date.now(),data:r}); render(); }
+  catch(e){ toast('작업 목록을 불러오지 못했어요: '+srvErrText(e).slice(0,80)); }
+}
+async function srvJobDetail(id){
+  try{
+    const d=await srvCall('/api/jobs/'+encodeURIComponent(id),{timeout:20000});
+    const p=d.job.progress||{};
+    openSheet(`<h3>${esc(d.job.title)}</h3>
+      <div class="kv"><span>상태</span><b>${esc(d.job.status)} · ${p.percent||0}%</b></div>
+      <div class="tiny muted" style="margin-top:4px">${esc(d.job.conditions.destination||'목적지 미정')} · ${esc(d.job.conditions.start||'')}~${esc(d.job.conditions.end||'')} · 주기 ${d.job.cycleMinutes||0}분</div>
+      <div class="hr-dash"></div>
+      ${d.steps.map(s=>{const pl=srvStepPill(s.status); return `<div class="kv"><span>${esc(s.label)}${s.note?`<div class="tiny muted">${esc(s.note)}</div>`:''}${s.directUrl?`<div class="tiny"><a href="${esc(s.directUrl)}" target="_blank" rel="noopener">직접 검색 링크</a></div>`:''}</span><b><span class="pill ${pl.c}">${pl.t}</span>${s.httpStatus?`<div class="tiny muted">HTTP ${s.httpStatus}</div>`:''}</b></div>`;}).join('')}
+      ${d.deals&&d.deals.length?`<div class="hr-dash"></div><b class="small">수집 가격 (판매처 첫 화면 기준)</b>${d.deals.slice(0,10).map(x=>`<div class="kv"><span>${esc(x.title||'')}<div class="tiny muted">${esc(x.seller||'')}</div></span><b>${won(x.price)}</b></div>`).join('')}`:''}
+      <div class="sheet-actions"><button class="btn ghost block" data-action="close">닫기</button></div>`);
+  }catch(e){ toast('작업 상세를 불러오지 못했어요: '+srvErrText(e).slice(0,80)); }
+}
+async function srvAlertsReload(){
+  try{ const r=await srvCall('/api/alerts',{timeout:12000}); LS.set('mta:srv:alerts',{at:Date.now(),data:r}); render(); }
+  catch(e){ toast('알림을 불러오지 못했어요: '+srvErrText(e).slice(0,80)); }
+}
+async function srvAlertsRead(){
+  try{ await srvCall('/api/alerts/read',{method:'POST',body:{},timeout:12000}); toast('모두 읽음으로 표시했어요'); srvAlertsReload(); }
+  catch(e){ toast('실패: '+srvErrText(e).slice(0,80)); }
+}
+async function srvBackupNow(){
+  try{ const r=await srvCall('/api/backup',{method:'POST',body:{reason:'앱 요청'},timeout:30000});
+    toast('백업 완료 — '+r.file+' · 무결성 '+(r.integrity==='ok'?'정상':r.integrity)); srvLoadAll(); }
+  catch(e){ toast('백업 실패: '+srvErrText(e).slice(0,90)); }
+}
+async function srvRestart(){
+  confirmSheet('서버 재시작','PC 서버를 재시작합니다. 5초 정도 연결이 끊기며, 실행 중인 검색 작업은 저장된 단계부터 이어서 재개됩니다.','재시작','srvRestartGo');
+}
+async function srvRestartGo(){
+  closeSheet();
+  try{ await srvCall('/api/admin/restart',{method:'POST',body:{},timeout:8000}); toast('재시작 요청을 보냈어요 — 잠시 후 다시 연결하세요'); }
+  catch(e){ toast('재시작 요청 실패: '+srvErrText(e).slice(0,90)); }
+  srvSave({lastTest:null}); render();
+}
+async function srvStop(){
+  confirmSheet('서버 종료','PC 서버를 끕니다. 다시 켜려면 PC에서 start.bat을 실행해야 하며, 앱에서는 켤 수 없습니다. 저장된 데이터는 그대로입니다.','종료','srvStopGo');
+}
+async function srvStopGo(){
+  closeSheet();
+  try{ await srvCall('/api/admin/stop',{method:'POST',body:{},timeout:8000}); toast('서버를 종료했습니다 — 다시 켜려면 PC에서 start.bat'); }
+  catch(e){ toast('종료 요청 실패: '+srvErrText(e).slice(0,90)); }
+  srvSave({lastTest:null}); render();
+}
+async function srvAiLoad(){
+  try{ const r=await srvCall('/api/ai/ollama/models',{timeout:30000}); LS.set('mta:srv:ai',{at:Date.now(),data:r}); toast('모델·사양을 불러왔어요'); render(); }
+  catch(e){ toast('실패: '+srvErrText(e).slice(0,90)); }
+}
+async function srvOllamaTest(){
+  try{ const r=await srvCall('/api/ai/status',{timeout:15000});
+    toast(r.ollama&&r.ollama.reachable?('Ollama 연결됨 · 모델 '+(r.ollama.models||[]).length+'개'):('Ollama 미연결 — '+(r.ollama&&r.ollama.note||'')));
+    LS.set('mta:srv:ai',{at:Date.now(),data:{...(LS.get('mta:srv:ai',{}).data||{}), installed:(r.ollama&&r.ollama.models)||[], recommended:(LS.get('mta:srv:ai',{}).data||{}).recommended||[], spec:(LS.get('mta:srv:ai',{}).data||{}).spec||{}}});
+    srvLoadAll();
+  }catch(e){ toast('실패: '+srvErrText(e).slice(0,90)); }
+}
+async function srvBackupsLoad(){
+  try{ const r=await srvCall('/api/backups',{timeout:12000}); LS.set('mta:srv:backups',{at:Date.now(),data:r}); render(); }
+  catch(e){ toast('실패: '+srvErrText(e).slice(0,90)); }
+}
+
+
+/* =====================================================================
+   V3.3 추가 지시 반영 — 5개 AI 엔진 실행 우선순위 · 개별 관리
+   1) 자체 엔진(무료) → 2) 피클(무료) → 3) ChatGPT 구독(반자동)
+   → 4) Grok 구독(반자동) → 5) OpenAI 유료(기본 OFF · 자동 호출 금지)
+   로컬 AI(Ollama)는 우선순위 5개에 포함되지 않는 '선택 엔진'으로 함께 표시한다.
+   ===================================================================== */
+const MA_ENGINES = [
+  {id:'self',   name:'자체 엔진',      icon:'🧮', cost:'무료',        costCls:'free',  how:'자동',      howShort:'자동 연동 가능',
+   brief:'규칙·확인 장소 DB·예산 3안·동선 계산 (인터넷 검색 없음)'},
+  {id:'pickle', name:'피클 무료 AI',   icon:'💬', cost:'무료',        costCls:'free',  how:'반자동',    howShort:'수동 연동(프롬프트 복사·피클 열기·답변 붙여넣기)',
+   brief:'실시간 검색·한국 정보 확인 · 피클 앱에서 답변'},
+  {id:'chatgpt',name:'ChatGPT 구독',   icon:'🟢', cost:'기존 구독',   costCls:'blue',  how:'반자동',    howShort:'수동 연동(프롬프트 복사·chatgpt.com 열기·답변 붙여넣기)',
+   brief:'일정·예산 구조화 · 가성비 비교 · 종합 분석'},
+  {id:'grok',   name:'Grok 구독',      icon:'⚡', cost:'기존 구독',   costCls:'blue',  how:'반자동',    howShort:'수동 연동(프롬프트 복사·grok.com 열기·답변 붙여넣기)',
+   brief:'최신 트렌드·현지 후기 교차검증'},
+  {id:'openai', name:'OpenAI API',     icon:'🤖', cost:'별도 유료 API', costCls:'amber', how:'자동(조건부)', howShort:'동의+키+예산 충족 시에만 자동 가능',
+   brief:'정밀 분석 · 기본 OFF · 무료/구독 실패 시 자동 호출하지 않음'}
+];
+const MA_LOCAL_ENGINE = {id:'local', name:'로컬 AI (Ollama)', icon:'🧠', cost:'무료(내 PC)', costCls:'free', how:'자동(서버 연결 시)',
+  howShort:'PC 서버 + Ollama 실행 중일 때 자동', brief:'수집 결과 분류·후기 요약 · 인터넷 검색 없음'};
+function maEngines(){ return MA_ENGINES.concat([MA_LOCAL_ENGINE]); }
+function maEngine(id){ return maEngines().find(e=>e.id===id) || {id, name:id, icon:'•', cost:'미확인', costCls:'gray', how:'미확인', howShort:'미확인', brief:''}; }
+function maNormalizeCfg(c){
+  const base={...MA_DEFAULT_CFG, ...(c||{})};
+  const known=maEngines().map(e=>e.id);
+  const order=(Array.isArray(base.order)?base.order:[]).filter(id=>known.includes(id));
+  known.forEach(id=>{ if(!order.includes(id) && id!=='local') order.push(id); });
+  const enabled={...MA_DEFAULT_CFG.enabled, ...(base.enabled||{})};
+  if(!known.includes('local') || base.order.indexOf('local')<0) enabled.local = (base.enabled&&'local' in base.enabled) ? base.enabled.local : true;
+  return {...base, order, enabled};
+}
+function maEngineState(id){
+  const s=maState(); const e=(s.engines||{})[id]||null;
+  return e || {at:null, ok:null, note:'실행 기록 없음', calls:0};
+}
+function maEngineSet(id, patch){
+  const s=maState(); const cur=maEngineState(id);
+  const eng={...(s.engines||{}), [id]:{...cur, ...(patch||{})}};
+  return maSave({engines:eng});
+}
+function maEngineConn(id){
+  const cfg=maCfg();
+  if(id==='self') return {t:'자동 가능', c:'green'};
+  if(id==='pickle') return {t:'반자동', c:'amber'};
+  if(id==='chatgpt'||id==='grok') return {t:'반자동', c:'amber'};
+  if(id==='local') return srvIsOn()?{t:'서버 연결됨', c:'green'}:{t:'서버 미연결', c:'gray'};
+  if(id==='openai'){
+    if(!cfg.enabled.openai) return {t:'꺼짐 (기본 OFF)', c:'gray'};
+    if(!aiCfg().openai.consentAt) return {t:'동의 필요', c:'amber'};
+    if(!aiHasCredential()) return {t:'키 필요', c:'amber'};
+    if(!aiProxy()) return {t:'프록시 필요(CORS)', c:'amber'};
+    const t=aiCfg().openai.lastTest;
+    return t&&t.ok?{t:'자동 가능(연결됨)', c:'green'}:{t:'연결 테스트 필요', c:'blue'};
+  }
+  return {t:'미확인', c:'gray'};
+}
+function maEngineUsage(id){
+  const st=maEngineState(id); const calls=st.calls||0;
+  if(id==='self') return calls+'회 · 0원 (기기 계산)';
+  if(id==='pickle') return calls+'회 요청 · 무료 · 남은 무료량 확인 불가(피클 앱에서 확인)';
+  if(id==='chatgpt'||id==='grok') return calls+'회 · 사용량·잔여량 확인 불가(구독 웹에서 직접 확인) · 추가 비용 없음';
+  if(id==='local') return calls+'회 · 0원 (전기 외 비용 없음) · 모델 사용량은 서버에서 확인';
+  if(id==='openai'){
+    const u=aiUsage();
+    return calls+'회 · 오늘 '+aiKrwText(u.today.krw)+' / 이번 달 '+aiKrwText(u.month.krw)+' (앱 기록 기준 · 정확한 청구는 OpenAI 콘솔)';
+  }
+  return '확인 불가';
+}
+function maEngineLast(id){
+  const st=maEngineState(id);
+  if(!st.at) return '실행 기록 없음';
+  return fmtAt(st.at)+' · '+(st.note||(st.ok?'성공':'실패'));
+}
+function maEngineRunLabel(id){
+  if(id==='self') return '지금 계산';
+  if(id==='pickle') return '피클에 요청';
+  if(id==='chatgpt'||id==='grok') return '프롬프트 복사 · 페이지 열기';
+  if(id==='local') return '로컬 AI 실행';
+  if(id==='openai') return 'OpenAI 실행';
+  return '실행';
+}
+function maEngineAnswer(id){
+  const s=maState();
+  return (s.engines||{})[id] && (s.engines[id].answer) ? s.engines[id].answer : ((s.answers||{})[id]||null);
+}
+function engineRowHtml(id, i, compact){
+  const cfg=maCfg(); const e=maEngine(id); const st=maEngineState(id);
+  const conn=maEngineConn(id); const on=!!cfg.enabled[id];
+  const ans=maEngineAnswer(id); const hasText=!!(ans && String(ans.text||'').trim().length>30);
+  return `<div class="eng ${on?'':'off'}">
+    <div class="eng-h">
+      <span class="rank">${i!=null?i:'선택'}</span>
+      <b>${e.icon} ${esc(e.name)}</b>
+      <span class="pill ${e.costCls}" style="font-size:10px">${esc(e.cost)}</span>
+      <button class="chip tiny ${on?'on':''}" data-action="maEngineToggle" data-id="${id}" aria-label="${esc(e.name)} 켜기/끄기">${on?'ON':'OFF'}</button>
+    </div>
+    ${(i!=null && !compact)?`<div class="row" style="gap:4px;justify-content:flex-end;margin-top:2px"><button class="chip tiny" data-action="maEngineUpDown" data-id="${id}" data-dir="-1">↑ 순위</button><button class="chip tiny" data-action="maEngineUpDown" data-id="${id}" data-dir="1">↓ 순위</button></div>`:''}
+    <div class="eng-meta">
+      <span class="pill ${conn.c}">${esc(conn.t)}</span>
+      <span class="tiny muted">${esc(e.howShort)}</span>
+    </div>
+    ${compact?'':`<div class="tiny muted" style="margin-top:4px">${esc(e.brief)}</div>`}
+    <div class="kv tiny"><span>마지막 실행</span><b>${esc(maEngineLast(id))}</b></div>
+    <div class="kv tiny"><span>사용량·비용</span><b style="text-align:right;max-width:66%">${esc(maEngineUsage(id))}</b></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">
+      <button class="btn ghost sm" data-action="maEngineRun" data-id="${id}" ${on?'':'disabled'}>${esc(maEngineRunLabel(id))}</button>
+      ${(id==='pickle'||id==='chatgpt'||id==='grok')?`<button class="btn ghost sm" data-action="maEnginePaste" data-id="${id}">답변 붙여넣기</button>`:''}
+      ${hasText?`<button class="btn ghost sm" data-action="maEngineApply" data-id="${id}">일정에 반영</button>`:''}
+      ${id==='openai'?`<button class="btn ghost sm" data-action="maOpenAiCfg">동의·키·예산 설정</button>`:''}
+      ${id==='local'?`<button class="btn ghost sm" data-go="server">서버 설정</button>`:''}
+    </div>
+  </div>`;
+}
+function engineTableHtml(compact){
+  const cfg=maCfg();
+  const five=MA_ENGINES.map(e=>e.id).sort((a,b)=>{
+    const ia=cfg.order.indexOf(a), ib=cfg.order.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib);
+  });
+  return `<div class="eng-list">${five.map((id,i)=>engineRowHtml(id, i+1, compact)).join('')}</div>
+  <div class="tiny muted" style="margin-top:8px">우선순위 5개 밖의 선택 엔진</div>
+  ${engineRowHtml('local', null, compact)}
+  <div class="notice" style="margin-top:10px"><span>🔒</span><div>OpenAI는 <b>기본 OFF</b>이며, 무료·구독 AI가 실패해도 <b>자동으로 호출되지 않습니다.</b> 사용자가 동의하고 API 키·월 예산을 넣은 뒤 <b>[OpenAI 실행]</b>을 눌렀을 때만, 예산 안에서 호출합니다.</div></div>`;
+}
+function maEngineMove(id, dir){
+  const cfg=maCfg(); const five=MA_ENGINES.map(e=>e.id);
+  const order=five.slice().sort((a,b)=>{
+    const ia=cfg.order.indexOf(a), ib=cfg.order.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib);
+  });
+  const i=order.indexOf(id); const j=i+dir;
+  if(i<0||j<0||j>=order.length) return;
+  [order[i],order[j]]=[order[j],order[i]];
+  maSaveCfg({order});
+}
+async function maEngineRun(id){
+  const cfg=maCfg(); const e=maEngine(id);
+  if(!cfg.enabled[id]){ toast(e.name+'가 OFF입니다 — ON으로 바꿔 주세요'); return; }
+  if(id==='self'){
+    const text=maSelfAnswer();
+    const s=maState();
+    maSave({answers:{...s.answers, self:{text, at:Date.now(), engine:'자체 엔진'}}});
+    maEngineSet('self',{at:Date.now(), ok:true, note:'예산·동선 계산 완료 · 일정 초안 '+(maParseItin(text).length)+'개', calls:(maEngineState('self').calls||0)+1,
+      answer:{text, at:Date.now(), engine:'자체 엔진'}});
+    maLogAdd('자체 엔진','답변 저장','기기 계산 · 비용 0원');
+    toast('자체 엔진 계산을 마쳤어요 — [일정에 반영]으로 일정 초안을 넣을 수 있습니다');
+    render(); return;
+  }
+  if(id==='pickle'){
+    const text=maPrompt('pickle');
+    maCopy(text, '피클 프롬프트');
+    const s=maState(); maSave({reqAt:{...s.reqAt, pickle:Date.now()}});
+    maEngineSet('pickle',{at:Date.now(), ok:null, note:'프롬프트 복사 · 피클에 요청 대기', calls:(maEngineState('pickle').calls||0)+1});
+    const a=document.createElement('a'); a.href='prompt:'+encodeURIComponent(text).replace(/%20/g,' '); a.target='_self'; a.rel='noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>render(), 400); return;
+  }
+  if(id==='chatgpt'||id==='grok'){
+    const text=maPrompt(id);
+    maCopy(text, e.name+' 프롬프트');
+    const s=maState(); maSave({reqAt:{...s.reqAt, [id]:Date.now()}});
+    maEngineSet(id,{at:Date.now(), ok:null, note:'프롬프트 복사 · 공식 페이지 열기', calls:(maEngineState(id).calls||0)+1});
+    const url=id==='chatgpt'?'https://chatgpt.com/':'https://grok.com/';
+    window.open(url, '_blank', 'noopener');
+    setTimeout(()=>render(), 400); return;
+  }
+  if(id==='local'){ await maRunLocal(); return; }
+  if(id==='openai'){ await maRunOpenAI(); return; }
+}
+function maSelfAnswer(){
+  const t=activeTrip();
+  if(!t) return '등록된 여행이 없습니다. 초기 설정 마법사로 여행을 만들면 예산 3안·동선·확인 장소를 계산합니다.';
+  const out=[aiLocalAnswer()];
+  const nights=Math.max(0, D.diff(t.start,t.end));
+  if(/제주/.test(String(t.dest))){
+    const sights=POIS.filter(p=>p.type==='sight').sort((a,b)=>aiScore(b).score-aiScore(a).score).slice(0, nights+1);
+    const foods=POIS.filter(p=>p.type==='food').slice(0, nights+1);
+    out.push('', '[일정 제안 — 앱이 확인한 장소 기준 초안]');
+    for(let i=0;i<=nights;i++){
+      const s=sights[i%Math.max(1,sights.length)], f=foods[i%Math.max(1,foods.length)];
+      out.push('Day'+(i+1)+' 10:00 '+(s?s.name:'자유 일정')+(f?(' · 13:00 '+f.name):''));
+    }
+    out.push('', '※ 좌표·영업시간·요금은 앱의 확인 자료(2026-12-07) 기준이며, 방문 전 공식 안내를 확인하세요.');
+  }else{
+    out.push('', '[일정 제안]', '확인된 장소 DB가 없는 지역이라 일정을 지어내지 않습니다. 항공·숙소·맛집 후보는 피클/ChatGPT/Grok에 요청하세요.');
+  }
+  return out.join('\n');
+}
+function maParseItin(text, trip){
+  const t=trip||activeTrip(); if(!t) return [];
+  const maxDay=Math.max(1, D.diff(t.start,t.end)+1);
+  const out=[]; let cur=null;
+  const add=(day, raw)=>{
+    let s=String(raw||'').trim().replace(/^[-•*]\s*/,'');
+    if(!s) return;
+    let time='10:00';
+    const tm=s.match(/^(\d{1,2}:\d{2})\s*/);
+    if(tm){ time=tm[1]; s=s.slice(tm[0].length).trim(); }
+    s=s.replace(/^[-–—:]\s*/,'').replace(/[.。]$/,'').trim();
+    if(!s || s.length<2) return;
+    if(s.length>60) s=s.slice(0,60);
+    const d=Math.max(1, Math.min(maxDay, Number(day)||1));
+    out.push({day:D.add(t.start, d-1), time, title:s});
+  };
+  String(text||'').split(/\n/).forEach(raw=>{
+    const line=raw.trim(); if(!line) return;
+    const m=line.match(/^(?:[-•*]\s*)?(?:day\s*(\d+)|(\d+)\s*일차)\s*[.:)\-]?\s*(.*)$/i);
+    if(m){ cur=Number(m[1]||m[2]); const rest=(m[3]||'').trim(); if(rest) rest.split(/[,，·•→]|(?:\s+-\s+)/).forEach(x=>add(cur,x)); return; }
+    if(cur && /^[-•*]/.test(line)) line.replace(/^[-•*]\s*/,'').split(/[,，·•→]|(?:\s+-\s+)/).forEach(x=>add(cur,x));
+  });
+  const seen=new Set(); const uniq=[];
+  out.forEach(x=>{ const k=x.day+'|'+x.title; if(!seen.has(k)){ seen.add(k); uniq.push(x); } });
+  return uniq.slice(0,30);
+}
+function maApplyItin(id){
+  const ans=maEngineAnswer(id);
+  const text=ans && ans.text ? ans.text : '';
+  if(!text){ toast('반영할 답변이 없습니다 — 먼저 실행하거나 답변을 붙여넣으세요'); return; }
+  const items=maParseItin(text);
+  if(!items.length){ toast('Day1 · Day2 같은 일정 줄을 찾지 못했습니다 — AI 답변에 날짜별 일정이 있는지 확인하세요'); return; }
+  const t=activeTrip(); if(!t) return;
+  const rows=items.slice(0,10).map(x=>`<div class="kv"><span>${D.label(x.day)} ${esc(x.time)}</span><b style="text-align:right;max-width:64%">${esc(x.title)}</b></div>`).join('');
+  openSheet(`<h3>일정에 반영</h3>
+    <p class="small muted"><b>${esc(maEngine(id).name)}</b> 답변에서 일정 ${items.length}개를 찾았습니다. 내 여행(${esc(t.title)})의 일정에 추가합니다. 기존 일정은 지우지 않습니다.</p>
+    ${rows}${items.length>10?`<div class="tiny muted">외 ${items.length-10}개</div>`:''}
+    <div class="sheet-actions"><button class="btn block" data-action="maApplyItinGo" data-id="${id}" data-count="${items.length}">일정에 추가</button>
+    <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`);
+}
+function maApplyItinGo(el){
+  const id=el.dataset.id; const ans=maEngineAnswer(id); if(!ans) return;
+  const t=activeTrip(); if(!t) return;
+  const items=maParseItin(ans.text);
+  const existing=allItin(t.id);
+  const titles=new Set(existing.map(i=>String(i.title||'').trim()));
+  let order=existing.length?Math.max(...existing.map(i=>i.order||0))+1:0;
+  let added=0;
+  items.forEach(x=>{
+    if(titles.has(x.title)) return;
+    titles.add(x.title);
+    saveItin({id:uid('it'), tripId:t.id, day:x.day, time:x.time, title:x.title, cost:0, transport:'-', poiId:null, dur:'', lock:false, order:order++,
+      aiSource:id, aiEngine:maEngine(id).name, aiAt:Date.now()});
+    added++;
+  });
+  const st=maEngineState(id);
+  maEngineSet(id,{at:Date.now(), ok:true, note:'답변에서 일정 '+added+'개 반영'+(items.length-added?(' · 중복 '+(items.length-added)+'개 제외'):''), calls:st.calls||0});
+  maLogAdd(maEngine(id).name,'내 여행 일정','일정 '+added+'개 반영');
+  closeSheet();
+  toast(added?('일정 '+added+'개를 추가했어요'):'이미 같은 일정이 있어 추가하지 않았습니다');
+  go('itinerary');
+}
+
+
+/* =====================================================================
+   V3.3 — 액션 등록 (기존 NEW_ACTIONS 에 이어 붙임)
+   ===================================================================== */
+Object.assign(NEW_ACTIONS, {
+  /* ---- 멀티 AI ---- */
+  maSaveCond: ()=>{
+    const c=maState().cond;
+    const next={...c, dest:(val('ma-dest')||'').trim(), from:(val('ma-from')||'').trim(),
+      start:val('ma-start')||c.start, end:val('ma-end')||c.end,
+      adults:Math.max(1,Number(val('ma-adults'))||1), budget:Math.max(0,Number(val('ma-budget'))||0)};
+    if(next.end<next.start){ toast('귀국일이 출발일보다 빠릅니다'); return; }
+    const changed=maHash(c)!==maHash(next);
+    maSave({cond:next, condHash:maHash(next)});
+    toast(changed?'조건을 저장했어요 — 바뀐 항목만 다시 물어보면 됩니다':'조건을 저장했어요');
+    render();
+  },
+  maResetCond: ()=>{ maSave({cond:maCondFromTrip(), condHash:maHash(maCondFromTrip())}); toast('내 여행 조건으로 다시 채웠어요'); render(); },
+  maMode: (el)=>{
+    const id=el.dataset.id; const c=maCfg();
+    const en={...c.enabled, openai: id==='free'?false:c.enabled.openai};
+    maSaveCfg({mode:id, enabled:en});
+    toast('운영 모드를 '+maModeLabel(id)+'로 바꿨어요'+(id==='free'?' — 유료 호출 없음':''));
+    render();
+  },
+  maUp: (el)=>{
+    const c=maCfg(); const i=c.order.indexOf(el.dataset.id); if(i<=0) return;
+    const o=c.order.slice(); [o[i-1],o[i]]=[o[i],o[i-1]]; maSaveCfg({order:o}); render();
+  },
+  maDown: (el)=>{
+    const c=maCfg(); const i=c.order.indexOf(el.dataset.id); if(i<0||i>=c.order.length-1) return;
+    const o=c.order.slice(); [o[i+1],o[i]]=[o[i],o[i+1]]; maSaveCfg({order:o}); render();
+  },
+  maToggleAi: (el)=>{
+    const id=el.dataset.id; const c=maCfg();
+    maSaveCfg({enabled:{...c.enabled, [id]:!c.enabled[id]}});
+    toast((AI_ROSTER.find(a=>a.id===id)||{}).name+' '+(c.enabled[id]?'OFF':'ON'));
+    render();
+  },
+  maEditRole: (el)=>{
+    const id=el.dataset.id; const a=AI_ROSTER.find(x=>x.id===id)||{name:id};
+    openSheet(`<h3>${esc(a.name)} 역할</h3>
+      <p class="tiny muted">이 역할 설명이 프롬프트에 들어갑니다. AI가 실제로 지원하는 기능에 맞게 바꾸세요.</p>
+      <textarea class="input" id="ma-role" rows="5">${esc(maRole(id))}</textarea>
+      <div class="sheet-actions"><button class="btn block" data-action="maSaveRole" data-id="${id}">저장</button>
+      <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`);
+  },
+  maSaveRole: (el)=>{
+    const id=el.dataset.id; const v=(val('ma-role')||'').trim();
+    if(!v){ toast('역할을 입력해 주세요'); return; }
+    maSaveCfg({roles:{...maCfg().roles, [id]:v}}); closeSheet(); toast('역할을 저장했어요'); render();
+  },
+  maCopyPrompt: (el)=>{
+    const id=el.dataset.id; const a=AI_ROSTER.find(x=>x.id===id)||{name:id};
+    maCopy(maPrompt(id), a.name+' 프롬프트');
+    const s=maState(); maSave({reqAt:{...s.reqAt, [id]:Date.now()}});
+    render();
+  },
+  maOpenPaste: (el)=>maOpenPaste(el.dataset.id),
+  maSavePaste: (el)=>{
+    const id=el.dataset.id; const txt=(val('ma-paste')||'').trim();
+    if(txt.length<10){ toast('답변을 붙여넣어 주세요'); return; }
+    const s=maState();
+    maSave({answers:{...s.answers, [id]:{text:txt.slice(0,60000), at:Date.now(), engine:'붙여넣기'}}});
+    maLogAdd((AI_ROSTER.find(a=>a.id===id)||{}).name||id,'답변 저장','붙여넣기 '+txt.length+'자');
+    closeSheet(); toast('답변을 저장했어요'); render();
+  },
+  maPasteFile: ()=>{ const f=document.getElementById('ma-file'); if(f) f.click(); },
+  maDelAnswer: (el)=>{
+    const id=el.dataset.id; const s=maState(); const ans={...s.answers}; delete ans[id];
+    maSave({answers:ans}); closeSheet(); toast('답변을 삭제했어요'); render();
+  },
+  maRunLocal: ()=>maRunLocal(),
+  maRunOpenAI: ()=>maRunOpenAI(),
+  maAnalyze: ()=>maAnalyze(),
+  maCopySummary: ()=>maCopy(maSummaryText(), '비교 요약'),
+  maVerifyPickle: ()=>{
+    const text=maVerifyPrompt();
+    const s=maState(); maSave({reqAt:{...s.reqAt, pickle:Date.now()}});
+    const a=document.createElement('a'); a.href='prompt:'+encodeURIComponent(text).replace(/%20/g,' '); a.target='_self'; a.rel='noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('피클 검증 요청을 열었어요 — 피클이 실제 판매처를 확인합니다');
+    setTimeout(()=>render(),300);
+  },
+  maApplyBudget: ()=>{
+    const a=maState().analysis; if(!a) return;
+    const mid=c=>Math.round((c.low+c.high)/2);
+    const cats=['flight','stay','food','transport','activity'];
+    const parts=a.consensus.filter(c=>cats.includes(c.cat));
+    const totalC=a.consensus.find(c=>c.cat==='total');
+    let total=totalC?mid(totalC):parts.reduce((s,c)=>s+mid(c),0);
+    if(!total){ toast('합의된 금액이 없어 적용할 수 없습니다 — 불일치 항목을 먼저 확인하세요'); return; }
+    const detail=totalC?('총예산 합의 '+won(totalC.low)+'~'+won(totalC.high)):parts.map(c=>c.label+' '+won(mid(c))).join(' + ');
+    const t=activeTrip(); if(!t){ toast('여행이 없습니다'); return; }
+    openSheet(`<h3>예산 참고값 적용</h3>
+      <p class="small muted">AI 답변에서 <b>2개 이상 AI가 합의한 값</b>만 더한 추정입니다. 실제 판매처 확인 전 값이므로 예산을 참고값으로만 바꿉니다.</p>
+      <div class="kv"><span>적용할 예산</span><b>${won(total)}</b></div>
+      <div class="kv"><span>근거</span><b style="text-align:right;max-width:62%">${esc(detail||'')}</b></div>
+      <div class="kv"><span>현재 예산</span><b>${t.budget?won(t.budget):'미정'}</b></div>
+      <div class="sheet-actions"><button class="btn block" data-action="maApplyBudgetGo" data-total="${total}">이 값으로 예산 바꾸기</button>
+      <button class="btn ghost block" style="margin-top:8px" data-action="close">취소</button></div>`);
+  },
+  maApplyBudgetGo: (el)=>{
+    const total=Number(el.dataset.total)||0; const t=activeTrip(); if(!t||!total) return;
+    t.budget=total; upsertTrip(t,false);
+    LS.set('mta:multi:applied:'+t.id,{total, at:Date.now(), source:'멀티 AI 합의값'});
+    closeSheet(); toast('예산을 '+won(total)+'으로 바꿨어요 (AI 합의 추정값)'); render();
+  },
+  maCopyRemaining: ()=>{
+    const r=maRemaining();
+    maCopy(r.length?('남은 작업\n- '+r.join('\n- ')):'남은 작업이 없습니다', '남은 작업');
+  },
+
+  /* ---- 5개 엔진 ---- */
+  maEngineRun: (el)=>maEngineRun(el.dataset.id),
+  maEngineToggle: (el)=>{
+    const id=el.dataset.id; const c=maCfg();
+    maSaveCfg({enabled:{...c.enabled, [id]:!c.enabled[id]}});
+    if(id==='openai' && c.enabled[id]){ maLogAdd('OpenAI','사용자','유료 엔진 OFF'); }
+    toast(maEngine(id).name+' '+(c.enabled[id]?'OFF':'ON'));
+    render();
+  },
+  maEngineUpDown: (el)=>{ maEngineMove(el.dataset.id, Number(el.dataset.dir)||0); render(); },
+  maEnginePaste: (el)=>maOpenPaste(el.dataset.id),
+  maEngineApply: (el)=>maApplyItin(el.dataset.id),
+  maApplyItinGo: (el)=>maApplyItinGo(el),
+  maOpenAiCfg: ()=>{ const c=aiCfg(); if(!c.openai.on) openAiToggle(); else go('ai'); },
+
+  /* ---- PC 서버 ---- */
+  srvTest: ()=>srvTest(),
+  srvSaveCfg: ()=>srvSaveCfgAct(),
+  srvRefresh: ()=>{ const u=(val('srv-url')||'').trim(); if(u) srvSave({url:u.replace(/\/+$/,'')}); const tk=(val('srv-token')||'').trim(); if(tk) srvTokenSet(tk); srvLoadAll(); },
+  srvClearToken: ()=>{ srvTokenSet(''); srvSave({tokenSet:false, lastTest:null}); toast('토큰을 삭제했어요'); render(); },
+  srvPush: ()=>srvPush(),
+  srvPull: ()=>srvPull(),
+  srvJobCreate: ()=>srvJobCreate(),
+  srvJobAct: (el)=>srvJobAct(el.dataset.id, el.dataset.act),
+  srvJobDetail: (el)=>srvJobDetail(el.dataset.id),
+  srvJobsReload: ()=>srvJobsReload(),
+  srvAlertsReload: ()=>srvAlertsReload(),
+  srvAlertsRead: ()=>srvAlertsRead(),
+  srvBackupNow: ()=>srvBackupNow(),
+  srvBackupsLoad: ()=>srvBackupsLoad(),
+  srvRestart: ()=>srvRestart(),
+  srvRestartGo: ()=>srvRestartGo(),
+  srvStop: ()=>srvStop(),
+  srvStopGo: ()=>srvStopGo(),
+  srvAiLoad: ()=>srvAiLoad(),
+  srvOllamaTest: ()=>srvOllamaTest(),
+  srvToggleAny: ()=>{ LS.set('mta:srv:anyDest', !LS.get('mta:srv:anyDest',false)); render(); },
+  srvToggleLocal: ()=>{ LS.set('mta:srv:localAi', !LS.get('mta:srv:localAi',false)); render(); }
+});
+
 
 /* =====================================================================
    init

@@ -1,8 +1,8 @@
 /* MY TRAVEL AI service worker — offline shell, never caches API responses
-   V3.0: 캐시 이름을 올리고(v8 → v9), index.html·루트·version.json 은 항상
+   V3.3: 캐시 이름을 올리고(v9 → v10), index.html·루트·version.json 은 항상
    network-first + cache:no-store 로 받아 구버전 화면이 고착되지 않게 한다.
    새 버전 배포 시 이 값과 APP_VERSION(index.html)·version.json 을 함께 올린다. */
-const CACHE = 'mta-v9';
+const CACHE = 'mta-v10';
 const ASSETS = ['./', './index.html', './version.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
