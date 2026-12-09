@@ -938,16 +938,20 @@ function renderBrowserStatusCard(){
   }
   const p = browserProbe() || {};
   const sessions = (BROWSER.channels||[]).filter(c=>c.has_session);
+  const prof = (BROWSER.profile || {});
+  const recovered = Number(prof.recoveries || 0);
   const rows = [
     `<div class="calcrow"><span>Playwright</span><b>${p.installed?"설치됨 "+esc(p.version||""):"없음"}</b></div>`,
     `<div class="calcrow"><span>chromium</span><b>${p.browser?"설치됨":"없음"}</b></div>`,
     `<div class="calcrow"><span>세션 저장</span><b>${sessions.length}곳</b></div>`,
-    `<div class="calcrow"><span>창 열기</span><b>${BROWSER.headless_forced?"헤드리스(강제)":"PC 화면(headed)"}</b></div>`
+    `<div class="calcrow"><span>창 열기</span><b>${BROWSER.headless_forced?"헤드리스(강제)":"PC 화면(headed)"}</b></div>`,
+    `<div class="calcrow"><span>브라우저 창</span><b>${prof.ctx_alive?"열려 있음":"닫혀 있음 (다음 명령에 자동으로 염)"}</b></div>`
   ].join("");
   const sess = sessions.length
     ? sessions.map(c=>`<span class="badge" style="margin:2px 4px 0 0">${esc(c.name||c.channel)} · ${esc((c.saved_at||"").slice(5,16).replace("T"," "))}</span>`).join("")
     : `<div class="tiny">아직 저장된 세션이 없습니다. [채널] 탭에서 🔑 PC 로그인 연결을 누르세요.</div>`;
   el.innerHTML = rows + `<div style="margin-top:8px">${sess}</div>
+    ${recovered?`<div class="tiny" style="margin-top:6px">닫힌 창 자동복구 ${recovered}회</div>`:""}
     ${(!p.installed||!p.browser)?`<div class="tiny" style="margin-top:8px">설치: <span class="srv-url">${esc(installCmd())}</span> (또는 install_auto.bat)</div>`:""}
     <div class="row" style="gap:6px;margin-top:9px;flex-wrap:wrap">
       <button class="btn sm" data-act="pwrefresh">상태 새로고침</button>
