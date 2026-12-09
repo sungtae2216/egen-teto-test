@@ -2816,7 +2816,7 @@ def _render_html(url, channel, timeout_ms=30000):
     return html, final, mode
 
 
-def _render_capture_json(url, timeout_ms=35000, wait_ms=4000, need=("preuser",)):
+def _render_capture_json(url, timeout_ms=30000, wait_ms=3500, need=("preuser",)):
     """(V1.4) 페이지를 임시 헤드리스 브라우저로 열고, 그리는 동안 받은 JSON 응답을 모읍니다.
 
     무신사처럼 Cloudflare 보안 확인 뒤에 목록 JSON 을 내려주는 사이트용입니다.
@@ -2853,16 +2853,16 @@ def _render_capture_json(url, timeout_ms=35000, wait_ms=4000, need=("preuser",))
             except Exception as e:
                 log("capture goto warn (%s): %s" % (_host_of(url), type(e).__name__))
             try:
-                page.wait_for_load_state("networkidle", timeout=min(8000, timeout_ms))
+                page.wait_for_load_state("networkidle", timeout=min(6000, timeout_ms))
             except Exception:
                 pass
             page.wait_for_timeout(wait_ms)
-            for _ in range(2):          # 보안 확인 화면이면 잠시 더 기다립니다
+            # 보안 확인(Cloudflare) 화면이면 한 번만 잠깐 더 기다리고, 계속 막히면 빨리 포기합니다.
+            # (매번 20초씩 기다리면 [실시간 조회] 전체가 느려짐)
+            html = page.content()
+            if ("보안 확인" in html) or ("Just a moment" in html):
+                page.wait_for_timeout(3500)
                 html = page.content()
-                if ("보안 확인" in html) or ("Just a moment" in html):
-                    page.wait_for_timeout(4000)
-                else:
-                    break
             html, final = page.content(), page.url
         finally:
             if ctx is not None:
