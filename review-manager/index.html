@@ -100,7 +100,7 @@ h2.sec .sp{margin-left:auto;font-size:12px;color:var(--sub);font-weight:600}
 .badge.app{color:var(--sub);}
 .badge.dday{color:var(--accent2)}
 .badge.hot{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
-input[type=text],input[type=url],input[type=number],input[type=date],select,textarea{
+input[type=text],input[type=url],input[type=number],input[type=date],input[type=password],select,textarea{
   width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);
   border-radius:11px;padding:10px 12px;font-size:14px;font-family:inherit;outline:none}
 input:focus,select:focus,textarea:focus{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
@@ -531,10 +531,8 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <div id="cloudOut">
         <button class="btn block" data-cloud-act="google" style="margin-bottom:8px">Google 계정으로 로그인</button>
         <p class="tiny" style="margin:0 0 8px;line-height:1.55">아이폰 홈 화면 앱에서는 Google 창이 막히면 이동 방식으로 다시 시도합니다. 그래도 안 되면 아래 이메일 로그인을 쓰세요.</p>
-        <div class="grid2">
-          <div class="field"><label class="f">이메일</label><input type="text" id="cloudEmail" autocomplete="username" inputmode="email" placeholder="name@example.com"></div>
-          <div class="field"><label class="f">비밀번호</label><input type="password" id="cloudPass" autocomplete="current-password" placeholder="6자 이상"></div>
-        </div>
+        <div class="field"><label class="f">이메일</label><input type="text" id="cloudEmail" autocomplete="username" inputmode="email" placeholder="name@example.com"></div>
+        <div class="field"><label class="f">비밀번호</label><input type="password" id="cloudPass" autocomplete="current-password" placeholder="6자 이상"></div>
         <div class="row" style="gap:6px;flex-wrap:wrap">
           <button class="btn primary" data-cloud-act="signin">로그인</button>
           <button class="btn" data-cloud-act="signup">회원가입</button>
