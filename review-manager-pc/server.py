@@ -46,7 +46,7 @@ from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "리뷰헌터 PRO PC서버"
-APP_VERSION = "1.3.2"
+APP_VERSION = "1.4.0"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(os.environ.get("RH_DATA_DIR") or os.path.join(BASE_DIR, "data"))
 SESSIONS_DIR = os.path.join(DATA_DIR, "sessions")
@@ -267,7 +267,8 @@ MEDIA_PATTERNS = [
 ]
 PLACE_CODE = {
     "방문형": "visit", "방문": "visit", "배송형": "delivery", "배송": "delivery",
-    "포장형": "takeout", "포장": "takeout", "재택": "online", "온라인": "online",
+    "포장형": "takeout", "포장": "takeout", "테이크아웃": "takeout",
+    "재택": "online", "온라인": "online",
     "기자단": "reporter", "구매평": "review",
 }
 
@@ -404,9 +405,15 @@ CHANNELS = [
     },
     {
         "id": "revu", "name": "레뷰", "url": "https://www.revu.net/",
-        "home": "https://www.revu.net/", "web": "login",
-        "login": ["네이버", "카카오", "자체ID"], "paid": False,
-        "note": "캠페인 목록이 로그인 후에 열립니다. 앱에서 로그인 후 직접 확인하세요.",
+        "home": "https://www.revu.net/", "web": "live",
+        "login": ["네이버", "카카오", "자체ID"], "paid": True,
+        "note": "V1.4: 홈 공개 API로 카테고리까지 모아 150건 안팎(중복 제거). 로그인하면 카테고리 전체 목록도 읽습니다.",
+    },
+    {
+        "id": "musinsa", "name": "무신사 체험단", "url": "https://www.musinsa.com/preuser/main",
+        "home": "https://www.musinsa.com/", "web": "live",
+        "login": ["무신사" ], "paid": False,
+        "note": "무신사 프리유저(체험단). 로그인 없이 공개 목록을 PC 브라우저로 읽습니다.",
     },
     {
         "id": "supermembers", "name": "슈퍼멤버스", "url": "https://www.supermembers.co.kr/",
@@ -823,6 +830,333 @@ def parse_ccup():
     return items, None
 
 
+# ----------------------------------------------------------------------------
+# 파서: 레뷰 (V1.4 — 공개 JSON API + 카테고리 확장)
+#   홈 화면의 네 섹션(신청 급상승·마감임박·선정확률 높은·프리미어)은 로그인 없이
+#   api.weble.net/v1/campaigns/{trending,deadline,high-selection,premier} 로 열립니다.
+#   trending 은 cat=카테고리 로 목록이 바뀌므로, 카테고리를 모두 돌면 중복 제거 후
+#   150건 안팎이 모입니다. (2026-12-10 실제 응답으로 확인)
+#   /category/*·/campaigns 같은 화면 라우트는 로그인 후에만 열려서(로그인 페이지로 이동)
+#   로그인 세션이 있고 공개 API가 비었을 때만 렌더 폴백으로 읽습니다.
+# ----------------------------------------------------------------------------
+REVU_API = "https://api.weble.net"
+REVU_HEADERS = {"Accept": "application/json", "Referer": "https://www.revu.net/",
+                "Origin": "https://www.revu.net"}
+REVU_MEDIA_LABEL = {"blog": "블로그", "instagram": "인스타", "insta": "인스타",
+                    "reels": "릴스", "clip": "네이버 클립", "youtube": "유튜브",
+                    "shorts": "유튜브 쇼츠", "tiktok": "틱톡",
+                    "naver_influencer": "블로그"}
+# 홈 '신청 급상승' 탭 + 캠페인 카테고리(카테고리 모달의 CATEGORY_LIST 와 같은 값)
+REVU_TRENDING_CATS = [None, "맛집", "제품/생활", "제품/유아동", "제품/디지털", "제품/뷰티",
+                      "제품/패션", "제품/도서", "제품/식품", "서비스/웹서비스",
+                      "서비스/모바일앱", "서비스/이벤트", "서비스/교육", "기자단",
+                      "반려동물", "문화"]
+REVU_SECTIONS = [("deadline", {"limit": 10, "page": 1}),
+                 ("high-selection", {"limit": 10, "page": 1}),
+                 ("premier", {"limit": 12, "page": 1})]
+MAX_ITEMS_REVU = 240
+REVU_PLACE_WORDS = ("방문형", "배송형", "포장형", "테이크아웃", "온라인", "기자단", "구매평")
+
+
+def _revu_json(path, params=None, timeout=FETCH_TIMEOUT):
+    url = REVU_API + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    st, text, _ = http_get(url, REVU_HEADERS, timeout=timeout)
+    return json.loads(text)
+
+
+def _revu_place(cats):
+    for c in cats or []:
+        if c in REVU_PLACE_WORDS:
+            return "포장형" if c == "테이크아웃" else c
+    return ""
+
+
+def revu_item(o, section):
+    """레뷰 API 응답 한 건 → 표준 캠페인 항목."""
+    cid = o.get("id")
+    cd = o.get("campaignData") or {}
+    cs = o.get("campaignStats") or {}
+    cats = o.get("category") or []
+    point = to_int(cd.get("point"))
+    reward = norm_space(cd.get("reward"))
+    title = norm_space(o.get("item") or o.get("title") or "")
+    if not title:
+        return None
+    # 제공 내역이 '레뷰 포인트'뿐이면 = 제품 없이 포인트만 주는 페이백 캠페인
+    payback = bool(point) and reward.replace(" ", "") in ("레뷰포인트", "포인트")
+    if payback:
+        offer = "레뷰 포인트 %sP 페이백" % format(point, ",")
+    elif reward:
+        offer = reward + ((" · +%sP" % format(point, ",")) if point else "")
+    else:
+        offer = ""
+    place = _revu_place(cats)
+    region = ""
+    venue = o.get("venue") or {}
+    if venue.get("addressFirst"):
+        region = norm_space(venue.get("addressFirst")).split(" ")[0]
+    else:
+        m = re.match(r"\[([^\]]{1,12})\]", title)
+        if m:
+            region = m.group(1)
+    mlabel = REVU_MEDIA_LABEL.get((o.get("media") or "").lower(), "")
+    close_at = o.get("requestEndedOn") or o.get("endedOn")
+    dday = o.get("byDeadline")
+    if not isinstance(dday, int):
+        dday = dday_from_iso(close_at)
+    it = make_item(
+        id="revu:%s" % cid, channel="revu", channel_name="레뷰",
+        title=title, offer=offer,
+        cost_type="paid" if payback else "free",
+        pay_type="페이백" if payback else None,
+        media=([mlabel] if mlabel else []),
+        place_type=place, region=region,
+        applicants=cs.get("requestCount"), recruit=o.get("reviewerLimit"),
+        dday=dday, close_at=close_at,
+        image=o.get("thumbnail") or "",
+        url="https://www.revu.net/campaign/%s" % cid,
+        source="https://www.revu.net/",
+        extra={"section": section, "point": point, "type": o.get("type"),
+               "raw_media": o.get("media"), "category": cats[:4]},
+    )
+    if payback:
+        it["cashback"] = point
+    return it
+
+
+def parse_revu():
+    """레뷰 공개 API 로 섹션 3종 + 카테고리 전체를 모아 중복 제거."""
+    found = {}
+    errors = []
+    jobs = []
+    for name, q in REVU_SECTIONS:
+        jobs.append(("/v1/campaigns/%s" % name, q, name))
+    for cat in REVU_TRENDING_CATS:
+        p = {"VERSION": "v1"}
+        if cat:
+            p["cat"] = cat
+        jobs.append(("/v1/campaigns/trending", p, "trending" if cat is None else "cat:%s" % cat))
+
+    def run(job):
+        path, params, label = job
+        last = None
+        for attempt in (0, 1):
+            try:
+                return label, _revu_json(path, params)
+            except urllib.error.HTTPError as e:
+                last = e
+                if e.code == 429 and attempt == 0:   # 잠시 쉬었다 한 번만 재시도
+                    time.sleep(1.5)
+                    continue
+                raise
+            except Exception as e:
+                last = e
+                if attempt == 0:
+                    time.sleep(0.6)
+                    continue
+                raise
+        raise last or RuntimeError("no response")
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(run, j) for j in jobs]
+        for f in as_completed(futs):
+            try:
+                label, d = f.result()
+            except Exception as e:
+                errors.append("%s:%s" % (type(e).__name__, str(e)[:40]))
+                continue
+            for o in (d or {}).get("items") or []:
+                cid = o.get("id")
+                if not cid or cid in found:
+                    continue
+                try:
+                    it = revu_item(o, label)
+                except Exception:
+                    it = None
+                if it:
+                    found[cid] = it
+
+    items = list(found.values())
+    # 신청 기간이 이미 끝난 캠페인은 빼고 보여줍니다(레뷰 '마감임박' 목록에는 지난 캠페인도 섞입니다).
+    # 한 건도 안 남으면 그냥 전체를 돌려줍니다(정보가 0건이 되지 않도록).
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    def _open(it):
+        c = (it.get("close_at") or "")[:10]
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", c):
+            return True
+        return c >= today
+    fresh = [i for i in items if _open(i)]
+    items = (fresh or items)[:MAX_ITEMS_REVU]
+    if not items:
+        return None, "레뷰 공개 API 응답이 비어 있습니다 (%s)" % (", ".join(errors[:3]) or "사유 없음")
+    return items, None
+
+
+def revu_session_extra(limit_urls=3):
+    """공개 API 가 비었을 때만: 저장된 레뷰 로그인 세션으로 카테고리 화면을 렌더."""
+    if not load_session("revu"):
+        return []
+    if not playwright_probe().get("ready"):
+        return []
+    out = []
+    for u in (SESSION_CHANNELS.get("revu", {}).get("list_urls") or [])[:limit_urls]:
+        try:
+            html, final, _ = _render_html(u, "revu", timeout_ms=20000)
+            if _looks_like_login(final):
+                continue
+            out.extend(parse_session_html(html, "revu", final))
+        except Exception:
+            continue
+    return out
+
+
+# ----------------------------------------------------------------------------
+# 파서: 무신사 체험단 '프리유저' (V1.4)
+#   https://www.musinsa.com/preuser/main — 로그인 없이 공개 목록.
+#   사이트가 Cloudflare 보안 확인을 걸어 두어, 일반 HTTP 로는 403 이 날 수 있습니다.
+#   → ① JSON 이 그대로 오면 그대로 파싱, ② 아니면 PC의 크로미움(Playwright)으로 열어
+#     XHR 응답(JSON)을 캡처, ③ 그래도 없으면 렌더된 DOM 카드에서 링크·제목을 읽습니다.
+#   셋 다 실패하면 0건 + 사유만 돌려줍니다(가짜 데이터 금지).
+# ----------------------------------------------------------------------------
+MUSINSA_PREUSER_URL = "https://www.musinsa.com/preuser/main"
+MAX_ITEMS_MUSINSA = 60
+
+
+def musinsa_rows(payload):
+    """응답 JSON 안에서 캠페인 배열(content[..])을 찾아냅니다."""
+    def walk(node, depth=0):
+        if depth > 6:
+            return None
+        if isinstance(node, dict):
+            rows = node.get("content")
+            if isinstance(rows, list) and rows and isinstance(rows[0], dict) \
+                    and ("name" in rows[0] or "eventId" in rows[0] or "mainImage" in rows[0]):
+                return rows
+            for v in node.values():
+                r = walk(v, depth + 1)
+                if r:
+                    return r
+        elif isinstance(node, list):
+            for v in node:
+                r = walk(v, depth + 1)
+                if r:
+                    return r
+        return None
+    return walk(payload) or []
+
+
+def musinsa_item(o):
+    eid = o.get("id") or o.get("eventId")
+    if not eid:
+        return None
+    name = norm_space(o.get("name") or "")
+    if not name:
+        return None
+    title = re.sub(r"\s*체험단\s*\d+\s*명\s*모집\s*$", "", name).strip() or name
+    brand = ((o.get("brand") or {}).get("name") or o.get("brandName") or "").strip()
+    prods = o.get("products") or []
+    rep = next((p for p in prods if p.get("isRepresentative")), prods[0] if prods else {})
+    prices = rep.get("prices") or {}
+    sale = to_int((prices.get("salePrice") or {}).get("value"))
+    normal = to_int((prices.get("normalPrice") or {}).get("value"))
+    offer = brand
+    if rep.get("name"):
+        offer = (offer + " · " if offer else "") + norm_space(rep["name"])[:60]
+    end = o.get("endDate")
+    it = make_item(
+        id="musinsa:%s" % eid, channel="musinsa", channel_name="무신사 체험단",
+        title=title, offer=offer[:120],
+        cost_type="free", pay_type=None,
+        place_type="배송형",
+        applicants=to_int(o.get("applicantsCount")),
+        recruit=to_int(o.get("recruitmentCount")),
+        close_at=end, dday=dday_from_iso(end) if end else None,
+        image=o.get("mainImage") or "",
+        url="https://www.musinsa.com/preuser/events/%s" % eid,
+        source="https://www.musinsa.com/preuser/main",
+        extra={"brand": brand, "price": sale or None, "normal_price": normal or None,
+               "state": o.get("state"), "event_type": o.get("type")},
+    )
+    return it
+
+
+def _musinsa_dom_items(html):
+    """렌더된 DOM 에서 /preuser/events/{id} 링크 카드를 최소한으로 건집니다."""
+    out = []
+    seen = set()
+    for m in re.finditer(r'<a\b[^>]*href="([^"]*?/preuser/events/(\d+)[^"]*)"[^>]*>(.*?)</a>', html or "", re.S | re.I):
+        href, eid, inner = m.group(1), m.group(2), m.group(3)
+        if eid in seen:
+            continue
+        text = strip_tags(inner)
+        if len(text) < 4:
+            continue
+        seen.add(eid)
+        title = re.sub(r"\s*체험단\s*\d+\s*명\s*모집\s*$", "", text).strip()
+        title = norm_space(title)[:80]
+        img = re.search(r'<img[^>]+(?:src|data-src)="([^"]+)"', inner, re.I)
+        dday = re.search(r"D-(\d+)", text)
+        out.append(make_item(
+            id="musinsa:%s" % eid, channel="musinsa", channel_name="무신사 체험단",
+            title=title, offer="", cost_type="free", place_type="배송형",
+            dday=to_int(dday.group(1)) if dday else None,
+            image=(urllib.parse.urljoin("https://www.musinsa.com", img.group(1)) if img else ""),
+            url=urllib.parse.urljoin("https://www.musinsa.com", href),
+            source="https://www.musinsa.com/preuser/main",
+            extra={"dom": True},
+        ))
+        if len(out) >= MAX_ITEMS_MUSINSA:
+            break
+    return out
+
+
+def parse_musinsa():
+    """무신사 프리유저(체험단) 목록. 실패하면 0건 + 사유."""
+    # ① 일반 HTTP 로 JSON 이 오는 경우
+    try:
+        st, text, _ = http_get(MUSINSA_PREUSER_URL, {"Accept": "application/json",
+                                                    "Accept-Language": "ko-KR,ko;q=0.9"}, timeout=20)
+        body = (text or "").lstrip()
+        if body.startswith("{"):
+            items = [musinsa_item(o) for o in musinsa_rows(json.loads(body))]
+            items = [i for i in items if i][:MAX_ITEMS_MUSINSA]
+            if items:
+                return items, None
+    except Exception:
+        pass
+
+    # ② PC 크로미움으로 열어 XHR JSON 캡처 (Cloudflare 보안 확인 통과 후)
+    probe = playwright_probe()
+    if not probe.get("ready"):
+        return None, ("무신사는 Cloudflare 보안 확인을 써서 일반 HTTP 로는 막힙니다(HTTP 403). "
+                      "PC 자동화(Playwright)를 설치하면 [실시간 조회]에서 PC 브라우저로 읽습니다.")
+    try:
+        bodies, html, _final = _render_capture_json(MUSINSA_PREUSER_URL, timeout_ms=35000)
+    except Exception as e:
+        msg = "%s: %s" % (type(e).__name__, str(e)[:120].replace("\n", " "))
+        if "브라우저" in str(e) or "launch" in str(e).lower():
+            return None, ("PC 크로미움을 열지 못했습니다 — install_auto.bat 로 Playwright 설치 후 다시 시도하세요. (%s)" % msg)
+        return None, "무신사 페이지를 열지 못했습니다: %s" % msg
+    for b in bodies:
+        try:
+            rows = musinsa_rows(json.loads(b))
+        except Exception:
+            continue
+        items = [musinsa_item(o) for o in rows]
+        items = [i for i in items if i][:MAX_ITEMS_MUSINSA]
+        if items:
+            return items, None
+    items = _musinsa_dom_items(html)
+    if items:
+        return items, None
+    if "보안 확인" in (html or "") or "Just a moment" in (html or "") or "cf-" in (html or ""):
+        return None, ("무신사 Cloudflare 보안 확인에 막혔습니다. PC 브라우저(엣지·크롬)로 "
+                      "musinsa.com 을 한 번 열어 통과시킨 뒤 다시 조회해 보세요.")
+    return None, "무신사 프리유저 목록 구조를 읽지 못했습니다(사이트 개편 가능)."
+
+
 PARSERS = {
     "reviewnote": parse_reviewnote,
     "chvu": parse_chvu,
@@ -830,17 +1164,19 @@ PARSERS = {
     "reviewplace": parse_reviewplace,
     "dinnerqueen": parse_dinnerqueen,
     "ccup": parse_ccup,
+    "revu": parse_revu,
+    "musinsa": parse_musinsa,
 }
 
 MANUAL_REASON = {
-    "revu": ("캠페인 API가 로그인 세션을 요구합니다(HTTP 401). 레뷰 앱/웹에서 로그인 후 확인하세요.", "login"),
     "supermembers": ("웹은 로그인 후에만 캠페인이 열리고, 공개 API 경로를 확인하지 못했습니다.", "login"),
     "solishop": ("웹이 로그인 화면으로 이동합니다. 앱 위주 서비스입니다.", "login"),
-    "reviewnomad": ("모바일 앱 전용으로 웹 캠페인 목록이 없습니다.", "app"),
+    "reviewnomad": ("모바일 앱 전용으로 웹 캠페인 목록이 없습니다. 앱 바로가기로 열어 확인하세요.", "app"),
     "challengers": ("모바일 앱 전용(만보기·미션)으로 웹 목록이 없습니다.", "app"),
-    "baemin": ("배민 앱 안에서만 열리는 이벤트입니다. 공개 웹 목록이 없습니다.", "app"),
-    "kakao": ("카카오톡 채널/선물하기 앱 안에서 열리는 이벤트입니다.", "app"),
-    "toss": ("토스 앱 안에서만 열리는 이벤트입니다.", "app"),
+    "baemin": ("2026-12-10 확인: www.baemin.com 에 이벤트 목록 경로가 없습니다(/event·/promotion 404). "
+               "배민 앱 안에서만 열리는 리뷰·체험 이벤트입니다. 스타일씨 웹의 배민 배달 리뷰 캠페인은 수집됩니다.", "app"),
+    "kakao": ("카카오 이벤트는 카카오톡 채널·선물하기 앱 안에서만 열립니다. 공개 웹 목록이 없습니다.", "app"),
+    "toss": ("2026-12-10 확인: toss.im 에 이벤트 목록 경로가 없습니다(/event·/promotion 404). 토스 앱 안에서만 열립니다.", "app"),
 }
 
 
@@ -891,6 +1227,13 @@ def collect_channel(channel_id, refresh=False):
     started = time.time()
     try:
         items, err = PARSERS[channel_id]()
+        if channel_id == "revu" and (not items or len(items) < 80):
+            # 공개 API가 줄었거나 막혔을 때만: 저장된 로그인 세션으로 카테고리 화면을 렌더(느리므로 예외적)
+            extra = revu_session_extra()
+            if extra:
+                seen = {i["id"] for i in (items or [])}
+                items = list(items or []) + [e for e in extra if e["id"] not in seen]
+                err = None
         if err or not items:
             payload = {
                 "id": channel_id, "name": c["name"], "status": "blocked",
@@ -1109,7 +1452,11 @@ SESSION_CHANNELS = {
     "ccup": {"login_url": "https://www.ccup.kr/",
              "list_urls": ["https://www.ccup.kr/campaigns"]},
     "revu": {"login_url": "https://www.revu.net/login",
-             "list_urls": ["https://www.revu.net/"], "render": True},
+             "list_urls": ["https://www.revu.net/",
+                           "https://www.revu.net/category/%EC%A0%9C%ED%92%88",
+                           "https://www.revu.net/category/%EC%A7%80%EC%97%AD",
+                           "https://www.revu.net/category/%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4?media=blog",
+                           "https://www.revu.net/special/shoppingreview"], "render": True},
     "supermembers": {"login_url": "https://www.supermembers.co.kr/signin",
                      "list_urls": ["https://www.supermembers.co.kr/"], "render": True},
     "solishop": {"login_url": "https://www.solishop.kr/sign-in",
@@ -2467,6 +2814,69 @@ def _render_html(url, channel, timeout_ms=30000):
     if not (html or "").strip():
         raise ValueError("렌더 결과 HTML 이 비어 있습니다")
     return html, final, mode
+
+
+def _render_capture_json(url, timeout_ms=35000, wait_ms=4000, need=("preuser",)):
+    """(V1.4) 페이지를 임시 헤드리스 브라우저로 열고, 그리는 동안 받은 JSON 응답을 모읍니다.
+
+    무신사처럼 Cloudflare 보안 확인 뒤에 목록 JSON 을 내려주는 사이트용입니다.
+    일반 HTTP 로는 403 이 나지만, PC 브라우저로 열면 통과해 XHR JSON 이 잡힙니다.
+    세션은 쓰지 않고(공개 목록), 끝나면 반드시 닫습니다.
+    Returns (json_bodies, html, final_url)
+    """
+    from playwright.sync_api import sync_playwright
+    bodies, html, final, mode = [], "", url, "render"
+    ctx = None
+    browser = None
+    with sync_playwright() as p:
+        try:
+            browser, mode = _launch_render_browser(p)
+            ctx = browser.new_context(locale="ko-KR",
+                                      viewport={"width": 1366, "height": 900},
+                                      user_agent=RENDER_UA)
+            page = ctx.new_page()
+
+            def on_resp(r):
+                try:
+                    ct = ((r.headers or {}).get("content-type") or "").lower()
+                    if "json" not in ct:
+                        return
+                    if need and not any(k in r.url for k in need):
+                        return
+                    bodies.append(r.text())
+                except Exception:
+                    pass
+
+            page.on("response", on_resp)
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            except Exception as e:
+                log("capture goto warn (%s): %s" % (_host_of(url), type(e).__name__))
+            try:
+                page.wait_for_load_state("networkidle", timeout=min(8000, timeout_ms))
+            except Exception:
+                pass
+            page.wait_for_timeout(wait_ms)
+            for _ in range(2):          # 보안 확인 화면이면 잠시 더 기다립니다
+                html = page.content()
+                if ("보안 확인" in html) or ("Just a moment" in html):
+                    page.wait_for_timeout(4000)
+                else:
+                    break
+            html, final = page.content(), page.url
+        finally:
+            if ctx is not None:
+                try:
+                    ctx.close()
+                except Exception:
+                    pass
+            if browser is not None:
+                try:
+                    browser.close()
+                    _RENDER_STATS["closed"] += 1
+                except Exception:
+                    pass
+    return bodies, html, final
 
 
 def collect_login_channel(channel_id):

@@ -146,10 +146,10 @@ def main():
         st, d, hdr = req("/api/health")
         check("health 200", st == 200, "status=%s" % st)
         check("health ok", d.get("ok") is True)
-        check("channels 14개", len(d.get("channels") or []) == 14, "n=%s" % len(d.get("channels") or []))
+        check("channels 15개", len(d.get("channels") or []) == 15, "n=%s" % len(d.get("channels") or []))
         check("CORS 헤더", hdr.get("Access-Control-Allow-Origin") == "*")
         check("lan_urls", bool(d.get("lan_urls")), str(d.get("lan_urls")))
-        check("health 버전 1.3.2", d.get("version") == "1.3.2", str(d.get("version")))
+        check("health 버전 1.4.0", d.get("version") == "1.4.0", str(d.get("version")))
         check("health에 cloud 정보", isinstance(d.get("cloud"), dict) and (d.get("cloud") or {}).get("enabled") is True)
         check("health에 data_rev", isinstance(d.get("data_rev"), int), str(d.get("data_rev")))
 
@@ -247,6 +247,65 @@ def main():
         st, d3, _ = req("/api/campaigns/live?q=" + urllib.parse.quote("맛집"))
         n3 = d3.get("total")
         check("검색 필터 200", st == 200, "q=맛집 total=%s" % n3)
+
+        # 2-3) V1.4 신규 파서 (레뷰 공개 API · 무신사 프리유저) — 실제 응답 fixture 로 검증
+        print("\n[2-3] V1.4 파서 (레뷰 공개 API · 무신사 프리유저)")
+        with open(os.path.join(BASE_DIR, "fixtures", "revu_premier_sample.json"), "r", encoding="utf-8") as f:
+            revu_fx = json.load(f)
+        orig_revu = srv._revu_json
+        srv._revu_json = lambda path, params=None, timeout=None: revu_fx
+        try:
+            ritems, rerr = srv.parse_revu()
+        finally:
+            srv._revu_json = orig_revu
+        total_fx = len({o.get("id") for o in revu_fx["items"]})
+        check("레뷰 파서 오류 없음", rerr is None, str(rerr))
+        check("레뷰 중복 제거(18회 호출→고유 %d건)" % total_fx,
+              len(ritems or []) == total_fx, "n=%d" % len(ritems or []))
+        if ritems:
+            rpaid = [i for i in ritems if i["cost_type"] == "paid"]
+            rfree = [i for i in ritems if i["cost_type"] == "free"]
+            check("레뷰 페이백(레뷰 포인트) 구분", len(rpaid) == 4 and len(rfree) == 8,
+                  "paid=%d free=%d" % (len(rpaid), len(rfree)))
+            check("레뷰 매체 분류", {m for i in ritems for m in i["media"]} <= {"blog", "insta", "reels", "clip", "video", "review"},
+                  str({m for i in ritems for m in i["media"]}))
+            check("레뷰 상세 URL", all(i["url"].startswith("https://www.revu.net/campaign/") for i in ritems))
+            check("레뷰 방문형/배송형 구분",
+                  any(i["place_type"] == "방문형" for i in ritems) and any(i["place_type"] == "배송형" for i in ritems),
+                  str(sorted({i["place_type"] for i in ritems})))
+            pb = [i for i in rpaid if i.get("cashback")]
+            check("레뷰 페이백 금액", len(pb) == 4 and all(i["cashback"] > 0 for i in pb), "n=%d" % len(pb))
+
+        with open(os.path.join(BASE_DIR, "fixtures", "musinsa_preuser_sample.json"), "r", encoding="utf-8") as f:
+            mus_fx = f.read()
+        orig_get = srv.http_get
+        srv.http_get = lambda *a, **k: (200, mus_fx, "fixture")
+        try:
+            mitems, merr = srv.parse_musinsa()
+        finally:
+            srv.http_get = orig_get
+        check("무신사 파서 오류 없음", merr is None, str(merr))
+        check("무신사 2건 파싱", len(mitems or []) == 2, "n=%d" % len(mitems or []))
+        if mitems:
+            m0 = mitems[0]
+            check("무신사 제목에서 '체험단 N명 모집' 제거", m0["title"] == "라이라이 로맨틱 라인 롱슬리브 티", m0["title"])
+            check("무신사 신청/모집 인원", m0.get("applicants") == 424 and m0.get("recruit") == 5,
+                  "%s/%s" % (m0.get("applicants"), m0.get("recruit")))
+            check("무신사 상세 URL", m0["url"] == "https://www.musinsa.com/preuser/events/51109", m0["url"])
+            check("무신사 정가/브랜드", (m0.get("extra") or {}).get("price") == 49500
+                  and (m0.get("extra") or {}).get("brand") == "라이라이", str(m0.get("extra")))
+        # 2-3-2) 앱 전용 3곳은 공개 웹 목록이 없다는 사실을 사유로 남기는지
+        cids = {c["id"]: c for c in srv.CHANNELS}
+        check("앱 전용 채널 3곳 표시", all(cids[x]["web"] == "app" for x in ("baemin", "kakao", "toss")),
+              str({x: cids[x]["web"] for x in ("baemin", "kakao", "toss")}))
+        check("레뷰/무신사는 실시간 수집 채널", cids["revu"]["web"] == "live" and cids["musinsa"]["web"] == "live")
+        mus_live = [c for c in (d.get("channels") or []) if c.get("id") == "musinsa"]
+        check("무신사 채널이 수집 결과에 포함", bool(mus_live), "n=%d" % len(mus_live))
+        if mus_live:
+            mch = mus_live[0]
+            check("무신사 수집 또는 사유 반환",
+                  (mch["status"] == "ok" and mch.get("count", 0) >= 0) or bool(mch.get("reason")),
+                  "%s / %s" % (mch["status"], (mch.get("reason") or "")[:80]))
 
         # 4) draft
         print("\n[4] /api/draft (신청글 생성)")

@@ -1,0 +1,64 @@
+{
+  "_note": "무신사 프리유저(preuser) 실제 응답 축약본 — 2026-12-10 web_fetch 로 확인한 /preuser/main JSON 중 2건. 테스트에서 HTTP 응답 대신 사용합니다.",
+  "data": {
+    "content": [
+      {
+        "id": 51109,
+        "type": "GOODS",
+        "state": "OPEN",
+        "name": "라이라이 로맨틱 라인 롱슬리브 티 체험단 5명 모집",
+        "mainImage": "https://image.msscdn.net/thumbnails/community/preuser/images/3efde024-f157-11f1-9913-2d1467b0aad9.jpg",
+        "startDate": "2026-12-10",
+        "endDate": "2026-12-16",
+        "applicantsCount": 424,
+        "recruitmentCount": 5,
+        "brand": {"id": "lyelye", "name": "라이라이"},
+        "products": [
+          {
+            "productId": 79161,
+            "eventId": 51109,
+            "uniqueId": "7317223",
+            "name": "Lomantic Line Longsleeve Tee [Ivory]",
+            "link": "https://www.musinsa.com/products/7317223",
+            "isRepresentative": true,
+            "prices": {
+              "normalPrice": {"value": 66000.0},
+              "salePrice": {"value": 49500.0},
+              "discount": {"rate": 25.0}
+            }
+          }
+        ],
+        "images": []
+      },
+      {
+        "id": 51074,
+        "type": "GOODS",
+        "state": "OPEN",
+        "name": "마크니 와이드 부클 이어 워머 2 컬러 체험단 5명 모집",
+        "mainImage": "https://image.msscdn.net/thumbnails/community/preuser/images/0502723e-efa3-11f1-9913-97934e90f7c4.jpg",
+        "startDate": "2026-12-10",
+        "endDate": "2026-12-16",
+        "applicantsCount": 336,
+        "recruitmentCount": 5,
+        "brand": {"id": "macni", "name": "마크니"},
+        "products": [
+          {
+            "productId": 79118,
+            "eventId": 51074,
+            "uniqueId": "7850068",
+            "name": "WIDE BOUCLE EAR WARMER CHARCOAL",
+            "link": "https://www.musinsa.com/products/7850068",
+            "isRepresentative": true,
+            "prices": {
+              "normalPrice": {"value": 34000.0},
+              "salePrice": {"value": 29240.0},
+              "discount": {"rate": 14.0}
+            }
+          }
+        ],
+        "images": []
+      }
+    ],
+    "hasNext": false
+  }
+}

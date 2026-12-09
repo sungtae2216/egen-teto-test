@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>리뷰헌터 PRO · 체험단 통합 매니저</title>
-<meta name="description" content="리뷰·체험단 14개 채널을 한곳에서. 무료/유료 분리, 신청글 자동 생성, PC서버 실시간 수집, 폰·PC 동기화.">
+<meta name="description" content="리뷰·체험단 15개 채널을 한곳에서. 무료/유료 분리, 신청글 자동 생성, PC서버 실시간 수집, 폰·PC 동기화.">
 <meta name="theme-color" content="#0f1220">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -323,6 +323,8 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     <div class="mybar" id="myBarHome"></div>
     <div class="mypanel" id="myPanelHome" hidden></div>
 
+    <button class="btn block" id="btnQuickAdd" data-act="quickadd" style="margin:2px 0 10px">➕ 앱에서 신청한 캠페인 빠른 기록</button>
+
     <div class="row" style="gap:8px;margin-bottom:8px">
       <input type="text" id="q" placeholder="제품·지역·키워드·매체 검색" style="height:38px">
     </div>
@@ -348,6 +350,12 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
 
     <h2 class="sec">채널 바로가기 <span class="sp">PC서버 없이도 로그인·신청 가능</span></h2>
     <div id="quickLinks"></div>
+
+    <h2 class="sec">📱 앱 전용 5곳 <span class="sp">눌러서 앱 바로 열기</span></h2>
+    <div id="appOnlyGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"></div>
+    <div class="tiny" style="margin:8px 0 2px;line-height:1.55">
+      배민·카카오·토스·리뷰노마드·챌린저스는 앱 안에서만 이벤트가 열립니다. 버튼을 누르면 앱(스킴)으로 열고, 안 열리면 웹으로 넘어갑니다. 신청한 뒤 <b>관리함에 기록</b>을 눌러 두면 폰·PC 어디서나 현황을 볼 수 있어요.
+    </div>
   </section>
 
   <!-- ============ PAID ============ -->
@@ -398,15 +406,15 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     <div class="banner">
       <div class="b-ic">🔗</div>
       <div class="grow">
-        <div class="b-t">14개 채널 · 로그인 상태 관리</div>
+        <div class="b-t">15개 채널 · 로그인 상태 관리</div>
         <div class="b-s">가입 여부·로그인 상태를 체크하고, 웹 9곳은 PC서버에 <b>로그인 세션</b>을 한 번만 저장해 두면 캠페인 목록·자동 채우기까지 이어집니다.</div>
       </div>
     </div>
     <div id="chBrowserBanner"></div>
     <div class="grid3" style="margin:10px 0">
-      <div class="stat"><div class="k">가입 완료</div><div class="v" id="chJoined">0<small>/14</small></div></div>
-      <div class="stat"><div class="k">로그인됨</div><div class="v" id="chLogged">0<small>/14</small></div></div>
-      <div class="stat"><div class="k">실시간 수집</div><div class="v" id="chLive">6<small>곳</small></div></div>
+      <div class="stat"><div class="k">가입 완료</div><div class="v" id="chJoined">0<small>/15</small></div></div>
+      <div class="stat"><div class="k">로그인됨</div><div class="v" id="chLogged">0<small>/15</small></div></div>
+      <div class="stat"><div class="k">실시간 수집</div><div class="v" id="chLive">7<small>곳</small></div></div>
     </div>
     <div class="chips" id="chFilters"></div>
     <div id="channelList" style="margin-top:10px"></div>
@@ -420,6 +428,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <div class="stat"><div class="k">리뷰 마감 임박</div><div class="v" id="mStatDue">0</div></div>
     </div>
     <div class="chips" id="mFilters"></div>
+    <button class="btn block" id="btnQuickAdd2" data-act="quickadd" style="margin:2px 0 10px">➕ 빠른 관리함 등록 (앱에서 신청한 캠페인)</button>
     <div id="managerList" style="margin-top:10px"></div>
 
     <h2 class="sec">신청글 기본 양식 <span class="sp">자동 생성에 반영</span></h2>
@@ -632,9 +641,11 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
    - V1.3: ☁️ Firebase 클라우드 동기화(폰 ↔ PC) — 캠페인 목록·관리함·설정
    - V1.3.1: PC서버 1.3.1 — PC 크로미움 창을 닫아도 다음 명령에서 새 창 자동 복구
    - V1.3.2: PC서버 1.3.2 — 레뷰 실시간 조회(렌더) 수정: 임시 헤드리스 브라우저 + 세션 쿠키, 창 깜빡임 없음
+   - V1.4: 레뷰 카테고리 확장(공개 API, 150건 안팎)·무신사 체험단 수집 추가,
+           앱 전용 5곳(배민·카카오·토스·리뷰노마드·챌린저스) 원터치 열기 + 빠른 관리함 등록
    - 저장: localStorage(rhpro.v1) + PC서버 /api/state + Firestore(users/{uid}/review_hunter/*)
    ============================================================ */
-const APP_VERSION = "1.3.2";
+const APP_VERSION = "1.4.0";
 const KEY = "rhpro.v1";
 const DEFAULT_SERVER = (function(){
   // PC서버가 직접 서빙하는 경우(/app/)에는 같은 주소를 그대로 쓰고,
@@ -667,7 +678,9 @@ const CHANNELS = [
   {id:"ccup", name:"캐치업", url:"https://www.ccup.kr/campaigns", home:"https://www.ccup.kr/",
    web:"live", login:["카카오","네이버"], note:"선정 없는 블로그 체험단. 미션·키워드가 자세함.", paid:false},
   {id:"revu", name:"레뷰", url:"https://www.revu.net/", home:"https://www.revu.net/",
-   web:"login", login:["네이버","카카오","자체ID"], note:"캠페인 목록이 로그인 후에 열립니다.", paid:false},
+   web:"live", login:["네이버","카카오","자체ID"], note:"카테고리까지 모아 150건 안팎(중복 제거). 로그인하면 카테고리 전체 목록도.", paid:true},
+  {id:"musinsa", name:"무신사 체험단", url:"https://www.musinsa.com/preuser/main", home:"https://www.musinsa.com/",
+   web:"live", login:["무신사"], note:"무신사 프리유저(체험단). 로그인 없이 공개 목록을 PC 브라우저로 읽습니다.", paid:false},
   {id:"supermembers", name:"슈퍼멤버스", url:"https://www.supermembers.co.kr/", home:"https://www.supermembers.co.kr/",
    web:"login", login:["네이버","자체ID"], note:"음식점·카페 블로그 체험단. 로그인 후 열람.", paid:false},
   {id:"solishop", name:"솔리샵", url:"https://www.solishop.kr/", home:"https://www.solishop.kr/",
@@ -684,6 +697,16 @@ const CHANNELS = [
    web:"app", login:["토스 계정"], note:"토스 앱 안의 쇼핑·리뷰 이벤트. 앱 전용.", paid:false}
 ];
 const CH = Object.fromEntries(CHANNELS.map(c => [c.id, c]));
+/* V1.4 — PC 로그인 세션을 저장할 수 있는 웹 채널(PC서버 SESSION_CHANNELS 와 같은 목록) */
+const SESSION_IDS = new Set(["reviewnote","chvu","stylec","reviewplace","dinnerqueen","ccup","revu","supermembers","solishop"]);
+/* V1.4 — 앱 전용 5곳: 웹 목록이 없어 폰 앱으로만 열립니다. 스킴을 먼저 시도하고, 안 열리면 웹으로 넘어갑니다. */
+const APP_ONLY = [
+  {id:"baemin", name:"배민", emoji:"🛵", scheme:"baemin://", web:"https://www.baemin.com/", hint:"배민 앱 → 리뷰·체험 이벤트"},
+  {id:"kakao", name:"카카오", emoji:"💬", scheme:"kakaotalk://", web:"https://www.kakao.com/", hint:"카톡 채널·선물하기 이벤트"},
+  {id:"toss", name:"토스", emoji:"💙", scheme:"supertoss://", web:"https://toss.im/", hint:"토스 앱 → 혜택·쇼핑 이벤트"},
+  {id:"reviewnomad", name:"리뷰노마드", emoji:"🧭", scheme:"", web:"", hint:"앱 전용 체험단 (스토어 앱)"},
+  {id:"challengers", name:"챌린저스", emoji:"🏃", scheme:"", web:"https://challengers.app/", hint:"만보기·미션 앱"}
+];
 const STATUSES = ["관심","신청완료","선정대기","선정","탈락","리뷰작성","리뷰완료"];
 /* 매체 분류 — 서버 media 코드와 동일 */
 const MEDIA = [
@@ -1495,7 +1518,7 @@ function renderHome(){
     banner.innerHTML = `<div class="banner">
       <div class="b-ic">🖥️</div>
       <div class="grow"><div class="b-t">PC 서버를 연결하면 실시간으로 모입니다</div>
-      <div class="b-s">리뷰노트·체험뷰·스타일씨·리뷰플레이스·디너의여왕·캐치업 6곳을 PC서버가 직접 읽어옵니다. 연결 전에도 아래 채널 바로가기로 신청할 수 있어요.</div></div>
+      <div class="b-s">리뷰노트·체험뷰·리뷰플레이스·디너의여왕·캐치업·레뷰·무신사 7곳을 PC서버가 직접 읽어옵니다. 연결 전에도 아래 채널 바로가기로 신청할 수 있어요.</div></div>
       <button class="btn sm primary" data-go="settings">설정</button></div>`;
   }else if(!S.settings.serverOk){
     const httpsNote = location.protocol === "https:"
@@ -1563,6 +1586,14 @@ function renderHome(){
       </div>
       ${c.url||c.home?`<button class="btn sm" data-act="openurl" data-url="${esc(c.url||c.home)}" data-ch="${esc(c.id)}">바로가기</button>`:`<span class="tiny">앱 전용</span>`}
     </div>`).join("");
+
+  // V1.4 — 앱 전용 5곳 원터치
+  const ao = $("#appOnlyGrid");
+  if(ao) ao.innerHTML = APP_ONLY.map(a=>`
+    <button class="btn" data-act="appopen" data-app="${a.id}" style="height:auto;padding:11px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left">
+      <span style="font-size:14px;font-weight:800">${a.emoji} ${esc(a.name)}</span>
+      <span class="tiny" style="font-weight:600;opacity:.85;line-height:1.3">${esc(a.hint)}</span>
+    </button>`).join("");
 }
 function webLabel(w){ return w==="live"?"실시간 수집":(w==="attempt"?"수집 시도":(w==="login"?"웹 로그인":"앱 전용")); }
 
@@ -1648,8 +1679,8 @@ function renderChannels(){
   const acc = S.accounts||{};
   const joined = CHANNELS.filter(c=>acc[c.id]?.joined).length;
   const logged = CHANNELS.filter(c=>acc[c.id]?.loggedIn).length;
-  $("#chJoined").innerHTML = joined+"<small>/14</small>";
-  $("#chLogged").innerHTML = logged+"<small>/14</small>";
+  $("#chJoined").innerHTML = joined+"<small>/"+CHANNELS.length+"</small>";
+  $("#chLogged").innerHTML = logged+"<small>/"+CHANNELS.length+"</small>";
   const liveN = LIVE ? (LIVE.channels||[]).filter(c=>c.status==="ok").length : CHANNELS.filter(c=>c.web==="live").length;
   $("#chLive").innerHTML = liveN+"<small>곳</small>";
 
@@ -1672,7 +1703,7 @@ function renderChannels(){
     const st = liveInfo ? liveInfo.status : c.web;
     const stLabel = liveInfo ? ({ok:"수집 성공",blocked:"차단",error:"실패",login:"로그인 필요",app:"앱 전용"}[liveInfo.status]||liveInfo.status) : webLabel(c.web);
     const sess = browserSession(c.id);
-    const isPc = c.web !== "app";
+    const isPc = SESSION_IDS.has(c.id);   // V1.4: 서버에 세션 저장이 설정된 웹 채널만(무신사는 공개 목록이라 세션 불필요)
     const sessBadge = isPc ? (LOGIN_WAIT[c.id]==="running"
         ? `<span class="badge live">⏳ 로그인 창 열림</span>`
         : (sess && sess.has_session
@@ -1749,7 +1780,7 @@ function renderManager(){
         </label>
         ${a.draft?`<button class="btn sm" data-act="viewdraft" data-key="${esc(a.key)}">신청글 보기</button>`:""}
         ${a.draft?`<button class="btn sm ghost" data-act="copydraft" data-key="${esc(a.key)}">복사</button>`:""}
-        <button class="btn sm ghost" data-act="openurl" data-url="${esc(a.url)}" data-ch="${esc(a.channelId||"")}">공식페이지</button>
+        ${a.url?`<button class="btn sm ghost" data-act="openurl" data-url="${esc(a.url)}" data-ch="${esc(a.channelId||"")}">공식페이지</button>`:""}
         <button class="btn sm ghost" data-act="delapp" data-key="${esc(a.key)}" style="color:var(--bad)">삭제</button>
       </div>
     </div>`;
@@ -1808,6 +1839,69 @@ function guessKeywords(it){
 function openSheet(html){ $("#sheet").innerHTML = `<button class="x" data-act="close">×</button>` + html; $("#modal").classList.add("open"); }
 function closeSheet(){ $("#modal").classList.remove("open"); }
 
+/* ---------------- V1.4: 앱 전용 5곳 원터치 ---------------- */
+function openAppSheet(id){
+  const a = APP_ONLY.find(x=>x.id===id) || {id, name:(CH[id]||{}).name||id, emoji:"📱", hint:""};
+  openSheet(`<h3>${a.emoji} ${esc(a.name)}</h3>
+    <div class="muted" style="margin-bottom:10px">${esc(a.hint||"앱에서 직접 확인하세요")}</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      ${a.scheme?`<button class="btn primary" data-act="appscheme" data-app="${a.id}">📱 앱으로 열기</button>`:""}
+      ${a.web?`<button class="btn" data-act="appweb" data-app="${a.id}">🌐 웹으로 열기</button>`:""}
+      <button class="btn ghost" data-act="apprecord" data-app="${a.id}">📋 신청했어요 → 관리함 기록</button>
+    </div>
+    <div class="tiny" style="margin-top:10px;line-height:1.6">
+      · 앱이 안 깔려 있으면 아무 일도 일어나지 않습니다. 그러면 [웹으로 열기]를 누르세요.
+      ${a.scheme?"":`<br>· 공개 웹 목록·앱 스킴이 없는 앱입니다. 폰에서 앱을 직접 열어야 합니다.`}
+      <br>· 앱 전용 채널은 PC서버가 목록을 읽을 수 없습니다(가입·신청도 앱 안에서).
+    </div>`);
+}
+function openAppScheme(id){
+  const a = APP_ONLY.find(x=>x.id===id);
+  if(!a || !a.scheme) return;
+  let switched = false;
+  const t = setTimeout(()=>{ if(!switched && !document.hidden && a.web) window.open(a.web, "_blank", "noopener"); }, 1500);
+  document.addEventListener("visibilitychange", ()=>{ switched = true; clearTimeout(t); }, {once:true});
+  try{ location.href = a.scheme; }
+  catch(e){ clearTimeout(t); if(a.web) window.open(a.web, "_blank", "noopener"); }
+}
+
+/* ---------------- V1.4: 빠른 관리함 등록 (앱에서 신청한 캠페인) ---------------- */
+function openQuickAdd(preset){
+  preset = preset || {};
+  const chId = preset.ch || (APP_ONLY[0]||{}).id || (CHANNELS[0]||{}).id;
+  const chOpts = CHANNELS.map(c=>`<option value="${c.id}" ${c.id===chId?"selected":""}>${esc(c.name)}</option>`).join("");
+  openSheet(`<h3>➕ 빠른 관리함 등록</h3>
+    <div class="muted" style="margin-bottom:8px">앱에서 직접 신청한 캠페인을 한 줄로 남겨 두면 마감일·현황을 이어서 볼 수 있습니다.</div>
+    <div class="field"><label class="f">채널</label><select id="qaCh">${chOpts}</select></div>
+    <div class="field"><label class="f">캠페인 제목</label><input type="text" id="qaTitle" value="${esc(preset.title||"")}" placeholder="예: ○○ 치킨 리뷰 이벤트"></div>
+    <div class="field"><label class="f">메모 (선택)</label><input type="text" id="qaMemo" placeholder="예: 12/15 발표 · 배송형"></div>
+    <div class="field"><label class="f">상태</label><select id="qaStatus">${STATUSES.map(s=>`<option ${s==="신청완료"?"selected":""}>${s}</option>`).join("")}</select></div>
+    <div class="row" style="gap:6px;margin-top:6px">
+      <button class="btn primary" data-act="qasave">기록하기</button>
+      <button class="btn ghost" data-act="close">닫기</button>
+    </div>
+    <div class="tiny" style="margin-top:10px;line-height:1.6">리뷰 마감일은 오늘부터 7일로 잡힙니다.등록 뒤 관리함에서 바로 바꿀 수 있어요.</div>`);
+}
+function quickAddSave(){
+  const ch = ($("#qaCh")||{}).value || "";
+  const title = (($("#qaTitle")||{}).value||"").trim();
+  const memo = (($("#qaMemo")||{}).value||"").trim();
+  const status = ($("#qaStatus")||{}).value || "신청완료";
+  if(!title){ toast("캠페인 제목을 입력하세요"); return; }
+  const c = CH[ch] || {};
+  const key = "manual:" + Date.now();
+  S.applications[key] = touch({
+    key, channelId:ch, channelName:c.name||ch, title, offer:memo,
+    url:(c.home||c.url||""), costType:"free", status,
+    appliedAt:new Date().toISOString(),
+    dueAt:new Date(Date.now()+7*86400000).toISOString().slice(0,10),
+    memo, manual:true, draft:""
+  });
+  save(true); renderManager(); renderHome(); renderPaid();
+  closeSheet(); go("manager");
+  toast("관리함에 기록했어요");
+}
+
 function openDraft(it){
   const draft = buildDraft(it);
   const kws = (it.keywords&&it.keywords.length)?it.keywords:guessKeywords(it);
@@ -1830,8 +1924,7 @@ function openDraft(it){
     </div>`);
   $("#sheet").dataset.draftItem = it.id;
 }
-function openDraftByKey(key){
-  const a = S.applications[key]; if(!a) return;
+function openDraftByKey(key){  const a = S.applications[key]; if(!a) return;
   openSheet(`<h3>신청글</h3><div class="muted" style="margin-bottom:8px">${esc(a.title)}</div>
     <div class="draftbox">${esc(a.draft||"")}</div>
     <div class="row" style="gap:6px"><button class="btn primary" data-act="copydraft3" data-key="${esc(key)}">복사</button>
@@ -2256,6 +2349,12 @@ document.addEventListener("click", async (e)=>{
   if(act==="askwin"){ answerPendingAsk("선정"); return; }
   if(act==="askno"){ answerPendingAsk(null); return; }
   if(act==="openurl"){ openExternal(t.dataset.url, t.dataset.ch, t.dataset.id); return; }
+  if(act==="appopen"){ openAppSheet(t.dataset.app); return; }
+  if(act==="appscheme"){ openAppScheme(t.dataset.app); return; }
+  if(act==="appweb"){ const a=APP_ONLY.find(x=>x.id===t.dataset.app); if(a&&a.web) window.open(a.web,"_blank","noopener"); else toast("공개 웹 주소가 없습니다"); return; }
+  if(act==="apprecord"){ openQuickAdd({ch:t.dataset.app}); return; }
+  if(act==="qasave"){ quickAddSave(); return; }
+  if(act==="quickadd"){ openQuickAdd(); return; }
   if(act==="pcupdatego"){ pcUpdateGo(); return; }
   if(act==="autoapply"){ autoApplyItem(t.dataset.id); return; }
   if(act==="autorungo"){ autoRunGo(); return; }
