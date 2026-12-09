@@ -127,6 +127,26 @@ label.f{display:block;font-size:12px;color:var(--sub);font-weight:700;margin:0 0
   #homeList > .card,#paidList > .empty{grid-column:1 / -1}
 }
 
+/* ---------- detail filter bar ---------- */
+.filterbar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.flabel{display:block;font-size:11px;font-weight:800;color:var(--sub2);margin:0 0 5px;letter-spacing:.3px}
+.fgroup{margin-top:9px}
+.fchip.media.active{background:var(--accent2);border-color:var(--accent2);color:#1b1400}
+.fchip .n{opacity:.6;font-weight:600;font-size:10.5px;margin-left:3px}
+.detailfilters{display:none;margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
+.detailfilters.open{display:block}
+.badge.media-blog{color:#5aa9ff;border-color:color-mix(in srgb,#5aa9ff 42%,var(--line))}
+.badge.media-insta{color:#ff7ab8;border-color:color-mix(in srgb,#ff7ab8 42%,var(--line))}
+.badge.media-reels{color:#b388ff;border-color:color-mix(in srgb,#b388ff 42%,var(--line))}
+.badge.media-clip{color:#37d67a;border-color:color-mix(in srgb,#37d67a 42%,var(--line))}
+.badge.media-video{color:#ffb547;border-color:color-mix(in srgb,#ffb547 42%,var(--line))}
+.badge.media-review{color:#ff8a5c;border-color:color-mix(in srgb,#ff8a5c 42%,var(--line))}
+/* ---------- QR ---------- */
+.qrwrap{display:flex;justify-content:center;padding:12px;background:#fff;border-radius:14px;margin:10px 0}
+.qrsvg{width:min(74vw,300px);height:auto;display:block}
+.qrurl{text-align:center;font-size:12px;word-break:break-all;color:var(--sub);line-height:1.5}
+.fwbox{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:10px}
+
 /* ---------- campaign card ---------- */
 .ccard{display:flex;gap:11px;padding:11px;background:var(--card);border:1px solid var(--line);
   border-radius:14px;margin-bottom:9px;position:relative}
@@ -227,7 +247,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <button class="chipbtn" id="btnServer" title="PC서버 상태">
         <span class="dot" id="serverDot"></span><span id="serverLabel">PC 미연결</span>
       </button>
-      <button class="chipbtn" id="btnVersion" title="새 버전 확인">v<span id="verNum">1.0</span> ⟳</button>
+      <button class="chipbtn" id="btnVersion" title="새 버전 확인">v<span id="verNum">1.1</span> ⟳</button>
       <button class="chipbtn" id="btnTheme" title="라이트/다크">🌙</button>
     </div>
   </div>
@@ -262,9 +282,25 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     </div>
 
     <div class="row" style="gap:8px;margin-bottom:8px">
-      <input type="text" id="q" placeholder="제품·지역·키워드 검색" style="height:38px">
+      <input type="text" id="q" placeholder="제품·지역·키워드·매체 검색" style="height:38px">
     </div>
-    <div class="chips" id="filters"></div>
+
+    <div class="filterbar">
+      <div class="chips" id="mediaFilters"></div>
+      <div class="between" style="margin-top:8px">
+        <button class="btn sm ghost" data-act="filtertoggle" id="btnFilterMore">⚙ 상세 필터 <span id="filterMoreIc">▾</span></button>
+        <span class="tiny" id="filterCount">–</span>
+      </div>
+      <div class="detailfilters" id="detailFilters">
+        <div class="fgroup"><span class="flabel">진행방식</span><div class="chips" id="placeFilters"></div></div>
+        <div class="fgroup"><span class="flabel">채널</span><div class="chips" id="channelFilters"></div></div>
+        <div class="fgroup"><span class="flabel">정렬</span><div class="chips" id="sortFilters"></div></div>
+        <div class="row" style="margin-top:9px;gap:6px;flex-wrap:wrap">
+          <button class="btn sm" data-act="filterreset">필터 초기화</button>
+          <span class="tiny">선택한 매체만 보기 · 여러 개 선택 가능</span>
+        </div>
+      </div>
+    </div>
 
     <div id="homeList" style="margin-top:10px"></div>
 
@@ -318,9 +354,10 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <div class="b-ic">🔗</div>
       <div class="grow">
         <div class="b-t">14개 채널 · 로그인 상태 관리</div>
-        <div class="b-s">가입 여부와 로그인 상태를 체크해 두면, 신청 전에 어디서 로그인해야 하는지 한눈에 보입니다.</div>
+        <div class="b-s">가입 여부·로그인 상태를 체크하고, 웹 9곳은 PC서버에 <b>로그인 세션</b>을 한 번만 저장해 두면 캠페인 목록·자동 채우기까지 이어집니다.</div>
       </div>
     </div>
+    <div id="chBrowserBanner"></div>
     <div class="grid3" style="margin:10px 0">
       <div class="stat"><div class="k">가입 완료</div><div class="v" id="chJoined">0<small>/14</small></div></div>
       <div class="stat"><div class="k">로그인됨</div><div class="v" id="chLogged">0<small>/14</small></div></div>
@@ -365,6 +402,16 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       </div>
     </div>
 
+    <h2 class="sec">PC 자동화 (로그인 연결·자동 채우기) <span class="sp">Playwright 선택 설치</span></h2>
+    <div class="card">
+      <div id="pwStatus"></div>
+      <div class="tiny" style="margin-top:9px;line-height:1.6">
+        · <b>🔑 PC 로그인 연결</b>: PC 화면에 브라우저를 띄워 1회 로그인 → 세션(쿠키)을 이 PC의 <span class="srv-url">data/sessions/</span>에만 저장합니다.<br>
+        · <b>🚀 PC 자동 채우기</b>: 저장된 세션으로 캠페인 페이지를 열고 신청글·블로그 주소만 채워 둡니다. <b>최종 제출은 절대 자동으로 하지 않습니다.</b><br>
+        · 비밀번호는 저장하지 않습니다. 세션 파일은 [연결 해제]로 언제든 지울 수 있습니다.
+      </div>
+    </div>
+
     <h2 class="sec">PC 서버 연결</h2>
     <div class="card">
       <div class="field">
@@ -381,6 +428,14 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
         <button class="btn ghost" id="btnGetLan">PC 접속주소 확인</button>
       </div>
       <div id="serverInfo" style="margin-top:10px"></div>
+      <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn primary" id="btnQrLan">📱 폰 접속 QR</button>
+        <input type="text" id="qrManual" placeholder="PC 아이피만 입력 (예: 192.168.0.10)" style="flex:1;min-width:150px;height:36px;font-size:13px" autocomplete="off" inputmode="decimal">
+        <button class="btn" id="btnQrManual">QR 만들기</button>
+      </div>
+      <div class="tiny" style="margin-top:6px;line-height:1.55">
+        아이폰 카메라로 QR을 찍으면 PC서버 앱이 바로 열립니다. 안 열리면 아래 방화벽·와이파이 안내를 확인하세요.
+      </div>
       <div class="tiny" style="margin-top:10px;line-height:1.55">
         · 같은 와이파이에서 폰으로 쓰려면 PC서버 주소를 <span class="srv-url">http://PC아이피:8787</span> 로 넣고, 폰 브라우저는 <span class="srv-url">http://PC아이피:8787/app/</span> 로 여는 게 가장 확실합니다.<br>
         · 깃허브 페이지(https)에서 http 서버를 부르면 브라우저가 막습니다. 이때는 위 /app/ 주소로 접속하세요.
@@ -427,7 +482,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     <h2 class="sec">앱 버전</h2>
     <div class="card">
       <div class="kv">
-        <div class="k">현재 버전</div><div id="vNow">V1.0</div>
+        <div class="k">현재 버전</div><div id="vNow">V1.1</div>
         <div class="k">마지막 확인</div><div id="vChecked">–</div>
         <div class="k">설치 방식</div><div id="vMode">–</div>
       </div>
@@ -453,11 +508,12 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
 <script>
 "use strict";
 /* ============================================================
-   리뷰헌터 PRO  V1.0
+   리뷰헌터 PRO  V1.1
    - 무료/유료 분리, 신청글 생성, 채널/로그인 관리, PC서버 연동
+   - V1.1: PC 로그인 세션(🔑)·신청글 자동 채우기(🚀) — Playwright 선택 설치
    - 저장: localStorage(rhpro.v1) + PC서버 /api/state
    ============================================================ */
-const APP_VERSION = "1.0";
+const APP_VERSION = "1.1";
 const KEY = "rhpro.v1";
 const DEFAULT_SERVER = (function(){
   // PC서버가 직접 서빙하는 경우(/app/)에는 같은 주소를 그대로 쓰고,
@@ -508,6 +564,18 @@ const CHANNELS = [
 ];
 const CH = Object.fromEntries(CHANNELS.map(c => [c.id, c]));
 const STATUSES = ["관심","신청완료","선정대기","선정","탈락","리뷰작성","리뷰완료"];
+/* 매체 분류 — 서버 media 코드와 동일 */
+const MEDIA = [
+  {code:"blog", label:"블로그", short:"블로그"},
+  {code:"insta", label:"인스타", short:"인스타"},
+  {code:"reels", label:"릴스", short:"릴스"},
+  {code:"clip", label:"네이버 클립", short:"네이버 클립"},
+  {code:"video", label:"유튜브·틱톡", short:"유튜브·틱톡"},
+  {code:"review", label:"구매평", short:"구매평"}
+];
+const PLACES = [["all","전체"],["visit","방문형"],["delivery","배송형"],["takeout","포장형"],["online","재택·온라인"],["reporter","기자단"]];
+const SORTS = [["dday","마감임박"],["ratio","경쟁률"],["applicants","신청 많은순"],["cost","실부담 낮은순"]];
+const FW_CMD = "netsh advfirewall firewall add rule name=\"ReviewHunter 8787\" dir=in action=allow protocol=TCP localport=8787";
 const DEFAULT_TPL = `1. 인사
 2. 블로그 소개 (구독자·주제·발행 편수)
 3. 지원 동기 (왜 이 제품/가게인지)
@@ -533,7 +601,11 @@ function blankState(){
 }
 let S = load();
 let LIVE = null;         // 마지막 실시간 조회 결과
-let UI = {tab:"home", filter:"all", paidFilter:"all", q:"", chFilter:"all", mFilter:"all"};
+let BROWSER = null;      // PC 자동화 상태 (/api/browser/status)
+let LAN_URLS = [];       // PC서버가 알려준 폰 접속 주소
+let LOGIN_WAIT = {};     // channel -> job state (로그인 창 진행 표시)
+let UI = {tab:"home", media:new Set(), place:"all", channel:"all", sort:"dday",
+          filterOpen:false, paidFilter:"all", q:"", chFilter:"all", mFilter:"all"};
 
 function load(){
   try{
@@ -628,6 +700,7 @@ async function fetchLive(force){
   save();
   paintServerBadge();
   renderHome(); renderPaid(); renderChannels();
+  loadBrowserStatus(true);
   const okN = (data.summary&&data.summary.ok||[]).length;
   const blockN = (data.summary&&data.summary.blocked||[]).length + (data.summary&&data.summary.error||[]).length;
   $("#liveMeta").innerHTML = `<span style="color:var(--ok)">● ${okN}개 채널 수집 성공</span>` +
@@ -646,21 +719,432 @@ function paintServerBadge(){
   b.classList.toggle("warn", !ok && !!S.settings.serverCheckedAt);
 }
 
+/* ---------------- PC 자동화 (Playwright) ---------------- */
+function browserReady(){ return !!(BROWSER && BROWSER.ready); }
+function browserProbe(){ return (BROWSER && BROWSER.playwright) || null; }
+function browserChannel(id){ return (BROWSER && (BROWSER.channels||[]).find(c=>c.channel===id)) || null; }
+function browserSession(id){
+  const c = browserChannel(id);
+  if(c) return c;
+  const lc = LIVE && (LIVE.channels||[]).find(x=>x.id===id);
+  return (lc && lc.session) || null;
+}
+function installCmd(){ return (browserProbe() && browserProbe().install_cmd) || "pip install playwright && python -m playwright install chromium"; }
+async function loadBrowserStatus(silent){
+  if(!S.settings.serverOk && !LIVE){
+    BROWSER = null; renderBrowserBanner(); renderBrowserStatusCard(); return BROWSER;
+  }
+  const d = await api("/api/browser/status", {timeout:20000});
+  if(d && d.ok) BROWSER = d;
+  else if(!silent) BROWSER = {ok:false, error:(d&&d.error)||"PC서버에서 자동화 상태를 읽지 못했습니다"};
+  renderBrowserBanner(); renderBrowserStatusCard();
+  if(UI.tab==="channels") renderChannels();
+  if(LIVE){ renderHome(); renderPaid(); }
+  return BROWSER;
+}
+function renderBrowserBanner(){
+  const el = $("#chBrowserBanner");
+  if(!el) return;
+  if(!S.settings.serverOk){
+    el.innerHTML = `<div class="card" style="margin-bottom:9px;font-size:12.5px;line-height:1.55">
+      PC서버를 연결하면 이 화면에서 <b>🔑 PC 로그인 연결</b>(세션 1회 저장)과 <b>🚀 PC 자동 채우기</b>를 쓸 수 있습니다.<br>
+      <span class="tiny">Playwright는 선택 설치입니다. 없어도 수집·동기화·신청글 생성은 그대로 동작합니다.</span></div>`;
+    return;
+  }
+  if(BROWSER === null){
+    el.innerHTML = `<div class="card" style="margin-bottom:9px;font-size:12.5px">PC 자동화 상태를 확인하는 중…</div>`;
+    return;
+  }
+  if(!BROWSER.ok){
+    el.innerHTML = `<div class="card" style="margin-bottom:9px;font-size:12.5px;color:var(--warn)">PC 자동화 상태를 읽지 못했습니다: ${esc(BROWSER.error||"응답 없음")}</div>`;
+    return;
+  }
+  const p = browserProbe() || {};
+  if(!BROWSER.ready){
+    el.innerHTML = `<div class="banner" style="margin-bottom:6px">
+      <div class="b-ic">🧩</div>
+      <div class="grow"><div class="b-t">PC 자동 로그인·자동 채우기는 설치 1회가 필요합니다</div>
+      <div class="b-s">PC서버 폴더의 <b>install_auto.bat</b>을 실행하면 Playwright + chromium이 설치됩니다. (약 2~3분, 최초 1회)<br>설치 전에도 실시간 수집·동기화·신청글 생성은 100% 동작합니다.</div></div>
+      <button class="btn sm primary" data-act="copyinstall">명령 복사</button></div>
+      <div class="tiny" style="margin:0 0 9px">설치 명령: <span class="srv-url">${esc(installCmd())}</span></div>`;
+    return;
+  }
+  const sessions = (BROWSER.channels||[]).filter(c=>c.has_session).length;
+  el.innerHTML = `<div class="card" style="margin-bottom:9px;font-size:12.5px;line-height:1.6">
+    <span class="badge live">🟢 PC 자동화 준비됨</span>
+    <span class="tiny" style="margin-left:6px">Playwright ${esc(p.version||"")} · chromium · 세션 ${sessions}개</span>
+    <div class="tiny" style="margin-top:4px">사이트당 1회만 로그인하면 됩니다. 쿠키는 이 PC(<span class="srv-url">data/sessions/</span>)에만 저장됩니다.</div></div>`;
+}
+function renderBrowserStatusCard(){
+  const el = $("#pwStatus");
+  if(!el) return;
+  if(!S.settings.serverOk){
+    el.innerHTML = `<div class="tiny">PC서버 연결 후 상태가 표시됩니다.</div>`;
+    return;
+  }
+  if(BROWSER === null){
+    el.innerHTML = `<div class="tiny">확인 중…</div>`;
+    return;
+  }
+  if(!BROWSER.ok){
+    el.innerHTML = `<div class="tiny" style="color:var(--warn)">${esc(BROWSER.error||"상태를 읽지 못했습니다")}</div>`;
+    return;
+  }
+  const p = browserProbe() || {};
+  const sessions = (BROWSER.channels||[]).filter(c=>c.has_session);
+  const rows = [
+    `<div class="calcrow"><span>Playwright</span><b>${p.installed?"설치됨 "+esc(p.version||""):"없음"}</b></div>`,
+    `<div class="calcrow"><span>chromium</span><b>${p.browser?"설치됨":"없음"}</b></div>`,
+    `<div class="calcrow"><span>세션 저장</span><b>${sessions.length}곳</b></div>`,
+    `<div class="calcrow"><span>창 열기</span><b>${BROWSER.headless_forced?"헤드리스(강제)":"PC 화면(headed)"}</b></div>`
+  ].join("");
+  const sess = sessions.length
+    ? sessions.map(c=>`<span class="badge" style="margin:2px 4px 0 0">${esc(c.name||c.channel)} · ${esc((c.saved_at||"").slice(5,16).replace("T"," "))}</span>`).join("")
+    : `<div class="tiny">아직 저장된 세션이 없습니다. [채널] 탭에서 🔑 PC 로그인 연결을 누르세요.</div>`;
+  el.innerHTML = rows + `<div style="margin-top:8px">${sess}</div>
+    ${(!p.installed||!p.browser)?`<div class="tiny" style="margin-top:8px">설치: <span class="srv-url">${esc(installCmd())}</span> (또는 install_auto.bat)</div>`:""}
+    <div class="row" style="gap:6px;margin-top:9px;flex-wrap:wrap">
+      <button class="btn sm" data-act="pwrefresh">상태 새로고침</button>
+      <button class="btn sm ghost" data-act="copyinstall">설치 명령 복사</button>
+    </div>`;
+}
+
+/* ---------------- PC 자동화: 안내 시트 ---------------- */
+function openInstallSheet(draft){
+  openSheet(`<h3>PC 자동화 설치 (1회)</h3>
+    <div class="muted" style="margin:6px 0 4px">PC서버 폴더에서 <b>install_auto.bat</b>을 더블클릭하세요.</div>
+    <div class="tiny" style="margin-bottom:8px">Python이 설치돼 있어야 합니다. 설치가 끝나면 PC서버 창을 끄고 start.bat을 다시 실행하세요.</div>
+    <div class="draftbox">${esc(installCmd())}</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      <button class="btn primary" data-act="copyinstall">설치 명령 복사</button>
+      ${draft?`<button class="btn" data-act="copysheetdraft">신청글 초안 복사</button>`:""}
+      <button class="btn ghost" data-act="close">닫기</button>
+    </div>
+    <div class="tiny" style="margin-top:10px;line-height:1.6">Playwright 없이도 실시간 수집·동기화·신청글 생성은 그대로 동작합니다.</div>`);
+  $("#sheet").dataset.draft = draft || "";
+}
+function openLoginSheet(channelId, draft){
+  const c = CH[channelId] || {};
+  openSheet(`<h3>${esc(c.name||channelId)} 로그인이 필요합니다</h3>
+    <div class="muted" style="margin:6px 0 8px">[채널] 탭에서 <b>🔑 PC 로그인 연결</b>을 누르고, 열린 PC 브라우저에서 1회만 로그인하세요. 세션이 저장되면 목록 수집과 자동 채우기가 됩니다.</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      <button class="btn primary" data-act="pclogin" data-ch="${esc(channelId)}">🔑 PC 로그인 연결</button>
+      ${draft?`<button class="btn" data-act="copysheetdraft">신청글 초안 복사</button>`:""}
+      <button class="btn ghost" data-act="close">닫기</button>
+    </div>
+    <div class="tiny" style="margin-top:10px">네이버·카카오·본인인증은 직접 진행합니다. 이 앱은 비밀번호를 저장하지 않습니다.</div>`);
+  $("#sheet").dataset.draft = draft || "";
+}
+function openPrefillSheet(it, draft, d){
+  openSheet(`<h3>${d && d.mode==="fallback" ? "초안을 복사했어요" : "자동 채우기 안내"}</h3>
+    <div class="muted" style="margin:6px 0 8px">${esc((d&&d.message)||"")}</div>
+    <div class="draftbox">${esc(draft)}</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      <button class="btn primary" data-act="copysheetdraft">초안 복사</button>
+      ${it&&it.url?`<a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">공식페이지</a>`:""}
+      <button class="btn ghost" data-act="close">닫기</button>
+    </div>
+    <div class="tiny" style="margin-top:10px">최종 제출은 자동으로 하지 않습니다. PC 화면에서 내용을 확인하고 직접 제출하세요.</div>`);
+  $("#sheet").dataset.draft = draft || "";
+}
+
+/* ---------------- PC 자동화: 실행 ---------------- */
+async function startPcLogin(channelId){
+  const c = CH[channelId] || {};
+  if(!S.settings.serverOk){ toast("PC서버를 먼저 연결하세요"); return; }
+  toast("PC 화면에 로그인 창을 여는 중…");
+  const d = await api("/api/browser/login", {method:"POST", timeout:25000, body:{channel:channelId}});
+  if(!d.ok){
+    if(d.code==="playwright_missing") return openInstallSheet(null);
+    toast(d.message||d.error||"로그인 창을 열지 못했습니다");
+    return;
+  }
+  LOGIN_WAIT[channelId] = "running";
+  if(UI.tab==="channels") renderChannels();
+  toast(`${c.name||channelId} 로그인 창을 열었어요 — PC에서 로그인하세요`);
+  watchLoginJob(d.job_id, channelId);
+}
+async function watchLoginJob(jobId, channelId){
+  const t0 = Date.now();
+  const name = (CH[channelId]||{}).name || channelId;
+  while(Date.now() - t0 < 6*60*1000){
+    await new Promise(r=>setTimeout(r, 2500));
+    const d = await api("/api/browser/status", {timeout:20000});
+    if(!d.ok) continue;
+    BROWSER = d;
+    const j = (d.jobs||[]).find(x=>x.id===jobId);
+    if(!j) continue;
+    if(j.state==="saved"){
+      delete LOGIN_WAIT[channelId];
+      toast(`🔑 ${name} 세션 저장 완료 (쿠키 ${j.cookies}개)`);
+      renderBrowserBanner(); renderBrowserStatusCard(); renderChannels();
+      if(LIVE) fetchLive(false);
+      return;
+    }
+    if(j.state==="closed" || j.state==="error" || j.state==="timeout"){
+      delete LOGIN_WAIT[channelId];
+      toast(j.message||"세션을 저장하지 못했습니다");
+      renderChannels();
+      return;
+    }
+    if(UI.tab==="channels") renderChannels();
+  }
+  delete LOGIN_WAIT[channelId];
+  if(UI.tab==="channels") renderChannels();
+}
+async function pcLogout(channelId){
+  const name = (CH[channelId]||{}).name || channelId;
+  if(!confirm(`${name}의 PC 로그인 세션을 삭제할까요? 다음에 다시 로그인해야 합니다.`)) return;
+  const d = await api("/api/browser/logout", {method:"POST", timeout:20000, body:{channel:channelId}});
+  if(!d.ok){ toast(d.error||"세션을 삭제하지 못했습니다"); return; }
+  toast(`${name} 세션을 삭제했어요`);
+  await loadBrowserStatus(true);
+}
+async function runPrefill(it){
+  const draft = buildDraft(it);
+  if(!S.settings.serverOk){ toast("PC서버를 먼저 연결하세요"); openInstallSheet(draft); return; }
+  toast("PC 브라우저를 여는 중… (잠시 걸립니다)");
+  const d = await api("/api/browser/prefill", {method:"POST", timeout:110000, body:{
+    channel: it.channel, url: it.url, title: it.title, draft,
+    blog_url: (S.settings.blogUrl||SUB_BLOG.url),
+    keywords: (it.keywords && it.keywords.length) ? it.keywords : guessKeywords(it)
+  }});
+  const code = (d && d.code) || "";
+  if(d && d.ok && d.mode==="filled"){ toast(d.message||"초안을 채웠어요 — PC 화면에서 확인 후 직접 제출"); return; }
+  if(d && d.ok && d.mode==="pending"){ toast(d.message||"브라우저 창을 여는 중입니다"); return; }
+  if(d && d.ok && d.mode==="fallback"){ copyText(draft); openPrefillSheet(it, draft, d); return; }
+  if(code==="playwright_missing"){ openInstallSheet(draft); return; }
+  if(code==="login_required" || code==="session_required"){ openLoginSheet(it.channel, draft); return; }
+  if(code==="window_open"){ toast(d.message||"이미 열린 PC 창을 확인하세요"); return; }
+  copyText(draft);
+  openPrefillSheet(it, draft, d || {message:"자동 채우기에 실패했습니다. 초안을 복사했어요."});
+}
+
+/* ---------------- 매체·필터 ---------------- */
+function mediaFromText(txt){
+  const t = String(txt||"").toLowerCase();
+  const out = [];
+  if(/네이버\s*클립|naver\s*tv|navertv|클립|clip/.test(t)) out.push("clip");
+  if(/릴스|reels?|reel/.test(t)) out.push("reels");
+  if(/인스타|instagram|insta/.test(t)) out.push("insta");
+  if(/유튜브|youtube|틱톡|tiktok|쇼츠|shorts|숏폼/.test(t)) out.push("video");
+  if(/구매평|구매\s*후기/.test(t)) out.push("review");
+  if(/블로그|blog/.test(t)) out.push("blog");
+  return MEDIA.map(m=>m.code).filter(c=>out.includes(c));
+}
+function mediaCodesOf(it){
+  if(it.media && it.media.length) return it.media;
+  return mediaFromText(it.sns||"");
+}
+function mediaLabel(c){ const m=MEDIA.find(x=>x.code===c); return m?m.label:c; }
+function mediaBadges(it){
+  const codes = mediaCodesOf(it);
+  if(codes.length) return codes.map(c=>`<span class="badge media-${c}">${esc(mediaLabel(c))}</span>`).join("");
+  return it.sns?`<span class="badge">${esc(it.sns)}</span>`:"";
+}
+function placeCodeOf(it){
+  if(it.place_code) return it.place_code;
+  const p = String(it.place_type||"");
+  if(/방문/.test(p)) return "visit";
+  if(/배송/.test(p)) return "delivery";
+  if(/포장/.test(p)) return "takeout";
+  if(/재택|온라인/.test(p)) return "online";
+  if(/기자단/.test(p)) return "reporter";
+  if(/구매평/.test(p)) return "review";
+  return "";
+}
+function competitionOf(it){
+  const a=Number(it.applicants||0), r=Number(it.recruit||0);
+  if(!r) return null;
+  return a/r;
+}
+function sortItems(list){
+  const arr = list.slice();
+  const s = UI.sort;
+  if(s==="ratio") arr.sort((a,b)=>{
+    const ra=competitionOf(a), rb=competitionOf(b);
+    if(ra==null && rb==null) return 0;
+    if(ra==null) return 1;
+    if(rb==null) return -1;
+    return rb-ra;
+  });
+  else if(s==="applicants") arr.sort((a,b)=>Number(b.applicants||0)-Number(a.applicants||0));
+  else if(s==="cost") arr.sort((a,b)=>(a.est_cost??9e12)-(b.est_cost??9e12));
+  else arr.sort((a,b)=>(a.dday??999)-(b.dday??999));
+  return arr;
+}
+function filterItems(list){
+  const m = UI.media;
+  const out = list.filter(it=>{
+    if(m.size){
+      const codes = mediaCodesOf(it);
+      if(!codes.some(c=>m.has(c))) return false;
+    }
+    if(UI.place!=="all" && placeCodeOf(it)!==UI.place) return false;
+    if(UI.channel!=="all" && it.channel!==UI.channel) return false;
+    return true;
+  });
+  return sortItems(out);
+}
+function renderFilters(){
+  const all = allItems();
+  const counts = {};
+  MEDIA.forEach(m=>{ counts[m.code] = all.filter(it=>mediaCodesOf(it).includes(m.code)).length; });
+  const mf = $("#mediaFilters");
+  if(mf) mf.innerHTML = `<button class="fchip media ${UI.media.size===0?"active":""}" data-media="all">전체</button>` +
+    MEDIA.map(m=>`<button class="fchip media ${UI.media.has(m.code)?"active":""}" data-media="${m.code}">${esc(m.short)}<span class="n">${counts[m.code]||0}</span></button>`).join("");
+  const pl = $("#placeFilters");
+  if(pl) pl.innerHTML = PLACES.map(([k,l])=>`<button class="fchip ${UI.place===k?"active":""}" data-place="${k}">${esc(l)}</button>`).join("");
+  const ch = $("#channelFilters");
+  if(ch) ch.innerHTML = `<button class="fchip ${UI.channel==="all"?"active":""}" data-chf="all">전체</button>` +
+    CHANNELS.filter(c=>c.web!=="app").map(c=>`<button class="fchip ${UI.channel===c.id?"active":""}" data-chf="${c.id}">${esc(c.name)}</button>`).join("");
+  const so = $("#sortFilters");
+  if(so) so.innerHTML = SORTS.map(([k,l])=>`<button class="fchip ${UI.sort===k?"active":""}" data-sort="${k}">${esc(l)}</button>`).join("");
+  const det = $("#detailFilters");
+  if(det) det.classList.toggle("open", !!UI.filterOpen);
+  const ic = $("#filterMoreIc");
+  if(ic) ic.textContent = UI.filterOpen?"▴":"▾";
+}
+
+/* ---------------- QR 코드 (byte 모드 · EC L · v1~4 · 외부 라이브러리 없음) ---------------- */
+const QR_SPEC = {1:{data:19,ec:7}, 2:{data:34,ec:10}, 3:{data:55,ec:15}, 4:{data:80,ec:20}};
+const QR_ALIGN = {1:[], 2:[6,18], 3:[6,22], 4:[6,26]};
+const GF_EXP = [], GF_LOG = [];
+(function(){ let x=1; for(let i=0;i<255;i++){ GF_EXP[i]=x; GF_LOG[x]=i; x<<=1; if(x&0x100) x^=0x11D; } })();
+function gfMul(a,b){ if(!a||!b) return 0; return GF_EXP[(GF_LOG[a]+GF_LOG[b])%255]; }
+function rsEncode(data, ecLen){
+  let g=[1];
+  for(let i=0;i<ecLen;i++){
+    const ng=new Array(g.length+1).fill(0);
+    for(let j=0;j<g.length;j++){ ng[j]^=g[j]; ng[j+1]^=gfMul(g[j],GF_EXP[i]); }
+    g=ng;
+  }
+  const res=new Array(ecLen).fill(0);
+  for(const b of data){
+    const f=b^res[0]; res.shift(); res.push(0);
+    for(let i=0;i<ecLen;i++) res[i]^=gfMul(g[i+1],f);
+  }
+  return res;
+}
+function qrEncode(text){
+  const bytes = new TextEncoder().encode(text);
+  let ver = 0;
+  for(const v of [1,2,3,4]){ if(bytes.length + 2 <= QR_SPEC[v].data){ ver=v; break; } }
+  if(!ver) throw new Error("QR에 담기에는 주소가 너무 깁니다");
+  const spec=QR_SPEC[ver], size=17+4*ver;
+  const bits=[];
+  const push=(val,len)=>{ for(let i=len-1;i>=0;i--) bits.push((val>>i)&1); };
+  push(4,4); push(bytes.length,8);
+  for(const b of bytes) push(b,8);
+  const cap=spec.data*8;
+  for(let i=0;i<4 && bits.length<cap;i++) bits.push(0);
+  while(bits.length%8) bits.push(0);
+  const cw=[];
+  for(let i=0;i<bits.length;i+=8){ let v=0; for(let j=0;j<8;j++) v=(v<<1)|bits[i+j]; cw.push(v); }
+  const pads=[0xEC,0x11]; let pi=0;
+  while(cw.length<spec.data) cw.push(pads[pi++%2]);
+  const all=cw.concat(rsEncode(cw,spec.ec));
+  const m=Array.from({length:size},()=>new Array(size).fill(0));
+  const fn=Array.from({length:size},()=>new Array(size).fill(false));
+  const setFn=(r,c,v)=>{ if(r<0||c<0||r>=size||c>=size) return; m[r][c]=v?1:0; fn[r][c]=true; };
+  const finder=(r0,c0)=>{
+    for(let dr=-1;dr<=7;dr++) for(let dc=-1;dc<=7;dc++){
+      const r=r0+dr, c=c0+dc;
+      if(r<0||c<0||r>=size||c>=size) continue;
+      let v=0;
+      if(dr>=0&&dr<=6&&dc>=0&&dc<=6) v=(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4))?1:0;
+      setFn(r,c,v);
+    }
+  };
+  finder(0,0); finder(0,size-7); finder(size-7,0);
+  for(let i=8;i<size-8;i++){ const v=(i%2===0)?1:0; setFn(6,i,v); setFn(i,6,v); }
+  for(const r of QR_ALIGN[ver]) for(const c of QR_ALIGN[ver]){
+    if((r<=8&&c<=8)||(r<=8&&c>=size-9)||(r>=size-9&&c<=8)) continue;
+    for(let dr=-2;dr<=2;dr++) for(let dc=-2;dc<=2;dc++){
+      setFn(r+dr, c+dc, (Math.max(Math.abs(dr),Math.abs(dc))!==1)?1:0);
+    }
+  }
+  const fmt=(function(){
+    const data=(0b01<<3)|0;                       // EC L, mask 0
+    let v=data<<10; const g=0b10100110111;
+    for(let i=4;i>=0;i--){ if(v&(1<<(i+10))) v^=g<<i; }
+    return ((data<<10)|v)^0b101010000010010;
+  })();
+  const bit=i=>(fmt>>(14-i))&1;                    // MSB부터 배치
+  for(let i=0;i<=5;i++) setFn(8,i,bit(i));
+  setFn(8,7,bit(6)); setFn(8,8,bit(7)); setFn(7,8,bit(8));
+  for(let i=9;i<=14;i++) setFn(14-i,8,bit(i));
+  for(let i=0;i<=6;i++) setFn(size-1-i,8,bit(i));
+  for(let i=7;i<=14;i++) setFn(8,size-8+(i-7),bit(i));
+  setFn(size-8,8,1);
+  let bi=0;
+  for(let right=size-1; right>=1; right-=2){
+    if(right===6) right=5;
+    const upward=((right+1)&2)===0;
+    for(let vert=0; vert<size; vert++){
+      for(let j=0;j<2;j++){
+        const col=right-j;
+        const row=upward?(size-1-vert):vert;
+        if(fn[row][col]) continue;
+        let v=0;
+        if(bi<all.length*8) v=(all[bi>>3]>>(7-(bi&7)))&1;
+        bi++;
+        if(((row+col)&1)===0) v^=1;             // mask 0
+        m[row][col]=v;
+      }
+    }
+  }
+  return {size, modules:m, version:ver};
+}
+function qrSvg(text){
+  const q=qrEncode(text), n=q.size, quiet=4, total=n+quiet*2;
+  let d="";
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.modules[r][c]) d+=`M${c+quiet} ${r+quiet}h1v1h-1z`;
+  return `<svg class="qrsvg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="폰 접속 QR"><rect width="${total}" height="${total}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+function buildPhoneUrl(input){
+  let s=String(input||"").trim();
+  if(!s) return "";
+  if(!/^https?:\/\//i.test(s)) s="http://"+s;
+  let u;
+  try{ u = new URL(s); }catch(e){ return ""; }
+  if(!u.port) u.port="8787";
+  if(!/^\/app\/?$/.test(u.pathname)) u.pathname="/app/";
+  u.search=""; u.hash="";
+  return u.toString();
+}
+function openQrSheet(urls, note){
+  const list = (urls||[]).filter(Boolean);
+  if(!list.length){ toast("PC 주소를 먼저 확인하거나 아이피를 입력하세요"); return; }
+  const url = list[0];
+  let svg = "";
+  try{ svg = qrSvg(url); }
+  catch(e){ svg = `<div class="tiny" style="color:var(--bad)">${esc(e.message)}</div>`; }
+  openSheet(`<h3>📱 폰 접속 QR</h3>
+    <div class="muted" style="margin:6px 0 2px">아이폰 기본 카메라로 아래 QR을 찍으면 바로 열립니다.</div>
+    ${note?`<div class="tiny" style="color:var(--warn)">${esc(note)}</div>`:""}
+    <div class="qrwrap">${svg}</div>
+    <div class="qrurl">${esc(url)}</div>
+    ${list.length>1?`<div class="chips" style="justify-content:center;margin-top:8px">${list.map((u,i)=>`<button class="fchip ${i===0?"active":""}" data-qrurl="${esc(u)}">주소 ${i+1}</button>`).join("")}</div>`:""}
+    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn primary" data-act="copylink" data-url="${esc(url)}">주소 복사</button>
+      <button class="btn" data-act="copyfw">방화벽 명령 복사</button>
+      <button class="btn ghost" data-act="close">닫기</button>
+    </div>
+    <div class="fwbox tiny" style="line-height:1.7">
+      <b>폰에서 안 열릴 때</b><br>
+      1) PC와 아이폰이 <b>같은 와이파이</b>인지 확인<br>
+      2) Windows Defender 방화벽에서 8787 포트 허용 — 관리자 PowerShell에서 아래 1줄 실행<br>
+      <span class="srv-url">${esc(FW_CMD)}</span><br>
+      3) 공유기에서 기기 간 통신(AP isolation)이 꺼져 있는지 확인
+    </div>
+    <div class="tiny" style="margin-top:8px">깃허브(https) 페이지에서는 http PC서버 호출이 브라우저에 막힙니다. 폰은 항상 이 QR의 http 주소로 여세요.</div>`);
+}
+
 /* ---------------- 렌더: 홈 ---------------- */
 function allItems(){
   if(!LIVE) return [];
   return LIVE.channels.flatMap(c => (c.items||[]).map(it => Object.assign({}, it, {_status:c.status, _reason:c.reason})));
-}
-function filterItems(list){
-  const f = UI.filter;
-  return list.filter(it=>{
-    if(f==="all") return true;
-    if(f==="blog") return /블로그/.test(it.sns||"");
-    if(f==="reels") return /릴스|클립/.test(it.sns||"");
-    if(f==="visit") return /방문/.test(it.place_type||"");
-    if(f==="delivery") return /배송/.test(it.place_type||"");
-    return it.channel === f;
-  });
 }
 function renderHome(){
   const free = allItems().filter(i=>i.cost_type!=="paid");
@@ -692,22 +1176,26 @@ function renderHome(){
       <div class="b-ic">✅</div>
       <div class="grow"><div class="b-t">PC 서버 연결됨 · ${esc(LIVE? "실시간 데이터":"대기 중")}</div>
       <div class="b-s">마지막 수집 ${fmtWhen(S.settings.lastLiveAt)} · ${esc(serverBase())}</div></div>
-      <button class="btn sm" data-act="health">상태</button></div>`;
+      <div class="row" style="gap:4px">
+        <button class="btn sm primary" data-act="qrlan">📱 QR</button>
+        <button class="btn sm" data-act="health">상태</button>
+      </div></div>`;
   }
 
-  // 필터
-  const filters = [["all","전체"],["blog","블로그"],["reels","릴스·클립"],["visit","방문형"],["delivery","배송형"]]
-    .concat(CHANNELS.filter(c=>c.web!=="app").map(c=>[c.id,c.name]));
-  $("#filters").innerHTML = filters.map(([k,l])=>`<button class="fchip ${UI.filter===k?"active":""}" data-filter="${k}">${esc(l)}</button>`).join("");
+  // 필터 (V1.1 상세 필터)
+  renderFilters();
 
   // 목록
   const el = $("#homeList");
   if(!LIVE){
+    const fc = $("#filterCount"); if(fc) fc.textContent = "–";
     el.innerHTML = `<div class="empty"><div class="big">📡</div>
       <div style="font-weight:700;margin-bottom:6px">실시간 데이터가 없습니다</div>
       <div class="muted">PC서버를 켜고 [실시간 조회]를 누르면 실제 캠페인이 표시됩니다.<br>아래 채널 바로가기로도 바로 이동할 수 있어요.</div></div>`;
   }else{
-    const list = filterItems(free).sort((a,b)=>(a.dday??99)-(b.dday??99));
+    const list = filterItems(free);
+    const fc = $("#filterCount");
+    if(fc) fc.textContent = `${list.length}건 표시 / 무료 ${free.length}건`;
     if(!list.length){
       el.innerHTML = `<div class="empty"><div class="big">🔍</div><div>조건에 맞는 무료 캠페인이 없습니다</div>
         <div class="muted" style="margin-top:6px">필터를 바꾸거나 [새로고침]으로 다시 수집해 보세요.</div></div>`;
@@ -755,7 +1243,7 @@ function campaignCard(it, paidMode){
       <div class="row" style="gap:5px;flex-wrap:wrap;margin-bottom:4px">
         <span class="badge">${esc(it.channel_name||CH[it.channel]?.name||it.channel)}</span>
         <span class="badge ${paidMode?'paid':'free'}">${paidMode?"유료":"무료"}</span>
-        ${it.sns?`<span class="badge">${esc(it.sns)}</span>`:""}
+        ${mediaBadges(it)}
         ${it.place_type?`<span class="badge">${esc(it.place_type)}</span>`:""}
         ${dd}${ap}
       </div>
@@ -765,6 +1253,7 @@ function campaignCard(it, paidMode){
       ${money}
       <div class="acts">
         <button class="btn sm primary" data-act="draft" data-id="${esc(it.id)}">신청글</button>
+        <button class="btn sm" data-act="pcprefill" data-id="${esc(it.id)}" title="PC 브라우저에 신청글·블로그 주소를 채워 둡니다 (최종 제출은 직접)">🚀 PC 자동 채우기</button>
         <button class="btn sm ${saved?"on":""}" data-act="apply" data-id="${esc(it.id)}">${saved?"✓ "+esc(saved.status):"신청완료 표시"}</button>
         <a class="btn sm ghost" href="${esc(it.url)}" target="_blank" rel="noopener">공식페이지</a>
       </div>
@@ -843,23 +1332,34 @@ function renderChannels(){
     const liveInfo = LIVE ? (LIVE.channels||[]).find(x=>x.id===c.id) : null;
     const st = liveInfo ? liveInfo.status : c.web;
     const stLabel = liveInfo ? ({ok:"수집 성공",blocked:"차단",error:"실패",login:"로그인 필요",app:"앱 전용"}[liveInfo.status]||liveInfo.status) : webLabel(c.web);
+    const sess = browserSession(c.id);
+    const isPc = c.web !== "app";
+    const sessBadge = isPc ? (LOGIN_WAIT[c.id]==="running"
+        ? `<span class="badge live">⏳ 로그인 창 열림</span>`
+        : (sess && sess.has_session
+          ? `<span class="badge live">🔑 세션 저장됨${sess.cookies?` · ${sess.cookies}쿠키`:""}</span>`
+          : `<span class="badge">🔑 세션 없음</span>`)) : "";
     return `<div class="chcard">
       <div class="head">
         <span class="nm">${esc(c.name)}</span>
         <span class="badge ${c.web==='live'?'live':(c.web==='app'?'app':'login')}">${esc(stLabel)}</span>
         ${liveInfo&&liveInfo.status==="ok"?`<span class="badge">${liveInfo.items?.length||0}건</span>`:""}
+        ${sessBadge}
         <span class="tiny login">로그인: ${esc((c.login||[]).join(" · "))}</span>
       </div>
       <div class="note">${esc(c.note)}</div>
       ${liveInfo&&liveInfo.reason?`<div class="tiny" style="color:var(--warn);margin:-3px 0 8px">${esc(liveInfo.reason)}</div>`:""}
+      ${sess&&sess.has_session&&sess.saved_at?`<div class="tiny" style="margin:-3px 0 8px">세션 저장: ${esc(fmtWhen(sess.saved_at))} · 이 PC에만 저장됨</div>`:""}
       <div class="checks">
         <label class="check ${a.joined?"on":""}"><input type="checkbox" data-acc="joined" data-ch="${c.id}" ${a.joined?"checked":""}>가입함</label>
         <label class="check ${a.loggedIn?"on":""}"><input type="checkbox" data-acc="loggedIn" data-ch="${c.id}" ${a.loggedIn?"checked":""}>로그인됨</label>
         <label class="check ${a.auto?"on":""}"><input type="checkbox" data-acc="auto" data-ch="${c.id}" ${a.auto?"checked":""}>자동신청 대상</label>
       </div>
-      <div class="row" style="gap:6px">
+      <div class="row" style="gap:6px;flex-wrap:wrap">
         ${c.url||c.home?`<a class="btn sm" href="${esc(c.home||c.url)}" target="_blank" rel="noopener">홈</a>`:""}
         ${c.url?`<a class="btn sm ghost" href="${esc(c.url)}" target="_blank" rel="noopener">캠페인 목록</a>`:""}
+        ${isPc?`<button class="btn sm ${(sess&&sess.has_session)?"":"primary"}" data-act="pclogin" data-ch="${c.id}">🔑 PC 로그인 연결</button>`:""}
+        ${isPc&&sess&&sess.has_session?`<button class="btn sm ghost" data-act="pclogout" data-ch="${c.id}">연결 해제</button>`:""}
         <input type="text" data-note="${c.id}" value="${esc(a.note||"")}" placeholder="아이디·메모 (예: naver: abc123)" style="height:30px;font-size:12px;flex:1;min-width:110px">
       </div>
     </div>`;
@@ -1033,9 +1533,15 @@ async function healthCheck(showToast){
       </div>
       <div style="margin-top:8px">
         <div class="tiny" style="margin-bottom:4px">폰에서 접속할 주소</div>
-        ${(d.lan_urls||[]).map(u=>`<div class="srv-url" style="margin-bottom:2px">${esc(u)}</div>`).join("")}
+        ${(d.lan_urls||[]).map((u,i)=>`<div class="row" style="gap:4px;margin-bottom:3px">
+          <span class="srv-url grow">${esc(u)}</span>
+          <button class="btn sm ghost" data-act="copylink" data-url="${esc(u)}">복사</button>
+          ${i===0?`<button class="btn sm" data-act="qrurl" data-url="${esc(u)}">QR</button>`:""}
+        </div>`).join("")}
       </div></div>`;
+    LAN_URLS = d.lan_urls || [];
     if(showToast) toast("PC서버 연결 OK");
+    loadBrowserStatus(true);
   }else{
     S.settings.serverOk = false; S.settings.serverCheckedAt = new Date().toISOString(); save();
     paintServerBadge();
@@ -1121,24 +1627,65 @@ function go(tab){
   $$("section.view").forEach(v=>v.classList.toggle("active", v.id==="view-"+tab));
   window.scrollTo({top:0,behavior:"smooth"});
   if(tab==="manager") renderManager();
-  if(tab==="channels") renderChannels();
+  if(tab==="channels"){ renderChannels(); renderBrowserBanner(); if(S.settings.serverOk) loadBrowserStatus(true); }
+  if(tab==="settings"){ renderBrowserStatusCard(); if(S.settings.serverOk) loadBrowserStatus(true); }
   if(tab==="settings" && !$("#serverInfo").innerHTML.trim()) healthCheck(false);
 }
 
 document.addEventListener("click", async (e)=>{
-  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status]");
+  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl]");
   if(!t) return;
   if(t.dataset.tab){ go(t.dataset.tab); return; }
   if(t.dataset.go){ go(t.dataset.go); return; }
-  if(t.dataset.filter){ UI.filter=t.dataset.filter; renderHome(); return; }
   if(t.dataset.pfilter){ UI.paidFilter=t.dataset.pfilter; renderPaid(); return; }
   if(t.dataset.cfilter){ UI.chFilter=t.dataset.cfilter; renderChannels(); return; }
   if(t.dataset.mfilter){ UI.mFilter=t.dataset.mfilter; renderManager(); return; }
+  if(t.dataset.media){
+    const k = t.dataset.media;
+    if(k==="all") UI.media.clear();
+    else if(UI.media.has(k)) UI.media.delete(k);
+    else UI.media.add(k);
+    renderHome();
+    return;
+  }
+  if(t.dataset.place){ UI.place=t.dataset.place; renderHome(); return; }
+  if(t.dataset.chf){ UI.channel=t.dataset.chf; renderHome(); return; }
+  if(t.dataset.sort){ UI.sort=t.dataset.sort; renderHome(); return; }
+  if(t.dataset.qrurl){ openQrSheet([t.dataset.qrurl]); return; }
 
   const act = t.dataset.act;
   if(act==="close"){ closeSheet(); return; }
+  if(act==="filtertoggle"){ UI.filterOpen=!UI.filterOpen; renderFilters(); return; }
+  if(act==="filterreset"){ UI.media.clear(); UI.place="all"; UI.channel="all"; UI.sort="dday"; renderHome(); toast("필터를 초기화했어요"); return; }
+  if(act==="qrlan"){
+    (async ()=>{
+      if(!LAN_URLS.length) await healthCheck(false);
+      if(LAN_URLS.length){ openQrSheet(LAN_URLS); return; }
+      toast("PC 아이피를 직접 입력해 QR을 만드세요");
+      go("settings");
+      setTimeout(()=>{ const el=$("#qrManual"); if(el) el.focus(); }, 300);
+    })();
+    return;
+  }
+  if(act==="qrurl"){ openQrSheet([t.dataset.url]); return; }
+  if(act==="copylink"){ copyText(t.dataset.url||""); return; }
+  if(act==="copyfw"){ copyText(FW_CMD); return; }
   if(act==="applyver"){ applyVersion(); return; }
   if(act==="health"){ healthCheck(true); return; }
+  if(act==="pclogin"){ startPcLogin(t.dataset.ch); return; }
+  if(act==="pclogout"){ pcLogout(t.dataset.ch); return; }
+  if(act==="pcprefill"){
+    const it = allItems().find(x=>x.id===t.dataset.id);
+    if(it) runPrefill(it); else toast("캠페인을 다시 조회한 뒤 눌러주세요");
+    return;
+  }
+  if(act==="copyinstall"){ copyText(installCmd()); return; }
+  if(act==="copysheetdraft"){
+    const d = $("#sheet").dataset.draft || "";
+    if(d) copyText(d); else toast("복사할 초안이 없습니다");
+    return;
+  }
+  if(act==="pwrefresh"){ loadBrowserStatus().then(()=>toast("PC 자동화 상태를 새로고침했어요")); return; }
   if(act==="draft"){
     const it = allItems().find(x=>x.id===t.dataset.id);
     if(it) openDraft(it); return;
@@ -1235,7 +1782,7 @@ function applyTheme(mode){
   S.settings.theme = mode; save();
   try{ document.querySelector('meta[name=theme-color]').setAttribute("content", mode==="dark"?"#0f1220":"#f4f6fb"); }catch(e){}
 }
-function renderAll(){ renderHome(); renderPaid(); renderChannels(); renderManager(); paintServerBadge(); }
+function renderAll(){ renderHome(); renderPaid(); renderChannels(); renderManager(); paintServerBadge(); renderBrowserBanner(); renderBrowserStatusCard(); }
 
 $("#btnLive").onclick = ()=>fetchLive(false);
 $("#btnRefreshCache").onclick = ()=>fetchLive(true);
@@ -1254,6 +1801,17 @@ $("#btnSaveServer").onclick = async ()=>{
   save(true); toast("저장했어요"); await healthCheck(false);
 };
 $("#btnGetLan").onclick = async ()=>{ await healthCheck(false); };
+$("#btnQrLan").onclick = async ()=>{
+  if(!LAN_URLS.length && S.settings.serverOk) await healthCheck(false);
+  if(!LAN_URLS.length){ toast("PC서버 연결 후 확인하세요 — 아이피를 직접 입력해도 됩니다"); $("#qrManual").focus(); return; }
+  openQrSheet(LAN_URLS);
+};
+$("#btnQrManual").onclick = ()=>{
+  const u = buildPhoneUrl($("#qrManual").value);
+  if(!u){ toast("PC 아이피를 입력하세요 (예: 192.168.0.10)"); return; }
+  openQrSheet([u], "직접 입력한 주소입니다. PC서버가 켜져 있고 같은 와이파이인지 확인하세요.");
+};
+$("#qrManual").addEventListener("keydown", (e)=>{ if(e.key==="Enter") $("#btnQrManual").click(); });
 $("#btnPush").onclick = ()=>syncDo("push");
 $("#btnPull").onclick = ()=>syncDo("pull");
 $("#btnSync").onclick = ()=>syncDo("both");
