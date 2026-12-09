@@ -165,6 +165,30 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(u.compare_versions("V3.4.1", "V3.4"), 1)
         self.assertEqual(u.compare_versions("1.2.0", "1.2.0"), 0)
         self.assertEqual(u.compare_versions("", "1.0"), -1)
+        # V1.3: V1.2 PC서버에서 1.3.0 으로 올라가는 경로
+        self.assertEqual(u.compare_versions("1.3.0", "1.2.0"), 1)
+        self.assertEqual(u.compare_versions("1.3", "1.3.0"), 0)
+
+    # ---- 1-1) 저장소의 현재 버전(V1.3) ----
+    def test_repo_version_is_1_3(self):
+        import update as u
+        here = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(here, "version.json"), "r", encoding="utf-8") as f:
+            ver = json.load(f)
+        self.assertEqual(ver.get("version"), "1.3.0")
+        with open(os.path.join(here, "server.py"), "r", encoding="utf-8") as f:
+            src = f.read()
+        self.assertIn('APP_VERSION = "1.3.0"', src)
+        with open(os.path.join(here, "web", "version.json"), "r", encoding="utf-8") as f:
+            webver = json.load(f)
+        self.assertEqual(webver.get("version"), "1.3")
+        # 같은 버전이면 업데이트 없음
+        install = self.make_install("1.3.0")
+        mod = self.load_module(install)
+        self.mock.httpd.version_payload = {"version": "1.3.0", "notes": "same"}
+        res = mod.check(timeout=5)
+        self.assertTrue(res["ok"], res)
+        self.assertFalse(res["updateAvailable"], res)
 
     # ---- 2) 보존 규칙 ----
     def test_protected_paths(self):

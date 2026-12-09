@@ -182,6 +182,36 @@ label.f{display:block;font-size:12px;color:var(--sub);font-weight:700;margin:0 0
   background:var(--card2);border:1px solid var(--line);color:var(--sub)}
 .status.s-신청완료{color:var(--info)} .status.s-선정{color:var(--ok)} .status.s-탈락{color:var(--bad)}
 .status.s-리뷰작성{color:var(--accent2)} .status.s-리뷰완료{color:var(--ok)} .status.s-관심{color:var(--sub)}
+/* ---------- V1.3 📋 내 신청 현황 ---------- */
+.mybar{display:flex;flex-wrap:wrap;gap:6px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:9px 8px;margin:0 0 10px;box-shadow:var(--shadow)}
+.mybar::-webkit-scrollbar{display:none}
+.mybar .ttl{display:flex;align-items:center;font-size:12px;font-weight:800;color:var(--sub);padding:0 4px;white-space:nowrap;flex:none}
+.mychip{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px;padding:6px 9px;border-radius:11px;
+  border:1px solid var(--line);background:var(--card2);color:var(--txt);cursor:pointer;flex:none}
+.mychip b{font-size:15px;line-height:1.15}
+.mychip span{font-size:10.5px;color:var(--sub);font-weight:700}
+.mychip.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--card2));color:var(--accent)}
+.mychip.on span{color:var(--accent)}
+.mychip.won b{color:var(--ok)}
+.mypanel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 10px}
+.mypanel .mrow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.mypanel .mrow:first-of-type{border-top:0}
+.mypanel .mrow .t{font-weight:700;font-size:13px;line-height:1.35}
+.badge.app-s{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.badge.app-s.g-won{color:#ffd24a;border-color:color-mix(in srgb,#ffd24a 50%,var(--line));background:color-mix(in srgb,#ffd24a 14%,transparent)}
+.badge.app-s.g-writing{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}
+.badge.app-s.g-pending{color:var(--info);border-color:color-mix(in srgb,var(--info) 45%,var(--line))}
+.badge.app-s.g-out{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.noticebar{position:sticky;top:104px;z-index:30;margin:8px 0 0;padding:10px 12px;border-radius:12px;font-size:12.5px;font-weight:700;
+  background:color-mix(in srgb,var(--ok) 16%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok);
+  display:flex;align-items:center;gap:8px}
+.noticebar.warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));border-color:color-mix(in srgb,var(--warn) 45%,var(--line));color:var(--warn)}
+.askbar{position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:60;
+  background:var(--card2);border:1px solid var(--accent);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:520px;margin:0 auto}
+.askbar .q{font-size:13px;font-weight:800;line-height:1.4;margin-bottom:8px}
+.askbar .q small{display:block;font-weight:600;color:var(--sub);font-size:11.5px;margin-top:3px}
+@media(max-width:430px){ .noticebar{top:96px} .mybar{gap:4px;padding:8px 6px} .mychip{min-width:54px;padding:5px 6px} .mybar .ttl{font-size:10.5px} }
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:90;display:none;background:rgba(6,9,18,.62);backdrop-filter:blur(3px)}
@@ -225,7 +255,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
 @media(max-width:430px){
   .brand{font-size:15px;gap:6px}
   .brand small{display:none}
-  #serverLabel{display:none}
+  #serverLabel,#cloudLabel{display:none}
   .top-right{gap:4px}
   .chipbtn{padding:0 9px;height:30px;font-size:11.5px}
   .top-in{height:52px}
@@ -249,8 +279,11 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <button class="chipbtn" id="btnServer" title="PC서버 상태">
         <span class="dot" id="serverDot"></span><span id="serverLabel">PC 미연결</span>
       </button>
+      <button class="chipbtn" id="btnCloud" title="☁️ 클라우드 동기화 (폰 ↔ PC)">
+        <span class="dot" id="cloudDot"></span><span id="cloudLabel">☁️ 로컬</span>
+      </button>
       <button class="chipbtn" id="btnAutoChip" title="⚡ 자동 신청 조건">⚡</button>
-      <button class="chipbtn" id="btnVersion" title="새 버전 확인">v<span id="verNum">1.2</span> ⟳</button>
+      <button class="chipbtn" id="btnVersion" title="새 버전 확인">v<span id="verNum">1.3</span> ⟳</button>
       <button class="chipbtn" id="btnTheme" title="라이트/다크">🌙</button>
     </div>
   </div>
@@ -268,6 +301,8 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
 
 <main class="wrap">
 
+  <div class="noticebar" id="myNotice" hidden></div>
+
   <!-- ============ HOME ============ -->
   <section class="view active" id="view-home">
     <div id="homeBanner"></div>
@@ -283,6 +318,9 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <div class="stat"><div class="k">유료·페이백</div><div class="v" id="statPaid">–</div></div>
       <div class="stat"><div class="k">수집 채널</div><div class="v" id="statCh">–</div></div>
     </div>
+
+    <div class="mybar" id="myBarHome"></div>
+    <div class="mypanel" id="myPanelHome" hidden></div>
 
     <div class="row" style="gap:8px;margin-bottom:8px">
       <input type="text" id="q" placeholder="제품·지역·키워드·매체 검색" style="height:38px">
@@ -346,6 +384,9 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <div class="stat"><div class="k">현금 이익 합</div><div class="v" id="pStatProfit">–</div></div>
       <div class="stat"><div class="k">평균 실부담</div><div class="v" id="pStatCost">–</div></div>
     </div>
+
+    <div class="mybar" id="myBarPaid"></div>
+    <div class="mypanel" id="myPanelPaid" hidden></div>
 
     <div class="chips" id="paidFilters"></div>
     <div id="paidList" style="margin-top:10px"></div>
@@ -476,7 +517,50 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <div class="tiny" id="autoInfo" style="margin-top:8px;line-height:1.55"></div>
     </div>
 
-    <h2 class="sec">폰 ↔ PC 데이터 동기화</h2>
+    <h2 class="sec">☁️ 클라우드 동기화 (폰 ↔ PC) <span class="sp">Firebase · 무료</span></h2>
+    <div class="card" id="cloudCard">
+      <div class="between" style="margin-bottom:8px">
+        <b>☁️ 클라우드 동기화</b>
+        <span class="badge" id="cloudBadge">☁️ 로컬 전용</span>
+      </div>
+      <p class="tiny" style="margin:0 0 10px;line-height:1.6">
+        PC에서 수집한 <b>캠페인 목록</b>과 <b>관리함·채널 체크·설정</b>을 클라우드에 보관합니다.
+        아이폰에서 같은 계정으로 로그인하면 PC서버·와이파이·아이피 없이
+        <span class="srv-url">sungtae2216.github.io/egen-teto-test/review-manager/</span> 만 열어도 최신 내용이 자동으로 맞춰집니다.
+      </p>
+      <div id="cloudOut">
+        <button class="btn block" data-cloud-act="google" style="margin-bottom:8px">Google 계정으로 로그인</button>
+        <p class="tiny" style="margin:0 0 8px;line-height:1.55">아이폰 홈 화면 앱에서는 Google 창이 막히면 이동 방식으로 다시 시도합니다. 그래도 안 되면 아래 이메일 로그인을 쓰세요.</p>
+        <div class="grid2">
+          <div class="field"><label class="f">이메일</label><input type="text" id="cloudEmail" autocomplete="username" inputmode="email" placeholder="name@example.com"></div>
+          <div class="field"><label class="f">비밀번호</label><input type="password" id="cloudPass" autocomplete="current-password" placeholder="6자 이상"></div>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <button class="btn primary" data-cloud-act="signin">로그인</button>
+          <button class="btn" data-cloud-act="signup">회원가입</button>
+        </div>
+        <p class="tiny" style="margin-top:8px;line-height:1.55">운동장 종합관리 앱과 <b>같은 Firebase 계정</b>을 쓰면 됩니다. 계정이 없으면 [회원가입]으로 바로 만들 수 있습니다.</p>
+      </div>
+      <div id="cloudIn" hidden>
+        <div class="kv">
+          <div class="k">계정</div><div id="cloudAcct">–</div>
+          <div class="k">동기화</div><div id="cloudState">–</div>
+          <div class="k">마지막</div><div id="cloudAt">–</div>
+        </div>
+        <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn primary" data-cloud-act="now">☁️ 지금 동기화</button>
+          <button class="btn" data-cloud-act="out">로그아웃</button>
+        </div>
+      </div>
+      <p class="tiny" id="cloudBusy" hidden>Firebase 연결 중…</p>
+      <p class="tiny" id="cloudMsg" hidden></p>
+      <p class="tiny" style="margin:10px 0 0;line-height:1.6">
+        · 올리는 것: 캠페인 목록(공개 정보)·관리함·채널 체크·내 블로그 정보·필터·자동신청 조건<br>
+        · <b>올리지 않는 것</b>: PC 로그인 세션(<span class="srv-url">data/sessions</span>·<span class="srv-url">data/pw-profile</span>), 접속 토큰, PC 아이피, 비밀번호
+      </p>
+    </div>
+
+    <h2 class="sec">폰 ↔ PC 직접 동기화 (같은 와이파이)</h2>
     <div class="card">
       <div class="between" style="margin-bottom:8px">
         <div class="muted">신청 내역·계정 상태·설정을 주고받습니다</div>
@@ -516,7 +600,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     <h2 class="sec">앱 버전</h2>
     <div class="card">
       <div class="kv">
-        <div class="k">현재 버전</div><div id="vNow">V1.1</div>
+        <div class="k">현재 버전</div><div id="vNow">V1.3</div>
         <div class="k">마지막 확인</div><div id="vChecked">–</div>
         <div class="k">설치 방식</div><div id="vMode">–</div>
       </div>
@@ -534,6 +618,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
   </section>
 </main>
 
+<div class="askbar" id="askBar" hidden></div>
 <div class="modal" id="modal">
   <div class="sheet" id="sheet"></div>
 </div>
@@ -542,12 +627,13 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
 <script>
 "use strict";
 /* ============================================================
-   리뷰헌터 PRO  V1.1
+   리뷰헌터 PRO  V1.3
    - 무료/유료 분리, 신청글 생성, 채널/로그인 관리, PC서버 연동
    - V1.1: PC 로그인 세션(🔑)·신청글 자동 채우기(🚀) — Playwright 선택 설치
-   - 저장: localStorage(rhpro.v1) + PC서버 /api/state
+   - V1.3: ☁️ Firebase 클라우드 동기화(폰 ↔ PC) — 캠페인 목록·관리함·설정
+   - 저장: localStorage(rhpro.v1) + PC서버 /api/state + Firestore(users/{uid}/review_hunter/*)
    ============================================================ */
-const APP_VERSION = "1.2";
+const APP_VERSION = "1.3";
 const KEY = "rhpro.v1";
 const DEFAULT_SERVER = (function(){
   // PC서버가 직접 서빙하는 경우(/app/)에는 같은 주소를 그대로 쓰고,
@@ -630,8 +716,19 @@ function blankState(){
     applications:{},
     interests:{},
     templates:{apply:DEFAULT_TPL},
+    meta:{
+      at:{settings:0, filters:0, templates:0, auto:0},
+      tomb:{applications:{}, accounts:{}, interests:{}},
+      filters:null, cloudAt:null, cloudEmail:null
+    },
     savedAt:new Date().toISOString()
   };
+}
+function normMeta(m){
+  const o = Object.assign({at:{}, tomb:{}, filters:null, cloudAt:null, cloudEmail:null}, m||{});
+  o.at = Object.assign({settings:0, filters:0, templates:0, auto:0}, (m&&m.at)||{});
+  o.tomb = Object.assign({applications:{}, accounts:{}, interests:{}}, (m&&m.tomb)||{});
+  return o;
 }
 let S = load();
 let LIVE = null;         // 마지막 실시간 조회 결과
@@ -639,25 +736,33 @@ let BROWSER = null;      // PC 자동화 상태 (/api/browser/status)
 let LAN_URLS = [];       // PC서버가 알려준 폰 접속 주소
 let LOGIN_WAIT = {};     // channel -> job state (로그인 창 진행 표시)
 let UI = {tab:"home", media:new Set(), place:"all", channel:"all", sort:"dday",
-          filterOpen:false, paidFilter:"all", q:"", chFilter:"all", mFilter:"all"};
+          filterOpen:false, paidFilter:"all", q:"", chFilter:"all", mFilter:"all", mine:null};
 
 function load(){
   try{
     const raw = localStorage.getItem(KEY);
-    if(!raw) return blankState();
-    const d = JSON.parse(raw);
     const b = blankState();
-    return Object.assign(b, d, {settings:Object.assign(b.settings, d.settings||{})});
+    if(!raw) return b;
+    const d = JSON.parse(raw);
+    const out = Object.assign(b, d, {settings:Object.assign(b.settings, d.settings||{})});
+    out.meta = normMeta(d.meta);
+    return out;
   }catch(e){ return blankState(); }
 }
 let saveTimer=null;
+let cloudHooked=null;          // V1.3: 저장할 때마다 클라우드 푸시 예약 (RH_CLOUD가 연결)
 function save(now){
   S.savedAt = new Date().toISOString();
-  const go = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("저장 실패: 저장 공간 부족"); } };
+  const go = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("저장 실패: 저장 공간 부족"); }
+                     try{ if(cloudHooked) cloudHooked(); }catch(e){} };
   if(now) return go();
   clearTimeout(saveTimer); saveTimer=setTimeout(go,250);
 }
 function touch(obj){ obj.updatedAt = new Date().toISOString(); return obj; }
+/* V1.3: 바뀐 영역의 시각을 기록하고 클라우드 푸시를 예약 (로그인 전이면 무시) */
+function cloudMark(name){
+  try{ if(window.RH_CLOUD && window.RH_CLOUD.domain) window.RH_CLOUD.domain(name); }catch(e){}
+}
 
 /* ---------------- helpers ---------------- */
 const $ = s => document.querySelector(s);
@@ -720,9 +825,16 @@ async function fetchLive(force){
   const data = await api(`/api/campaigns/live?channel=all&cost_type=all${q}${force?"&refresh=1":""}`);
   btn.disabled = false; btn.textContent = old;
   if(!data.ok){
-    LIVE = null;
     S.settings.serverOk = false; S.settings.serverCheckedAt = new Date().toISOString(); save();
     paintServerBadge();
+    if(LIVE && LIVE._cloud){
+      // PC서버가 없어도 클라우드에서 받은 목록은 그대로 보여준다
+      const lm = $("#liveMeta");
+      if(lm) lm.innerHTML = `<span style="color:var(--info)">☁️ 클라우드 목록 그대로 표시</span> · PC서버 미연결 (${esc(data.error||"응답 없음")})`;
+      toast("PC서버 없음 — ☁️ 클라우드 목록을 보고 있습니다");
+      return;
+    }
+    LIVE = null;
     $("#liveMeta").innerHTML = `<span style="color:var(--bad)">${esc(data.error||"수집 실패")}</span>`;
     renderHome(); renderPaid();
     return;
@@ -1009,7 +1121,7 @@ function sortItems(list){
 }
 function filterItems(list){
   const m = UI.media;
-  const out = list.filter(it=>{
+  let out = list.filter(it=>{
     if(m.size){
       const codes = mediaCodesOf(it);
       if(!codes.some(c=>m.has(c))) return false;
@@ -1018,6 +1130,9 @@ function filterItems(list){
     if(UI.channel!=="all" && it.channel!==UI.channel) return false;
     return true;
   });
+  if(UI.mine){
+    out = out.filter(it=>{ const a = S.applications[it.id]; return a && myGroupOf(a.status)===UI.mine; });
+  }
   return sortItems(out);
 }
 function renderFilters(){
@@ -1180,6 +1295,180 @@ function allItems(){
   if(!LIVE) return [];
   return LIVE.channels.flatMap(c => (c.items||[]).map(it => Object.assign({}, it, {_status:c.status, _reason:c.reason})));
 }
+
+/* ---------------- 📋 내 신청 현황 (V1.3) ---------------- */
+const MY_GROUPS = [
+  {key:"pending", label:"신청중", statuses:["관심","신청완료","선정대기"]},
+  {key:"won", label:"선정/당첨", statuses:["선정"]},
+  {key:"writing", label:"리뷰대기", statuses:["리뷰작성"]},
+  {key:"done", label:"완료", statuses:["리뷰완료"]},
+  {key:"out", label:"탈락", statuses:["탈락"]}
+];
+function myGroupOf(st){ const g = MY_GROUPS.find(x=>x.statuses.includes(st)); return g ? g.key : "pending"; }
+function myItems(group){ return Object.values(S.applications||{}).filter(a=>a && myGroupOf(a.status)===group); }
+function myCounts(){
+  const o = {};
+  MY_GROUPS.forEach(g=>{ o[g.key] = myItems(g.key).length; });
+  o.total = Object.keys(S.applications||{}).length;
+  return o;
+}
+function statusEmoji(st){
+  return ({"관심":"⭐","신청완료":"✅","선정대기":"⏳","선정":"🎉","탈락":"❌","리뷰작성":"✍️","리뷰완료":"✔️"})[st] || "•";
+}
+function renderMyBar(){
+  const c = myCounts();
+  const groups = MY_GROUPS.filter(g=>g.key!=="out" || c.out>0);
+  const bar = `<div class="ttl">📋 내 신청<br>현황</div>` + groups.map(g=>
+      `<button class="mychip ${UI.mine===g.key?"on":""} ${g.key==="won"&&c.won?"won":""}" data-my="${g.key}">
+        <b>${c[g.key]||0}</b><span>${esc(g.label)}</span></button>`).join("") +
+    `<button class="mychip" data-act="mysync" title="저장된 로그인 세션으로 내 신청·당첨 현황을 다시 읽어옵니다"><b>🔄</b><span>현황 동기화</span></button>`;
+  ["#myBarHome","#myBarPaid"].forEach(sel=>{ const el=$(sel); if(el) el.innerHTML = bar; });
+  ["#myPanelHome","#myPanelPaid"].forEach(sel=>{
+    const el = $(sel); if(!el) return;
+    if(!UI.mine){ el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false; el.innerHTML = myPanelHTML(UI.mine);
+  });
+}
+function myPanelHTML(group){
+  const g = MY_GROUPS.find(x=>x.key===group) || {label:""};
+  const list = myItems(group).slice().sort((a,b)=>String(a.dueAt||"9999").localeCompare(String(b.dueAt||"9999")));
+  const head = `<div class="between" style="margin-bottom:2px">
+      <b style="font-size:13px">${esc(g.label)} ${list.length}건</b>
+      <button class="btn sm ghost" data-my="">닫기 ✕</button></div>`;
+  if(!list.length) return head + `<div class="tiny" style="padding:6px 0;line-height:1.6">해당하는 신청이 없습니다.<br>[🔄 현황 동기화]로 채널 마이페이지를 확인하거나, 캠페인 카드의 [신청완료 표시]로 직접 기록하세요.</div>`;
+  return head + list.map(a=>{
+    const dd = a.dueAt ? ` · 마감 ${esc(a.dueAt)}` : "";
+    return `<div class="mrow">
+      <div class="grow"><div class="t">${statusEmoji(a.status)} ${esc(a.title||"")}</div>
+        <div class="tiny">${esc(a.channelName||a.channelId||"")} · ${esc(a.status)}${dd}</div></div>
+      ${a.url?`<button class="btn sm ghost" data-act="openurl" data-url="${esc(a.url)}" data-ch="${esc(a.channelId||"")}">공식</button>`:("<span class=\"tiny\">기록</span>")}
+    </div>`;
+  }).join("");
+}
+function normTitle(s){ return String(s||"").replace(/\s+/g,"").toLowerCase(); }
+function showMyNotice(text, tone, ms){
+  const el = $("#myNotice"); if(!el) return;
+  el.hidden = false;
+  el.className = "noticebar" + (tone==="warn" ? " warn" : "");
+  el.innerHTML = `<div class="grow">${text}</div><button class="btn sm ghost" data-act="closenotice" style="height:26px">✕</button>`;
+  clearTimeout(showMyNotice._t);
+  showMyNotice._t = setTimeout(()=>{ el.hidden = true; }, ms || 12000);
+}
+function hideMyNotice(){ const el=$("#myNotice"); if(el){ el.hidden = true; el.innerHTML=""; } }
+
+/* 수동 신청/당첨 내역을 관리함에 합칩니다 (가짜 데이터 없음 — PC서버가 읽은 값만) */
+function upsertAppFromStatus(m){
+  if(!m || !m.title) return null;
+  const nt = normTitle(m.title);
+  const hit = allItems().find(x=>normTitle(x.title)===nt) || null;
+  let key = m.key ? String(m.key) : null;          // PC서버가 확인한 키(캠페인 id)를 우선
+  if(!key){
+    const found = Object.values(S.applications||{}).find(a=>a && (normTitle(a.title)===nt || (nt.length>10 && normTitle(a.title).slice(0,18)===nt.slice(0,18))));
+    if(found) key = found.key;
+  }
+  if(!key) key = hit ? hit.id : ("my:" + nt.slice(0,60));
+  const cur = S.applications[key];
+  if(!cur){
+    if(!m.status || m.status==="관심") return null;
+    S.applications[key] = touch({
+      key, channelId: m.channel || (hit&&hit.channel) || "",
+      channelName: m.channel_name || (hit&&hit.channel_name) || (CH[m.channel]||{}).name || m.channel || "",
+      title: m.title, offer: (hit&&hit.offer) || "", url: m.url || (hit&&hit.url) || "",
+      costType: (hit&&hit.cost_type) || "", status: m.status,
+      appliedAt: m.applied_at || new Date().toISOString(), dueAt: m.due_at || "", draft: ""
+    });
+    return {key, created:true, prev:null};
+  }
+  const prev = cur.status;
+  let changed = false;
+  if(m.status && m.status!==cur.status){ cur.status = m.status; changed = true; }
+  if(m.due_at && m.due_at!==cur.dueAt){ cur.dueAt = m.due_at; changed = true; }
+  if(m.url && !cur.url){ cur.url = m.url; changed = true; }
+  if(changed) touch(cur);
+  return {key, created:false, prev, changed};
+}
+function mergeMyStatus(d){
+  const matched = (d && (d.matched||d.items)) || [];
+  let changed = 0, newWins = 0, created = 0;
+  matched.forEach(m=>{
+    const r = upsertAppFromStatus(m);
+    if(!r) return;
+    if(r.created) created++;
+    if(r.changed) changed++;
+    const now = S.applications[r.key];
+    if(now && now.status==="선정" && r.prev!=="선정") newWins++;
+  });
+  if(created || changed) save(true);
+  if(created || changed){ renderManager(); renderHome(); renderPaid(); }
+  if(newWins) showMyNotice(`🎉 새로 <b>선정·당첨</b> 된 캠페인 ${newWins}건이 있습니다. 리뷰 마감일을 확인하세요.`, "ok", 15000);
+  return {changed, newWins, created};
+}
+async function syncMyStatus(silent){
+  if(!S.settings.serverOk){
+    if(!silent) toast("PC서버를 먼저 연결하세요 — 내 신청현황은 PC서버가 저장된 세션으로 읽습니다");
+    return null;
+  }
+  const payload = [], seen = new Set();
+  allItems().forEach(it=>{ if(it.id && !seen.has(it.id)){ seen.add(it.id); payload.push({id:it.id, title:it.title, channel:it.channel, url:it.url}); } });
+  Object.values(S.applications||{}).forEach(a=>{ if(a && a.key && !seen.has(a.key)){ seen.add(a.key); payload.push({id:a.key, title:a.title, channel:a.channelId, url:a.url}); } });
+  if(!silent) toast("🔄 채널 마이페이지에서 내 신청 현황을 읽는 중…");
+  const d = await api("/api/campaigns/my-status", {method:"POST", timeout:150000, body:{channel:"all", titles:payload.slice(0,500)}});
+  if(!d || !d.ok){
+    if(!silent) toast((d && (d.message||d.error)) || "내 신청현황을 읽지 못했습니다");
+    return d;
+  }
+  const r = mergeMyStatus(d);
+  const res = d.results || [];
+  const okCh = res.filter(x=>x.status==="ok").length;
+  const noSess = res.filter(x=>x.status==="no_session").length;
+  const n = (d.matched||[]).length;
+  if(!silent || r.newWins) toast(`🔄 확인 ${n}건 · 성공 ${okCh}곳${noSess?` · 로그인 필요 ${noSess}곳`:""}${r.newWins?` · 🎉 새 선정 ${r.newWins}건`:r.created?` · 새 기록 ${r.created}건`:""}`);
+  if(!silent && !n) showMyNotice(`읽어온 신청 내역이 없습니다${noSess?` — ${noSess}곳은 저장된 로그인이 없습니다`:''}. [채널] 탭에서 🔑 PC 로그인 연결을 해두면 자동으로 확인됩니다.`, "warn", 12000);
+  return d;
+}
+
+/* 수동 신청 후 돌아왔을 때 원터치 확인 */
+function notePendingApply(it){
+  if(!it || !it.id) return;
+  S.meta.pending = {id:it.id, title:it.title, channel:it.channel, channelName:it.channel_name||(CH[it.channel]||{}).name||it.channel,
+                    url:it.url, cost_type:it.cost_type, offer:it.offer, at:Date.now()};
+  save(true);
+  setTimeout(showPendingAsk, 1800);
+}
+function clearPending(){
+  if(S.meta) delete S.meta.pending;
+  save(true); hideAsk();
+}
+function showPendingAsk(){
+  const p = S.meta && S.meta.pending;
+  const el = $("#askBar"); if(!el) return;
+  if(!p || !p.id){ el.hidden = true; el.innerHTML = ""; return; }
+  if(Date.now() - Number(p.at||0) > 6*3600*1000){ clearPending(); return; }
+  el.hidden = false;
+  el.innerHTML = `<div class="q">방금 본 <b>${esc(p.title||"캠페인")}</b> 신청 완료하셨나요?
+      <small>${esc(p.channelName||p.channel||"")} · 수동으로 신청한 내용을 관리함에 바로 기록합니다.</small></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">
+      <button class="btn sm primary" data-act="askyes">✅ 신청완료</button>
+      <button class="btn sm" data-act="askwin">🎉 바로 선정</button>
+      <button class="btn sm ghost" data-act="askno">아니오</button>
+    </div>`;
+}
+function hideAsk(){ const el=$("#askBar"); if(el){ el.hidden = true; el.innerHTML = ""; } }
+function answerPendingAsk(status){
+  const p = S.meta && S.meta.pending;
+  if(!p || !p.id){ hideAsk(); return; }
+  if(status){
+    const it = allItems().find(x=>x.id===p.id) || {
+      id:p.id, title:p.title, channel:p.channel, channel_name:p.channelName, url:p.url,
+      cost_type:p.cost_type, offer:p.offer
+    };
+    addToManager(it, status);
+    if(status==="선정") showMyNotice(`🎉 <b>${esc(p.title||"캠페인")}</b> 선정을 기록했습니다. 리뷰 마감일을 확인하세요.`, "ok", 12000);
+  }
+  if(S.meta) delete S.meta.pending;
+  save(true);
+  hideAsk();
+}
 function renderHome(){
   const free = allItems().filter(i=>i.cost_type!=="paid");
   const paid = allItems().filter(i=>i.cost_type==="paid");
@@ -1187,10 +1476,17 @@ function renderHome(){
   $("#statFree").textContent = LIVE ? free.length : "–";
   $("#statPaid").textContent = LIVE ? paid.length : "–";
   $("#statCh").innerHTML = LIVE ? `${okCh}<small>곳</small>` : "–";
+  renderMyBar();
 
   // 배너
   const banner = $("#homeBanner");
-  if(!S.settings.serverUrl && !S.settings.serverOk){
+  if(LIVE && LIVE._cloud){
+    banner.innerHTML = `<div class="banner">
+      <div class="b-ic">☁️</div>
+      <div class="grow"><div class="b-t">☁️ 클라우드에서 받은 캠페인 ${LIVE.total||0}건</div>
+      <div class="b-s">마지막 수집 ${fmtWhen(LIVE.fetched_at)} · PC서버 없이도 최신 목록을 보고 있습니다. PC에서 다시 수집하면 자동으로 맞춰집니다.</div></div>
+      <button class="btn sm" data-go="settings">동기화</button></div>`;
+  }else if(!S.settings.serverUrl && !S.settings.serverOk){
     banner.innerHTML = `<div class="banner">
       <div class="b-ic">🖥️</div>
       <div class="grow"><div class="b-t">PC 서버를 연결하면 실시간으로 모입니다</div>
@@ -1271,6 +1567,7 @@ function campaignCard(it, paidMode){
   const ap = (it.applicants!=null) ? `<span class="badge">신청 ${it.applicants}${it.recruit?"/"+it.recruit:""}</span>` : "";
   const money = paidMode ? `<div class="money">정가 ${won(it.price)} · 환급 ${won(it.cashback)} · <b>실부담 ${won(it.est_cost)}</b>${it.est_profit?` · 현금 +${won(it.est_profit)}`:""}</div>` : "";
   const saved = S.applications[it.id];
+  const appBadge = saved ? `<span class="badge app-s g-${myGroupOf(saved.status)}">${statusEmoji(saved.status)} ${esc(saved.status)}</span>` : "";
   return `<article class="ccard" data-item="${esc(it.id)}">
     ${img}
     <div class="body">
@@ -1278,6 +1575,7 @@ function campaignCard(it, paidMode){
         <span class="badge">${esc(it.channel_name||CH[it.channel]?.name||it.channel)}</span>
         <span class="badge ${paidMode?'paid':'free'}">${paidMode?"유료":"무료"}</span>
         ${mediaBadges(it)}
+        ${appBadge}
         ${it.place_type?`<span class="badge">${esc(it.place_type)}</span>`:""}
         ${dd}${ap}
       </div>
@@ -1289,7 +1587,7 @@ function campaignCard(it, paidMode){
         <button class="btn sm primary" data-act="draft" data-id="${esc(it.id)}">신청글</button>
         <button class="btn sm" data-act="pcprefill" data-id="${esc(it.id)}" title="PC 브라우저에 신청글·블로그 주소를 채워 둡니다 (최종 제출은 직접)">🚀 PC 자동 채우기</button>
         <button class="btn sm ${saved?"on":""}" data-act="apply" data-id="${esc(it.id)}">${saved?"✓ "+esc(saved.status):"신청완료 표시"}</button>
-        <button class="btn sm" data-act="openurl" data-url="${esc(it.url)}" data-ch="${esc(it.channel)}" title="PC서버가 켜져 있으면 로그인이 유지되는 PC 브라우저로 엽니다">공식페이지</button>
+        <button class="btn sm" data-act="openurl" data-url="${esc(it.url)}" data-ch="${esc(it.channel)}" data-id="${esc(it.id)}" title="PC서버가 켜져 있으면 로그인이 유지되는 PC 브라우저로 엽니다">공식페이지</button>
         ${(it.cost_type==="free" && autoOn())?`<button class="btn sm" data-act="autoapply" data-id="${esc(it.id)}" title="조건을 통과한 무료 캠페인만 제출합니다 (서버에서 다시 검사)">⚡ 자동 신청</button>`:""}
       </div>
     </div>
@@ -1304,6 +1602,7 @@ function renderPaid(){
   const costs = paid.map(i=>i.est_cost).filter(v=>typeof v==="number");
   $("#pStatProfit").innerHTML = profits.length ? `${Math.round(profits.reduce((a,b)=>a+b,0)/1000)}<small>천원</small>` : "0<small>원</small>";
   $("#pStatCost").innerHTML = costs.length ? `${Math.round(costs.reduce((a,b)=>a+b,0)/costs.length/1000)}<small>천원</small>` : "–";
+  renderMyBar();
 
   const fs = [["all","전체"],["payback","페이백"],["purchase","선구매"]];
   $("#paidFilters").innerHTML = fs.map(([k,l])=>`<button class="fchip ${UI.paidFilter===k?"active":""}" data-pfilter="${k}">${esc(l)}</button>`).join("")
@@ -1611,8 +1910,10 @@ async function checkVersion(auto){
   }
 }
 /* ================= 🌐 공식페이지 = 로그인 유지 PC 브라우저 ================= */
-async function openExternal(url, channel){
+async function openExternal(url, channel, id){
   if(!url){ toast("주소가 없습니다"); return; }
+  const it = id ? allItems().find(x=>x.id===id) : null;
+  if(it) notePendingApply(it);
   if(S.settings.serverOk){
     const d = await api("/api/browser/open", {method:"POST", body:{url, channel:channel||""}, timeout:45000});
     if(d && d.ok){ toast("로그인이 유지되는 PC 브라우저에서 열었습니다"); return; }
@@ -1693,7 +1994,11 @@ function autoCfg(){
   return out;
 }
 function autoOn(){ return !!autoCfg().enabled && !!S.settings.serverOk; }
-function autoSaveCfg(patch){ S.settings.autoApply = Object.assign(autoCfg(), patch||{}); save(); renderAutoPanel(); renderHome(); }
+function autoSaveCfg(patch){
+  S.settings.autoApply = Object.assign(autoCfg(), patch||{});
+  if(S.meta && S.meta.at) S.meta.at.auto = Date.now();
+  save(); renderAutoPanel(); renderHome(); cloudMark("auto");
+}
 function renderAutoPanel(){
   const c = autoCfg();
   const t = $("#btnAutoToggle");
@@ -1884,24 +2189,32 @@ function go(tab){
 }
 
 document.addEventListener("click", async (e)=>{
-  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl],[data-automedia],[data-autoplace]");
+  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl],[data-automedia],[data-autoplace],[data-my]");
   if(!t) return;
   if(t.dataset.tab){ go(t.dataset.tab); return; }
   if(t.dataset.go){ go(t.dataset.go); return; }
-  if(t.dataset.pfilter){ UI.paidFilter=t.dataset.pfilter; renderPaid(); return; }
-  if(t.dataset.cfilter){ UI.chFilter=t.dataset.cfilter; renderChannels(); return; }
-  if(t.dataset.mfilter){ UI.mFilter=t.dataset.mfilter; renderManager(); return; }
+  if(t.dataset.my !== undefined){
+    const g = t.dataset.my || null;
+    UI.mine = (UI.mine===g || !g) ? null : g;
+    renderMyBar(); renderHome(); renderPaid();
+    if(UI.mine){ const el=$("#myPanelHome"); if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"nearest"}); }
+    return;
+  }
+  if(t.dataset.pfilter){ UI.paidFilter=t.dataset.pfilter; renderPaid(); cloudMark("filters"); return; }
+  if(t.dataset.cfilter){ UI.chFilter=t.dataset.cfilter; renderChannels(); cloudMark("filters"); return; }
+  if(t.dataset.mfilter){ UI.mFilter=t.dataset.mfilter; renderManager(); cloudMark("filters"); return; }
   if(t.dataset.media){
     const k = t.dataset.media;
     if(k==="all") UI.media.clear();
     else if(UI.media.has(k)) UI.media.delete(k);
     else UI.media.add(k);
     renderHome();
+    cloudMark("filters");
     return;
   }
-  if(t.dataset.place){ UI.place=t.dataset.place; renderHome(); return; }
-  if(t.dataset.chf){ UI.channel=t.dataset.chf; renderHome(); return; }
-  if(t.dataset.sort){ UI.sort=t.dataset.sort; renderHome(); return; }
+  if(t.dataset.place){ UI.place=t.dataset.place; renderHome(); cloudMark("filters"); return; }
+  if(t.dataset.chf){ UI.channel=t.dataset.chf; renderHome(); cloudMark("filters"); return; }
+  if(t.dataset.sort){ UI.sort=t.dataset.sort; renderHome(); cloudMark("filters"); return; }
   if(t.dataset.qrurl){ openQrSheet([t.dataset.qrurl]); return; }
   if(t.dataset.automedia){
     const k = t.dataset.automedia, c = autoCfg();
@@ -1917,7 +2230,7 @@ document.addEventListener("click", async (e)=>{
   const act = t.dataset.act;
   if(act==="close"){ closeSheet(); return; }
   if(act==="filtertoggle"){ UI.filterOpen=!UI.filterOpen; renderFilters(); return; }
-  if(act==="filterreset"){ UI.media.clear(); UI.place="all"; UI.channel="all"; UI.sort="dday"; renderHome(); toast("필터를 초기화했어요"); return; }
+  if(act==="filterreset"){ UI.media.clear(); UI.place="all"; UI.channel="all"; UI.sort="dday"; renderHome(); cloudMark("filters"); toast("필터를 초기화했어요"); return; }
   if(act==="qrlan"){
     (async ()=>{
       if(!LAN_URLS.length) await healthCheck(false);
@@ -1932,7 +2245,12 @@ document.addEventListener("click", async (e)=>{
   if(act==="copylink"){ copyText(t.dataset.url||""); return; }
   if(act==="copyfw"){ copyText(FW_CMD); return; }
   if(act==="applyver"){ applyVersion(); return; }
-  if(act==="openurl"){ openExternal(t.dataset.url, t.dataset.ch); return; }
+  if(act==="mysync"){ syncMyStatus(false); return; }
+  if(act==="closenotice"){ hideMyNotice(); return; }
+  if(act==="askyes"){ answerPendingAsk("신청완료"); return; }
+  if(act==="askwin"){ answerPendingAsk("선정"); return; }
+  if(act==="askno"){ answerPendingAsk(null); return; }
+  if(act==="openurl"){ openExternal(t.dataset.url, t.dataset.ch, t.dataset.id); return; }
   if(act==="pcupdatego"){ pcUpdateGo(); return; }
   if(act==="autoapply"){ autoApplyItem(t.dataset.id); return; }
   if(act==="autorungo"){ autoRunGo(); return; }
@@ -1979,7 +2297,10 @@ document.addEventListener("click", async (e)=>{
   if(act==="delapp"){
     const k = t.dataset.key;
     if(confirm("이 신청 기록을 삭제할까요? 되돌릴 수 없습니다.")){
-      delete S.applications[k]; save(true); renderManager(); toast("삭제했어요");
+      delete S.applications[k];
+      if(!S.meta.tomb.applications) S.meta.tomb.applications = {};
+      S.meta.tomb.applications[k] = Date.now();
+      save(true); renderManager(); cloudMark("applications"); toast("삭제했어요");
     }
   }
 });
@@ -2050,8 +2371,8 @@ function applyTheme(mode){
 }
 function renderAll(){ renderHome(); renderPaid(); renderChannels(); renderManager(); paintServerBadge(); renderBrowserBanner(); renderBrowserStatusCard(); }
 
-$("#btnLive").onclick = ()=>fetchLive(false);
-$("#btnRefreshCache").onclick = ()=>fetchLive(true);
+$("#btnLive").onclick = ()=>{ fetchLive(false).then(()=>{ if(S.settings.serverOk) syncMyStatus(true); }); };
+$("#btnRefreshCache").onclick = ()=>{ fetchLive(true).then(()=>{ if(S.settings.serverOk) syncMyStatus(true); }); };
 $("#btnServer").onclick = ()=>go("settings");
 $("#btnVersion").onclick = ()=>checkVersion(false);
 $("#btnPcUpdateCheck").onclick = ()=>pcUpdateCheck(true);
@@ -2061,7 +2382,7 @@ $("#btnAutoSave").onclick = ()=>autoSaveAll();
 $("#btnAutoRun").onclick = ()=>autoRunBatch();
 $("#btnAutoChip").onclick = ()=>{ go("settings"); setTimeout(()=>{ renderAutoPanel(); const el=$("#btnAutoToggle"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"center"}); }, 250); };
 $("#btnCheckVer").onclick = ()=>checkVersion(false);
-$("#btnTheme").onclick = ()=>applyTheme(S.settings.theme==="dark"?"light":"dark");
+$("#btnTheme").onclick = ()=>{ applyTheme(S.settings.theme==="dark"?"light":"dark"); S.meta.at.settings=Date.now(); save(true); cloudMark("settings"); };
 $("#btnTest").onclick = async ()=>{
   S.settings.serverUrl = $("#serverUrl").value.trim();
   S.settings.serverToken = $("#serverToken").value.trim();
@@ -2094,9 +2415,10 @@ $("#btnSaveProfile").onclick = ()=>{
   st.naverId=$("#blogId").value.trim()||SUB_BLOG.id;
   st.blogUrl=$("#blogUrl").value.trim()||SUB_BLOG.url;
   st.blogPosts=num($("#blogPosts").value)||8; st.blogNeighbors=num($("#blogNeighbors").value)||300;
-  save(true); hydrateSettings(); toast("블로그 정보를 저장했어요");
+  S.meta.at.settings = Date.now();
+  save(true); hydrateSettings(); cloudMark("settings"); toast("블로그 정보를 저장했어요");
 };
-$("#btnTplSave").onclick = ()=>{ S.templates.apply=$("#tplApply").value; save(true); toast("양식을 저장했어요"); };
+$("#btnTplSave").onclick = ()=>{ S.templates.apply=$("#tplApply").value; S.meta.at.templates = Date.now(); save(true); cloudMark("templates"); toast("양식을 저장했어요"); };
 $("#btnTplReset").onclick = ()=>{ $("#tplApply").value=DEFAULT_TPL; S.templates.apply=DEFAULT_TPL; save(true); toast("기본 양식으로 되돌렸어요"); };
 $("#btnExport").onclick = ()=>{
   const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
@@ -2132,10 +2454,658 @@ $("#q").addEventListener("input", (e)=>{
   qTimer = setTimeout(()=>{ if(LIVE && UI.q) fetchLive(false); else renderHome(); }, 500);
 });
 
+/* ============================================================
+   ☁️ V1.3 클라우드 동기화 — Firebase Auth · Firestore
+   · 운동장 종합관리(V13.18)와 같은 Firebase 프로젝트(field-manager-sync)·같은 로그인 계정을 쓴다.
+     보안 규칙 users/{uid}/{document=**} (본인 uid만) 그대로 → 규칙 변경 없이 동작.
+   · 저장 위치(운동장 앱의 sites·logs·meta 와 절대 겹치지 않음)
+       users/{uid}/review_hunter/state      설정·관리함·채널체크·필터·자동신청 조건
+       users/{uid}/review_hunter/campaigns  마지막 수집 캠페인(공개 정보) 목록
+   · 올리지 않는 것(화이트리스트 방식): PC 로그인 세션(data/sessions·data/pw-profile),
+     접속 토큰, PC 아이피·서버 주소, 비밀번호.
+   · 오프라인·미로그인·SDK 차단에서는 로컬 전용으로 그대로 동작한다(앱을 막지 않음).
+   ============================================================ */
+const RH_CLOUD = (function(){
+  "use strict";
+  const CFG = {
+    apiKey: "AIzaSyBvOhM1kyOh6NKTv5c4v_lY4DBmA7KF3Ho",
+    authDomain: "field-manager-sync.firebaseapp.com",
+    projectId: "field-manager-sync",
+    storageBucket: "field-manager-sync.firebasestorage.app",
+    messagingSenderId: "331398725469",
+    appId: "1:331398725469:web:94d448595a022e6148b2b4"
+  };
+  const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
+  const COLL = "review_hunter";
+  const KEEP = ["blogName","blogTopic","blogPosts","blogNeighbors","naverId","blogUrl","subOnly","theme"];
+  const MAX_BYTES = 900000;      // Firestore 문서 1MB 제한에 여유를 둠
+  const ITEM_FIELDS = ["id","channel","channel_name","title","offer","cost_type","pay_type","price",
+    "cashback","user_charge","est_cost","est_profit","sns","place_type","region","applicants",
+    "recruit","dday","close_at","image","url","keywords","media","media_text","place_code","source"];
+
+  const C = {
+    user:null, mods:null, loadingSdk:null, sdkFailed:false, booted:false,
+    status:"local", msg:"", online:(navigator.onLine!==false),
+    applying:false, pushing:false, pushingCampaigns:false, pcPushing:false,
+    lastPushHash:"", lastCampaignHash:"", lastCampaignAt:0,
+    unsubs:[], timer:0, watchTimer:0, pcRev:null, firstSync:false, savedEmail:null
+  };
+
+  /* ---------- 작은 도구 ---------- */
+  function $(s){ return document.querySelector(s); }
+  const nowMs = () => Date.now();
+  function hashOf(str){
+    let h = 0x811c9dc5;
+    for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = (h*0x01000193)>>>0; }
+    return h.toString(36);
+  }
+  function stable(v){
+    if(Array.isArray(v)) return v.map(stable);
+    if(v && typeof v==="object"){ const o={}; Object.keys(v).sort().forEach(k=>{ o[k]=stable(v[k]); }); return o; }
+    return v;
+  }
+  function safe(v){
+    try{ return JSON.parse(JSON.stringify(v===undefined?null:v)); }catch(e){ return null; }
+  }
+  function bytesOf(v){ try{ return new TextEncoder().encode(JSON.stringify(v)).length; }catch(e){ return 0; } }
+  function mapRows(m){
+    const out=[];
+    Object.keys(m||{}).forEach(k=>{
+      const v = m[k];
+      if(v && typeof v==="object") out.push({k:String(k), v:safe(v)});
+    });
+    return out;
+  }
+  function tombRows(){
+    const t = (S.meta&&S.meta.tomb)||{};
+    const out = {};
+    ["applications","accounts","interests"].forEach(k=>{
+      const src = t[k]||{};
+      const keys = Object.keys(src).sort((a,b)=>Number(src[b]||0)-Number(src[a]||0)).slice(0,300);
+      out[k] = keys.map(id=>({k:id, ms:Number(src[id]||0)}));
+    });
+    return out;
+  }
+  function errText(e){
+    const c = (e && e.code) || "";
+    const map = {
+      "auth/invalid-email":"이메일 형식이 올바르지 않습니다.",
+      "auth/missing-password":"비밀번호를 입력하세요.",
+      "auth/weak-password":"비밀번호는 6자 이상이어야 합니다.",
+      "auth/email-already-in-use":"이미 가입된 이메일입니다. [로그인]을 눌러 주세요.",
+      "auth/invalid-credential":"이메일 또는 비밀번호가 맞지 않습니다.",
+      "auth/invalid-login-credentials":"이메일 또는 비밀번호가 맞지 않습니다.",
+      "auth/wrong-password":"비밀번호가 맞지 않습니다.",
+      "auth/user-not-found":"가입된 계정이 없습니다. [회원가입]을 눌러 주세요.",
+      "auth/too-many-requests":"시도가 너무 많습니다. 잠시 뒤 다시 해보세요.",
+      "auth/network-request-failed":"네트워크에 연결하지 못했습니다. 인터넷을 확인하세요.",
+      "auth/operation-not-allowed":"Firebase 콘솔에서 이메일/비밀번호 로그인이 꺼져 있습니다.",
+      "auth/unauthorized-domain":"Firebase 승인된 도메인에 이 주소가 없습니다. 깃허브 주소(sungtae2216.github.io)에서 로그인하세요.",
+      "auth/popup-closed-by-user":"로그인 창을 닫았습니다.",
+      "auth/cancelled-popup-request":"로그인 창이 취소되었습니다.",
+      "auth/popup-blocked":"로그인 창이 차단되었습니다. 이메일 로그인을 이용하세요.",
+      "auth/operation-not-supported-in-this-environment":"이 환경에서는 Google 창 로그인이 막혔습니다. 이메일 로그인을 이용하세요.",
+      "permission-denied":"Firestore 보안 규칙에서 이 계정의 접근이 막혔습니다.",
+      "unavailable":"서버에 연결할 수 없습니다. 오프라인 대기로 저장합니다.",
+      "invalid-argument":"클라우드에 저장할 수 없는 자료가 있습니다(크기·형식)."
+    };
+    if(map[c]) return map[c];
+    if(e && /Failed to fetch|dynamically imported|import|NetworkError|Load failed|not a valid/i.test(String(e.message||e))){
+      return "이 환경에서는 클라우드 연결을 쓸 수 없습니다. 로컬 전용으로 계속 동작합니다.";
+    }
+    return (e && (e.message || e.code)) || "알 수 없는 오류";
+  }
+
+  /* ---------- 화면 ---------- */
+  function labelOf(){
+    if(C.status==="loading") return "연결 중…";
+    if(C.status==="syncing") return "동기화 중…";
+    if(C.status==="synced") return "동기화 완료";
+    if(C.status==="pending") return "오프라인 대기";
+    if(C.status==="error") return "동기화 오류";
+    return C.user ? "동기화 대기" : "로컬 전용";
+  }
+  function paint(){
+    const label = labelOf();
+    const dotCls = C.status==="synced" ? "dot ok" : (C.status==="error" ? "dot bad" :
+      ((C.status==="pending"||C.status==="syncing"||C.status==="loading") ? "dot wait" : "dot"));
+    const lg = $("#cloudLabel"); if(lg) lg.textContent = "☁️ " + label;
+    const dot = $("#cloudDot"); if(dot) dot.className = dotCls;
+    const chip = $("#btnCloud");
+    if(chip){ chip.classList.toggle("on", C.status==="synced"); chip.classList.toggle("warn", C.status==="error"||C.status==="pending"); }
+    const badge = $("#cloudBadge"); if(badge){ badge.textContent = "☁️ " + label; badge.dataset.state = C.status; }
+    const out = $("#cloudOut"), inn = $("#cloudIn");
+    if(out) out.hidden = !!C.user;
+    if(inn) inn.hidden = !C.user;
+    const acct = $("#cloudAcct");
+    if(acct) acct.textContent = C.user ? (C.user.email || C.user.displayName || "로그인됨") : (C.savedEmail || "로그인 안 됨");
+    const st = $("#cloudState"); if(st) st.textContent = label;
+    const at = $("#cloudAt"); if(at) at.textContent = (S.meta && S.meta.cloudAt) ? fmtWhen(S.meta.cloudAt) : "–";
+    const msg = $("#cloudMsg");
+    if(msg){ msg.textContent = C.msg || ""; msg.hidden = !C.msg; msg.style.color = C.status==="error" ? "var(--bad)" : "var(--sub2)"; }
+    const busy = $("#cloudBusy"); if(busy) busy.hidden = !(C.status==="loading"||C.status==="syncing");
+  }
+  function setStatus(st, msg){
+    C.status = st;
+    if(msg !== undefined) C.msg = msg;
+    paint();
+  }
+
+  /* ---------- 경로 ---------- */
+  function stateRef(){
+    const m = C.mods; if(!m || !C.user) return null;
+    return m.fs.doc(m.db, "users", C.user.uid, COLL, "state");
+  }
+  function campRef(){
+    const m = C.mods; if(!m || !C.user) return null;
+    return m.fs.doc(m.db, "users", C.user.uid, COLL, "campaigns");
+  }
+
+  /* ---------- 로컬 → 클라우드 문서 ---------- */
+  function cloudFilters(){
+    return {media:Array.from(UI.media||[]), place:UI.place, channel:UI.channel, sort:UI.sort,
+            paidFilter:UI.paidFilter, chFilter:UI.chFilter, mFilter:UI.mFilter};
+  }
+  function stateDoc(){
+    const A = (S.meta && S.meta.at) || {};
+    const settings = {};
+    KEEP.forEach(k=>{ if(S.settings[k]!==undefined) settings[k] = safe(S.settings[k]); });
+    return safe({
+      v:1, app:"review-hunter-pro", schema:1,
+      updatedAt: nowMs(), savedAt: S.savedAt || null,
+      settings, settingsAt: Number(A.settings||0),
+      applications: mapRows(S.applications),
+      accounts: mapRows(S.accounts),
+      interests: mapRows(S.interests),
+      templates: {apply: (S.templates && S.templates.apply) || ""},
+      templatesAt: Number(A.templates||0),
+      filters: cloudFilters(), filtersAt: Number(A.filters||0),
+      auto: safe(autoCfg()), autoAt: Number(A.auto||0),
+      tomb: tombRows()
+    });
+  }
+  function stripVolatile(d){
+    const o = Object.assign({}, d);
+    delete o.updatedAt; delete o.savedAt;
+    return o;
+  }
+  function cleanItem(it){
+    const o = {};
+    ITEM_FIELDS.forEach(k=>{ if(it && it[k]!==undefined && it[k]!==null) o[k] = it[k]; });
+    if(o.media && !Array.isArray(o.media)) o.media = [String(o.media)];
+    if(o.keywords && !Array.isArray(o.keywords)) o.keywords = [String(o.keywords)];
+    return safe(o);
+  }
+  function campaignDoc(){
+    if(!LIVE || !Array.isArray(LIVE.channels)) return null;
+    const channels = LIVE.channels.map(c=>({
+      id:c.id, name:c.name, status:c.status, reason:c.reason||null,
+      count:(c.items||[]).length, home:c.home||null, web:c.web||null,
+      items:(c.items||[]).map(cleanItem)
+    }));
+    return safe({
+      v:1, source:"pc", cloudAt: nowMs(),
+      fetched_at: LIVE.fetched_at || null,
+      total: channels.reduce((a,c)=>a+c.items.length,0),
+      summary: LIVE.summary || {},
+      channels
+    });
+  }
+
+  /* ---------- 클라우드 → 로컬 병합 ---------- */
+  function mergeState(remote){
+    if(!remote || typeof remote!=="object") return false;
+    if(C.applying) return false;
+    C.applying = true;
+    let changed = false;
+    const A = S.meta.at = S.meta.at || {settings:0,filters:0,templates:0,auto:0};
+    const sb = safe(S.settings);
+    try{
+      // 1) 설정(블로그 정보·테마) — 시각이 더 최신인 쪽
+      const rAt = Number(remote.settingsAt||0);
+      if(rAt > Number(A.settings||0)){
+        const rs = remote.settings||{};
+        KEEP.forEach(k=>{
+          if(rs[k]!==undefined && JSON.stringify(rs[k])!==JSON.stringify(sb[k])){ S.settings[k]=rs[k]; changed=true; }
+        });
+        A.settings = rAt;
+      }
+      // 2) 관리함·채널·관심 — 항목별 updatedAt 비교 (원격이 더 최신일 때만)
+      ["applications","accounts","interests"].forEach(k=>{
+        const rows = remote[k];
+        if(!Array.isArray(rows)) return;
+        const tomb = (S.meta.tomb && S.meta.tomb[k]) || {};
+        S[k] = S[k] || {};
+        rows.forEach(row=>{
+          if(!row || row.k===undefined || !row.v) return;
+          const id = String(row.k), rec = row.v;
+          const rms = Date.parse(rec.updatedAt||0) || 0;
+          if(tomb[id] && tomb[id] >= rms) return;               // 이 기기에서 지운 항목이 더 최신
+          const cur = S[k][id];
+          const lms = cur ? (Date.parse(cur.updatedAt||0)||0) : -1;
+          if(!cur || rms > lms){ S[k][id] = rec; changed = true; }
+        });
+      });
+      // 3) 신청글 양식
+      const tAt = Number(remote.templatesAt||0);
+      if(tAt > Number(A.templates||0)){
+        const t = remote.templates||{};
+        if(typeof t.apply==="string" && t.apply && t.apply !== S.templates.apply){ S.templates.apply = t.apply; changed = true; }
+        A.templates = tAt;
+      }
+      // 4) 필터
+      const fAt = Number(remote.filtersAt||0);
+      if(fAt > Number(A.filters||0)){
+        applyFilters(remote.filters||{}, true);
+        A.filters = fAt; changed = true;
+      }
+      // 5) ⚡ 자동신청 조건
+      const aAt = Number(remote.autoAt||0);
+      if(aAt > Number(A.auto||0)){
+        S.settings.autoApply = Object.assign(autoCfg(), safe(remote.auto||{}));
+        A.auto = aAt; changed = true;
+      }
+      // 6) 다른 기기의 삭제 표시
+      if(mergeTomb(remote.tomb)) changed = true;
+    }catch(e){ console.warn("[RH cloud] merge", e); }
+    finally{ C.applying = false; }
+    return changed;
+  }
+  function mergeTomb(tomb){
+    if(!tomb || typeof tomb!=="object") return false;
+    let changed = false;
+    ["applications","accounts","interests"].forEach(k=>{
+      const rows = tomb[k];
+      if(!Array.isArray(rows)) return;
+      S.meta.tomb[k] = S.meta.tomb[k] || {};
+      rows.forEach(row=>{
+        if(!row || row.k===undefined) return;
+        const id = String(row.k), ms = Number(row.ms||0);
+        const cur = (S[k]||{})[id];
+        if(cur){
+          const lms = Date.parse(cur.updatedAt||0)||0;
+          if(ms >= lms){ delete S[k][id]; changed = true; }
+        }
+        if(!(S.meta.tomb[k][id] >= ms)) S.meta.tomb[k][id] = ms;
+      });
+    });
+    return changed;
+  }
+  function applyFilters(f, mark){
+    if(!f || typeof f!=="object") return;
+    if(Array.isArray(f.media)) UI.media = new Set(f.media.map(String));
+    if(f.place) UI.place = f.place;
+    if(f.channel) UI.channel = f.channel;
+    if(f.sort) UI.sort = f.sort;
+    if(f.paidFilter) UI.paidFilter = f.paidFilter;
+    if(f.chFilter) UI.chFilter = f.chFilter;
+    if(f.mFilter) UI.mFilter = f.mFilter;
+    S.meta.filters = cloudFilters();
+    if(mark){ try{ save(); }catch(e){} }
+  }
+  function restoreFilters(){
+    try{ if(S.meta && S.meta.filters) applyFilters(S.meta.filters, false); }catch(e){}
+  }
+
+  /* ---------- 캠페인 목록 ---------- */
+  function adoptCampaigns(d){
+    let payload = d || {};
+    if(!Array.isArray(payload.channels) && typeof payload.j === "string"){
+      try{ payload = JSON.parse(payload.j); }catch(e){ return false; }
+    }
+    const chans = payload.channels;
+    if(!Array.isArray(chans) || !chans.length) return false;
+    const total = chans.reduce((a,c)=>a+((c.items||[]).length),0);
+    LIVE = {
+      ok:true, source:"cloud", _cloud:true,
+      cloudAt: Number(payload.cloudAt || d.cloudAt || 0),
+      fetched_at: payload.fetched_at || null,
+      total: Number(payload.total || total),
+      summary: payload.summary || {},
+      elapsed_ms: payload.elapsed_ms || null,
+      filter: payload.filter || null,
+      channels: chans
+    };
+    S.settings.lastLiveAt = LIVE.fetched_at || S.settings.lastLiveAt;
+    try{ save(); }catch(e){}
+    try{ renderHome(); renderPaid(); renderChannels(); }catch(e){}
+    const lm = $("#liveMeta");
+    if(lm) lm.innerHTML = `<span style="color:var(--info)">☁️ 클라우드에서 받은 목록</span> · ${LIVE.total}건 · ${fmtWhen(LIVE.fetched_at)}`;
+    return true;
+  }
+  function trimCampaigns(payload){
+    const p = safe(payload);
+    const pack = (items, drop) => items.map(it=>{
+      const o = Object.assign({}, it);
+      drop.forEach(k=>{ delete o[k]; });
+      return o;
+    });
+    let drop = ["image","source","close_at"];
+    p.channels = p.channels.map(c=>Object.assign({}, c, {items: pack(c.items||[], drop)}));
+    if(bytesOf(p) <= MAX_BYTES) return p;
+    drop = ["image","source","close_at","offer","region","pay_type","sns","media_text"];
+    p.channels = p.channels.map(c=>Object.assign({}, c, {
+      items: pack(c.items||[], drop).sort((a,b)=>(a.dday==null?999:a.dday)-(b.dday==null?999:b.dday)).slice(0,150)
+    }));
+    p.trimmed = true;
+    return p;
+  }
+
+  /* ---------- 푸시 ---------- */
+  async function pushState(force){
+    if(!C.user || !C.mods) return false;
+    if(!C.online){ setStatus(C.user?"pending":"local", "오프라인 — 연결되면 자동으로 올립니다"); return false; }
+    const ref = stateRef(); if(!ref) return false;
+    const doc = stateDoc();
+    const h = hashOf(JSON.stringify(stable(stripVolatile(doc))));
+    if(!force && h === C.lastPushHash){ setStatus("synced"); return false; }
+    C.pushing = true;
+    try{
+      await C.mods.fs.setDoc(ref, doc);
+      C.lastPushHash = h;
+      S.meta.cloudAt = new Date().toISOString();
+      setStatus("synced", "동기화 완료");
+      return true;
+    }catch(e){
+      setStatus("error", errText(e));
+      return false;
+    }finally{ C.pushing = false; }
+  }
+  async function pushCampaigns(force){
+    if(!C.user || !C.mods) return false;
+    if(!LIVE || !LIVE.channels || LIVE._cloud) return false;
+    if(!C.online){ return false; }
+    const ref = campRef(); if(!ref) return false;
+    let body = campaignDoc();
+    if(!body) return false;
+    if(bytesOf(body) > MAX_BYTES) body = trimCampaigns(body);
+    const h = hashOf(JSON.stringify(stable(body)));
+    if(!force && h === C.lastCampaignHash){ return false; }
+    C.pushingCampaigns = true;
+    try{
+      await C.mods.fs.setDoc(ref, body);
+      C.lastCampaignHash = h;
+      C.lastCampaignAt = Number(body.cloudAt||0);
+      setStatus("synced", "캠페인 목록까지 올렸습니다");
+      return true;
+    }catch(e){
+      // Firestore가 받지 못하는 구조면 JSON 문자열로 한 번 더 (운동장 앱과 같은 방식)
+      try{
+        await C.mods.fs.setDoc(ref, {v:1, cloudAt:nowMs(), fetched_at: body.fetched_at||null,
+                                     total: body.total||0, j: JSON.stringify(body)});
+        C.lastCampaignAt = nowMs();
+        setStatus("synced", "캠페인 목록을 올렸습니다");
+        return true;
+      }catch(e2){ setStatus("error", errText(e2)); return false; }
+    }finally{ C.pushingCampaigns = false; }
+  }
+  async function pushToPc(){
+    if(!S.settings.serverOk || C.pcPushing) return;
+    C.pcPushing = true;
+    try{ await api("/api/state", {method:"POST", timeout:12000, body:{doc:S, client:"cloud"}}); }
+    catch(e){ /* PC서버가 꺼졌으면 조용히 */ }
+    finally{ setTimeout(()=>{ C.pcPushing = false; }, 1200); }
+  }
+  function queuePush(ms){
+    if(!C.user || !C.mods) return;
+    clearTimeout(C.timer);
+    C.timer = setTimeout(()=>{ pushState().catch(()=>{}); }, ms || 1500);
+  }
+
+  /* ---------- SDK·로그인 ---------- */
+  function ensureSdk(){
+    if(C.mods) return Promise.resolve(C.mods);
+    if(C.loadingSdk) return C.loadingSdk;
+    C.loadingSdk = (async()=>{
+      setStatus("loading");
+      let appM, authM, fsM;
+      try{
+        const mods = await Promise.all([
+          import(SDK + "firebase-app.js"),
+          import(SDK + "firebase-auth.js"),
+          import(SDK + "firebase-firestore.js")
+        ]);
+        appM = mods[0]; authM = mods[1]; fsM = mods[2];
+      }catch(e){
+        C.sdkFailed = true;
+        throw new Error("Firebase SDK를 불러오지 못했습니다. 인터넷 연결을 확인하세요.");
+      }
+      const app = appM.initializeApp(CFG, "rhpro-v13");
+      const auth = authM.getAuth(app);
+      const db = fsM.getFirestore(app);
+      try{ await authM.setPersistence(auth, authM.browserLocalPersistence); }catch(e){}
+      authM.onAuthStateChanged(auth, (u)=>{ onUser(u); });
+      try{
+        const r = await authM.getRedirectResult(auth);
+        if(r && r.user) onUser(r.user);
+      }catch(e){}
+      C.mods = {app, auth, db, appM, authM, fs:fsM};
+      if(C.user) onUser(C.user);      // onAuthStateChanged가 먼저 왔을 때 이어서 연결
+      return C.mods;
+    })().catch((e)=>{ C.loadingSdk = null; C.sdkFailed = true; throw e; });
+    return C.loadingSdk;
+  }
+  function onUser(u){
+    const prevUid = C.user && C.user.uid;
+    C.user = u || null;
+    if(u){
+      C.savedEmail = u.email || u.displayName || "로그인됨";
+      S.meta.cloudEmail = C.savedEmail;
+      if(!C.mods){ paint(); return; }                      // SDK 준비되면 이어서 연결
+      if(prevUid === u.uid && C.unsubs.length) return;     // 이미 연결됨
+      startListeners();
+      setStatus("syncing", "계정에 연결됨");
+      queuePush(500);
+      startPcWatch();
+    }else{
+      stopListeners();
+      C.lastPushHash = ""; C.lastCampaignHash = ""; C.firstSync = false; C.pcRev = null;
+      setStatus("local", C.savedEmail ? "로그아웃됨 — 이 기기에만 저장합니다" : "로컬 전용");
+    }
+    paint();
+  }
+  async function emailAuth(up){
+    const em = (($("#cloudEmail")||{}).value||"").trim();
+    const pw = ($("#cloudPass")||{}).value||"";
+    if(!em || !pw){ setStatus(C.user?"synced":"local", "이메일과 비밀번호를 입력하세요"); return; }
+    try{
+      const m = await ensureSdk();
+      setStatus("loading", up ? "계정을 만드는 중…" : "로그인 중…");
+      if(up) await m.authM.createUserWithEmailAndPassword(m.auth, em, pw);
+      else await m.authM.signInWithEmailAndPassword(m.auth, em, pw);
+      const pe = $("#cloudPass"); if(pe) pe.value = "";
+    }catch(e){ setStatus(C.user?"error":"local", errText(e)); }
+  }
+  async function googleAuth(){
+    try{
+      const m = await ensureSdk();
+      setStatus("loading", "Google 로그인 창을 여는 중…");
+      const provider = new m.authM.GoogleAuthProvider();
+      let standalone = false;
+      try{ standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }catch(e){}
+      if(standalone){ await m.authM.signInWithRedirect(m.auth, provider); return; }
+      try{ await m.authM.signInWithPopup(m.auth, provider); }
+      catch(e){
+        const c = (e && e.code) || "";
+        if(/popup|blocked|cancelled|not-supported|unauthorized-domain/i.test(c)){
+          await m.authM.signInWithRedirect(m.auth, provider);
+        }else throw e;
+      }
+    }catch(e){ setStatus(C.user?"error":"local", errText(e)); }
+  }
+  async function signOutUser(){
+    if(!confirm("☁️ 클라우드에서 로그아웃할까요? 이 기기에 저장된 내용은 그대로 남습니다.")) return;
+    try{
+      const m = C.mods || await ensureSdk();
+      await m.authM.signOut(m.auth);
+      setStatus("local", "로그아웃했습니다 — 이 기기에만 저장합니다");
+    }catch(e){ setStatus("error", errText(e)); }
+  }
+
+  /* ---------- 실시간 수신 ---------- */
+  function startListeners(){
+    if(!C.mods || !C.user || C.unsubs.length) return;
+    const m = C.mods;
+    const sRef = stateRef(), cRef = campRef();
+    if(!sRef || !cRef) return;
+    try{
+      C.unsubs.push(m.fs.onSnapshot(sRef, (snap)=>{
+        try{
+          if(!snap || !snap.exists()){ if(!C.firstSync){ C.firstSync = true; queuePush(600); } return; }
+          if(C.pushing) return;
+          const changed = mergeState(snap.data());
+          if(changed){
+            save(true);
+            try{ hydrateSettings(); renderAll(); }catch(e){}
+            if(S.settings.serverOk) setTimeout(pushToPc, 400);
+          }
+          if(!C.firstSync){ C.firstSync = true; queuePush(600); }
+          setStatus("synced", changed ? "다른 기기의 변경을 받았습니다" : "동기화 완료");
+        }catch(e){ console.warn("[RH cloud] state snapshot", e); }
+      }, (err)=> setStatus("error", errText(err))));
+      C.unsubs.push(m.fs.onSnapshot(cRef, (snap)=>{
+        try{
+          if(!snap || !snap.exists()) return;
+          if(C.pushingCampaigns) return;
+          const d = snap.data() || {};
+          const at = Number(d.cloudAt || d.updatedAt || 0);
+          if(at && at === C.lastCampaignAt) return;
+          if(LIVE && LIVE._cloud && at <= Number(LIVE.cloudAt||0)) return;
+          if(LIVE && !LIVE._cloud && String(d.fetched_at||"") <= String(LIVE.fetched_at||"")) return;
+          if(adoptCampaigns(d)) setStatus("synced", "최신 캠페인 목록을 받았습니다");
+        }catch(e){ console.warn("[RH cloud] campaign snapshot", e); }
+      }, ()=>{}));
+    }catch(e){ console.warn("[RH cloud] listen", e); }
+  }
+  function stopListeners(){
+    C.unsubs.forEach(u=>{ try{ u(); }catch(e){} });
+    C.unsubs = [];
+    clearInterval(C.watchTimer); C.watchTimer = 0;
+  }
+
+  /* ---------- 수동 동기화 ---------- */
+  async function syncNow(){
+    if(!C.user){ setStatus("local", "먼저 ☁️ 로그인을 해주세요"); return; }
+    if(!C.mods){ try{ await ensureSdk(); }catch(e){ setStatus("error", errText(e)); return; } }
+    setStatus("syncing", "동기화 중…");
+    try{
+      // 1) PC서버 상태(같은 와이파이)가 있으면 먼저 받아 둔다
+      if(S.settings.serverOk){
+        const d = await api("/api/state", {timeout:12000});
+        if(d && d.ok && d.doc){ S = mergeDoc(S, d.doc); S.meta = normMeta(S.meta); }
+        if(!LIVE){ try{ await fetchLive(false); }catch(e){} }
+      }
+      // 2) 클라우드 최신 문서를 받아 병합
+      let remote = null;
+      try{ const snap = await C.mods.fs.getDoc(stateRef()); if(snap && snap.exists()) remote = snap.data(); }catch(e){}
+      const changed = remote ? mergeState(remote) : false;
+      if(changed){ try{ hydrateSettings(); renderAll(); }catch(e){} }
+      // 3) 이 기기 내용을 클라우드로
+      await pushState(true);
+      await pushCampaigns(false);
+      // 4) 클라우드에 캠페인이 있고 이 기기에 없으면 받는다
+      if(!LIVE){
+        try{
+          const cs = await C.mods.fs.getDoc(campRef());
+          if(cs && cs.exists()) adoptCampaigns(cs.data());
+        }catch(e){}
+      }
+      // 5) PC서버에도 반영
+      if(S.settings.serverOk) pushToPc();
+      if(!LIVE){ setStatus("synced", "동기화 완료 — 올릴 캠페인 목록이 아직 없습니다"); }
+    }catch(e){ setStatus("error", errText(e)); }
+  }
+
+  /* ---------- PC서버 변경 감시 (다른 기기가 PC로 수집·자동신청한 경우) ---------- */
+  function startPcWatch(){
+    if(C.watchTimer) return;
+    C.watchTimer = setInterval(async ()=>{
+      if(!C.user || !S.settings.serverOk || !C.online || C.pcPushing) return;
+      try{
+        const d = await api("/api/health", {timeout:8000});
+        if(!d || !d.ok) return;
+        const rev = Number(d.data_rev||0);
+        if(C.pcRev == null){ C.pcRev = rev; return; }
+        if(rev === C.pcRev) return;
+        C.pcRev = rev;
+        // PC서버에서 상태·수집 결과가 바뀜 → 받아서 클라우드로 올린다
+        try{ const st = await api("/api/state", {timeout:10000});
+          if(st && st.ok && st.doc){ S = mergeDoc(S, st.doc); S.meta = normMeta(S.meta); save(true); renderAll(); } }catch(e){}
+        try{ await fetchLive(false); }catch(e){}
+        queuePush(400);
+        pushCampaigns(false);
+      }catch(e){ /* PC서버가 꺼졌거나 느림 — 다음 주기 */ }
+    }, 45000);
+  }
+
+  /* ---------- 부팅 ---------- */
+  function boot(){
+    if(C.booted) return;
+    C.booted = true;
+    C.savedEmail = (S.meta && S.meta.cloudEmail) || null;
+    window.addEventListener("online", ()=>{ C.online = true; paint(); if(C.user) queuePush(300); });
+    window.addEventListener("offline", ()=>{
+      C.online = false;
+      setStatus(C.user?"pending":"local", "오프라인 — 이 기기에 저장하고 연결되면 올립니다");
+    });
+    document.addEventListener("click", (e)=>{
+      const b = e.target.closest("[data-cloud-act]");
+      if(!b) return;
+      const act = b.dataset.cloudAct;
+      if(act==="google") googleAuth();
+      else if(act==="signin") emailAuth(false);
+      else if(act==="signup") emailAuth(true);
+      else if(act==="now") syncNow();
+      else if(act==="out") signOutUser();
+    });
+    const pass = $("#cloudPass");
+    if(pass) pass.addEventListener("keydown", (e)=>{ if(e.key==="Enter"){ e.preventDefault(); emailAuth(false); } });
+    const chip = $("#btnCloud");
+    if(chip) chip.addEventListener("click", ()=>go("settings"));
+    paint();
+    if(!C.savedEmail) return;                       // 한 번도 로그인한 적 없으면 SDK를 부르지 않는다(첫 화면 속도)
+    ensureSdk().catch(()=>{ setStatus("local", "이 환경에서는 클라우드를 쓸 수 없습니다 — 로컬 전용으로 동작합니다"); });
+  }
+
+  cloudHooked = ()=>{ if(C.user && C.mods) queuePush(1400); };
+  restoreFilters();
+
+  const apiOut = {
+    boot, paint, domain(name){
+      try{
+        if(!S.meta.at) S.meta.at = {settings:0,filters:0,templates:0,auto:0};
+        if(name === "filters"){ S.meta.filters = cloudFilters(); }
+        else if(name in S.meta.at){ S.meta.at[name] = nowMs(); }
+        if(name === "filters") save(true);
+        queuePush(900);
+      }catch(e){}
+    },
+    syncNow, pushState, pushCampaigns, mergeState, stateDoc, campaignDoc,
+    adoptCampaigns: (d)=>adoptCampaigns(d),
+    restoreFilters, applyFilters,
+    signInEmail: ()=>emailAuth(false), signUp: ()=>emailAuth(true),
+    google: googleAuth, signOut: signOutUser,
+    status: ()=>({ status:C.status, msg:C.msg, online:C.online, sdkFailed:C.sdkFailed,
+      user: C.user ? {uid:C.user.uid, email:C.user.email} : null,
+      hasSdk: !!C.mods, lastPushHash:C.lastPushHash, savedEmail:C.savedEmail }),
+    config: ()=>({projectId:CFG.projectId, collection:COLL,
+      statePath:"users/{uid}/review_hunter/state", campaignsPath:"users/{uid}/review_hunter/campaigns",
+      neverUploaded:["data/sessions","data/pw-profile","config.json 토큰","PC 아이피·서버 주소","비밀번호"]}),
+    _internals: C
+  };
+  window.RH_CLOUD = apiOut;
+  return apiOut;
+})();
+RH_CLOUD.boot();
+
 /* 시작 */
 hydrateSettings();
 renderAll();
 checkVersion(true);
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") showPendingAsk(); });
+window.addEventListener("focus", ()=>showPendingAsk());
+window.addEventListener("pageshow", ()=>showPendingAsk());
+setTimeout(showPendingAsk, 1500);
 if("serviceWorker" in navigator){
   window.addEventListener("load", ()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }

@@ -14,6 +14,7 @@
   GET  /api/campaigns/live         실시간 캠페인 수집 (channel, cost_type, q, refresh)
   POST /api/draft                  신청글 초안 생성
   GET  /api/state  POST /api/state PC/모바일 동기화 저장소 (data/state.json)
+  GET  /api/cloud                  ☁️ 클라우드 동기화 정보 (올리는 것/절대 안 올리는 것)
   GET  /app/                       웹앱(리뷰헌터 PRO) 서빙 - 폰에서 이 주소로 접속
 
 원칙
@@ -45,7 +46,7 @@ from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "리뷰헌터 PRO PC서버"
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.3.0"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(os.environ.get("RH_DATA_DIR") or os.path.join(BASE_DIR, "data"))
 SESSIONS_DIR = os.path.join(DATA_DIR, "sessions")
@@ -90,6 +91,42 @@ DEFAULT_PROFILE = {
 _lock = threading.Lock()
 _cache = {}              # channel_id -> {"at": epoch, "payload": {...}}
 _cache_lock = threading.Lock()
+
+# ----------------------------------------------------------------------------
+# ☁️ 클라우드 동기화 (V1.3) — 실제 통신은 브라우저 앱이 Firebase SDK로 직접 한다.
+#   서버는 "어디에 무엇을 올리는지"와 "데이터가 바뀌었다"는 사실만 알려 준다.
+#   로그인 세션·토큰·PC 아이피는 서버도 내보내지 않고 앱도 올리지 않는다.
+# ----------------------------------------------------------------------------
+CLOUD_INFO = {
+    "enabled": True,
+    "provider": "firebase",
+    "project_id": "field-manager-sync",    # 운동장 종합관리(V13.18)와 같은 프로젝트
+    "region": "asia-northeast3",
+    "auth": "Google 또는 이메일/비밀번호 (운동장 종합관리 앱과 같은 계정)",
+    "rules": "users/{userId}/{document=**} — 본인 uid만 허용 (운동장 앱과 동일, 규칙 변경 없음)",
+    "state_path": "users/{uid}/review_hunter/state",
+    "campaigns_path": "users/{uid}/review_hunter/campaigns",
+    "client": "웹앱(app/index.html)이 Firebase SDK(10.14.1)로 직접 읽기/쓰기",
+    "server_role": "상태가 바뀌면 data_rev를 올려 앱이 즉시 클라우드로 올리게 한다",
+    "uploaded": ["캠페인 목록(공개 정보)", "관리함", "채널 체크·메모", "내 블로그 정보", "필터", "자동신청 조건"],
+    "never_uploaded": ["data/sessions 로그인 쿠키", "data/pw-profile 브라우저 프로필",
+                       "config.json 접속 토큰", "PC 아이피·서버 주소", "비밀번호"],
+}
+
+data_rev_lock = threading.Lock()
+_data_rev = [0]
+
+
+def bump_data_rev(n=1):
+    """수집·자동신청·상태 저장처럼 다른 기기에 바로 반영해야 할 변경."""
+    with data_rev_lock:
+        _data_rev[0] += int(n)
+        return _data_rev[0]
+
+
+def data_rev():
+    with data_rev_lock:
+        return _data_rev[0]
 
 LOG_LOCK = threading.Lock()
 
@@ -885,6 +922,7 @@ def collect_channel(channel_id, refresh=False):
 
 
 def collect_all(channel="all", cost_type="all", q="", refresh=False):
+    bump_data_rev(1)      # V1.3: 다른 기기(앱)가 클라우드로 올릴 수 있게 알림
     if channel and channel != "all":
         if channel not in CHANNEL_MAP:
             raise ValueError("unknown channel: %s" % channel)
@@ -2218,6 +2256,265 @@ def collect_login_channel(channel_id):
 # 상태 저장 (PC/모바일 동기화)
 # ----------------------------------------------------------------------------
 
+# ----------------------------------------------------------------------------
+# 📋 내 신청 현황 (V1.3) — 저장된 로그인 세션(data/sessions·pw-profile)으로 마이페이지를 읽습니다.
+#   세션이 없거나 읽지 못하면 0건 + 사유만 돌려줍니다(가짜 데이터 금지).
+#   읽는 값: 신청됨 / 선정·당첨 / 리뷰 마감일 (+ 확인된 캠페인 제목·URL)
+# ----------------------------------------------------------------------------
+MY_STATUS_SOURCES = {
+    "ccup": {"name": "캐치업", "urls": [
+        "https://www.ccup.kr/mypage",
+        "https://www.ccup.kr/my"]},
+    "reviewnote": {"name": "리뷰노트", "urls": [
+        "https://www.reviewnote.co.kr/mypage",
+        "https://www.reviewnote.co.kr/my"]},
+    "chvu": {"name": "체험뷰", "urls": [
+        "https://chvu.co.kr/my",
+        "https://chvu.co.kr/campaign/my"]},
+    "dinnerqueen": {"name": "디너의여왕", "urls": [
+        "https://dinnerqueen.net/mypage",
+        "https://dinnerqueen.net/mypage/apply"]},
+    "reviewplace": {"name": "리뷰플레이스", "urls": [
+        "https://reviewplace.co.kr/my",
+        "https://reviewplace.co.kr/mypage"]},
+    "revu": {"name": "레뷰", "urls": [
+        "https://www.revu.net/mypage/campaigns",
+        "https://www.revu.net/mypage"]},
+    "stylec": {"name": "스타일씨", "urls": [
+        "https://www.stylec.co.kr/mypage",
+        "https://www.stylec.co.kr/mypage/trials"]},
+    "supermembers": {"name": "슈퍼멤버스", "urls": [
+        "https://www.supermembers.co.kr/mypage",
+        "https://www.supermembers.co.kr/my"]},
+    "solishop": {"name": "솔리샵", "urls": [
+        "https://www.solishop.kr/mypage",
+        "https://www.solishop.kr/my"]},
+}
+
+# 앞에서부터 먼저 맞는 상태를 씁니다 (미선정↔선정, 리뷰완료↔승인 같은 함정 처리)
+MY_STATUS_RULES = [
+    ("리뷰완료", ["리뷰완료", "리뷰 완료", "작성완료", "제출완료", "리뷰승인", "승인완료",
+                "review_done", "reviewed", "completed", "review_approved"]),
+    ("리뷰작성", ["리뷰작성", "리뷰 작성", "작성중", "리뷰기간", "미션진행", "진행중", "리뷰대기", "리뷰 대기",
+                "review_writing", "writing", "in_progress", "reviewing"]),
+    ("탈락", ["탈락", "미선정", "미 선정", "낙첨", "거절", "취소됨",
+             "not_selected", "notselected", "unselected", "rejected", "failed", "dropped", "denied"]),
+    ("선정대기", ["선정대기", "심사중", "검토중", "발표대기", "당첨대기", "선정 대기",
+                "pending", "under_review", "waiting"]),
+    ("선정", ["선정", "당첨", "축하", "선택되었", "승인",
+             "selected", "winner", "chosen", "approved", "accepted"]),
+    ("신청완료", ["신청완료", "신청 완료", "응모완료", "신청됨", "접수완료", "지원완료",
+                "applied", "application_complete", "joined", "entered"]),
+]
+
+# 테스트·미러용: RH_MY_STATUS_BASE 를 주면 모든 채널 마이페이지를 그 주소에서 읽습니다.
+_MY_BASE = (os.environ.get("RH_MY_STATUS_BASE") or "").rstrip("/")
+if _MY_BASE:
+    for _cid, _src in MY_STATUS_SOURCES.items():
+        _src["urls"] = ["%s/%s/mypage" % (_MY_BASE, _cid)]
+
+MY_TITLE_KEYS = ("title", "campaignTitle", "campaign_title", "campaignName", "campaign_name",
+                 "goodsName", "goods_name", "name")
+MY_STATUS_KEYS = ("status", "state", "applyStatus", "apply_status", "myStatus", "my_status",
+                  "result", "progress", "step", "joinStatus")
+MY_DATE_KEYS = ("dueAt", "due_at", "reviewEndAt", "review_end_at", "deadline", "endAt",
+                "end_at", "closeAt", "close_at", "finishAt")
+MY_URL_KEYS = ("url", "link", "campaignUrl", "campaign_url", "detailUrl", "detail_url")
+MY_ID_KEYS = ("id", "campaignId", "campaign_id", "seq", "idx")
+
+
+def _html_text(html):
+    try:
+        import html as _html
+        txt = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", html or "")
+        txt = re.sub(r"(?s)<[^>]+>", " ", txt)
+        txt = _html.unescape(txt)
+        return re.sub(r"[ \t\r\f\v]+", " ", txt)
+    except Exception:
+        return html or ""
+
+
+def _status_from(text):
+    t = re.sub(r"\s+", "", str(text or "")).lower()
+    if not t:
+        return None
+    for status, words in MY_STATUS_RULES:
+        for w in words:
+            if re.sub(r"\s+", "", w).lower() in t:
+                return status
+    return None
+
+
+def _due_from(win):
+    if not win:
+        return None
+    for y, mo, d in re.findall(r"(20\d{2})[.\-/]?(\d{1,2})[.\-/]?(\d{1,2})", win):
+        try:
+            yi, mi, di = int(y), int(mo), int(d)
+            if 1 <= mi <= 12 and 1 <= di <= 31:
+                return "%04d-%02d-%02d" % (yi, mi, di)
+        except Exception:
+            continue
+    for mo, d in re.findall(r"(\d{1,2})[./월](\d{1,2})", win):
+        try:
+            mi, di = int(mo), int(d)
+            if 1 <= mi <= 12 and 1 <= di <= 31:
+                return "%02d-%02d" % (mi, di)
+        except Exception:
+            continue
+    return None
+
+
+def _walk_json(node, out, depth=0):
+    if depth > 7 or len(out) >= 200:
+        return
+    if isinstance(node, dict):
+        title = None
+        for k in MY_TITLE_KEYS:
+            v = node.get(k)
+            if isinstance(v, str) and len(v.strip()) >= 4:
+                title = v.strip()
+                break
+        status_raw = None
+        for k in MY_STATUS_KEYS:
+            if node.get(k) is not None:
+                status_raw = node.get(k)
+                break
+        if title and status_raw is not None:
+            rec = {"title": title, "status": _status_from(status_raw), "raw_status": str(status_raw)[:40]}
+            for k in MY_DATE_KEYS:
+                if isinstance(node.get(k), str) and node.get(k):
+                    rec["due_at"] = node[k][:10]
+                    break
+            for k in MY_URL_KEYS:
+                if isinstance(node.get(k), str) and node[k].startswith("http"):
+                    rec["url"] = node[k]
+                    break
+            for k in MY_ID_KEYS:
+                if isinstance(node.get(k), (str, int)) and str(node.get(k)):
+                    rec["ext_id"] = str(node.get(k))
+                    break
+            if rec.get("status"):
+                out.append(rec)
+        for v in node.values():
+            _walk_json(v, out, depth + 1)
+    elif isinstance(node, list):
+        for v in node[:200]:
+            _walk_json(v, out, depth + 1)
+
+
+def parse_my_json(body, channel_id):
+    try:
+        data = json.loads(body)
+    except Exception:
+        return []
+    out = []
+    _walk_json(data, out)
+    for r in out:
+        r["channel"] = channel_id
+        r["channel_name"] = (MY_STATUS_SOURCES.get(channel_id) or {}).get("name") or channel_id
+    return out
+
+
+def parse_my_html(html, channel_id, titles):
+    """페이지에서 '우리가 아는 캠페인 제목'을 찾고, 그 제목과 다음 제목 사이 구간에서만 상태를 읽습니다."""
+    text = _html_text(html)
+    plain = re.sub(r"\s+", "", text).lower()
+    found = []
+    for t in titles or []:
+        title = str((t or {}).get("title") or "").strip()
+        key = re.sub(r"\s+", "", title).lower()
+        if len(key) < 5:
+            continue
+        idx = plain.find(key)
+        if idx >= 0:
+            found.append((idx, t, key))
+    found.sort(key=lambda x: x[0])
+    out = []
+    prev_end = 0
+    for i, (idx, t, key) in enumerate(found):
+        nxt = found[i + 1][0] if i + 1 < len(found) else len(plain)
+        after = plain[idx + len(key): min(nxt, idx + len(key) + 160)]
+        before = plain[max(prev_end, idx - 30): idx]
+        prev_end = idx + len(key)
+        status = _status_from(after) or _status_from(before)
+        if not status:
+            continue
+        due = _due_from(after) or (None if status == "탈락" else _due_from(before))
+        out.append({
+            "title": str((t or {}).get("title") or "").strip(),
+            "status": status,
+            "due_at": due,
+            "channel": channel_id,
+            "channel_name": (MY_STATUS_SOURCES.get(channel_id) or {}).get("name") or channel_id,
+            "url": (t or {}).get("url") or "",
+            "key": (t or {}).get("id") or "",
+        })
+    return out
+
+
+def my_status_channel(channel_id, titles):
+    src = MY_STATUS_SOURCES.get(channel_id) or {}
+    name = src.get("name") or channel_id
+    if not load_session(channel_id):
+        return {"channel": channel_id, "name": name, "status": "no_session", "items": 0,
+                "reason": "저장된 로그인이 없습니다 — [채널] 탭의 🔑 PC 로그인 연결로 1회 로그인하세요."}, None
+    mine = [t for t in (titles or [])
+            if not (t or {}).get("channel") or (t or {}).get("channel") == channel_id]
+    attempts = []
+    for u in src.get("urls") or []:
+        try:
+            cookie = cookie_header(channel_id, u)
+            headers = {"Cookie": cookie} if cookie else {}
+            code, body, final = http_get_candidates([u], extra_headers=headers, timeout=12)
+            if _looks_like_login(final) or _looks_like_login_html(body):
+                attempts.append((u, "로그인 페이지로 이동"))
+                continue
+            low = (body or "")[:200].lstrip()
+            items = (parse_my_json(body, channel_id) if low.startswith(("{", "["))
+                     else parse_my_html(body, channel_id, mine))
+            attempts.append((u, "%d건" % len(items)))
+            if items:
+                return {"channel": channel_id, "name": name, "status": "ok", "items": len(items),
+                        "reason": "읽음 · %s" % (final or u), "attempts": attempts}, items
+        except urllib.error.HTTPError as e:
+            attempts.append((u, "HTTP %s" % e.code))
+        except Exception as e:
+            attempts.append((u, type(e).__name__))
+    reason = ("마이페이지에서 신청 내역을 찾지 못했습니다 — "
+              + (" · ".join("%s: %s" % a for a in attempts[:4]) or "페이지 응답 없음"))
+    return {"channel": channel_id, "name": name, "status": "empty", "items": 0,
+            "reason": reason, "attempts": attempts}, None
+
+
+def my_status(channel="all", titles=None):
+    titles = titles if isinstance(titles, list) else []
+    ids = list(MY_STATUS_SOURCES.keys())
+    if channel and channel != "all":
+        if channel not in MY_STATUS_SOURCES:
+            raise ValueError("unknown channel: %s" % channel)
+        ids = [channel]
+    results = []
+    matched = []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = {ex.submit(my_status_channel, cid, titles): cid for cid in ids}
+        for f in as_completed(futs):
+            try:
+                res, items = f.result()
+            except Exception as e:
+                res = {"channel": futs[f], "name": futs[f], "status": "error",
+                       "items": 0, "reason": "%s" % type(e).__name__}
+                items = None
+            results.append(res)
+            if items:
+                matched.extend(items[:120])
+    order = {c: i for i, c in enumerate(ids)}
+    results.sort(key=lambda r: order.get(r.get("channel"), 99))
+    return {"ok": True, "channel": channel, "checked_at": iso_kst(datetime.now(KST)),
+            "checked": len(ids), "results": results, "total": len(matched), "matched": matched,
+            "note": "저장된 로그인 세션으로 마이페이지에서 읽은 값만 돌려줍니다(가짜 데이터 0건)."}
+
+
 def _ensure_data_dir():
     os.makedirs(DATA_DIR, exist_ok=True)
 
@@ -2259,6 +2556,7 @@ def save_state(body):
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(rec, f, ensure_ascii=False, indent=1)
         os.replace(tmp, STATE_PATH)
+        bump_data_rev(1)       # V1.3: 클라우드로 이어서 올리도록
         return rec
 
 
@@ -2388,6 +2686,7 @@ def save_auto_settings(patch):
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(cur, f, ensure_ascii=False, indent=1)
         os.replace(tmp, AUTO_STATE_PATH)
+        bump_data_rev(1)       # V1.3: 자동신청 조건 변경도 다른 기기에 반영
     return load_auto_settings()
 
 
@@ -2527,6 +2826,17 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/version":
                 return self._json({"ok": True, "server_version": APP_VERSION,
                                    "server_time": iso_kst(datetime.now(KST))})
+            if path == "/api/cloud":
+                # ☁️ 클라우드 동기화 정보 — 민감정보(세션·토큰·아이피) 없음
+                return self._json({"ok": True, "server_version": APP_VERSION,
+                                   "cloud": dict(CLOUD_INFO, data_rev=data_rev()),
+                                   "server_time": iso_kst(datetime.now(KST))})
+            if path == "/api/campaigns/my-status":
+                if not self._token_ok():
+                    return self._json({"ok": False, "error": "token required"}, 401)
+                ch = (qs.get("channel") or ["all"])[0]
+                titles = []
+                return self._json(my_status(ch, titles))
             if path == "/api/update/check":
                 timeout = to_int((qs.get("timeout") or ["12"])[0], 12)
                 if updater is None:
@@ -2722,6 +3032,7 @@ class Handler(BaseHTTPRequestHandler):
                         log("auto log warn: %s" % str(e)[:100])
                     res["recorded"] = entry
                     res["settings"] = load_auto_settings()
+                    bump_data_rev(1)   # V1.3: 자동 신청 결과를 관리함·클라우드로 이어 준다
                 return self._json(res)
             if path == "/api/update":
                 if not self._token_ok():
@@ -2747,6 +3058,18 @@ class Handler(BaseHTTPRequestHandler):
                 settings = save_auto_settings(body)
                 return self._json({"ok": True, "settings": settings,
                                    "server_time": iso_kst(datetime.now(KST))})
+            if path == "/api/campaigns/my-status":
+                if not self._token_ok():
+                    return self._json({"ok": False, "error": "token required"}, 401)
+                ch = str(body.get("channel") or "all")
+                if ch != "all" and ch not in MY_STATUS_SOURCES:
+                    return self._json({"ok": False, "error": "unknown channel", "channel": ch}, 400)
+                titles = body.get("titles") or []
+                if not isinstance(titles, list):
+                    titles = []
+                res = my_status(ch, titles[:800])
+                log("my-status: checked=%s matched=%s" % (res.get("checked"), res.get("total")))
+                return self._json(res)
             if path == "/api/campaigns/live":
                 # POST 로도 조회 허용 (일부 브라우저 프리플라이트 회피용)
                 if not self._token_ok():
@@ -2787,6 +3110,8 @@ class Handler(BaseHTTPRequestHandler):
                        "repo": (updater.REPO if updater is not None else None),
                        "subdir": (updater.SUBDIR if updater is not None else None)},
             "auto_apply": {k: v for k, v in load_auto_settings().items() if k != "log"},
+            "cloud": dict(CLOUD_INFO, data_rev=data_rev()),
+            "data_rev": data_rev(),
             "profile": {"persistent": True, "dir": "data/pw-profile",
                         "exists": os.path.isdir(PROFILE_DIR)},
         })
@@ -2831,7 +3156,7 @@ ul{padding-left:20px}li{margin:4px 0}</style>
 <p>버전 %s · %s</p>
 <p>웹앱 주소: <code>/app/</code> (폰에서는 아래 LAN 주소로 접속)</p>
 <ul>%s</ul>
-<p>API: <code>/api/health</code> · <code>/api/campaigns/live</code> · <code>/api/draft</code> · <code>/api/state</code></p>
+<p>API: <code>/api/health</code> · <code>/api/campaigns/live</code> · <code>/api/draft</code> · <code>/api/state</code> · <code>/api/cloud</code></p>
 <p>PC 자동화: <code>/api/browser/status</code> · <code>/api/browser/login</code> · <code>/api/browser/logout</code> · <code>/api/browser/prefill</code> (Playwright 선택 설치)</p>
 </html>""" % (APP_VERSION, iso_kst(datetime.now(KST)), chans)
         self._text(html, 200, "text/html; charset=utf-8")

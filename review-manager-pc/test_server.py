@@ -28,10 +28,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 QA_FIXTURES = os.path.abspath(os.path.join(BASE_DIR, "..", "qa", "fixtures"))
@@ -99,6 +101,31 @@ def main():
     SESSIONS = os.path.join(test_data, "sessions")
     env = dict(os.environ)
     env["RH_PW_HEADLESS"] = "1"          # 테스트 환경에는 화면이 없으므로 헤드리스 강제
+    # 📋 내 신청현황: 마이페이지 fixture (실제 사이트 대신 결정적으로 검증)
+    my_html = """<html><body><h1>마이페이지 - 나의 캠페인</h1>
+<div class="card"><p class="t">점토리 재물운세 체험단</p>
+ <span class="badge">선정</span> <span>리뷰 마감 2026.12.20</span>
+ <a href="https://www.ccup.kr/campaign/777">상세</a></div>
+<div class="card"><p class="t">신청만 한 다른 캠페인</p><span>신청완료</span><span>마감 2026-12-30</span></div>
+<div class="card"><p class="t">탈락한 캠페인 입니다</p><span>미선정</span></div>
+</body></html>"""
+
+    class MyPage(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            body = my_html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    my_port = PORT + 8
+    my_site = ThreadingHTTPServer(("127.0.0.1", my_port), MyPage)
+    threading.Thread(target=my_site.serve_forever, daemon=True).start()
+    env["RH_MY_STATUS_BASE"] = "http://127.0.0.1:%d" % my_port
     # 자동 업데이트는 네트워크 없이 결정적으로: 닫힌 포트를 가리켜 실패 경로를 검증
     env["RHP_UPDATE_RAW_BASE"] = "http://127.0.0.1:9"
     env["RHP_UPDATE_ARCHIVE_URL"] = "http://127.0.0.1:9/archive.zip"
@@ -120,6 +147,9 @@ def main():
         check("channels 14개", len(d.get("channels") or []) == 14, "n=%s" % len(d.get("channels") or []))
         check("CORS 헤더", hdr.get("Access-Control-Allow-Origin") == "*")
         check("lan_urls", bool(d.get("lan_urls")), str(d.get("lan_urls")))
+        check("health 버전 1.3.0", d.get("version") == "1.3.0", str(d.get("version")))
+        check("health에 cloud 정보", isinstance(d.get("cloud"), dict) and (d.get("cloud") or {}).get("enabled") is True)
+        check("health에 data_rev", isinstance(d.get("data_rev"), int), str(d.get("data_rev")))
 
         # 2) live
         print("\n[2] /api/campaigns/live (실제 사이트 수집)")
@@ -569,7 +599,70 @@ def main():
         check("보존 규칙(data/sessions/config) 보고",
               {"data", "sessions"} <= set(dap.get("protected") or []), str(dap.get("protected"))[:100])
 
+        # 13) ☁️ 클라우드 정보 + 📋 내 신청현황 (V1.3)
+        print("\n[13] /api/cloud · /api/campaigns/my-status")
+        st, dc, _ = req("/api/cloud")
+        check("cloud 200", st == 200 and dc.get("ok") is True, "status=%s" % st)
+        cloud = dc.get("cloud") or {}
+        check("cloud 프로젝트·경로", cloud.get("project_id") == "field-manager-sync"
+              and cloud.get("state_path") == "users/{uid}/review_hunter/state"
+              and cloud.get("campaigns_path") == "users/{uid}/review_hunter/campaigns",
+              "%s / %s" % (cloud.get("project_id"), cloud.get("state_path")))
+        check("cloud 규칙 변경 없이 동작", "users/{userId}" in (cloud.get("rules") or ""))
+        check("cloud 미업로드 목록 명시", any("sessions" in x for x in (cloud.get("never_uploaded") or [])),
+              str(cloud.get("never_uploaded"))[:80])
+        st, dh, _ = req("/api/health")
+        rev0 = int((dh or {}).get("data_rev") or 0)
+        req("/api/state", "POST", {"doc": {"settings": {"blogName": "rev-check"}}, "client": "test"})
+        st, dh2, _ = req("/api/health")
+        check("data_rev 증가(상태 변경 알림)", int((dh2 or {}).get("data_rev") or 0) > rev0,
+              "%s -> %s" % (rev0, (dh2 or {}).get("data_rev")))
+
+        st, dms0, _ = req("/api/campaigns/my-status", "POST",
+                          {"channel": "revu", "titles": [{"id": "x", "title": "어떤 캠페인"}]})
+        r0 = (dms0.get("results") or [{}])[0]
+        check("세션 없으면 0건 + 사유", st == 200 and dms0.get("total") == 0
+              and r0.get("status") == "no_session" and bool(r0.get("reason")), str(r0)[:90])
+
+        os.makedirs(SESSIONS, exist_ok=True)
+        cookie_val = "MYSENTINEL_9c2"
+        with open(os.path.join(SESSIONS, "ccup.json"), "w", encoding="utf-8") as f:
+            json.dump({"cookies": [{"name": "SESS", "value": cookie_val, "domain": "127.0.0.1",
+                                    "path": "/", "expires": -1, "httpOnly": False,
+                                    "secure": False, "sameSite": "Lax"}], "origins": []}, f)
+        titles = [
+            {"id": "ccup:777", "title": "점토리 재물운세 체험단", "channel": "ccup",
+             "url": "https://www.ccup.kr/campaign/777"},
+            {"id": "ccup:888", "title": "신청만 한 다른 캠페인", "channel": "ccup"},
+            {"id": "ccup:999", "title": "탈락한 캠페인 입니다", "channel": "ccup"},
+            {"id": "ccup:111", "title": "페이지에 없는 캠페인", "channel": "ccup"},
+        ]
+        st, dms, _ = req("/api/campaigns/my-status", "POST", {"channel": "ccup", "titles": titles})
+        matched = {m.get("title"): m for m in (dms.get("matched") or [])}
+        win = matched.get("점토리 재물운세 체험단") or {}
+        check("마이페이지에서 선정·리뷰마감 파싱",
+              win.get("status") == "선정" and win.get("due_at") == "2026-12-20", str(win)[:110])
+        check("신청완료·탈락도 구분",
+              (matched.get("신청만 한 다른 캠페인") or {}).get("status") == "신청완료"
+              and (matched.get("탈락한 캠페인 입니다") or {}).get("status") == "탈락",
+              str({k: (v or {}).get("status") for k, v in matched.items()})[:110])
+        check("페이지에 없는 캠페인은 만들지 않음", "페이지에 없는 캠페인" not in matched)
+        check("my-status 응답에 쿠키값 없음", cookie_val not in json.dumps(dms, ensure_ascii=False))
+        st, dmsbad, _ = req("/api/campaigns/my-status", "POST", {"channel": "nope", "titles": []})
+        check("알 수 없는 채널 400", st == 400 and dmsbad.get("ok") is False, "status=%s" % st)
+        st, dmsall, _ = req("/api/campaigns/my-status", "POST", {"channel": "all", "titles": []})
+        check("전체 조회 200·채널별 사유", st == 200 and len(dmsall.get("results") or []) == 9,
+              "channels=%d" % len(dmsall.get("results") or []))
+        try:
+            os.remove(os.path.join(SESSIONS, "ccup.json"))
+        except Exception:
+            pass
+
     finally:
+        try:
+            my_site.shutdown()
+        except Exception:
+            pass
         proc.terminate()
         try:
             proc.wait(timeout=5)

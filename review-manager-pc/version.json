@@ -1,7 +1,7 @@
 {
   "app": "리뷰헌터 PRO PC서버",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "released": "2026-12-09",
   "schema": 2,
-  "notes": "PC 서버 자동 업데이트(🔄): GitHub(sungtae2216/egen-teto-test)의 최신 버전을 앱 버튼·start.bat·update.bat으로 내려받아 교체합니다. data/·sessions/·config.json·state.json은 절대 건드리지 않습니다. 로그인이 유지되는 영구 브라우저 프로필(data/pw-profile)과 [공식페이지] 연동(POST /api/browser/open), 조건을 통과한 무료 캠페인만 제출하는 ⚡ 자동 신청 조건(POST /api/browser/prefill auto_submit)을 추가했습니다."
+  "notes": "☁️ 클라우드 동기화(V1.3): PC에서 수집한 캠페인 목록과 관리함·채널 체크·설정을 Firebase(Firestore)에 올려, 아이폰에서 같은 계정으로 로그인하면 PC서버·와이파이·아이피 없이도 깃허브 웹앱만 열면 자동으로 맞춰집니다. 로그인 세션(쿠키)·프로필·토큰은 절대 올리지 않습니다. 서버는 /api/cloud 정보와 data_rev(변경 알림)를 제공하고, 기존 /api/state 직접 동기화도 그대로 호환됩니다. PC 서버는 이 버전으로 자동 업데이트됩니다."
 }
