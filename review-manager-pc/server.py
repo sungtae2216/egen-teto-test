@@ -1336,6 +1336,10 @@ class _BrowserManager(object):
                 deadline = time.time() + 20
                 while time.time() < deadline and self.pw is None and self.boot_error is None:
                     time.sleep(0.05)
+            if self.boot_error:
+                raise RuntimeError(self.boot_error)
+            if not self.alive() and self.pw is None:
+                raise RuntimeError("브라우저 스레드를 시작하지 못했습니다")
         cmd = {"fn": fn, "args": args, "done": threading.Event(), "result": None, "error": None}
         self.q.put(cmd)
         if not cmd["done"].wait(timeout):
@@ -1351,7 +1355,8 @@ class _BrowserManager(object):
             self.boot_error = "playwright import 실패: %s" % e
             return
         try:
-            self.pw = sync_playwright().start()
+            if self.pw is None:
+                self.pw = sync_playwright().start()
         except Exception as e:
             self.boot_error = "playwright 시작 실패: %s" % e
             return
