@@ -101,6 +101,7 @@ def main():
     SESSIONS = os.path.join(test_data, "sessions")
     env = dict(os.environ)
     env["RH_PW_HEADLESS"] = "1"          # 테스트 환경에는 화면이 없으므로 헤드리스 강제
+    os.environ["RH_PW_HEADLESS"] = "1"   # 같은 프로세스에서 띄우는 브라우저도 헤드리스로
     # 📋 내 신청현황: 마이페이지 fixture (실제 사이트 대신 결정적으로 검증)
     my_html = """<html><body><h1>마이페이지 - 나의 캠페인</h1>
 <div class="card"><p class="t">점토리 재물운세 체험단</p>
@@ -147,7 +148,7 @@ def main():
         check("channels 14개", len(d.get("channels") or []) == 14, "n=%s" % len(d.get("channels") or []))
         check("CORS 헤더", hdr.get("Access-Control-Allow-Origin") == "*")
         check("lan_urls", bool(d.get("lan_urls")), str(d.get("lan_urls")))
-        check("health 버전 1.3.0", d.get("version") == "1.3.0", str(d.get("version")))
+        check("health 버전 1.3.1", d.get("version") == "1.3.1", str(d.get("version")))
         check("health에 cloud 정보", isinstance(d.get("cloud"), dict) and (d.get("cloud") or {}).get("enabled") is True)
         check("health에 data_rev", isinstance(d.get("data_rev"), int), str(d.get("data_rev")))
 
@@ -318,6 +319,153 @@ def main():
         check("자동 신청 기본 OFF", (d9.get("auto_apply") or {}).get("enabled") is False,
               str(d9.get("auto_apply")))
         check("업데이트 엔진 탑재", (d9.get("update") or {}).get("engine") is True, str(d9.get("update")))
+        check("창 복구 상태 노출(1.3.1)",
+              all(k in prof for k in ("ctx_alive", "closed_events", "recoveries")), str(sorted(prof.keys()))[:120])
+
+        # 7-1) 닫힌 브라우저 창 자동복구 — Windows 는 창을 닫아도 ctx.pages 가 그대로 통과합니다
+        print("\n[7-1] 닫힌 BrowserContext 자동복구 (1.3.1)")
+
+        class _FakePage(object):
+            def __init__(self, ctx):
+                self.ctx = ctx
+                self.is_closed_flag = False
+                self.default_timeout = None
+
+            def set_default_timeout(self, t):
+                self.default_timeout = t
+
+            def close(self):
+                self.is_closed_flag = True
+
+            def is_closed(self):
+                return self.is_closed_flag
+
+            def on(self, *a, **k):
+                pass
+
+        class _FakeBrowser(object):
+            def __init__(self, connected=True):
+                self.connected = connected
+
+            def is_connected(self):
+                return self.connected
+
+        class _FakeCtx(object):
+            """닫힌 창을 흉내냅니다. closed=True 면 new_page 만 예외 (Windows 실기기 동작)."""
+
+            def __init__(self, closed=False):
+                self.pages = []
+                self.closed = closed
+                self.close_calls = 0
+                self.handlers = {}
+                self.opened = []
+
+            @property
+            def browser(self):
+                return _FakeBrowser(not self.closed)
+
+            def new_page(self):
+                if self.closed:
+                    raise RuntimeError("BrowserContext.new_page: Target page, context or browser has been closed")
+                pg = _FakePage(self)
+                self.pages.append(pg)
+                self.opened.append(pg)
+                return pg
+
+            def close(self):
+                self.close_calls += 1
+                self.closed = True
+
+            def on(self, evt, fn):
+                self.handlers.setdefault(evt, []).append(fn)
+
+            def fire_close(self):
+                self.closed = True
+                for fn in self.handlers.get("close", []):
+                    fn()
+
+        class _FakeBM(object):
+            def __init__(self, ctx=None):
+                self.ctx = ctx
+                self.ctx_ok = False
+                self.pw = object()
+                self.mode = "headed"
+                self.pages = {}
+                self.manual = []
+                self.started_at = None
+                self.closed_events = 0
+                self.recoveries = 0
+                self.last_closed_at = None
+                self.last_close_reason = None
+                self.last_recovery_at = None
+                self.last_recovery_reason = None
+
+        launched = []
+        orig_launch = srv._launch_browser
+
+        def fake_launch(p, force_headless=False):
+            ctx = _FakeCtx()
+            launched.append(ctx)
+            return ctx, ("headless" if force_headless else "headed")
+
+        srv._launch_browser = fake_launch
+        try:
+            # (1) 닫힌 컨텍스트에서 new_page 실패 → 새 창을 열어 1회 재시도
+            dead = _FakeCtx(closed=True)
+            bmf = _FakeBM(dead)
+            page = srv._bm_new_page(bmf, dead)
+            check("닫힌 창이면 bm.ctx 를 새 컨텍스트로 교체",
+                  bmf.ctx is not dead and bmf.ctx in launched, "recoveries=%s" % bmf.recoveries)
+            check("복구 후 새 페이지 반환", isinstance(page, _FakePage) and page.ctx is bmf.ctx)
+            check("복구 횟수·사유 기록", bmf.recoveries == 1 and bool(bmf.last_recovery_reason),
+                  str(bmf.last_recovery_reason)[:70])
+            check("닫힌 컨텍스트는 close 로 정리", dead.close_calls >= 1, "close_calls=%s" % dead.close_calls)
+            check("새 창에서 페이지가 열림", len(bmf.ctx.opened) == 1)
+            check("set_default_timeout 적용", page.default_timeout == 15000, str(page.default_timeout))
+
+            # (2) pages 는 통과하지만 browser 연결이 끊긴 경우 → 조기 감지 (Windows 실기기)
+            stale = _FakeCtx()
+            stale.closed = True          # new_page 실패 + is_connected False
+            bmf2 = _FakeBM(stale)
+            bmf2.ctx_ok = True
+            check("ctx.browser.is_connected 로 닫힌 창 조기 감지",
+                  srv._bm_ctx_alive(bmf2) is False)
+            ctx_now = srv._bm_context(bmf2)
+            check("_bm_context 가 새 창을 열어 돌려줌",
+                  ctx_now is bmf2.ctx and ctx_now is not stale and bmf2.ctx_ok is True)
+            check("조기 감지 사유 기록", bmf2.last_close_reason == "closed-detected",
+                  str(bmf2.last_close_reason))
+
+            # (3) 창이 닫히면 close 리스너가 ctx·pages·manual 정리 → 다음 명령에서 새 창
+            bmf3 = _FakeBM(None)
+            live = srv._bm_context(bmf3)
+            bmf3.pages["revu"] = live.new_page()
+            bmf3.manual = [live.new_page()]
+            check("정상 컨텍스트는 살아있음 판정", srv._bm_ctx_alive(bmf3) is True)
+            live.fire_close()            # 사용자가 창을 닫음
+            check("close 리스너 → bm.ctx 정리", bmf3.ctx is None)
+            check("close 리스너 → pages/manual 정리", bmf3.pages == {} and bmf3.manual == [],
+                  "pages=%s manual=%s" % (len(bmf3.pages), len(bmf3.manual)))
+            check("close 이벤트 기록", bmf3.closed_events == 1 and bool(bmf3.last_closed_at),
+                  "events=%s" % bmf3.closed_events)
+            check("닫힌 뒤 ctx_alive=false", bmf3.ctx_ok is False and srv._bm_ctx_alive(bmf3) is False)
+            again = srv._bm_new_page(bmf3)      # ctx 없음 → 새 창을 열어 페이지
+            check("닫힌 뒤 다음 명령이 새 창을 엶",
+                  again is not None and bmf3.ctx is not None and bmf3.ctx is not live,
+                  "ctx=%s" % type(bmf3.ctx).__name__)
+
+            # (4) 늦게 도착한 예전 컨텍스트의 close 이벤트는 새 창을 지우지 않음
+            bmf4 = _FakeBM(None)
+            first = srv._bm_context(bmf4)
+            second = srv._bm_new_page(bmf4)
+            newctx = _FakeCtx()
+            bmf4.ctx, bmf4.ctx_ok = newctx, True
+            bmf4.pages = {"revu": second}
+            first.fire_close()                 # 이미 버린 창의 close 이벤트
+            check("늦은 close 이벤트가 새 창을 지우지 않음",
+                  bmf4.ctx is newctx and "revu" in bmf4.pages, str(list(bmf4.pages)))
+        finally:
+            srv._launch_browser = orig_launch
 
         try:
             from browser_site import FixtureSite, COOKIE_VALUE, STATS
@@ -462,6 +610,72 @@ def main():
                     req("/api/auto-apply/settings", "POST", {"enabled": False}, timeout=10)
                 except Exception:
                     pass
+
+            # 8-3) 1.3.1: 실제 크로미움 창을 닫아도 다음 명령이 새 창으로 자동 복구
+            print("\n[8-3] 실제 창 닫힘 → 자동복구 (실기기 시나리오)")
+            site4 = FixtureSite(8794).start()
+            try:
+                home_url = site4.base + "/home"
+                def close_like_user(bm):
+                    """사람이 PC 화면의 창을 닫은 상황 + (Windows 처럼) 닫힌 ctx 참조가 남은 상태."""
+                    ctx = bm.ctx
+                    if ctx is None:
+                        return {"closed": False}
+                    ctx.close()                 # 창 닫힘 → close 리스너가 bm.ctx 를 비움
+                    bm.ctx = ctx                # 실기기처럼 닫힌 ctx 가 그대로 남음
+                    bm.ctx_ok = True
+                    return {"closed": True}
+
+                def real_new_page_recover(bm):
+                    """닫힌 ctx 로 new_page 를 시도해 실제 복구 경로를 타움."""
+                    ctx = bm.ctx
+                    before = bm.recoveries
+                    page = srv._bm_new_page(bm, ctx)
+                    return {"page": page is not None, "new_ctx": bm.ctx is not ctx,
+                            "recovered": bm.recoveries > before, "url": page.url}
+
+                res = srv._bm.call(srv._bm_open, home_url, None, timeout=90)
+                check("복구 전 공식페이지 열기", bool(res.get("ok")), str(res)[:90])
+                out = srv._bm.call(close_like_user, timeout=30)
+                check("창 닫힘 시뮬레이션", out.get("closed") is True, str(out))
+                st_now = srv._bm.status()
+                check("닫힌 창을 close 리스너가 감지", st_now.get("closed_events", 0) >= 1
+                      and st_now.get("last_close_reason") == "close-event", str(st_now)[:120])
+                rec = srv._bm.call(real_new_page_recover, timeout=90)
+                check("닫힌 창에서 new_page 실패 → 새 창으로 복구",
+                      rec.get("page") is True and rec.get("new_ctx") is True and rec.get("recovered") is True,
+                      str(rec)[:120])
+                st2 = srv._bm.status()
+                check("복구 후 ctx_alive=true · recoveries 기록",
+                      st2.get("ctx_alive") is True and st2.get("recoveries", 0) >= 1, str(st2)[:120])
+                # 창을 또 닫고, 이번에는 공식페이지 열기로 복구되는지
+                srv._bm.call(close_like_user, timeout=30)
+                res2 = srv._bm.call(srv._bm_open, home_url, None, timeout=90)
+                check("창을 닫아도 다음 공식페이지가 새 창으로 열림",
+                      bool(res2.get("ok")) and res2.get("reused") is False, str(res2)[:110])
+                # 자동 채우기도 같은 복구 경로 (닫힌 상태에서 새 창)
+                srv._bm.call(close_like_user, timeout=30)
+                win = srv._PrefillWindow("revu", site4.base + "/campaign/123")
+                pres = srv._bm.call(srv._bm_prefill, win, "revu", site4.base + "/campaign/123",
+                                    "복구 테스트 신청글", "https://m.blog.naver.com/reviewing_bear", None, None,
+                                    timeout=120)
+                check("창을 닫아도 자동 채우기가 새 창으로 복구",
+                      bool((pres or {}).get("ok")) and (pres or {}).get("mode") == "filled",
+                      "mode=%s" % (pres or {}).get("mode"))
+            finally:
+                # 다음 섹션(수집·미설치)이 같은 프로필을 쓰므로 워커와 창을 닫아 둡니다
+                try:
+                    srv._bm.q.put(None)
+                    for _ in range(100):
+                        if not srv._bm.alive():
+                            break
+                        time.sleep(0.1)
+                except Exception:
+                    pass
+                srv._bm.pw = None
+                srv._bm.ctx = None
+                srv._bm.ctx_ok = False
+                site4.stop()
 
             # 9) 세션 쿠키로 로그인 필요 채널 목록 수집 (실사이트 대신 fixture 로 경로 검증)
             print("\n[9] 세션 기반 수집 (fixture)")

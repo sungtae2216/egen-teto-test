@@ -46,7 +46,7 @@ from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "리뷰헌터 PRO PC서버"
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.3.1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(os.environ.get("RH_DATA_DIR") or os.path.join(BASE_DIR, "data"))
 SESSIONS_DIR = os.path.join(DATA_DIR, "sessions")
@@ -1344,6 +1344,14 @@ class _BrowserManager(object):
         self.started_at = None
         self.last_command_at = None
         self.commands = 0
+        # 1.3.1: 창을 닫았을 때 자동 복구 상태 (워커 스레드에서만 갱신)
+        self.ctx_ok = False           # ctx 가 살아 있다고 워커가 확인한 값 (다른 스레드는 이 값만 읽음)
+        self.closed_events = 0        # 창이 닫힌 횟수
+        self.recoveries = 0           # 닫힌 컨텍스트를 자동으로 다시 연 횟수
+        self.last_closed_at = None
+        self.last_close_reason = None
+        self.last_recovery_at = None
+        self.last_recovery_reason = None
 
     # -- 상태 --
     def alive(self):
@@ -1351,7 +1359,7 @@ class _BrowserManager(object):
 
     def status(self):
         return {
-            "running": bool(self.ctx is not None),
+            "running": bool(self.ctx is not None and self.ctx_ok),
             "mode": self.mode,
             "pages": sorted(self.pages.keys()),
             "manual_pages": len(self.manual),
@@ -1361,6 +1369,14 @@ class _BrowserManager(object):
             "profile": PROFILE_DIR,
             "profile_exists": os.path.isdir(PROFILE_DIR),
             "boot_error": self.boot_error,
+            # 1.3.1: 창을 닫아도 다음 명령에서 자동으로 다시 엽니다
+            "ctx_alive": bool(self.ctx_ok and self.ctx is not None),
+            "closed_events": self.closed_events,
+            "recoveries": self.recoveries,
+            "last_closed_at": self.last_closed_at,
+            "last_close_reason": self.last_close_reason,
+            "last_recovery_at": self.last_recovery_at,
+            "last_recovery_reason": self.last_recovery_reason,
         }
 
     # -- 실행 --
@@ -1422,6 +1438,7 @@ class _BrowserManager(object):
         except Exception:
             pass
         self.ctx = None
+        self.ctx_ok = False
         self.pw = None
         self.pages.clear()
         self.manual = []
@@ -1430,26 +1447,119 @@ class _BrowserManager(object):
 _bm = _BrowserManager()
 
 
-def _bm_context(bm):
-    """(워커 스레드) 영구 프로필 컨텍스트를 준비해 돌려줍니다."""
-    if bm.ctx is not None:
+def _bm_ctx_alive(bm, ctx=None):
+    """(워커 스레드) 컨텍스트가 아직 살아 있는지 확인합니다.
+
+    Windows 실기기에서는 사용자가 크로미움 창을 닫아도 ctx.pages 접근이 예외 없이
+    통과해 버립니다. 그래서 pages 뿐 아니라 ctx.browser 연결 상태까지 함께 봅니다.
+    """
+    c = bm.ctx if ctx is None else ctx
+    if c is None:
+        return False
+    try:
+        _ = c.pages                      # 닫힌 컨텍스트는 여기서 예외가 나는 경우가 많음
+    except Exception:
+        return False
+    try:
+        browser = c.browser              # 영구 프로필도 browser 객체를 갖습니다
+    except Exception:
+        browser = None
+    if browser is not None:
         try:
-            _ = bm.ctx.pages      # 컨텍스트가 살아있는지 확인
-            return bm.ctx
+            if not browser.is_connected():
+                return False
         except Exception:
+            return False
+    return True
+
+
+def _bm_forget_context(bm, ctx, reason=""):
+    """(워커 스레드) 닫힌 컨텍스트와 그 안의 죽은 페이지 참조를 버립니다."""
+    if ctx is not None:
+        try:
+            ctx.close()                  # 이미 닫힌 창이면 그냥 무시됩니다
+        except Exception:
+            pass
+    if bm.ctx is ctx:
+        bm.ctx = None
+        bm.ctx_ok = False
+        bm.pages.clear()                 # 닫힌 창의 페이지는 모두 쓸 수 없습니다
+        bm.manual = []
+    if reason:
+        bm.last_closed_at = iso_kst(datetime.now(KST))
+        bm.last_close_reason = reason
+        log("browser context released (%s) -> 다음 명령에서 새 창을 엽니다" % reason)
+
+
+def _bm_bind_close(bm, ctx):
+    """(워커 스레드) 창이 닫히면 컨텍스트 참조·페이지 목록을 즉시 정리합니다."""
+    def _on_close(*_a):
+        bm.closed_events += 1
+        bm.last_closed_at = iso_kst(datetime.now(KST))
+        if bm.ctx is ctx:
             bm.ctx = None
+            bm.ctx_ok = False
+            bm.pages.clear()
+            bm.manual = []
+            bm.last_close_reason = "close-event"
+            log("browser window closed -> 컨텍스트를 비웠습니다 (다음 명령에서 자동 재시작)")
+    try:
+        ctx.on("close", _on_close)
+    except Exception as e:
+        log("close listener warn: %s" % str(e)[:120])
+
+
+def _bm_context(bm):
+    """(워커 스레드) 영구 프로필 컨텍스트를 준비해 돌려줍니다.
+
+    1.3.1: 사용자가 창을 닫아도 다음 명령에서 자동으로 새 창을 엽니다.
+    """
+    if bm.ctx is not None:
+        if _bm_ctx_alive(bm):
+            return bm.ctx
+        _bm_forget_context(bm, bm.ctx, "closed-detected")
     try:
         bm.ctx, bm.mode = _launch_browser(bm.pw)
     except Exception as e:
+        bm.ctx = None
+        bm.ctx_ok = False
         bm.mode = "error"
         raise RuntimeError("브라우저 창을 열지 못했습니다: %s" % str(e)[:160])
+    bm.ctx_ok = True
+    _bm_bind_close(bm, bm.ctx)
     bm.started_at = iso_kst(datetime.now(KST))
     log("persistent browser ready (%s, profile=%s)" % (bm.mode, PROFILE_DIR))
     return bm.ctx
 
 
-def _bm_new_page(bm, ctx):
-    page = ctx.new_page()
+def _bm_new_page(bm, ctx=None):
+    """(워커 스레드) 새 탭을 엽니다.
+
+    닫힌 창에서 ctx.new_page() 는 'Target page, context or browser has been closed'
+    로 실패합니다. 그때는 닫힌 컨텍스트를 버리고 새 창을 연 뒤 한 번 더 시도합니다.
+    """
+    ctx = bm.ctx if ctx is None else ctx
+    page = None
+    err = None
+    for attempt in (1, 2):
+        if ctx is None:
+            ctx = _bm_context(bm)         # 창이 없으면 새로 엽니다
+        try:
+            page = ctx.new_page()
+            break
+        except Exception as e:
+            err = e
+            if attempt == 2 or ctx is not bm.ctx:
+                break
+            # 닫힌 컨텍스트 (Windows 는 pages 접근이 통과해 여기까지 옴)
+            bm.recoveries += 1
+            bm.last_recovery_at = iso_kst(datetime.now(KST))
+            bm.last_recovery_reason = str(e)[:200]
+            log("new_page failed (%s) -> 닫힌 창을 버리고 새 창으로 복구합니다" % type(e).__name__)
+            _bm_forget_context(bm, ctx, "new-page-failed")
+            ctx = _bm_context(bm)         # 새 브라우저 컨텍스트를 다시 엽니다
+    if page is None:
+        raise RuntimeError("브라우저 창이 닫혀 있어 새 창을 열지 못했습니다: %s" % str(err)[:160])
     try:
         page.set_default_timeout(15000)
     except Exception:
@@ -1457,24 +1567,74 @@ def _bm_new_page(bm, ctx):
     return page
 
 
+def _fresh_session_cookies(state, host, baseline):
+    """처음 본(새로 생긴) 세션성 쿠키가 있는지 (게스트 쿠키 오탐 방지)."""
+    cookies = [c for c in (state or {}).get("cookies") or [] if isinstance(c, dict)]
+    names = {(c.get("name") or "", (c.get("domain") or "").lstrip(".")) for c in cookies}
+    fresh = names - (baseline or set())
+    for name, dom in fresh:
+        if name in COOKIE_IGNORE or not name:
+            continue
+        if _domain_match(dom, host):
+            return True
+    return False
+
+
+def _save_sessions_from_state(state, only=None):
+    """storageState 를 채널별 세션 파일과 맞춰 둡니다 (예전 방식 호환·다른 도구 호환)."""
+    cookies = [c for c in (state or {}).get("cookies") or [] if isinstance(c, dict)]
+    saved = 0
+    for cid, meta in SESSION_CHANNELS.items():
+        if only and cid != only:
+            continue
+        urls = [meta.get("login_url")] + list(meta.get("list_urls") or [])
+        hosts = {_host_of(u) for u in urls if u}
+        mine = [c for c in cookies if any(_domain_match(c.get("domain"), h) for h in hosts)]
+        if mine:
+            save_session(cid, {"cookies": mine, "origins": (state or {}).get("origins") or []})
+            saved += 1
+    return saved
+
+
 def _bm_save_profile_sessions(bm):
     """프로필 쿠키를 채널별 세션 파일과 맞춰 둡니다 (예전 방식 호환·다른 도구 호환)."""
-    if bm.ctx is None:
+    if bm.ctx is None or not _bm_ctx_alive(bm):
         return 0
     try:
         state = bm.ctx.storage_state()
     except Exception:
         return 0
-    cookies = [c for c in (state or {}).get("cookies") or [] if isinstance(c, dict)]
-    saved = 0
-    for cid, meta in SESSION_CHANNELS.items():
-        urls = [meta.get("login_url")] + list(meta.get("list_urls") or [])
-        hosts = {_host_of(u) for u in urls if u}
-        mine = [c for c in cookies if any(_domain_match(c.get("domain"), h) for h in hosts)]
-        if mine:
-            save_session(cid, {"cookies": mine, "origins": state.get("origins") or []})
-            saved += 1
-    return saved
+    return _save_sessions_from_state(state)
+
+
+def _bm_read_profile_state(bm, tries=2):
+    """(워커 스레드) 닫힌 창의 프로필에서 쿠키를 다시 읽습니다.
+
+    사람이 로그인한 뒤 창을 닫아도 세션을 잃지 않도록, 화면에 띄우지 않는
+    헤드리스 창으로 같은 프로필을 잠깐 열어 storageState 를 읽고 바로 닫습니다.
+    (프로필 잠금 등으로 실패하면 None — 기존처럼 0건으로 정직하게 보고합니다)
+    """
+    for i in range(max(1, int(tries))):
+        ctx = None
+        try:
+            ctx, _mode = _launch_browser(bm.pw, force_headless=True)
+            try:
+                return ctx.storage_state()
+            finally:
+                try:
+                    ctx.close()
+                except Exception:
+                    pass
+        except Exception as e:
+            log("profile state read %d/%d failed: %s" % (i + 1, tries, str(e)[:120]))
+            try:
+                if ctx is not None:
+                    ctx.close()
+            except Exception:
+                pass
+            time.sleep(1.0)
+    return None
+
 
 
 def _bm_clear_channel_cookies(bm, channel):
@@ -1482,7 +1642,7 @@ def _bm_clear_channel_cookies(bm, channel):
     meta = SESSION_CHANNELS.get(channel) or {}
     urls = [meta.get("login_url")] + list(meta.get("list_urls") or [])
     hosts = {_host_of(u) for u in urls if u}
-    if bm.ctx is None or not hosts:
+    if not _bm_ctx_alive(bm) or not hosts:
         return 0
     try:
         cookies = bm.ctx.cookies()
@@ -1527,17 +1687,7 @@ def _login_detected(state, url, host, baseline):
         return False
     if not _same_site(host, _host_of(url)):
         return False
-    cookies = [c for c in (state or {}).get("cookies") or [] if isinstance(c, dict)]
-    names = {(c.get("name") or "", (c.get("domain") or "").lstrip(".")) for c in cookies}
-    fresh = names - (baseline or set())
-    if not fresh:
-        return False
-    for name, dom in fresh:
-        if name in COOKIE_IGNORE or not name:
-            continue
-        if _domain_match(dom, host):
-            return True
-    return False
+    return _fresh_session_cookies(state, host, baseline)
 
 
 def _safe_url(u):
@@ -1553,9 +1703,17 @@ def _bm_login(bm, job, channel, login_url, timeout_s):
     """(워커 스레드) 로그인 창을 열고 완료를 감지해 세션을 저장합니다."""
     ctx = _bm_context(bm)
     page = _bm_new_page(bm, ctx)
+    ctx = bm.ctx or ctx                 # 복구로 컨텍스트가 바뀌었을 수 있음
     host = _host_of(login_url)
     baseline = None
+    try:
+        st0 = ctx.storage_state()
+        baseline = {(c.get("name") or "", (c.get("domain") or "").lstrip("."))
+                    for c in (st0 or {}).get("cookies") or [] if isinstance(c, dict)}
+    except Exception:
+        baseline = None
     state = None
+    window_closed = False
     _job_update(job, mode=bm.mode, state="running",
                 message=("PC 화면에 열린 브라우저에서 로그인하세요. 완료되면 자동으로 저장됩니다."
                          if bm.mode == "headed" else
@@ -1566,6 +1724,9 @@ def _bm_login(bm, job, channel, login_url, timeout_s):
         log("login navigate warn: %s" % str(e)[:100])
     deadline = time.time() + timeout_s
     while time.time() < deadline:
+        if not _bm_ctx_alive(bm, ctx):    # 사람이 창을 닫음 → 기다리지 않고 정리 단계로
+            window_closed = True
+            break
         try:
             state = ctx.storage_state()
         except Exception:
@@ -1585,20 +1746,27 @@ def _bm_login(bm, job, channel, login_url, timeout_s):
             page.wait_for_timeout(1000)
         except Exception:
             time.sleep(1)
-    try:
-        state = ctx.storage_state()
-    except Exception:
-        pass
+    if window_closed:
+        _job_update(job, message="브라우저 창이 닫혔습니다. 프로필에 남은 로그인을 확인하는 중…")
+        state = _bm_read_profile_state(bm)     # 닫힌 창 대신 프로필에서 쿠키 다시 읽기
+    else:
+        try:
+            state = ctx.storage_state()
+        except Exception:
+            state = None
     cookies = len((state or {}).get("cookies") or [])
+    if cookies and not job.get("detected") and _fresh_session_cookies(state, host, baseline):
+        _job_update(job, detected=True)
     # 프로필에 로그인이 남으므로 로그인 탭은 닫아 둡니다 (공식페이지로 다시 열면 로그인 유지).
-    try:
-        page.close()
-    except Exception:
-        pass
+    if not window_closed:
+        try:
+            page.close()
+        except Exception:
+            pass
     if cookies:
         save_session(channel, state)
-        _bm_save_profile_sessions(bm)
-    return {"cookies": cookies, "mode": bm.mode}
+        _save_sessions_from_state(state)
+    return {"cookies": cookies, "mode": bm.mode, "window_closed": window_closed}
 
 
 def _login_worker(job, channel, login_url, timeout_s):
@@ -1617,8 +1785,13 @@ def _login_worker(job, channel, login_url, timeout_s):
             msg = "창을 닫아 현재 세션을 저장했습니다 (쿠키 %d개)." % cookies
         _job_update(job, state="saved", cookies=cookies, mode=mode, message=msg)
     else:
+        msg = "로그인 정보를 찾지 못했습니다 (쿠키 0개). 창을 닫기 전에 로그인을 완료했는지 확인하세요."
+        if res.get("window_closed"):
+            msg = ("브라우저 창이 닫혀 로그인 정보를 저장하지 못했습니다. "
+                   "다시 [🔑 PC 로그인 연결]을 누르면 새 창이 열립니다. "
+                   "로그인을 마친 뒤에는 창을 닫지 말고 완료 감지를 기다려 주세요.")
         _job_update(job, state="closed", cookies=0, mode=mode,
-                    message="로그인 정보를 찾지 못했습니다 (쿠키 0개). 창을 닫기 전에 로그인을 완료했는지 확인하세요.")
+                    message=msg, window_closed=bool(res.get("window_closed")))
 
 
 def start_login_job(channel, login_url=None, timeout_s=300):
@@ -1965,14 +2138,20 @@ def close_prefill_windows(channel=None):
 def _bm_open(bm, url, channel=None):
     """(워커 스레드) 로그인이 유지된 영구 프로필 창으로 URL을 엽니다."""
     ctx = _bm_context(bm)
+    alive = []
     for p in list(bm.manual):
         try:
-            if not p.is_closed() and p.url == url:
+            if p.is_closed():
+                continue                     # 닫힌 창의 페이지는 버립니다
+            alive.append(p)
+            if p.url == url:
                 p.bring_to_front()
+                bm.manual = alive
                 return {"ok": True, "url": url, "mode": bm.mode, "reused": True,
                         "tabs": len(bm.manual), "channel": channel}
         except Exception:
-            continue
+            continue                         # 닫힌 컨텍스트의 페이지 참조는 무시
+    bm.manual = alive
     page = _bm_new_page(bm, ctx)
     if channel:
         bm.pages[channel] = page
