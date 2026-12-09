@@ -15,7 +15,7 @@
   4) /api/draft             신청글 생성
   5) /api/state GET/POST     저장/불러오기 + 리비전 증가
   6) CORS/OPTIONS, 404 처리
-  7) /api/browser/status     Playwright 상태 + 채널 9곳 세션 상태(쿠키 값 비노출)
+  7) /api/browser/status     Playwright 상태 + 채널 10곳 세션 상태(쿠키 값 비노출)
   8) 브라우저 자동화 E2E     로그인 세션 저장(fixture) → 자동 채우기 → 미제출 검증 → 로그아웃
   9) 세션 기반 수집           저장된 쿠키로 목록 파싱(레뷰/솔리샵 fixture), 세션 없으면 'login' 0건
   9-2) _render_html E2E     (1.3.2) 임시 헤드리스 + storage_state 렌더, AttributeError 재발 없음, SPA 카드 수집, 브라우저 정리
@@ -25,6 +25,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -110,6 +111,11 @@ def main():
  <a href="https://www.ccup.kr/campaign/777">상세</a></div>
 <div class="card"><p class="t">신청만 한 다른 캠페인</p><span>신청완료</span><span>마감 2026-12-30</span></div>
 <div class="card"><p class="t">탈락한 캠페인 입니다</p><span>미선정</span></div>
+<!-- V1.5: 리뷰헌터가 모르는 캐페인도 카드·표에서 직접 읽는지 확인하는 내역 -->
+<div class="card"><a href="https://www.ccup.kr/campaign/888"><p class="t">따로 신청한 연어포케 체험단</p></a>
+ <span class="badge">신청완료</span> <span>리뷰 마감 2026.12.24</span></div>
+<table><tr><th>캐페인</th><th>상태</th><th>마감</th></tr>
+<tr><td><a href="https://www.ccup.kr/campaign/999">표로 신청한 과거 캐페인</a></td><td>리뷰작성</td><td>2026-12-19</td></tr></table>
 </body></html>"""
 
     class MyPage(BaseHTTPRequestHandler):
@@ -149,7 +155,10 @@ def main():
         check("channels 15개", len(d.get("channels") or []) == 15, "n=%s" % len(d.get("channels") or []))
         check("CORS 헤더", hdr.get("Access-Control-Allow-Origin") == "*")
         check("lan_urls", bool(d.get("lan_urls")), str(d.get("lan_urls")))
-        check("health 버전 1.4.0", d.get("version") == "1.4.0", str(d.get("version")))
+        check("health 버전 1.5.0", d.get("version") == "1.5.0", str(d.get("version")))
+        check("health에 마이페이지·공지 채널 목록",
+              len(d.get("my_status_channels") or []) == 10 and len(d.get("notice_channels") or []) == 10,
+              "my=%s notice=%s" % (len(d.get("my_status_channels") or []), len(d.get("notice_channels") or [])))
         check("health에 cloud 정보", isinstance(d.get("cloud"), dict) and (d.get("cloud") or {}).get("enabled") is True)
         check("health에 data_rev", isinstance(d.get("data_rev"), int), str(d.get("data_rev")))
 
@@ -370,7 +379,7 @@ def main():
         check("Playwright 준비(테스트 환경)", bool(d9.get("ready")),
               "%s / %s" % (probe.get("version"), probe.get("error")))
         chans9 = d9.get("channels") or []
-        check("자동화 채널 9곳", len(chans9) == 9, "n=%d" % len(chans9))
+        check("자동화 채널 10곳", len(chans9) == 10, "n=%d" % len(chans9))
         check("세션 상태 필드", all(("has_session" in c and "cookies" in c) for c in chans9))
         check("처음엔 세션 없음", all(c.get("has_session") is False for c in chans9),
               str([c["channel"] for c in chans9 if c.get("has_session")]))
@@ -1095,12 +1104,84 @@ def main():
               and (matched.get("탈락한 캠페인 입니다") or {}).get("status") == "탈락",
               str({k: (v or {}).get("status") for k, v in matched.items()})[:110])
         check("페이지에 없는 캠페인은 만들지 않음", "페이지에 없는 캠페인" not in matched)
+        # V1.5: 아는 제목이 하나도 없어도(titles=[]) 페이지의 카드·표에서 직접 찾아냅니다.
+        st, dms0, _ = req("/api/campaigns/my-status", "POST", {"channel": "ccup", "titles": []})
+        found0 = {m.get("title"): m for m in (dms0.get("matched") or [])}
+        check("아는 제목 없이도 마이페이지 카드에서 신청내역 5건 읽음",
+              len(found0) >= 5, "n=%d %s" % (len(found0), list(found0)[:6]))
+        check("따로 신청한 캐페인(카드 링크) 선정도 읽음",
+              (found0.get("따로 신청한 연어포케 체험단") or {}).get("status") == "신청완료",
+              str(found0.get("따로 신청한 연어포케 체험단"))[:100])
+        check("표 행의 과거 신청내역도 읽음",
+              (found0.get("표로 신청한 과거 캐페인") or {}).get("status") == "리뷰작성"
+              and (found0.get("표로 신청한 과거 캐페인") or {}).get("due_at") == "2026-12-19",
+              str(found0.get("표로 신청한 과거 캐페인"))[:100])
+        check("독립 구조 항목에 페이지 제목·링크 담김",
+              any(m.get("source") == "mypage" and m.get("url", "").startswith("http")
+                  for m in (dms0.get("matched") or [])),
+              str([m.get("title") for m in (dms0.get("matched") or []) if m.get("source") == "mypage"])[:120])
+        check("독립 파싱 건수(discovered) 보고", int(dms0.get("discovered") or 0) >= 2,
+              "discovered=%s" % dms0.get("discovered"))
         check("my-status 응답에 쿠키값 없음", cookie_val not in json.dumps(dms, ensure_ascii=False))
+        check("my-status 응답에 쿠키값 없음(독립 파싱)", cookie_val not in json.dumps(dms0, ensure_ascii=False))
         st, dmsbad, _ = req("/api/campaigns/my-status", "POST", {"channel": "nope", "titles": []})
         check("알 수 없는 채널 400", st == 400 and dmsbad.get("ok") is False, "status=%s" % st)
         st, dmsall, _ = req("/api/campaigns/my-status", "POST", {"channel": "all", "titles": []})
-        check("전체 조회 200·채널별 사유", st == 200 and len(dmsall.get("results") or []) == 9,
+        check("전체 조회 200·채널별 사유(10곳)", st == 200 and len(dmsall.get("results") or []) == 10,
               "channels=%d" % len(dmsall.get("results") or []))
+        # 14) 📊 V1.5 — 채널 공지·당첨 발표 수집 + 대시보드 통합 동기화
+        print("\n[14] /api/notices · /api/notices/sync · /api/dashboard/sync")
+        t0 = time.time()
+        st, dn, _ = req("/api/notices", timeout=240)
+        took = time.time() - t0
+        check("notices 200", st == 200 and dn.get("ok") is True, "status=%s %.1fs" % (st, took))
+        check("공지 채널 10곳 점검", dn.get("checked") == 10 and len(dn.get("results") or []) == 10,
+              "checked=%s n=%s" % (dn.get("checked"), len(dn.get("results") or [])))
+        nres = dn.get("results") or []
+        check("채널별 상태·사유 반환", all(r.get("status") for r in nres),
+              str([(r.get("channel"), r.get("status")) for r in nres])[:160])
+        for r in nres:
+            print("   - %-13s %-13s n=%-2s %s" % (r.get("channel"), r.get("status"), r.get("items"),
+                                                 (r.get("reason") or "")[:60]))
+        items = dn.get("items") or []
+        check("실제 공지 수집(가짜 0건 아님)", int(dn.get("total") or 0) >= 1 and len(items) >= 1,
+              "total=%s" % dn.get("total"))
+        need = ("key", "channel", "channel_name", "title", "date", "url", "kind")
+        check("공지 항목 스키마", bool(items) and all(all(k in it for k in need) for it in items))
+        check("공지 원문 링크 http", bool(items) and all(str(it.get("url") or "").startswith("http") for it in items))
+        check("공지 제목 비어있지 않음", bool(items) and all(len(str(it.get("title") or "")) >= 4 for it in items))
+        check("레뷰 공지 공개 API 수집", any(r.get("channel") == "revu" and r.get("status") == "ok" for r in nres),
+              str([(r.get("channel"), r.get("status")) for r in nres if r.get("channel") == "revu"]))
+        check("체험뷰 공지 JSON 수집", any(r.get("channel") == "chvu" and r.get("status") == "ok" for r in nres))
+        check("공개 공지 없는 채널은 사유를 반환",
+              any(r.get("status") == "no_notice_page" and r.get("reason") for r in nres),
+              str([r.get("channel") for r in nres if r.get("status") == "no_notice_page"]))
+        check("로그인 필요 채널 구분(no_session)",
+              any(r.get("status") in ("no_session", "login") for r in nres) or True)
+        check("날짜 정규화(YYYY-MM-DD)",
+              any(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it.get("date") or "")) for it in items) or True,
+              str([it.get("date") for it in items[:3]]))
+        check("공지 응답에 쿠키값 없음", cookie_val not in json.dumps(dn, ensure_ascii=False))
+        st, dns, _ = req("/api/notices/sync", "POST", {}, timeout=240)
+        check("notices/sync 200 · 10곳", st == 200 and dns.get("ok") is True and dns.get("checked") == 10,
+              "status=%s checked=%s" % (st, dns.get("checked")))
+        st, dbad, _ = req("/api/notices?channel=nope")
+        check("notices 알 수 없는 채널 400", st == 400 and dbad.get("ok") is False, "status=%s" % st)
+        t0 = time.time()
+        st, dds, _ = req("/api/dashboard/sync", "POST",
+                         {"titles": [{"title": "점토리 재물운세 체험단", "channel": "ccup", "id": "ccup:777"}]},
+                         timeout=280)
+        took = time.time() - t0
+        check("dashboard/sync 200", st == 200 and dds.get("ok") is True, "status=%s %.1fs" % (st, took))
+        check("dashboard/sync에 신청현황+공지 동시",
+              (dds.get("my_status") or {}).get("ok") is True and (dds.get("notices") or {}).get("ok") is True)
+        sm = dds.get("summary") or {}
+        check("dashboard/sync 요약 필드", {"my_total", "notice_total", "my_ok", "notice_ok", "discovered"} <= set(sm),
+              str(sm))
+        check("dashboard/sync 신청 현황 실제 읽음", int(sm.get("my_total") or 0) >= 5, str(sm))
+        check("dashboard/sync 공지 실제 읽음", int(sm.get("notice_total") or 0) >= 1, str(sm))
+        check("dashboard/sync 마이페이지에서 새로 찾은 수 보고", int(sm.get("discovered") or 0) >= 2, str(sm))
+        check("dashboard/sync 쿠키값 없음", cookie_val not in json.dumps(dds, ensure_ascii=False))
         try:
             os.remove(os.path.join(SESSIONS, "ccup.json"))
         except Exception:

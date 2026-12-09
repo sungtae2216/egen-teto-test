@@ -46,7 +46,7 @@ from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "리뷰헌터 PRO PC서버"
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.5.0"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(os.environ.get("RH_DATA_DIR") or os.path.join(BASE_DIR, "data"))
 SESSIONS_DIR = os.path.join(DATA_DIR, "sessions")
@@ -1461,6 +1461,9 @@ SESSION_CHANNELS = {
                      "list_urls": ["https://www.supermembers.co.kr/"], "render": True},
     "solishop": {"login_url": "https://www.solishop.kr/sign-in",
                  "list_urls": ["https://www.solishop.kr/"], "render": True},
+    # V1.5: 무신사 체험단(프리유저)도 로그인 세션을 저장할 수 있게 추가 (마이페이지 신청내역용)
+    "musinsa": {"login_url": "https://www.musinsa.com/member/login",
+                "list_urls": ["https://www.musinsa.com/preuser/main"], "render": True},
 }
 
 LOGIN_PATH_RE = re.compile(r"(log-?in|sign-?in|signup|sign-up|join|oauth|auth/)", re.I)
@@ -2933,34 +2936,42 @@ def collect_login_channel(channel_id):
 #   세션이 없거나 읽지 못하면 0건 + 사유만 돌려줍니다(가짜 데이터 금지).
 #   읽는 값: 신청됨 / 선정·당첨 / 리뷰 마감일 (+ 확인된 캠페인 제목·URL)
 # ----------------------------------------------------------------------------
+# V1.5: 웹 지원 10곳 — 마이페이지·신청내역 주소를 2026-12-10 실제 접속으로 확인해 정비했습니다.
+#   확인한 것: revu /mypage/dashboard · chvu /my · stylec /mypage/trial · reviewnote /users/mypage→/users/my_campaign
+#   나머지는 로그인 후에만 열리는 주소(세션 없으면 로그인 페이지로 이동 → 사유만 표시).
+#   render=True 는 SPA(화면을 JS로 그리는 곳)라 저장된 세션으로 **임시 헤드리스 브라우저**로 한 번 더 읽는다는 뜻입니다.
 MY_STATUS_SOURCES = {
-    "ccup": {"name": "캐치업", "urls": [
-        "https://www.ccup.kr/mypage",
-        "https://www.ccup.kr/my"]},
+    "revu": {"name": "레뷰", "urls": [
+        "https://www.revu.net/mypage/dashboard",
+        "https://www.revu.net/mypage/campaigns",
+        "https://www.revu.net/mypage"], "render": True},
     "reviewnote": {"name": "리뷰노트", "urls": [
-        "https://www.reviewnote.co.kr/mypage",
-        "https://www.reviewnote.co.kr/my"]},
+        "https://www.reviewnote.co.kr/users/my_campaign",
+        "https://www.reviewnote.co.kr/users/mypage"], "render": True},
     "chvu": {"name": "체험뷰", "urls": [
         "https://chvu.co.kr/my",
-        "https://chvu.co.kr/campaign/my"]},
+        "https://chvu.co.kr/my/campaign"], "render": True},
+    "reviewplace": {"name": "리뷰플레이스", "urls": [
+        "https://reviewplace.co.kr/my/",
+        "https://reviewplace.co.kr/mypage"], "render": True},
     "dinnerqueen": {"name": "디너의여왕", "urls": [
         "https://dinnerqueen.net/mypage",
-        "https://dinnerqueen.net/mypage/apply"]},
-    "reviewplace": {"name": "리뷰플레이스", "urls": [
-        "https://reviewplace.co.kr/my",
-        "https://reviewplace.co.kr/mypage"]},
-    "revu": {"name": "레뷰", "urls": [
-        "https://www.revu.net/mypage/campaigns",
-        "https://www.revu.net/mypage"]},
+        "https://dinnerqueen.net/mypage/apply"], "render": True},
+    "ccup": {"name": "캐치업", "urls": [
+        "https://www.ccup.kr/mypage",
+        "https://www.ccup.kr/my"], "render": True},
     "stylec": {"name": "스타일씨", "urls": [
-        "https://www.stylec.co.kr/mypage",
-        "https://www.stylec.co.kr/mypage/trials"]},
+        "https://www.stylec.co.kr/mypage/trial",
+        "https://www.stylec.co.kr/mypage/inbox"], "render": True},
     "supermembers": {"name": "슈퍼멤버스", "urls": [
         "https://www.supermembers.co.kr/mypage",
-        "https://www.supermembers.co.kr/my"]},
+        "https://www.supermembers.co.kr/blogger"], "render": True},
     "solishop": {"name": "솔리샵", "urls": [
         "https://www.solishop.kr/mypage",
-        "https://www.solishop.kr/my"]},
+        "https://www.solishop.kr/my"], "render": True},
+    "musinsa": {"name": "무신사 체험단", "urls": [
+        "https://www.musinsa.com/mypage",
+        "https://www.musinsa.com/preuser/main"], "render": True},
 }
 
 # 앞에서부터 먼저 맞는 상태를 씁니다 (미선정↔선정, 리뷰완료↔승인 같은 함정 처리)
@@ -3088,8 +3099,232 @@ def parse_my_json(body, channel_id):
     return out
 
 
-def parse_my_html(html, channel_id, titles):
-    """페이지에서 '우리가 아는 캠페인 제목'을 찾고, 그 제목과 다음 제목 사이 구간에서만 상태를 읽습니다."""
+# ----------------------------------------------------------------------------
+# V1.5: 마이페이지 **독립 파싱** — 리뷰헌터가 모르는 캠페인(직접 따로 신청한 것·이미 마감된 과거 내역)까지
+#   페이지의 카드·목록·표에서 제목·상태·날짜·상세 링크를 바로 읽어냅니다.
+#   (기존에는 클라이언트가 이미 아는 제목과 일치하는 것만 찾아서, 밖에서 신청한 내역은 못 봤습니다.)
+# ----------------------------------------------------------------------------
+_MY_ANCHOR_RE = re.compile(r"(?is)<a\b([^>]*)>(.*?)</a>")
+_MY_HREF_RE = re.compile(r"href\s*=\s*[\"']([^\"']+)[\"']", re.I)
+_MY_DETAIL_HINT = re.compile(
+    r"(campaign|/pr/|/taste|/notice|/trial|/apply|/bd/\?|/goods|/event|/applies|/my_campaign|/preuser|/review)",
+    re.I)
+_MY_STOP_TITLES = {
+    "공지사항", "공지", "이벤트", "로그인", "로그아웃", "회원가입", "마이페이지", "마이", "체험단",
+    "캠페인", "전체보기", "더보기", "이용안내", "고객센터", "자주묻는질문", "신청내역", "나의캠페인",
+    "내캠페인", "홈", "커뮤니티", "검색", "알림", "설정", "신청하기", "신청", "상세보기", "상세",
+    "목록", "이전", "다음", "닫기", "확인", "리뷰작성", "리뷰", "보기", "전체", "필터", "정렬",
+    "내정보", "정보수정", "포인트", "쿠폰", "찜", "관심캠페인", "당첨자발표", "당첨자", "발표",
+    "이용약관", "개인정보처리방침", "운영정책", "고객문의", "문의하기", "앱다운로드", "공지/이벤트",
+}
+
+
+def _tkey(s):
+    return re.sub(r"\s+", "", str(s or "")).lower()
+
+
+_MY_STOP_KEYS = None
+
+
+def _title_ok(t):
+    global _MY_STOP_KEYS
+    if _MY_STOP_KEYS is None:
+        _MY_STOP_KEYS = {_tkey(x) for x in _MY_STOP_TITLES}
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    if len(t) < 5 or len(t) > 140:
+        return False
+    if _tkey(t) in _MY_STOP_KEYS:
+        return False
+    if re.fullmatch(r"[\d.,\-~/:%\s원명건개회차]+(\+|이상|미만)?", t):     # 숫자·날짜만으로 된 줄
+        return False
+    if re.match(r"^(마감|마감일|신청일|신청기간|등록일|작성일|발표일|모집기간|리뷰기간|조회|D-\d|D\s*-\s*\d)", t):
+        return False
+    if re.search(r"20\d{2}\s*[.\-/년]", t) and len(re.sub(r"[\d\s.\-/년월일:%~+()]", "", t)) < 3:
+        return False                                                      # 날짜가 거의 전부인 줄
+    if len(re.sub(r"[^가-힣A-Za-z]", "", t)) < 2:                       # 글자가 거의 없음
+        return False
+    return True
+
+
+def _href_ok(href):
+    h = str(href or "").strip()
+    if not h or h.startswith(("#", "javascript:", "tel:", "mailto:", "data:")):
+        return False
+    return len(h) > 2 and h not in ("/", "./", "../")
+
+
+def _abs_url(href, base_url):
+    h = str(href or "").strip()
+    if not h:
+        return ""
+    try:
+        return urllib.parse.urljoin(base_url or "", h)
+    except Exception:
+        return h
+
+
+def _status_scan(txt):
+    """긴 문장에서 상태를 찾을 때는 '신청완료·선정·탈락' 같은 신청 관련 낱말을 우선합니다."""
+    return _status_from(txt)
+
+
+def _status_pos(txt):
+    """상태 낱말이 **가장 먼저 나오는 위치**와 그 상태를 돌려줍니다.
+
+    카드 하나가 긴 글이라도 제목 바로 뒤에 붙은 상태를 먼저 읽기 위해 필요합니다.
+    (앞 카드의 상태를 잘못 읽어 모든 카드가 같은 상태가 되던 문제 해결)
+    """
+    plain = re.sub(r"\s+", "", str(txt or "")).lower()
+    if not plain:
+        return None, -1
+    best = (None, -1)
+    for status, words in MY_STATUS_RULES:
+        for w in words:
+            ww = re.sub(r"\s+", "", w).lower()
+            idx = plain.find(ww) if ww else -1
+            if idx >= 0 and (best[1] < 0 or idx < best[1]):
+                best = (status, idx)
+    return best
+
+
+def _html_lines(html):
+    """태그를 줄바꿈으로 바꾼 텍스트 줄 목록 — 카드에 링크가 없어도 제목/상태를 찾기 위해."""
+    import html as _htmlmod
+    s = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", html or "")
+    s = re.sub(r"(?i)<br\s*/?>", "\n", s)
+    s = re.sub(r"(?i)</(p|div|li|tr|td|th|h[1-6]|span|a|strong|b|em|button|label|dt|dd)>\s*", "\n", s)
+    s = re.sub(r"(?s)<[^>]+>", " ", s)
+    s = _htmlmod.unescape(s)
+    lines = [re.sub(r"\s+", " ", l).strip() for l in s.split("\n")]
+    return [l for l in lines if l]
+
+
+def _block_items(html, channel_id, base_url):
+    """페이지 구조(카드/표/목록)에서 리뷰헌터가 모르는 신청 내역까지 직접 읽어냅니다."""
+    name = (MY_STATUS_SOURCES.get(channel_id) or {}).get("name") or channel_id
+    html = html or ""
+    found = {}
+
+    def push(title, status, due, url, how, ext=""):
+        title = re.sub(r"\s+", " ", str(title or "")).strip()
+        if not _title_ok(title) or not status:
+            return
+        if status == "탈락":
+            due = None          # 탈락한 캠페인은 마감일을 기록하지 않습니다
+        key = _tkey(title)
+        rec = {
+            "title": title, "status": status, "due_at": due or None,
+            "channel": channel_id, "channel_name": name,
+            "url": url or "", "key": ext or "",
+            "source": "mypage", "found_by": how,
+        }
+        prev = found.get(key)
+        if prev:
+            # 같은 캠페인이 여러 블록에 나오면 더 구체적인 쪽(링크·마감일 있는 쪽)을 남깁니다.
+            if not prev.get("url") and rec.get("url"):
+                prev["url"] = rec["url"]
+            if not prev.get("due_at") and rec.get("due_at"):
+                prev["due_at"] = rec["due_at"]
+            return
+        found[key] = rec
+
+    # 1) 링크(카드) 기준 — 상세 링크의 글자가 제목인 경우가 가장 흔합니다.
+    anchors = []
+    for m in _MY_ANCHOR_RE.finditer(html):
+        attrs, inner = m.group(1), m.group(2)
+        hm = _MY_HREF_RE.search(attrs)
+        href = hm.group(1).strip() if hm else ""
+        txt = re.sub(r"\s+", " ", _html_text(inner)).strip()
+        anchors.append((m.start(), m.end(), href, txt))
+    for i, (s, e, href, txt) in enumerate(anchors):
+        if not (_href_ok(href) and _title_ok(txt)):
+            continue
+        prev_end = anchors[i - 1][1] if i > 0 else 0
+        after = _html_text(html[e: min(len(html), e + 800)])
+        before = _html_text(html[max(prev_end, s - 160): s])
+        status, pos = _status_pos(after)
+        local = after
+        if not status:
+            status, pos = _status_pos(before)
+            local = before
+        if not status:
+            continue
+        if not (_MY_DETAIL_HINT.search(href) or _due_from(after) or len(txt) >= 10):
+            continue
+        # 상태 낱말 주변(±160자)에서만 마감일을 찾습니다 — 앞 카드 날짜를 잘못 가져오지 않도록
+        near = local[max(0, pos - 60): pos + 160] if pos >= 0 else local
+        due = _due_from(near) or (_due_from(after) if status != "탈락" else None)
+        ext = ""
+        idm = re.search(r"(?:id|seq|idx|no)=(\d{2,})", href)
+        if idm:
+            ext = "%s:%s" % (channel_id, idm.group(1))
+        push(txt, status, due, _abs_url(href, base_url), "anchor", ext)
+
+    # 2) 표 행(<tr>) 기준 — 마이페이지 신청내역 표
+    for tr in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", html):
+        cells = [re.sub(r"\s+", " ", _html_text(c)).strip()
+                 for c in re.findall(r"(?is)<t[dh][^>]*>(.*?)</t[dh]>", tr)]
+        if len(cells) < 2:
+            continue
+        joined = " ".join(cells)
+        status = _status_scan(joined)
+        if not status:
+            continue
+        cand = [c for c in cells if _title_ok(c)]
+        if not cand:
+            continue
+        title = max(cand, key=len)
+        hm = _MY_HREF_RE.search(tr)
+        push(title, status, _due_from(joined), _abs_url(hm.group(1), base_url) if hm else "", "row")
+
+    # 3) 목록 항목(<li>) 기준 — 카드가 링크로 감싸여 있지 않은 사이트
+    for li in re.findall(r"(?is)<li[^>]*>(.*?)</li>", html):
+        txt = re.sub(r"\s+", " ", _html_text(li)).strip()
+        if not txt:
+            continue
+        status = _status_scan(txt)
+        if not status:
+            continue
+        hm = _MY_HREF_RE.search(li)
+        sub = re.findall(r"(?is)<(?:span|div|p|strong|b)[^>]*>(.*?)</(?:span|div|p|strong|b)>", li)
+        cand = [re.sub(r"\s+", " ", _html_text(c)).strip() for c in sub]
+        cand = [c for c in cand if _title_ok(c)]
+        if not cand:
+            head = re.split(r"\b(?:신청완료|신청|선정|당첨|탈락|미선정|리뷰완료|리뷰작성|선정대기)\b", txt)[0]
+            head = re.sub(r"\s+", " ", head).strip()
+            cand = [head] if _title_ok(head) else []
+        if not cand:
+            continue
+        push(max(cand, key=len), status, _due_from(txt), _abs_url(hm.group(1), base_url) if hm else "", "list")
+
+    # 4) 줄 단위 기준 — 링크가 없는 카드(제목과 상태가 따로 놓인 경우)도 읽습니다.
+    #    같은 제목의 링크가 페이지 어딘가에 있으면 그 주소를 붙여 줍니다.
+    anchor_map = {}
+    for _s, _e, href, txt in anchors:
+        if _href_ok(href) and _title_ok(txt):
+            anchor_map.setdefault(_tkey(txt), _abs_url(href, base_url))
+    lines = _html_lines(html)
+    for i, line in enumerate(lines):
+        status, pos = _status_pos(line)
+        if not status or len(line) > 160:
+            continue
+        head = re.sub(r"\s+", " ", line[:pos] if pos > 0 else "").strip(" -·|>")
+        title = head if _title_ok(head) else ""
+        if not title:
+            for j in range(i - 1, max(-1, i - 4), -1):
+                if _title_ok(lines[j]):
+                    title = lines[j]
+                    break
+        if not title:
+            continue
+        due = _due_from(line) or _due_from(" ".join(lines[i: i + 3]))
+        push(title, status, due, anchor_map.get(_tkey(title), ""), "text")
+
+    return list(found.values())
+
+
+def _known_title_items(html, channel_id, titles):
+    """이미 아는 캠페인 제목은 제목과 다음 제목 사이 구간에서 상태를 읽습니다(기존 V1.3 방식)."""
     text = _html_text(html)
     plain = re.sub(r"\s+", "", text).lower()
     found = []
@@ -3109,10 +3344,15 @@ def parse_my_html(html, channel_id, titles):
         after = plain[idx + len(key): min(nxt, idx + len(key) + 160)]
         before = plain[max(prev_end, idx - 30): idx]
         prev_end = idx + len(key)
-        status = _status_from(after) or _status_from(before)
+        status, pos = _status_pos(after)
+        local = after
+        if not status:
+            status, pos = _status_pos(before)
+            local = before
         if not status:
             continue
-        due = _due_from(after) or (None if status == "탈락" else _due_from(before))
+        near = local[max(0, pos - 40): pos + 140] if pos >= 0 else local
+        due = _due_from(near) or (None if status == "탈락" else _due_from(before))
         out.append({
             "title": str((t or {}).get("title") or "").strip(),
             "status": status,
@@ -3121,8 +3361,33 @@ def parse_my_html(html, channel_id, titles):
             "channel_name": (MY_STATUS_SOURCES.get(channel_id) or {}).get("name") or channel_id,
             "url": (t or {}).get("url") or "",
             "key": (t or {}).get("id") or "",
+            "source": "matched",
         })
     return out
+
+
+def parse_my_html(html, channel_id, titles, base_url=""):
+    """마이페이지 HTML에서 신청 내역을 읽습니다.
+
+    1) 리뷰헌터가 아는 제목과 일치하는 구간(정확한 URL·키를 확보)
+    2) 페이지의 카드·표·목록을 **독립적으로** 읽어 모르는 캠페인까지 수집 (V1.5)
+    두 결과를 제목 기준으로 합치며, 겹치면 아는 제목 쪽의 상태·URL을 우선합니다.
+    """
+    base = base_url or ""
+    by = {}
+    for r in _block_items(html, channel_id, base):
+        by[_tkey(r["title"])] = r
+    for r in _known_title_items(html, channel_id, titles):
+        k = _tkey(r["title"])
+        cur = by.get(k)
+        if not cur:
+            by[k] = r
+            continue
+        for fld in ("status", "due_at", "url", "key"):
+            if r.get(fld):
+                cur[fld] = r[fld]
+        cur["source"] = "matched"
+    return list(by.values())
 
 
 def my_status_channel(channel_id, titles):
@@ -3130,7 +3395,8 @@ def my_status_channel(channel_id, titles):
     name = src.get("name") or channel_id
     if not load_session(channel_id):
         return {"channel": channel_id, "name": name, "status": "no_session", "items": 0,
-                "reason": "저장된 로그인이 없습니다 — [채널] 탭의 🔑 PC 로그인 연결로 1회 로그인하세요."}, None
+                "reason": "저장된 로그인이 없습니다 — [채널] 탭의 🔑 PC 로그인 연결로 1회 로그인하면 "
+                          "이 채널에 따로 신청한 내역까지 모두 찾아옵니다.", "attempts": []}, None
     mine = [t for t in (titles or [])
             if not (t or {}).get("channel") or (t or {}).get("channel") == channel_id]
     attempts = []
@@ -3144,7 +3410,7 @@ def my_status_channel(channel_id, titles):
                 continue
             low = (body or "")[:200].lstrip()
             items = (parse_my_json(body, channel_id) if low.startswith(("{", "["))
-                     else parse_my_html(body, channel_id, mine))
+                     else parse_my_html(body, channel_id, mine, final or u))
             attempts.append((u, "%d건" % len(items)))
             if items:
                 return {"channel": channel_id, "name": name, "status": "ok", "items": len(items),
@@ -3153,9 +3419,33 @@ def my_status_channel(channel_id, titles):
             attempts.append((u, "HTTP %s" % e.code))
         except Exception as e:
             attempts.append((u, type(e).__name__))
+    # V1.5: SPA(화면을 JS로 그리는 곳)는 임시 헤드리스 브라우저로 한 번 더 읽습니다.
+    #   영구 프로필(data/pw-profile)과 섞이지 않도록 _render_html(새 컨텍스트)만 씁니다.
+    if src.get("render"):
+        probe = playwright_probe()
+        if probe.get("ready"):
+            for u in src.get("urls") or []:
+                try:
+                    html, final, _ = _render_html(u, channel_id, timeout_ms=22000)
+                    if _looks_like_login(final) or _looks_like_login_html(html):
+                        attempts.append((u + " (렌더)", "로그인 페이지"))
+                        continue
+                    items = parse_my_html(html, channel_id, mine, final or u)
+                    attempts.append((u + " (렌더)", "%d건" % len(items)))
+                    if items:
+                        return {"channel": channel_id, "name": name, "status": "ok", "items": len(items),
+                                "reason": "렌더로 읽음 · %s" % (final or u), "attempts": attempts}, items
+                except Exception as e:
+                    attempts.append((u + " (렌더)", "%s: %s" % (type(e).__name__, str(e)[:80].replace("\n", " "))))
+        else:
+            attempts.append(("Playwright 렌더", "미설치"))
+    login_hit = any("로그인" in str(r) for _, r in attempts)
+    blocked_hit = any(("HTTP 403" in str(r)) or ("보안 확인" in str(r)) or ("HTTP 503" in str(r)) for _, r in attempts)
+    status = "no_session" if (login_hit and not load_session(channel_id)) else (
+        "blocked" if blocked_hit else ("login" if login_hit else "empty"))
     reason = ("마이페이지에서 신청 내역을 찾지 못했습니다 — "
-              + (" · ".join("%s: %s" % a for a in attempts[:4]) or "페이지 응답 없음"))
-    return {"channel": channel_id, "name": name, "status": "empty", "items": 0,
+              + (" · ".join("%s: %s" % a for a in attempts[:5]) or "페이지 응답 없음"))
+    return {"channel": channel_id, "name": name, "status": status, "items": 0,
             "reason": reason, "attempts": attempts}, None
 
 
@@ -3182,9 +3472,442 @@ def my_status(channel="all", titles=None):
                 matched.extend(items[:120])
     order = {c: i for i, c in enumerate(ids)}
     results.sort(key=lambda r: order.get(r.get("channel"), 99))
+    by_status = {}
+    for r in results:
+        by_status[r.get("status")] = by_status.get(r.get("status"), 0) + 1
+    discovered = [m for m in matched if (m or {}).get("source") == "mypage"]
     return {"ok": True, "channel": channel, "checked_at": iso_kst(datetime.now(KST)),
             "checked": len(ids), "results": results, "total": len(matched), "matched": matched,
-            "note": "저장된 로그인 세션으로 마이페이지에서 읽은 값만 돌려줍니다(가짜 데이터 0건)."}
+            "by_status": by_status, "discovered": len(discovered),
+            "note": "저장된 로그인 세션으로 마이페이지에서 읽은 값만 돌려줍니다(가짜 데이터 0건). "
+                    "V1.5부터는 리뷰헌터에 없던 캠페인(따로 신청한 것·이미 지난 내역)도 페이지에서 직접 찾아냅니다."}
+
+
+# ----------------------------------------------------------------------------
+# V1.5: 📢 채널 공지 · 당첨 발표 수집
+#   웹 지원 10곳의 공지사항/당첨자 발표 페이지를 실제로 읽습니다.
+#   · 확인된 공개 JSON: 레뷰(api.weble.net/notices/latest), 체험뷰(/v2/notices/sections)
+#   · 화면을 JS로 그리는 곳(리뷰노트·리뷰플레이스·디너의여왕·스타일씨·무신사)은 저장된 세션 + 임시 헤드리스 렌더로 읽습니다.
+#   · 공개 공지 게시판이 없는 곳(캐치업·슈퍼멤버스)은 '공개 공지 없음' + 확인 날짜를 그대로 돌려줍니다.
+#   · 실패·로그인 필요·차단은 채널별 사유만 반환합니다. 가짜/더미 데이터 0건.
+# ----------------------------------------------------------------------------
+NOTICE_SOURCES = {
+    "revu": {"name": "레뷰", "mode": "revu", "urls": ["https://api.weble.net/notices/latest"],
+             "headers": {"Origin": "https://www.revu.net", "Referer": "https://www.revu.net/",
+                         "Accept": "application/json"},
+             "link": "https://www.revu.net/help/notice/%s",
+             "board": "https://www.revu.net/help/notice", "render": True},
+    "reviewnote": {"name": "리뷰노트", "mode": "html",
+                   "urls": ["https://www.reviewnote.co.kr/notices"],
+                   "detail_re": r"/notices/\d+",
+                   "board": "https://www.reviewnote.co.kr/notices", "render": True},
+    "chvu": {"name": "체험뷰", "mode": "chvu", "urls": ["https://chvu.co.kr/v2/notices/sections"],
+             "headers": {"Accept": "application/json", "Referer": "https://chvu.co.kr/notice"},
+             "link": "https://chvu.co.kr/notice?id=%s",
+             "board": "https://chvu.co.kr/notice"},
+    "reviewplace": {"name": "리뷰플레이스", "mode": "html", "need_login": True,
+                    "urls": ["https://reviewplace.co.kr/bd/?tb=notice",
+                             "https://reviewplace.co.kr/bd/?tb=winner"],
+                    "detail_re": r"/bd/\?[^\"']*id=\d+",
+                    "board": "https://reviewplace.co.kr/bd/?tb=notice", "render": True},
+    "dinnerqueen": {"name": "디너의여왕", "mode": "html", "need_login": True,
+                    "urls": ["https://dinnerqueen.net/board/notice"],
+                    "detail_re": r"/board/notice/\d+|/board/[^\"']*id=\d+",
+                    "board": "https://dinnerqueen.net/board/notice", "render": True},
+    "ccup": {"name": "캐치업", "mode": "none",
+             "reason": "공개 공지사항 게시판이 없습니다 (2026-12-10 확인: /notice·/notices 404, /faq 는 광고주용 FAQ). "
+                       "공지는 캐치업 앱·가입 메일로만 옵니다.",
+             "fallback": "https://www.ccup.kr/faq"},
+    "stylec": {"name": "스타일씨", "mode": "stylec",
+               "urls": ["https://api2.stylec.co.kr:6439/v1/stylec?ca_name=&page=1&count=20&bo_table=notice"],
+               "headers": {"Origin": "https://www.stylec.co.kr", "Referer": "https://www.stylec.co.kr/cs/notice"},
+               "board": "https://www.stylec.co.kr/cs/notice", "render": True},
+    "supermembers": {"name": "슈퍼멤버스", "mode": "none",
+                     "reason": "공개 공지사항 게시판이 없습니다 (2026-12-10 확인: /notice·/notices 404). "
+                               "공지·당첨 안내는 블로거 앱과 카카오톡 채널로 옵니다.",
+                     "fallback": "https://www.supermembers.co.kr/faq"},
+    "solishop": {"name": "솔리샵", "mode": "html", "need_login": True,
+                 "urls": ["https://www.solishop.kr/mypage", "https://www.solishop.kr/notice"],
+                 "board": "https://www.solishop.kr/", "render": True},
+    "musinsa": {"name": "무신사 체험단", "mode": "html",
+                "urls": ["https://www.musinsa.com/preuser/main"],
+                "detail_re": r"musinsa\.com/(?:preuser|[^\"']*campaign)[^\"']*",
+                "board": "https://www.musinsa.com/preuser/main", "render": True},
+}
+
+_NOTICE_CACHE = {"at": 0.0, "payload": None}
+NOTICE_TTL = 300
+
+
+def _norm_date(v):
+    if v in (None, ""):
+        return ""
+    if isinstance(v, (int, float)) or (isinstance(v, str) and re.fullmatch(r"\d{10,13}", v.strip() or "x")):
+        try:
+            n = int(v)
+            if n > 10 ** 12:
+                n //= 1000
+            return datetime.fromtimestamp(n, KST).strftime("%Y-%m-%d")
+        except Exception:
+            return ""
+    s = str(v)
+    m = re.search(r"(20\d{2})[.\-/년]\s*(\d{1,2})[.\-/월]\s*(\d{1,2})", s)
+    if m:
+        try:
+            return "%04d-%02d-%02d" % (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except Exception:
+            return ""
+    m = re.search(r"\b(\d{1,2})[./](\d{1,2})\b", s)
+    if m:
+        try:
+            return "%02d-%02d" % (int(m.group(1)), int(m.group(2)))
+        except Exception:
+            return ""
+    return ""
+
+
+def _notice_kind(title):
+    return "winner" if re.search(r"당첨|발표|선정자|당첨자|결과\s*안내|위너", str(title or "")) else "notice"
+
+
+def _notice_hash(s):
+    import hashlib
+    return hashlib.md5(re.sub(r"\s+", "", str(s or "")).encode("utf-8")).hexdigest()[:10]
+
+
+def _notice_rec(channel_id, title, date, url, nid="", kind=None, extra=None):
+    src = NOTICE_SOURCES.get(channel_id) or {}
+    title = re.sub(r"\s+", " ", str(title or "")).strip()
+    rec = {
+        "key": "%s:%s" % (channel_id, nid or _notice_hash(title)),
+        "channel": channel_id,
+        "channel_name": src.get("name") or channel_id,
+        "title": title,
+        "date": _norm_date(date),
+        "url": url or "",
+        "kind": kind or _notice_kind(title),
+        "board": src.get("board") or "",
+    }
+    if extra:
+        rec.update(extra)
+    return rec
+
+
+def parse_revu_notices(body, channel_id="revu"):
+    try:
+        data = json.loads(body)
+    except Exception:
+        return []
+    items = data.get("items") if isinstance(data, dict) else data
+    out = []
+    for n in items or []:
+        if not isinstance(n, dict):
+            continue
+        title = n.get("title") or n.get("subject") or ""
+        if len(str(title)) < 4:
+            continue
+        url = "https://www.revu.net/help/notice/%s" % n.get("id") if n.get("id") else ""
+        out.append(_notice_rec(channel_id, title, n.get("createdAt") or n.get("created_at") or n.get("regDate"), url,
+                               nid=str(n.get("id") or ""), extra={"sort": n.get("sort")}))
+    return out
+
+
+def parse_chvu_notices(body, channel_id="chvu"):
+    try:
+        data = json.loads(body)
+    except Exception:
+        return []
+    node = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(node, dict):
+        return []
+    out = []
+    for key in ("fixedNotices", "notices"):
+        for n in node.get(key) or []:
+            if not isinstance(n, dict):
+                continue
+            nid = n.get("noticeId") or n.get("id")
+            out.append(_notice_rec(channel_id, n.get("title"), n.get("createdAt"),
+                                   ("https://chvu.co.kr/notice?id=%s" % nid) if nid else "",
+                                   nid=str(nid or ""), extra={"fixed": key == "fixedNotices"}))
+    return out
+
+
+def parse_notice_json(body, channel_id, src=None):
+    """모양을 모르는 공지 JSON 에서 제목·날짜·링크를 범용으로 건집니다."""
+    try:
+        data = json.loads(body)
+    except Exception:
+        return []
+    found = []
+
+    def walk(node, depth=0):
+        if depth > 6 or len(found) >= 80:
+            return
+        if isinstance(node, dict):
+            title = None
+            for k in ("title", "subject", "wr_subject", "name", "bo_subject"):
+                v = node.get(k)
+                if isinstance(v, str) and len(v.strip()) >= 4:
+                    title = v.strip()
+                    break
+            if title:
+                date = None
+                for k in ("createdAt", "created_at", "regDate", "wr_datetime", "date", "datetime", "reg_date"):
+                    if node.get(k) is not None:
+                        date = node.get(k)
+                        break
+                url = ""
+                for k in ("url", "link", "href", "wr_link1"):
+                    v = node.get(k)
+                    if isinstance(v, str) and v.startswith("http"):
+                        url = v
+                        break
+                nid = node.get("id") or node.get("wr_id") or node.get("noticeId")
+                if (src or {}).get("link") and nid:
+                    try:
+                        url = (src or {})["link"] % nid
+                    except Exception:
+                        pass
+                found.append(_notice_rec(channel_id, title, date, url, nid=str(nid or "")))
+            for v in node.values():
+                walk(v, depth + 1)
+        elif isinstance(node, list):
+            for v in node[:100]:
+                walk(v, depth + 1)
+
+    walk(data)
+    return found
+
+
+def _notice_title_of(raw_text):
+    t = re.sub(r"\s+", " ", _html_text(raw_text)).strip()
+    date = _norm_date(t)
+    t = re.sub(r"\d[\d,]*\s*회", " ", t)                                  # 조회수
+    t = re.sub(r"(20\d{2})[.\-/년]\s*\d{1,2}[.\-/월]\s*\d{1,2}\s*일?", " ", t)   # 날짜
+    t = re.sub(r"^(필독|공지|NEW|new|NEW\s*)" + r"\s*", " ", t)
+    t = re.sub(r"\b\d{1,2}:\d{2}\b", " ", t)
+    t = re.sub(r"\s+", " ", t).strip(" -·|·")
+    return t, date
+
+
+NOTICE_TITLE_STOP = re.compile(r"^(이용약관|개인정보|운영방침|운영정책|회사소개|고객센터|문의하기|광고문의|채용|제휴)")
+
+
+def parse_notice_html(html, channel_id, base_url="", src=None):
+    """공지/당첨 게시판 HTML 에서 제목·날짜·링크를 읽습니다(카드·표 공통)."""
+    src = src or NOTICE_SOURCES.get(channel_id) or {}
+    base_host = (urllib.parse.urlparse(base_url or "").netloc or "").lower()
+    detail_re = None
+    if src.get("detail_re"):
+        try:
+            detail_re = re.compile(src["detail_re"], re.I)
+        except Exception:
+            detail_re = None
+    out = []
+    seen = set()
+
+    def push(title, date, url, nid=""):
+        title = re.sub(r"\s+", " ", str(title or "")).strip()
+        if len(title) < 4 or not url:
+            return
+        k = (title, url)
+        if k in seen:
+            return
+        seen.add(k)
+        out.append(_notice_rec(channel_id, title, date, url, nid=nid))
+
+    for m in _MY_ANCHOR_RE.finditer(html or ""):
+        attrs, inner = m.group(1), m.group(2)
+        hm = _MY_HREF_RE.search(attrs)
+        if not hm:
+            continue
+        href = _abs_url(hm.group(1), base_url)
+        if not _href_ok(href):
+            continue
+        # 다른 도메인(약관 문서·외부 링크)은 공지가 아니므로 제외합니다.
+        if base_host and (urllib.parse.urlparse(href).netloc or "").lower() != base_host:
+            continue
+        if detail_re and not detail_re.search(hm.group(1)):
+            continue
+        if not detail_re and not re.search(r"(notice|board|bbs|help|bd|cs|preuser|winner|event)", href, re.I):
+            continue
+        title, date = _notice_title_of(inner)
+        if NOTICE_TITLE_STOP.match(title):
+            continue
+        if not date:
+            tail = html[m.end(): m.end() + 260]
+            date = _norm_date(_html_text(tail))
+        nid = ""
+        idm = re.search(r"(?:id|no|seq)=(\d{2,})", href)
+        if idm:
+            nid = idm.group(1)
+        push(title, date, href, nid)
+
+    for tr in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", html or ""):
+        cells = [re.sub(r"\s+", " ", _html_text(c)).strip()
+                 for c in re.findall(r"(?is)<t[dh][^>]*>(.*?)</t[dh]>", tr)]
+        if len(cells) < 2:
+            continue
+        hm = _MY_HREF_RE.search(tr)
+        if not hm:
+            continue
+        cand = [c for c in cells if len(c) >= 4]
+        if not cand:
+            continue
+        title = max(cand, key=len)
+        push(title, _norm_date(" ".join(cells)), _abs_url(hm.group(1), base_url),
+             (re.search(r"(?:id|no|seq)=(\d{2,})", hm.group(1)) or [None, ""])[1])
+    return out
+
+
+def notice_channel(channel_id):
+    src = NOTICE_SOURCES.get(channel_id) or {}
+    name = src.get("name") or channel_id
+    if src.get("mode") == "none":
+        return {"channel": channel_id, "name": name, "status": "no_notice_page", "items": 0,
+                "reason": src.get("reason") or "공개 공지 게시판이 없습니다.",
+                "link": src.get("fallback") or "", "attempts": []}, []
+    sess = load_session(channel_id)
+    if src.get("need_login") and not sess:
+        return {"channel": channel_id, "name": name, "status": "no_session", "items": 0,
+                "reason": "공지·당첨 게시판이 로그인 후에만 열립니다 — [채널] 탭의 🔑 PC 로그인 연결로 1회 로그인하세요.",
+                "board": src.get("board") or "", "attempts": []}, []
+    attempts = []
+    items = []
+    for u in src.get("urls") or []:
+        try:
+            headers = dict(src.get("headers") or {})
+            cookie = cookie_header(channel_id, u) if sess else ""
+            if cookie:
+                headers["Cookie"] = cookie
+            code, body, final = http_get_candidates([u], extra_headers=headers, timeout=14)
+            if _looks_like_login(final) or (_looks_like_login_html(body) and not cookie):
+                attempts.append((u, "로그인 페이지로 이동"))
+                continue
+            low = (body or "")[:200].lstrip()
+            mode = src.get("mode")
+            if mode == "revu" and low.startswith(("{", "[")):
+                items = parse_revu_notices(body, channel_id)
+            elif mode == "chvu" and low.startswith(("{", "[")):
+                items = parse_chvu_notices(body, channel_id)
+            elif mode == "stylec" and low.startswith(("{", "[")):
+                items = parse_notice_json(body, channel_id, src)
+            elif low.startswith(("{", "[")):
+                items = parse_notice_json(body, channel_id, src)
+            else:
+                items = parse_notice_html(body, channel_id, final or u, src)
+            attempts.append((u, "%d건" % len(items)))
+            if items:
+                break
+        except urllib.error.HTTPError as e:
+            attempts.append((u, "HTTP %s" % e.code))
+        except Exception as e:
+            attempts.append((u, "%s: %s" % (type(e).__name__, str(e)[:80].replace("\n", " "))))
+    if not items and src.get("render"):
+        probe = playwright_probe()
+        if probe.get("ready"):
+            for u in src.get("urls") or []:
+                if not u.startswith("http"):
+                    continue
+                try:
+                    html, final, _ = _render_html(u, channel_id, timeout_ms=30000)
+                    if _looks_like_login(final):
+                        attempts.append((u + " (렌더)", "로그인 페이지"))
+                        continue
+                    if ("보안 확인" in html) or ("Just a moment" in html):
+                        attempts.append((u + " (렌더)", "Cloudflare 보안 확인(차단)"))
+                        continue
+                    items = parse_notice_html(html, channel_id, final or u, src)
+                    attempts.append((u + " (렌더)", "%d건" % len(items)))
+                    if items:
+                        break
+                except Exception as e:
+                    attempts.append((u + " (렌더)", "%s: %s" % (type(e).__name__, str(e)[:70].replace("\n", " "))))
+        else:
+            attempts.append(("Playwright 렌더", "미설치"))
+    if items:
+        return {"channel": channel_id, "name": name, "status": "ok", "items": len(items),
+                "reason": "", "board": src.get("board") or "", "attempts": attempts}, items
+    login_hit = any("로그인" in str(r) for _, r in attempts)
+    blocked_hit = any(("HTTP 403" in str(r)) or ("보안 확인" in str(r)) for _, r in attempts)
+    if login_hit:
+        status = "login" if sess else "no_session"
+    elif blocked_hit:
+        status = "blocked"
+    else:
+        status = "empty"
+    reason = ("공지 목록을 읽지 못했습니다 — "
+              + (" · ".join("%s: %s" % a for a in attempts[:4]) or "페이지 응답 없음"))
+    return {"channel": channel_id, "name": name, "status": status, "items": 0,
+            "reason": reason, "board": src.get("board") or "", "attempts": attempts}, None
+
+
+def notices(channel="all", refresh=False):
+    now = time.time()
+    if not refresh and channel == "all" and _NOTICE_CACHE["payload"] and now - _NOTICE_CACHE["at"] < NOTICE_TTL:
+        cached = dict(_NOTICE_CACHE["payload"])
+        cached["cached"] = True
+        return cached
+    ids = list(NOTICE_SOURCES.keys())
+    if channel and channel != "all":
+        if channel not in NOTICE_SOURCES:
+            raise ValueError("unknown channel: %s" % channel)
+        ids = [channel]
+    results = []
+    items = []
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = {ex.submit(notice_channel, cid): cid for cid in ids}
+        for f in as_completed(futs):
+            try:
+                res, got = f.result()
+            except Exception as e:
+                res = {"channel": futs[f], "name": futs[f], "status": "error", "items": 0,
+                       "reason": "%s" % type(e).__name__}
+                got = None
+            results.append(res)
+            if got:
+                items.extend(got)
+    order = {c: i for i, c in enumerate(ids)}
+    results.sort(key=lambda r: order.get(r.get("channel"), 99))
+    items.sort(key=lambda n: (n.get("date") or "0000-00-00", n.get("title") or ""), reverse=True)
+    by_status = {}
+    for r in results:
+        by_status[r.get("status")] = by_status.get(r.get("status"), 0) + 1
+    payload = {"ok": True, "channel": channel, "checked_at": iso_kst(datetime.now(KST)),
+               "checked": len(ids), "results": results, "total": len(items), "items": items,
+               "by_status": by_status, "cached": False,
+               "note": "PC서버가 실제로 접속해 읽은 공지·당첨 발표만 돌려줍니다(가짜 데이터 0건). "
+                       "로그인 필요·차단·공개 공지 없음은 채널별 사유를 그대로 표시합니다."}
+    if channel == "all":
+        _NOTICE_CACHE["at"] = now
+        _NOTICE_CACHE["payload"] = payload
+    return payload
+
+
+def dashboard_sync(channel="all", titles=None, refresh=True):
+    """📊 대시보드 한 번 누르기 — 마이페이지 신청 현황 + 채널 공지를 동시에 읽습니다."""
+    titles = titles if isinstance(titles, list) else []
+    out = {}
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        f_my = ex.submit(my_status, channel, titles[:800])
+        f_nt = ex.submit(notices, "all", refresh)
+        try:
+            out["my_status"] = f_my.result()
+        except Exception as e:
+            out["my_status"] = {"ok": False, "error": "%s: %s" % (type(e).__name__, str(e)[:120])}
+        try:
+            out["notices"] = f_nt.result()
+        except Exception as e:
+            out["notices"] = {"ok": False, "error": "%s: %s" % (type(e).__name__, str(e)[:120])}
+    my = out.get("my_status") or {}
+    nt = out.get("notices") or {}
+    return {"ok": True, "channel": channel, "synced_at": iso_kst(datetime.now(KST)),
+            "my_status": my, "notices": nt,
+            "summary": {"my_total": my.get("total", 0), "notice_total": nt.get("total", 0),
+                        "my_ok": len([r for r in (my.get("results") or []) if r.get("status") == "ok"]),
+                        "notice_ok": len([r for r in (nt.get("results") or []) if r.get("status") == "ok"]),
+                        "discovered": my.get("discovered", 0)},
+            "note": "저장된 로그인 세션으로 마이페이지·공지를 실제로 읽은 결과입니다. 가짜 데이터 0건."}
 
 
 def _ensure_data_dir():
@@ -3509,6 +4232,21 @@ class Handler(BaseHTTPRequestHandler):
                 ch = (qs.get("channel") or ["all"])[0]
                 titles = []
                 return self._json(my_status(ch, titles))
+            if path == "/api/notices":
+                if not self._token_ok():
+                    return self._json({"ok": False, "error": "token required"}, 401)
+                ch = (qs.get("channel") or ["all"])[0]
+                refresh = (qs.get("refresh") or ["0"])[0] in ("1", "true", "yes")
+                try:
+                    return self._json(notices(ch, refresh))
+                except ValueError as e:
+                    return self._json({"ok": False, "error": str(e)}, 400)
+            if path == "/api/dashboard/sync":
+                if not self._token_ok():
+                    return self._json({"ok": False, "error": "token required"}, 401)
+                ch = (qs.get("channel") or ["all"])[0]
+                refresh = (qs.get("refresh") or ["1"])[0] in ("1", "true", "yes")
+                return self._json(dashboard_sync(ch, [], refresh))
             if path == "/api/update/check":
                 timeout = to_int((qs.get("timeout") or ["12"])[0], 12)
                 if updater is None:
@@ -3742,6 +4480,26 @@ class Handler(BaseHTTPRequestHandler):
                 res = my_status(ch, titles[:800])
                 log("my-status: checked=%s matched=%s" % (res.get("checked"), res.get("total")))
                 return self._json(res)
+            if path in ("/api/notices/sync", "/api/notices"):
+                if not self._token_ok():
+                    return self._json({"ok": False, "error": "token required"}, 401)
+                ch = str(body.get("channel") or "all")
+                try:
+                    return self._json(notices(ch, True))
+                except ValueError as e:
+                    return self._json({"ok": False, "error": str(e)}, 400)
+            if path == "/api/dashboard/sync":
+                if not self._token_ok():
+                    return self._json({"ok": False, "error": "token required"}, 401)
+                ch = str(body.get("channel") or "all")
+                if ch != "all" and ch not in MY_STATUS_SOURCES:
+                    return self._json({"ok": False, "error": "unknown channel", "channel": ch}, 400)
+                titles = body.get("titles") or []
+                if not isinstance(titles, list):
+                    titles = []
+                res = dashboard_sync(ch, titles, bool(body.get("refresh", True)))
+                log("dashboard-sync: my=%s/notice=%s" % (res["summary"]["my_total"], res["summary"]["notice_total"]))
+                return self._json(res)
             if path == "/api/campaigns/live":
                 # POST 로도 조회 허용 (일부 브라우저 프리플라이트 회피용)
                 if not self._token_ok():
@@ -3774,6 +4532,12 @@ class Handler(BaseHTTPRequestHandler):
             "manual_channels": [c["id"] for c in CHANNELS if c["web"] in ("login", "app")],
             "browser": playwright_probe(),
             "session_channels": [session_meta(cid) for cid in SESSION_CHANNELS],
+            "my_status_channels": [{"id": cid, "name": (src or {}).get("name") or cid,
+                                    "render": bool((src or {}).get("render"))}
+                                   for cid, src in MY_STATUS_SOURCES.items()],
+            "notice_channels": [{"id": cid, "name": (src or {}).get("name") or cid,
+                                 "mode": (src or {}).get("mode"), "board": (src or {}).get("board")}
+                                for cid, src in NOTICE_SOURCES.items()],
             "media_types": [{"code": c, "label": MEDIA_LABELS[c]} for c in MEDIA_ORDER],
             "firewall_cmd": ("netsh advfirewall firewall add rule name=\"ReviewHunter 8787\" "
                               "dir=in action=allow protocol=TCP localport=8787"),

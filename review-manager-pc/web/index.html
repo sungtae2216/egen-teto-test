@@ -252,6 +252,41 @@ label.f{display:block;font-size:12px;color:var(--sub);font-weight:700;margin:0 0
 .hiddenscroll{overflow-x:auto}
 footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10px;line-height:1.6}
 
+/* ---------- V1.5 📊 내 대시보드 ---------- */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:760px){ .grid4{grid-template-columns:repeat(4,1fr)} }
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 12px;cursor:pointer}
+.kpi .k{font-size:11px;color:var(--sub);font-weight:800;line-height:1.3}
+.kpi .v{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-top:3px}
+.kpi .v small{font-size:11px;font-weight:700;color:var(--sub)}
+.kpi.alert{border-color:color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.kpi.good{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.dashcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tl{display:flex;gap:9px;padding:9px 0;border-top:1px dashed var(--line);align-items:flex-start}
+.tl:first-child{border-top:0}
+.tl .ic{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:var(--card2);flex:none;font-size:14px}
+.tl .t{font-size:13px;font-weight:700;line-height:1.35;word-break:break-all}
+.tl .s{font-size:11px;color:var(--sub2);margin-top:2px}
+.tl.done .t{color:var(--sub);text-decoration:line-through}
+.nitem{display:flex;gap:8px;padding:9px 0;border-top:1px dashed var(--line);align-items:flex-start}
+.nitem:first-child{border-top:0}
+.nitem .t{font-size:13px;font-weight:700;line-height:1.35;word-break:break-all}
+.nitem .s{font-size:11px;color:var(--sub2);margin-top:2px}
+.nitem.read .t{color:var(--sub);font-weight:600}
+.chgrp{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.chgrp .hd{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;margin-bottom:2px}
+.dashmine .mrow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.dashmine .mrow:first-of-type{border-top:0}
+.dashmine .t{font-size:13px;font-weight:700;line-height:1.35}
+.dashmine .s{font-size:11px;color:var(--sub2);margin-top:2px}
+.ck{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--sub);
+  font-size:13px;font-weight:800;flex:none;cursor:pointer;display:grid;place-items:center}
+.ck.on{background:color-mix(in srgb,var(--ok) 20%,var(--card2));border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
+.tab{min-width:60px}
+
+@media(max-width:430px){
+  .grid4{gap:6px} .kpi{padding:9px 10px} .kpi .v{font-size:17px} .kpi .k{font-size:10px}
+}
 @media(max-width:430px){
   .brand{font-size:15px;gap:6px}
   .brand small{display:none}
@@ -296,6 +331,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     <button class="tab" data-tab="paid"><span class="ic">💰</span>유료</button>
     <button class="tab" data-tab="channels"><span class="ic">🔗</span>채널</button>
     <button class="tab" data-tab="manager"><span class="ic">📋</span>관리함</button>
+    <button class="tab" data-tab="dash"><span class="ic">📊</span>대시보드</button>
     <button class="tab" data-tab="settings"><span class="ic">⚙️</span>설정</button>
   </div>
 </nav>
@@ -407,7 +443,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <div class="b-ic">🔗</div>
       <div class="grow">
         <div class="b-t">15개 채널 · 로그인 상태 관리</div>
-        <div class="b-s">가입 여부·로그인 상태를 체크하고, 웹 9곳은 PC서버에 <b>로그인 세션</b>을 한 번만 저장해 두면 캠페인 목록·자동 채우기까지 이어집니다.</div>
+        <div class="b-s">가입 여부·로그인 상태를 체크하고, 웹 10곳은 PC서버에 <b>로그인 세션</b>을 한 번만 저장해 두면 캠페인 목록·자동 채우기·<b>내 신청내역 찾기</b>까지 이어집니다.</div>
       </div>
     </div>
     <div id="chBrowserBanner"></div>
@@ -438,6 +474,36 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
         <button class="btn sm" id="btnTplSave">양식 저장</button>
         <button class="btn sm ghost" id="btnTplReset">기본값 복원</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 📊 DASHBOARD (V1.5) ============ -->
+  <section class="view" id="view-dash">
+    <div class="between" style="margin-bottom:8px;align-items:flex-start;gap:8px">
+      <div class="grow">
+        <b style="font-size:16px">📊 내 대시보드</b>
+        <div class="tiny" id="dashMeta" style="margin-top:2px;line-height:1.5">아직 불러오지 않았습니다 — [🔄 현황·공지 새로고침]을 누르면 저장된 로그인으로 채널별 신청 내역·공지를 읽어옵니다.</div>
+      </div>
+      <button class="btn primary sm" id="btnDashSync">🔄 현황·공지 새로고침</button>
+    </div>
+    <div id="dashBanner"></div>
+
+    <div class="grid4" id="dashKpi"></div>
+
+    <h2 class="sec">🔔 알림 · 마감 임박 타임라인 <span class="sp" id="dashTlN"></span></h2>
+    <div class="dashcard" id="dashTimeline"></div>
+
+    <h2 class="sec">📢 채널 공지 · 당첨 발표 <span class="sp">실제 접속 수집</span></h2>
+    <div class="chips" id="dashNoticeFilters"></div>
+    <div class="dashcard" id="dashNotices"></div>
+    <div id="dashNoticeReasons"></div>
+
+    <h2 class="sec">📋 채널별 내 신청 현황 <span class="sp" id="dashMineN"></span></h2>
+    <div class="dashcard dashmine" id="dashMine"></div>
+
+    <div class="tiny" style="margin-top:8px;line-height:1.6">
+      · 채널 마이페이지에서 실제로 읽은 값만 표시합니다(가짜 데이터 0건). 앱 전용 5곳(배민·카카오·토스·리뷰노마드·챌린저스)은 자동 접속이 안 되므로 원터치 열기·빠른 기록을 쓰세요.<br>
+      · 세션 쿠키·토큰은 이 기기와 PC에만 저장되고 서버·클라우드로는 나가지 않습니다.
     </div>
   </section>
 
@@ -643,9 +709,11 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
    - V1.3.2: PC서버 1.3.2 — 레뷰 실시간 조회(렌더) 수정: 임시 헤드리스 브라우저 + 세션 쿠키, 창 깜빡임 없음
    - V1.4: 레뷰 카테고리 확장(공개 API, 150건 안팎)·무신사 체험단 수집 추가,
            앱 전용 5곳(배민·카카오·토스·리뷰노마드·챌린저스) 원터치 열기 + 빠른 관리함 등록
+   - V1.5: 📊 내 대시보드 탭 — 신청 현황·공지·알림 통합 보드,
+           마이페이지 독립 파싱(따로 신청한·지난 내역까지), 채널 공지·당첨 발표 수집
    - 저장: localStorage(rhpro.v1) + PC서버 /api/state + Firestore(users/{uid}/review_hunter/*)
    ============================================================ */
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.5.0";
 const KEY = "rhpro.v1";
 const DEFAULT_SERVER = (function(){
   // PC서버가 직접 서빙하는 경우(/app/)에는 같은 주소를 그대로 쓰고,
@@ -697,8 +765,9 @@ const CHANNELS = [
    web:"app", login:["토스 계정"], note:"토스 앱 안의 쇼핑·리뷰 이벤트. 앱 전용.", paid:false}
 ];
 const CH = Object.fromEntries(CHANNELS.map(c => [c.id, c]));
-/* V1.4 — PC 로그인 세션을 저장할 수 있는 웹 채널(PC서버 SESSION_CHANNELS 와 같은 목록) */
-const SESSION_IDS = new Set(["reviewnote","chvu","stylec","reviewplace","dinnerqueen","ccup","revu","supermembers","solishop"]);
+/* V1.4 — PC 로그인 세션을 저장할 수 있는 웹 채널(PC서버 SESSION_CHANNELS 와 같은 목록)
+   V1.5: 무신사 체험단(프리유저) 마이페이지 신청내역도 읽도록 musinsa 추가 (10곳) */
+const SESSION_IDS = new Set(["reviewnote","chvu","stylec","reviewplace","dinnerqueen","ccup","revu","supermembers","solishop","musinsa"]);
 /* V1.4 — 앱 전용 5곳: 웹 목록이 없어 폰 앱으로만 열립니다. 스킴을 먼저 시도하고, 안 열리면 웹으로 넘어갑니다. */
 const APP_ONLY = [
   {id:"baemin", name:"배민", emoji:"🛵", scheme:"baemin://", web:"https://www.baemin.com/", hint:"배민 앱 → 리뷰·체험 이벤트"},
@@ -739,19 +808,22 @@ function blankState(){
     accounts:{},
     applications:{},
     interests:{},
+    notices:null,                 // V1.5: 마지막으로 읽은 채널 공지·당첨 발표(PC서버 실제 수집)
     templates:{apply:DEFAULT_TPL},
     meta:{
-      at:{settings:0, filters:0, templates:0, auto:0},
+      at:{settings:0, filters:0, templates:0, auto:0, dash:0},
       tomb:{applications:{}, accounts:{}, interests:{}},
+      noticeRead:{},             // V1.5: 대시보드 알림·공지 읽음 표시
       filters:null, cloudAt:null, cloudEmail:null
     },
     savedAt:new Date().toISOString()
   };
 }
 function normMeta(m){
-  const o = Object.assign({at:{}, tomb:{}, filters:null, cloudAt:null, cloudEmail:null}, m||{});
-  o.at = Object.assign({settings:0, filters:0, templates:0, auto:0}, (m&&m.at)||{});
+  const o = Object.assign({at:{}, tomb:{}, filters:null, cloudAt:null, cloudEmail:null, noticeRead:{}}, m||{});
+  o.at = Object.assign({settings:0, filters:0, templates:0, auto:0, dash:0}, (m&&m.at)||{});
   o.tomb = Object.assign({applications:{}, accounts:{}, interests:{}}, (m&&m.tomb)||{});
+  o.noticeRead = Object.assign({}, (m&&m.noticeRead)||{});
   return o;
 }
 let S = load();
@@ -1385,6 +1457,12 @@ function showMyNotice(text, tone, ms){
 function hideMyNotice(){ const el=$("#myNotice"); if(el){ el.hidden = true; el.innerHTML=""; } }
 
 /* 수동 신청/당첨 내역을 관리함에 합칩니다 (가짜 데이터 없음 — PC서버가 읽은 값만) */
+function titleHash(s){
+  let h = 5381;
+  const t = String(s||"");
+  for(let i=0;i<t.length;i++) h = ((h*33) ^ t.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
 function upsertAppFromStatus(m){
   if(!m || !m.title) return null;
   const nt = normTitle(m.title);
@@ -1394,7 +1472,8 @@ function upsertAppFromStatus(m){
     const found = Object.values(S.applications||{}).find(a=>a && (normTitle(a.title)===nt || (nt.length>10 && normTitle(a.title).slice(0,18)===nt.slice(0,18))));
     if(found) key = found.key;
   }
-  if(!key) key = hit ? hit.id : ("my:" + nt.slice(0,60));
+  // V1.5: 리뷰헌터에 없던 캠페인(따로 신청한 것·지난 내역)도 채널+제목으로 키를 만들어 빠짐없이 기록
+  if(!key) key = hit ? hit.id : ("my:" + (m.channel || hit && hit.channel || "etc") + ":" + titleHash(nt));
   const cur = S.applications[key];
   if(!cur){
     if(!m.status || m.status==="관심") return null;
@@ -1403,25 +1482,28 @@ function upsertAppFromStatus(m){
       channelName: m.channel_name || (hit&&hit.channel_name) || (CH[m.channel]||{}).name || m.channel || "",
       title: m.title, offer: (hit&&hit.offer) || "", url: m.url || (hit&&hit.url) || "",
       costType: (hit&&hit.cost_type) || "", status: m.status,
-      appliedAt: m.applied_at || new Date().toISOString(), dueAt: m.due_at || "", draft: ""
+      appliedAt: m.applied_at || new Date().toISOString(), dueAt: m.due_at || "", draft:"",
+      source: m.source || "matched", discovered: m.source === "mypage"
     });
-    return {key, created:true, prev:null};
+    return {key, created:true, prev:null, discovered: m.source === "mypage"};
   }
   const prev = cur.status;
   let changed = false;
   if(m.status && m.status!==cur.status){ cur.status = m.status; changed = true; }
   if(m.due_at && m.due_at!==cur.dueAt){ cur.dueAt = m.due_at; changed = true; }
   if(m.url && !cur.url){ cur.url = m.url; changed = true; }
+  if(!cur.channelId && m.channel){ cur.channelId = m.channel; changed = true; }
   if(changed) touch(cur);
-  return {key, created:false, prev, changed};
+  return {key, created:false, prev, changed, discovered:false};
 }
 function mergeMyStatus(d){
   const matched = (d && (d.matched||d.items)) || [];
-  let changed = 0, newWins = 0, created = 0;
+  let changed = 0, newWins = 0, created = 0, found = 0;
   matched.forEach(m=>{
     const r = upsertAppFromStatus(m);
     if(!r) return;
     if(r.created) created++;
+    if(r.created && r.discovered) found++;
     if(r.changed) changed++;
     const now = S.applications[r.key];
     if(now && now.status==="선정" && r.prev!=="선정") newWins++;
@@ -1429,30 +1511,286 @@ function mergeMyStatus(d){
   if(created || changed) save(true);
   if(created || changed){ renderManager(); renderHome(); renderPaid(); }
   if(newWins) showMyNotice(`🎉 새로 <b>선정·당첨</b> 된 캠페인 ${newWins}건이 있습니다. 리뷰 마감일을 확인하세요.`, "ok", 15000);
-  return {changed, newWins, created};
+  return {changed, newWins, created, found};
 }
 async function syncMyStatus(silent){
+  return dashSync(silent);
+}
+
+/* ============================================================
+   📊 V1.5 내 대시보드 — 신청 현황 · 공지 · 알림 통합 보드
+   · [🔄 현황·공지 새로고침] → POST /api/dashboard/sync
+     = 저장된 로그인으로 ① 채널 마이페이지 신청내역 ② 채널 공지·당첨 발표를 동시에 읽습니다.
+     리뷰헌터에 없던 캠페인(따로 신청한 것·지난 내역)도 관리함에 새로 기록됩니다.
+   · 읽음 표시는 S.meta.noticeRead 에 남고 클라우드 users/{uid}/review_hunter/state 의 dash 필드로만 동기화합니다.
+     (세션 쿠키·토큰은 절대 올리지 않음)
+   ============================================================ */
+function noticesData(){ return (S.notices && Array.isArray(S.notices.items)) ? S.notices.items : []; }
+function noticeKeyOf(n){ return (n && (n.key || ("n:" + (n.channel||"") + ":" + titleHash(normTitle(n.title))))) || ""; }
+function noticeRead(n){ return !!((S.meta.noticeRead||{})[noticeKeyOf(n)]); }
+function setRead(key, on){
+  if(!key) return;
+  S.meta.noticeRead = S.meta.noticeRead || {};
+  if(on) S.meta.noticeRead[key] = Date.now(); else delete S.meta.noticeRead[key];
+  S.meta.at = S.meta.at || {};
+  S.meta.at.dash = Date.now();
+  save(true); cloudMark("dash");
+  renderDash();
+}
+function appDueDday(a){
+  if(!a || !a.dueAt) return null;
+  const d = new Date(String(a.dueAt).slice(0,10) + "T00:00:00");
+  if(isNaN(d)) return null;
+  const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((d - t) / 86400000);
+}
+function dashDueSoon(){ return Object.values(S.applications||{}).filter(a=>{ const n = appDueDday(a); return n!=null && n>=0 && n<=3 && ["신청완료","선정대기","선정","리뷰작성"].includes(a.status); }); }
+function dashUnread(){ return noticesData().filter(n=>!noticeRead(n)); }
+function dashTimelineItems(){
+  const out = [];
+  const R = S.meta.noticeRead || {};
+  Object.values(S.applications||{}).forEach(a=>{
+    if(!a || !a.title) return;
+    const ak = "a:" + (a.key || normTitle(a.title));
+    const n = appDueDday(a);
+    const soon = (n!=null && n>=0 && n<=3 && ["신청완료","선정대기","선정","리뷰작성"].includes(a.status));
+    // 마감 임박이면 그 줄 하나로 보여 줍니다(같은 캠페인을 두 줄로 놓지 않음)
+    if(soon){
+      const dk = "d:" + (a.key || normTitle(a.title));
+      out.push({type:"due", key:dk, icon: n===0?"⏰":"📌", title:a.title,
+                sub:`${a.channelName||a.channelId||""} · ${a.status} · ${n===0?"오늘 마감":"D-"+n+" 마감"}`,
+                at:a.dueAt ? String(a.dueAt).slice(0,10) : "", read:!!R[dk], order:1, app:a});
+    }else if(a.status === "선정"){
+      out.push({type:"win", key:ak, icon:"🎉", title:a.title,
+                sub:`${a.channelName||a.channelId||""} · 선정·당첨${a.dueAt?` · 마감 ${a.dueAt}`:""}`,
+                at:a.updatedAt || a.appliedAt || "", read:!!R[ak], order:2, app:a});
+    }
+  });
+  noticesData().slice(0,60).forEach(n=>{
+    out.push({type:"notice", key:noticeKeyOf(n), icon:n.kind==="winner"?"🏆":"📢", title:n.title,
+              sub:`${n.channel_name||n.channel} · ${n.date||"날짜 미상"}${n.kind==="winner"?" · 당첨 발표":" · 공지"}`,
+              at:n.date || "", read:noticeRead(n), order:3, notice:n});
+  });
+  out.sort((x,y)=>{
+    if(x.read !== y.read) return x.read ? 1 : -1;
+    if(x.order !== y.order) return x.order - y.order;
+    return String(y.at||"").localeCompare(String(x.at||""));
+  });
+  return out;
+}
+function renderDashKpi(){
+  const c = myCounts();
+  const due = dashDueSoon();
+  const unread = dashUnread();
+  const mine = Object.keys(S.applications||{}).length;
+  const cards = [
+    {k:"pending", cls:"", ic:"📝", label:"신청중", v:c.pending||0, small:"건", act:"dashkpi"},
+    {k:"won", cls:(c.won?"good":""), ic:"🎉", label:"선정·당첨", v:c.won||0, small:"건", act:"dashkpi"},
+    {k:"due", cls:(due.length?"alert":""), ic:"⏰", label:"리뷰 마감 임박(D-3)", v:due.length, small:"건", act:"dashkpi"},
+    {k:"new", cls:(unread.length?"alert":""), ic:"🔔", label:"새 알림·공지", v:unread.length, small:"건", act:"dashkpi"}
+  ];
+  const el = $("#dashKpi");
+  if(el) el.innerHTML = cards.map(cd=>`<div class="kpi ${cd.cls}" data-act="${cd.act}" data-k="${cd.k}">
+      <div class="k">${cd.ic} ${esc(cd.label)}</div>
+      <div class="v">${cd.v}<small>${cd.small}</small></div></div>`).join("") +
+    `<div class="tiny" style="grid-column:1/-1;margin-top:2px">관리함 전체 <b>${mine}</b>건 · ${S.notices && S.notices.at ? "공지 " + noticesData().length + "건 수집" : "공지 아직 안 읽음"}</div>`;
+}
+function renderDashTimeline(){
+  const list = dashTimelineItems();
+  const n = $("#dashTlN"); if(n) n.textContent = list.length ? `${list.filter(x=>!x.read).length}건 새 알림 · 전체 ${list.length}건` : "";
+  const el = $("#dashTimeline"); if(!el) return;
+  if(!list.length){
+    el.innerHTML = `<div class="tiny" style="padding:8px 0;line-height:1.6">아직 알림이 없습니다.<br>[🔄 현황·공지 새로고침]으로 채널 마이페이지·공지를 읽어오거나, 캠페인 카드의 [신청완료 표시]로 기록하세요.</div>`;
+    return;
+  }
+  el.innerHTML = list.slice(0, 40).map(t=>`<div class="tl ${t.read?"done":""}">
+      <div class="ic">${t.icon}</div>
+      <div class="grow">
+        <div class="t">${esc(t.title)}</div>
+        <div class="s">${esc(t.sub)}</div>
+      </div>
+      ${t.app && t.app.url ? `<button class="btn sm ghost" data-act="openurl" data-url="${esc(t.app.url)}" data-ch="${esc(t.app.channelId||"")}">공식</button>` : (t.notice && t.notice.url ? `<button class="btn sm ghost" data-act="openurl" data-url="${esc(t.notice.url)}" data-ch="${esc(t.notice.channel||"")}">원문</button>` : "")}
+      <button class="ck ${t.read?"on":""}" data-act="dashread" data-rk="${esc(t.key)}" data-on="${t.read?0:1}" title="읽음 표시">${t.read?"✓":""}</button>
+    </div>`).join("");
+}
+function renderDashNotices(){
+  const items = noticesData();
+  const res = (S.notices && S.notices.results) || [];
+  UI.dashNotice = UI.dashNotice || "all";
+  const filt = UI.dashNotice;
+  const chans = Array.from(new Set(items.map(n=>n.channel)));
+  const chips = [`<button class="fchip ${filt==="all"?"active":""}" data-dnf="all">전체 ${items.length}</button>`,
+    `<button class="fchip ${filt==="winner"?"active":""}" data-dnf="winner">🏆 당첨·발표 ${items.filter(n=>n.kind==="winner").length}</button>`,
+    `<button class="fchip ${filt==="notice"?"active":""}" data-dnf="notice">📢 공지 ${items.filter(n=>n.kind!=="winner").length}</button>`]
+    .concat(chans.map(c=>`<button class="fchip ${filt===c?"active":""}" data-dnf="${esc(c)}">${esc((CH[c]||{}).name||c)} ${items.filter(n=>n.channel===c).length}</button>`));
+  const fel = $("#dashNoticeFilters"); if(fel) fel.innerHTML = chips.join("");
+  const sel = items.filter(n=>filt==="all" ? true : (filt==="winner" ? n.kind==="winner" : (filt==="notice" ? n.kind!=="winner" : n.channel===filt)));
+  const el = $("#dashNotices");
+  if(el){
+    if(!S.notices){
+      el.innerHTML = `<div class="tiny" style="padding:8px 0;line-height:1.6">공지·당첨 발표를 아직 읽지 않았습니다.<br>[🔄 현황·공지 새로고침]을 누르면 PC서버가 채널 공지 게시판을 실제로 열어 최신 글을 모아옵니다.</div>`;
+    }else if(!sel.length){
+      el.innerHTML = `<div class="tiny" style="padding:8px 0">해당하는 공지가 없습니다.${items.length?"" : " 읽은 공지 0건 — 아래 채널별 사유를 확인하세요."}</div>`;
+    }else{
+      const groups = {};
+      sel.forEach(n=>{ (groups[n.channel] = groups[n.channel] || []).push(n); });
+      el.innerHTML = Object.keys(groups).map(c=>`<div class="chgrp">
+          <div class="hd">${esc((CH[c]||{}).name || groups[c][0].channel_name || c)} <span class="badge">${groups[c].length}</span></div>
+          ${groups[c].slice(0,12).map(n=>`<div class="nitem ${noticeRead(n)?"read":""}">
+            <button class="ck ${noticeRead(n)?"on":""}" data-act="dashread" data-rk="${esc(noticeKeyOf(n))}" data-on="${noticeRead(n)?0:1}" title="읽음 표시">${noticeRead(n)?"✓":""}</button>
+            <div class="grow"><div class="t">${n.kind==="winner"?"🏆 ":""}${esc(n.title)}</div>
+              <div class="s">${esc(n.date||"날짜 미상")}${n.kind==="winner"?" · 당첨 발표":""}</div></div>
+            ${n.url?`<button class="btn sm ghost" data-act="openurl" data-url="${esc(n.url)}" data-ch="${esc(n.channel)}">원문</button>`:""}
+          </div>`).join("")}
+        </div>`).join("");
+    }
+  }
+  const rel = $("#dashNoticeReasons");
+  if(rel){
+    const bad = res.filter(r=>r.status!=="ok");
+    rel.innerHTML = (!S.notices || !bad.length) ? "" : `<div class="card" style="margin-top:10px;font-size:12px;line-height:1.6">
+      <b>채널별 사유</b> <span class="tiny">(가짜 공지는 넣지 않습니다)</span>
+      ${bad.map(r=>`<div class="calcrow" style="align-items:flex-start;gap:8px"><span style="flex:none">
+        <span class="badge ${r.status==="ok"?"live":""}">${esc(nStatusLabel(r.status))}</span></span>
+        <b style="font-weight:700;text-align:right;font-size:11.5px;line-height:1.5">${esc(r.name||r.channel)} · ${esc(r.reason||"")}</b></div>`).join("")}
+    </div>`;
+  }
+}
+function nStatusLabel(s){
+  return ({"ok":"수집","no_session":"로그인 필요","login":"로그인 만료","blocked":"차단",
+           "no_notice_page":"공개 공지 없음","empty":"0건","error":"오류"})[s] || s;
+}
+function renderDashMine(){
+  const groups = {};
+  Object.values(S.applications||{}).forEach(a=>{
+    if(!a) return;
+    const c = a.channelId || "etc";
+    (groups[c] = groups[c] || []).push(a);
+  });
+  const ids = Object.keys(groups).sort((a,b)=>{
+    const fa = APP_ONLY.some(x=>x.id===a), fb = APP_ONLY.some(x=>x.id===b);
+    if(fa!==fb) return fa?1:-1;
+    return groups[b].length - groups[a].length;
+  });
+  const nEl = $("#dashMineN");
+  if(nEl) nEl.textContent = ids.length ? `${ids.length}개 채널 · ${Object.keys(S.applications||{}).length}건` : "";
+  const el = $("#dashMine"); if(!el) return;
+  if(!ids.length){
+    el.innerHTML = `<div class="tiny" style="padding:8px 0;line-height:1.6">아직 기록된 신청이 없습니다.<br>[🔄 현황·공지 새로고침]으로 채널 마이페이지를 읽거나, 앱에서 신청한 캠페인은 [➕ 빠른 관리함 등록]으로 남겨 두세요.</div>`;
+    return;
+  }
+  el.innerHTML = ids.map(cid=>{
+    const list = groups[cid].slice().sort((a,b)=>String(a.dueAt||"9999").localeCompare(String(b.dueAt||"9999")));
+    const appOnly = APP_ONLY.find(x=>x.id===cid);
+    const ch = CH[cid] || {};
+    const link = ch.url || ch.home || (appOnly && appOnly.web) || "";
+    return `<div class="chgrp">
+      <div class="hd">${appOnly ? (appOnly.emoji||"📱") + " " : "🔗 "}${esc(ch.name || (appOnly&&appOnly.name) || list[0].channelName || cid)}
+        <span class="badge">${list.length}</span>
+        ${appOnly?`<span class="badge app">앱 전용 · 자동 접속 불가</span>`:""}
+        <span style="margin-left:auto;display:flex;gap:6px">
+          ${link?`<button class="btn sm ghost" data-act="openurl" data-url="${esc(link)}" data-ch="${esc(cid)}">페이지</button>`:""}
+          ${appOnly?`<button class="btn sm ghost" data-act="appopen" data-app="${esc(cid)}">📱 앱</button>`:""}
+          <button class="btn sm ghost" data-act="quickadd" data-ch="${esc(cid)}">➕ 기록</button>
+        </span></div>
+      ${list.map(a=>`<div class="mrow">
+        <div class="grow"><div class="t">${statusEmoji(a.status)} ${esc(a.title||"")} ${a.discovered?`<span class="badge live">새로 찾음</span>`:""}</div>
+          <div class="s">${esc(a.status||"")}${a.dueAt?` · 마감 ${esc(a.dueAt)}${(appDueDday(a)!=null && appDueDday(a)>=0 && appDueDday(a)<=3)?` (${ddayText(appDueDday(a))})`:''}`:""}${a.source==="mypage"?" · 마이페이지에서 읽음":""}</div></div>
+        <button class="btn sm ghost" data-act="dashstatus" data-key="${esc(a.key)}">상태</button>
+        ${a.url?`<button class="btn sm ghost" data-act="openurl" data-url="${esc(a.url)}" data-ch="${esc(cid)}">공식</button>`:""}
+      </div>`).join("")}
+    </div>`;
+  }).join("");
+}
+function renderDash(){
+  if(!$("#view-dash")) return;
+  renderDashKpi();
+  renderDashTimeline();
+  renderDashNotices();
+  renderDashMine();
+  const meta = $("#dashMeta");
+  if(meta){
+    if(S.notices && S.notices.at){
+      const res = S.notices.results || [];
+      const ok = res.filter(r=>r.status==="ok").length;
+      meta.innerHTML = `마지막 새로고침 <b>${fmtWhen(S.notices.at)}</b> · 공지 <b>${noticesData().length}</b>건(${ok}곳 수집)` +
+        ` · 관리함 <b>${Object.keys(S.applications||{}).length}</b>건` +
+        (S.meta.cloudAt ? ` · ☁️ ${fmtWhen(S.meta.cloudAt)}` : "");
+    }else{
+      meta.textContent = "아직 불러오지 않았습니다 — [🔄 현황·공지 새로고침]을 누르면 저장된 로그인으로 채널별 신청 내역·공지를 읽어옵니다.";
+    }
+  }
+  const banner = $("#dashBanner");
+  if(banner){
+    if(!S.settings.serverOk){
+      banner.innerHTML = `<div class="banner" style="margin-bottom:10px"><div class="b-ic">🖥️</div>
+        <div class="grow"><div class="b-t">PC서버를 연결하면 대시보드가 채워집니다</div>
+        <div class="b-s">채널 마이페이지·공지는 PC서버가 저장된 로그인으로 실제 접속해 읽습니다. 폰에서는 <b>http://PC아이피:8787/app/</b> 로 열어야 합니다.</div></div>
+        <button class="btn sm" data-go="settings">설정</button></div>`;
+    }else banner.innerHTML = "";
+  }
+}
+async function dashSync(silent){
   if(!S.settings.serverOk){
-    if(!silent) toast("PC서버를 먼저 연결하세요 — 내 신청현황은 PC서버가 저장된 세션으로 읽습니다");
+    if(!silent) toast("PC서버를 먼저 연결하세요 — 대시보드는 PC서버가 저장된 로그인으로 읽습니다");
     return null;
   }
+  const btn = $("#btnDashSync");
+  const old = btn ? btn.textContent : "";
+  if(btn){ btn.disabled = true; btn.textContent = "⏳ 읽는 중…"; }
+  const meta = $("#dashMeta");
+  if(meta) meta.textContent = "채널 마이페이지·공지를 실제로 읽는 중입니다… (채널 수에 따라 30초~2분)";
   const payload = [], seen = new Set();
   allItems().forEach(it=>{ if(it.id && !seen.has(it.id)){ seen.add(it.id); payload.push({id:it.id, title:it.title, channel:it.channel, url:it.url}); } });
   Object.values(S.applications||{}).forEach(a=>{ if(a && a.key && !seen.has(a.key)){ seen.add(a.key); payload.push({id:a.key, title:a.title, channel:a.channelId, url:a.url}); } });
-  if(!silent) toast("🔄 채널 마이페이지에서 내 신청 현황을 읽는 중…");
-  const d = await api("/api/campaigns/my-status", {method:"POST", timeout:150000, body:{channel:"all", titles:payload.slice(0,500)}});
+  const d = await api("/api/dashboard/sync", {method:"POST", timeout:240000,
+                        body:{channel:"all", titles:payload.slice(0,800), refresh:true}});
+  if(btn){ btn.disabled = false; btn.textContent = old || "🔄 현황·공지 새로고침"; }
   if(!d || !d.ok){
-    if(!silent) toast((d && (d.message||d.error)) || "내 신청현황을 읽지 못했습니다");
+    if(meta) meta.textContent = "읽지 못했습니다: " + ((d && (d.error||d.message)) || "PC서버 응답 없음");
+    if(!silent) toast((d && (d.message||d.error)) || "대시보드를 읽지 못했습니다");
     return d;
   }
-  const r = mergeMyStatus(d);
-  const res = d.results || [];
+  const my = d.my_status || {}, nt = d.notices || {};
+  const r = mergeMyStatus(my);
+  if(nt && nt.ok){
+    S.notices = {at: nt.checked_at || new Date().toISOString(), items: nt.items || [],
+                 results: nt.results || [], total: nt.total || 0, by_status: nt.by_status || {}};
+  }
+  S.meta.at = S.meta.at || {};
+  S.meta.at.dash = Date.now();
+  save(true); cloudMark("dash");
+  renderDash(); renderAll();
+  const res = (my && my.results) || [];
   const okCh = res.filter(x=>x.status==="ok").length;
   const noSess = res.filter(x=>x.status==="no_session").length;
-  const n = (d.matched||[]).length;
-  if(!silent || r.newWins) toast(`🔄 확인 ${n}건 · 성공 ${okCh}곳${noSess?` · 로그인 필요 ${noSess}곳`:""}${r.newWins?` · 🎉 새 선정 ${r.newWins}건`:r.created?` · 새 기록 ${r.created}건`:""}`);
-  if(!silent && !n) showMyNotice(`읽어온 신청 내역이 없습니다${noSess?` — ${noSess}곳은 저장된 로그인이 없습니다`:''}. [채널] 탭에서 🔑 PC 로그인 연결을 해두면 자동으로 확인됩니다.`, "warn", 12000);
+  const nItems = (my && my.matched || []).length;
+  if(!silent || r.newWins){
+    toast(`🔄 신청 ${nItems}건(성공 ${okCh}곳${noSess?`·로그인 필요 ${noSess}곳`:''}) · 공지 ${(nt && nt.total)||0}건` +
+      `${r.found?` · 새로 찾음 ${r.found}건`:''}${r.newWins?` · 🎉 새 선정 ${r.newWins}건`:''}`);
+  }
+  if(!silent && !nItems){
+    showMyNotice(`채널 마이페이지에서 신청 내역을 찾지 못했습니다${noSess?` — ${noSess}곳은 저장된 로그인이 없습니다`:''}. [채널] 탭의 🔑 PC 로그인 연결로 1회 로그인해 두면 다음 새로고침부터 모두 찾아옵니다.`, "warn", 14000);
+  }
   return d;
+}
+function openDashStatus(key){
+  const a = S.applications[key]; if(!a) return;
+  openSheet(`<h3>상태 · 마감일 기록</h3>
+    <div class="muted" style="margin-bottom:8px">${esc(a.channelName||a.channelId||"")} · ${esc(a.title||"")}</div>
+    <div class="field"><label class="f">상태</label><select id="dsStatus">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select></div>
+    <div class="field"><label class="f">리뷰 마감일</label><input type="date" id="dsDue" value="${esc((a.dueAt||"").slice(0,10))}"></div>
+    <div class="row" style="gap:6px"><button class="btn primary" data-act="dashstatusave" data-key="${esc(key)}">저장</button>
+      <button class="btn ghost" data-act="close">닫기</button></div>`);
+}
+function saveDashStatus(key){
+  const a = S.applications[key]; if(!a) return;
+  const st = ($("#dsStatus")||{}).value, due = ($("#dsDue")||{}).value;
+  if(st) a.status = st;
+  a.dueAt = due || "";
+  touch(a); save(true); cloudMark("dash");
+  closeSheet(); renderAll(); renderDash();
+  toast("상태를 저장했어요");
 }
 
 /* 수동 신청 후 돌아왔을 때 원터치 확인 */
@@ -2281,14 +2619,16 @@ function go(tab){
   $$("section.view").forEach(v=>v.classList.toggle("active", v.id==="view-"+tab));
   window.scrollTo({top:0,behavior:"smooth"});
   if(tab==="manager") renderManager();
+  if(tab==="dash") renderDash();
   if(tab==="channels"){ renderChannels(); renderBrowserBanner(); if(S.settings.serverOk) loadBrowserStatus(true); }
   if(tab==="settings"){ renderBrowserStatusCard(); if(S.settings.serverOk) loadBrowserStatus(true); }
   if(tab==="settings" && !$("#serverInfo").innerHTML.trim()) healthCheck(false);
 }
 
 document.addEventListener("click", async (e)=>{
-  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl],[data-automedia],[data-autoplace],[data-my]");
+  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl],[data-automedia],[data-autoplace],[data-my],[data-dnf]");
   if(!t) return;
+  if(t.dataset.dnf){ UI.dashNotice = t.dataset.dnf; renderDash(); return; }
   if(t.dataset.tab){ go(t.dataset.tab); return; }
   if(t.dataset.go){ go(t.dataset.go); return; }
   if(t.dataset.my !== undefined){
@@ -2354,7 +2694,18 @@ document.addEventListener("click", async (e)=>{
   if(act==="appweb"){ const a=APP_ONLY.find(x=>x.id===t.dataset.app); if(a&&a.web) window.open(a.web,"_blank","noopener"); else toast("공개 웹 주소가 없습니다"); return; }
   if(act==="apprecord"){ openQuickAdd({ch:t.dataset.app}); return; }
   if(act==="qasave"){ quickAddSave(); return; }
-  if(act==="quickadd"){ openQuickAdd(); return; }
+  if(act==="quickadd"){ openQuickAdd({ch:t.dataset.ch}); return; }
+  /* V1.5 📊 대시보드 */
+  if(act==="dashread"){ setRead(t.dataset.rk, t.dataset.on==="1"); return; }
+  if(act==="dashstatus"){ openDashStatus(t.dataset.key); return; }
+  if(act==="dashstatusave"){ saveDashStatus(t.dataset.key); return; }
+  if(act==="dashkpi"){
+    const k = t.dataset.k;
+    if(k==="new"){ const el=$("#dashTimeline"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"center"}); }
+    else if(k==="due"){ const el=$("#dashMine"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+    else go("manager");
+    return;
+  }
   if(act==="pcupdatego"){ pcUpdateGo(); return; }
   if(act==="autoapply"){ autoApplyItem(t.dataset.id); return; }
   if(act==="autorungo"){ autoRunGo(); return; }
@@ -2473,9 +2824,10 @@ function applyTheme(mode){
   S.settings.theme = mode; save();
   try{ document.querySelector('meta[name=theme-color]').setAttribute("content", mode==="dark"?"#0f1220":"#f4f6fb"); }catch(e){}
 }
-function renderAll(){ renderHome(); renderPaid(); renderChannels(); renderManager(); paintServerBadge(); renderBrowserBanner(); renderBrowserStatusCard(); }
+function renderAll(){ renderHome(); renderPaid(); renderChannels(); renderManager(); renderDash(); paintServerBadge(); renderBrowserBanner(); renderBrowserStatusCard(); }
 
 $("#btnLive").onclick = ()=>{ fetchLive(false).then(()=>{ if(S.settings.serverOk) syncMyStatus(true); }); };
+$("#btnDashSync").onclick = ()=>dashSync(false);
 $("#btnRefreshCache").onclick = ()=>{ fetchLive(true).then(()=>{ if(S.settings.serverOk) syncMyStatus(true); }); };
 $("#btnServer").onclick = ()=>go("settings");
 $("#btnVersion").onclick = ()=>checkVersion(false);
@@ -2710,6 +3062,12 @@ const RH_CLOUD = (function(){
     return {media:Array.from(UI.media||[]), place:UI.place, channel:UI.channel, sort:UI.sort,
             paidFilter:UI.paidFilter, chFilter:UI.chFilter, mFilter:UI.mFilter};
   }
+  /* V1.5: 📊 대시보드 알림 읽음 상태 — 값은 '읽은 시각'만(문자열 키 + 숫자). 세션·토큰과 무관합니다. */
+  function dashReadRows(){
+    const r = (S.meta && S.meta.noticeRead) || {};
+    return Object.keys(r).sort((a,b)=>Number(r[b]||0)-Number(r[a]||0)).slice(0,300)
+      .map(k=>[String(k), Number(r[k]||0)]);
+  }
   function stateDoc(){
     const A = (S.meta && S.meta.at) || {};
     const settings = {};
@@ -2725,6 +3083,7 @@ const RH_CLOUD = (function(){
       templatesAt: Number(A.templates||0),
       filters: cloudFilters(), filtersAt: Number(A.filters||0),
       auto: safe(autoCfg()), autoAt: Number(A.auto||0),
+      dash: {read: dashReadRows(), at: Number(A.dash||0)}, dashAt: Number(A.dash||0),
       tomb: tombRows()
     });
   }
@@ -2811,6 +3170,17 @@ const RH_CLOUD = (function(){
       }
       // 6) 다른 기기의 삭제 표시
       if(mergeTomb(remote.tomb)) changed = true;
+      // 7) 📊 대시보드 알림 읽음 상태(더 늦게 읽은 쪽을 남김)
+      const dsh = remote.dash || {};
+      if(Array.isArray(dsh.read)){
+        S.meta.noticeRead = S.meta.noticeRead || {};
+        dsh.read.forEach(row=>{
+          if(!Array.isArray(row) || row.length < 2) return;
+          const k = String(row[0]), ms = Number(row[1]||0);
+          if(!(Number(S.meta.noticeRead[k]||0) >= ms)){ S.meta.noticeRead[k] = ms; changed = true; }
+        });
+      }
+      if(Number(dsh.at||0) > Number(A.dash||0)){ A.dash = Number(dsh.at||0); }
     }catch(e){ console.warn("[RH cloud] merge", e); }
     finally{ C.applying = false; }
     return changed;

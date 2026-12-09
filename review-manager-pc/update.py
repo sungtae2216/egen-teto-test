@@ -51,7 +51,7 @@ VERSION_FILE = os.path.join(APP_DIR, "version.json")
 STATE_FILE = os.path.join(APP_DIR, "_update_state.json")
 BACKUP_ROOT = os.path.join(APP_DIR, "_update_backup")
 
-UA = "ReviewHunter-PC-Updater/1.3 (+https://github.com/%s)" % REPO
+UA = "ReviewHunter-PC-Updater/1.5 (+https://github.com/%s)" % REPO
 
 # ---- 절대 보존 규칙 ----------------------------------------------------------
 PROTECTED_DIRS = {

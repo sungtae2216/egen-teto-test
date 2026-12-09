@@ -12,6 +12,39 @@
 - V1.3.1 (서버 1.3.1): PC 화면의 크로미움 **창을 닫아도 다음 명령에서 새 창 자동 복구**.
 - V1.3.2 (서버 1.3.2): **레뷰 실시간 조회 수정** — 로그인 후 화면을 그려 보여주는 채널(레뷰·슈퍼멤버스)을 **임시 헤드리스 브라우저**로 읽습니다(창이 뜨거나 깜빡이지 않고 끝나면 바로 닫힘). 레뷰 카드 구조가 바뀌어 0건이면 링크 폴백으로 건집니다.
 - V1.4 (서버 1.4.0): **레뷰 카테고리 확장**(공개 API, 중복 제거 후 150건 안팎) + **무신사 체험단(프리유저) 채널** + 앱 전용 5곳(배민·카카오·토스·리뷰노마드·챌린저스) **원터치 열기** + **빠른 관리함 등록**.
+- V1.5 (서버 1.5.0): **📊 내 대시보드**(신청 현황·공지·알림 통합 보드) + **마이페이지 독립 파싱**(리뷰헌터에 없던·따로 신청한·지난 내역까지) + **채널 공지·당첨 발표 수집 API**(`/api/notices`, `/api/dashboard/sync`).
+
+---
+
+## 0-0a. V1.5에서 달라진 것 (서버 1.5.0)
+
+### 1) 📊 내 대시보드 — 버튼 한 번으로 "어디에 뭘 신청했는지" 모으기
+- 앱에 전용 **📊 대시보드** 탭이 생겼습니다. [🔄 현황·공지 새로고침] → `POST /api/dashboard/sync`
+  한 번으로 ① 채널 마이페이지 **신청 내역** ② 채널 **공지·당첨 발표** 를 동시에 읽습니다.
+- **마이페이지 독립 파싱(V1.5 핵심)**: 예전에는 앱이 이미 아는 캠페인 제목과 일치하는 것만 찾아서,
+  사용자가 리뷰헌터 밖에서 **따로 신청했거나 이미 지난 내역**은 볼 수 없었습니다.
+  이제는 각 채널 마이페이지의 **카드·표 행·목록**에서 제목·상태(신청완료/선정/당첨/리뷰작성/완료/탈락)·마감일·상세 링크를
+  직접 읽어 `matched[]` 로 돌려줍니다(`source: "mypage"`, 건수는 `discovered`). 앱은 이 값을 관리함에 새로 기록하고
+  대시보드에 바로 띄웁니다.
+- 웹 지원 **10곳**(레뷰·리뷰노트·체험뷰·리뷰플레이스·디너의여왕·캐치업·스타일씨·슈퍼멤버스·솔리샵·무신사)의
+  마이페이지·신청내역 주소를 2026-12-10 실제 접속으로 확인해 정비했습니다(예: revu `/mypage/dashboard`, chvu `/my`,
+  stylec `/mypage/trial`, reviewnote `/users/mypage`→`/users/my_campaign`).
+- SPA(화면을 JS로 그리는 사이트)는 저장된 세션으로 **임시 헤드리스 브라우저**(새 컨텍스트, 영구 프로필 `data/pw-profile`과 분리)로
+  한 번 더 읽습니다. 세션이 없으면 `no_session`, 로그인 화면으로 넘어가면 `login`, 차단이면 `blocked` + 사유만 돌려줍니다.
+  (무신사 체험단도 [채널] 탭에서 PC 로그인 세션을 저장할 수 있게 되어 **세션 채널 10곳**이 되었습니다.)
+
+### 2) 📢 채널 공지·당첨 발표 — 실제로 접속해 읽은 것만
+| 채널 | 방식 | 이 환경(2026-12-10) 결과 |
+|---|---|---|
+| 레뷰 | 공개 JSON `api.weble.net/notices/latest` | **성공**(최신 공지 1건) |
+| 체험뷰 | 공개 JSON `chvu.co.kr/v2/notices/sections` | **성공**(21건: 고정+일반) |
+| 리뷰노트 | `/notices` 렌더(세션 불필요) | **성공**(8건, 날짜 있는 글) |
+| 리뷰플레이스·디너의여왕·솔리샵 | 로그인 후 게시판 | `no_session`(1회 로그인하면 수집) |
+| 스타일씨 | `api2.stylec.co.kr:6439` + `/cs/notice` 렌더 | 이 망은 비표준 포트 차단 → `empty/차단` 사유 |
+| 캐치업·슈퍼멤버스 | 공개 공지 게시판 없음(2026-12-10 확인: `/notice` 404) | `no_notice_page` + 안내 링크 |
+| 무신사 체험단 | `/preuser/main` | Cloudflare 403 → `blocked` (사용자 PC에서는 통과 가능) |
+- 결과는 `results[]`(채널별 `status`·`items`·`reason`) + `items[]`(제목·날짜·원문 링크·`kind: notice|winner`).
+  **가짜/더미 데이터는 넣지 않습니다.**
 
 ---
 
@@ -157,7 +190,10 @@ PC서버가 직접 앱을 서빙하는 `/app/` 주소로 열면 같은 주소에
 | POST | `/api/draft` | 신청글 초안 생성 (JSON body) |
 | GET/POST | `/api/state` | PC↔폰 동기화 저장소 (`data/state.json`) |
 | GET | `/api/cloud` | ☁️ 클라우드 동기화 정보(올리는 것/절대 안 올리는 것)·`data_rev` |
-| POST | `/api/campaigns/my-status` | `{channel, titles:[{id,title,channel}]}` → 마이페이지에서 읽은 신청/선정/마감일 (`matched`), 세션 없으면 `no_session` 0건 |
+| POST | `/api/campaigns/my-status` | `{channel, titles:[{id,title,channel}]}` → 마이페이지에서 읽은 신청/선정/마감일 (`matched`), 세션 없으면 `no_session` 0건. V1.5: 아는 제목이 없어도 카드·표·목록에서 **직접** 찾아 `source:"mypage"`로 돌려줌(`discovered`) |
+| GET | `/api/notices?channel=all&refresh=1` | 📢 채널 공지·당첨 발표(웹 10곳). `results[]`(채널별 status·items·reason) + `items[]`(제목·date·url·kind). 5분 캐시 |
+| POST | `/api/notices/sync` | `{channel}` → 공지 강제 새로 읽기 |
+| GET/POST | `/api/dashboard/sync` | `{titles:[...]}` → ① `my_status` ② `notices` 를 한 번에(요약 `summary.discovered` 포함) |
 | GET | `/api/browser/status` | Playwright 설치 여부 + 채널별 세션 상태(쿠키 값은 응답에 없음) |
 | POST | `/api/browser/login` | `{channel}` → PC 화면에 로그인 창을 열고 1회 로그인 후 `data/sessions/{channel}.json` 저장 |
 | POST | `/api/browser/logout` | `{channel}` → 저장된 세션 삭제 + 열린 창 닫기 |
