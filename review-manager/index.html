@@ -679,10 +679,13 @@ function renderHome(){
       <div class="b-s">리뷰노트·체험뷰·스타일씨·리뷰플레이스·디너의여왕·캐치업 6곳을 PC서버가 직접 읽어옵니다. 연결 전에도 아래 채널 바로가기로 신청할 수 있어요.</div></div>
       <button class="btn sm primary" data-go="settings">설정</button></div>`;
   }else if(!S.settings.serverOk){
+    const httpsNote = location.protocol === "https:"
+      ? "폰에서는 PC서버 주소로 직접 접속하세요: <b>http://PC아이피:8787/app/</b> (깃허브 주소에서는 http 서버 호출이 막혀 있습니다)"
+      : `${esc(serverBase())} — PC에서 start.bat 실행 후 [실시간 조회]를 눌러주세요.`;
     banner.innerHTML = `<div class="banner">
       <div class="b-ic">⚠️</div>
       <div class="grow"><div class="b-t">PC 서버에 연결되지 않았습니다</div>
-      <div class="b-s">${esc(serverBase())} — PC에서 start.bat 실행 후 [실시간 조회]를 눌러주세요.</div></div>
+      <div class="b-s">${httpsNote}</div></div>
       <button class="btn sm" data-go="settings">설정</button></div>`;
   }else{
     banner.innerHTML = `<div class="banner">
