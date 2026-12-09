@@ -170,33 +170,36 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(u.compare_versions("1.3", "1.3.0"), 0)
         self.assertEqual(u.compare_versions("1.3.1", "1.3.0"), 1)
         self.assertEqual(u.compare_versions("1.3", "1.3.1"), -1)
+        # 1.3.1 → 렌더 핫픽스 1.3.2
+        self.assertEqual(u.compare_versions("1.3.2", "1.3.1"), 1)
+        self.assertEqual(u.compare_versions("1.3.2", "1.3.2"), 0)
 
-    # ---- 1-1) 저장소의 현재 버전(V1.3.1) ----
-    def test_repo_version_is_1_3_1(self):
+    # ---- 1-1) 저장소의 현재 버전(V1.3.2) ----
+    def test_repo_version_is_1_3_2(self):
         import update as u
         here = os.path.dirname(os.path.abspath(__file__))
         with open(os.path.join(here, "version.json"), "r", encoding="utf-8") as f:
             ver = json.load(f)
-        self.assertEqual(ver.get("version"), "1.3.1")
+        self.assertEqual(ver.get("version"), "1.3.2")
         with open(os.path.join(here, "server.py"), "r", encoding="utf-8") as f:
             src = f.read()
-        self.assertIn('APP_VERSION = "1.3.1"', src)
+        self.assertIn('APP_VERSION = "1.3.2"', src)
         with open(os.path.join(here, "web", "version.json"), "r", encoding="utf-8") as f:
             webver = json.load(f)
-        self.assertEqual(webver.get("version"), "1.3.1")
-        # 1.3.0 사용자가 [🔄 PC 서버 업데이트] 로 1.3.1 을 받는 경로
-        self.mock.httpd.version_payload = {"version": "1.3.1", "notes": "핫픽스"}
-        old = self.make_install("1.3.0")
+        self.assertEqual(webver.get("version"), "1.3.2")
+        # 1.3.1 사용자가 [🔄 PC 서버 업데이트] 로 1.3.2 를 받는 경로
+        self.mock.httpd.version_payload = {"version": "1.3.2", "notes": "렌더 핫픽스"}
+        old = self.make_install("1.3.1")
         mod = self.load_module(old)
         res = mod.check(timeout=5)
         self.assertTrue(res["ok"], res)
         self.assertTrue(res["updateAvailable"], res)
-        self.assertEqual(res["local"], "1.3.0")
-        self.assertEqual(res["remote"], "1.3.1")
+        self.assertEqual(res["local"], "1.3.1")
+        self.assertEqual(res["remote"], "1.3.2")
         # 같은 버전이면 업데이트 없음
-        install = self.make_install("1.3.1")
+        install = self.make_install("1.3.2")
         mod2 = self.load_module(install)
-        self.mock.httpd.version_payload = {"version": "1.3.1", "notes": "same"}
+        self.mock.httpd.version_payload = {"version": "1.3.2", "notes": "same"}
         res2 = mod2.check(timeout=5)
         self.assertTrue(res2["ok"], res2)
         self.assertFalse(res2["updateAvailable"], res2)

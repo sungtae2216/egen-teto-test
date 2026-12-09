@@ -1,7 +1,7 @@
 {
   "app": "리뷰헌터 PRO PC서버",
-  "version": "1.3.1",
-  "released": "2026-12-09",
+  "version": "1.3.2",
+  "released": "2026-12-10",
   "schema": 2,
-  "notes": "닫힌 창 자동복구(1.3.1): PC 화면의 크로미움 창을 닫으면 다음 [🔑 PC 로그인 연결]·[🚀 자동 채우기]·[공식페이지] 명령에서 새 창이 자동으로 열립니다. (이전 버전은 닫힌 창에 계속 붙잡혀 'Target page, context or browser has been closed' 오류로 창이 뜨지 않았습니다.) 로그인 도중 창을 닫아도 프로필에 남은 로그인을 다시 읽어 세션 저장을 시도합니다. data/·sessions/·config.json 보존."
+  "notes": "레뷰 실시간 조회 수정(1.3.2): 로그인 후 화면을 그려서 보여주는 채널(레뷰·슈퍼멤버스)의 실시간 조회에서 `BrowserContext has no attribute new_context`(AttributeError) 오류가 나고 창이 열렸다 닫히던 문제를 고쳤습니다. 이제 조회는 영구 프로필 대신 임시 헤드리스 브라우저(필요 시 msedge/chrome 채널 폴백)로 하고, 끝나면 컨텍스트·브라우저를 반드시 닫습니다 → PC 화면에 창이 뜨지 않고 깜빡이지 않습니다. 레뷰(revu.net)는 Angular SPA 라 카드 구조가 바뀌면 0건이 되므로 링크 기준 폴백 파서를 추가했습니다. data/·sessions/·config.json 보존."
 }

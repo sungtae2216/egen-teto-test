@@ -18,6 +18,7 @@
   7) /api/browser/status     Playwright 상태 + 채널 9곳 세션 상태(쿠키 값 비노출)
   8) 브라우저 자동화 E2E     로그인 세션 저장(fixture) → 자동 채우기 → 미제출 검증 → 로그아웃
   9) 세션 기반 수집           저장된 쿠키로 목록 파싱(레뷰/솔리샵 fixture), 세션 없으면 'login' 0건
+  9-2) _render_html E2E     (1.3.2) 임시 헤드리스 + storage_state 렌더, AttributeError 재발 없음, SPA 카드 수집, 브라우저 정리
  10) Playwright 미설치 모드  기존 수집·동기화 100% 동작 + 자동화만 503 안내
 """
 
@@ -148,7 +149,7 @@ def main():
         check("channels 14개", len(d.get("channels") or []) == 14, "n=%s" % len(d.get("channels") or []))
         check("CORS 헤더", hdr.get("Access-Control-Allow-Origin") == "*")
         check("lan_urls", bool(d.get("lan_urls")), str(d.get("lan_urls")))
-        check("health 버전 1.3.1", d.get("version") == "1.3.1", str(d.get("version")))
+        check("health 버전 1.3.2", d.get("version") == "1.3.2", str(d.get("version")))
         check("health에 cloud 정보", isinstance(d.get("cloud"), dict) and (d.get("cloud") or {}).get("enabled") is True)
         check("health에 data_rev", isinstance(d.get("data_rev"), int), str(d.get("data_rev")))
 
@@ -736,6 +737,158 @@ def main():
                 srv.delete_session("revu")
                 srv.delete_session("solishop")
                 site2.stop()
+
+        # 9-2) 1.3.2 핫픽스: _render_html 이 'BrowserContext has no attribute new_context'
+        #      (AttributeError) 없이 임시 헤드리스 브라우저로 저장 세션을 실어 렌더하는지
+        #      실제 크로미움 E2E 로 확인합니다. (QA 픽스처 없이도 돌도록 이 파일 안에서 서버를 띄움)
+        print("\n[9-2] _render_html 렌더 E2E (1.3.2 AttributeError·창 깜빡임 핫픽스)")
+        RCOOKIE = "RENDER_SESS_1a2b"
+        RCARD = ('<div class="new-campaign-card-v2 ng-scope size-lg">'
+                 '<a href="https://www.revu.net/campaign/55501">'
+                 '<img class="thumb-img" src="https://files.weble.net/campaign/data/55501/thumb200_x.jpg"></a>'
+                 '<p class="card-title">[서울] 렌더 테스트 캠페인</p>'
+                 '<p class="card-desc">방문형 · 블로그</p>'
+                 '<span>신청 1,234 <em>/</em> 20</span>'
+                 '<media-icon type="naver-color"></media-icon></div>')
+        RLOGIN = ('<html><body><h1>로그인</h1><form action="/login"><input type="text" name="email">'
+                  '<input type="password" name="password"><button>로그인</button></form></body></html>')
+        RGUARD = '<html><body><div class="new-campaign-card-v2">%s</div></body></html>' % RCARD
+        RSPA = ('<!doctype html><html><body><div id="list">목록 불러오는 중</div><script>'
+                'setTimeout(function(){document.getElementById("list").innerHTML=%s;},300);'
+                '</script></body></html>') % json.dumps(RCARD)
+
+        class RenderSite(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                pth = urllib.parse.urlparse(self.path).path
+                cookie = self.headers.get("Cookie") or ""
+                if pth == "/spa":
+                    body = RSPA
+                elif ("SESS=" + RCOOKIE) in cookie:
+                    body = RGUARD
+                else:
+                    body = RLOGIN
+                raw = body.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+
+        rport = PORT + 9
+        rsite = ThreadingHTTPServer(("127.0.0.1", rport), RenderSite)
+        rsite.daemon_threads = True
+        threading.Thread(target=rsite.serve_forever, daemon=True).start()
+        rbase = "http://127.0.0.1:%d" % rport
+        rstats0 = dict(srv._RENDER_STATS)
+        launch_calls = {"n": 0}
+        orig_launch2 = srv._launch_browser
+
+        def forbidding_launch(p, force_headless=False):
+            launch_calls["n"] += 1
+            raise RuntimeError("영구 프로필 창(_launch_browser)을 쓰면 안 됩니다")
+
+        ready_render = bool(srv.playwright_probe().get("ready"))
+        srv._launch_browser = forbidding_launch
+        try:
+            if not ready_render:
+                print("  Playwright 미설치 → 렌더 E2E 는 건너뜀 (링크 폴백만 확인)")
+            else:
+                # 원인 재현: 영구 프로필(launch_persistent_context)은 BrowserContext 라
+                #            browser.new_context() 가 없습니다 → 1.3.1 이 여기서 AttributeError
+                no_new_context = None
+                prof_dir = tempfile.mkdtemp(prefix="rhprof-")
+                try:
+                    from playwright.sync_api import sync_playwright as _sp
+                    with _sp() as _p:
+                        _c = _p.chromium.launch_persistent_context(prof_dir, headless=True)
+                        try:
+                            no_new_context = not hasattr(_c, "new_context")
+                        finally:
+                            try:
+                                _c.close()
+                            except Exception:
+                                pass
+                except Exception as _e:
+                    no_new_context = None
+                    print("   (원인 재현 생략: %s)" % str(_e)[:80])
+                finally:
+                    shutil.rmtree(prof_dir, ignore_errors=True)
+                check("원인 재현: 영구 프로필엔 new_context 가 없음", no_new_context is True, str(no_new_context))
+
+                srv.save_session("revu", {"cookies": [{"name": "SESS", "value": RCOOKIE,
+                                                        "domain": "127.0.0.1", "path": "/",
+                                                        "expires": -1, "httpOnly": False,
+                                                        "secure": False, "sameSite": "Lax"}],
+                                         "origins": []})
+                err = None
+                html_r = final_r = mode_r = None
+                try:
+                    html_r, final_r, mode_r = srv._render_html(rbase + "/guarded", "revu", timeout_ms=15000)
+                except Exception as e:
+                    err = e
+                check("_render_html 오류 없이 HTML 반환", err is None,
+                      ("%s: %s" % (type(err).__name__, str(err)[:110])) if err
+                      else "mode=%s %d자" % (mode_r, len(html_r or "")))
+                check("AttributeError(new_context) 재발 없음", not isinstance(err, AttributeError),
+                      "오류 없음" if err is None else type(err).__name__)
+                items_r = srv.parse_session_html(html_r or "", "revu", final_r or "")
+                check("저장 세션(storage_state)이 실려 로그인 통과",
+                      "렌더 테스트 캠페인" in (html_r or "") and "<h1>로그인" not in (html_r or ""),
+                      (html_r or "")[:60])
+                check("렌더 결과에서 레뷰 카드 파싱", len(items_r) == 1, "n=%d" % len(items_r))
+                check("렌더는 임시 헤드리스 브라우저(render-*)",
+                      str(mode_r or "").startswith("render") and "headed" not in str(mode_r),
+                      str(mode_r))
+                check("영구 프로필 창(_launch_browser) 미사용 → 창 깜빡임 없음", launch_calls["n"] == 0,
+                      "calls=%d" % launch_calls["n"])
+                check("브라우저·컨텍스트 정리(닫힘)",
+                      srv._RENDER_STATS["closed"] - rstats0["closed"] >= 1 and
+                      srv._RENDER_STATS["launched"] - rstats0["launched"] >= 1,
+                      str({k: srv._RENDER_STATS[k] - rstats0[k] for k in ("launched", "closed")}))
+
+                # 세션이 없으면 storage_state=None 경로로 로그인 화면이 온다
+                srv.delete_session("revu")
+                err2 = None
+                html_n = ""
+                try:
+                    html_n = srv._render_html(rbase + "/guarded", "revu", timeout_ms=15000)[0]
+                except Exception as e:
+                    err2 = e
+                check("세션 없음 렌더도 오류 없음 + 로그인 화면",
+                      err2 is None and "로그인" in html_n and "렌더 테스트 캠페인" not in html_n,
+                      "%s" % (type(err2).__name__ if err2 else html_n[:40]))
+
+                # SPA(JS로 나중에 그리는 카드)도 실제 렌더로 읽는다
+                srv.save_session("revu", {"cookies": [], "origins": []})
+                n_spa = -1
+                try:
+                    html_s = srv._render_html(rbase + "/spa", "revu", timeout_ms=15000)[0]
+                    n_spa = len(srv.parse_session_html(html_s, "revu", rbase + "/spa"))
+                except Exception as e:
+                    html_s = str(e)
+                check("JS로 그린 카드도 렌더 후 수집(SPA 대응)", n_spa == 1, "n=%s %s" % (n_spa, html_s[:40]))
+                check("모든 렌더 브라우저가 닫힘(누수 0)",
+                      srv._RENDER_STATS["launched"] == srv._RENDER_STATS["closed"],
+                      "%s" % srv._RENDER_STATS)
+        finally:
+            srv._launch_browser = orig_launch2
+            srv.delete_session("revu")
+            try:
+                rsite.shutdown()
+                rsite.server_close()
+            except Exception:
+                pass
+
+        # 레뷰 카드 클래스가 바뀌어 0건이면 링크 기반 폴백 (브라우저 불필요)
+        fb = ("<html><body><a href=\"https://www.revu.net/campaign/77777\">"
+              "<h3>폴백으로 건진 캠페인</h3></a></body></html>")
+        items_fb = srv.parse_session_html(fb, "revu", "https://www.revu.net/")
+        check("레뷰 0건이면 링크 폴백으로 수집",
+              len(items_fb) == 1 and items_fb[0]["id"] == "revu:77777",
+              str([i["id"] for i in items_fb]))
 
         # 10) Playwright 미설치 환경에서도 V1.0 수집·동기화는 그대로
         print("\n[10] Playwright 미설치 모드")

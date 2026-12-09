@@ -46,7 +46,7 @@ from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "리뷰헌터 PRO PC서버"
-APP_VERSION = "1.3.1"
+APP_VERSION = "1.3.2"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(os.environ.get("RH_DATA_DIR") or os.path.join(BASE_DIR, "data"))
 SESSIONS_DIR = os.path.join(DATA_DIR, "sessions")
@@ -2375,24 +2375,97 @@ def parse_generic_cards(html, channel_id, base_url, channel_name):
 
 def parse_session_html(html, channel_id, base_url):
     if channel_id == "revu":
-        return parse_revu_html(html)
+        items = parse_revu_html(html)
+        if items:
+            return items
+        # 1.3.2: 레뷰(revu.net)는 Angular SPA 라 카드 클래스가 바뀌면 0건이 됩니다.
+        #        그때는 링크 기반 폴백으로 최소한의 목록이라도 건집니다(가짜 0건).
+        c = CHANNEL_MAP.get(channel_id) or {}
+        return parse_generic_cards(html, channel_id, base_url, c.get("name") or "레뷰")
     c = CHANNEL_MAP.get(channel_id) or {}
     return parse_generic_cards(html, channel_id, base_url, c.get("name") or channel_id)
 
 
+# 1.3.2: 렌더 전용 브라우저 설정 — 영구 프로필과 분리된 **임시 헤드리스** 브라우저
+RENDER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+             "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+RENDER_ARGS = ["--disable-dev-shm-usage", "--disable-gpu", "--hide-scrollbars", "--mute-audio"]
+_RENDER_STATS = {"launched": 0, "closed": 0, "failures": 0, "last_mode": None}
+
+
+def _launch_render_browser(p):
+    """(1.3.2) 목록 렌더 전용 **임시** 헤드리스 브라우저를 엽니다.
+
+    - `_launch_browser()`(영구 프로필 `data/pw-profile`)를 쓰지 않습니다.
+      영구 프로필은 launch_persistent_context() 라 BrowserContext 를 돌려주므로
+      browser.new_context() 가 없고(1.2~1.3.1 AttributeError), 사용자가 열어 둔
+      창과 같은 프로필을 다투며 창이 깜빡였습니다.
+    - 항상 headless=True 라 화면에 창이 뜨지 않습니다.
+    - chromium 이 없으면 msedge → chrome 순으로 채널을 바꿔 한 번 더 시도합니다.
+      Returns (browser, mode)
+    """
+    errors = []
+    for channel in (None, "msedge", "chrome"):
+        kw = {"headless": True, "args": list(RENDER_ARGS)}
+        if channel:
+            kw["channel"] = channel
+        try:
+            browser = p.chromium.launch(**kw)
+            mode = "render-%s" % (channel or "chromium")
+            _RENDER_STATS["launched"] += 1
+            _RENDER_STATS["last_mode"] = mode
+            return browser, mode
+        except Exception as e:
+            errors.append("%s=%s" % (channel or "chromium", str(e)[:80]))
+    _RENDER_STATS["failures"] += 1
+    raise RuntimeError("렌더용 헤드리스 브라우저를 열지 못했습니다 (%s)" % "; ".join(errors))
+
+
 def _render_html(url, channel, timeout_ms=30000):
+    """저장된 세션 쿠키로 로그인 필요 목록 페이지를 헤드리스로 렌더해 HTML 을 가져옵니다.
+
+    1.3.2: 영구 프로필 대신 임시 헤드리스 브라우저 + 새 컨텍스트를 씁니다.
+           (예전 코드는 BrowserContext 에 없는 new_context() 를 불러 AttributeError)
+           컨텍스트·브라우저는 try/finally 로 반드시 닫습니다.
+    """
     from playwright.sync_api import sync_playwright
     state = load_session(channel)
+    html, final, mode = "", url, "render"
+    ctx = None
+    browser = None
     with sync_playwright() as p:
-        browser, mode = _launch_browser(p, force_headless=True)
-        ctx = browser.new_context(locale="ko-KR", viewport={"width": 1366, "height": 900},
-                                  storage_state=state or None)
-        page = ctx.new_page()
-        page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
-        page.wait_for_timeout(2500)
-        html, final = page.content(), page.url
-        ctx.close()
-        browser.close()
+        try:
+            browser, mode = _launch_render_browser(p)
+            ctx = browser.new_context(locale="ko-KR",
+                                      viewport={"width": 1366, "height": 900},
+                                      user_agent=RENDER_UA,
+                                      storage_state=state or None)
+            page = ctx.new_page()
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            except Exception as e:
+                # domcontentloaded 를 못 기다려도 이미 그려진 내용이 있으면 계속 파싱
+                log("render goto warn (%s): %s" % (_host_of(url), type(e).__name__))
+            try:
+                page.wait_for_load_state("networkidle", timeout=min(6000, timeout_ms))
+            except Exception:
+                pass
+            page.wait_for_timeout(1500)
+            html, final = page.content(), page.url
+        finally:
+            if ctx is not None:
+                try:
+                    ctx.close()
+                except Exception:
+                    pass
+            if browser is not None:
+                try:
+                    browser.close()
+                    _RENDER_STATS["closed"] += 1
+                except Exception:
+                    pass
+    if not (html or "").strip():
+        raise ValueError("렌더 결과 HTML 이 비어 있습니다")
     return html, final, mode
 
 
@@ -2434,7 +2507,8 @@ def collect_login_channel(channel_id):
                     if items:
                         break
                 except Exception as e:
-                    attempts.append((u + " (렌더)", type(e).__name__))
+                    detail = "%s: %s" % (type(e).__name__, str(e))
+                    attempts.append((u + " (렌더)", detail[:120].replace("\n", " ")))
         else:
             attempts.append(("Playwright 렌더", "미설치"))
     return items, attempts

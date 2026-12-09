@@ -631,9 +631,10 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
    - V1.1: PC 로그인 세션(🔑)·신청글 자동 채우기(🚀) — Playwright 선택 설치
    - V1.3: ☁️ Firebase 클라우드 동기화(폰 ↔ PC) — 캠페인 목록·관리함·설정
    - V1.3.1: PC서버 1.3.1 — PC 크로미움 창을 닫아도 다음 명령에서 새 창 자동 복구
+   - V1.3.2: PC서버 1.3.2 — 레뷰 실시간 조회(렌더) 수정: 임시 헤드리스 브라우저 + 세션 쿠키, 창 깜빡임 없음
    - 저장: localStorage(rhpro.v1) + PC서버 /api/state + Firestore(users/{uid}/review_hunter/*)
    ============================================================ */
-const APP_VERSION = "1.3.1";
+const APP_VERSION = "1.3.2";
 const KEY = "rhpro.v1";
 const DEFAULT_SERVER = (function(){
   // PC서버가 직접 서빙하는 경우(/app/)에는 같은 주소를 그대로 쓰고,
