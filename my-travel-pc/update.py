@@ -398,7 +398,9 @@ def main(argv):
         res = check(timeout=(5 if a.startup else 12))
 
     if a.quiet or a.startup:
-        if res.get("ok") and res.get("updated"):
+        if res.get("ok") and res.get("updateAvailable") is True:
+            print("[update] 새 버전 %s 이 있습니다 (현재 %s)" % (res.get("remote"), res.get("local")))
+        elif res.get("ok") and res.get("updated"):
             print("[update] %s" % res.get("message"))
         elif res.get("ok"):
             print("[update] %s" % (res.get("message") or "이미 최신 버전입니다 (%s)" % res.get("local")))
