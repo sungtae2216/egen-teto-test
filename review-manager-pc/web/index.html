@@ -256,6 +256,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
   .brand{font-size:15px;gap:6px}
   .brand small{display:none}
   #serverLabel,#cloudLabel{display:none}
+  .ci{display:inline}
   .top-right{gap:4px}
   .chipbtn{padding:0 9px;height:30px;font-size:11.5px}
   .top-in{height:52px}
@@ -280,7 +281,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
         <span class="dot" id="serverDot"></span><span id="serverLabel">PC 미연결</span>
       </button>
       <button class="chipbtn" id="btnCloud" title="☁️ 클라우드 동기화 (폰 ↔ PC)">
-        <span class="dot" id="cloudDot"></span><span id="cloudLabel">☁️ 로컬</span>
+        <span class="dot" id="cloudDot"></span><span class="ci">☁️</span><span id="cloudLabel">로컬</span>
       </button>
       <button class="chipbtn" id="btnAutoChip" title="⚡ 자동 신청 조건">⚡</button>
       <button class="chipbtn" id="btnVersion" title="새 버전 확인">v<span id="verNum">1.3</span> ⟳</button>
@@ -2567,7 +2568,7 @@ const RH_CLOUD = (function(){
     const label = labelOf();
     const dotCls = C.status==="synced" ? "dot ok" : (C.status==="error" ? "dot bad" :
       ((C.status==="pending"||C.status==="syncing"||C.status==="loading") ? "dot wait" : "dot"));
-    const lg = $("#cloudLabel"); if(lg) lg.textContent = "☁️ " + label;
+    const lg = $("#cloudLabel"); if(lg) lg.textContent = label;
     const dot = $("#cloudDot"); if(dot) dot.className = dotCls;
     const chip = $("#btnCloud");
     if(chip){ chip.classList.toggle("on", C.status==="synced"); chip.classList.toggle("warn", C.status==="error"||C.status==="pending"); }
