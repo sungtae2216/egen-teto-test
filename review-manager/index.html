@@ -500,11 +500,11 @@ const CHANNELS = [
   {id:"challengers", name:"챌린저스", url:"https://challengers.app/", home:"https://challengers.app/",
    web:"app", login:["앱 계정","카카오"], note:"만보기·미션 앱. 앱에서만 참여.", paid:true},
   {id:"baemin", name:"배민", url:"https://www.baemin.com/", home:"https://www.baemin.com/",
-   web:"app", login:["배민 계정","카카오","네이버"], note:"배민 앱 안의 리뷰·체험 이벤트.", paid:false},
+   web:"app", login:["배민 계정","카카오","네이버"], note:"배민 앱 안의 리뷰·체험 이벤트. 스타일씨에 배민·쿠팡 배달 리뷰 캐럽페인이 올라오기도 합니다.", paid:false},
   {id:"kakao", name:"카카오", url:"https://www.kakao.com/", home:"https://www.kakao.com/",
-   web:"app", login:["카카오 계정"], note:"카카오톡 채널·선물하기 이벤트.", paid:false},
+   web:"app", login:["카카오 계정"], note:"카카오톡 채널·선물하기 이벤트. 앱·채널에서 직접 확인.", paid:false},
   {id:"toss", name:"토스", url:"https://toss.im/", home:"https://toss.im/",
-   web:"app", login:["토스 계정"], note:"토스 앱 안의 쇼핑·리뷰 이벤트.", paid:false}
+   web:"app", login:["토스 계정"], note:"토스 앱 안의 쇼핑·리뷰 이벤트. 앱 전용.", paid:false}
 ];
 const CH = Object.fromEntries(CHANNELS.map(c => [c.id, c]));
 const STATUSES = ["관심","신청완료","선정대기","선정","탈락","리뷰작성","리뷰완료"];
@@ -902,6 +902,9 @@ function renderManager(){
         <select data-status="${esc(a.key)}" style="height:30px;font-size:12px;width:auto;padding:0 8px">
           ${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}
         </select>
+        <label class="row" style="gap:4px;font-size:11.5px;color:var(--sub);font-weight:700">리뷰마감
+          <input type="date" data-due="${esc(a.key)}" value="${esc(a.dueAt||"")}" style="width:auto;height:30px;font-size:12px;padding:0 6px">
+        </label>
         ${a.draft?`<button class="btn sm" data-act="viewdraft" data-key="${esc(a.key)}">신청글 보기</button>`:""}
         ${a.draft?`<button class="btn sm ghost" data-act="copydraft" data-key="${esc(a.key)}">복사</button>`:""}
         <a class="btn sm ghost" href="${esc(a.url)}" target="_blank" rel="noopener">공식페이지</a>
@@ -1181,6 +1184,10 @@ document.addEventListener("change", (e)=>{
   if(el.matches("[data-status]")){
     const k = el.dataset.status;
     if(S.applications[k]){ S.applications[k].status = el.value; touch(S.applications[k]); save(true); renderManager(); toast("상태를 바꿨어요"); }
+  }
+  if(el.matches("[data-due]")){
+    const k = el.dataset.due;
+    if(S.applications[k]){ S.applications[k].dueAt = el.value; touch(S.applications[k]); save(true); renderManager(); toast("리뷰 마감일을 바꿨어요"); }
   }
 });
 document.addEventListener("input", (e)=>{
