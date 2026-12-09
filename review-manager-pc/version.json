@@ -1,0 +1,7 @@
+{
+  "app": "리뷰헌터 PRO PC서버",
+  "version": "1.2.0",
+  "released": "2026-12-09",
+  "schema": 2,
+  "notes": "PC 서버 자동 업데이트(🔄): GitHub(sungtae2216/egen-teto-test)의 최신 버전을 앱 버튼·start.bat·update.bat으로 내려받아 교체합니다. data/·sessions/·config.json·state.json은 절대 건드리지 않습니다. 로그인이 유지되는 영구 브라우저 프로필(data/pw-profile)과 [공식페이지] 연동(POST /api/browser/open), 조건을 통과한 무료 캠페인만 제출하는 ⚡ 자동 신청 조건(POST /api/browser/prefill auto_submit)을 추가했습니다."
+}

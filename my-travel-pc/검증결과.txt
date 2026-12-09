@@ -1,0 +1,41 @@
+MY TRAVEL AI V3.4.1 — PC 서버 검증 결과
+빌드: 2026-12-09 · 서버 V3.4.1 · Python 3.12.16 (테스트 환경) / Windows 3.11+ 지원
+
+[0] 이번 빌드 변경
+  · PC 서버 자동 업데이트(🔄) — update.py + GET /api/update/check + POST /api/update
+    GitHub(sungtae2216/egen-teto-test) 의 my-travel-pc/version.json 과 비교해 새 버전이면
+    main.zip 을 내려받아 교체. data/·backups/·logs/·.env·.venv 는 절대 보존.
+    start.bat·update.bat 이 켜질 때 자동 확인(인터넷 없으면 기존 서버 즉시 실행).
+  · 상태 페이지(/)에 폰 접속 안내(LAN 아이피·MTA_HOST=0.0.0.0 안내·방화벽 1줄·Tailscale) 추가.
+  · 모든 .bat/.ps1 을 순수 ASCII + CRLF 로 통일 (한국어 Windows cmd.exe 깨짐 방지).
+
+[1] 통합 테스트 (모의 모드 · test_server.py) — PASS 107 / FAIL 0
+  실행: .venv\Scripts\python test_server.py
+  · 상태·버전·시스템 사양 13항목 (버전은 version.json 과 자동 대조)
+  · 접속 토큰 인증(헤더·Bearer·오류) 6항목
+  · 동기화(보내기/가져오기/충돌/삭제 표시/비밀 키 거부) 10항목
+  · 검색 대상 목록·즉시 검색 4항목
+  · 24시간 작업 큐 22항목
+  · 가격 감시·특가 알림 11항목
+  · 로컬 AI(Ollama)·OpenAI 프록시 9항목
+  · 백업·복원 7항목
+  · 오류 기록·CORS·관리(재시작/종료) 4항목
+  · V3.4 항공권 초특가 센터 13항목
+  · 자동 업데이트 엔드포인트 6항목 (health 표시·폰 주소·버전 대조·오프라인 실패·파일 불변·보존 규칙)
+
+[2] 자동 업데이트 로직 테스트 (test_update.py) — 5개 테스트 OK
+  · 버전 비교(V3.4 < V3.4.1 < V3.10)
+  · 보존 규칙(data/travel_data.db·backups·logs·.env·.venv·*.db)
+  · 로컬 mock GitHub(version.json + main.zip)로 실제 교체 + 사용자 데이터 바이트 동일 보존
+  · 같은 버전이면 변경 없음 / dry-run 은 변경 없음 / force 는 다시 맞춤
+  · 잘못된 zip·오프라인이면 로컬 파일 불변, 교체 전 _update_backup/시각/ 백업 생성
+
+[3] 새 폴더에 압축을 풀어 재검증
+  · downloads/MY_TRAVEL_AI_V3.4_PC서버.zip → 임시 폴더에서 test_server.py 107/107 PASS
+  · 같은 폴더에서 test_update.py 5/5 OK
+  · zip 누출 검사: data/·backups/·logs/·.env·*.db 0건
+  · .bat/.ps1 ASCII + CRLF 검사: 8개 파일 모두 통과
+
+[4] 실제 인터넷(라이브) 점검 — 참고
+  · python server.py --status 로 실제 서버 상태 확인
+  · 라이브 검색·환율·날씨는 실행 환경 네트워크에 따라 달라질 수 있습니다(test_server.py --live).

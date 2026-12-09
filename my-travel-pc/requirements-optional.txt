@@ -1,0 +1,3 @@
+# 선택 설치 — 허용된 사이트의 브라우저 자동화가 필요할 때만
+# 설치 후:  .venv\Scripts\python -m playwright install chromium
+playwright>=1.44

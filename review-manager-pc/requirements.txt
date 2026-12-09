@@ -1,0 +1,13 @@
+# 리뷰헌터 PRO PC서버 — 필요한 패키지
+#
+# 이 서버는 파이썬 표준 라이브러리만 사용합니다.
+# => pip install 할 것이 없습니다. (아래 파일은 참고용 / 비워둠)
+#
+# Python 3.8 이상 권장 (Windows 10/11 기본 설치 가능)
+#
+# 만약 나중에 확장 기능(BeautifulSoup 등)을 쓰고 싶다면 아래 주석을 풀고
+#   pip install -r requirements.txt
+# 를 실행하세요.
+#
+# beautifulsoup4>=4.12
+# lxml>=5.0

@@ -1,0 +1,61 @@
+{
+ "success": true,
+ "message": "정상적으로 처리되었습니다.",
+ "data": {
+  "Total": 1319,
+  "data": [
+   {
+    "link": "/trials/172513", "img": "https://cdn.stylec.co.kr/data/editors/1795653802235.jpg",
+    "it_id": "sv_trial_external", "wr_subject": "[윗클] 냄새 원인까지 제거하는 소취 세정티슈 70매",
+    "sns_type": "naverblog", "ca_name": "제품", "wr_type": "제공", "wr_type_label": "제공형",
+    "tr_it_cate_id": 113000, "dday": 4, "enroll_dday": 12, "finday": "2026-12-13 23:59:59",
+    "diffdays": 4, "page": 1, "tr_recruit_max": 20, "tr_enroll_cnt": 113, "tr_owner": "5922",
+    "tr_it_detail_html": "<div><img src=\"https://cdn.stylec.co.kr/data/editors/1795672363411.jpg\"></div>",
+    "tr_cashback_amt": "0", "it_price": 0, "it_user_charge": 0, "tr_cashback_curr": "C",
+    "tr_plus_certify": "", "wr_id": 172513, "campaign_id": 2026120810194002,
+    "dev_status": 1, "priority": 0, "tr_adult": false, "wr_8": "", "office_confirm": "",
+    "tr_recruit_start": "2026-12-09 00:00:00", "tr_recruit_finish": "2026-12-13 23:59:59",
+    "startTomorrow": false, "wr_datetime": "2026-12-08 10:19:40", "baro": false
+   },
+   {
+    "link": "/trials/172482", "img": "https://cdn.stylec.co.kr/data/editors/1796688238826.png",
+    "it_id": "sv_trial_external", "wr_subject": "써니스티 부지깽 토너",
+    "sns_type": "", "ca_name": "제품", "wr_type": "구매평", "wr_type_label": "구매평",
+    "tr_it_cate_id": 102000, "dday": 6, "enroll_dday": 22, "finday": "2026-12-15 23:59:59",
+    "diffdays": 6, "page": 1, "tr_recruit_max": 3, "tr_enroll_cnt": 2, "tr_owner": "5895",
+    "tr_it_detail_html": "<div><img src=\"https://cdn.stylec.co.kr/data/editors/1796688618465.png\"></div>",
+    "tr_cashback_amt": 18640, "it_price": 23300, "it_user_charge": 0, "tr_cashback_curr": "C",
+    "tr_plus_certify": "image", "wr_id": 172482, "campaign_id": 2026120891620110,
+    "dev_status": 1, "priority": 0, "tr_adult": false, "wr_8": "", "office_confirm": "",
+    "tr_recruit_start": "2026-12-09 10:00:00", "tr_recruit_finish": "2026-12-15 23:59:59",
+    "startTomorrow": false, "wr_datetime": "2026-12-08 09:16:20", "baro": true
+   },
+   {
+    "link": "/trials/169393", "img": "https://cdn.stylec.co.kr/data/editors/1795835210016.png",
+    "it_id": "sv_trial_external", "wr_subject": "[네이버] 피부 속부터 촉촉하게 채우는 멀티 펩타이드 크림",
+    "sns_type": "", "ca_name": "제품", "wr_type": "구매평", "wr_type_label": "구매평",
+    "tr_it_cate_id": 102000, "dday": 2, "enroll_dday": 11, "finday": "2026-12-11 23:59:59",
+    "diffdays": 2, "page": 1, "tr_recruit_max": 30, "tr_enroll_cnt": 4, "tr_owner": "5568",
+    "tr_it_detail_html": "<div><img src=\"https://cdn.stylec.co.kr/data/editors/1795835477546.jpg\"></div>",
+    "tr_cashback_amt": 24750, "it_price": 36750, "it_user_charge": 12000, "tr_cashback_curr": "C",
+    "tr_plus_certify": "image", "wr_id": 169393, "campaign_id": 2026113013152597,
+    "dev_status": 1, "priority": 0, "tr_adult": false, "wr_8": "", "office_confirm": "",
+    "tr_recruit_start": "2026-12-09 00:00:00", "tr_recruit_finish": "2026-12-11 23:59:59",
+    "startTomorrow": false, "wr_datetime": "2026-11-30 13:15:25", "baro": false
+   },
+   {
+    "link": "/trials/172666", "img": "https://cdn.stylec.co.kr/data/editors/1794356783120.png",
+    "it_id": "sv_trial_external", "wr_subject": "참 병아리 콩",
+    "sns_type": "twitter", "ca_name": "제품", "wr_type": "페이백", "wr_type_label": "페이백 + 구매평",
+    "tr_it_cate_id": 106000, "dday": 3, "enroll_dday": 12, "finday": "2026-12-12 23:59:59",
+    "diffdays": 3, "page": 1, "tr_recruit_max": 6, "tr_enroll_cnt": 1, "tr_owner": "5800",
+    "tr_it_detail_html": "<div><img src=\"https://cdn.stylec.co.kr/data/editors/1794981447556.jpg\"></div>",
+    "tr_cashback_amt": 12000, "it_price": 11600, "it_user_charge": 0, "tr_cashback_curr": "C",
+    "tr_plus_certify": "image", "wr_id": 172666, "campaign_id": 2026120815495660,
+    "dev_status": 1, "priority": 0, "tr_adult": false, "wr_8": "", "office_confirm": "",
+    "tr_recruit_start": "2026-12-09 00:00:00", "tr_recruit_finish": "2026-12-12 23:59:59",
+    "startTomorrow": false, "wr_datetime": "2026-12-08 15:49:05", "baro": false
+   }
+  ]
+ }
+}

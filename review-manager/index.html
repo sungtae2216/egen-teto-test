@@ -249,7 +249,8 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       <button class="chipbtn" id="btnServer" title="PC서버 상태">
         <span class="dot" id="serverDot"></span><span id="serverLabel">PC 미연결</span>
       </button>
-      <button class="chipbtn" id="btnVersion" title="새 버전 확인">v<span id="verNum">1.1</span> ⟳</button>
+      <button class="chipbtn" id="btnAutoChip" title="⚡ 자동 신청 조건">⚡</button>
+      <button class="chipbtn" id="btnVersion" title="새 버전 확인">v<span id="verNum">1.2</span> ⟳</button>
       <button class="chipbtn" id="btnTheme" title="라이트/다크">🌙</button>
     </div>
   </div>
@@ -431,6 +432,13 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
       </div>
       <div id="serverInfo" style="margin-top:10px"></div>
       <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn" id="btnPcUpdateCheck">PC 서버 버전 확인</button>
+        <button class="btn primary" id="btnPcUpdate">🔄 PC 서버 업데이트</button>
+      </div>
+      <div class="tiny" id="updateInfo" style="margin-top:6px;line-height:1.55">
+        PC 서버 폴더를 다시 풀지 않아도 됩니다. GitHub의 최신 버전을 내려받아 교체하며, <b>data/·sessions/·config.json</b>은 그대로 보존합니다.
+      </div>
+      <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">
         <button class="btn primary" id="btnQrLan">📱 폰 접속 QR</button>
         <input type="text" id="qrManual" placeholder="PC 아이피만 입력 (예: 192.168.0.10)" style="flex:1;min-width:150px;height:36px;font-size:13px" autocomplete="off" inputmode="decimal">
         <button class="btn" id="btnQrManual">QR 만들기</button>
@@ -442,6 +450,30 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
         · 같은 와이파이에서 폰으로 쓰려면 PC서버 주소를 <span class="srv-url">http://PC아이피:8787</span> 로 넣고, 폰 브라우저는 <span class="srv-url">http://PC아이피:8787/app/</span> 로 여는 게 가장 확실합니다.<br>
         · 깃허브 페이지(https)에서 http 서버를 부르면 브라우저가 막습니다. 이때는 위 /app/ 주소로 접속하세요.
       </div>
+    </div>
+
+    <h2 class="sec">⚡ 자동 신청 조건 <span class="sp">기본 OFF · 무료 캠페인만</span></h2>
+    <div class="card">
+      <div class="between" style="align-items:flex-start;gap:10px">
+        <div class="grow">
+          <b>자동 제출 허용</b>
+          <div class="tiny" style="margin-top:3px;line-height:1.55">켜면 조건을 통과한 <b>무료</b> 캠페인만 신청글·블로그 주소를 채우고 <b>제출 버튼까지</b> 누릅니다. 유료·페이백은 절대 자동 제출하지 않습니다.</div>
+        </div>
+        <button class="btn sm" id="btnAutoToggle">꺼짐</button>
+      </div>
+      <div class="tiny" style="margin-top:10px">허용 매체</div>
+      <div class="chips" id="autoMedia" style="flex-wrap:wrap"></div>
+      <div class="tiny" style="margin-top:8px">허용 진행방식</div>
+      <div class="chips" id="autoPlace" style="flex-wrap:wrap"></div>
+      <div class="field" style="margin-top:8px">
+        <label class="f">하루 최대 자동 신청 건수 (1~10)</label>
+        <input type="number" id="autoMax" min="1" max="10" inputmode="numeric" value="3">
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <button class="btn primary" id="btnAutoSave">조건 저장</button>
+        <button class="btn" id="btnAutoRun">⚡ 조건 맞는 무료 캠페인 자동 신청</button>
+      </div>
+      <div class="tiny" id="autoInfo" style="margin-top:8px;line-height:1.55"></div>
     </div>
 
     <h2 class="sec">폰 ↔ PC 데이터 동기화</h2>
@@ -515,7 +547,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
    - V1.1: PC 로그인 세션(🔑)·신청글 자동 채우기(🚀) — Playwright 선택 설치
    - 저장: localStorage(rhpro.v1) + PC서버 /api/state
    ============================================================ */
-const APP_VERSION = "1.1";
+const APP_VERSION = "1.2";
 const KEY = "rhpro.v1";
 const DEFAULT_SERVER = (function(){
   // PC서버가 직접 서빙하는 경우(/app/)에는 같은 주소를 그대로 쓰고,
@@ -843,7 +875,7 @@ function openPrefillSheet(it, draft, d){
     <div class="draftbox">${esc(draft)}</div>
     <div class="row" style="gap:6px;flex-wrap:wrap">
       <button class="btn primary" data-act="copysheetdraft">초안 복사</button>
-      ${it&&it.url?`<a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">공식페이지</a>`:""}
+      ${it&&it.url?`<button class="btn ghost" data-act="openurl" data-url="${esc(it.url)}" data-ch="${esc(it.channel||"")}">공식페이지</button>`:""}
       <button class="btn ghost" data-act="close">닫기</button>
     </div>
     <div class="tiny" style="margin-top:10px">최종 제출은 자동으로 하지 않습니다. PC 화면에서 내용을 확인하고 직접 제출하세요.</div>`);
@@ -1213,7 +1245,7 @@ function renderHome(){
           <span class="badge ${c.status==='login'?'login':'app'}">${c.status==='login'?'로그인 필요':(c.status==='app'?'앱 전용':'차단')}</span>
           <div class="grow"><b style="font-size:12.5px">${esc(c.name)}</b>
           <div class="tiny">${esc(c.reason||"")}</div></div>
-          ${c.home?`<a class="btn sm" href="${esc(c.home)}" target="_blank" rel="noopener">열기</a>`:""}
+          ${c.home?`<button class="btn sm" data-act="openurl" data-url="${esc(c.home)}" data-ch="${esc(c.id)}">열기</button>`:""}
         </div>`).join("")}
         <div class="tiny" style="margin-top:8px">※ 가짜 캠페인으로 채우지 않고, 사유만 정직하게 표시합니다.</div>
       </div>`);
@@ -1228,7 +1260,7 @@ function renderHome(){
         <span class="badge ${c.web==='live'?'live':(c.web==='app'?'app':'login')}">${webLabel(c.web)}</span></div>
         <div class="tiny" style="margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.note)}</div>
       </div>
-      ${c.url||c.home?`<a class="btn sm" href="${esc(c.url||c.home)}" target="_blank" rel="noopener">바로가기</a>`:`<span class="tiny">앱 전용</span>`}
+      ${c.url||c.home?`<button class="btn sm" data-act="openurl" data-url="${esc(c.url||c.home)}" data-ch="${esc(c.id)}">바로가기</button>`:`<span class="tiny">앱 전용</span>`}
     </div>`).join("");
 }
 function webLabel(w){ return w==="live"?"실시간 수집":(w==="attempt"?"수집 시도":(w==="login"?"웹 로그인":"앱 전용")); }
@@ -1257,7 +1289,8 @@ function campaignCard(it, paidMode){
         <button class="btn sm primary" data-act="draft" data-id="${esc(it.id)}">신청글</button>
         <button class="btn sm" data-act="pcprefill" data-id="${esc(it.id)}" title="PC 브라우저에 신청글·블로그 주소를 채워 둡니다 (최종 제출은 직접)">🚀 PC 자동 채우기</button>
         <button class="btn sm ${saved?"on":""}" data-act="apply" data-id="${esc(it.id)}">${saved?"✓ "+esc(saved.status):"신청완료 표시"}</button>
-        <a class="btn sm ghost" href="${esc(it.url)}" target="_blank" rel="noopener">공식페이지</a>
+        <button class="btn sm" data-act="openurl" data-url="${esc(it.url)}" data-ch="${esc(it.channel)}" title="PC서버가 켜져 있으면 로그인이 유지되는 PC 브라우저로 엽니다">공식페이지</button>
+        ${(it.cost_type==="free" && autoOn())?`<button class="btn sm" data-act="autoapply" data-id="${esc(it.id)}" title="조건을 통과한 무료 캠페인만 제출합니다 (서버에서 다시 검사)">⚡ 자동 신청</button>`:""}
       </div>
     </div>
   </article>`;
@@ -1358,7 +1391,7 @@ function renderChannels(){
         <label class="check ${a.auto?"on":""}"><input type="checkbox" data-acc="auto" data-ch="${c.id}" ${a.auto?"checked":""}>자동신청 대상</label>
       </div>
       <div class="row" style="gap:6px;flex-wrap:wrap">
-        ${c.url||c.home?`<a class="btn sm" href="${esc(c.home||c.url)}" target="_blank" rel="noopener">홈</a>`:""}
+        ${c.url||c.home?`<button class="btn sm" data-act="openurl" data-url="${esc(c.home||c.url)}" data-ch="${esc(c.id)}">홈</button>`:""}
         ${c.url?`<a class="btn sm ghost" href="${esc(c.url)}" target="_blank" rel="noopener">캠페인 목록</a>`:""}
         ${isPc?`<button class="btn sm ${(sess&&sess.has_session)?"":"primary"}" data-act="pclogin" data-ch="${c.id}">🔑 PC 로그인 연결</button>`:""}
         ${isPc&&sess&&sess.has_session?`<button class="btn sm ghost" data-act="pclogout" data-ch="${c.id}">연결 해제</button>`:""}
@@ -1412,7 +1445,7 @@ function renderManager(){
         </label>
         ${a.draft?`<button class="btn sm" data-act="viewdraft" data-key="${esc(a.key)}">신청글 보기</button>`:""}
         ${a.draft?`<button class="btn sm ghost" data-act="copydraft" data-key="${esc(a.key)}">복사</button>`:""}
-        <a class="btn sm ghost" href="${esc(a.url)}" target="_blank" rel="noopener">공식페이지</a>
+        <button class="btn sm ghost" data-act="openurl" data-url="${esc(a.url)}" data-ch="${esc(a.channelId||"")}">공식페이지</button>
         <button class="btn sm ghost" data-act="delapp" data-key="${esc(a.key)}" style="color:var(--bad)">삭제</button>
       </div>
     </div>`;
@@ -1484,7 +1517,7 @@ function openDraft(it){
     <div class="row" style="gap:6px;flex-wrap:wrap">
       <button class="btn primary" data-act="copydraft2">복사</button>
       <button class="btn" data-act="savemanager">관리함에 추가</button>
-      <a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">공식페이지 열기</a>
+      <button class="btn ghost" data-act="openurl" data-url="${esc(it.url)}" data-ch="${esc(it.channel||"")}">공식페이지 열기</button>
     </div>
     <div class="tiny" style="margin-top:10px;line-height:1.6">
       · 블로그 이름·주제·이웃 수는 [설정 → 내 블로그 정보]에서 바꿀 수 있습니다.<br>
@@ -1498,7 +1531,7 @@ function openDraftByKey(key){
   openSheet(`<h3>신청글</h3><div class="muted" style="margin-bottom:8px">${esc(a.title)}</div>
     <div class="draftbox">${esc(a.draft||"")}</div>
     <div class="row" style="gap:6px"><button class="btn primary" data-act="copydraft3" data-key="${esc(key)}">복사</button>
-    <a class="btn ghost" href="${esc(a.url)}" target="_blank" rel="noopener">공식페이지</a></div>`);
+    <button class="btn ghost" data-act="openurl" data-url="${esc(a.url)}" data-ch="${esc(a.channelId||"")}">공식페이지</button></div>`);
 }
 function addToManager(it, status){
   const key = it.id;
@@ -1577,6 +1610,222 @@ async function checkVersion(auto){
     toast(remote ? "최신 버전입니다 (V"+APP_VERSION+")" : "버전 정보를 확인할 수 없습니다");
   }
 }
+/* ================= 🌐 공식페이지 = 로그인 유지 PC 브라우저 ================= */
+async function openExternal(url, channel){
+  if(!url){ toast("주소가 없습니다"); return; }
+  if(S.settings.serverOk){
+    const d = await api("/api/browser/open", {method:"POST", body:{url, channel:channel||""}, timeout:45000});
+    if(d && d.ok){ toast("로그인이 유지되는 PC 브라우저에서 열었습니다"); return; }
+    if(d && d.code==="playwright_missing"){ toast("PC 자동화(Playwright) 설치 후 이용할 수 있어요 — install_auto.bat"); }
+    else if(d && (d.message||d.error)){ toast((d.message||d.error)+" — 기본 브라우저로 엽니다"); }
+  }
+  window.open(url, "_blank", "noopener");
+}
+
+/* ================= 🔄 PC 서버 자동 업데이트 ================= */
+async function pcUpdateCheck(showToast){
+  const box = $("#updateInfo");
+  if(box) box.innerHTML = "GitHub에서 최신 버전을 확인하는 중…";
+  const d = await api("/api/update/check", {timeout:25000});
+  if(!d || !d.ok){
+    if(box) box.innerHTML = `<span style="color:var(--warn)">확인 실패 — ${esc((d&&(d.error||d.detail))||"PC서버·인터넷 연결을 확인하세요")}</span>`;
+    if(showToast) toast("버전 확인 실패");
+    return d;
+  }
+  if(box){
+    box.innerHTML = d.updateAvailable
+      ? `새 버전 <b>${esc(d.remote||"")}</b>이 있습니다 (현재 ${esc(d.local||"?")}).<br><span class="tiny">${esc(d.notes||"")}</span>`
+      : `최신 버전입니다 — PC서버 ${esc(d.local||"?")} · GitHub ${esc(d.remote||"?")}`;
+  }
+  if(showToast) toast(d.updateAvailable ? ("새 버전 "+(d.remote||"")) : "이미 최신 버전입니다");
+  return d;
+}
+async function pcUpdateApply(){
+  const d = await pcUpdateCheck(false);
+  if(!d || !d.ok){ toast("업데이트 확인 실패 — 인터넷·깃허브 연결을 확인하세요"); return; }
+  if(!d.updateAvailable){ toast("이미 최신 버전입니다 ("+(d.local||"")+")"); return; }
+  openSheet(`<h3>🔄 PC 서버 업데이트</h3>
+    <div class="muted" style="margin:8px 0 4px">${esc(d.local||"?")} → <b>${esc(d.remote||"")}</b></div>
+    <div class="tiny" style="margin-bottom:10px;line-height:1.55">${esc(d.notes||"")}<br>업데이트 후 PC 서버는 자동으로 다시 시작합니다. <b>data/·sessions/·config.json</b> 은 그대로 보존됩니다.</div>
+    <button class="btn primary block" data-act="pcupdatego">지금 업데이트</button>
+    <button class="btn ghost block" data-act="close" style="margin-top:6px">취소</button>`);
+}
+async function pcUpdateGo(){
+  closeSheet();
+  const box = $("#updateInfo");
+  if(box) box.innerHTML = "새 버전을 내려받는 중… (10~60초)";
+  const d = await api("/api/update", {method:"POST", body:{}, timeout:240000});
+  if(!d || !d.ok){
+    if(box) box.innerHTML = `<span style="color:var(--bad)">업데이트 실패 — ${esc((d&&(d.error||d.message))||"")}</span>`;
+    toast("업데이트 실패");
+    return;
+  }
+  if(!d.updated){ if(box) box.textContent = d.message || "이미 최신 버전입니다"; toast("이미 최신 버전입니다"); return; }
+  toast("업데이트 완료 — 서버를 다시 시작합니다");
+  if(box) box.innerHTML = `업데이트 완료 (${esc(d.from||"?")} → ${esc(d.to||"")}). 서버 재시작을 기다리는 중…`;
+  await waitServerVersion(d.to);
+}
+async function waitServerVersion(target){
+  for(let i=0;i<45;i++){
+    await new Promise(r=>setTimeout(r,2000));
+    const h = await api("/api/health", {timeout:5000});
+    if(h && h.ok){
+      S.settings.serverOk = true; save();
+      toast("서버 재시작 완료 · v"+(h.version||target));
+      setTimeout(()=>location.reload(), 900);
+      return true;
+    }
+  }
+  toast("서버 재시작을 확인하지 못했습니다 — PC에서 start.bat 을 실행하세요");
+  return false;
+}
+
+/* ================= ⚡ 자동 신청 조건 ================= */
+const AUTO_MEDIA = [["blog","블로그"],["insta","인스타"],["reels","릴스"],["clip","네이버 클립"],["video","유튜브·틱톡"],["review","구매평"]];
+const AUTO_PLACES = [["delivery","배송형"],["visit","방문형"]];
+let AUTOQ = {ids:[], running:false};
+function autoCfg(){
+  const a = (S.settings && S.settings.autoApply) || {};
+  const out = Object.assign({enabled:false, media:AUTO_MEDIA.map(m=>m[0]), places:AUTO_PLACES.map(p=>p[0]), max_per_day:3}, a);
+  out.media = (out.media||[]).filter(m=>AUTO_MEDIA.some(x=>x[0]===m));
+  out.places = (out.places||[]).filter(p=>AUTO_PLACES.some(x=>x[0]===p));
+  out.max_per_day = Math.max(1, Math.min(10, Number(out.max_per_day)||3));
+  return out;
+}
+function autoOn(){ return !!autoCfg().enabled && !!S.settings.serverOk; }
+function autoSaveCfg(patch){ S.settings.autoApply = Object.assign(autoCfg(), patch||{}); save(); renderAutoPanel(); renderHome(); }
+function renderAutoPanel(){
+  const c = autoCfg();
+  const t = $("#btnAutoToggle");
+  if(t){ t.textContent = c.enabled?"켜짐":"꺼짐"; t.className = "btn sm "+(c.enabled?"primary":""); }
+  const mm = $("#autoMedia");
+  if(mm) mm.innerHTML = AUTO_MEDIA.map(([k,l])=>`<button class="fchip ${c.media.includes(k)?"active":""}" data-automedia="${k}">${esc(l)}</button>`).join("");
+  const pp = $("#autoPlace");
+  if(pp) pp.innerHTML = AUTO_PLACES.map(([k,l])=>`<button class="fchip ${c.places.includes(k)?"active":""}" data-autoplace="${k}">${esc(l)}</button>`).join("");
+  const mx = $("#autoMax");
+  if(mx && document.activeElement!==mx) mx.value = c.max_per_day;
+  const info = $("#autoInfo");
+  if(info){
+    const today = (S.settings.autoApply||{}).today_count;
+    info.innerHTML = c.enabled
+      ? (S.settings.serverOk
+          ? `켜짐 — <b>무료 캠페인만</b> 제출합니다. 하루 최대 ${c.max_per_day}건${typeof today==="number"?` · 오늘 ${today}건 완료`:''}.`
+          : "켜짐(이 기기) — PC서버를 연결해야 실제 제출이 됩니다.")
+      : "꺼짐 상태에서는 어떤 캠페인도 자동 제출하지 않습니다.";
+  }
+}
+async function autoPushSettings(){
+  if(!S.settings.serverOk) return null;
+  const c = autoCfg();
+  const d = await api("/api/auto-apply/settings", {method:"POST", timeout:15000,
+    body:{enabled:c.enabled, media:c.media, places:c.places, max_per_day:c.max_per_day}});
+  if(d && d.ok && d.settings){
+    const st = Object.assign({}, d.settings);
+    if(typeof st.today_count === "number") S.settings.autoApply = Object.assign(autoCfg(), st);
+    save(); renderAutoPanel(); renderHome();
+  }
+  return d;
+}
+async function autoToggle(){
+  const c = autoCfg();
+  const on = !c.enabled;
+  if(on && !S.settings.serverOk){ toast("PC서버를 먼저 연결하세요 — 자동 제출은 PC 서버가 실행합니다"); return; }
+  autoSaveCfg({enabled:on});
+  const d = await autoPushSettings();
+  if(on && (!d || !d.ok)){
+    autoSaveCfg({enabled:false});
+    toast("서버에 조건을 저장하지 못해 자동 신청을 껐습니다");
+    return;
+  }
+  toast(on ? "⚡ 자동 신청을 켰습니다 (무료 캠페인만)" : "자동 신청을 껐습니다");
+}
+async function autoSaveAll(){
+  const mx = $("#autoMax");
+  autoSaveCfg({max_per_day: Math.max(1, Math.min(10, Number(mx&&mx.value)||3))});
+  const d = await autoPushSettings();
+  toast(d && d.ok ? "자동 신청 조건을 저장했어요" : "이 기기에 저장했어요 (PC서버 미연결)");
+}
+function autoEligible(it){
+  const c = autoCfg();
+  if(!it || it.cost_type!=="free") return false;
+  const media = it.media||[];
+  if(media.length && !media.some(m=>c.media.includes(m))) return false;
+  if(it.place_code && c.places.length && !c.places.includes(it.place_code)) return false;
+  return true;
+}
+async function autoApplyItem(id){
+  const it = allItems().find(x=>x.id===id);
+  if(!it){ toast("캠페인을 다시 조회한 뒤 눌러주세요"); return null; }
+  const c = autoCfg();
+  if(!c.enabled){ toast("⚡ 자동 신청 조건이 꺼져 있습니다"); return null; }
+  if(!S.settings.serverOk){ toast("PC서버를 먼저 연결하세요"); return null; }
+  if(it.cost_type!=="free"){ toast("무료 캠페인만 자동 신청합니다"); return null; }
+  if(!autoEligible(it)){ toast("허용 매체·진행방식 조건에 맞지 않습니다"); return null; }
+  const draft = buildDraft(it);
+  toast("⚡ PC 브라우저에서 신청 중…");
+  const d = await api("/api/browser/prefill", {method:"POST", timeout:180000, body:{
+    channel: it.channel, url: it.url, draft: draft,
+    blog_url: (S.settings.blogUrl || SUB_BLOG.url),
+    auto_submit: true,
+    campaign: {id:it.id, title:it.title, cost_type:it.cost_type, media:it.media||[], place_code:it.place_code||""}
+  }});
+  handleAutoResult(it, d, draft);
+  return d;
+}
+function handleAutoResult(it, d, draft){
+  const r = (d && d.auto && d.auto.result) || (d && d.code) || "";
+  if(d && d.ok && r==="submitted"){
+    addToManager(it, "신청완료");
+    const a = S.applications[it.id];
+    if(a){ a.auto = true; a.submittedAt = new Date().toISOString(); a.draft = draft; save(true); }
+    toast("⚡ 자동 신청 완료 — 관리함에 기록했어요");
+  }else if(r==="already"){
+    toast("이미 신청한 캠페인입니다");
+  }else if(r==="needs_input"){
+    toast("추가 입력이 필요합니다 — PC 화면을 확인하세요");
+  }else if(["paid_blocked","media_blocked","place_blocked","limit_reached","auto_disabled"].includes(r)){
+    toast((d&&d.message)||"조건에 맞지 않아 자동 제출하지 않았습니다");
+  }else{
+    toast((d&&(d.message||d.error))||"자동 신청 결과를 PC 화면에서 확인하세요");
+  }
+  if(d && d.settings) S.settings.autoApply = Object.assign(autoCfg(), d.settings), save();
+  renderAutoPanel(); renderHome();
+}
+async function autoRunBatch(){
+  const c = autoCfg();
+  if(!c.enabled){ toast("먼저 ⚡ 자동 신청 조건을 켜세요"); return; }
+  if(!S.settings.serverOk){ toast("PC서버를 먼저 연결하세요"); return; }
+  const pick = allItems().filter(i=>!S.applications[i.id] && autoEligible(i));
+  if(!pick.length){ toast("조건에 맞는 무료 캠페인이 없습니다"); return; }
+  const targets = pick.slice(0, c.max_per_day);
+  AUTOQ = {ids: targets.map(i=>i.id), running:false};
+  openSheet(`<h3>⚡ 자동 신청</h3>
+    <div class="muted" style="margin:6px 0 8px">조건에 맞는 무료 캠페인 ${pick.length}건 중 <b>${targets.length}건</b>을 차례로 신청합니다.</div>
+    <div class="tiny" style="margin-bottom:10px;line-height:1.6">${targets.map(i=>"· "+esc(i.title)).join("<br>")}</div>
+    <div class="tiny" style="margin-bottom:10px">유료·페이백은 제외되며, 서버가 신청 직전에 조건을 다시 검사합니다.</div>
+    <button class="btn primary block" data-act="autorungo">지금 시작</button>
+    <button class="btn ghost block" data-act="close" style="margin-top:6px">취소</button>`);
+}
+async function autoRunGo(){
+  closeSheet();
+  if(AUTOQ.running) return;
+  AUTOQ.running = true;
+  let done = 0, stop = false;
+  for(const id of AUTOQ.ids){
+    if(!autoCfg().enabled){ stop = true; break; }
+    const it = allItems().find(x=>x.id===id);
+    if(!it || S.applications[id]) continue;
+    const d = await autoApplyItem(id);
+    const r = (d && d.auto && d.auto.result) || (d && d.code) || "";
+    if(r==="submitted") done++;
+    if(["limit_reached","auto_disabled","paid_blocked"].includes(r)){ stop = true; break; }
+    await new Promise(res=>setTimeout(res, 900));
+  }
+  AUTOQ.running = false;
+  toast(`⚡ 자동 신청 마무리 — 성공 ${done}건` + (stop?" (조건·한도로 중단)":""));
+  autoPushSettings();
+}
+
 async function applyVersion(){
   try{
     if("caches" in window){ const ks = await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }
@@ -1635,7 +1884,7 @@ function go(tab){
 }
 
 document.addEventListener("click", async (e)=>{
-  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl]");
+  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl],[data-automedia],[data-autoplace]");
   if(!t) return;
   if(t.dataset.tab){ go(t.dataset.tab); return; }
   if(t.dataset.go){ go(t.dataset.go); return; }
@@ -1654,6 +1903,16 @@ document.addEventListener("click", async (e)=>{
   if(t.dataset.chf){ UI.channel=t.dataset.chf; renderHome(); return; }
   if(t.dataset.sort){ UI.sort=t.dataset.sort; renderHome(); return; }
   if(t.dataset.qrurl){ openQrSheet([t.dataset.qrurl]); return; }
+  if(t.dataset.automedia){
+    const k = t.dataset.automedia, c = autoCfg();
+    autoSaveCfg({media: c.media.includes(k) ? c.media.filter(x=>x!==k) : c.media.concat([k])});
+    return;
+  }
+  if(t.dataset.autoplace){
+    const k = t.dataset.autoplace, c = autoCfg();
+    autoSaveCfg({places: c.places.includes(k) ? c.places.filter(x=>x!==k) : c.places.concat([k])});
+    return;
+  }
 
   const act = t.dataset.act;
   if(act==="close"){ closeSheet(); return; }
@@ -1673,6 +1932,10 @@ document.addEventListener("click", async (e)=>{
   if(act==="copylink"){ copyText(t.dataset.url||""); return; }
   if(act==="copyfw"){ copyText(FW_CMD); return; }
   if(act==="applyver"){ applyVersion(); return; }
+  if(act==="openurl"){ openExternal(t.dataset.url, t.dataset.ch); return; }
+  if(act==="pcupdatego"){ pcUpdateGo(); return; }
+  if(act==="autoapply"){ autoApplyItem(t.dataset.id); return; }
+  if(act==="autorungo"){ autoRunGo(); return; }
   if(act==="health"){ healthCheck(true); return; }
   if(act==="pclogin"){ startPcLogin(t.dataset.ch); return; }
   if(act==="pclogout"){ pcLogout(t.dataset.ch); return; }
@@ -1774,6 +2037,7 @@ function hydrateSettings(){
   $("#vChecked").textContent = st.verCheckedAt?fmtWhen(st.verCheckedAt):"–";
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
   $("#vMode").textContent = standalone ? "홈 화면 앱" : "브라우저";
+  renderAutoPanel();
   applyTheme(st.theme||"dark");
 }
 function applyTheme(mode){
@@ -1790,6 +2054,12 @@ $("#btnLive").onclick = ()=>fetchLive(false);
 $("#btnRefreshCache").onclick = ()=>fetchLive(true);
 $("#btnServer").onclick = ()=>go("settings");
 $("#btnVersion").onclick = ()=>checkVersion(false);
+$("#btnPcUpdateCheck").onclick = ()=>pcUpdateCheck(true);
+$("#btnPcUpdate").onclick = ()=>pcUpdateApply();
+$("#btnAutoToggle").onclick = ()=>autoToggle();
+$("#btnAutoSave").onclick = ()=>autoSaveAll();
+$("#btnAutoRun").onclick = ()=>autoRunBatch();
+$("#btnAutoChip").onclick = ()=>{ go("settings"); setTimeout(()=>{ renderAutoPanel(); const el=$("#btnAutoToggle"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"center"}); }, 250); };
 $("#btnCheckVer").onclick = ()=>checkVersion(false);
 $("#btnTheme").onclick = ()=>applyTheme(S.settings.theme==="dark"?"light":"dark");
 $("#btnTest").onclick = async ()=>{

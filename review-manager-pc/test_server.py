@@ -1,0 +1,590 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+리뷰헌터 PRO PC서버 자체 점검 스크립트
+=====================================
+서버를 직접 띄워서 모든 API를 실제로 호출하고 결과를 출력합니다.
+
+  python test_server.py            # 8790 포트로 임시 실행 후 종료
+  python test_server.py --port 8799
+
+검사 항목
+  1) /api/health            상태/채널 목록/접속주소
+  2) /api/campaigns/live     채널별 실제 수집 성공/차단 현황 + 항목 스키마
+  3) /api/campaigns/live?cost_type=paid&q=...  필터 동작
+  4) /api/draft             신청글 생성
+  5) /api/state GET/POST     저장/불러오기 + 리비전 증가
+  6) CORS/OPTIONS, 404 처리
+  7) /api/browser/status     Playwright 상태 + 채널 9곳 세션 상태(쿠키 값 비노출)
+  8) 브라우저 자동화 E2E     로그인 세션 저장(fixture) → 자동 채우기 → 미제출 검증 → 로그아웃
+  9) 세션 기반 수집           저장된 쿠키로 목록 파싱(레뷰/솔리샵 fixture), 세션 없으면 'login' 0건
+ 10) Playwright 미설치 모드  기존 수집·동기화 100% 동작 + 자동화만 503 안내
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+QA_FIXTURES = os.path.abspath(os.path.join(BASE_DIR, "..", "qa", "fixtures"))
+if QA_FIXTURES not in sys.path:
+    sys.path.insert(0, QA_FIXTURES)
+PORT = 8790
+BASE = "http://127.0.0.1:%d" % PORT
+SESSIONS = os.path.join(BASE_DIR, "data", "sessions")
+
+PASS, FAIL = [], []
+
+
+def check(name, cond, detail=""):
+    if cond:
+        PASS.append(name)
+        print("  [PASS] %s %s" % (name, detail))
+    else:
+        FAIL.append(name + (" / " + detail if detail else ""))
+        print("  [FAIL] %s %s" % (name, detail))
+
+
+def req(path, method="GET", body=None, headers=None, timeout=120):
+    data = None
+    h = {"Content-Type": "application/json"}
+    if headers:
+        h.update(headers)
+    if body is not None:
+        data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+    r = urllib.request.Request(BASE + path, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(r, timeout=timeout) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8")), dict(resp.headers)
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read().decode("utf-8")), dict(e.headers)
+        except Exception:
+            return e.code, {}, dict(e.headers)
+
+
+def wait_up(proc, sec=20):
+    for _ in range(sec * 4):
+        if proc.poll() is not None:
+            return False
+        try:
+            with urllib.request.urlopen(BASE + "/api/health", timeout=2) as r:
+                if r.status == 200:
+                    return True
+        except Exception:
+            time.sleep(0.25)
+    return False
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=8790)
+    a = ap.parse_args()
+    global PORT, BASE
+    PORT = a.port
+    BASE = "http://127.0.0.1:%d" % PORT
+
+    print("== 리뷰헌터 PRO PC서버 점검 ==")
+    global SESSIONS
+    test_data = tempfile.mkdtemp(prefix="rhpro-test-")   # 실제 data/·세션을 건드리지 않도록 격리
+    os.environ["RH_DATA_DIR"] = test_data
+    SESSIONS = os.path.join(test_data, "sessions")
+    env = dict(os.environ)
+    env["RH_PW_HEADLESS"] = "1"          # 테스트 환경에는 화면이 없으므로 헤드리스 강제
+    # 자동 업데이트는 네트워크 없이 결정적으로: 닫힌 포트를 가리켜 실패 경로를 검증
+    env["RHP_UPDATE_RAW_BASE"] = "http://127.0.0.1:9"
+    env["RHP_UPDATE_ARCHIVE_URL"] = "http://127.0.0.1:9/archive.zip"
+    proc = subprocess.Popen([sys.executable, os.path.join(BASE_DIR, "server.py"),
+                             "--port", str(PORT)], env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    try:
+        if not wait_up(proc):
+            print("서버가 뜨지 않았습니다.")
+            if proc.stdout:
+                print(proc.stdout.read().decode("utf-8", "replace")[:2000])
+            return 1
+
+        # 1) health
+        print("\n[1] /api/health")
+        st, d, hdr = req("/api/health")
+        check("health 200", st == 200, "status=%s" % st)
+        check("health ok", d.get("ok") is True)
+        check("channels 14개", len(d.get("channels") or []) == 14, "n=%s" % len(d.get("channels") or []))
+        check("CORS 헤더", hdr.get("Access-Control-Allow-Origin") == "*")
+        check("lan_urls", bool(d.get("lan_urls")), str(d.get("lan_urls")))
+
+        # 2) live
+        print("\n[2] /api/campaigns/live (실제 사이트 수집)")
+        t0 = time.time()
+        st, d, _ = req("/api/campaigns/live")
+        took = time.time() - t0
+        check("live 200", st == 200, "status=%s %.1fs" % (st, took))
+        chans = d.get("channels") or []
+        print("  total=%s  %.1fs" % (d.get("total"), took))
+        for c in chans:
+            print("   - %-13s %-8s n=%-3s %s" % (c["id"], c["status"], len(c.get("items") or []),
+                                                 (c.get("reason") or "")[:70]))
+        live_ok = [c for c in chans if c.get("status") == "ok"]
+        check("실시간 수집 성공 1개 이상", len(live_ok) >= 1, "ok=%d" % len(live_ok))
+        sample = None
+        for c in live_ok:
+            if c.get("items"):
+                sample = c["items"][0]
+                break
+        if sample:
+            need = ["id", "channel", "title", "url", "cost_type", "source",
+                    "media", "media_text", "place_code"]
+            missing = [k for k in need if k not in sample]
+            check("항목 스키마", not missing, "missing=%s" % missing)
+            check("항목에 가짜 표시 없음", "fake" not in json.dumps(sample, ensure_ascii=False).lower())
+            print("   샘플: [%s] %s / %s" % (sample["channel"], sample["title"][:40], sample["url"][:60]))
+            all_items = [it for c in chans for it in (c.get("items") or [])]
+            codes = set()
+            for it in all_items:
+                codes.update(it.get("media") or [])
+            valid = {"blog", "insta", "reels", "clip", "video", "review"}
+            check("매체 코드 유효", codes and codes <= valid, str(sorted(codes)))
+            check("매체 2종 이상 구분됨", len(codes) >= 2, str(sorted(codes)))
+
+        # 2-1) 파서 단위 검증 (스타일씨: 이 환경은 비표준 포트가 막혀 있어 실제 응답 fixture 로 검증)
+        print("\n[2-1] 스타일씨 파서 (실제 응답 fixture)")
+        sys.path.insert(0, BASE_DIR)
+        import server as srv  # noqa
+        fx_path = os.path.join(BASE_DIR, "fixtures", "stylec_sample.json")
+        with open(fx_path, "r", encoding="utf-8") as f:
+            fx = f.read()
+        orig = srv.http_get_candidates
+        srv.http_get_candidates = lambda *a, **k: (200, fx, "fixture")
+        try:
+            items, err = srv.parse_stylec()
+        finally:
+            srv.http_get_candidates = orig
+        check("stylec 파서 예러 없음", err is None, str(err))
+        check("stylec 4건 파싱", len(items or []) == 4, "n=%s" % len(items or []))
+        if items:
+            free = [i for i in items if i["cost_type"] == "free"]
+            paid = [i for i in items if i["cost_type"] == "paid"]
+            check("stylec 무료/유료 분리", len(free) == 1 and len(paid) == 3, "free=%d paid=%d" % (len(free), len(paid)))
+            sample_paid = [i for i in paid if i["title"].startswith("[네이버]")]
+            if sample_paid:
+                sp = sample_paid[0]
+                check("실부담 계산 (36750-24750+12000=24000)", sp.get("est_cost") == 24000, "est_cost=%s" % sp.get("est_cost"))
+                check("현금이익 0 (환급<정가)", sp.get("est_profit") == 0, "est_profit=%s" % sp.get("est_profit"))
+            bean = [i for i in paid if i["title"] == "참 병아리 콩"]
+            if bean:
+                bp = bean[0]
+                check("실부담 0 (11600-12000)", bp.get("est_cost") == 0, "est_cost=%s" % bp.get("est_cost"))
+                check("현금이익 400 (12000-11600)", bp.get("est_profit") == 400, "est_profit=%s" % bp.get("est_profit"))
+            check("stylec 상세 URL", all(i["url"].startswith("https://www.stylec.co.kr/trials/") for i in items))
+
+        # 2-2) 매체 세분화 (블로그/인스타/릴스/네이버 클립/유튜브·틱톡/구매평)
+        print("\n[2-2] 매체 세분화 분류")
+        cases = [("블로그", "blog"), ("인스타그램", "insta"), ("릴스", "reels"),
+                 ("네이버 클립", "clip"), ("유튜브 쇼츠", "video"), ("구매평", "review"),
+                 ("BLOG_CLIP", "clip"), ("INSTAGRAM_REELS", "reels"), ("navertv", "clip")]
+        bad = []
+        for text, code in cases:
+            codes, _label = srv.normalize_media(text)
+            if code not in codes:
+                bad.append((text, code, codes))
+        check("매체 라벨 파싱", not bad, str(bad))
+        mixed, mixed_label = srv.normalize_media("블로그+네이버 클립")
+        check("복합 라벨 분리", mixed == ["blog", "clip"] and "클립" in mixed_label, "%s %s" % (mixed, mixed_label))
+        check("매체 없음 → 빈 코드", srv.normalize_media("")[0] == [])
+        check("진행방식 코드", srv.place_code_of("방문형") == "visit" and srv.place_code_of("배송형") == "delivery")
+
+        # 3) 필터
+        print("\n[3] 필터 (cost_type=paid, q)")
+        st, d2, _ = req("/api/campaigns/live?cost_type=paid")
+        paid_items = [it for c in (d2.get("channels") or []) for it in (c.get("items") or [])]
+        check("paid 필터 200", st == 200)
+        check("paid 항목은 모두 paid", all(it.get("cost_type") == "paid" for it in paid_items),
+              "n=%d" % len(paid_items))
+        if paid_items:
+            s = paid_items[0]
+            print("   유료 샘플: %s / 정가=%s 환급=%s 실부담=%s 예상이익=%s"
+                  % (s["title"][:26], s.get("price"), s.get("cashback"), s.get("est_cost"), s.get("est_profit")))
+        st, d3, _ = req("/api/campaigns/live?q=" + urllib.parse.quote("맛집"))
+        n3 = d3.get("total")
+        check("검색 필터 200", st == 200, "q=맛집 total=%s" % n3)
+
+        # 4) draft
+        print("\n[4] /api/draft (신청글 생성)")
+        st, d4, _ = req("/api/draft", "POST", {
+            "id": "chvu:206209", "title": "[서울/영등포]퍼스널컬러 온컬러",
+            "offer": "베이직컨설팅", "channel_name": "체험뷰",
+            "keywords": ["퍼스널컬러", "영등포", "컬러진단"],
+            "blog_name": "성태의 생활리뷰", "topic": "생활·리뷰",
+            "place_type": "방문형", "region": "서울 영등포구",
+            "min_images": 20, "review_due": 7,
+        })
+        check("draft 200", st == 200, "status=%s" % st)
+        draft = d4.get("draft") or ""
+        check("draft 본문", len(draft) > 150, "len=%d" % len(draft))
+        check("키워드 반영", "퍼스널컬러" in draft)
+        check("팁 제공", bool(d4.get("tips")))
+        print("   --- 초안 앞부분 ---")
+        for line in draft.split("\n")[:5]:
+            print("   " + line)
+
+        # 기본 프로필(서브 블로그) 반영 확인
+        st, d4b, _ = req("/api/draft", "POST", {"title": "테스트 제품", "channel_name": "체험뷰"})
+        draft_b = d4b.get("draft") or ""
+        check("draft 기본 서브 블로그(reviewing_bear)", "m.blog.naver.com/reviewing_bear" in draft_b, draft_b[:80])
+        check("draft 프로필 응답", (d4b.get("profile") or {}).get("naver_id") == "nzzang3203")
+        st, d4c, _ = req("/api/draft", "POST", {"title": "테스트 제품", "channel_name": "레뷰",
+                                                  "blog_name": "내 블로그", "blog_url": "https://blog.naver.com/x"})
+        check("draft 프로필 오버라이드", "blog.naver.com/x" in (d4c.get("draft") or ""))
+
+        # 5) state
+        print("\n[5] /api/state 저장/불러오기")
+        st, d5, _ = req("/api/state", "GET")
+        check("state GET 200", st == 200 and d5.get("ok"))
+        rev0 = d5.get("revision") or 0
+        doc = {"settings": {"serverUrl": "http://127.0.0.1:8787", "blogName": "테스트"},
+               "applications": {"a1": {"title": "테스트 캠페인", "status": "신청완료"}},
+               "accounts": {"chvu": {"joined": True, "loggedIn": True}},
+               "savedAt": "2026-12-09T11:00:00+09:00"}
+        st, d6, _ = req("/api/state", "POST", {"doc": doc, "client": "test"})
+        check("state POST 200", st == 200 and d6.get("ok"))
+        check("revision 증가", (d6.get("revision") or 0) == rev0 + 1, "%s -> %s" % (rev0, d6.get("revision")))
+        st, d7, _ = req("/api/state", "GET")
+        check("저장 내용 일치", (d7.get("doc") or {}).get("settings", {}).get("blogName") == "테스트")
+        check("state.json 파일 생성", os.path.isfile(os.path.join(test_data, "state.json")))
+        req("/api/state", "POST", {"doc": doc, "client": "test"})
+        check("백업 파일 생성", os.path.isfile(os.path.join(test_data, "state.backup.json")))
+
+        # 6) CORS/404
+        print("\n[6] CORS/OPTIONS/404")
+        r = urllib.request.Request(BASE + "/api/campaigns/live", method="OPTIONS")
+        with urllib.request.urlopen(r, timeout=10) as resp:
+            check("OPTIONS 204", resp.status == 204, "status=%s" % resp.status)
+            check("OPTIONS CORS", resp.headers.get("Access-Control-Allow-Origin") == "*")
+        st, d8, _ = req("/api/nope")
+        check("모르는 경로 404", st == 404, "status=%s" % st)
+
+        # 7) PC 브라우저 자동화 상태
+        print("\n[7] /api/browser/status")
+        st, d9, _ = req("/api/browser/status")
+        check("browser status 200", st == 200 and d9.get("ok") is True)
+        probe = d9.get("playwright") or {}
+        check("Playwright 준비(테스트 환경)", bool(d9.get("ready")),
+              "%s / %s" % (probe.get("version"), probe.get("error")))
+        chans9 = d9.get("channels") or []
+        check("자동화 채널 9곳", len(chans9) == 9, "n=%d" % len(chans9))
+        check("세션 상태 필드", all(("has_session" in c and "cookies" in c) for c in chans9))
+        check("처음엔 세션 없음", all(c.get("has_session") is False for c in chans9),
+              str([c["channel"] for c in chans9 if c.get("has_session")]))
+        prof = d9.get("profile") or {}
+        check("영구 프로필 상태(data/pw-profile)", prof.get("profile", "").endswith("pw-profile"), str(prof.get("profile")))
+        check("자동 신청 기본 OFF", (d9.get("auto_apply") or {}).get("enabled") is False,
+              str(d9.get("auto_apply")))
+        check("업데이트 엔진 탑재", (d9.get("update") or {}).get("engine") is True, str(d9.get("update")))
+
+        try:
+            from browser_site import FixtureSite, COOKIE_VALUE, STATS
+        except Exception:
+            FixtureSite = None
+        if FixtureSite is None:
+            print("\n[8][9] 픽스처 사이트(qa/fixtures)가 없어 건너뜀 — 배포본 자체 점검은 핵심 API만 확인합니다.")
+        else:
+            # 8) 로그인 세션 저장 → 자동 채우기 → 미제출 → 로그아웃 (로컬 fixture 사이트)
+            print("\n[8] 브라우저 자동화 E2E (fixture 사이트)")
+            site = FixtureSite(8794).start()
+
+            def wait_job(job_id, sec=50):
+                t0 = time.time()
+                last = None
+                while time.time() - t0 < sec:
+                    _, ds, _ = req("/api/browser/status")
+                    for j in ds.get("jobs") or []:
+                        if j.get("id") == job_id:
+                            last = j
+                            if j.get("state") in ("saved", "closed", "error", "timeout"):
+                                return j
+                    time.sleep(1)
+                return last
+
+            try:
+                st, dl, _ = req("/api/browser/login", "POST", {
+                    "channel": "revu", "login_url": site.base + "/login", "timeout": 45})
+                check("로그인 작업 시작", st == 200 and dl.get("ok") is True and bool(dl.get("job_id")),
+                      "status=%s" % st)
+                job = wait_job(dl.get("job_id") or "", 50)
+                check("로그인 완료 감지·저장", bool(job and job.get("state") == "saved"),
+                      str(job and job.get("state")) + " / " + str(job and job.get("message"))[:60])
+                sess_file = os.path.join(SESSIONS, "revu.json")
+                check("data/sessions/revu.json 생성", os.path.isfile(sess_file))
+                st, ds, _ = req("/api/browser/status")
+                raw = json.dumps(ds, ensure_ascii=False)
+                check("세션 값(쿠키) 비노출", COOKIE_VALUE not in raw)
+                revu = [c for c in ds.get("channels") or [] if c.get("channel") == "revu"]
+                check("revu 세션 표시", bool(revu and revu[0]["has_session"] and revu[0]["cookies"] >= 1),
+                      str(revu[:1]))
+
+                draft = "안녕하세요. 픽스처 신청글입니다.\n블로그: https://m.blog.naver.com/reviewing_bear"
+                st, dp, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site.base + "/campaign/123", "draft": draft,
+                    "blog_url": "https://m.blog.naver.com/reviewing_bear"})
+                check("자동 채우기 요청", st == 200 and dp.get("ok") is True, "status=%s mode=%s" % (st, dp.get("mode")))
+                check("신청글·블로그 주소 입력", dp.get("mode") == "filled" and bool((dp.get("filled") or {}).get("draft"))
+                      and bool((dp.get("filled") or {}).get("blog")), str(dp.get("filled")))
+                check("창 유지(제출 직전 상태)", dp.get("window_open") is True)
+                check("자동 최종 제출 안 함", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
+                st, dc, _ = req("/api/browser/close", "POST", {"channel": "revu"})
+                check("창 닫기", st == 200 and "revu" in (dc.get("closed_windows") or []), str(dc.get("closed_windows")))
+
+                st, dpf, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "chvu", "url": site.base + "/campaign/999", "draft": draft})
+                check("폼 없는 페이지 → 폴백", dpf.get("mode") == "fallback" and dpf.get("draft") == draft,
+                      str(dpf.get("mode")))
+                req("/api/browser/close", "POST", {"channel": "chvu"})
+
+                st, dout, _ = req("/api/browser/logout", "POST", {"channel": "revu"})
+                check("로그아웃(세션 삭제)", st == 200 and dout.get("removed") is True)
+                check("세션 파일 삭제됨", not os.path.isfile(sess_file))
+            finally:
+                site.stop()
+                for c in ("revu", "chvu", "solishop", "ccup"):
+                    try:
+                        req("/api/browser/logout", "POST", {"channel": c}, timeout=10)
+                    except Exception:
+                        pass
+
+            # 8-2) ⚡ 자동 신청 조건 (기본 OFF · 무료만 · 하루 한도) + 영구 프로필 공식페이지
+            print("\n[8-2] 자동 신청 조건(⚡) + 로그인 유지 공식페이지")
+            site3 = FixtureSite(8794).start()
+            try:
+                FixtureSite.reset()
+                st, da, _ = req("/api/auto-apply/settings")
+                check("자동 신청 설정 조회(기본 OFF)",
+                      st == 200 and (da.get("settings") or {}).get("enabled") is False
+                      and (da.get("settings") or {}).get("free_only") is True, str(da.get("settings")))
+                draft_auto = "자동 신청 테스트 신청글입니다.\n블로그: https://m.blog.naver.com/reviewing_bear"
+                st, d0, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True,
+                    "campaign": {"id": "auto-off", "title": "\ud53d\uc2a4\ucc98", "cost_type": "free",
+                                 "media": ["blog"], "place_code": "visit"}})
+                check("기본 OFF 면 자동 제출 거부", d0.get("code") == "auto_disabled", str(d0.get("code")))
+                check("OFF 상태 제출 0건", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
+
+                st, ds1, _ = req("/api/auto-apply/settings", "POST", {
+                    "enabled": True, "media": ["blog"], "places": ["visit"], "max_per_day": 1})
+                check("자동 신청 켜기", st == 200 and (ds1.get("settings") or {}).get("enabled") is True,
+                      str(ds1.get("settings")))
+                st, dp_paid, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True,
+                    "campaign": {"id": "auto-paid", "title": "\uc720\ub8cc", "cost_type": "paid",
+                                 "media": ["blog"], "place_code": "visit"}})
+                check("유료·페이백 자동 제출 차단", dp_paid.get("code") == "paid_blocked", str(dp_paid.get("code")))
+                check("유료 차단 후 제출 0건", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
+
+                st, dm, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True,
+                    "campaign": {"id": "auto-media", "title": "\uc778\uc2a4\ud0c0", "cost_type": "free",
+                                 "media": ["insta"], "place_code": "visit"}})
+                check("허용 매체 아니면 차단", dm.get("code") == "media_blocked", str(dm.get("code")))
+
+                st, dsub, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True, "blog_url": "https://m.blog.naver.com/reviewing_bear",
+                    "campaign": {"id": "auto-free", "title": "\ud53d\uc2a4\ucc98 \uc0e4\ube0c\uc62c\ub370\uc774",
+                                 "cost_type": "free", "media": ["blog"], "place_code": "visit"}})
+                print("   auto result:", json.dumps(dsub.get("auto") or {}, ensure_ascii=False)[:200])
+                check("무료 + 조건 통과 → 실제 제출",
+                      st == 200 and (dsub.get("auto") or {}).get("result") == "submitted",
+                      "status=%s result=%s" % (st, (dsub.get("auto") or {}).get("result")))
+                check("픽스처에 제출 1건 기록", STATS.get("submitted") == 1, "submitted=%s" % STATS.get("submitted"))
+                fields = urllib.parse.unquote_plus(STATS.get("submitted_fields") or "")
+                check("신청글·블로그 주소 함께 전송",
+                      "자동 신청 테스트" in fields and "reviewing_bear" in fields, str(fields)[:160])
+                check("관리함 기록용 결과 포함", bool(dsub.get("recorded")), str(dsub.get("recorded")))
+
+                st, dlim, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "chvu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True,
+                    "campaign": {"id": "auto-second", "title": "\ub450\ubc88\uc9f8", "cost_type": "free",
+                                 "media": ["blog"], "place_code": "visit"}})
+                check("하루 한도 초과 차단", dlim.get("code") == "limit_reached", str(dlim.get("code")))
+                st, ds2, _ = req("/api/auto-apply/settings", "POST", {"enabled": False})
+                check("자동 신청 다시 OFF", (ds2.get("settings") or {}).get("enabled") is False)
+
+                st, dopen, _ = req("/api/browser/open", "POST", {"url": site3.base + "/home", "channel": "revu"})
+                check("공식페이지를 영구 프로필 창으로 열기",
+                      st == 200 and dopen.get("ok") is True, "status=%s %s" % (st, dopen.get("message")))
+                check("로그인 유지 프로필 표시", dopen.get("logged_in_profile") is True)
+                st, dcl, _ = req("/api/browser/close-manual", "POST", {})
+                check("공식페이지 탭 닫기", st == 200 and (dcl.get("closed") or 0) >= 1, str(dcl))
+            finally:
+                site3.stop()
+                try:
+                    req("/api/auto-apply/settings", "POST", {"enabled": False}, timeout=10)
+                except Exception:
+                    pass
+
+            # 9) 세션 쿠키로 로그인 필요 채널 목록 수집 (실사이트 대신 fixture 로 경로 검증)
+            print("\n[9] 세션 기반 수집 (fixture)")
+            site2 = FixtureSite(8794).start()
+
+            def local_state():
+                return {"cookies": [{"name": "SESS", "value": COOKIE_VALUE, "domain": "127.0.0.1",
+                                    "path": "/", "expires": -1, "httpOnly": False, "secure": False,
+                                    "sameSite": "Lax"}], "origins": []}
+            old_revu = list(srv.SESSION_CHANNELS["revu"]["list_urls"])
+            old_soli = list(srv.SESSION_CHANNELS["solishop"]["list_urls"])
+            try:
+                srv.SESSION_CHANNELS["revu"]["list_urls"] = [site2.base + "/home"]
+                srv.SESSION_CHANNELS["solishop"]["list_urls"] = [site2.base + "/solishop"]
+                srv.save_session("revu", local_state())
+                items, attempts = srv.collect_login_channel("revu")
+                check("revu 세션 수집 2건", len(items) == 2, "n=%d %s" % (len(items), attempts))
+                check("revu 항목 스키마", all(i.get("title") and i.get("url") and i.get("channel") == "revu" for i in items))
+
+                srv.delete_session("solishop")
+                p_no = srv.collect_channel("solishop", refresh=True)
+                check("세션 없으면 login 0건", p_no.get("status") == "login" and p_no.get("count") == 0,
+                      "%s/%s" % (p_no.get("status"), p_no.get("count")))
+
+                srv.save_session("solishop", local_state())
+                items2, attempts2 = srv.collect_login_channel("solishop")
+                check("solishop 세션 수집 2건", len(items2) == 2, "n=%d %s" % (len(items2), attempts2))
+                check("solishop 유료 분리", all(i.get("cost_type") == "paid" for i in items2),
+                      str([i.get("cost_type") for i in items2]))
+                p_ok = srv.collect_channel("solishop", refresh=True)
+                check("수집기 응답 ok(가짜 아닌 파싱)", p_ok.get("status") == "ok" and p_ok.get("count") == 2,
+                      "%s/%s" % (p_ok.get("status"), p_ok.get("count")))
+            finally:
+                srv.SESSION_CHANNELS["revu"]["list_urls"] = old_revu
+                srv.SESSION_CHANNELS["solishop"]["list_urls"] = old_soli
+                srv.delete_session("revu")
+                srv.delete_session("solishop")
+                site2.stop()
+
+        # 10) Playwright 미설치 환경에서도 V1.0 수집·동기화는 그대로
+        print("\n[10] Playwright 미설치 모드")
+        port2 = PORT + 6
+        base2 = "http://127.0.0.1:%d" % port2
+        srv_path = os.path.join(BASE_DIR, "server.py")
+        wrapper = ("import sys; sys.modules['playwright']=None; "
+                   "__file__=%r; "
+                   "sys.argv=['server.py','--port',str(%d)]; "
+                   "exec(compile(open(%r,encoding='utf-8').read(), %r, 'exec'))") % (
+            srv_path, port2, srv_path, srv_path)
+
+        def req2(path, method="GET", body=None, timeout=90):
+            data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+            r = urllib.request.Request(base2 + path, data=data, method=method,
+                                       headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(r, timeout=timeout) as resp:
+                    return resp.status, json.loads(resp.read().decode("utf-8")), dict(resp.headers)
+            except urllib.error.HTTPError as e:
+                try:
+                    return e.code, json.loads(e.read().decode("utf-8")), dict(e.headers)
+                except Exception:
+                    return e.code, {}, dict(e.headers)
+
+        p2 = subprocess.Popen([sys.executable, "-c", wrapper], env=env,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+        try:
+            for _ in range(60):
+                try:
+                    urllib.request.urlopen(base2 + "/api/health", timeout=1)
+                    break
+                except Exception:
+                    time.sleep(0.25)
+            st, dn, _ = req2("/api/browser/status")
+            check("미설치 상태 200", st == 200 and dn.get("ok") is True)
+            check("미설치 ready=false", dn.get("ready") is False and dn.get("playwright", {}).get("installed") is False,
+                  str(dn.get("playwright", {}).get("error"))[:70])
+            st, dnl, _ = req2("/api/browser/login", "POST", {"channel": "revu"})
+            check("미설치 로그인 503 안내", st == 503 and dnl.get("code") == "playwright_missing"
+                  and dnl.get("install_file") == "install_auto.bat", "status=%s" % st)
+            st, dnp, _ = req2("/api/browser/prefill", "POST", {
+                "channel": "revu", "url": "https://www.revu.net/", "draft": "draft"})
+            check("미설치 자동채우기 503 + 초안 반환", st == 503 and dnp.get("code") == "playwright_missing"
+                  and dnp.get("draft") == "draft", "status=%s" % st)
+            st, dnh, _ = req2("/api/campaigns/live?channel=chvu", timeout=90)
+            chs = dnh.get("channels") or []
+            check("미설치여도 실시간 수집 동작", st == 200 and bool(chs) and chs[0].get("status") == "ok"
+                  and len(chs[0].get("items") or []) > 0, "%s n=%s" % (st, chs[0].get("count") if chs else None))
+            st, dns, _ = req2("/api/state", "POST", {"doc": {"settings": {"blogName": "미설치"}}, "client": "test"})
+            check("미설치여도 동기화 동작", st == 200 and dns.get("ok") is True)
+        finally:
+            p2.terminate()
+            try:
+                p2.wait(timeout=5)
+            except Exception:
+                p2.kill()
+
+        # 11) 세션 누출 방지 — 어떤 응답에도 쿠키 값이 없어야 함
+        print("\n[11] 세션 값 누출 방지")
+        sentinel = "SENTINEL_SECRET_7f3a"
+        try:
+            srv.save_session("ccup", {"cookies": [{"name": "AUTH", "value": sentinel,
+                                                    "domain": "127.0.0.1", "path": "/",
+                                                    "expires": -1, "httpOnly": True,
+                                                    "secure": False, "sameSite": "Lax"}], "origins": []})
+        except Exception as e:
+            print("  세션 파일 작성 실패:", e)
+        leaks = []
+        for path in ("/api/browser/status", "/api/health", "/api/campaigns/live?channel=ccup"):
+            try:
+                with urllib.request.urlopen(BASE + path, timeout=60) as r:
+                    body = r.read().decode("utf-8")
+                if sentinel in body:
+                    leaks.append(path)
+            except Exception as e:
+                leaks.append(path + " (" + type(e).__name__ + ")")
+        check("status·health·live 응답에 세션 값 없음", not leaks, str(leaks))
+        srv.delete_session("ccup")
+
+        # 12) 자동 업데이트 엔드포인트 (닫힌 포트로 실패 경로를 결정적으로 검증)
+        print("\n[12] /api/update/check · /api/update")
+        with open(os.path.join(BASE_DIR, "version.json"), "r", encoding="utf-8") as f:
+            vlocal = (json.load(f) or {}).get("version")
+        st, du, _ = req("/api/update/check", timeout=40)
+        check("update check 200", st == 200, "status=%s" % st)
+        check("로컬 버전 보고", du.get("local") == vlocal, "%s != %s" % (du.get("local"), vlocal))
+        check("오프라인이면 ok=false + offline",
+              du.get("ok") is False and du.get("offline") is True, str(du.get("error"))[:90])
+        with open(os.path.join(BASE_DIR, "server.py"), "rb") as f:
+            before = f.read()
+        st, dap, _ = req("/api/update", "POST", {}, timeout=40)
+        with open(os.path.join(BASE_DIR, "server.py"), "rb") as f:
+            after = f.read()
+        check("업데이트 실패해도 200 + ok=false", st == 200 and dap.get("ok") is False, "status=%s" % st)
+        check("실패 시 server.py 불변", before == after)
+        check("보존 규칙(data/sessions/config) 보고",
+              {"data", "sessions"} <= set(dap.get("protected") or []), str(dap.get("protected"))[:100])
+
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except Exception:
+            proc.kill()
+        shutil.rmtree(test_data, ignore_errors=True)
+
+    print("\n== 결과: PASS %d / FAIL %d ==" % (len(PASS), len(FAIL)))
+    if FAIL:
+        for f in FAIL:
+            print("  FAIL:", f)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    import urllib.parse  # noqa
+    sys.exit(main())
