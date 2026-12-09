@@ -464,6 +464,28 @@ def main():
             first.fire_close()                 # 이미 버린 창의 close 이벤트
             check("늦은 close 이벤트가 새 창을 지우지 않음",
                   bmf4.ctx is newctx and "revu" in bmf4.pages, str(list(bmf4.pages)))
+
+            # (5) 방금 닫은 창이 프로필을 놓는 중이라 첫 실행이 실패해도 재시도해 염
+            calls = {"n": 0}
+
+            def flaky_launch(p, force_headless=False):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    raise RuntimeError("ProcessSingleton: profile is in use")
+                return _FakeCtx(), "headed"
+
+            bmf5 = _FakeBM(None)
+            srv._launch_browser = flaky_launch
+            try:
+                t0 = time.time()
+                ctx5 = srv._bm_context(bmf5)
+                took = time.time() - t0
+            finally:
+                srv._launch_browser = fake_launch
+            check("첫 실행 실패해도 재시도해 창을 엶",
+                  ctx5 is bmf5.ctx and bmf5.ctx_ok is True and calls["n"] == 2,
+                  "n=%s %.1fs" % (calls["n"], took))
+            check("재시도 전 잠깐 대기(프로필 잠금 해제)", took >= 1.0, "%.1fs" % took)
         finally:
             srv._launch_browser = orig_launch
 

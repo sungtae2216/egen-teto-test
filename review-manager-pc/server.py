@@ -1518,13 +1518,22 @@ def _bm_context(bm):
         if _bm_ctx_alive(bm):
             return bm.ctx
         _bm_forget_context(bm, bm.ctx, "closed-detected")
-    try:
-        bm.ctx, bm.mode = _launch_browser(bm.pw)
-    except Exception as e:
-        bm.ctx = None
-        bm.ctx_ok = False
+    err = None
+    for attempt in (1, 2):
+        try:
+            bm.ctx, bm.mode = _launch_browser(bm.pw)
+            break
+        except Exception as e:
+            err = e
+            bm.ctx = None
+            bm.ctx_ok = False
+            if attempt == 1:
+                # 방금 닫은 창이 프로필을 놓는 데 잠깐 걸릴 수 있음 (Windows)
+                log("browser launch retry in 1.2s: %s" % str(e)[:120])
+                time.sleep(1.2)
+    if bm.ctx is None:
         bm.mode = "error"
-        raise RuntimeError("브라우저 창을 열지 못했습니다: %s" % str(e)[:160])
+        raise RuntimeError("브라우저 창을 열지 못했습니다: %s" % str(err)[:160])
     bm.ctx_ok = True
     _bm_bind_close(bm, bm.ctx)
     bm.started_at = iso_kst(datetime.now(KST))
