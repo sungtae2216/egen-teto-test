@@ -1666,9 +1666,6 @@ def _launch_browser(p, force_headless=False):
     os.makedirs(PROFILE_DIR, exist_ok=True)
     headless = bool(force_headless or _pw_headless())
     kw = dict(locale="ko-KR", viewport={"width": 1280, "height": 900})
-    extra = [a for a in (os.environ.get("RH_PW_ARGS") or "").split() if a]   # 테스트용 실행 인자
-    if extra:
-        kw["args"] = extra
     try:
         return p.chromium.launch_persistent_context(PROFILE_DIR, headless=headless, **kw), \
             ("headless" if headless else "headed")
@@ -2760,9 +2757,8 @@ def _launch_render_browser(p):
       Returns (browser, mode)
     """
     errors = []
-    extra = [a for a in (os.environ.get("RH_PW_ARGS") or "").split() if a]
     for channel in (None, "msedge", "chrome"):
-        kw = {"headless": True, "args": list(RENDER_ARGS) + extra}
+        kw = {"headless": True, "args": list(RENDER_ARGS)}
         if channel:
             kw["channel"] = channel
         try:
