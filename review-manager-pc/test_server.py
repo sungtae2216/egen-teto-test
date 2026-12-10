@@ -391,634 +391,629 @@ def main():
         check("창 복구 상태 노출(1.3.1)",
               all(k in prof for k in ("ctx_alive", "closed_events", "recoveries")), str(sorted(prof.keys()))[:120])
 
-        # 브라우저 E2E(7-1~10)는 헤드리스 크로미늄을 띄울 수 있는 환경에서만 돌립니다.
-        #   RH_SKIP_BROWSER=1 : 로그인·자동채우기·복구·렌더 E2E를 건너뜁니다(수집·동기화·API 검사는 그대로).
-        if os.environ.get("RH_SKIP_BROWSER") == "1":
-            print("\n[7-1~10] 브라우저 자동화 E2E — RH_SKIP_BROWSER=1 로 건너뜁니다")
+        # 7-1) 닫힌 브라우저 창 자동복구 — Windows 는 창을 닫아도 ctx.pages 가 그대로 통과합니다
+        print("\n[7-1] 닫힌 BrowserContext 자동복구 (1.3.1)")
+
+        class _FakePage(object):
+            def __init__(self, ctx):
+                self.ctx = ctx
+                self.is_closed_flag = False
+                self.default_timeout = None
+
+            def set_default_timeout(self, t):
+                self.default_timeout = t
+
+            def close(self):
+                self.is_closed_flag = True
+
+            def is_closed(self):
+                return self.is_closed_flag
+
+            def on(self, *a, **k):
+                pass
+
+        class _FakeBrowser(object):
+            def __init__(self, connected=True):
+                self.connected = connected
+
+            def is_connected(self):
+                return self.connected
+
+        class _FakeCtx(object):
+            """닫힌 창을 흉내냅니다. closed=True 면 new_page 만 예외 (Windows 실기기 동작)."""
+
+            def __init__(self, closed=False):
+                self.pages = []
+                self.closed = closed
+                self.close_calls = 0
+                self.handlers = {}
+                self.opened = []
+
+            @property
+            def browser(self):
+                return _FakeBrowser(not self.closed)
+
+            def new_page(self):
+                if self.closed:
+                    raise RuntimeError("BrowserContext.new_page: Target page, context or browser has been closed")
+                pg = _FakePage(self)
+                self.pages.append(pg)
+                self.opened.append(pg)
+                return pg
+
+            def close(self):
+                self.close_calls += 1
+                self.closed = True
+
+            def on(self, evt, fn):
+                self.handlers.setdefault(evt, []).append(fn)
+
+            def fire_close(self):
+                self.closed = True
+                for fn in self.handlers.get("close", []):
+                    fn()
+
+        class _FakeBM(object):
+            def __init__(self, ctx=None):
+                self.ctx = ctx
+                self.ctx_ok = False
+                self.pw = object()
+                self.mode = "headed"
+                self.pages = {}
+                self.manual = []
+                self.started_at = None
+                self.closed_events = 0
+                self.recoveries = 0
+                self.last_closed_at = None
+                self.last_close_reason = None
+                self.last_recovery_at = None
+                self.last_recovery_reason = None
+
+        launched = []
+        orig_launch = srv._launch_browser
+
+        def fake_launch(p, force_headless=False):
+            ctx = _FakeCtx()
+            launched.append(ctx)
+            return ctx, ("headless" if force_headless else "headed")
+
+        srv._launch_browser = fake_launch
+        try:
+            # (1) 닫힌 컨텍스트에서 new_page 실패 → 새 창을 열어 1회 재시도
+            dead = _FakeCtx(closed=True)
+            bmf = _FakeBM(dead)
+            page = srv._bm_new_page(bmf, dead)
+            check("닫힌 창이면 bm.ctx 를 새 컨텍스트로 교체",
+                  bmf.ctx is not dead and bmf.ctx in launched, "recoveries=%s" % bmf.recoveries)
+            check("복구 후 새 페이지 반환", isinstance(page, _FakePage) and page.ctx is bmf.ctx)
+            check("복구 횟수·사유 기록", bmf.recoveries == 1 and bool(bmf.last_recovery_reason),
+                  str(bmf.last_recovery_reason)[:70])
+            check("닫힌 컨텍스트는 close 로 정리", dead.close_calls >= 1, "close_calls=%s" % dead.close_calls)
+            check("새 창에서 페이지가 열림", len(bmf.ctx.opened) == 1)
+            check("set_default_timeout 적용", page.default_timeout == 15000, str(page.default_timeout))
+
+            # (2) pages 는 통과하지만 browser 연결이 끊긴 경우 → 조기 감지 (Windows 실기기)
+            stale = _FakeCtx()
+            stale.closed = True          # new_page 실패 + is_connected False
+            bmf2 = _FakeBM(stale)
+            bmf2.ctx_ok = True
+            check("ctx.browser.is_connected 로 닫힌 창 조기 감지",
+                  srv._bm_ctx_alive(bmf2) is False)
+            ctx_now = srv._bm_context(bmf2)
+            check("_bm_context 가 새 창을 열어 돌려줌",
+                  ctx_now is bmf2.ctx and ctx_now is not stale and bmf2.ctx_ok is True)
+            check("조기 감지 사유 기록", bmf2.last_close_reason == "closed-detected",
+                  str(bmf2.last_close_reason))
+
+            # (3) 창이 닫히면 close 리스너가 ctx·pages·manual 정리 → 다음 명령에서 새 창
+            bmf3 = _FakeBM(None)
+            live = srv._bm_context(bmf3)
+            bmf3.pages["revu"] = live.new_page()
+            bmf3.manual = [live.new_page()]
+            check("정상 컨텍스트는 살아있음 판정", srv._bm_ctx_alive(bmf3) is True)
+            live.fire_close()            # 사용자가 창을 닫음
+            check("close 리스너 → bm.ctx 정리", bmf3.ctx is None)
+            check("close 리스너 → pages/manual 정리", bmf3.pages == {} and bmf3.manual == [],
+                  "pages=%s manual=%s" % (len(bmf3.pages), len(bmf3.manual)))
+            check("close 이벤트 기록", bmf3.closed_events == 1 and bool(bmf3.last_closed_at),
+                  "events=%s" % bmf3.closed_events)
+            check("닫힌 뒤 ctx_alive=false", bmf3.ctx_ok is False and srv._bm_ctx_alive(bmf3) is False)
+            again = srv._bm_new_page(bmf3)      # ctx 없음 → 새 창을 열어 페이지
+            check("닫힌 뒤 다음 명령이 새 창을 엶",
+                  again is not None and bmf3.ctx is not None and bmf3.ctx is not live,
+                  "ctx=%s" % type(bmf3.ctx).__name__)
+
+            # (4) 늦게 도착한 예전 컨텍스트의 close 이벤트는 새 창을 지우지 않음
+            bmf4 = _FakeBM(None)
+            first = srv._bm_context(bmf4)
+            second = srv._bm_new_page(bmf4)
+            newctx = _FakeCtx()
+            bmf4.ctx, bmf4.ctx_ok = newctx, True
+            bmf4.pages = {"revu": second}
+            first.fire_close()                 # 이미 버린 창의 close 이벤트
+            check("늦은 close 이벤트가 새 창을 지우지 않음",
+                  bmf4.ctx is newctx and "revu" in bmf4.pages, str(list(bmf4.pages)))
+
+            # (5) 방금 닫은 창이 프로필을 놓는 중이라 첫 실행이 실패해도 재시도해 염
+            calls = {"n": 0}
+
+            def flaky_launch(p, force_headless=False):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    raise RuntimeError("ProcessSingleton: profile is in use")
+                return _FakeCtx(), "headed"
+
+            bmf5 = _FakeBM(None)
+            srv._launch_browser = flaky_launch
+            try:
+                t0 = time.time()
+                ctx5 = srv._bm_context(bmf5)
+                took = time.time() - t0
+            finally:
+                srv._launch_browser = fake_launch
+            check("첫 실행 실패해도 재시도해 창을 엶",
+                  ctx5 is bmf5.ctx and bmf5.ctx_ok is True and calls["n"] == 2,
+                  "n=%s %.1fs" % (calls["n"], took))
+            check("재시도 전 잠깐 대기(프로필 잠금 해제)", took >= 1.0, "%.1fs" % took)
+        finally:
+            srv._launch_browser = orig_launch
+
+        try:
+            from browser_site import FixtureSite, COOKIE_VALUE, STATS
+        except Exception:
+            FixtureSite = None
+        if FixtureSite is None:
+            print("\n[8][9] 픽스처 사이트(qa/fixtures)가 없어 건너뜀 — 배포본 자체 점검은 핵심 API만 확인합니다.")
         else:
-            # 7-1) 닫힌 브라우저 창 자동복구 — Windows 는 창을 닫아도 ctx.pages 가 그대로 통과합니다
-            print("\n[7-1] 닫힌 BrowserContext 자동복구 (1.3.1)")
+            # 8) 로그인 세션 저장 → 자동 채우기 → 미제출 → 로그아웃 (로컬 fixture 사이트)
+            print("\n[8] 브라우저 자동화 E2E (fixture 사이트)")
+            site = FixtureSite(8794).start()
 
-            class _FakePage(object):
-                def __init__(self, ctx):
-                    self.ctx = ctx
-                    self.is_closed_flag = False
-                    self.default_timeout = None
+            def wait_job(job_id, sec=50):
+                t0 = time.time()
+                last = None
+                while time.time() - t0 < sec:
+                    _, ds, _ = req("/api/browser/status")
+                    for j in ds.get("jobs") or []:
+                        if j.get("id") == job_id:
+                            last = j
+                            if j.get("state") in ("saved", "closed", "error", "timeout"):
+                                return j
+                    time.sleep(1)
+                return last
 
-                def set_default_timeout(self, t):
-                    self.default_timeout = t
-
-                def close(self):
-                    self.is_closed_flag = True
-
-                def is_closed(self):
-                    return self.is_closed_flag
-
-                def on(self, *a, **k):
-                    pass
-
-            class _FakeBrowser(object):
-                def __init__(self, connected=True):
-                    self.connected = connected
-
-                def is_connected(self):
-                    return self.connected
-
-            class _FakeCtx(object):
-                """닫힌 창을 흉내냅니다. closed=True 면 new_page 만 예외 (Windows 실기기 동작)."""
-
-                def __init__(self, closed=False):
-                    self.pages = []
-                    self.closed = closed
-                    self.close_calls = 0
-                    self.handlers = {}
-                    self.opened = []
-
-                @property
-                def browser(self):
-                    return _FakeBrowser(not self.closed)
-
-                def new_page(self):
-                    if self.closed:
-                        raise RuntimeError("BrowserContext.new_page: Target page, context or browser has been closed")
-                    pg = _FakePage(self)
-                    self.pages.append(pg)
-                    self.opened.append(pg)
-                    return pg
-
-                def close(self):
-                    self.close_calls += 1
-                    self.closed = True
-
-                def on(self, evt, fn):
-                    self.handlers.setdefault(evt, []).append(fn)
-
-                def fire_close(self):
-                    self.closed = True
-                    for fn in self.handlers.get("close", []):
-                        fn()
-
-            class _FakeBM(object):
-                def __init__(self, ctx=None):
-                    self.ctx = ctx
-                    self.ctx_ok = False
-                    self.pw = object()
-                    self.mode = "headed"
-                    self.pages = {}
-                    self.manual = []
-                    self.started_at = None
-                    self.closed_events = 0
-                    self.recoveries = 0
-                    self.last_closed_at = None
-                    self.last_close_reason = None
-                    self.last_recovery_at = None
-                    self.last_recovery_reason = None
-
-            launched = []
-            orig_launch = srv._launch_browser
-
-            def fake_launch(p, force_headless=False):
-                ctx = _FakeCtx()
-                launched.append(ctx)
-                return ctx, ("headless" if force_headless else "headed")
-
-            srv._launch_browser = fake_launch
             try:
-                # (1) 닫힌 컨텍스트에서 new_page 실패 → 새 창을 열어 1회 재시도
-                dead = _FakeCtx(closed=True)
-                bmf = _FakeBM(dead)
-                page = srv._bm_new_page(bmf, dead)
-                check("닫힌 창이면 bm.ctx 를 새 컨텍스트로 교체",
-                      bmf.ctx is not dead and bmf.ctx in launched, "recoveries=%s" % bmf.recoveries)
-                check("복구 후 새 페이지 반환", isinstance(page, _FakePage) and page.ctx is bmf.ctx)
-                check("복구 횟수·사유 기록", bmf.recoveries == 1 and bool(bmf.last_recovery_reason),
-                      str(bmf.last_recovery_reason)[:70])
-                check("닫힌 컨텍스트는 close 로 정리", dead.close_calls >= 1, "close_calls=%s" % dead.close_calls)
-                check("새 창에서 페이지가 열림", len(bmf.ctx.opened) == 1)
-                check("set_default_timeout 적용", page.default_timeout == 15000, str(page.default_timeout))
+                st, dl, _ = req("/api/browser/login", "POST", {
+                    "channel": "revu", "login_url": site.base + "/login", "timeout": 45})
+                check("로그인 작업 시작", st == 200 and dl.get("ok") is True and bool(dl.get("job_id")),
+                      "status=%s" % st)
+                job = wait_job(dl.get("job_id") or "", 50)
+                check("로그인 완료 감지·저장", bool(job and job.get("state") == "saved"),
+                      str(job and job.get("state")) + " / " + str(job and job.get("message"))[:60])
+                sess_file = os.path.join(SESSIONS, "revu.json")
+                check("data/sessions/revu.json 생성", os.path.isfile(sess_file))
+                st, ds, _ = req("/api/browser/status")
+                raw = json.dumps(ds, ensure_ascii=False)
+                check("세션 값(쿠키) 비노출", COOKIE_VALUE not in raw)
+                revu = [c for c in ds.get("channels") or [] if c.get("channel") == "revu"]
+                check("revu 세션 표시", bool(revu and revu[0]["has_session"] and revu[0]["cookies"] >= 1),
+                      str(revu[:1]))
 
-                # (2) pages 는 통과하지만 browser 연결이 끊긴 경우 → 조기 감지 (Windows 실기기)
-                stale = _FakeCtx()
-                stale.closed = True          # new_page 실패 + is_connected False
-                bmf2 = _FakeBM(stale)
-                bmf2.ctx_ok = True
-                check("ctx.browser.is_connected 로 닫힌 창 조기 감지",
-                      srv._bm_ctx_alive(bmf2) is False)
-                ctx_now = srv._bm_context(bmf2)
-                check("_bm_context 가 새 창을 열어 돌려줌",
-                      ctx_now is bmf2.ctx and ctx_now is not stale and bmf2.ctx_ok is True)
-                check("조기 감지 사유 기록", bmf2.last_close_reason == "closed-detected",
-                      str(bmf2.last_close_reason))
+                draft = "안녕하세요. 픽스처 신청글입니다.\n블로그: https://m.blog.naver.com/reviewing_bear"
+                st, dp, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site.base + "/campaign/123", "draft": draft,
+                    "blog_url": "https://m.blog.naver.com/reviewing_bear"})
+                check("자동 채우기 요청", st == 200 and dp.get("ok") is True, "status=%s mode=%s" % (st, dp.get("mode")))
+                check("신청글·블로그 주소 입력", dp.get("mode") == "filled" and bool((dp.get("filled") or {}).get("draft"))
+                      and bool((dp.get("filled") or {}).get("blog")), str(dp.get("filled")))
+                check("창 유지(제출 직전 상태)", dp.get("window_open") is True)
+                check("자동 최종 제출 안 함", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
+                st, dc, _ = req("/api/browser/close", "POST", {"channel": "revu"})
+                check("창 닫기", st == 200 and "revu" in (dc.get("closed_windows") or []), str(dc.get("closed_windows")))
 
-                # (3) 창이 닫히면 close 리스너가 ctx·pages·manual 정리 → 다음 명령에서 새 창
-                bmf3 = _FakeBM(None)
-                live = srv._bm_context(bmf3)
-                bmf3.pages["revu"] = live.new_page()
-                bmf3.manual = [live.new_page()]
-                check("정상 컨텍스트는 살아있음 판정", srv._bm_ctx_alive(bmf3) is True)
-                live.fire_close()            # 사용자가 창을 닫음
-                check("close 리스너 → bm.ctx 정리", bmf3.ctx is None)
-                check("close 리스너 → pages/manual 정리", bmf3.pages == {} and bmf3.manual == [],
-                      "pages=%s manual=%s" % (len(bmf3.pages), len(bmf3.manual)))
-                check("close 이벤트 기록", bmf3.closed_events == 1 and bool(bmf3.last_closed_at),
-                      "events=%s" % bmf3.closed_events)
-                check("닫힌 뒤 ctx_alive=false", bmf3.ctx_ok is False and srv._bm_ctx_alive(bmf3) is False)
-                again = srv._bm_new_page(bmf3)      # ctx 없음 → 새 창을 열어 페이지
-                check("닫힌 뒤 다음 명령이 새 창을 엶",
-                      again is not None and bmf3.ctx is not None and bmf3.ctx is not live,
-                      "ctx=%s" % type(bmf3.ctx).__name__)
+                st, dpf, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "chvu", "url": site.base + "/campaign/999", "draft": draft})
+                check("폼 없는 페이지 → 폴백", dpf.get("mode") == "fallback" and dpf.get("draft") == draft,
+                      str(dpf.get("mode")))
+                req("/api/browser/close", "POST", {"channel": "chvu"})
 
-                # (4) 늦게 도착한 예전 컨텍스트의 close 이벤트는 새 창을 지우지 않음
-                bmf4 = _FakeBM(None)
-                first = srv._bm_context(bmf4)
-                second = srv._bm_new_page(bmf4)
-                newctx = _FakeCtx()
-                bmf4.ctx, bmf4.ctx_ok = newctx, True
-                bmf4.pages = {"revu": second}
-                first.fire_close()                 # 이미 버린 창의 close 이벤트
-                check("늦은 close 이벤트가 새 창을 지우지 않음",
-                      bmf4.ctx is newctx and "revu" in bmf4.pages, str(list(bmf4.pages)))
-
-                # (5) 방금 닫은 창이 프로필을 놓는 중이라 첫 실행이 실패해도 재시도해 염
-                calls = {"n": 0}
-
-                def flaky_launch(p, force_headless=False):
-                    calls["n"] += 1
-                    if calls["n"] == 1:
-                        raise RuntimeError("ProcessSingleton: profile is in use")
-                    return _FakeCtx(), "headed"
-
-                bmf5 = _FakeBM(None)
-                srv._launch_browser = flaky_launch
-                try:
-                    t0 = time.time()
-                    ctx5 = srv._bm_context(bmf5)
-                    took = time.time() - t0
-                finally:
-                    srv._launch_browser = fake_launch
-                check("첫 실행 실패해도 재시도해 창을 엶",
-                      ctx5 is bmf5.ctx and bmf5.ctx_ok is True and calls["n"] == 2,
-                      "n=%s %.1fs" % (calls["n"], took))
-                check("재시도 전 잠깐 대기(프로필 잠금 해제)", took >= 1.0, "%.1fs" % took)
+                st, dout, _ = req("/api/browser/logout", "POST", {"channel": "revu"})
+                check("로그아웃(세션 삭제)", st == 200 and dout.get("removed") is True)
+                check("세션 파일 삭제됨", not os.path.isfile(sess_file))
             finally:
-                srv._launch_browser = orig_launch
-
-            try:
-                from browser_site import FixtureSite, COOKIE_VALUE, STATS
-            except Exception:
-                FixtureSite = None
-            if FixtureSite is None:
-                print("\n[8][9] 픽스처 사이트(qa/fixtures)가 없어 건너뜀 — 배포본 자체 점검은 핵심 API만 확인합니다.")
-            else:
-                # 8) 로그인 세션 저장 → 자동 채우기 → 미제출 → 로그아웃 (로컬 fixture 사이트)
-                print("\n[8] 브라우저 자동화 E2E (fixture 사이트)")
-                site = FixtureSite(8794).start()
-
-                def wait_job(job_id, sec=50):
-                    t0 = time.time()
-                    last = None
-                    while time.time() - t0 < sec:
-                        _, ds, _ = req("/api/browser/status")
-                        for j in ds.get("jobs") or []:
-                            if j.get("id") == job_id:
-                                last = j
-                                if j.get("state") in ("saved", "closed", "error", "timeout"):
-                                    return j
-                        time.sleep(1)
-                    return last
-
-                try:
-                    st, dl, _ = req("/api/browser/login", "POST", {
-                        "channel": "revu", "login_url": site.base + "/login", "timeout": 45})
-                    check("로그인 작업 시작", st == 200 and dl.get("ok") is True and bool(dl.get("job_id")),
-                          "status=%s" % st)
-                    job = wait_job(dl.get("job_id") or "", 50)
-                    check("로그인 완료 감지·저장", bool(job and job.get("state") == "saved"),
-                          str(job and job.get("state")) + " / " + str(job and job.get("message"))[:60])
-                    sess_file = os.path.join(SESSIONS, "revu.json")
-                    check("data/sessions/revu.json 생성", os.path.isfile(sess_file))
-                    st, ds, _ = req("/api/browser/status")
-                    raw = json.dumps(ds, ensure_ascii=False)
-                    check("세션 값(쿠키) 비노출", COOKIE_VALUE not in raw)
-                    revu = [c for c in ds.get("channels") or [] if c.get("channel") == "revu"]
-                    check("revu 세션 표시", bool(revu and revu[0]["has_session"] and revu[0]["cookies"] >= 1),
-                          str(revu[:1]))
-
-                    draft = "안녕하세요. 픽스처 신청글입니다.\n블로그: https://m.blog.naver.com/reviewing_bear"
-                    st, dp, _ = req("/api/browser/prefill", "POST", {
-                        "channel": "revu", "url": site.base + "/campaign/123", "draft": draft,
-                        "blog_url": "https://m.blog.naver.com/reviewing_bear"})
-                    check("자동 채우기 요청", st == 200 and dp.get("ok") is True, "status=%s mode=%s" % (st, dp.get("mode")))
-                    check("신청글·블로그 주소 입력", dp.get("mode") == "filled" and bool((dp.get("filled") or {}).get("draft"))
-                          and bool((dp.get("filled") or {}).get("blog")), str(dp.get("filled")))
-                    check("창 유지(제출 직전 상태)", dp.get("window_open") is True)
-                    check("자동 최종 제출 안 함", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
-                    st, dc, _ = req("/api/browser/close", "POST", {"channel": "revu"})
-                    check("창 닫기", st == 200 and "revu" in (dc.get("closed_windows") or []), str(dc.get("closed_windows")))
-
-                    st, dpf, _ = req("/api/browser/prefill", "POST", {
-                        "channel": "chvu", "url": site.base + "/campaign/999", "draft": draft})
-                    check("폼 없는 페이지 → 폴백", dpf.get("mode") == "fallback" and dpf.get("draft") == draft,
-                          str(dpf.get("mode")))
-                    req("/api/browser/close", "POST", {"channel": "chvu"})
-
-                    st, dout, _ = req("/api/browser/logout", "POST", {"channel": "revu"})
-                    check("로그아웃(세션 삭제)", st == 200 and dout.get("removed") is True)
-                    check("세션 파일 삭제됨", not os.path.isfile(sess_file))
-                finally:
-                    site.stop()
-                    for c in ("revu", "chvu", "solishop", "ccup"):
-                        try:
-                            req("/api/browser/logout", "POST", {"channel": c}, timeout=10)
-                        except Exception:
-                            pass
-
-                # 8-2) ⚡ 자동 신청 조건 (기본 OFF · 무료만 · 하루 한도) + 영구 프로필 공식페이지
-                print("\n[8-2] 자동 신청 조건(⚡) + 로그인 유지 공식페이지")
-                site3 = FixtureSite(8794).start()
-                try:
-                    FixtureSite.reset()
-                    st, da, _ = req("/api/auto-apply/settings")
-                    check("자동 신청 설정 조회(기본 OFF)",
-                          st == 200 and (da.get("settings") or {}).get("enabled") is False
-                          and (da.get("settings") or {}).get("free_only") is True, str(da.get("settings")))
-                    draft_auto = "자동 신청 테스트 신청글입니다.\n블로그: https://m.blog.naver.com/reviewing_bear"
-                    st, d0, _ = req("/api/browser/prefill", "POST", {
-                        "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
-                        "auto_submit": True,
-                        "campaign": {"id": "auto-off", "title": "\ud53d\uc2a4\ucc98", "cost_type": "free",
-                                     "media": ["blog"], "place_code": "visit"}})
-                    check("기본 OFF 면 자동 제출 거부", d0.get("code") == "auto_disabled", str(d0.get("code")))
-                    check("OFF 상태 제출 0건", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
-
-                    st, ds1, _ = req("/api/auto-apply/settings", "POST", {
-                        "enabled": True, "media": ["blog"], "places": ["visit"], "max_per_day": 1})
-                    check("자동 신청 켜기", st == 200 and (ds1.get("settings") or {}).get("enabled") is True,
-                          str(ds1.get("settings")))
-                    st, dp_paid, _ = req("/api/browser/prefill", "POST", {
-                        "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
-                        "auto_submit": True,
-                        "campaign": {"id": "auto-paid", "title": "\uc720\ub8cc", "cost_type": "paid",
-                                     "media": ["blog"], "place_code": "visit"}})
-                    check("유료·페이백 자동 제출 차단", dp_paid.get("code") == "paid_blocked", str(dp_paid.get("code")))
-                    check("유료 차단 후 제출 0건", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
-
-                    st, dm, _ = req("/api/browser/prefill", "POST", {
-                        "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
-                        "auto_submit": True,
-                        "campaign": {"id": "auto-media", "title": "\uc778\uc2a4\ud0c0", "cost_type": "free",
-                                     "media": ["insta"], "place_code": "visit"}})
-                    check("허용 매체 아니면 차단", dm.get("code") == "media_blocked", str(dm.get("code")))
-
-                    st, dsub, _ = req("/api/browser/prefill", "POST", {
-                        "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
-                        "auto_submit": True, "blog_url": "https://m.blog.naver.com/reviewing_bear",
-                        "campaign": {"id": "auto-free", "title": "\ud53d\uc2a4\ucc98 \uc0e4\ube0c\uc62c\ub370\uc774",
-                                     "cost_type": "free", "media": ["blog"], "place_code": "visit"}})
-                    print("   auto result:", json.dumps(dsub.get("auto") or {}, ensure_ascii=False)[:200])
-                    check("무료 + 조건 통과 → 실제 제출",
-                          st == 200 and (dsub.get("auto") or {}).get("result") == "submitted",
-                          "status=%s result=%s" % (st, (dsub.get("auto") or {}).get("result")))
-                    check("픽스처에 제출 1건 기록", STATS.get("submitted") == 1, "submitted=%s" % STATS.get("submitted"))
-                    fields = urllib.parse.unquote_plus(STATS.get("submitted_fields") or "")
-                    check("신청글·블로그 주소 함께 전송",
-                          "자동 신청 테스트" in fields and "reviewing_bear" in fields, str(fields)[:160])
-                    check("관리함 기록용 결과 포함", bool(dsub.get("recorded")), str(dsub.get("recorded")))
-
-                    st, dlim, _ = req("/api/browser/prefill", "POST", {
-                        "channel": "chvu", "url": site3.base + "/campaign/123", "draft": draft_auto,
-                        "auto_submit": True,
-                        "campaign": {"id": "auto-second", "title": "\ub450\ubc88\uc9f8", "cost_type": "free",
-                                     "media": ["blog"], "place_code": "visit"}})
-                    check("하루 한도 초과 차단", dlim.get("code") == "limit_reached", str(dlim.get("code")))
-                    st, ds2, _ = req("/api/auto-apply/settings", "POST", {"enabled": False})
-                    check("자동 신청 다시 OFF", (ds2.get("settings") or {}).get("enabled") is False)
-
-                    st, dopen, _ = req("/api/browser/open", "POST", {"url": site3.base + "/home", "channel": "revu"})
-                    check("공식페이지를 영구 프로필 창으로 열기",
-                          st == 200 and dopen.get("ok") is True, "status=%s %s" % (st, dopen.get("message")))
-                    check("로그인 유지 프로필 표시", dopen.get("logged_in_profile") is True)
-                    st, dcl, _ = req("/api/browser/close-manual", "POST", {})
-                    check("공식페이지 탭 닫기", st == 200 and (dcl.get("closed") or 0) >= 1, str(dcl))
-                finally:
-                    site3.stop()
+                site.stop()
+                for c in ("revu", "chvu", "solishop", "ccup"):
                     try:
-                        req("/api/auto-apply/settings", "POST", {"enabled": False}, timeout=10)
+                        req("/api/browser/logout", "POST", {"channel": c}, timeout=10)
                     except Exception:
                         pass
 
-                # 8-3) 1.3.1: 실제 크로미움 창을 닫아도 다음 명령이 새 창으로 자동 복구
-                print("\n[8-3] 실제 창 닫힘 → 자동복구 (실기기 시나리오)")
-                site4 = FixtureSite(8794).start()
+            # 8-2) ⚡ 자동 신청 조건 (기본 OFF · 무료만 · 하루 한도) + 영구 프로필 공식페이지
+            print("\n[8-2] 자동 신청 조건(⚡) + 로그인 유지 공식페이지")
+            site3 = FixtureSite(8794).start()
+            try:
+                FixtureSite.reset()
+                st, da, _ = req("/api/auto-apply/settings")
+                check("자동 신청 설정 조회(기본 OFF)",
+                      st == 200 and (da.get("settings") or {}).get("enabled") is False
+                      and (da.get("settings") or {}).get("free_only") is True, str(da.get("settings")))
+                draft_auto = "자동 신청 테스트 신청글입니다.\n블로그: https://m.blog.naver.com/reviewing_bear"
+                st, d0, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True,
+                    "campaign": {"id": "auto-off", "title": "\ud53d\uc2a4\ucc98", "cost_type": "free",
+                                 "media": ["blog"], "place_code": "visit"}})
+                check("기본 OFF 면 자동 제출 거부", d0.get("code") == "auto_disabled", str(d0.get("code")))
+                check("OFF 상태 제출 0건", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
+
+                st, ds1, _ = req("/api/auto-apply/settings", "POST", {
+                    "enabled": True, "media": ["blog"], "places": ["visit"], "max_per_day": 1})
+                check("자동 신청 켜기", st == 200 and (ds1.get("settings") or {}).get("enabled") is True,
+                      str(ds1.get("settings")))
+                st, dp_paid, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True,
+                    "campaign": {"id": "auto-paid", "title": "\uc720\ub8cc", "cost_type": "paid",
+                                 "media": ["blog"], "place_code": "visit"}})
+                check("유료·페이백 자동 제출 차단", dp_paid.get("code") == "paid_blocked", str(dp_paid.get("code")))
+                check("유료 차단 후 제출 0건", STATS.get("submitted") == 0, "submitted=%s" % STATS.get("submitted"))
+
+                st, dm, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True,
+                    "campaign": {"id": "auto-media", "title": "\uc778\uc2a4\ud0c0", "cost_type": "free",
+                                 "media": ["insta"], "place_code": "visit"}})
+                check("허용 매체 아니면 차단", dm.get("code") == "media_blocked", str(dm.get("code")))
+
+                st, dsub, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "revu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True, "blog_url": "https://m.blog.naver.com/reviewing_bear",
+                    "campaign": {"id": "auto-free", "title": "\ud53d\uc2a4\ucc98 \uc0e4\ube0c\uc62c\ub370\uc774",
+                                 "cost_type": "free", "media": ["blog"], "place_code": "visit"}})
+                print("   auto result:", json.dumps(dsub.get("auto") or {}, ensure_ascii=False)[:200])
+                check("무료 + 조건 통과 → 실제 제출",
+                      st == 200 and (dsub.get("auto") or {}).get("result") == "submitted",
+                      "status=%s result=%s" % (st, (dsub.get("auto") or {}).get("result")))
+                check("픽스처에 제출 1건 기록", STATS.get("submitted") == 1, "submitted=%s" % STATS.get("submitted"))
+                fields = urllib.parse.unquote_plus(STATS.get("submitted_fields") or "")
+                check("신청글·블로그 주소 함께 전송",
+                      "자동 신청 테스트" in fields and "reviewing_bear" in fields, str(fields)[:160])
+                check("관리함 기록용 결과 포함", bool(dsub.get("recorded")), str(dsub.get("recorded")))
+
+                st, dlim, _ = req("/api/browser/prefill", "POST", {
+                    "channel": "chvu", "url": site3.base + "/campaign/123", "draft": draft_auto,
+                    "auto_submit": True,
+                    "campaign": {"id": "auto-second", "title": "\ub450\ubc88\uc9f8", "cost_type": "free",
+                                 "media": ["blog"], "place_code": "visit"}})
+                check("하루 한도 초과 차단", dlim.get("code") == "limit_reached", str(dlim.get("code")))
+                st, ds2, _ = req("/api/auto-apply/settings", "POST", {"enabled": False})
+                check("자동 신청 다시 OFF", (ds2.get("settings") or {}).get("enabled") is False)
+
+                st, dopen, _ = req("/api/browser/open", "POST", {"url": site3.base + "/home", "channel": "revu"})
+                check("공식페이지를 영구 프로필 창으로 열기",
+                      st == 200 and dopen.get("ok") is True, "status=%s %s" % (st, dopen.get("message")))
+                check("로그인 유지 프로필 표시", dopen.get("logged_in_profile") is True)
+                st, dcl, _ = req("/api/browser/close-manual", "POST", {})
+                check("공식페이지 탭 닫기", st == 200 and (dcl.get("closed") or 0) >= 1, str(dcl))
+            finally:
+                site3.stop()
                 try:
-                    home_url = site4.base + "/home"
-                    def close_like_user(bm):
-                        """사람이 PC 화면의 창을 닫은 상황 + (Windows 처럼) 닫힌 ctx 참조가 남은 상태."""
-                        ctx = bm.ctx
-                        if ctx is None:
-                            return {"closed": False}
-                        ctx.close()                 # 창 닫힘 → close 리스너가 bm.ctx 를 비움
-                        bm.ctx = ctx                # 실기기처럼 닫힌 ctx 가 그대로 남음
-                        bm.ctx_ok = True
-                        return {"closed": True}
-
-                    def real_new_page_recover(bm):
-                        """닫힌 ctx 로 new_page 를 시도해 실제 복구 경로를 타움."""
-                        ctx = bm.ctx
-                        before = bm.recoveries
-                        page = srv._bm_new_page(bm, ctx)
-                        return {"page": page is not None, "new_ctx": bm.ctx is not ctx,
-                                "recovered": bm.recoveries > before, "url": page.url}
-
-                    res = srv._bm.call(srv._bm_open, home_url, None, timeout=90)
-                    check("복구 전 공식페이지 열기", bool(res.get("ok")), str(res)[:90])
-                    out = srv._bm.call(close_like_user, timeout=30)
-                    check("창 닫힘 시뮬레이션", out.get("closed") is True, str(out))
-                    st_now = srv._bm.status()
-                    check("닫힌 창을 close 리스너가 감지", st_now.get("closed_events", 0) >= 1
-                          and st_now.get("last_close_reason") == "close-event", str(st_now)[:120])
-                    rec = srv._bm.call(real_new_page_recover, timeout=90)
-                    check("닫힌 창에서 new_page 실패 → 새 창으로 복구",
-                          rec.get("page") is True and rec.get("new_ctx") is True and rec.get("recovered") is True,
-                          str(rec)[:120])
-                    st2 = srv._bm.status()
-                    check("복구 후 ctx_alive=true · recoveries 기록",
-                          st2.get("ctx_alive") is True and st2.get("recoveries", 0) >= 1, str(st2)[:120])
-                    # 창을 또 닫고, 이번에는 공식페이지 열기로 복구되는지
-                    srv._bm.call(close_like_user, timeout=30)
-                    res2 = srv._bm.call(srv._bm_open, home_url, None, timeout=90)
-                    check("창을 닫아도 다음 공식페이지가 새 창으로 열림",
-                          bool(res2.get("ok")) and res2.get("reused") is False, str(res2)[:110])
-                    # 자동 채우기도 같은 복구 경로 (닫힌 상태에서 새 창)
-                    srv._bm.call(close_like_user, timeout=30)
-                    win = srv._PrefillWindow("revu", site4.base + "/campaign/123")
-                    pres = srv._bm.call(srv._bm_prefill, win, "revu", site4.base + "/campaign/123",
-                                        "복구 테스트 신청글", "https://m.blog.naver.com/reviewing_bear", None, None,
-                                        timeout=120)
-                    check("창을 닫아도 자동 채우기가 새 창으로 복구",
-                          bool((pres or {}).get("ok")) and (pres or {}).get("mode") == "filled",
-                          "mode=%s" % (pres or {}).get("mode"))
-                finally:
-                    # 다음 섹션(수집·미설치)이 같은 프로필을 쓰므로 워커와 창을 닫아 둡니다
-                    try:
-                        srv._bm.q.put(None)
-                        for _ in range(100):
-                            if not srv._bm.alive():
-                                break
-                            time.sleep(0.1)
-                    except Exception:
-                        pass
-                    srv._bm.pw = None
-                    srv._bm.ctx = None
-                    srv._bm.ctx_ok = False
-                    site4.stop()
-
-                # 9) 세션 쿠키로 로그인 필요 채널 목록 수집 (실사이트 대신 fixture 로 경로 검증)
-                print("\n[9] 세션 기반 수집 (fixture)")
-                site2 = FixtureSite(8794).start()
-
-                def local_state():
-                    return {"cookies": [{"name": "SESS", "value": COOKIE_VALUE, "domain": "127.0.0.1",
-                                        "path": "/", "expires": -1, "httpOnly": False, "secure": False,
-                                        "sameSite": "Lax"}], "origins": []}
-                old_revu = list(srv.SESSION_CHANNELS["revu"]["list_urls"])
-                old_soli = list(srv.SESSION_CHANNELS["solishop"]["list_urls"])
-                try:
-                    srv.SESSION_CHANNELS["revu"]["list_urls"] = [site2.base + "/home"]
-                    srv.SESSION_CHANNELS["solishop"]["list_urls"] = [site2.base + "/solishop"]
-                    srv.save_session("revu", local_state())
-                    items, attempts = srv.collect_login_channel("revu")
-                    check("revu 세션 수집 2건", len(items) == 2, "n=%d %s" % (len(items), attempts))
-                    check("revu 항목 스키마", all(i.get("title") and i.get("url") and i.get("channel") == "revu" for i in items))
-
-                    srv.delete_session("solishop")
-                    p_no = srv.collect_channel("solishop", refresh=True)
-                    check("세션 없으면 login 0건", p_no.get("status") == "login" and p_no.get("count") == 0,
-                          "%s/%s" % (p_no.get("status"), p_no.get("count")))
-
-                    srv.save_session("solishop", local_state())
-                    items2, attempts2 = srv.collect_login_channel("solishop")
-                    check("solishop 세션 수집 2건", len(items2) == 2, "n=%d %s" % (len(items2), attempts2))
-                    check("solishop 유료 분리", all(i.get("cost_type") == "paid" for i in items2),
-                          str([i.get("cost_type") for i in items2]))
-                    p_ok = srv.collect_channel("solishop", refresh=True)
-                    check("수집기 응답 ok(가짜 아닌 파싱)", p_ok.get("status") == "ok" and p_ok.get("count") == 2,
-                          "%s/%s" % (p_ok.get("status"), p_ok.get("count")))
-                finally:
-                    srv.SESSION_CHANNELS["revu"]["list_urls"] = old_revu
-                    srv.SESSION_CHANNELS["solishop"]["list_urls"] = old_soli
-                    srv.delete_session("revu")
-                    srv.delete_session("solishop")
-                    site2.stop()
-
-            # 9-2) 1.3.2 핫픽스: _render_html 이 'BrowserContext has no attribute new_context'
-            #      (AttributeError) 없이 임시 헤드리스 브라우저로 저장 세션을 실어 렌더하는지
-            #      실제 크로미움 E2E 로 확인합니다. (QA 픽스처 없이도 돌도록 이 파일 안에서 서버를 띄움)
-            print("\n[9-2] _render_html 렌더 E2E (1.3.2 AttributeError·창 깜빡임 핫픽스)")
-            RCOOKIE = "RENDER_SESS_1a2b"
-            RCARD = ('<div class="new-campaign-card-v2 ng-scope size-lg">'
-                     '<a href="https://www.revu.net/campaign/55501">'
-                     '<img class="thumb-img" src="https://files.weble.net/campaign/data/55501/thumb200_x.jpg"></a>'
-                     '<p class="card-title">[서울] 렌더 테스트 캠페인</p>'
-                     '<p class="card-desc">방문형 · 블로그</p>'
-                     '<span>신청 1,234 <em>/</em> 20</span>'
-                     '<media-icon type="naver-color"></media-icon></div>')
-            RLOGIN = ('<html><body><h1>로그인</h1><form action="/login"><input type="text" name="email">'
-                      '<input type="password" name="password"><button>로그인</button></form></body></html>')
-            RGUARD = '<html><body><div class="new-campaign-card-v2">%s</div></body></html>' % RCARD
-            RSPA = ('<!doctype html><html><body><div id="list">목록 불러오는 중</div><script>'
-                    'setTimeout(function(){document.getElementById("list").innerHTML=%s;},300);'
-                    '</script></body></html>') % json.dumps(RCARD)
-
-            class RenderSite(BaseHTTPRequestHandler):
-                def log_message(self, *a):
+                    req("/api/auto-apply/settings", "POST", {"enabled": False}, timeout=10)
+                except Exception:
                     pass
 
-                def do_GET(self):
-                    pth = urllib.parse.urlparse(self.path).path
-                    cookie = self.headers.get("Cookie") or ""
-                    if pth == "/spa":
-                        body = RSPA
-                    elif ("SESS=" + RCOOKIE) in cookie:
-                        body = RGUARD
-                    else:
-                        body = RLOGIN
-                    raw = body.encode("utf-8")
-                    self.send_response(200)
-                    self.send_header("Content-Type", "text/html; charset=utf-8")
-                    self.send_header("Content-Length", str(len(raw)))
-                    self.end_headers()
-                    self.wfile.write(raw)
-
-            rport = PORT + 9
-            rsite = ThreadingHTTPServer(("127.0.0.1", rport), RenderSite)
-            rsite.daemon_threads = True
-            threading.Thread(target=rsite.serve_forever, daemon=True).start()
-            rbase = "http://127.0.0.1:%d" % rport
-            rstats0 = dict(srv._RENDER_STATS)
-            launch_calls = {"n": 0}
-            orig_launch2 = srv._launch_browser
-
-            def forbidding_launch(p, force_headless=False):
-                launch_calls["n"] += 1
-                raise RuntimeError("영구 프로필 창(_launch_browser)을 쓰면 안 됩니다")
-
-            ready_render = bool(srv.playwright_probe().get("ready"))
-            srv._launch_browser = forbidding_launch
+            # 8-3) 1.3.1: 실제 크로미움 창을 닫아도 다음 명령이 새 창으로 자동 복구
+            print("\n[8-3] 실제 창 닫힘 → 자동복구 (실기기 시나리오)")
+            site4 = FixtureSite(8794).start()
             try:
-                if not ready_render:
-                    print("  Playwright 미설치 → 렌더 E2E 는 건너뜀 (링크 폴백만 확인)")
-                else:
-                    # 원인 재현: 영구 프로필(launch_persistent_context)은 BrowserContext 라
-                    #            browser.new_context() 가 없습니다 → 1.3.1 이 여기서 AttributeError
-                    no_new_context = None
-                    prof_dir = tempfile.mkdtemp(prefix="rhprof-")
-                    try:
-                        from playwright.sync_api import sync_playwright as _sp
-                        with _sp() as _p:
-                            _c = _p.chromium.launch_persistent_context(prof_dir, headless=True)
-                            try:
-                                no_new_context = not hasattr(_c, "new_context")
-                            finally:
-                                try:
-                                    _c.close()
-                                except Exception:
-                                    pass
-                    except Exception as _e:
-                        no_new_context = None
-                        print("   (원인 재현 생략: %s)" % str(_e)[:80])
-                    finally:
-                        shutil.rmtree(prof_dir, ignore_errors=True)
-                    check("원인 재현: 영구 프로필엔 new_context 가 없음", no_new_context is True, str(no_new_context))
+                home_url = site4.base + "/home"
+                def close_like_user(bm):
+                    """사람이 PC 화면의 창을 닫은 상황 + (Windows 처럼) 닫힌 ctx 참조가 남은 상태."""
+                    ctx = bm.ctx
+                    if ctx is None:
+                        return {"closed": False}
+                    ctx.close()                 # 창 닫힘 → close 리스너가 bm.ctx 를 비움
+                    bm.ctx = ctx                # 실기기처럼 닫힌 ctx 가 그대로 남음
+                    bm.ctx_ok = True
+                    return {"closed": True}
 
-                    srv.save_session("revu", {"cookies": [{"name": "SESS", "value": RCOOKIE,
-                                                            "domain": "127.0.0.1", "path": "/",
-                                                            "expires": -1, "httpOnly": False,
-                                                            "secure": False, "sameSite": "Lax"}],
-                                             "origins": []})
-                    err = None
-                    html_r = final_r = mode_r = None
-                    try:
-                        html_r, final_r, mode_r = srv._render_html(rbase + "/guarded", "revu", timeout_ms=15000)
-                    except Exception as e:
-                        err = e
-                    check("_render_html 오류 없이 HTML 반환", err is None,
-                          ("%s: %s" % (type(err).__name__, str(err)[:110])) if err
-                          else "mode=%s %d자" % (mode_r, len(html_r or "")))
-                    check("AttributeError(new_context) 재발 없음", not isinstance(err, AttributeError),
-                          "오류 없음" if err is None else type(err).__name__)
-                    items_r = srv.parse_session_html(html_r or "", "revu", final_r or "")
-                    check("저장 세션(storage_state)이 실려 로그인 통과",
-                          "렌더 테스트 캠페인" in (html_r or "") and "<h1>로그인" not in (html_r or ""),
-                          (html_r or "")[:60])
-                    check("렌더 결과에서 레뷰 카드 파싱", len(items_r) == 1, "n=%d" % len(items_r))
-                    check("렌더는 임시 헤드리스 브라우저(render-*)",
-                          str(mode_r or "").startswith("render") and "headed" not in str(mode_r),
-                          str(mode_r))
-                    check("영구 프로필 창(_launch_browser) 미사용 → 창 깜빡임 없음", launch_calls["n"] == 0,
-                          "calls=%d" % launch_calls["n"])
-                    check("브라우저·컨텍스트 정리(닫힘)",
-                          srv._RENDER_STATS["closed"] - rstats0["closed"] >= 1 and
-                          srv._RENDER_STATS["launched"] - rstats0["launched"] >= 1,
-                          str({k: srv._RENDER_STATS[k] - rstats0[k] for k in ("launched", "closed")}))
+                def real_new_page_recover(bm):
+                    """닫힌 ctx 로 new_page 를 시도해 실제 복구 경로를 타움."""
+                    ctx = bm.ctx
+                    before = bm.recoveries
+                    page = srv._bm_new_page(bm, ctx)
+                    return {"page": page is not None, "new_ctx": bm.ctx is not ctx,
+                            "recovered": bm.recoveries > before, "url": page.url}
 
-                    # 세션이 없으면 storage_state=None 경로로 로그인 화면이 온다
-                    srv.delete_session("revu")
-                    err2 = None
-                    html_n = ""
-                    try:
-                        html_n = srv._render_html(rbase + "/guarded", "revu", timeout_ms=15000)[0]
-                    except Exception as e:
-                        err2 = e
-                    check("세션 없음 렌더도 오류 없음 + 로그인 화면",
-                          err2 is None and "로그인" in html_n and "렌더 테스트 캠페인" not in html_n,
-                          "%s" % (type(err2).__name__ if err2 else html_n[:40]))
-
-                    # SPA(JS로 나중에 그리는 카드)도 실제 렌더로 읽는다
-                    srv.save_session("revu", {"cookies": [], "origins": []})
-                    n_spa = -1
-                    try:
-                        html_s = srv._render_html(rbase + "/spa", "revu", timeout_ms=15000)[0]
-                        n_spa = len(srv.parse_session_html(html_s, "revu", rbase + "/spa"))
-                    except Exception as e:
-                        html_s = str(e)
-                    check("JS로 그린 카드도 렌더 후 수집(SPA 대응)", n_spa == 1, "n=%s %s" % (n_spa, html_s[:40]))
-                    check("모든 렌더 브라우저가 닫힘(누수 0)",
-                          srv._RENDER_STATS["launched"] == srv._RENDER_STATS["closed"],
-                          "%s" % srv._RENDER_STATS)
+                res = srv._bm.call(srv._bm_open, home_url, None, timeout=90)
+                check("복구 전 공식페이지 열기", bool(res.get("ok")), str(res)[:90])
+                out = srv._bm.call(close_like_user, timeout=30)
+                check("창 닫힘 시뮬레이션", out.get("closed") is True, str(out))
+                st_now = srv._bm.status()
+                check("닫힌 창을 close 리스너가 감지", st_now.get("closed_events", 0) >= 1
+                      and st_now.get("last_close_reason") == "close-event", str(st_now)[:120])
+                rec = srv._bm.call(real_new_page_recover, timeout=90)
+                check("닫힌 창에서 new_page 실패 → 새 창으로 복구",
+                      rec.get("page") is True and rec.get("new_ctx") is True and rec.get("recovered") is True,
+                      str(rec)[:120])
+                st2 = srv._bm.status()
+                check("복구 후 ctx_alive=true · recoveries 기록",
+                      st2.get("ctx_alive") is True and st2.get("recoveries", 0) >= 1, str(st2)[:120])
+                # 창을 또 닫고, 이번에는 공식페이지 열기로 복구되는지
+                srv._bm.call(close_like_user, timeout=30)
+                res2 = srv._bm.call(srv._bm_open, home_url, None, timeout=90)
+                check("창을 닫아도 다음 공식페이지가 새 창으로 열림",
+                      bool(res2.get("ok")) and res2.get("reused") is False, str(res2)[:110])
+                # 자동 채우기도 같은 복구 경로 (닫힌 상태에서 새 창)
+                srv._bm.call(close_like_user, timeout=30)
+                win = srv._PrefillWindow("revu", site4.base + "/campaign/123")
+                pres = srv._bm.call(srv._bm_prefill, win, "revu", site4.base + "/campaign/123",
+                                    "복구 테스트 신청글", "https://m.blog.naver.com/reviewing_bear", None, None,
+                                    timeout=120)
+                check("창을 닫아도 자동 채우기가 새 창으로 복구",
+                      bool((pres or {}).get("ok")) and (pres or {}).get("mode") == "filled",
+                      "mode=%s" % (pres or {}).get("mode"))
             finally:
-                srv._launch_browser = orig_launch2
+                # 다음 섹션(수집·미설치)이 같은 프로필을 쓰므로 워커와 창을 닫아 둡니다
+                try:
+                    srv._bm.q.put(None)
+                    for _ in range(100):
+                        if not srv._bm.alive():
+                            break
+                        time.sleep(0.1)
+                except Exception:
+                    pass
+                srv._bm.pw = None
+                srv._bm.ctx = None
+                srv._bm.ctx_ok = False
+                site4.stop()
+
+            # 9) 세션 쿠키로 로그인 필요 채널 목록 수집 (실사이트 대신 fixture 로 경로 검증)
+            print("\n[9] 세션 기반 수집 (fixture)")
+            site2 = FixtureSite(8794).start()
+
+            def local_state():
+                return {"cookies": [{"name": "SESS", "value": COOKIE_VALUE, "domain": "127.0.0.1",
+                                    "path": "/", "expires": -1, "httpOnly": False, "secure": False,
+                                    "sameSite": "Lax"}], "origins": []}
+            old_revu = list(srv.SESSION_CHANNELS["revu"]["list_urls"])
+            old_soli = list(srv.SESSION_CHANNELS["solishop"]["list_urls"])
+            try:
+                srv.SESSION_CHANNELS["revu"]["list_urls"] = [site2.base + "/home"]
+                srv.SESSION_CHANNELS["solishop"]["list_urls"] = [site2.base + "/solishop"]
+                srv.save_session("revu", local_state())
+                items, attempts = srv.collect_login_channel("revu")
+                check("revu 세션 수집 2건", len(items) == 2, "n=%d %s" % (len(items), attempts))
+                check("revu 항목 스키마", all(i.get("title") and i.get("url") and i.get("channel") == "revu" for i in items))
+
+                srv.delete_session("solishop")
+                p_no = srv.collect_channel("solishop", refresh=True)
+                check("세션 없으면 login 0건", p_no.get("status") == "login" and p_no.get("count") == 0,
+                      "%s/%s" % (p_no.get("status"), p_no.get("count")))
+
+                srv.save_session("solishop", local_state())
+                items2, attempts2 = srv.collect_login_channel("solishop")
+                check("solishop 세션 수집 2건", len(items2) == 2, "n=%d %s" % (len(items2), attempts2))
+                check("solishop 유료 분리", all(i.get("cost_type") == "paid" for i in items2),
+                      str([i.get("cost_type") for i in items2]))
+                p_ok = srv.collect_channel("solishop", refresh=True)
+                check("수집기 응답 ok(가짜 아닌 파싱)", p_ok.get("status") == "ok" and p_ok.get("count") == 2,
+                      "%s/%s" % (p_ok.get("status"), p_ok.get("count")))
+            finally:
+                srv.SESSION_CHANNELS["revu"]["list_urls"] = old_revu
+                srv.SESSION_CHANNELS["solishop"]["list_urls"] = old_soli
                 srv.delete_session("revu")
+                srv.delete_session("solishop")
+                site2.stop()
+
+        # 9-2) 1.3.2 핫픽스: _render_html 이 'BrowserContext has no attribute new_context'
+        #      (AttributeError) 없이 임시 헤드리스 브라우저로 저장 세션을 실어 렌더하는지
+        #      실제 크로미움 E2E 로 확인합니다. (QA 픽스처 없이도 돌도록 이 파일 안에서 서버를 띄움)
+        print("\n[9-2] _render_html 렌더 E2E (1.3.2 AttributeError·창 깜빡임 핫픽스)")
+        RCOOKIE = "RENDER_SESS_1a2b"
+        RCARD = ('<div class="new-campaign-card-v2 ng-scope size-lg">'
+                 '<a href="https://www.revu.net/campaign/55501">'
+                 '<img class="thumb-img" src="https://files.weble.net/campaign/data/55501/thumb200_x.jpg"></a>'
+                 '<p class="card-title">[서울] 렌더 테스트 캠페인</p>'
+                 '<p class="card-desc">방문형 · 블로그</p>'
+                 '<span>신청 1,234 <em>/</em> 20</span>'
+                 '<media-icon type="naver-color"></media-icon></div>')
+        RLOGIN = ('<html><body><h1>로그인</h1><form action="/login"><input type="text" name="email">'
+                  '<input type="password" name="password"><button>로그인</button></form></body></html>')
+        RGUARD = '<html><body><div class="new-campaign-card-v2">%s</div></body></html>' % RCARD
+        RSPA = ('<!doctype html><html><body><div id="list">목록 불러오는 중</div><script>'
+                'setTimeout(function(){document.getElementById("list").innerHTML=%s;},300);'
+                '</script></body></html>') % json.dumps(RCARD)
+
+        class RenderSite(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                pth = urllib.parse.urlparse(self.path).path
+                cookie = self.headers.get("Cookie") or ""
+                if pth == "/spa":
+                    body = RSPA
+                elif ("SESS=" + RCOOKIE) in cookie:
+                    body = RGUARD
+                else:
+                    body = RLOGIN
+                raw = body.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+
+        rport = PORT + 9
+        rsite = ThreadingHTTPServer(("127.0.0.1", rport), RenderSite)
+        rsite.daemon_threads = True
+        threading.Thread(target=rsite.serve_forever, daemon=True).start()
+        rbase = "http://127.0.0.1:%d" % rport
+        rstats0 = dict(srv._RENDER_STATS)
+        launch_calls = {"n": 0}
+        orig_launch2 = srv._launch_browser
+
+        def forbidding_launch(p, force_headless=False):
+            launch_calls["n"] += 1
+            raise RuntimeError("영구 프로필 창(_launch_browser)을 쓰면 안 됩니다")
+
+        ready_render = bool(srv.playwright_probe().get("ready"))
+        srv._launch_browser = forbidding_launch
+        try:
+            if not ready_render:
+                print("  Playwright 미설치 → 렌더 E2E 는 건너뜀 (링크 폴백만 확인)")
+            else:
+                # 원인 재현: 영구 프로필(launch_persistent_context)은 BrowserContext 라
+                #            browser.new_context() 가 없습니다 → 1.3.1 이 여기서 AttributeError
+                no_new_context = None
+                prof_dir = tempfile.mkdtemp(prefix="rhprof-")
                 try:
-                    rsite.shutdown()
-                    rsite.server_close()
-                except Exception:
-                    pass
+                    from playwright.sync_api import sync_playwright as _sp
+                    with _sp() as _p:
+                        _c = _p.chromium.launch_persistent_context(prof_dir, headless=True)
+                        try:
+                            no_new_context = not hasattr(_c, "new_context")
+                        finally:
+                            try:
+                                _c.close()
+                            except Exception:
+                                pass
+                except Exception as _e:
+                    no_new_context = None
+                    print("   (원인 재현 생략: %s)" % str(_e)[:80])
+                finally:
+                    shutil.rmtree(prof_dir, ignore_errors=True)
+                check("원인 재현: 영구 프로필엔 new_context 가 없음", no_new_context is True, str(no_new_context))
 
-            # 레뷰 카드 클래스가 바뀌어 0건이면 링크 기반 폴백 (브라우저 불필요)
-            fb = ("<html><body><a href=\"https://www.revu.net/campaign/77777\">"
-                  "<h3>폴백으로 건진 캠페인</h3></a></body></html>")
-            items_fb = srv.parse_session_html(fb, "revu", "https://www.revu.net/")
-            check("레뷰 0건이면 링크 폴백으로 수집",
-                  len(items_fb) == 1 and items_fb[0]["id"] == "revu:77777",
-                  str([i["id"] for i in items_fb]))
-
-            # 10) Playwright 미설치 환경에서도 V1.0 수집·동기화는 그대로
-            print("\n[10] Playwright 미설치 모드")
-            port2 = PORT + 6
-            base2 = "http://127.0.0.1:%d" % port2
-            srv_path = os.path.join(BASE_DIR, "server.py")
-            wrapper = ("import sys; sys.modules['playwright']=None; "
-                       "__file__=%r; "
-                       "sys.argv=['server.py','--port',str(%d)]; "
-                       "exec(compile(open(%r,encoding='utf-8').read(), %r, 'exec'))") % (
-                srv_path, port2, srv_path, srv_path)
-
-            def req2(path, method="GET", body=None, timeout=90):
-                data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
-                r = urllib.request.Request(base2 + path, data=data, method=method,
-                                           headers={"Content-Type": "application/json"})
+                srv.save_session("revu", {"cookies": [{"name": "SESS", "value": RCOOKIE,
+                                                        "domain": "127.0.0.1", "path": "/",
+                                                        "expires": -1, "httpOnly": False,
+                                                        "secure": False, "sameSite": "Lax"}],
+                                         "origins": []})
+                err = None
+                html_r = final_r = mode_r = None
                 try:
-                    with urllib.request.urlopen(r, timeout=timeout) as resp:
-                        return resp.status, json.loads(resp.read().decode("utf-8")), dict(resp.headers)
-                except urllib.error.HTTPError as e:
-                    try:
-                        return e.code, json.loads(e.read().decode("utf-8")), dict(e.headers)
-                    except Exception:
-                        return e.code, {}, dict(e.headers)
+                    html_r, final_r, mode_r = srv._render_html(rbase + "/guarded", "revu", timeout_ms=15000)
+                except Exception as e:
+                    err = e
+                check("_render_html 오류 없이 HTML 반환", err is None,
+                      ("%s: %s" % (type(err).__name__, str(err)[:110])) if err
+                      else "mode=%s %d자" % (mode_r, len(html_r or "")))
+                check("AttributeError(new_context) 재발 없음", not isinstance(err, AttributeError),
+                      "오류 없음" if err is None else type(err).__name__)
+                items_r = srv.parse_session_html(html_r or "", "revu", final_r or "")
+                check("저장 세션(storage_state)이 실려 로그인 통과",
+                      "렌더 테스트 캠페인" in (html_r or "") and "<h1>로그인" not in (html_r or ""),
+                      (html_r or "")[:60])
+                check("렌더 결과에서 레뷰 카드 파싱", len(items_r) == 1, "n=%d" % len(items_r))
+                check("렌더는 임시 헤드리스 브라우저(render-*)",
+                      str(mode_r or "").startswith("render") and "headed" not in str(mode_r),
+                      str(mode_r))
+                check("영구 프로필 창(_launch_browser) 미사용 → 창 깜빡임 없음", launch_calls["n"] == 0,
+                      "calls=%d" % launch_calls["n"])
+                check("브라우저·컨텍스트 정리(닫힘)",
+                      srv._RENDER_STATS["closed"] - rstats0["closed"] >= 1 and
+                      srv._RENDER_STATS["launched"] - rstats0["launched"] >= 1,
+                      str({k: srv._RENDER_STATS[k] - rstats0[k] for k in ("launched", "closed")}))
 
-            p2 = subprocess.Popen([sys.executable, "-c", wrapper], env=env,
-                                  stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+                # 세션이 없으면 storage_state=None 경로로 로그인 화면이 온다
+                srv.delete_session("revu")
+                err2 = None
+                html_n = ""
+                try:
+                    html_n = srv._render_html(rbase + "/guarded", "revu", timeout_ms=15000)[0]
+                except Exception as e:
+                    err2 = e
+                check("세션 없음 렌더도 오류 없음 + 로그인 화면",
+                      err2 is None and "로그인" in html_n and "렌더 테스트 캠페인" not in html_n,
+                      "%s" % (type(err2).__name__ if err2 else html_n[:40]))
+
+                # SPA(JS로 나중에 그리는 카드)도 실제 렌더로 읽는다
+                srv.save_session("revu", {"cookies": [], "origins": []})
+                n_spa = -1
+                try:
+                    html_s = srv._render_html(rbase + "/spa", "revu", timeout_ms=15000)[0]
+                    n_spa = len(srv.parse_session_html(html_s, "revu", rbase + "/spa"))
+                except Exception as e:
+                    html_s = str(e)
+                check("JS로 그린 카드도 렌더 후 수집(SPA 대응)", n_spa == 1, "n=%s %s" % (n_spa, html_s[:40]))
+                check("모든 렌더 브라우저가 닫힘(누수 0)",
+                      srv._RENDER_STATS["launched"] == srv._RENDER_STATS["closed"],
+                      "%s" % srv._RENDER_STATS)
+        finally:
+            srv._launch_browser = orig_launch2
+            srv.delete_session("revu")
             try:
-                for _ in range(60):
-                    try:
-                        urllib.request.urlopen(base2 + "/api/health", timeout=1)
-                        break
-                    except Exception:
-                        time.sleep(0.25)
-                st, dn, _ = req2("/api/browser/status")
-                check("미설치 상태 200", st == 200 and dn.get("ok") is True)
-                check("미설치 ready=false", dn.get("ready") is False and dn.get("playwright", {}).get("installed") is False,
-                      str(dn.get("playwright", {}).get("error"))[:70])
-                st, dnl, _ = req2("/api/browser/login", "POST", {"channel": "revu"})
-                check("미설치 로그인 503 안내", st == 503 and dnl.get("code") == "playwright_missing"
-                      and dnl.get("install_file") == "install_auto.bat", "status=%s" % st)
-                st, dnp, _ = req2("/api/browser/prefill", "POST", {
-                    "channel": "revu", "url": "https://www.revu.net/", "draft": "draft"})
-                check("미설치 자동채우기 503 + 초안 반환", st == 503 and dnp.get("code") == "playwright_missing"
-                      and dnp.get("draft") == "draft", "status=%s" % st)
-                st, dnh, _ = req2("/api/campaigns/live?channel=chvu", timeout=90)
-                chs = dnh.get("channels") or []
-                check("미설치여도 실시간 수집 동작", st == 200 and bool(chs) and chs[0].get("status") == "ok"
-                      and len(chs[0].get("items") or []) > 0, "%s n=%s" % (st, chs[0].get("count") if chs else None))
-                st, dns, _ = req2("/api/state", "POST", {"doc": {"settings": {"blogName": "미설치"}}, "client": "test"})
-                check("미설치여도 동기화 동작", st == 200 and dns.get("ok") is True)
-            finally:
-                p2.terminate()
+                rsite.shutdown()
+                rsite.server_close()
+            except Exception:
+                pass
+
+        # 레뷰 카드 클래스가 바뀌어 0건이면 링크 기반 폴백 (브라우저 불필요)
+        fb = ("<html><body><a href=\"https://www.revu.net/campaign/77777\">"
+              "<h3>폴백으로 건진 캠페인</h3></a></body></html>")
+        items_fb = srv.parse_session_html(fb, "revu", "https://www.revu.net/")
+        check("레뷰 0건이면 링크 폴백으로 수집",
+              len(items_fb) == 1 and items_fb[0]["id"] == "revu:77777",
+              str([i["id"] for i in items_fb]))
+
+        # 10) Playwright 미설치 환경에서도 V1.0 수집·동기화는 그대로
+        print("\n[10] Playwright 미설치 모드")
+        port2 = PORT + 6
+        base2 = "http://127.0.0.1:%d" % port2
+        srv_path = os.path.join(BASE_DIR, "server.py")
+        wrapper = ("import sys; sys.modules['playwright']=None; "
+                   "__file__=%r; "
+                   "sys.argv=['server.py','--port',str(%d)]; "
+                   "exec(compile(open(%r,encoding='utf-8').read(), %r, 'exec'))") % (
+            srv_path, port2, srv_path, srv_path)
+
+        def req2(path, method="GET", body=None, timeout=90):
+            data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+            r = urllib.request.Request(base2 + path, data=data, method=method,
+                                       headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(r, timeout=timeout) as resp:
+                    return resp.status, json.loads(resp.read().decode("utf-8")), dict(resp.headers)
+            except urllib.error.HTTPError as e:
                 try:
-                    p2.wait(timeout=5)
+                    return e.code, json.loads(e.read().decode("utf-8")), dict(e.headers)
                 except Exception:
-                    p2.kill()
+                    return e.code, {}, dict(e.headers)
+
+        p2 = subprocess.Popen([sys.executable, "-c", wrapper], env=env,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+        try:
+            for _ in range(60):
+                try:
+                    urllib.request.urlopen(base2 + "/api/health", timeout=1)
+                    break
+                except Exception:
+                    time.sleep(0.25)
+            st, dn, _ = req2("/api/browser/status")
+            check("미설치 상태 200", st == 200 and dn.get("ok") is True)
+            check("미설치 ready=false", dn.get("ready") is False and dn.get("playwright", {}).get("installed") is False,
+                  str(dn.get("playwright", {}).get("error"))[:70])
+            st, dnl, _ = req2("/api/browser/login", "POST", {"channel": "revu"})
+            check("미설치 로그인 503 안내", st == 503 and dnl.get("code") == "playwright_missing"
+                  and dnl.get("install_file") == "install_auto.bat", "status=%s" % st)
+            st, dnp, _ = req2("/api/browser/prefill", "POST", {
+                "channel": "revu", "url": "https://www.revu.net/", "draft": "draft"})
+            check("미설치 자동채우기 503 + 초안 반환", st == 503 and dnp.get("code") == "playwright_missing"
+                  and dnp.get("draft") == "draft", "status=%s" % st)
+            st, dnh, _ = req2("/api/campaigns/live?channel=chvu", timeout=90)
+            chs = dnh.get("channels") or []
+            check("미설치여도 실시간 수집 동작", st == 200 and bool(chs) and chs[0].get("status") == "ok"
+                  and len(chs[0].get("items") or []) > 0, "%s n=%s" % (st, chs[0].get("count") if chs else None))
+            st, dns, _ = req2("/api/state", "POST", {"doc": {"settings": {"blogName": "미설치"}}, "client": "test"})
+            check("미설치여도 동기화 동작", st == 200 and dns.get("ok") is True)
+        finally:
+            p2.terminate()
+            try:
+                p2.wait(timeout=5)
+            except Exception:
+                p2.kill()
 
         # 11) 세션 누출 방지 — 어떤 응답에도 쿠키 값이 없어야 함
         print("\n[11] 세션 값 누출 방지")
