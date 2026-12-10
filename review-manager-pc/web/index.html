@@ -1514,7 +1514,28 @@ function mergeMyStatus(d){
   return {changed, newWins, created, found};
 }
 async function syncMyStatus(silent){
-  return dashSync(silent);
+  /* 홈·관리함의 [현황 동기화] — 마이페이지 신청내역만 빠르게 읽습니다(공지는 대시보드에서). */
+  if(!S.settings.serverOk){
+    if(!silent) toast("PC서버를 먼저 연결하세요 — 내 신청현황은 PC서버가 저장된 세션으로 읽습니다");
+    return null;
+  }
+  const payload = [], seen = new Set();
+  allItems().forEach(it=>{ if(it.id && !seen.has(it.id)){ seen.add(it.id); payload.push({id:it.id, title:it.title, channel:it.channel, url:it.url}); } });
+  Object.values(S.applications||{}).forEach(a=>{ if(a && a.key && !seen.has(a.key)){ seen.add(a.key); payload.push({id:a.key, title:a.title, channel:a.channelId, url:a.url}); } });
+  if(!silent) toast("🔄 채널 마이페이지에서 내 신청 현황을 읽는 중…");
+  const d = await api("/api/campaigns/my-status", {method:"POST", timeout:180000, body:{channel:"all", titles:payload.slice(0,800)}});
+  if(!d || !d.ok){
+    if(!silent) toast((d && (d.message||d.error)) || "내 신청현황을 읽지 못했습니다");
+    return d;
+  }
+  const r = mergeMyStatus(d);
+  const res = d.results || [];
+  const okCh = res.filter(x=>x.status==="ok").length;
+  const noSess = res.filter(x=>x.status==="no_session").length;
+  const n = (d.matched||[]).length;
+  if(!silent || r.newWins) toast(`🔄 확인 ${n}건 · 성공 ${okCh}곳${noSess?` · 로그인 필요 ${noSess}곳`:""}${r.found?` · 새로 찾음 ${r.found}건`:""}${r.newWins?` · 🎉 새 선정 ${r.newWins}건`:r.created?` · 새 기록 ${r.created}건`:""}`);
+  if(!silent && !n) showMyNotice(`읽어온 신청 내역이 없습니다${noSess?` — ${noSess}곳은 저장된 로그인이 없습니다`:''}. [채널] 탭에서 🔑 PC 로그인 연결을 해두면 자동으로 확인됩니다.`, "warn", 12000);
+  return d;
 }
 
 /* ============================================================
@@ -1566,7 +1587,16 @@ function dashTimelineItems(){
                 at:a.updatedAt || a.appliedAt || "", read:!!R[ak], order:2, app:a});
     }
   });
-  noticesData().slice(0,60).forEach(n=>{
+  // 공지·당첨은 '안 읽은 것' 중 최근 90일만 위쪽에 올립니다(전체 목록은 아래 공지 보드에서).
+  const nd = noticesData();
+  const recent = nd.filter(n=>{
+    const d = String(n.date||"");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return true;
+    return (Date.now() - new Date(d+"T00:00:00").getTime()) <= 90*86400000;
+  });
+  const unreadN = recent.filter(n=>!noticeRead(n));
+  const showN = unreadN.length ? unreadN.slice(0, 10) : recent.slice(0, 3);
+  showN.forEach(n=>{
     out.push({type:"notice", key:noticeKeyOf(n), icon:n.kind==="winner"?"🏆":"📢", title:n.title,
               sub:`${n.channel_name||n.channel} · ${n.date||"날짜 미상"}${n.kind==="winner"?" · 당첨 발표":" · 공지"}`,
               at:n.date || "", read:noticeRead(n), order:3, notice:n});
@@ -1636,7 +1666,7 @@ function renderDashNotices(){
       sel.forEach(n=>{ (groups[n.channel] = groups[n.channel] || []).push(n); });
       el.innerHTML = Object.keys(groups).map(c=>`<div class="chgrp">
           <div class="hd">${esc((CH[c]||{}).name || groups[c][0].channel_name || c)} <span class="badge">${groups[c].length}</span></div>
-          ${groups[c].slice(0,12).map(n=>`<div class="nitem ${noticeRead(n)?"read":""}">
+          ${groups[c].slice(0,20).map(n=>`<div class="nitem ${noticeRead(n)?"read":""}">
             <button class="ck ${noticeRead(n)?"on":""}" data-act="dashread" data-rk="${esc(noticeKeyOf(n))}" data-on="${noticeRead(n)?0:1}" title="읽음 표시">${noticeRead(n)?"✓":""}</button>
             <div class="grow"><div class="t">${n.kind==="winner"?"🏆 ":""}${esc(n.title)}</div>
               <div class="s">${esc(n.date||"날짜 미상")}${n.kind==="winner"?" · 당첨 발표":""}</div></div>
@@ -1652,9 +1682,18 @@ function renderDashNotices(){
       <b>채널별 사유</b> <span class="tiny">(가짜 공지는 넣지 않습니다)</span>
       ${bad.map(r=>`<div class="calcrow" style="align-items:flex-start;gap:8px"><span style="flex:none">
         <span class="badge ${r.status==="ok"?"live":""}">${esc(nStatusLabel(r.status))}</span></span>
-        <b style="font-weight:700;text-align:right;font-size:11.5px;line-height:1.5">${esc(r.name||r.channel)} · ${esc(r.reason||"")}</b></div>`).join("")}
+        <b style="font-weight:700;text-align:right;font-size:11.5px;line-height:1.5">${esc(r.name||r.channel)} · ${esc(shortReason(r.reason))}</b></div>`).join("")}
     </div>`;
   }
+}
+function shortReason(s){
+  let t = String(s || "");
+  t = t.replace(/[（(]?<class '[^']+'>[)）]?/g, "");
+  t = t.replace(/\b(RuntimeError|URLError|ValueError|TimeoutError|TargetClosedError|BrowserType\.launch):?\s*/g, "");
+  t = t.replace(/<[^<>]*(?:error|refused|denied)[^<>]*>/gi, "");   // <urlopen error …> 같은 기술 상세는 감춥니다
+  t = t.replace(/https?:\/\/[^\s·]+/g, (m)=>m.length>52 ? m.slice(0,52)+"…" : m);
+  t = t.replace(/\s+/g, " ").trim();
+  return t.length > 150 ? t.slice(0,150) + "…" : t;
 }
 function nStatusLabel(s){
   return ({"ok":"수집","no_session":"로그인 필요","login":"로그인 만료","blocked":"차단",

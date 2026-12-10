@@ -2740,6 +2740,8 @@ def parse_session_html(html, channel_id, base_url):
 RENDER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 RENDER_ARGS = ["--disable-dev-shm-usage", "--disable-gpu", "--hide-scrollbars", "--mute-audio"]
+# V1.5: 여러 채널을 동시에 렌더할 때 Playwright 동기 API가 서로 엉키지 않도록 **한 번에 하나만** 렌더합니다.
+_RENDER_LOCK = threading.Lock()
 _RENDER_STATS = {"launched": 0, "closed": 0, "failures": 0, "last_mode": None}
 
 
@@ -2777,7 +2779,14 @@ def _render_html(url, channel, timeout_ms=30000):
     1.3.2: 영구 프로필 대신 임시 헤드리스 브라우저 + 새 컨텍스트를 씁니다.
            (예전 코드는 BrowserContext 에 없는 new_context() 를 불러 AttributeError)
            컨텍스트·브라우저는 try/finally 로 반드시 닫습니다.
+    1.5: 렌더는 한 번에 하나만(_RENDER_LOCK) — 채널 공지·마이페이지를 동시에 읽을 때
+         Playwright 동기 API 가 엉키며 실패하던 문제를 막습니다.
     """
+    with _RENDER_LOCK:
+        return _render_html_locked(url, channel, timeout_ms)
+
+
+def _render_html_locked(url, channel, timeout_ms=30000):
     from playwright.sync_api import sync_playwright
     state = load_session(channel)
     html, final, mode = "", url, "render"
@@ -2825,8 +2834,14 @@ def _render_capture_json(url, timeout_ms=30000, wait_ms=3500, need=("preuser",))
     무신사처럼 Cloudflare 보안 확인 뒤에 목록 JSON 을 내려주는 사이트용입니다.
     일반 HTTP 로는 403 이 나지만, PC 브라우저로 열면 통과해 XHR JSON 이 잡힙니다.
     세션은 쓰지 않고(공개 목록), 끝나면 반드시 닫습니다.
+    V1.5: 렌더는 한 번에 하나만(_RENDER_LOCK).
     Returns (json_bodies, html, final_url)
     """
+    with _RENDER_LOCK:
+        return _render_capture_json_locked(url, timeout_ms, wait_ms, need)
+
+
+def _render_capture_json_locked(url, timeout_ms=30000, wait_ms=3500, need=("preuser",)):
     from playwright.sync_api import sync_playwright
     bodies, html, final, mode = [], "", url, "render"
     ctx = None
