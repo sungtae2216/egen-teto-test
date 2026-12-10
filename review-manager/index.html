@@ -3690,11 +3690,21 @@ setTimeout(showPendingAsk, 1500);
 if("serviceWorker" in navigator){
   window.addEventListener("load", ()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
+/* V1.5.1 — 이 버전으로 처음 서버에 붙을 때 한 번, 조용히 마이페이지 현황을 다시 읽습니다.
+   (새로 저장된 오인식 항목을 서버가 준 실제 목록과 맞춰 정리하기 위해) */
+function onceMyStatusReconcile(){
+  try{
+    if(((S.meta||{}).noiseCleanupSync) === "1.5.1") return;
+    S.meta.noiseCleanupSync = "1.5.1";
+    save(true);
+    setTimeout(()=>{ try{ syncMyStatus(true); }catch(e){} }, 800);
+  }catch(e){}
+}
 if(S.settings.serverUrl || S.settings.serverOk){
-  healthCheck(false).then(ok=>{ if(ok && !LIVE) fetchLive(false); });
+  healthCheck(false).then(ok=>{ if(ok){ if(!LIVE) fetchLive(false); onceMyStatusReconcile(); } });
 }else{
   // 첫 실행에도 PC서버가 켜져 있으면 자동으로 붙어본다 (없으면 조용히 미연결 표시)
-  setTimeout(()=>healthCheck(false).then(ok=>{ if(ok && !LIVE) fetchLive(false); }), 400);
+  setTimeout(()=>healthCheck(false).then(ok=>{ if(ok){ if(!LIVE) fetchLive(false); onceMyStatusReconcile(); } }), 400);
 }
 </script>
 </body>
