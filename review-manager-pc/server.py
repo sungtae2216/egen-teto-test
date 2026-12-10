@@ -3596,7 +3596,7 @@ def _revu_status_of(mytype, st_raw):
     if st in ("FAILED", "STOP", "STOPPED", "CANCELED", "CANCELLED", "DENIED", "NO_MATCH"):
         return "탈락"
     if mytype == "request":
-        if st in ("REQUEST_OVER", "ENTRY", "ENTRY_WAIT", "PENDING", "WAIT"):
+        if st in ("REQUEST_OVER", "ENTRY", "ENTRY_WAIT", "CLIENT_PICK", "PENDING", "WAIT"):
             return "선정대기"
         return "신청완료"
     if mytype == "accepted":
