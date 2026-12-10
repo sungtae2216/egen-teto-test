@@ -175,23 +175,25 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(u.compare_versions("1.3.2", "1.3.2"), 0)
         self.assertEqual(u.compare_versions("1.4.0", "1.3.2"), 1)
         self.assertEqual(u.compare_versions("1.4", "1.4.0"), 0)
-        # 1.4.0 → 대시보드 1.5.0
+        # 1.4.0 → 대시보드 1.5.0 → 오인식 수정 1.5.1
         self.assertEqual(u.compare_versions("1.5.0", "1.4.0"), 1)
         self.assertEqual(u.compare_versions("1.5", "1.5.0"), 0)
+        self.assertEqual(u.compare_versions("1.5.1", "1.5.0"), 1)
+        self.assertEqual(u.compare_versions("1.5.1", "1.5.1"), 0)
 
-    # ---- 1-1) 저장소의 현재 버전(V1.5.0) ----
-    def test_repo_version_is_1_5_0(self):
+    # ---- 1-1) 저장소의 현재 버전(V1.5.1) ----
+    def test_repo_version_is_1_5_1(self):
         import update as u
         here = os.path.dirname(os.path.abspath(__file__))
         with open(os.path.join(here, "version.json"), "r", encoding="utf-8") as f:
             ver = json.load(f)
-        self.assertEqual(ver.get("version"), "1.5.0")
+        self.assertEqual(ver.get("version"), "1.5.1")
         with open(os.path.join(here, "server.py"), "r", encoding="utf-8") as f:
             src = f.read()
-        self.assertIn('APP_VERSION = "1.5.0"', src)
+        self.assertIn('APP_VERSION = "1.5.1"', src)
         with open(os.path.join(here, "web", "version.json"), "r", encoding="utf-8") as f:
             webver = json.load(f)
-        self.assertEqual(webver.get("version"), "1.5.0")
+        self.assertEqual(webver.get("version"), "1.5.1")
         # 1.4.0 사용자가 [🔄 PC 서버 업데이트] 로 1.5.0 을 받는 경로
         self.mock.httpd.version_payload = {"version": "1.5.0", "notes": "내 대시보드·공지 수집"}
         old = self.make_install("1.4.0")

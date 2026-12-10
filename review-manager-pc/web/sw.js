@@ -1,5 +1,5 @@
 /* 리뷰헌터 PRO 서비스워커 — 앱 껍데기만 캐시, 데이터/버전은 항상 네트워크 우선 */
-const CACHE = "rhpro-v1.5.0";
+const CACHE = "rhpro-v1.5.1";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./version.json",
                 "./icons/icon-192.png", "./icons/icon-512.png"];
 

@@ -46,7 +46,7 @@ from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "리뷰헌터 PRO PC서버"
-APP_VERSION = "1.5.0"
+APP_VERSION = "1.5.1"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(os.environ.get("RH_DATA_DIR") or os.path.join(BASE_DIR, "data"))
 SESSIONS_DIR = os.path.join(DATA_DIR, "sessions")
@@ -1666,6 +1666,9 @@ def _launch_browser(p, force_headless=False):
     os.makedirs(PROFILE_DIR, exist_ok=True)
     headless = bool(force_headless or _pw_headless())
     kw = dict(locale="ko-KR", viewport={"width": 1280, "height": 900})
+    extra = [a for a in (os.environ.get("RH_PW_ARGS") or "").split() if a]   # 테스트용 실행 인자
+    if extra:
+        kw["args"] = extra
     try:
         return p.chromium.launch_persistent_context(PROFILE_DIR, headless=headless, **kw), \
             ("headless" if headless else "headed")
@@ -2757,8 +2760,9 @@ def _launch_render_browser(p):
       Returns (browser, mode)
     """
     errors = []
+    extra = [a for a in (os.environ.get("RH_PW_ARGS") or "").split() if a]
     for channel in (None, "msedge", "chrome"):
-        kw = {"headless": True, "args": list(RENDER_ARGS)}
+        kw = {"headless": True, "args": list(RENDER_ARGS) + extra}
         if channel:
             kw["channel"] = channel
         try:
@@ -3138,6 +3142,34 @@ def _tkey(s):
     return re.sub(r"\s+", "", str(s or "")).lower()
 
 
+# V1.5.1: 마이페이지 화면에는 '내 신청' 카드 말고도 추천·인기·마감임박·모집중 캠페인 카드가
+#   같은 페이지에 함께 그려집니다. 그 카드들의 표지(신청 211 / 6명, 마감 임박, 예약없음,
+#   선정 기준, 당첨 확률 ...)와 조건 배지(콘텐츠 2개이상)를 제목·상태로 읽지 않도록 걸러냅니다.
+_MY_RECRUIT_RE = re.compile(
+    r"(신청\s*\d+\s*/\s*\d+\s*명|마감\s*임박|예약\s*없음|선정\s*기준|선정\s*인원|선정\s*시(?!\s*[간])|"
+    r"당첨\s*확률|모집\s*중|모집\s*마감|리뷰어\s*모집|체험단\s*모집)")
+_MY_CONDITION_RE = re.compile(
+    r"^(콘텐츠|신청|리뷰|사진|영상|릴스|클립|이미지|글자|글|포스팅|체험)\s*\d+\s*(개|장|자|건|편|명)?\s*"
+    r"(이상|미만|이하|이내)?$")
+
+
+def _my_noise_title(t):
+    """제목이 아니라 모집 공고 카드의 표지·조건 배지인지. (오인식 차단)"""
+    tt = re.sub(r"\s+", " ", str(t or "")).strip()
+    if not tt:
+        return True
+    if _MY_CONDITION_RE.match(tt):
+        return True
+    if _MY_RECRUIT_RE.search(tt):
+        return True
+    return False
+
+
+def _looks_recruit(txt):
+    """블록 어딘가가 '모집·추천 캠페인 카드'임을 알려주는 표지가 있는지."""
+    return bool(_MY_RECRUIT_RE.search(str(txt or "")))
+
+
 _MY_STOP_KEYS = None
 
 
@@ -3149,6 +3181,8 @@ def _title_ok(t):
     if len(t) < 5 or len(t) > 140:
         return False
     if _tkey(t) in _MY_STOP_KEYS:
+        return False
+    if _my_noise_title(t):                                            # 모집 공고 표지·조건 배지
         return False
     if re.fullmatch(r"[\d.,\-~/:%\s원명건개회차]+(\+|이상|미만)?", t):     # 숫자·날짜만으로 된 줄
         return False
@@ -3214,6 +3248,97 @@ def _html_lines(html):
     return [l for l in lines if l]
 
 
+# ----------------------------------------------------------------------------
+# V1.5.1: 마이페이지 '내 캠페인' 카드 전용 파서
+#   레뷰(/mypage/dashboard·/mypage/campaigns)는 Angular SPA로, 내 신청 카드는
+#     <div class="new-mypage-campaign-list"> … <strong class="blog mypage">상태라벨</strong>
+#     <p class="campaign-title">캠페인 제목</p>
+#   모양이고, 같은 페이지의 추천·인기·마감임박·모집중 카드도 <p class="campaign-title">를 씁니다.
+#   구분점은 **class 에 mypage 가 들어간 상태 라벨(strong)** 입니다. 추천 카드에는 없습니다.
+#   따라서 라벨이 붙은 카드만 '내 신청'으로 읽고, 라벨이 없으면 아예 읽지 않습니다.
+# ----------------------------------------------------------------------------
+_MY_CARD_TITLE_RE = re.compile(r'(?is)<p[^>]*class="[^"]*\bcampaign-title\b[^"]*"[^>]*>(.*?)</p>')
+_MY_CARD_LABEL_RE = re.compile(r'(?is)<strong[^>]*class="([^"]*)"[^>]*>(.*?)</strong>')
+_MY_LABEL_MAP = (
+    ("참여중지", "탈락"), ("캠페인 중지", "탈락"), ("선정 취소", "탈락"), ("선정취소", "탈락"),
+    ("미선정", "탈락"),
+    ("콘텐츠 등록", "리뷰작성"), ("등록중", "리뷰작성"),
+    ("종료", "리뷰완료"),
+    ("마감일", "선정"),
+    ("선정중", "선정대기"), ("선정 중", "선정대기"), ("발표", "선정대기"),
+    ("신청중", "신청완료"), ("신청 중", "신청완료"),
+)
+
+
+def _my_label_status(txt):
+    """카드 안 상태 라벨(선정중·마감일 3일전·콘텐츠 등록중·종료 …) → 앱 상태."""
+    t = re.sub(r"\s+", " ", str(txt or "")).strip()
+    if not t:
+        return None
+    for word, st in _MY_LABEL_MAP:
+        if word in t:
+            return st
+    return None
+
+
+def _my_campaign_cards(html, channel_id, base_url):
+    """마이페이지의 '내 캠페인' 카드(상태 라벨이 붙은 카드)만 읽습니다.
+
+    추천·모집 카드에 똑같은 campaign-title 이 있어도 라벨이 없으면 건너뜀 → 오인식 0건.
+    """
+    name = (MY_STATUS_SOURCES.get(channel_id) or {}).get("name") or channel_id
+    html = html or ""
+    marks = list(_MY_CARD_TITLE_RE.finditer(html))
+    if not marks:
+        return []
+    out = []
+    seen = set()
+    for i, m in enumerate(marks):
+        prev_end = marks[i - 1].end() if i > 0 else max(0, m.start() - 1600)
+        next_start = marks[i + 1].start() if i + 1 < len(marks) else min(len(html), m.end() + 600)
+        seg = html[prev_end:next_start]
+        rel = m.start() - prev_end
+        label, best_pos = None, -1
+        for lm in _MY_CARD_LABEL_RE.finditer(seg):
+            cls = lm.group(1) or ""
+            if not re.search(r"(?:^|\s|-)(?:new-)?mypage(?:\s|$|-)", cls):
+                continue
+            st = _my_label_status(_html_text(lm.group(2)))
+            if not st:
+                continue
+            # 카드 안에서 제목 바로 위(이전)에 붙은 라벨이 이 카드의 상태입니다.
+            # (다음 카드의 라벨이 같은 구간 뒤쪽에 섮여 들어오므로 제목 앞쪽 라벨만 봅니다)
+            if lm.start() < rel and lm.start() > best_pos:
+                label, best_pos = st, lm.start()
+        if not label:
+            continue                            # 라벨 없는 카드 = 추천/모집 카드 → 버립니다
+        title = re.sub(r"\s+", " ", _html_text(m.group(1))).strip()
+        if not _title_ok(title) or _my_noise_title(title):
+            continue
+        href = ""
+        for am in _MY_ANCHOR_RE.finditer(seg):
+            hm = _MY_HREF_RE.search(am.group(1))
+            if hm and "/campaign/" in hm.group(1):
+                href = hm.group(1)
+                break
+        key = _tkey(title)
+        if key in seen:
+            continue
+        seen.add(key)
+        ext = ""
+        idm = re.search(r"/campaign/(\d{2,})", href or "")
+        if idm:
+            ext = "%s:%s" % (channel_id, idm.group(1))
+        out.append({
+            "title": title, "status": label,
+            "due_at": None if label == "탈락" else _due_from(seg),
+            "channel": channel_id, "channel_name": name,
+            "url": _abs_url(href, base_url) if href else "", "key": ext,
+            "source": "mypage", "found_by": "card",
+        })
+    return out
+
+
 def _block_items(html, channel_id, base_url):
     """페이지 구조(카드/표/목록)에서 리뷰헌터가 모르는 신청 내역까지 직접 읽어냅니다."""
     name = (MY_STATUS_SOURCES.get(channel_id) or {}).get("name") or channel_id
@@ -3222,7 +3347,7 @@ def _block_items(html, channel_id, base_url):
 
     def push(title, status, due, url, how, ext=""):
         title = re.sub(r"\s+", " ", str(title or "")).strip()
-        if not _title_ok(title) or not status:
+        if not _title_ok(title) or not status or _my_noise_title(title):
             return
         if status == "탈락":
             due = None          # 탈락한 캠페인은 마감일을 기록하지 않습니다
@@ -3257,6 +3382,8 @@ def _block_items(html, channel_id, base_url):
         prev_end = anchors[i - 1][1] if i > 0 else 0
         after = _html_text(html[e: min(len(html), e + 800)])
         before = _html_text(html[max(prev_end, s - 160): s])
+        if _looks_recruit(txt) or _looks_recruit(before) or _looks_recruit(after[:400]):
+            continue                      # 모집·추천 카드(신청 211/6명·마감 임박·예약없음 …) → 내 신청 아님
         status, pos = _status_pos(after)
         local = after
         if not status:
@@ -3282,6 +3409,8 @@ def _block_items(html, channel_id, base_url):
         if len(cells) < 2:
             continue
         joined = " ".join(cells)
+        if _looks_recruit(joined):
+            continue
         status = _status_scan(joined)
         if not status:
             continue
@@ -3296,6 +3425,8 @@ def _block_items(html, channel_id, base_url):
     for li in re.findall(r"(?is)<li[^>]*>(.*?)</li>", html):
         txt = re.sub(r"\s+", " ", _html_text(li)).strip()
         if not txt:
+            continue
+        if _looks_recruit(txt):
             continue
         status = _status_scan(txt)
         if not status:
@@ -3321,7 +3452,7 @@ def _block_items(html, channel_id, base_url):
     lines = _html_lines(html)
     for i, line in enumerate(lines):
         status, pos = _status_pos(line)
-        if not status or len(line) > 160:
+        if not status or len(line) > 160 or _looks_recruit(line):
             continue
         head = re.sub(r"\s+", " ", line[:pos] if pos > 0 else "").strip(" -·|>")
         title = head if _title_ok(head) else ""
@@ -3384,12 +3515,30 @@ def _known_title_items(html, channel_id, titles):
 def parse_my_html(html, channel_id, titles, base_url=""):
     """마이페이지 HTML에서 신청 내역을 읽습니다.
 
+    0) V1.5.1: 상태 라벨이 붙은 '내 캠페인' 카드만 정확히 (레뷰 등 SPA 마이페이지)
     1) 리뷰헌터가 아는 제목과 일치하는 구간(정확한 URL·키를 확보)
     2) 페이지의 카드·표·목록을 **독립적으로** 읽어 모르는 캠페인까지 수집 (V1.5)
-    두 결과를 제목 기준으로 합치며, 겹치면 아는 제목 쪽의 상태·URL을 우선합니다.
+    카드 컨테이너가 있는 페이지에서는 0)+1)만 쓰고, 추천·모집 영역은 읽지 않습니다.
     """
     base = base_url or ""
     by = {}
+    cards = _my_campaign_cards(html, channel_id, base)
+    if cards:
+        for r in cards:
+            by[_tkey(r["title"])] = r
+        for r in _known_title_items(html, channel_id, titles):
+            k = _tkey(r["title"])
+            cur = by.get(k)
+            if not cur:
+                if _my_noise_title(r.get("title")):
+                    continue
+                by[k] = r
+                continue
+            for fld in ("status", "due_at", "url", "key"):
+                if r.get(fld):
+                    cur[fld] = r[fld]
+            cur["source"] = "matched"
+        return list(by.values())
     for r in _block_items(html, channel_id, base):
         by[_tkey(r["title"])] = r
     for r in _known_title_items(html, channel_id, titles):
@@ -3405,6 +3554,145 @@ def parse_my_html(html, channel_id, titles, base_url=""):
     return list(by.values())
 
 
+# ----------------------------------------------------------------------------
+# V1.5.1: 레뷰 '내 캠페인' 실제 API 수집
+#   레뷰 웹앱(www.revu.net)이 마이페이지 목록을 그릴 때 실제로 호출하는 API를 그대로 씁니다.
+#     GET https://api.weble.net/users/{내 id}/campaigns/{request|accepted|posted|complete}
+#     (신청중 / 선정 / 등록 / 종료 탭 = 앱의 목록과 같음)
+#   저장된 로그인 세션의 localStorage `ls.$me`(me.id·me.token)에서 Bearer 토큰을 꺼내 쏩니다.
+#   토큰이 없거나 만료(401)면 조용히 HTML 카드 파서로 넘어갑니다 → 기능이 멈추지 않음.
+# ----------------------------------------------------------------------------
+REVU_API_HOST = "https://api.weble.net"
+REVU_MY_TYPES = ("request", "accepted", "posted", "complete", "unselected")
+REVU_MY_RANK = {"request": 1, "unselected": 2, "accepted": 3, "posted": 4, "complete": 5}
+
+
+def _revu_auth(state):
+    """세션(storage_state)에서 레뷰 로그인 토큰과 내 회원 id."""
+    token, uid = "", ""
+    for org in (state or {}).get("origins") or []:
+        if "revu.net" not in str((org or {}).get("origin") or ""):
+            continue
+        for kv in org.get("localStorage") or []:
+            name = str((kv or {}).get("name") or "")
+            if not name.endswith("$me"):
+                continue
+            try:
+                val = json.loads((kv or {}).get("value") or "{}")
+            except Exception:
+                continue
+            data = val.get("data") if isinstance(val, dict) else None
+            if isinstance(data, dict):
+                token = token or str(data.get("token") or "")
+                uid = uid or str(data.get("id") or "")
+    if not uid:
+        for c in (state or {}).get("cookies") or []:
+            c = c or {}
+            if str(c.get("name") or "").upper() == "USER_ID" and "revu.net" in str(c.get("domain") or ""):
+                uid = str(c.get("value") or "")
+    return token.strip(), uid.strip()
+
+
+def _revu_status_of(mytype, st_raw):
+    st = str(st_raw or "").upper()
+    if mytype == "unselected":
+        return "탈락"
+    if st in ("FAILED", "STOP", "STOPPED", "CANCELED", "CANCELLED", "DENIED", "NO_MATCH"):
+        return "탈락"
+    if mytype == "request":
+        if st in ("REQUEST_OVER", "ENTRY", "ENTRY_WAIT", "PENDING", "WAIT"):
+            return "선정대기"
+        return "신청완료"
+    if mytype == "accepted":
+        if st.startswith("COMPLETE") or st.startswith("EVERYONE_COMPLETE"):
+            return "리뷰완료"
+        if st.startswith("DRAFT") or st.startswith("POSTING") or st.startswith("EVERYONE_POSTING"):
+            return "리뷰작성"
+        return "선정"
+    if mytype == "posted":
+        if st.startswith("COMPLETE") or st.startswith("EVERYONE_COMPLETE"):
+            return "리뷰완료"
+        return "리뷰작성"
+    return "리뷰완료"
+
+
+def _revu_my_record(mytype, c, channel_id="revu"):
+    cid = c.get("id")
+    title = norm_space(c.get("item") or c.get("title") or "")
+    if not cid or not _title_ok(title) or _my_noise_title(title):
+        return None
+    st_raw = c.get("status")
+    if isinstance(st_raw, dict):
+        st_raw = st_raw.get("status")
+    status = _revu_status_of(mytype, st_raw)
+    due = ""
+    if status in ("선정", "리뷰작성", "리뷰완료"):
+        for k in ("postingEndedOn", "draftEndedOn", "endedOn", "endedOnDate"):
+            v = c.get(k)
+            if isinstance(v, str) and len(v) >= 8:
+                due = v[:10].replace(".", "-")
+                break
+    return {
+        "title": title, "status": status, "due_at": due or None,
+        "channel": channel_id,
+        "channel_name": (MY_STATUS_SOURCES.get(channel_id) or {}).get("name") or channel_id,
+        "url": "https://www.revu.net/campaign/%s" % cid, "key": "%s:%s" % (channel_id, cid),
+        "source": "mypage", "found_by": "api:%s" % mytype,
+    }
+
+
+def revu_my_api(channel_id="revu", state=None):
+    """저장된 레뷰 로그인으로 '내 캠페인' 실제 API를 읽습니다. (items, note)"""
+    state = state if state is not None else load_session(channel_id)
+    token, uid = _revu_auth(state)
+    if not token or not uid:
+        return None, "세션에 API 토큰 없음"
+    headers = {"Accept": "application/json", "Authorization": "Bearer " + token,
+               "Origin": "https://www.revu.net",
+               "Referer": "https://www.revu.net/mypage/dashboard"}
+    found, errors, got = {}, [], 0
+    for mytype in REVU_MY_TYPES:
+        for page in (1, 2, 3):
+            url = "%s/users/%s/campaigns/%s?page=%d&limit=40" % (
+                REVU_API_HOST, urllib.parse.quote(str(uid)), mytype, page)
+            try:
+                code, text, _ = http_get(url, headers, timeout=15)
+            except urllib.error.HTTPError as e:
+                errors.append("%s HTTP %s" % (mytype, e.code))
+                break
+            except Exception as e:
+                errors.append("%s %s" % (mytype, type(e).__name__))
+                break
+            try:
+                data = json.loads(text)
+            except Exception:
+                errors.append("%s 응답형식" % mytype)
+                break
+            items = data.get("items") if isinstance(data, dict) else None
+            if not isinstance(items, list):
+                items = []
+            got += len(items)
+            for c in items:
+                if not isinstance(c, dict):
+                    continue
+                rec = _revu_my_record(mytype, c, channel_id)
+                if not rec:
+                    continue
+                k = _tkey(rec["title"])
+                prev = found.get(k)
+                if prev and REVU_MY_RANK.get(mytype, 9) <= REVU_MY_RANK.get((prev.get("found_by") or "").split(":")[-1], 9):
+                    if not prev.get("due_at") and rec.get("due_at"):
+                        prev["due_at"] = rec["due_at"]
+                    continue
+                found[k] = rec
+            if len(items) < 40:
+                break
+    if errors and not found and any("401" in x for x in errors):
+        return None, "API 토큰 만료(401)"
+    note = "%d건" % len(found) if found else ("빈 목록" if not errors else "; ".join(errors[:2]))
+    return list(found.values()), note
+
+
 def my_status_channel(channel_id, titles):
     src = MY_STATUS_SOURCES.get(channel_id) or {}
     name = src.get("name") or channel_id
@@ -3415,6 +3703,14 @@ def my_status_channel(channel_id, titles):
     mine = [t for t in (titles or [])
             if not (t or {}).get("channel") or (t or {}).get("channel") == channel_id]
     attempts = []
+    state = load_session(channel_id)
+    if channel_id == "revu":
+        # V1.5.1: 레뷰는 앱이 쓰는 '내 캠페인' API를 먼저 읽습니다 — 추천·모집 영역이 섞일 수 없습니다.
+        api_items, api_note = revu_my_api(channel_id, state)
+        attempts.append(("레뷰 내 캠페인 API", api_note or "%d건" % len(api_items or [])))
+        if api_items:
+            return {"channel": channel_id, "name": name, "status": "ok", "items": len(api_items),
+                    "reason": "레뷰 앱 API로 읽음 (신청·선정·등록·종료 탭)", "attempts": attempts}, api_items
     for u in src.get("urls") or []:
         try:
             cookie = cookie_header(channel_id, u)

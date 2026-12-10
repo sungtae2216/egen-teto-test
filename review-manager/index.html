@@ -713,7 +713,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
            마이페이지 독립 파싱(따로 신청한·지난 내역까지), 채널 공지·당첨 발표 수집
    - 저장: localStorage(rhpro.v1) + PC서버 /api/state + Firestore(users/{uid}/review_hunter/*)
    ============================================================ */
-const APP_VERSION = "1.5.0";
+const APP_VERSION = "1.5.1";
 const KEY = "rhpro.v1";
 const DEFAULT_SERVER = (function(){
   // PC서버가 직접 서빙하는 경우(/app/)에는 같은 주소를 그대로 쓰고,
@@ -1446,6 +1446,63 @@ function myPanelHTML(group){
   }).join("");
 }
 function normTitle(s){ return String(s||"").replace(/\s+/g,"").toLowerCase(); }
+
+/* V1.5.1 — 마이페이지 오인식 청소
+   레뷰 등 마이페이지에는 '내 신청' 카드와 추천·모집 카드가 같이 그려집니다.
+   모집 공고 카드의 표지(신청 211 / 6명, 마감 임박, 예약없음, 선정 기준 …)나
+   조건 배지(콘텐츠 2개이상)가 제목으로 저장된 항목을 지웁니다.
+   ※ 사용자가 직접 기록한 항목(source!=="mypage", manual)은 절대 건드리지 않습니다. */
+const MY_NOISE_RES = [
+  /신청\s*\d+\s*\/\s*\d+\s*명/, /마감\s*임박/, /예약\s*없음/, /선정\s*기준/, /선정\s*인원/,
+  /선정\s*시(?!\s*[간])/, /당첨\s*확률/, /모집\s*중/, /모집\s*마감/, /리뷰어\s*모집/, /체험단\s*모집/
+];
+const MY_CONDITION_RE = /^(콘텐츠|신청|리뷰|사진|영상|릴스|클립|이미지|글자|글|포스팅|체험)\s*\d+\s*(개|장|자|건|편|명)?\s*(이상|미만|이하|이내)?$/;
+function isMypageNoiseTitle(t){
+  const s = String(t||"").replace(/\s+/g," ").trim();
+  if(!s) return true;
+  if(MY_CONDITION_RE.test(s)) return true;
+  return MY_NOISE_RES.some(re=>re.test(s));
+}
+function cleanupMypageNoise(d){
+  let n = 0;
+  const fresh = new Map(), okCh = new Set(), precise = new Set();
+  if(d){
+    const lowConf = new Set();
+    ((d.matched || d.items) || []).forEach(m=>{
+      if(!m || !m.channel) return;
+      if(!fresh.has(m.channel)) fresh.set(m.channel, new Set());
+      fresh.get(m.channel).add(normTitle(m.title));
+      const fb = String(m.found_by||"");
+      if(fb !== "card" && fb.indexOf("api:") !== 0) lowConf.add(m.channel);   // 문맥 추정으로 읽은 항목
+    });
+    (d.results || []).forEach(r=>{
+      if(!r || r.status !== "ok") return;
+      if(!(fresh.get(r.channel)||new Set()).size) return;
+      okCh.add(r.channel);
+      if(!lowConf.has(r.channel)) precise.add(r.channel);
+    });
+  }
+  Object.keys(S.applications||{}).forEach(k=>{
+    const a = S.applications[k];
+    if(!a || a.source !== "mypage" || a.manual) return;      // 수동 기록은 보존
+    const noise = isMypageNoiseTitle(a.title);
+    const ch = a.channelId || "";
+    // 정확한 소스(내 캠페인 카드/레뷰 API)로 읽은 채널에서만 '사라짐'을 판정합니다.
+    const gone = okCh.has(ch) && precise.has(ch) && !fresh.get(ch).has(normTitle(a.title));
+    if(!(noise || gone)) return;
+    if(!noise && (a.draft || a.memo)) return;                // 사용자가 손댄 기록은 보존
+    delete S.applications[k];
+    S.meta.tomb = S.meta.tomb || {};
+    S.meta.tomb.applications = S.meta.tomb.applications || {};
+    S.meta.tomb.applications[k] = Date.now();
+    n++;
+  });
+  if(n){
+    save(true);
+    try{ renderManager(); renderHome(); renderPaid(); renderDash(); }catch(e){}
+  }
+  return n;
+}
 function showMyNotice(text, tone, ms){
   const el = $("#myNotice"); if(!el) return;
   el.hidden = false;
@@ -1465,6 +1522,7 @@ function titleHash(s){
 }
 function upsertAppFromStatus(m){
   if(!m || !m.title) return null;
+  if(m.source === "mypage" && isMypageNoiseTitle(m.title)) return null;   // V1.5.1: 모집·추천 카드 표지 차단
   const nt = normTitle(m.title);
   const hit = allItems().find(x=>normTitle(x.title)===nt) || null;
   let key = m.key ? String(m.key) : null;          // PC서버가 확인한 키(캠페인 id)를 우선
@@ -1511,7 +1569,8 @@ function mergeMyStatus(d){
   if(created || changed) save(true);
   if(created || changed){ renderManager(); renderHome(); renderPaid(); }
   if(newWins) showMyNotice(`🎉 새로 <b>선정·당첨</b> 된 캠페인 ${newWins}건이 있습니다. 리뷰 마감일을 확인하세요.`, "ok", 15000);
-  return {changed, newWins, created, found};
+  const cleaned = cleanupMypageNoise(d);            // V1.5.1: 이미 저장된 오인식 항목 정리
+  return {changed, newWins, created, found, cleaned};
 }
 async function syncMyStatus(silent){
   /* 홈·관리함의 [현황 동기화] — 마이페이지 신청내역만 빠르게 읽습니다(공지는 대시보드에서). */
@@ -1533,7 +1592,7 @@ async function syncMyStatus(silent){
   const okCh = res.filter(x=>x.status==="ok").length;
   const noSess = res.filter(x=>x.status==="no_session").length;
   const n = (d.matched||[]).length;
-  if(!silent || r.newWins) toast(`🔄 확인 ${n}건 · 성공 ${okCh}곳${noSess?` · 로그인 필요 ${noSess}곳`:""}${r.found?` · 새로 찾음 ${r.found}건`:""}${r.newWins?` · 🎉 새 선정 ${r.newWins}건`:r.created?` · 새 기록 ${r.created}건`:""}`);
+  if(!silent || r.newWins) toast(`🔄 확인 ${n}건 · 성공 ${okCh}곳${noSess?` · 로그인 필요 ${noSess}곳`:""}${r.found?` · 새로 찾음 ${r.found}건`:""}${r.newWins?` · 🎉 새 선정 ${r.newWins}건`:r.created?` · 새 기록 ${r.created}건`:""}${r.cleaned?` · 🧹 오인식 ${r.cleaned}건 정리`:""}`);
   if(!silent && !n) showMyNotice(`읽어온 신청 내역이 없습니다${noSess?` — ${noSess}곳은 저장된 로그인이 없습니다`:''}. [채널] 탭에서 🔑 PC 로그인 연결을 해두면 자동으로 확인됩니다.`, "warn", 12000);
   return d;
 }
@@ -1806,7 +1865,7 @@ async function dashSync(silent){
   const nItems = (my && my.matched || []).length;
   if(!silent || r.newWins){
     toast(`🔄 신청 ${nItems}건(성공 ${okCh}곳${noSess?`·로그인 필요 ${noSess}곳`:''}) · 공지 ${(nt && nt.total)||0}건` +
-      `${r.found?` · 새로 찾음 ${r.found}건`:''}${r.newWins?` · 🎉 새 선정 ${r.newWins}건`:''}`);
+      `${r.found?` · 새로 찾음 ${r.found}건`:''}${r.newWins?` · 🎉 새 선정 ${r.newWins}건`:''}${r.cleaned?` · 🧹 오인식 ${r.cleaned}건 정리`:''}`);
   }
   if(!silent && !nItems){
     showMyNotice(`채널 마이페이지에서 신청 내역을 찾지 못했습니다${noSess?` — ${noSess}곳은 저장된 로그인이 없습니다`:''}. [채널] 탭의 🔑 PC 로그인 연결로 1회 로그인해 두면 다음 새로고침부터 모두 찾아옵니다.`, "warn", 14000);
@@ -3613,6 +3672,15 @@ RH_CLOUD.boot();
 
 /* 시작 */
 hydrateSettings();
+/* V1.5.1 — 이 버전으로 처음 열 때 한 번: 이미 저장된 마이페이지 오인식 항목 청소 */
+try{
+  if(((S.meta||{}).noiseCleanup) !== "1.5.1"){
+    const _c = cleanupMypageNoise(null);
+    S.meta.noiseCleanup = "1.5.1";
+    save(true);
+    if(_c) setTimeout(()=>toast(`🧹 마이페이지에서 잘못 읽힌 항목 ${_c}건을 정리했어요`), 900);
+  }
+}catch(e){}
 renderAll();
 checkVersion(true);
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") showPendingAsk(); });
