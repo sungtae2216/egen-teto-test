@@ -15,6 +15,12 @@
   - **예약 체크리스트**(오른쪽 위 `예약 n/n`): 체크, 예약 추가·수정·삭제.
   - 지도(Leaflet 1.9.4 + OpenStreetMap): 핀·이동 선·거리 라벨·캐릭터 이동·전체 화면, 스테이지 진행(‹ / 다음 / ▶ 자동 재생).
   - **지도 링크**: 일정 상세 카드에 `네이버 정보`(`https://search.naver.com/search.naver?query=…`), `네이버 지도`(`https://map.naver.com/p/search/…`), `카카오맵`(`https://map.kakao.com/link/search/…`), 보조로 `구글 지도`(`target="_blank" rel="noopener noreferrer"`). 검색어는 `장소 제목 + 지역`.
-- **저장**: 새 저장소 키 `travel-prep:my-trip:*`에만 저장합니다(`trip`, `progress`, `quest:*`, `choice:*`, `character`). 이전 버전의 샘플 저장값(`travel-prep:fukuoka-sample:*`)은 읽지 않아, 예전에 접속했던 브라우저도 빈 내 여행으로 깨끗하게 시작합니다. 새로 등록한 일정·여행지는 새로고침·재접속 후에도 유지됩니다.
+- **같은 지역 실시간 위치 공유 (Firebase Realtime Database)**: 지도 왼쪽 위 `📍 위치 공유` 버튼으로 내 위치 공유를 켜고 끌 수 있습니다. 같은 지역 배지(`같은 지역 2명`)와 닉네임(탭해서 수정, 기본 자동 생성)이 함께 표시됩니다.
+  - `ON`: `navigator.geolocation.watchPosition`으로 위치를 받아 Firebase RTDB `/travel-prep-live/{지역키}/{세션}.json`에 `nick, lat, lng, gender, age, seed, updatedAt`을 저장합니다(이동 시·5초마다). 지역키는 여행지 이름을 정규화합니다(`제주특별자치도·제주도·제주시·서귀포시 → 제주`). 여행지가 없으면 GPS 역지오코딩(Nominatim)으로 정하고, 그것도 안 되면 `전체`로 묶습니다.
+  - 같은 지역에서 5분 이내에 갱신된 다른 사용자는 지도 위에 **도트 캐릭터(DotChar SVG) + 닉네임 말풍선**으로 표시되고, 내 위치는 **파란 펄스 점 + `내 위치`**로 표시됩니다. SSE(EventSource)로 바로 갱신하고 3초 폴링을 함께 둡니다.
+  - `OFF`를 누르거나 창을 닫으면(`pagehide`/`beforeunload`) RTDB의 내 세션을 삭제하고, 5분 이상 갱신이 없는 세션은 표시하지 않습니다. 위치 권한이 거부되면 `위치 권한을 허용해 주세요` 안내를 띄웁니다.
+  - RTDB 보안 규칙: 루트 읽기/쓰기 차단, `travel-prep-live/` 하위만 공개 읽기/쓰기(형식 검증). 기존 운동장 앱의 Firestore 데이터(`users/...`)와 경로가 겹치지 않습니다.
+- **사파리 홈 화면 추가(PWA)**: `manifest.webmanifest`(`여행 플래너` / `여행플래너`, `display: standalone`, `start_url: ./`, 테마 `#eef5fd`)와 `apple-touch-icon.png`(180×180), `icon-512.png`(512×512)를 두었고, `<head>`에 `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style`, `apple-mobile-web-app-title`, `apple-touch-icon`, `manifest` 링크를 넣었습니다. 아이콘은 `work/travel-prep-build/make_icons.py`로 다시 만들 수 있습니다.
+- **저장**: 새 저장소 키 `travel-prep:my-trip:*`에만 저장합니다(`trip`, `progress`, `quest:*`, `choice:*`, `character`, `live-nick`). 이전 버전의 샘플 저장값(`travel-prep:fukuoka-sample:*`)은 읽지 않아, 예전에 접속했던 브라우저도 빈 내 여행으로 깨끗하게 시작합니다. 새로 등록한 일정·여행지는 새로고침·재접속 후에도 유지됩니다.
 - 디자인·캐릭터: Pretendard 기반 UI, 자체 20×20 도트 사람 캐릭터 생성기, 기차·종이비행기·숙소 핀 SVG. 하단 외부 프로모 링크는 두지 않았습니다.
-- CSP: `<meta http-equiv="Content-Security-Policy">`에 인라인 스크립트 sha256 해시와 `connect-src https://nominatim.openstreetmap.org`를 넣었습니다. 인라인 스크립트를 고치면 `work/travel-prep-build/build.py`로 다시 빌드해 해시를 갱신해야 합니다.
+- CSP: `<meta http-equiv="Content-Security-Policy">`에 인라인 스크립트 sha256 해시와 `connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app`, `manifest-src 'self'`, `img-src 'self' https://tile.openstreetmap.org ... data:`를 넣었습니다. 인라인 스크립트를 고치면 `work/travel-prep-build/build.py`로 다시 빌드해 해시를 갱신해야 합니다.

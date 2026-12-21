@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ 'sha256-nZQW2r3nF5pPlSyEdhqK7CFgqHTzv37UhUzPkdrOLAY='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; connect-src https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ 'sha256-3zDRrZEnH7kW56N7Zg17c0JsZqGXGx1dRhfxCHUdN+s='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; manifest-src 'self'; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="여행 플래너">
 <title>여행 플래너</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
 <style>
@@ -230,6 +237,33 @@
   }
   .pad-btn:disabled { opacity: 0.35; cursor: default; }
   .pad-btn:active:not(:disabled) { transform: translateY(1px); }
+
+  /* --- 같은 지역 실시간 위치 공유 --- */
+  .live-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; max-width: 100%; }
+  .live-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; max-width: 100%; }
+  .live-toggle { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 5px 10px; border: 1px solid #d6e6fb; border-radius: 999px; background: rgba(255, 255, 255, 0.96); color: var(--ink); font-size: 0.76rem; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.14); }
+  .live-toggle .live-state { display: inline-block; min-width: 28px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--todo-bg); color: var(--todo); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.03em; }
+  .live-toggle.on { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .live-toggle.on .live-state { background: #fff; color: var(--blue); }
+  .live-toggle:active { transform: translateY(1px); }
+  .live-count { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.96); color: var(--blue); font-size: 0.72rem; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.12); }
+  .live-count[hidden], .live-nick[hidden], .live-nick-edit[hidden], .live-msg[hidden], .live-meta[hidden] { display: none; }
+  .live-nick, .live-nick-cancel { min-height: 28px; padding: 3px 9px; border: 1px dashed #9dbcf0; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--sub); font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
+  .live-nick-edit { display: flex; align-items: center; gap: 4px; }
+  .live-nick-input { width: 84px; min-height: 30px; padding: 3px 8px; border: 1.5px solid var(--blue); border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.76rem; font-weight: 700; }
+  .live-nick-save { min-height: 30px; padding: 3px 9px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-size: 0.7rem; font-weight: 800; }
+  .live-meta { margin: 0; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); color: var(--sub); font-size: 0.66rem; font-weight: 700; }
+  .live-msg { margin: 0; max-width: 218px; padding: 7px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.97); color: var(--blue); font-size: 0.74rem; font-weight: 700; line-height: 1.4; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.14); }
+  .live-msg.err { color: var(--danger); background: #fff5f3; }
+  .live-user { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 2px; pointer-events: none; }
+  .live-user-nick { display: inline-block; max-width: 124px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1.5px solid var(--coral); color: var(--ink); font-size: 0.72rem; font-weight: 800; box-shadow: 0 3px 10px rgba(20, 45, 90, 0.2); }
+  .live-user-char { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); box-shadow: 0 0 0 2px var(--coral), 0 4px 10px rgba(20, 45, 90, 0.22); }
+  .live-user-char svg { display: block; width: 34px; height: 34px; }
+  .live-me { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); width: 26px; height: 26px; pointer-events: none; }
+  .live-me-pulse { position: absolute; inset: 0; border-radius: 50%; background: rgba(37, 99, 235, 0.38); animation: live-pulse 1.6s ease-out infinite; }
+  .live-me-dot { position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: var(--blue); border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(20, 45, 90, 0.35); }
+  .live-me-tag { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -2px); padding: 2px 8px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 0.66rem; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3); }
+  @keyframes live-pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
 
   /* --- 아래 시트 --- */
   .sheet {
@@ -497,7 +531,7 @@
   @media (prefers-reduced-motion: reduce) {
     .start, .track span, .map-wrap, .choice { transition: none; }
     .pin.current, .route-current, .bob, .walking .bob, .bubble.pop, .stage-flash,
-    .walking .leg-l, .walking .leg-r { animation: none; }
+    .walking .leg-l, .walking .leg-r, .live-me-pulse { animation: none; }
   }
   @media print {
     .cover, .app, .modal, .modal-panel { position: static; display: block; height: auto; max-height: none; }
@@ -620,6 +654,22 @@
   <section class="map-wrap" id="map-wrap" aria-label="지도">
     <div id="map" class="map"></div>
     <div class="map-notes">
+      <div class="live-panel" id="live-panel" role="group" aria-label="같은 지역 실시간 위치 공유">
+        <div class="live-row">
+          <button type="button" class="live-toggle" id="live-toggle" aria-pressed="false">📍 위치 공유 <span class="live-state" id="live-state">OFF</span></button>
+          <span class="live-count" id="live-count" hidden>같은 지역 0명</span>
+        </div>
+        <div class="live-row">
+          <button type="button" class="live-nick" id="live-nick" aria-label="닉네임 수정">닉네임 · 여행자</button>
+          <span class="live-nick-edit" id="live-nick-edit" hidden>
+            <input class="live-nick-input" id="live-nick-input" type="text" maxlength="12" placeholder="닉네임 (12자)" aria-label="닉네임" autocomplete="off">
+            <button type="button" class="live-nick-save" id="live-nick-save">저장</button>
+            <button type="button" class="live-nick-cancel" id="live-nick-cancel">취소</button>
+          </span>
+        </div>
+        <p class="live-meta" id="live-meta"></p>
+        <p class="live-msg" id="live-msg" role="status" aria-live="polite" hidden></p>
+      </div>
       <button type="button" class="map-retry" id="map-retry" hidden>지도 일부를 못 불러왔어요 · 다시 불러오기</button>
       <p class="map-empty" id="map-empty" hidden>이 날은 지도에 찍을 장소가 없어요.</p>
     </div>
@@ -2252,6 +2302,7 @@ var TripStore = (function () {
     var old = tm;
     tm = null;
     moving = false;
+    if (live.on) { stopLive(true); }
     if (old) {
       old.cancel();
       setTimeout(function () { try { old.map.remove(); } catch (err) { /* 이미 정리됨 */ } }, 0);
@@ -2349,6 +2400,421 @@ var TripStore = (function () {
     byId('map-full').setAttribute('aria-label', on ? '지도 원래 크기로' : '지도 전체 화면');
     syncInert();
     invalidateLater(50);
+  }
+
+  /* ---------- 같은 지역 실시간 위치 공유 (Firebase RTDB · REST/SSE) ---------- */
+  var LIVE_URL = 'https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app';
+  var LIVE_ROOT = 'travel-prep-live';
+  var LIVE_NICK_KEY = BASE + 'live-nick';
+  var LIVE_FRESH_MS = 5 * 60 * 1000;
+  var LIVE_PUSH_MS = 5000;
+  var LIVE_POLL_MS = 3000;
+  var LIVE_PUSH_GAP = 4000;
+  var live = {
+    on: false, session: '', nick: '', regionKey: '', watchId: null, myPos: null,
+    pushTimer: 0, tickTimer: 0, pollTimer: 0, es: null, esTimer: 0,
+    users: {}, markers: {}, meMarker: null, pushing: false, lastPush: 0, pushAgain: false
+  };
+  var liveRegionCache = {};
+  var liveMsgTimer = 0;
+
+  function liveRandomId() {
+    return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function liveDefaultNick() {
+    return '여행자' + Math.floor(1000 + Math.random() * 9000);
+  }
+  function sanitizeNick(v) {
+    var s = String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, '').trim();
+    return s.slice(0, 12);
+  }
+  function loadNick() {
+    var saved = sanitizeNick(store.get(LIVE_NICK_KEY));
+    if (saved) { return saved; }
+    var nick = liveDefaultNick();
+    store.set(LIVE_NICK_KEY, nick);
+    return nick;
+  }
+  var LIVE_REGIONS = [
+    [/^(제주|서귀포)/, '제주'], [/^서울/, '서울'], [/^부산/, '부산'], [/^대구/, '대구'], [/^인천/, '인천'],
+    [/^광주/, '광주'], [/^대전/, '대전'], [/^울산/, '울산'], [/^세종/, '세종'],
+    [/^(강원|춘천|원주|강릉)/, '강원'], [/^(충청북도|충북|청주)/, '충북'], [/^(충청남도|충남|천안)/, '충남'],
+    [/^(전라북도|전북|전주)/, '전북'], [/^(전라남도|전남|여수|순천)/, '전남'],
+    [/^(경상북도|경북|포항|경주)/, '경북'], [/^(경상남도|경남|창원)/, '경남'], [/^(경기도|경기|수원)/, '경기']
+  ];
+  /* 여행지 이름을 같은 지역끼리 묶는 대표 지역 키로 바꾼다: 제주특별자치도·제주도·제주시 → 제주 */
+  function normalizeRegion(raw) {
+    var s = String(raw || '').trim();
+    if (!s) { return ''; }
+    var compact = s.replace(/\s+/g, ' ');
+    for (var i = 0; i < LIVE_REGIONS.length; i += 1) {
+      if (LIVE_REGIONS[i][0].test(compact)) { return LIVE_REGIONS[i][1]; }
+    }
+    var first = compact.replace(/[,\/·]/g, ' ').split(' ')[0] || compact;
+    var cut = first.replace(/(특별자치도|특별자치시|특별시|광역시|도|시|군|구|읍|면)$/, '');
+    return cut.length >= 2 ? cut : first;
+  }
+  function liveUrl(region, session) {
+    var u = LIVE_URL + '/' + LIVE_ROOT + '/' + encodeURIComponent(region);
+    if (session) { u += '/' + encodeURIComponent(session); }
+    return u + '.json';
+  }
+  function reverseRegion(lat, lng, cacheKey) {
+    liveRegionCache[cacheKey] = '전체';
+    var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&limit=1&accept-language=ko&lat=' + encodeURIComponent(lat.toFixed(5)) + '&lon=' + encodeURIComponent(lng.toFixed(5));
+    fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (res) {
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      return res.json();
+    }).then(function (r) {
+      var a = (r && r.address) || {};
+      var key = normalizeRegion(a.state || a.province || a.city || a.county || a.town || a.village || '');
+      if (!key && r && r.display_name) { key = normalizeRegion(String(r.display_name).split(',')[0] || ''); }
+      if (key) { liveRegionCache[cacheKey] = key; }
+      if (live.on && live.myPos) {
+        var nowKey = regionKeyNow();
+        if (nowKey !== live.regionKey) { switchRegion(nowKey); }
+      }
+    }).catch(function () { /* 역지오코딩 실패: '전체' 유지 */ });
+  }
+  function regionKeyNow() {
+    var fromTrip = normalizeRegion(tripRegion());
+    if (fromTrip) { return fromTrip; }
+    if (live.myPos) {
+      var ck = live.myPos[0].toFixed(2) + ',' + live.myPos[1].toFixed(2);
+      if (liveRegionCache[ck]) { return liveRegionCache[ck]; }
+      reverseRegion(live.myPos[0], live.myPos[1], ck);
+    }
+    return '전체';
+  }
+  function liveMessage(text, isError, hideAfter) {
+    var p = byId('live-msg');
+    if (!p) { return; }
+    clearTimeout(liveMsgTimer);
+    if (!text) { p.hidden = true; p.textContent = ''; return; }
+    p.textContent = text;
+    p.classList.toggle('err', !!isError);
+    p.hidden = false;
+    if (hideAfter) {
+      liveMsgTimer = setTimeout(function () { if (p.textContent === text) { p.hidden = true; } }, hideAfter);
+    }
+  }
+  function liveCount() {
+    if (!live.on) { return 0; }
+    return Object.keys(live.users).length + (live.myPos ? 1 : 0);
+  }
+  function renderLiveUi() {
+    var btn = byId('live-toggle'), st = byId('live-state'), count = byId('live-count'), nick = byId('live-nick'), meta = byId('live-meta');
+    if (!btn) { return; }
+    btn.setAttribute('aria-pressed', live.on ? 'true' : 'false');
+    btn.classList.toggle('on', live.on);
+    if (st) { st.textContent = live.on ? 'ON' : 'OFF'; }
+    if (count) {
+      count.hidden = !live.on;
+      count.textContent = '같은 지역 ' + liveCount() + '명';
+    }
+    if (nick) { nick.textContent = '닉네임 · ' + (live.nick || '여행자'); }
+    if (meta) {
+      if (live.on) {
+        meta.textContent = live.regionKey + ' · ' + (live.myPos ? '내 위치 공유 중' : '위치 확인 중…');
+      } else {
+        var tripKey = normalizeRegion(tripRegion());
+        meta.textContent = tripKey ? (tripKey + ' · 위치 공유 꺼짐') : '여행지를 정하면 같은 지역끼리 보여요';
+      }
+      meta.hidden = false;
+    }
+  }
+  function updateMeMarker() {
+    if (!window.L || !tm || !tm.map) { return; }
+    if (!live.on || !live.myPos) {
+      if (live.meMarker) { try { live.meMarker.remove(); } catch (e) { /* 무시 */ } live.meMarker = null; }
+      return;
+    }
+    var L = window.L;
+    if (!live.meMarker) {
+      var html = '<div class="live-me"><span class="live-me-pulse"></span><span class="live-me-dot"></span><span class="live-me-tag">내 위치</span></div>';
+      live.meMarker = L.marker(live.myPos, { icon: L.divIcon({ className: '', iconSize: [0, 0], html: html }), interactive: false, keyboard: false, zIndexOffset: 1700 });
+      live.meMarker.addTo(tm.map);
+    } else {
+      live.meMarker.setLatLng(live.myPos);
+    }
+  }
+  function liveUserHtml(id, u) {
+    var spec = window.DotChar.specFor(u.gender, u.age, u.seed);
+    return '<div class="live-user" data-live-id="' + escHtml(id) + '"><span class="live-user-nick">' + escHtml(u.nick) + '</span>' +
+      '<span class="live-user-char">' + window.DotChar.render(spec, { size: 34, hidden: true }) + '</span></div>';
+  }
+  function renderLiveMarkers() {
+    if (!window.L || !tm || !tm.map) { return; }
+    var L = window.L, map = tm.map, seen = {};
+    Object.keys(live.users).forEach(function (id) {
+      var u = live.users[id];
+      seen[id] = true;
+      var sig = u.gender + '|' + u.age + '|' + u.seed + '|' + u.nick;
+      var m = live.markers[id];
+      if (!m) {
+        m = L.marker([u.lat, u.lng], { icon: L.divIcon({ className: '', iconSize: [0, 0], html: liveUserHtml(id, u) }), interactive: false, keyboard: false, zIndexOffset: 1800 });
+        m.addTo(map);
+        live.markers[id] = { marker: m, sig: sig };
+      } else {
+        m.marker.setLatLng([u.lat, u.lng]);
+        if (m.sig !== sig) {
+          m.marker.setIcon(L.divIcon({ className: '', iconSize: [0, 0], html: liveUserHtml(id, u) }));
+          m.sig = sig;
+        }
+      }
+    });
+    Object.keys(live.markers).forEach(function (id) {
+      if (!seen[id]) {
+        try { live.markers[id].marker.remove(); } catch (e) { /* 이미 제거됨 */ }
+        delete live.markers[id];
+      }
+    });
+  }
+  function clearLiveMarkers() {
+    Object.keys(live.markers).forEach(function (id) {
+      try { live.markers[id].marker.remove(); } catch (e) { /* 무시 */ }
+      delete live.markers[id];
+    });
+    if (live.meMarker) { try { live.meMarker.remove(); } catch (e) { /* 무시 */ } live.meMarker = null; }
+  }
+  function sanitizeLiveUsers(data, selfId) {
+    var now = Date.now(), out = {};
+    if (!data || typeof data !== 'object') { return out; }
+    Object.keys(data).forEach(function (id) {
+      if (id === selfId) { return; }
+      var u = data[id];
+      if (!u || typeof u !== 'object') { return; }
+      var lat = Number(u.lat), lng = Number(u.lng), at = Number(u.updatedAt);
+      if (!isFinite(lat) || !isFinite(lng) || !isFinite(at) || Math.abs(lat) > 90 || Math.abs(lng) > 180) { return; }
+      var age = now - at;
+      if (age > LIVE_FRESH_MS || age < -60000) { return; }
+      out[id] = {
+        nick: sanitizeNick(u.nick) || '여행자', lat: lat, lng: lng, updatedAt: at,
+        gender: u.gender === 'female' ? 'female' : 'male',
+        age: /^(child|20s|30s40s|50plus)$/.test(String(u.age)) ? String(u.age) : '30s40s',
+        seed: isFinite(Number(u.seed)) ? ((Number(u.seed) >>> 0) || 1) : 1
+      };
+    });
+    return out;
+  }
+  function refreshOthers() {
+    if (!live.on || !live.regionKey) { return; }
+    var rk = live.regionKey;
+    fetch(liveUrl(rk), { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      return res.json();
+    }).then(function (data) {
+      if (!live.on || live.regionKey !== rk) { return; }
+      live.users = sanitizeLiveUsers(data, live.session);
+      renderLiveMarkers();
+      renderLiveUi();
+    }).catch(function () { /* 일시적인 오류는 다음 갱신에 다시 시도 */ });
+  }
+  function deleteLiveSession(region, session) {
+    if (!region || !session) { return; }
+    try {
+      fetch(liveUrl(region, session), { method: 'DELETE', keepalive: true, cache: 'no-store' }).catch(function () { /* 무시 */ });
+    } catch (e) { /* 무시 */ }
+  }
+  function pushLiveNow() {
+    if (!live.on || !live.myPos || !live.regionKey) { return; }
+    if (live.pushing) { live.pushAgain = true; return; }
+    var ch = charState || loadCharacter();
+    var now = Date.now();
+    live.pushing = true;
+    live.lastPush = now;
+    var body = { nick: live.nick, lat: Number(live.myPos[0].toFixed(6)), lng: Number(live.myPos[1].toFixed(6)),
+      gender: ch.gender, age: ch.age, seed: ch.seed, updatedAt: now };
+    fetch(liveUrl(live.regionKey, live.session), {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store', keepalive: true
+    }).then(function (res) {
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+    }).catch(function () {
+      live.lastPush = 0;
+    }).then(function () {
+      live.pushing = false;
+      if (live.pushAgain && live.on) { live.pushAgain = false; queueLivePush(); }
+    });
+  }
+  function queueLivePush() {
+    if (!live.on || !live.myPos) { return; }
+    var wait = Math.max(0, LIVE_PUSH_GAP - (Date.now() - live.lastPush));
+    if (wait === 0) { pushLiveNow(); return; }
+    if (!live.pushTimer) {
+      live.pushTimer = setTimeout(function () { live.pushTimer = 0; pushLiveNow(); }, wait);
+    }
+  }
+  function liveTick() {
+    if (!live.on || !live.myPos) { return; }
+    var rk = regionKeyNow();
+    if (rk !== live.regionKey) { switchRegion(rk); return; }
+    pushLiveNow();
+  }
+  function closeLiveStream() {
+    if (live.esTimer) { clearTimeout(live.esTimer); live.esTimer = 0; }
+    if (live.es) { try { live.es.close(); } catch (e) { /* 무시 */ } live.es = null; }
+  }
+  function openLiveStream() {
+    closeLiveStream();
+    if (!live.on || !window.EventSource || !live.regionKey) { return; }
+    try {
+      var es = new EventSource(liveUrl(live.regionKey));
+      live.es = es;
+      var ping = function () { refreshOthers(); };
+      es.addEventListener('put', ping);
+      es.addEventListener('patch', ping);
+      es.onerror = function () {
+        if (live.es !== es) { return; }
+        closeLiveStream();
+        if (live.on) {
+          live.esTimer = setTimeout(function () { live.esTimer = 0; if (live.on && !live.es) { openLiveStream(); } }, 5000);
+        }
+      };
+    } catch (e) { /* SSE를 못 쓰면 3초 폴링으로 계속 갱신 */ }
+  }
+  function switchRegion(nextKey) {
+    if (!live.on || !nextKey || nextKey === live.regionKey) { return; }
+    var oldKey = live.regionKey;
+    if (oldKey && live.session) { deleteLiveSession(oldKey, live.session); }
+    live.regionKey = nextKey;
+    live.users = {};
+    renderLiveMarkers();
+    openLiveStream();
+    refreshOthers();
+    live.lastPush = 0;
+    if (live.pushTimer) { clearTimeout(live.pushTimer); live.pushTimer = 0; }
+    queueLivePush();
+    renderLiveUi();
+  }
+  function onLivePos(pos) {
+    if (!live.on) { return; }
+    var c = pos && pos.coords;
+    var lat = c ? Number(c.latitude) : NaN, lng = c ? Number(c.longitude) : NaN;
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) { return; }
+    live.myPos = [lat, lng];
+    var rk = regionKeyNow();
+    if (rk !== live.regionKey) { switchRegion(rk); }
+    updateMeMarker();
+    liveMessage('', false);
+    queueLivePush();
+    renderLiveUi();
+  }
+  function onLivePosErr(err) {
+    if (!live.on) { return; }
+    var code = err && err.code;
+    /* 권한 거부·미지원은 공유를 멈추고, 일시적인 위치 확인 실패(2·3)는 공유를 켠 채로 다시 기다린다. */
+    if (code === 1 || code === 0) {
+      var text = code === 0
+        ? '이 브라우저에서는 위치 기능을 지원하지 않아요.'
+        : '위치 권한을 허용해 주세요. 브라우저 설정에서 이 사이트의 위치를 허용한 뒤 다시 눌러 주세요.';
+      stopLive(true);
+      liveMessage(text, true);
+      return;
+    }
+    if (live.myPos) { return; }
+    liveMessage(code === 3
+      ? '위치 확인 시간이 오래 걸려요. 잠시 후 다시 시도해 주세요.'
+      : '현재 위치를 찾을 수 없어요. 실내·지하에서는 잠시 후 다시 시도해 주세요.', true);
+  }
+  function stopLive(quiet) {
+    var wasOn = live.on, rk = live.regionKey, sid = live.session;
+    live.on = false;
+    if (live.watchId !== null && navigator.geolocation) {
+      try { navigator.geolocation.clearWatch(live.watchId); } catch (e) { /* 무시 */ }
+    }
+    live.watchId = null;
+    if (live.pushTimer) { clearTimeout(live.pushTimer); live.pushTimer = 0; }
+    clearInterval(live.tickTimer); live.tickTimer = 0;
+    clearInterval(live.pollTimer); live.pollTimer = 0;
+    closeLiveStream();
+    if (wasOn && rk && sid) { deleteLiveSession(rk, sid); }
+    live.session = '';
+    live.myPos = null;
+    live.users = {};
+    live.pushing = false; live.pushAgain = false; live.lastPush = 0;
+    clearLiveMarkers();
+    renderLiveUi();
+    if (!quiet && wasOn) { liveMessage('위치 공유를 껐어요. 내 위치는 지도에서 지웠어요.', false, 3500); }
+  }
+  function startLive() {
+    if (live.on) { return; }
+    if (!navigator.geolocation) {
+      liveMessage('이 브라우저에서는 위치 기능을 지원하지 않아요. 사파리나 크롬에서 사용해 주세요.', true);
+      return;
+    }
+    if (!tm) {
+      liveMessage('지도를 불러온 뒤 위치를 공유할 수 있어요.', true);
+      return;
+    }
+    live.on = true;
+    live.session = liveRandomId();
+    live.nick = loadNick();
+    live.myPos = null;
+    live.users = {};
+    live.lastPush = 0;
+    live.regionKey = regionKeyNow();
+    liveMessage('위치를 확인하는 중…', false);
+    renderLiveUi();
+    openLiveStream();
+    refreshOthers();
+    clearInterval(live.tickTimer);
+    live.tickTimer = setInterval(liveTick, LIVE_PUSH_MS);
+    clearInterval(live.pollTimer);
+    live.pollTimer = setInterval(refreshOthers, LIVE_POLL_MS);
+    try {
+      live.watchId = navigator.geolocation.watchPosition(onLivePos, onLivePosErr, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+    } catch (err) {
+      onLivePosErr({ code: 0 });
+    }
+  }
+  function toggleLive() {
+    if (live.on) { stopLive(false); } else { startLive(); }
+  }
+  function openNickEdit() {
+    var box = byId('live-nick-edit'), inp = byId('live-nick-input'), btn = byId('live-nick');
+    if (!box || !inp || !btn) { return; }
+    box.hidden = false;
+    btn.hidden = true;
+    inp.value = live.nick;
+    try { inp.focus(); inp.select(); } catch (e) { /* 무시 */ }
+  }
+  function closeNickEdit() {
+    var box = byId('live-nick-edit'), btn = byId('live-nick');
+    if (box) { box.hidden = true; }
+    if (btn) { btn.hidden = false; }
+  }
+  function saveNick() {
+    var inp = byId('live-nick-input');
+    var v = sanitizeNick(inp ? inp.value : '');
+    if (!v) { liveMessage('닉네임을 한 글자 이상 입력해 주세요.', true, 3000); return; }
+    live.nick = v;
+    store.set(LIVE_NICK_KEY, v);
+    closeNickEdit();
+    renderLiveUi();
+    liveMessage('닉네임을 저장했어요 · ' + v, false, 2500);
+    if (live.on && live.myPos) { live.lastPush = 0; queueLivePush(); }
+  }
+  function initLive() {
+    live.nick = loadNick();
+    var btn = byId('live-toggle');
+    if (btn) { btn.onclick = toggleLive; }
+    var nick = byId('live-nick');
+    if (nick) { nick.onclick = openNickEdit; }
+    var save = byId('live-nick-save');
+    if (save) { save.onclick = saveNick; }
+    var cancel = byId('live-nick-cancel');
+    if (cancel) { cancel.onclick = function () { closeNickEdit(); renderLiveUi(); }; }
+    var inp = byId('live-nick-input');
+    if (inp) {
+      inp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); saveNick(); }
+        else if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); closeNickEdit(); renderLiveUi(); }
+      });
+    }
+    window.addEventListener('pagehide', function () { if (live.on) { stopLive(true); } });
+    window.addEventListener('beforeunload', function () { if (live.on) { stopLive(true); } });
+    window.addEventListener('pageshow', function () { renderLiveUi(); });
+    renderLiveUi();
   }
 
   /* ---------- 아래 시트 끌기 ---------- */
@@ -3017,6 +3483,11 @@ var TripStore = (function () {
     travel(null, 'jump', false);
     store.set(PROGRESS_KEY, { day: state.day, step: state.step });
     if (tm) { setTimeout(function () { if (tm) { tm.invalidate(); } }, 80); }
+    renderLiveUi();
+    if (live.on && live.myPos) {
+      var lrk = regionKeyNow();
+      if (lrk !== live.regionKey) { switchRegion(lrk); }
+    }
   }
   function commit(reloadQuest) {
     store.set(TRIP_KEY, DATA);
@@ -3078,6 +3549,7 @@ var TripStore = (function () {
     window.DotChar.setCurrent(spec);
     renderCharacterUi(spec);
     if (tm && tm.refreshSprite) { tm.refreshSprite(); }
+    if (live.on) { live.lastPush = 0; queueLivePush(); }
     return spec;
   }
   function setCharacter(patch) {
@@ -3985,6 +4457,7 @@ var TripStore = (function () {
     watchOtherTabs();
     initMap();
     applyCharacter();
+    initLive();
     render();
     travel(null, 'jump', false);
   }
