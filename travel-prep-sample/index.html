@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ 'sha256-zLhmeDxGlsdlJSjvXk5BixEXV8Pte9OqbPYzQ9n6f8c='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; connect-src https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ 'sha256-6d/WXViIBMk2O5SoxuCKdVlOcIcW6p/RbY6v4WTmhQo='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; connect-src https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <title>여행 플래너</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
@@ -45,7 +45,7 @@
   .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.95rem; letter-spacing: -0.02em; color: var(--blue); }
   .brand-mark { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #2563eb, #60a5fa); }
   .cover-badge { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; color: var(--blue); background: #fff; border: 1px solid #d6e6fb; border-radius: 999px; padding: 5px 11px; }
-  .cover-head { text-align: center; margin-top: 22px; }
+  .cover-head { text-align: center; margin-top: 14px; }
   .dates {
     display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 5px 14px 5px 6px; background: #fff; border-radius: 999px;
     box-shadow: 0 4px 14px rgba(20, 45, 90, 0.08); font-size: 0.86rem; font-weight: 700; color: var(--blue);
@@ -53,25 +53,51 @@
   .dates:not(:has(.dday:not([hidden]))) { padding-left: 14px; }
   .dates:has(.dday[hidden]) { padding-left: 14px; }
   .dday { background: var(--coral); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 0.76rem; font-weight: 800; }
-  .cover-head h1 { margin: 14px 0 10px; font-size: 2rem; font-weight: 800; line-height: 1.28; letter-spacing: -0.04em; color: var(--ink); }
+  .cover-head h1 { margin: 12px 0 8px; font-size: 1.82rem; font-weight: 800; line-height: 1.26; letter-spacing: -0.04em; color: var(--ink); }
   .cover-head h1 span { display: block; }
   .accent { color: var(--coral); }
-  .intro { margin: 0 auto; max-width: 330px; color: var(--sub); font-size: 0.95rem; line-height: 1.6; }
+  .intro { margin: 0 auto; max-width: 330px; color: var(--sub); font-size: 0.9rem; line-height: 1.55; }
   .intro b { color: var(--ink); font-weight: 700; }
-  .cover-art { margin: 20px auto 0; width: 100%; max-width: 330px; }
-  .cover-art svg { display: block; width: 100%; height: auto; }
-  .cover-actions { margin-top: 20px; display: grid; gap: 10px; }
+  .cover-art { margin: 10px auto 0; width: 100%; max-width: 316px; }
+  .cover-scene { position: relative; }
+  .cover-scene > svg { display: block; width: 100%; height: auto; }
+  .cover-char { position: absolute; left: 50%; bottom: 8px; width: 118px; height: 118px; transform: translateX(-50%); display: grid; place-items: end center; pointer-events: none; }
+  .cover-char svg { display: block; width: 118px; height: 118px; filter: drop-shadow(0 4px 0 rgba(18, 32, 59, 0.14)); }
+  .char-panel { margin-top: 10px; background: #fff; border-radius: 18px; padding: 9px 9px 7px; box-shadow: 0 6px 18px rgba(20, 45, 90, 0.08); display: grid; gap: 7px; }
+  .char-row { display: flex; align-items: center; gap: 8px; }
+  .seg { display: inline-flex; flex: 1; padding: 3px; border-radius: 12px; background: #eaf1fb; gap: 2px; }
+  .seg button { flex: 1; border: 0; background: none; border-radius: 9px; padding: 7px 4px; min-height: 34px; font-weight: 800; font-size: 0.84rem; color: var(--sub); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--blue); box-shadow: 0 2px 6px rgba(20, 45, 90, 0.14); }
+  .char-random { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 12px; padding: 9px 12px; min-height: 38px; background: var(--coral); color: #fff; font-weight: 800; font-size: 0.84rem; box-shadow: 0 4px 10px rgba(255, 107, 90, 0.3); }
+  .char-random.big { width: 100%; padding: 13px 16px; min-height: 48px; font-size: 0.96rem; border-radius: 14px; }
+  .char-random:active, .seg button:active, .char-ages button:active { transform: translateY(1px); }
+  .char-ages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .char-ages button { border: 1.5px solid var(--line); background: #fff; color: var(--sub); border-radius: 11px; padding: 6px 2px; min-height: 34px; font-size: 0.8rem; font-weight: 800; }
+  .char-ages button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .char-desc { margin: 0; text-align: center; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+  .char-big { display: grid; justify-items: center; gap: 8px; padding: 6px 0 4px; }
+  .char-stage { width: 172px; height: 172px; border-radius: 24px; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e3efff 70%, #d3e6ff 100%); box-shadow: inset 0 0 0 1px #d6e6fb; }
+  .char-stage svg { display: block; }
+  #char-modal .seg { width: 100%; flex: none; margin-top: 10px; }
+  #char-modal .char-ages { margin-top: 8px; }
+  #char-modal .char-random.big { margin-top: 10px; }
+  .cover-actions { margin-top: 12px; display: grid; gap: 8px; }
   .start {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 16px;
-    background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; font-weight: 800; font-size: 1.05rem; padding: 17px 20px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; font-weight: 800; font-size: 1.02rem; padding: 15px 20px;
     box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28); transition: transform 0.15s ease-out;
   }
   .start:active { transform: translateY(1px); }
   .cover-quest {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 1px solid #d6e6fb; background: #fff;
-    color: var(--ink); border-radius: 16px; padding: 14px 16px; font-weight: 700; font-size: 0.94rem; box-shadow: 0 4px 14px rgba(20, 45, 90, 0.05);
+    color: var(--ink); border-radius: 16px; padding: 12px 16px; font-weight: 700; font-size: 0.92rem; box-shadow: 0 4px 14px rgba(20, 45, 90, 0.05);
   }
   .cover-quest[hidden] { display: none; }
+  .cover-search {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 1.5px dashed #9dbcf0; background: #f6faff;
+    color: var(--blue); border-radius: 16px; padding: 12px 14px; font-weight: 800; font-size: 0.9rem;
+  }
+  .cover-foot { margin-top: auto; padding-top: 10px; text-align: center; color: var(--muted); font-size: 0.76rem; display: grid; gap: 3px; }
   .cover-foot { margin-top: auto; padding-top: 20px; text-align: center; color: var(--muted); font-size: 0.78rem; display: grid; gap: 3px; }
   .cover-foot .stamp { color: #9aa9be; }
 
@@ -87,6 +113,27 @@
   .app-title .t { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .app-title .s { font-size: 0.78rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .icon-btn { flex: none; width: 42px; height: 42px; border-radius: 14px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--ink); box-shadow: 0 3px 10px rgba(20, 45, 90, 0.05); }
+  .char-btn { padding: 0; overflow: hidden; }
+  .char-avatar { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(180deg, #eaf3ff, #dbeafe); }
+  .char-avatar svg { display: block; }
+  .quick-add { margin: 2px 0 12px; display: grid; gap: 7px; }
+  .quick-main { display: flex; align-items: center; gap: 10px; width: 100%; border: 1.5px dashed #9dbcf0; background: linear-gradient(180deg, #ffffff, #f4f9ff); color: var(--blue); border-radius: 16px; padding: 10px 12px; text-align: left; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.05); }
+  .quick-main .q-ico { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--blue); color: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); }
+  .quick-main .q-txt { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+  .quick-main .q-txt b { font-size: 0.92rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .quick-main .q-txt small { font-size: 0.74rem; color: var(--sub); font-weight: 600; }
+  .quick-main .q-plus { flex: none; color: var(--blue); }
+  .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qchip { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 10px; min-height: 32px; font-size: 0.8rem; font-weight: 700; }
+  .qchip:active, .quick-main:active { transform: translateY(1px); }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 12px; }
+  .cat-chip { border: 1.5px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 7px 10px; min-height: 36px; font-size: 0.82rem; font-weight: 800; }
+  .cat-chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22); }
+  .quick-where { margin: 0 0 10px; font-size: 0.82rem; color: var(--sub); font-weight: 600; }
+  .quick-manual { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: none; }
+  .quick-manual.open { display: block; }
+  .manual-toggle { width: 100%; margin-top: 6px; border: 0; background: none; color: var(--blue); font-weight: 700; font-size: 0.84rem; padding: 8px; text-decoration: underline; }
+  .qr-tag { display: inline-block; font-size: 0.68rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 1px 7px; margin-right: 5px; }
   .quest-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; font-size: 0.84rem; font-weight: 700; padding: 11px 12px; min-height: 42px; }
   .tabs { display: flex; gap: 8px; padding: 2px 16px 10px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
   .tabs::-webkit-scrollbar { display: none; }
@@ -140,6 +187,7 @@
   .pin.current { width: 34px; height: 34px; background: var(--coral); color: #fff; box-shadow: 0 0 0 5px rgba(255, 107, 90, 0.24), 0 4px 10px rgba(20, 45, 90, 0.25); animation: pin-pop 0.35s ease-out; }
   @keyframes pin-pop { from { transform: translate(-50%, -50%) scale(0.6); } to { transform: translate(-50%, -50%) scale(1); } }
   .stay-pin { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 2px; pointer-events: none; }
+  .stay-pin.can-pick { pointer-events: auto; cursor: pointer; }
   .stay-pin span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.7rem; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.2); }
   .stay-pin i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--blue); }
   .dist {
@@ -246,7 +294,19 @@
     display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 12px; background: var(--blue-soft);
     color: var(--blue); font-size: 0.86rem; font-weight: 700; text-decoration: none;
   }
+  .gmap.small { height: 32px; padding: 0 11px; font-size: 0.76rem; font-weight: 700; background: #f1f5fb; color: var(--sub); }
   .gmap[hidden] { display: none; }
+  .more-maps { margin-top: 4px; }
+  .more-maps[hidden] { display: none; }
+  .maps-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 7px; }
+  .map-link { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 5px 3px; border-radius: 12px; font-size: 0.78rem; font-weight: 800; text-decoration: none; white-space: nowrap; border: 1px solid transparent; }
+  .map-link:active { transform: translateY(1px); }
+  .map-link .mk { flex: none; width: 17px; height: 17px; border-radius: 5px; display: inline-grid; place-items: center; font-size: 0.64rem; font-weight: 900; line-height: 1; }
+  .map-link.naver-info, .map-link.naver-map { background: #e7f9ee; color: #087a3c; border-color: #bfe8d0; }
+  .map-link.kakao-map { background: #fff6c9; color: #5c4a00; border-color: #f0dc7a; }
+  .mk.nv, .mk.nk { background: #03c75a; color: #fff; }
+  .mk.kk { background: #191600; color: #fee500; }
+  .quick-results { margin-top: 10px; }
   a { color: var(--blue); font-weight: 600; }
   .link-host { color: var(--sub); font-size: 0.85rem; }
   .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin: 4px 0 8px; }
@@ -290,6 +350,7 @@
   /* --- 바텀시트 모달(예약·편집) --- */
   .modal { position: fixed; inset: 0; z-index: 1000; display: none; background: rgba(15, 28, 52, 0.45); }
   .modal.open { display: block; }
+  .modal-panel .cat-chips .cat-chip:active { transform: translateY(1px); }
   .modal-panel {
     position: absolute; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; max-height: 90vh; max-height: 90dvh;
     overflow-y: auto; background: var(--bg); border-radius: 24px 24px 0 0; padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
@@ -432,6 +493,7 @@
   <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/></symbol>
 </svg>
 
 <div class="cover" id="cover">
@@ -445,41 +507,50 @@
       <h1><span id="cover-title"></span><span class="accent" id="cover-sub"></span></h1>
       <p class="intro" id="cover-intro"></p>
     </header>
-    <div class="cover-art" aria-hidden="true">
-      <svg viewBox="0 0 340 230" role="img" aria-label="배낭을 멘 여행 친구와 여행 가방">
-        <defs>
-          <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cde5ff"/><stop offset="1" stop-color="#eef6ff"/></linearGradient>
-          <linearGradient id="cHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6c3"/><stop offset="1" stop-color="#5fb7a3"/></linearGradient>
-        </defs>
-        <rect x="0" y="0" width="340" height="230" rx="30" fill="url(#cSky)"/>
-        <circle cx="272" cy="56" r="24" fill="#ffd27a"/>
-        <path d="M36 96 C 92 44, 168 44, 214 84" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round"/>
-        <g transform="translate(218 60) rotate(8)"><path d="M0 12 L28 4 L18 28 L12 17 Z" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><path d="M12 17 L28 4" fill="none" stroke="#2563eb" stroke-width="2"/></g>
-        <path d="M0 230 L0 176 C 46 140, 104 142, 140 180 L166 230 Z" fill="url(#cHill1)"/>
-        <path d="M150 230 C 196 150, 286 148, 340 200 L340 230 Z" fill="#4aa995"/>
-        <g transform="translate(58 138) rotate(-6)">
-          <rect x="14" y="0" width="30" height="10" rx="5" fill="none" stroke="#12203b" stroke-width="4"/>
-          <rect x="0" y="8" width="58" height="52" rx="14" fill="#ff6b5a"/>
-          <rect x="0" y="30" width="58" height="6" fill="#e0503f"/>
-          <circle cx="16" cy="52" r="5" fill="#12203b"/><circle cx="42" cy="52" r="5" fill="#12203b"/>
-          <rect x="10" y="16" width="14" height="9" rx="3" fill="#ffffff" opacity=".85"/>
-        </g>
-        <g transform="translate(170 106) scale(1.75)">
-          <rect x="42" y="30" width="15" height="24" rx="7.5" fill="#0ea774" stroke="#12203b" stroke-width="2.5"/>
-          <rect x="17" y="51" width="9" height="13" rx="4.5" fill="#3b4a63"/>
-          <rect x="37" y="51" width="9" height="13" rx="4.5" fill="#3b4a63"/>
-          <ellipse cx="32" cy="40" rx="19" ry="17" fill="#fff7ea" stroke="#12203b" stroke-width="2.5"/>
-          <path d="M14 27 Q32 4 50 27 Z" fill="#ff6b5a" stroke="#12203b" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="32" cy="8" r="5" fill="#ff6b5a" stroke="#12203b" stroke-width="2.5"/>
-          <circle cx="25" cy="38" r="2.6" fill="#12203b"/><circle cx="39" cy="38" r="2.6" fill="#12203b"/>
-          <circle cx="19" cy="44" r="3" fill="#ffc2b8"/><circle cx="45" cy="44" r="3" fill="#ffc2b8"/>
-          <path d="M29 44 Q32 47 35 44" fill="none" stroke="#12203b" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-      </svg>
+    <div class="cover-art">
+      <div class="cover-scene">
+        <svg viewBox="0 0 320 190" aria-hidden="true">
+          <defs>
+            <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cde5ff"/><stop offset="1" stop-color="#eef6ff"/></linearGradient>
+            <linearGradient id="cHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6c3"/><stop offset="1" stop-color="#5fb7a3"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="320" height="190" rx="26" fill="url(#cSky)"/>
+          <circle cx="262" cy="42" r="21" fill="#ffd27a"/>
+          <path d="M28 78 C 78 30, 140 28, 186 58" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+          <g transform="translate(190 44) rotate(10)"><path d="M0 12 L28 4 L18 28 L12 17 Z" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><path d="M12 17 L28 4" fill="none" stroke="#2563eb" stroke-width="2"/></g>
+          <path d="M0 190 L0 146 C 40 116, 96 118, 128 150 L150 190 Z" fill="url(#cHill1)"/>
+          <path d="M136 190 C 176 122, 268 120, 320 164 L320 190 Z" fill="#4aa995"/>
+          <g transform="translate(36 116) rotate(-7)">
+            <rect x="12" y="0" width="26" height="9" rx="4.5" fill="none" stroke="#12203b" stroke-width="3.5"/>
+            <rect x="0" y="7" width="50" height="44" rx="12" fill="#ff6b5a"/>
+            <rect x="0" y="26" width="50" height="5" fill="#e0503f"/>
+            <circle cx="14" cy="45" r="4.5" fill="#12203b"/><circle cx="36" cy="45" r="4.5" fill="#12203b"/>
+            <rect x="9" y="14" width="12" height="8" rx="3" fill="#ffffff" opacity=".85"/>
+          </g>
+        </svg>
+        <div class="cover-char" id="cover-char" aria-hidden="true"></div>
+      </div>
+      <div class="char-panel" role="group" aria-label="내 여행 캐릭터 설정">
+        <div class="char-row">
+          <div class="seg char-gender" role="group" aria-label="성별">
+            <button type="button" data-char-gender="male" aria-pressed="true">남성</button>
+            <button type="button" data-char-gender="female" aria-pressed="false">여성</button>
+          </div>
+          <button type="button" class="char-random" data-char-random><svg class="ic" aria-hidden="true"><use href="#ic-dice"/></svg>랜덤 뽑기</button>
+        </div>
+        <div class="char-ages" role="group" aria-label="나이대">
+          <button type="button" data-char-age="child" aria-pressed="false">어린이</button>
+          <button type="button" data-char-age="20s" aria-pressed="false">20대</button>
+          <button type="button" data-char-age="30s40s" aria-pressed="true">30·40대</button>
+          <button type="button" data-char-age="50plus" aria-pressed="false">50대+</button>
+        </div>
+        <p class="char-desc" id="cover-char-desc"></p>
+      </div>
     </div>
     <div class="cover-actions">
       <button type="button" class="start" id="start"><span id="start-label">여행 시작</span><svg class="ic" style="width:18px;height:18px"><use href="#ic-arrow"/></svg></button>
-      <button type="button" class="cover-quest" id="cover-quest-btn" data-open-quest><svg class="ic"><use href="#ic-list"/></svg><span id="cover-quest-label"></span></button>
+      <button type="button" class="cover-search" id="cover-search-btn"><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg>여행지·숙소·맛집·명소 검색 등록</button>
+      <button type="button" class="cover-quest" id="cover-quest-btn" data-open-quest><svg class="ic" aria-hidden="true"><use href="#ic-list"/></svg><span id="cover-quest-label"></span></button>
     </div>
     <div class="cover-foot">
       <span id="cover-summary"></span>
@@ -492,6 +563,7 @@
   <header class="topbar">
     <span class="app-logo" aria-hidden="true"><svg class="ic" style="width:20px;height:20px"><use href="#ic-flight"/></svg></span>
     <div class="app-title"><p class="t" id="bar-title"></p><p class="s" id="bar-sub"></p></div>
+    <button type="button" class="icon-btn char-btn" id="char-btn" aria-label="캐릭터 변경" aria-haspopup="dialog"><span class="char-avatar" id="char-btn-char" aria-hidden="true"></span></button>
     <button type="button" class="icon-btn" id="trip-settings" aria-label="여행 설정"><svg class="ic" style="width:20px;height:20px"><use href="#ic-gear"/></svg></button>
     <button type="button" class="quest-btn" data-open-quest aria-haspopup="dialog"><svg class="ic"><use href="#ic-list"/></svg>예약 <span class="quest-count">0/0</span></button>
   </header>
@@ -512,6 +584,22 @@
   </section>
   <main class="sheet" id="sheet">
     <button type="button" class="sheet-toggle" id="sheet-toggle" aria-expanded="false" aria-label="일정 목록 크게 보기"><span class="grip" aria-hidden="true"></span></button>
+    <section class="quick-add" id="quick-add" aria-label="검색해서 일정에 등록">
+      <button type="button" class="quick-main" data-quick="sight">
+        <span class="q-ico" aria-hidden="true"><svg class="ic" style="width:18px;height:18px"><use href="#ic-search"/></svg></span>
+        <span class="q-txt"><b>여행지·숙소·맛집·명소 검색 등록</b><small>이름으로 검색해 바로 일정에 추가</small></span>
+        <svg class="ic q-plus" aria-hidden="true"><use href="#ic-plus"/></svg>
+      </button>
+      <div class="quick-chips" role="group" aria-label="카테고리 바로 검색">
+        <button type="button" class="qchip" data-quick="stay">숙소</button>
+        <button type="button" class="qchip" data-quick="food">맛집</button>
+        <button type="button" class="qchip" data-quick="sight">명소</button>
+        <button type="button" class="qchip" data-quick="other">일정</button>
+        <button type="button" class="qchip" data-quick="flight">항공</button>
+        <button type="button" class="qchip" data-quick="shop">쇼핑</button>
+        <button type="button" class="qchip" data-quick="move">교통</button>
+      </div>
+    </section>
     <div class="stage-card" id="stage-card">
       <p class="stage-top"><span class="stage-no" id="stage-no"></span><span id="stage-done"></span></p>
       <h2 class="stage-title"><span id="stage-date"></span> <span class="accent" id="stage-name"></span></h2>
@@ -549,12 +637,352 @@
   </div>
 </div>
 
+<div class="modal" id="char-modal" role="dialog" aria-modal="true" aria-labelledby="char-h">
+  <div class="modal-panel">
+    <div class="modal-head"><h2 id="char-h">내 여행 캐릭터</h2><button type="button" class="modal-close" id="char-close" aria-label="닫기">×</button></div>
+    <div class="char-big">
+      <div class="char-stage" id="char-preview" aria-hidden="true"></div>
+      <p class="char-desc" id="char-desc"></p>
+    </div>
+    <div class="seg char-gender" role="group" aria-label="성별">
+      <button type="button" data-char-gender="male" aria-pressed="true">남성</button>
+      <button type="button" data-char-gender="female" aria-pressed="false">여성</button>
+    </div>
+    <div class="char-ages" role="group" aria-label="나이대">
+      <button type="button" data-char-age="child" aria-pressed="false">어린이</button>
+      <button type="button" data-char-age="20s" aria-pressed="false">20대</button>
+      <button type="button" data-char-age="30s40s" aria-pressed="true">30·40대</button>
+      <button type="button" data-char-age="50plus" aria-pressed="false">50대+</button>
+    </div>
+    <button type="button" class="char-random big" data-char-random><svg class="ic" aria-hidden="true"><use href="#ic-dice"/></svg>랜덤 뽑기</button>
+    <p class="hint">성별·나이대를 고르거나 랜덤 뽑기를 누르면 20×20 도트 캐릭터가 새로 만들어져요. 표지와 지도 위 이동 캐릭터에 똑같이 반영되고 이 브라우저에 저장돼요.</p>
+  </div>
+</div>
+
 <div class="overlay" id="overlay" hidden></div>
 <p class="save-warn" id="save-warn" role="status" hidden>저장 안 됨 · 이 브라우저가 저장을 막아 이 화면에서만 유지돼요</p>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-<script type="application/json" id="trip-data">{"id":"fukuoka-sample","depart":"2030-03-14","ret":"2030-03-16","days":[{"tab":"3/14(목)","title":"도착일","origin":"ICN 08:00 출발 · 테스트에어","hidden_origin":[33.5059,130.191],"steps":[{"title":"후쿠오카공항 도착","kind":"flight","meal":null,"geo":[33.5859,130.451],"mode":"plane","move":null,"time":"09:30","local":"福岡空港","note":"지하철로 하카타역까지 약 5분.","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF"}},{"title":"예시 라멘집","kind":"food","meal":"점심","geo":[33.5893,130.417],"mode":"walk","move":null,"time":"점심","place":"하카타역 근처","local":"ためし屋ラーメン","score":"3.62","rsv":{"cls":"r-no","text":"예약 불가"},"note":"돈코츠 라멘으로 첫 끼. 줄이 길면 20분쯤 기다려요.","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E3%81%9F%E3%82%81%E3%81%97%E5%B1%8B%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3"}},{"title":"숙소 체크인","kind":"stay","meal":null,"geo":[33.588,130.4195],"mode":"walk","move":null,"time":"15:00","place":"하카타역 근처","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=33.588%2C130.4195"}},{"title":"나카스 포장마차 거리","kind":"sight","meal":"저녁","geo":[33.5925,130.4044],"mode":"walk","move":null,"time":"저녁","local":"中洲屋台","note":"강가를 따라 포장마차가 늘어서요. 자리가 나면 바로 앉아요.","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%B4%B2%E5%B1%8B%E5%8F%B0"}}]},{"tab":"3/15(금)","title":"먹방 데이","origin":"숙소에서 출발","hidden_origin":null,"steps":[{"title":"오호리 공원 산책","kind":"sight","meal":"오전","geo":[33.5856,130.3765],"mode":"walk","move":null,"time":"오전","local":"大濠公園","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%BF%A0%E5%85%AC%E5%9C%92"}},{"title":"예시 식당 점심","kind":"food","meal":null,"geo":[33.5905,130.4],"mode":"train","move":"공원에서 지하철 2정거장","time":"11:30","place":"텐진","local":"見本食堂","score":"3.71","rsv":{"cls":"r-needed","text":"예약 필요"},"note":"예약은 한 달 전 10시에 열려요. 10분 늦으면 자동 취소돼요.","facts":[["메뉴","모츠나베 정식 · 명란 덮밥"],["영업","11:00~15:00 (수요일 휴무)"],["주소","텐진 2초메 부근 (대략)"],["이동","공원에서 지하철 2정거장"]],"approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E8%A6%8B%E6%9C%AC%E9%A3%9F%E5%A0%82"}},{"title":"오후 일정 고르기","kind":"sight","meal":"오후","geo":[33.5933,130.3515],"mode":"bus","move":null,"key":"c9432d82a79a0","options":[{"label":"전망대","title":"후쿠오카 타워","note":"해 질 무렵 올라가면 바다와 시내가 한눈에 보여요.","geo":[33.5933,130.3515],"href":"https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E3%82%BF%E3%83%AF%E3%83%BC"},{"label":"바닷가","title":"모모치 해변 산책","note":"타워 바로 앞 모래사장이라 걷기만 해도 좋아요.","geo":[33.5951,130.353],"href":"https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%82%82%E3%82%82%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92"},{"label":"쉬기","title":"숙소에서 쉬기","note":"저녁 이자카야 전에 숙소에서 한숨 돌려요.","geo":[33.588,130.4195],"href":"https://www.google.com/maps/search/?api=1&query=33.588%2C130.4195"}],"time":"오후","note":"그날 컨디션 보고 하나 골라요.","approx":"지도 핀은 대략적인 위치예요."},{"title":"예시 이자카야","kind":"food","meal":null,"geo":[33.589,130.404],"mode":"walk","move":null,"time":"18:00","place":"나카스","local":"試作酒場","score":"3.55","rsv":{"cls":"r-needed","text":"예약 필요"},"approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E8%A9%A6%E4%BD%9C%E9%85%92%E5%A0%B4"}}]},{"tab":"3/16(토)","title":"귀국일","origin":"숙소에서 출발","hidden_origin":null,"steps":[{"title":"캐널시티 구경","kind":"shop","meal":"오전","geo":[33.5897,130.4108],"mode":"walk","move":null,"time":"오전","local":"キャナルシティ博多","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A"}},{"title":"공항 가는 길 우동","kind":"food","meal":"점심","geo":null,"mode":"walk","move":null,"time":"점심","note":"가게는 그날 정해요. 위치가 없어서 지도에는 찍히지 않아요."},{"title":"후쿠오카공항 출발","kind":"flight","meal":null,"geo":[33.5859,130.451],"mode":"plane","move":null,"time":"19:30","local":"福岡空港","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF"}}]}],"stay":{"name":"예시 숙소 하카타","geo":[33.588,130.4195]},"quest":[{"id":"qc41b66518b62","done":true,"title":"항공 · 테스트에어 왕복","badge":{"cls":"confirmed","text":"확정"},"when":"3월 14일 (목) 08:00","prio":{"cls":"p-must","text":"필수"},"detail":"가는 편 08:00 · 오는 편 19:30 · 위탁 수하물 15kg"},{"id":"qc06cd1254aa3","done":true,"title":"하카타 숙소 2박","badge":{"cls":"confirmed","text":"확정"},"when":"3월 14일 (목) 15:00","prio":{"cls":"p-must","text":"필수"},"detail":"트윈룸 · 3월 10일까지 무료 취소"},{"id":"qef94767c05c4","done":false,"title":"예시 식당 점심 (3/15)","badge":{"cls":"pending","text":"대기"},"when":"3월 15일 (금) 11:30","prio":{"cls":"p-rec","text":"권장"},"detail":"예약 사이트 · 2명 · 예약은 한 달 전 10시에 열려요","tel":{"href":"tel:+81920000000","text":"+81 92-000-0000"}},{"id":"q52b9918fd6ac","done":false,"title":"예시 이자카야 저녁 (3/15)","badge":{"cls":"todo","text":"미예약"},"when":"3월 15일 (금) 18:00","prio":{"cls":"p-opt","text":"선택"},"detail":"전화 예약 · 17:00 오픈","tel":{"href":"tel:+81920000001","text":"+81 92-000-0001"}}],"title":"예시 여행: 후쿠오카 2박 3일","subtitle":"둘이서 먹방 원정","people":"2명","summary":"테스트에어 왕복 · 예시 숙소 하카타 2박","sampleInfo":true}</script>
-<script id="app-js">/* 여행 플래너: Leaflet 지도, 새 자체 캐릭터 스프라이트, 핀·이동 선·거리 라벨. */
+<script type="application/json" id="trip-data">{"id":"fukuoka-sample","depart":"2030-03-14","ret":"2030-03-16","days":[{"tab":"3/14(목)","title":"도착일","origin":"ICN 08:00 출발 · 테스트에어","hidden_origin":[33.5059,130.191],"steps":[{"title":"후쿠오카공항 도착","kind":"flight","meal":null,"geo":[33.5859,130.451],"mode":"plane","move":null,"time":"09:30","local":"福岡空港","note":"지하철로 하카타역까지 약 5분.","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF"}},{"title":"예시 라멘집","kind":"food","meal":"점심","geo":[33.5893,130.417],"mode":"walk","move":null,"time":"점심","place":"하카타역 근처","local":"ためし屋ラーメン","score":"3.62","rsv":{"cls":"r-no","text":"예약 불가"},"note":"돈코츠 라멘으로 첫 끼. 줄이 길면 20분쯤 기다려요.","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E3%81%9F%E3%82%81%E3%81%97%E5%B1%8B%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3"}},{"title":"숙소 체크인","kind":"stay","meal":null,"geo":[33.588,130.4195],"mode":"walk","move":null,"time":"15:00","place":"하카타역 근처","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=33.588%2C130.4195"}},{"title":"나카스 포장마차 거리","kind":"sight","meal":"저녁","geo":[33.5925,130.4044],"mode":"walk","move":null,"time":"저녁","local":"中洲屋台","note":"강가를 따라 포장마차가 늘어서요. 자리가 나면 바로 앉아요.","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%B4%B2%E5%B1%8B%E5%8F%B0"}}]},{"tab":"3/15(금)","title":"먹방 데이","origin":"숙소에서 출발","hidden_origin":null,"steps":[{"title":"오호리 공원 산책","kind":"sight","meal":"오전","geo":[33.5856,130.3765],"mode":"walk","move":null,"time":"오전","local":"大濠公園","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%BF%A0%E5%85%AC%E5%9C%92"}},{"title":"예시 식당 점심","kind":"food","meal":null,"geo":[33.5905,130.4],"mode":"train","move":"공원에서 지하철 2정거장","time":"11:30","place":"텐진","local":"見本食堂","score":"3.71","rsv":{"cls":"r-needed","text":"예약 필요"},"note":"예약은 한 달 전 10시에 열려요. 10분 늦으면 자동 취소돼요.","facts":[["메뉴","모츠나베 정식 · 명란 덮밥"],["영업","11:00~15:00 (수요일 휴무)"],["주소","텐진 2초메 부근 (대략)"],["이동","공원에서 지하철 2정거장"]],"approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E8%A6%8B%E6%9C%AC%E9%A3%9F%E5%A0%82"}},{"title":"오후 일정 고르기","kind":"sight","meal":"오후","geo":[33.5933,130.3515],"mode":"bus","move":null,"key":"c9432d82a79a0","options":[{"label":"전망대","title":"후쿠오카 타워","note":"해 질 무렵 올라가면 바다와 시내가 한눈에 보여요.","geo":[33.5933,130.3515],"href":"https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E3%82%BF%E3%83%AF%E3%83%BC"},{"label":"바닷가","title":"모모치 해변 산책","note":"타워 바로 앞 모래사장이라 걷기만 해도 좋아요.","geo":[33.5951,130.353],"href":"https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%82%82%E3%82%82%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92"},{"label":"쉬기","title":"숙소에서 쉬기","note":"저녁 이자카야 전에 숙소에서 한숨 돌려요.","geo":[33.588,130.4195],"href":"https://www.google.com/maps/search/?api=1&query=33.588%2C130.4195"}],"time":"오후","note":"그날 컨디션 보고 하나 골라요.","approx":"지도 핀은 대략적인 위치예요."},{"title":"예시 이자카야","kind":"food","meal":null,"geo":[33.589,130.404],"mode":"walk","move":null,"time":"18:00","place":"나카스","local":"試作酒場","score":"3.55","rsv":{"cls":"r-needed","text":"예약 필요"},"approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E8%A9%A6%E4%BD%9C%E9%85%92%E5%A0%B4"}}]},{"tab":"3/16(토)","title":"귀국일","origin":"숙소에서 출발","hidden_origin":null,"steps":[{"title":"캐널시티 구경","kind":"shop","meal":"오전","geo":[33.5897,130.4108],"mode":"walk","move":null,"time":"오전","local":"キャナルシティ博多","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A"}},{"title":"공항 가는 길 우동","kind":"food","meal":"점심","geo":null,"mode":"walk","move":null,"time":"점심","note":"가게는 그날 정해요. 위치가 없어서 지도에는 찍히지 않아요."},{"title":"후쿠오카공항 출발","kind":"flight","meal":null,"geo":[33.5859,130.451],"mode":"plane","move":null,"time":"19:30","local":"福岡空港","approx":"지도 핀은 대략적인 위치예요.","gmap":{"href":"https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF"}}]}],"stay":{"name":"예시 숙소 하카타","geo":[33.588,130.4195]},"quest":[{"id":"qc41b66518b62","done":true,"title":"항공 · 테스트에어 왕복","badge":{"cls":"confirmed","text":"확정"},"when":"3월 14일 (목) 08:00","prio":{"cls":"p-must","text":"필수"},"detail":"가는 편 08:00 · 오는 편 19:30 · 위탁 수하물 15kg"},{"id":"qc06cd1254aa3","done":true,"title":"하카타 숙소 2박","badge":{"cls":"confirmed","text":"확정"},"when":"3월 14일 (목) 15:00","prio":{"cls":"p-must","text":"필수"},"detail":"트윈룸 · 3월 10일까지 무료 취소"},{"id":"qef94767c05c4","done":false,"title":"예시 식당 점심 (3/15)","badge":{"cls":"pending","text":"대기"},"when":"3월 15일 (금) 11:30","prio":{"cls":"p-rec","text":"권장"},"detail":"예약 사이트 · 2명 · 예약은 한 달 전 10시에 열려요","tel":{"href":"tel:+81920000000","text":"+81 92-000-0000"}},{"id":"q52b9918fd6ac","done":false,"title":"예시 이자카야 저녁 (3/15)","badge":{"cls":"todo","text":"미예약"},"when":"3월 15일 (금) 18:00","prio":{"cls":"p-opt","text":"선택"},"detail":"전화 예약 · 17:00 오픈","tel":{"href":"tel:+81920000001","text":"+81 92-000-0001"}}],"title":"예시 여행: 후쿠오카 2박 3일","subtitle":"둘이서 먹방 원정","people":"2명","summary":"테스트에어 왕복 · 예시 숙소 하카타 2박","sampleInfo":true,"region":"후쿠오카"}</script>
+<script id="app-js">/* 여행 플래너: Leaflet 지도, 새로 만든 20×20 도트 사람 캐릭터(DotChar), 핀·이동 선·거리 라벨, 검색 등록, 네이버·카카오 지도 링크. */
+/* 100% 자체 제작 도트(픽셀) 사람 캐릭터 생성기: 20×20 격자, shape-rendering="crispEdges".
+   성별·나이대·랜덤 시드 조합으로 머리(짧은머리/가르마/단발/장발/모자), 머리색, 안경/수염/볼터치,
+   상의(티/줄무늬/후디/재킷)·하의(바지/반바지/치마)·신발, 배낭/캐리어를 고른다. */
+var DotChar = (function () {
+  'use strict';
+  var W = 20, H = 20;
+  var GENDERS = [['male', '남성'], ['female', '여성']];
+  var AGES = [['child', '어린이'], ['20s', '20대'], ['30s40s', '30·40대'], ['50plus', '50대+']];
+  var HAIR_LABEL = { short: '짧은머리', part: '가르마', bob: '단발', long: '장발', cap: '모자' };
+  var GEAR_LABEL = { backpack: '배낭', suitcase: '캐리어', both: '배낭+캐리어' };
+  var HAIR = {
+    child: ['#2a2119', '#4a2f1f', '#6a4526', '#8a5a2b'],
+    '20s': ['#1d212b', '#2e2620', '#4b3221', '#6b4527', '#8a4a25', '#c4883c'],
+    '30s40s': ['#1d212b', '#2a221c', '#3e2c1f', '#553824', '#6b4528'],
+    '50plus': ['#3a3f4a', '#5a6270', '#7b8492', '#a4adb9', '#cbd2da', '#2c3038']
+  };
+  var SKINS = ['#ffe2c0', '#ffd4aa', '#f2bd8e', '#dca373', '#bd8154'];
+  var TOPS = ['#2563eb', '#0ea774', '#ff6b5a', '#f59e0b', '#8b5cf6', '#0ea5e9', '#ec4899', '#16a34a', '#f97316', '#334155'];
+  var PANTS = ['#1e293b', '#334155', '#475569', '#1d4ed8', '#3f6212', '#9a3412', '#44403c'];
+  var SHOES = ['#f8fafc', '#111827', '#b91c1c', '#1d4ed8', '#f59e0b', '#0f766e'];
+  var GEARS = ['#0ea774', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#14b8a6', '#ec4899', '#f97316'];
+  var CAPS = ['#2563eb', '#ef4444', '#f59e0b', '#0ea774', '#8b5cf6', '#334155', '#f8fafc'];
+  var STRIPES = ['#ffffff', '#fef3c7', '#dbeafe', '#111827'];
+
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function seedNum(seed) { return (Number(seed) >>> 0) || 1; }
+  function rng(seed) {
+    var s = seedNum(seed);
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function pick(r, arr) { return arr[Math.min(arr.length - 1, Math.floor(r() * arr.length))]; }
+  function chance(r, p) { return r() < p; }
+  function shade(hex, f) {
+    var n = parseInt(String(hex).slice(1), 16);
+    var rr = (n >> 16) & 255, gg = (n >> 8) & 255, bb = n & 255;
+    function mix(c) {
+      var v = f < 0 ? c * (1 + f) : c + (255 - c) * f;
+      return ('0' + Math.max(0, Math.min(255, Math.round(v))).toString(16)).slice(-2);
+    }
+    return '#' + mix(rr) + mix(gg) + mix(bb);
+  }
+  function esc(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function randomSeed() {
+    try {
+      var a = new Uint32Array(1);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      return (a[0] >>> 0) || 1;
+    } catch (err) {
+      return (Math.floor(Math.random() * 0xffffffff) >>> 0) || 1;
+    }
+  }
+
+  function specFor(gender, age, seed) {
+    var g = gender === 'female' ? 'female' : 'male';
+    var a = HAIR[age] ? age : '20s';
+    var sd = seedNum(seed);
+    var r = rng((sd ^ (g === 'female' ? 0x9e3779b9 : 0x1b873593) ^ hashStr(a + ':' + g)) >>> 0);
+    var styles;
+    if (g === 'female') { styles = ['bob', 'long', 'cap', 'bob']; }
+    else if (a === 'child') { styles = ['short', 'short', 'cap']; }
+    else { styles = ['short', 'part', 'cap', 'short']; }
+    var hair = pick(r, styles);
+    var hairColor = pick(r, HAIR[a]);
+    var skin = pick(r, SKINS);
+    var glasses = chance(r, a === '50plus' ? 0.5 : (a === 'child' ? 0.15 : 0.3));
+    var beard = g === 'male' && (a === '30s40s' || a === '50plus') && chance(r, a === '50plus' ? 0.55 : 0.3);
+    var blush = chance(r, g === 'female' ? 0.85 : (a === 'child' ? 0.9 : 0.35));
+    var top = pick(r, a === 'child' ? ['tee', 'stripe', 'hoodie'] : ['tee', 'stripe', 'hoodie', 'jacket']);
+    var topColor = pick(r, TOPS);
+    var stripeColor = pick(r, STRIPES);
+    var bottom = g === 'female' ? pick(r, ['pants', 'skirt', 'pants']) : (a === 'child' ? pick(r, ['shorts', 'pants', 'shorts']) : 'pants');
+    var bottomColor = pick(r, PANTS);
+    var shoeColor = pick(r, SHOES);
+    var gearRoll = r();
+    var gear = gearRoll < 0.42 ? 'backpack' : (gearRoll < 0.78 ? 'suitcase' : 'both');
+    var gearColor = pick(r, GEARS);
+    var capColor = hair === 'cap' ? pick(r, CAPS) : null;
+    return {
+      gender: g, age: a, seed: sd,
+      hair: hair, hairColor: hairColor, hairShade: shade(hairColor, -0.28),
+      capColor: capColor, capShade: capColor ? shade(capColor, -0.25) : null,
+      skin: skin, skinShade: shade(skin, -0.16),
+      eye: '#1b2434', mouth: '#8a3d33', blushColor: '#ff9a8f',
+      glasses: glasses, beard: beard, blush: blush,
+      top: top, topColor: topColor, topShade: shade(topColor, -0.2), topLight: shade(topColor, 0.3),
+      stripeColor: stripeColor,
+      bottom: bottom, bottomColor: bottomColor, bottomShade: shade(bottomColor, -0.25),
+      shoeColor: shoeColor,
+      gear: gear, gearColor: gearColor, gearShade: shade(gearColor, -0.24), gearLight: shade(gearColor, 0.3)
+    };
+  }
+
+  function descFor(sp) {
+    var gLabel = sp.gender === 'female' ? '여성' : '남성';
+    var aLabel = '20대';
+    for (var i = 0; i < AGES.length; i += 1) { if (AGES[i][0] === sp.age) { aLabel = AGES[i][1]; } }
+    var bits = [aLabel + ' ' + gLabel, HAIR_LABEL[sp.hair] || sp.hair];
+    if (sp.glasses) { bits.push('안경'); }
+    if (sp.beard) { bits.push('수염'); }
+    bits.push(GEAR_LABEL[sp.gear] || sp.gear);
+    return bits.join(' · ');
+  }
+
+  function paint(sp) {
+    var g = [], lg = [], x, y, i;
+    for (y = 0; y < H; y += 1) {
+      g.push([]); lg.push([]);
+      for (x = 0; x < W; x += 1) { g[y].push(null); lg[y].push(null); }
+    }
+    function p(xx, yy, c) { if (xx >= 0 && xx < W && yy >= 0 && yy < H) { g[yy][xx] = c; } }
+    function box(x0, y0, x1, y1, c) {
+      for (var yy = y0; yy <= y1; yy += 1) { for (var xx = x0; xx <= x1; xx += 1) { p(xx, yy, c); } }
+    }
+    function legPx(xx, yy, c) {
+      if (xx >= 0 && xx < W && yy >= 0 && yy < H) { g[yy][xx] = c; lg[yy][xx] = xx <= 9 ? 'l' : 'r'; }
+    }
+
+    /* 1. 배낭 (몸 뒤 왼쪽) */
+    if (sp.gear === 'backpack' || sp.gear === 'both') {
+      box(1, 11, 3, 15, sp.gearColor);
+      box(2, 10, 3, 10, sp.gearColor);
+      box(1, 13, 2, 14, sp.gearShade);
+      p(1, 11, sp.gearShade); p(3, 11, sp.gearShade); p(1, 15, sp.gearShade); p(3, 15, sp.gearShade);
+      p(2, 10, sp.gearShade);
+    }
+
+    /* 2. 다리·신발 */
+    var legXs = [6, 7, 8, 11, 12, 13];
+    if (sp.bottom === 'skirt') {
+      box(6, 16, 13, 16, sp.bottomColor);
+      box(5, 17, 14, 17, sp.bottomColor);
+      p(5, 17, sp.bottomShade); p(14, 17, sp.bottomShade);
+      for (i = 0; i < legXs.length; i += 1) { legPx(legXs[i], 18, sp.skin); }
+    } else if (sp.bottom === 'shorts') {
+      for (i = 0; i < legXs.length; i += 1) {
+        legPx(legXs[i], 16, sp.bottomColor);
+        legPx(legXs[i], 17, sp.skin);
+        legPx(legXs[i], 18, sp.skin);
+      }
+      p(8, 16, sp.bottomShade); p(11, 16, sp.bottomShade);
+    } else {
+      for (i = 0; i < legXs.length; i += 1) {
+        legPx(legXs[i], 16, sp.bottomColor);
+        legPx(legXs[i], 17, sp.bottomColor);
+        legPx(legXs[i], 18, sp.bottomColor);
+      }
+      p(8, 16, sp.bottomShade); p(11, 16, sp.bottomShade);
+    }
+    for (x = 5; x <= 8; x += 1) { legPx(x, 19, sp.shoeColor); }
+    for (x = 11; x <= 14; x += 1) { legPx(x, 19, sp.shoeColor); }
+    p(5, 19, shade(sp.shoeColor, -0.18)); p(14, 19, shade(sp.shoeColor, -0.18));
+
+    /* 3. 상의 실루엣 */
+    box(7, 11, 12, 11, sp.topColor);
+    box(5, 12, 14, 12, sp.topColor);
+    box(4, 12, 4, 14, sp.topColor);
+    box(15, 12, 15, 14, sp.topColor);
+    box(5, 13, 14, 15, sp.topColor);
+
+    /* 4. 상의 무늬 */
+    if (sp.top === 'hoodie') {
+      box(7, 11, 12, 11, sp.topShade);
+      p(8, 11, sp.topColor); p(11, 11, sp.topColor);
+      box(8, 14, 11, 15, sp.topShade);
+      p(9, 12, sp.topLight); p(9, 13, sp.topLight); p(10, 12, sp.topLight); p(10, 13, sp.topLight);
+      p(4, 14, sp.topShade); p(15, 14, sp.topShade);
+    } else if (sp.top === 'stripe') {
+      box(9, 11, 10, 11, sp.skinShade);
+      box(5, 13, 14, 13, sp.stripeColor);
+      box(5, 15, 14, 15, sp.stripeColor);
+    } else if (sp.top === 'jacket') {
+      box(9, 11, 10, 15, '#f8fafc');
+      p(8, 11, sp.topShade); p(11, 11, sp.topShade);
+      p(9, 13, sp.topShade);
+      p(4, 14, sp.topShade); p(15, 14, sp.topShade);
+    } else {
+      box(9, 11, 10, 11, sp.skinShade);
+      p(4, 14, sp.topShade); p(15, 14, sp.topShade);
+    }
+    p(4, 15, sp.skin); p(15, 15, sp.skin);
+    if (sp.gear === 'backpack' || sp.gear === 'both') {
+      p(7, 11, sp.gearShade); p(6, 12, sp.gearShade); p(5, 13, sp.gearShade);
+    }
+
+    /* 5. 얼굴 */
+    box(5, 4, 14, 9, sp.skin);
+    box(6, 10, 13, 10, sp.skin);
+
+    /* 6. 머리·모자 */
+    if (sp.hair === 'cap') {
+      box(6, 1, 13, 1, sp.capColor);
+      box(5, 2, 14, 2, sp.capColor);
+      box(4, 3, 15, 3, sp.capColor);
+      box(3, 4, 16, 4, sp.capShade);
+      p(4, 4, sp.capColor); p(15, 4, sp.capColor);
+      p(9, 2, sp.capShade); p(10, 2, sp.capShade);
+      box(4, 5, 4, 6, sp.hairColor); box(15, 5, 15, 6, sp.hairColor);
+      box(5, 5, 6, 5, sp.hairColor); box(13, 5, 14, 5, sp.hairColor);
+    } else if (sp.hair === 'part') {
+      box(6, 1, 13, 1, sp.hairColor);
+      box(5, 2, 8, 2, sp.hairColor); box(10, 2, 14, 2, sp.hairColor);
+      box(4, 3, 8, 3, sp.hairColor); box(10, 3, 15, 3, sp.hairColor);
+      box(4, 4, 7, 4, sp.hairColor); box(11, 4, 15, 4, sp.hairColor);
+      box(4, 5, 4, 6, sp.hairColor); box(15, 5, 15, 6, sp.hairColor);
+      p(4, 3, sp.hairShade); p(15, 3, sp.hairShade);
+    } else if (sp.hair === 'bob') {
+      box(6, 1, 13, 1, sp.hairColor);
+      box(5, 2, 14, 2, sp.hairColor);
+      box(4, 3, 15, 3, sp.hairColor);
+      for (y = 4; y <= 10; y += 1) { box(3, y, 4, y, sp.hairColor); box(15, y, 16, y, sp.hairColor); }
+      box(3, 4, 6, 4, sp.hairColor); box(13, 4, 16, 4, sp.hairColor);
+      p(3, 10, sp.hairShade); p(4, 10, sp.hairShade); p(15, 10, sp.hairShade); p(16, 10, sp.hairShade);
+    } else if (sp.hair === 'long') {
+      box(6, 1, 13, 1, sp.hairColor);
+      box(5, 2, 14, 2, sp.hairColor);
+      box(4, 3, 15, 3, sp.hairColor);
+      for (y = 4; y <= 13; y += 1) { box(3, y, 4, y, sp.hairColor); box(15, y, 16, y, sp.hairColor); }
+      box(3, 4, 6, 4, sp.hairColor); box(13, 4, 16, 4, sp.hairColor);
+      box(3, 13, 4, 13, sp.hairShade); box(15, 13, 16, 13, sp.hairShade);
+    } else {
+      box(6, 1, 13, 1, sp.hairColor);
+      box(5, 2, 14, 2, sp.hairColor);
+      box(4, 3, 15, 3, sp.hairColor);
+      box(4, 4, 4, 6, sp.hairColor); box(15, 4, 15, 6, sp.hairColor);
+      box(5, 4, 7, 4, sp.hairColor); box(12, 4, 14, 4, sp.hairColor);
+      p(4, 3, sp.hairShade); p(15, 3, sp.hairShade);
+    }
+
+    /* 7. 눈·볼·입 */
+    box(6, 7, 7, 8, sp.eye); box(12, 7, 13, 8, sp.eye);
+    p(6, 7, '#ffffff'); p(12, 7, '#ffffff');
+    if (sp.blush) { p(5, 9, sp.blushColor); p(14, 9, sp.blushColor); }
+    p(9, 9, sp.mouth); p(10, 9, sp.mouth);
+
+    /* 8. 수염 */
+    if (sp.beard) {
+      box(6, 10, 13, 10, sp.hairColor);
+      p(5, 9, sp.hairColor); p(6, 9, sp.hairColor); p(13, 9, sp.hairColor); p(14, 9, sp.hairColor);
+      p(9, 9, sp.mouth); p(10, 9, sp.mouth);
+    }
+
+    /* 9. 안경: 렌즈 안에 피부가 보이도록 한 칸 넓게 잡은 사각 테 */
+    if (sp.glasses) {
+      var gc = '#64748b';
+      box(4, 6, 8, 6, gc); box(11, 6, 15, 6, gc);
+      box(4, 9, 8, 9, gc); box(11, 9, 15, 9, gc);
+      box(4, 7, 4, 8, gc); box(8, 7, 8, 8, gc);
+      box(11, 7, 11, 8, gc); box(15, 7, 15, 8, gc);
+      box(9, 7, 10, 7, gc);
+    }
+
+    /* 10. 캐리어 */
+    if (sp.gear === 'suitcase' || sp.gear === 'both') {
+      box(17, 9, 18, 9, sp.gearShade);
+      box(18, 10, 18, 11, sp.gearShade);
+      box(16, 12, 18, 18, sp.gearColor);
+      box(16, 12, 18, 12, sp.gearShade);
+      box(16, 14, 18, 14, sp.gearShade);
+      box(16, 16, 18, 16, sp.gearShade);
+      p(16, 19, '#1f2937'); p(18, 19, '#1f2937');
+    }
+    return { grid: g, legs: lg };
+  }
+
+  function render(sp, opts) {
+    opts = opts || {};
+    var size = opts.size || 48;
+    var painted = paint(sp);
+    var g = painted.grid, lg = painted.legs;
+    var body = [], legL = [], legR = [];
+    for (var y = 0; y < H; y += 1) {
+      var x = 0;
+      while (x < W) {
+        var c = g[y][x];
+        if (!c) { x += 1; continue; }
+        var side = lg[y][x];
+        var x2 = x + 1;
+        while (x2 < W && g[y][x2] === c && lg[y][x2] === side) { x2 += 1; }
+        var rect = '<rect x="' + x + '" y="' + y + '" width="' + (x2 - x) + '" height="1" fill="' + c + '"/>';
+        if (side === 'l') { legL.push(rect); } else if (side === 'r') { legR.push(rect); } else { body.push(rect); }
+        x = x2;
+      }
+    }
+    var cls = 'dot-char' + (opts.className ? ' ' + opts.className : '');
+    var a11y = opts.hidden ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(descFor(sp)) + ' 도트 캐릭터"';
+    return '<svg class="' + cls + '" viewBox="0 0 20 20" width="' + size + '" height="' + size + '" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"' + a11y + '>' +
+      '<g class="dc-body">' + body.join('') + '</g>' +
+      '<g class="leg leg-l">' + legL.join('') + '</g>' +
+      '<g class="leg leg-r">' + legR.join('') + '</g>' +
+      '</svg>';
+  }
+
+  var currentSpec = null;
+  function setCurrent(sp) { currentSpec = sp; return sp; }
+  function current() { return currentSpec || (currentSpec = specFor('male', '30s40s', 20261221)); }
+  function currentSvg(opts) { return render(current(), opts || { size: 48 }); }
+
+  return {
+    GENDERS: GENDERS, AGES: AGES, specFor: specFor, descFor: descFor, render: render,
+    randomSeed: randomSeed, setCurrent: setCurrent, current: current, currentSvg: currentSvg
+  };
+}());
+
 var TripMap = (function () {
   'use strict';
 
@@ -562,19 +990,9 @@ var TripMap = (function () {
     return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* 새로 그린 자체 캐릭터: 동글동글 배낭 여행 친구 (벡터 SVG) */
-  function mascotSvg() {
-    return '<svg viewBox="0 0 64 68" width="48" height="51" aria-hidden="true">' +
-      '<rect x="46" y="30" width="14" height="23" rx="7" fill="#0ea774"/>' +
-      '<rect x="18" y="51" width="10" height="14" rx="5" class="leg leg-l" fill="#3b4a63"/>' +
-      '<rect x="36" y="51" width="10" height="14" rx="5" class="leg leg-r" fill="#3b4a63"/>' +
-      '<ellipse cx="32" cy="39" rx="20" ry="18" fill="#fff7ea" stroke="#12203b" stroke-width="3"/>' +
-      '<path d="M13 27 Q32 3 51 27 Z" fill="#ff6b5a" stroke="#12203b" stroke-width="3" stroke-linejoin="round"/>' +
-      '<circle cx="32" cy="8" r="5.5" fill="#ff6b5a" stroke="#12203b" stroke-width="3"/>' +
-      '<circle cx="25" cy="38" r="2.7" fill="#12203b"/><circle cx="39" cy="38" r="2.7" fill="#12203b"/>' +
-      '<circle cx="18.5" cy="44" r="3.2" fill="#ffc2b8"/><circle cx="45.5" cy="44" r="3.2" fill="#ffc2b8"/>' +
-      '<path d="M28.5 44 Q32 47.5 35.5 44" fill="none" stroke="#12203b" stroke-width="2.6" stroke-linecap="round"/>' +
-      '</svg>';
+  /* 지도 위 이동 캐릭터: 새로 만든 20×20 도트 사람 캐릭터 */
+  function walkSvg() {
+    return window.DotChar ? window.DotChar.currentSvg({ size: 48, hidden: true }) : '';
   }
   function trainSvg() {
     return '<svg viewBox="0 0 72 42" width="56" height="33" aria-hidden="true">' +
@@ -594,7 +1012,7 @@ var TripMap = (function () {
     return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 11l9-7.5L21 11" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.7V20h13V9.7M10 20v-5h4v5" fill="none" stroke="#12203b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
   var SPRITES = {
-    walk: function () { return mascotSvg(); },
+    walk: function () { return walkSvg(); },
     train: function () { return trainSvg(); },
     plane: function () { return planeSvg(); }
   };
@@ -687,7 +1105,7 @@ var TripMap = (function () {
       SPRITES[mode]() + '</div></div><div class="shadow"></div></div>';
   }
   function makeHero(L, map) {
-    var hero = { marker: null, mode: '', raf: 0, bubbleTimer: 0, done: null, to: null };
+    var hero = { marker: null, mode: '', raf: 0, bubbleTimer: 0, done: null, to: null, walking: false, west: false };
     function icon(html) { return L.divIcon({ className: '', iconSize: [0, 0], html: html }); }
     function heroEl() { return hero.marker && hero.marker.getElement(); }
     function removeHero() { if (hero.marker) { hero.marker.remove(); hero.marker = null; hero.mode = ''; } }
@@ -698,11 +1116,20 @@ var TripMap = (function () {
       hero.marker.setIcon(icon(heroHtml(kind)));
     }
     function setFlags(walking, west) {
+      hero.walking = !!walking;
+      hero.west = !!west;
       var node = heroEl();
       if (!node) { return; }
       node.classList.toggle('walking', walking);
       var face = node.querySelector('.face');
       if (face) { face.classList.toggle('west', !!west); }
+    }
+    /* 도트 캐릭터 설정이 바뀌면 지도 위 이동 캐릭터를 같은 모습으로 다시 그린다 */
+    function refresh() {
+      if (!hero.marker) { return; }
+      var kind = hero.mode || 'walk';
+      hero.marker.setIcon(icon(heroHtml(kind)));
+      setFlags(hero.walking, hero.west);
     }
     function say(text) {
       var node = heroEl() && heroEl().querySelector('.bubble');
@@ -731,7 +1158,7 @@ var TripMap = (function () {
       setFlags(false, false);
       hero.marker.setLatLng(pt);
     }
-    return { state: hero, setMode: setMode, setFlags: setFlags, say: say, hush: hush, place: place };
+    return { state: hero, setMode: setMode, setFlags: setFlags, say: say, hush: hush, place: place, refresh: refresh };
   }
 
   /* ---------- 이동 애니메이션 ---------- */
@@ -793,13 +1220,14 @@ var TripMap = (function () {
     var motion = makeMotion(h, opts);
     return {
       map: map,
-      draw: function (view) { last = view; drawRoutes(L, routes, view); drawPins(L, pins, view, opts.onPick); drawLabels(L, map, labels, view); },
+      draw: function (view) { last = view; drawRoutes(L, routes, view); drawPins(L, pins, view, opts.onPick, opts.onStay); drawLabels(L, map, labels, view); },
       place: h.place,
       move: motion.move,
       finish: motion.finish,
       cancel: motion.cancel,
       frame: function (kind, pts) { frame(L, map, kind, pts, opts.reduceMotion); },
       refreshLabels: function () { if (last) { drawLabels(L, map, labels, last); } },
+      refreshSprite: h.refresh,
       invalidate: function () { map.invalidateSize(); },
       retryTiles: function () { if (tiles) { retryTiles(tiles); } }
     };
@@ -826,13 +1254,16 @@ var TripMap = (function () {
   function markerHtml(n, state) {
     return '<div class="pin ' + state + '">' + (state === 'done' ? '✓' : n) + '</div>';
   }
-  function drawPins(L, layer, view, onPick) {
+  function drawPins(L, layer, view, onPick, onStay) {
     layer.clearLayers();
     if (view.stay) {
-      L.marker(view.stay.geo, {
-        icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="stay-pin">' + houseSvg() + '<span>숙소</span><i></i></div>' }),
-        interactive: false, keyboard: false, zIndexOffset: -100
-      }).addTo(layer);
+      var canStay = typeof onStay === 'function' && view.stayJ >= 0;
+      var stay = L.marker(view.stay.geo, {
+        icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="stay-pin' + (canStay ? ' can-pick' : '') + '">' + houseSvg() + '<span>숙소</span><i></i></div>' }),
+        interactive: canStay, keyboard: false, zIndexOffset: -100
+      });
+      if (canStay) { stay.on('click', function () { onStay(); }); }
+      stay.addTo(layer);
     }
     view.pins.forEach(function (p) {
       var marker = L.marker(p.geo, {
@@ -987,6 +1418,7 @@ var TripStore = (function () {
   var QUEST_PREFIX = BASE + 'quest:';
   var CHOICE_PREFIX = BASE + 'choice:';
   var TRIP_KEY = BASE + 'trip';
+  var CHAR_KEY = BASE + 'character';
   var STEP_DELAY = 2600;
   var START_DELAY = 1200;
   var CLEAR_DELAY = 1700;
@@ -1060,6 +1492,103 @@ var TripStore = (function () {
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(geo[0] + ',' + geo[1]);
   }
   function iconHtml(id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"></use></svg>'; }
+
+  /* ---------- 장소 검색 카테고리·네이버/카카오 지도 링크 ---------- */
+  var SEARCH_CATS = [
+    ['stay', '숙소', '숙소 이름 검색 (예: 호텔 하카타)'],
+    ['food', '맛집', '맛집 이름 검색 (예: 이치란 하카타)'],
+    ['sight', '명소', '명소·여행지 검색 (예: 후쿠오카 타워)'],
+    ['other', '일정', '일정·체험 이름 검색 (예: 규슈국립박물관)'],
+    ['flight', '항공', '공항·항공 검색 (예: 후쿠오카공항)'],
+    ['shop', '쇼핑', '쇼핑 장소 검색 (예: 캐널시티 하카타)'],
+    ['move', '교통', '역·터미널 검색 (예: 하카타역)']
+  ];
+  var quickCat = 'sight';
+  function enc(s) { return encodeURIComponent(String(s || '').trim()); }
+  function isCountryToken(t) {
+    return /^(일본|japan|日本|대한민국|south korea|korea|한국)$/i.test(String(t || '').trim());
+  }
+  function tripRegion() {
+    if (DATA.region) { return String(DATA.region).trim(); }
+    return '';
+  }
+  /* 장소 검색어의 지역: 주소의 마지막 조각(도시)이나 "하카타역 근처" → "하카타역", 없으면 여행 지역 */
+  function stepRegion(s) {
+    var reg = tripRegion();
+    var place = s && s.place ? String(s.place) : '';
+    if (place) {
+      var parts = place.split(/\s*,\s*/).filter(function (p) { return p && !isCountryToken(p); });
+      if (parts.length === 1) {
+        var one = parts[0].replace(/\s*(근처|부근|일대)$/, '').trim();
+        if (one) { return one; }
+      } else if (parts.length > 1) {
+        if (reg && place.indexOf(reg) >= 0) { return reg; }
+        return parts[parts.length - 1];
+      }
+    }
+    return reg;
+  }
+  function searchTitleFor(s, title) {
+    var raw = String(title || '').trim();
+    var name = raw;
+    if (s && s.kind === 'stay' && !s.fromSearch && DATA.stay && DATA.stay.name && /^숙소(\s|$|체크)/.test(raw)) { name = String(DATA.stay.name); }
+    name = name.replace(/\s*(도착|출발)$/, '').trim() || raw;
+    return name;
+  }
+  /* 네이버·카카오 검색어: 장소 제목 + 지역 */
+  function placeQuery(s, title) {
+    var name = searchTitleFor(s, title);
+    var reg = s && s.kind === 'stay' ? tripRegion() : stepRegion(s);
+    if (reg && name.indexOf(reg) < 0) { return name + ' ' + reg; }
+    return name;
+  }
+  function googleHrefFor(s, title, geo) {
+    if (s && s.gmap && s.gmap.href) { return s.gmap.href; }
+    if (geo) { return mapsHref(geo); }
+    return 'https://www.google.com/maps/search/?api=1&query=' + enc(placeQuery(s, title));
+  }
+  function appendMaps(more, s, title, geo) {
+    var q = placeQuery(s, title);
+    var eq = enc(q);
+    var box = el('div', 'more-maps');
+    var main = el('div', 'maps-main');
+    var defs = [
+      ['naver-info', 'nv', 'N', '네이버 정보', 'https://search.naver.com/search.naver?query=' + eq],
+      ['naver-map', 'nk', 'N', '네이버 지도', 'https://map.naver.com/p/search/' + eq],
+      ['kakao-map', 'kk', 'K', '카카오맵', 'https://map.kakao.com/link/search/' + eq]
+    ];
+    defs.forEach(function (d) {
+      var a = el('a', 'map-link ' + d[0]);
+      a.href = d[4];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', q + ' ' + d[3]);
+      var mk = el('span', 'mk ' + d[1], d[2]);
+      mk.setAttribute('aria-hidden', 'true');
+      a.appendChild(mk);
+      a.appendChild(doc.createTextNode(d[3]));
+      main.appendChild(a);
+    });
+    box.appendChild(main);
+    var ga = el('a', 'gmap small');
+    ga.href = googleHrefFor(s, title, geo);
+    ga.target = '_blank';
+    ga.rel = 'noopener noreferrer';
+    ga.setAttribute('aria-label', title + ' 구글 지도');
+    ga.innerHTML = iconHtml('ic-pin');
+    ga.appendChild(doc.createTextNode('구글 지도'));
+    box.appendChild(ga);
+    return box;
+  }
+  function searchPlaces(q) {
+    return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=ko&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
+      .then(function (res) { if (!res.ok) { throw new Error('HTTP ' + res.status); } return res.json(); });
+  }
+  function placeTextFromResult(r) {
+    var full = String(r.display_name || r.name || '');
+    var parts = full.split(/\s*,\s*/);
+    return parts.slice(1).filter(function (p) { return p && !/\d/.test(p) && !isCountryToken(p); }).slice(0, 3).join(', ');
+  }
 
   /* ---------- 상태 ---------- */
   var state = { day: 0, step: -1 };
@@ -1295,7 +1824,7 @@ var TripStore = (function () {
     if (note) { note.textContent = opt.note || ''; }
     var marker = li.querySelector(':scope > .n');
     if (marker) { marker.setAttribute('aria-label', (j + 1) + '단계: ' + opt.title); }
-    all('.gmap[data-k]', li).forEach(function (a) { a.hidden = Number(a.getAttribute('data-k')) !== k; });
+    all('.more-maps[data-k]', li).forEach(function (a) { a.hidden = Number(a.getAttribute('data-k')) !== k; });
   }
   function pickChoice(li, d, j, k) {
     stopAuto();
@@ -1450,30 +1979,12 @@ var TripStore = (function () {
     if (s.approx) { more.appendChild(el('p', 'approx', s.approx)); }
     if (s.options && s.options.length) {
       s.options.forEach(function (o, k) {
-        var href = o.href || (o.geo ? mapsHref(o.geo) : '');
-        if (!href) { return; }
-        var a = el('a', 'gmap');
-        a.href = href;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.setAttribute('data-k', String(k));
-        a.setAttribute('aria-label', o.title + ' 구글 지도');
-        a.innerHTML = iconHtml('ic-pin');
-        a.appendChild(doc.createTextNode('구글 지도'));
-        more.appendChild(a);
+        var wrapOpt = appendMaps(more, { kind: s.kind, place: s.place, gmap: o.href ? { href: o.href } : null }, o.title, o.geo);
+        wrapOpt.setAttribute('data-k', String(k));
+        more.appendChild(wrapOpt);
       });
     } else {
-      var href2 = s.gmap && s.gmap.href ? s.gmap.href : (s.geo ? mapsHref(s.geo) : '');
-      if (href2) {
-        var a2 = el('a', 'gmap');
-        a2.href = href2;
-        a2.target = '_blank';
-        a2.rel = 'noopener noreferrer';
-        a2.setAttribute('aria-label', stepTitle(d, j) + ' 구글 지도');
-        a2.innerHTML = iconHtml('ic-pin');
-        a2.appendChild(doc.createTextNode('구글 지도'));
-        more.appendChild(a2);
-      }
+      more.appendChild(appendMaps(more, s, stepTitle(d, j), s.geo));
     }
     li.appendChild(more);
     var tools = el('div', 'item-tools');
@@ -1613,13 +2124,28 @@ var TripStore = (function () {
     try {
       tm = window.TripMap.create({
         el: 'map', reduceMotion: reduceMotion, onFail: mapFail, onTrouble: tileTrouble,
-        onPick: function (j) { stopAuto(); if (j !== state.step) { go(state.day, j, 'pick'); } }
+        onPick: function (j) { stopAuto(); if (j !== state.step) { go(state.day, j, 'pick'); } },
+        onStay: function () {
+          var ref = stayStepRef();
+          if (!ref) { return; }
+          stopAuto();
+          if (state.day !== ref.d || state.step !== ref.j) { go(ref.d, ref.j, 'pick'); }
+        }
       });
     } catch (err) {
       tm = null;
     }
     if (!tm) { mapFail(); return; }
     tm.map.on('zoomend', tm.refreshLabels);
+  }
+  /* 숙소 핀을 눌렀을 때 열 숙소(stay) 일정 찾기 */
+  function stayStepRef() {
+    for (var di = 0; di < DAYS.length; di += 1) {
+      for (var sj = 0; sj < DAYS[di].steps.length; sj += 1) {
+        if (DAYS[di].steps[sj].kind === 'stay' && stepGeo(di, sj)) { return { d: di, j: sj }; }
+      }
+    }
+    return null;
   }
   function markerState(j) {
     if (j === state.step) { return 'current'; }
@@ -1650,7 +2176,8 @@ var TripStore = (function () {
       return { j: j, from: from, to: to, mode: s.mode, move: s.move,
         skip: !from || !to || same(from, to) || (j === 0 && !!day.hidden_origin) || window.TripMap.wraps(from, to) };
     });
-    return { segments: segments, pins: pinList(d), stay: DATA.stay, step: state.step, moving: moving };
+    var sref = stayStepRef();
+    return { segments: segments, pins: pinList(d), stay: DATA.stay, stayJ: sref ? sref.j : -1, step: state.step, moving: moving };
   }
   function drawMap() {
     if (!tm) { return; }
@@ -2028,7 +2555,7 @@ var TripStore = (function () {
             b.appendChild(el('small', '', lat.toFixed(5) + ', ' + lon.toFixed(5)));
             b.onclick = function () {
               titleIn.value = name;
-              var addr = parts.slice(1).filter(function (p) { return !/\d/.test(p); }).slice(0, 3).join(', ');
+              var addr = placeTextFromResult(r);
               if (addr) { placeIn.value = addr; }
               latIn.value = lat.toFixed(6);
               lngIn.value = lon.toFixed(6);
@@ -2175,7 +2702,7 @@ var TripStore = (function () {
     var now = new Date();
     var dep = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
     return {
-      id: DATA.id, title: '새 여행', subtitle: '일정 짜기', people: DATA.people || '2명',
+      id: DATA.id, title: '새 여행', subtitle: '일정 짜기', people: DATA.people || '2명', region: '',
       depart: dep, ret: addDays(dep, 2), summary: '내 여행 일정', stay: null, sampleInfo: false,
       days: [{ tab: tabFor(dep), title: '', origin: '출발 지점', hidden_origin: null, steps: [] }],
       quest: []
@@ -2187,10 +2714,12 @@ var TripStore = (function () {
     body.textContent = '';
     var titleIn = makeInput('input', 'f-triptitle', DATA.title || '', { type: 'text', placeholder: '예: 부산 2박 3일', autocomplete: 'off' });
     var subIn = makeInput('input', 'f-tripsub', DATA.subtitle || '', { type: 'text', placeholder: '예: 먹고 걷고 쉬는 여행', autocomplete: 'off' });
+    var regionIn = makeInput('input', 'f-region', DATA.region || '', { type: 'text', placeholder: '예: 후쿠오카 (네이버·카카오 검색에 붙여요)', autocomplete: 'off' });
     var depIn = makeInput('input', 'f-depart', validYMD(DATA.depart) ? DATA.depart : '', { type: 'date' });
     var retIn = makeInput('input', 'f-ret', validYMD(DATA.ret) ? DATA.ret : '', { type: 'date' });
     body.appendChild(fieldWrap('여행 제목', titleIn));
     body.appendChild(fieldWrap('부제 (강조 문구)', subIn));
+    body.appendChild(fieldWrap('여행 지역 (지도 검색어에 붙어요)', regionIn));
     var row2 = el('div', 'row-2');
     row2.appendChild(fieldWrap('출발일', depIn));
     row2.appendChild(fieldWrap('돌아오는 날', retIn));
@@ -2247,6 +2776,7 @@ var TripStore = (function () {
       if (ret < dep) { errP.textContent = '돌아오는 날은 출발일보다 빠를 수 없어요.'; return; }
       DATA.title = titleIn.value.trim() || '내 여행';
       DATA.subtitle = subIn.value.trim();
+      DATA.region = regionIn.value.trim();
       var changed = dep !== DATA.depart || ret !== DATA.ret;
       DATA.depart = dep;
       DATA.ret = ret;
@@ -2366,6 +2896,236 @@ var TripStore = (function () {
     });
   }
 
+  /* ---------- 도트 캐릭터 (성별·나이대·랜덤 뽑기) ---------- */
+  var charState = null;
+  var charReturn = null;
+  function loadCharacter() {
+    var v = store.get(CHAR_KEY);
+    var gender = v && (v.gender === 'female' || v.gender === 'male') ? v.gender : 'male';
+    var age = v && /^(child|20s|30s40s|50plus)$/.test(String(v.age)) ? v.age : '30s40s';
+    var seed = v && isFinite(Number(v.seed)) ? (Number(v.seed) >>> 0) : 20261221;
+    return { gender: gender, age: age, seed: seed || 1 };
+  }
+  function renderCharacterUi(spec) {
+    var desc = window.DotChar.descFor(spec);
+    var cover = byId('cover-char');
+    if (cover) { cover.innerHTML = window.DotChar.render(spec, { size: 118, hidden: true }); }
+    var avatar = byId('char-btn-char');
+    if (avatar) { avatar.innerHTML = window.DotChar.render(spec, { size: 28, hidden: true }); }
+    var preview = byId('char-preview');
+    if (preview) { preview.innerHTML = window.DotChar.render(spec, { size: 160, hidden: true }); }
+    var d1 = byId('cover-char-desc');
+    if (d1) { d1.textContent = desc; }
+    var d2 = byId('char-desc');
+    if (d2) { d2.textContent = desc; }
+    all('[data-char-gender]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-char-gender') === spec.gender ? 'true' : 'false'); });
+    all('[data-char-age]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-char-age') === spec.age ? 'true' : 'false'); });
+  }
+  function applyCharacter() {
+    if (!charState) { charState = loadCharacter(); }
+    var spec = window.DotChar.specFor(charState.gender, charState.age, charState.seed);
+    window.DotChar.setCurrent(spec);
+    renderCharacterUi(spec);
+    if (tm && tm.refreshSprite) { tm.refreshSprite(); }
+    return spec;
+  }
+  function setCharacter(patch) {
+    if (patch.gender) { charState.gender = patch.gender; charState.seed = window.DotChar.randomSeed(); }
+    if (patch.age) { charState.age = patch.age; charState.seed = window.DotChar.randomSeed(); }
+    if (patch.random) { charState.seed = window.DotChar.randomSeed(); }
+    store.set(CHAR_KEY, { gender: charState.gender, age: charState.age, seed: charState.seed });
+    applyCharacter();
+  }
+  function openCharModal() {
+    charReturn = doc.activeElement;
+    byId('char-modal').classList.add('open');
+    syncInert();
+    byId('char-close').focus();
+  }
+  function closeCharModal() {
+    var box = byId('char-modal');
+    if (!box.classList.contains('open')) { return; }
+    box.classList.remove('open');
+    syncInert();
+    var back = charReturn;
+    charReturn = null;
+    if (back && back.offsetParent && back.focus) { try { back.focus({ preventScroll: true }); } catch (err) { /* 무시 */ } }
+  }
+
+  /* ---------- 검색해서 바로 등록 (여행지·숙소·맛집·명소) ---------- */
+  function addFoundPlace(kind, title, place, geo) {
+    var d = state.day;
+    if (!DAYS[d]) { return; }
+    var step = {
+      title: title, kind: kind, meal: null, geo: geo, mode: 'walk', move: null,
+      time: '', place: place || '', note: '', gmap: geo ? { href: mapsHref(geo) } : null, fromSearch: true
+    };
+    DAYS[d].steps.push(step);
+    state.step = DAYS[d].steps.length - 1;
+    closeEditor();
+    commit();
+  }
+  function openQuickSearch(cat) {
+    if (SEARCH_CATS.some(function (c) { return c[0] === cat; })) { quickCat = cat; }
+    var day = DAYS[state.day];
+    stopAuto();
+    editorReturn = doc.activeElement;
+    byId('editor-h').textContent = '여행지·숙소·맛집·명소 검색 등록';
+    byId('editor-panel').scrollTop = 0;
+    var body = byId('editor-body');
+    body.textContent = '';
+    body.appendChild(el('p', 'quick-where', 'DAY ' + (state.day + 1) + (day && day.tab ? ' · ' + day.tab : '') + ' 일정 끝에 바로 추가돼요.'));
+
+    var chipBtns = [];
+    function catNow() {
+      for (var i = 0; i < SEARCH_CATS.length; i += 1) { if (SEARCH_CATS[i][0] === quickCat) { return SEARCH_CATS[i]; } }
+      return SEARCH_CATS[2];
+    }
+    var chips = el('div', 'cat-chips');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', '검색 카테고리');
+
+    var srow = el('div', 'search-row');
+    var sinput = el('input', 'input');
+    sinput.type = 'search';
+    sinput.id = 'q-search';
+    sinput.autocomplete = 'off';
+    sinput.enterKeyHint = 'search';
+    sinput.placeholder = catNow()[2];
+    sinput.setAttribute('aria-label', '장소 이름 검색');
+    var sbtn = el('button', 'px-btn primary');
+    sbtn.type = 'button';
+    sbtn.id = 'q-search-btn';
+    sbtn.innerHTML = iconHtml('ic-search');
+    sbtn.appendChild(doc.createTextNode('검색'));
+    srow.appendChild(sinput);
+    srow.appendChild(sbtn);
+
+    SEARCH_CATS.forEach(function (c) {
+      var b = el('button', 'cat-chip', c[1]);
+      b.type = 'button';
+      b.setAttribute('data-cat', c[0]);
+      b.setAttribute('aria-pressed', c[0] === quickCat ? 'true' : 'false');
+      b.onclick = function () {
+        quickCat = c[0];
+        chipBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        sinput.placeholder = c[2];
+        sinput.focus();
+      };
+      chipBtns.push(b);
+      chips.appendChild(b);
+    });
+    body.appendChild(chips);
+    body.appendChild(srow);
+    var sstat = el('p', 'search-status');
+    sstat.setAttribute('role', 'status');
+    body.appendChild(sstat);
+    var slist = el('ul', 'sr-list quick-results');
+    body.appendChild(slist);
+
+    var manualToggle = el('button', 'manual-toggle', '검색이 안 되는 곳은 직접 입력해서 등록');
+    manualToggle.type = 'button';
+    manualToggle.id = 'q-manual-toggle';
+    manualToggle.setAttribute('aria-expanded', 'false');
+    body.appendChild(manualToggle);
+    var manual = el('div', 'quick-manual');
+    manual.id = 'q-manual';
+    var mTitle = makeInput('input', 'q-title', '', { type: 'text', placeholder: '예: 호텔 하카타 (필수)', autocomplete: 'off' });
+    var mPlace = makeInput('input', 'q-place', '', { type: 'text', placeholder: '예: 하카타역 근처, 후쿠오카', autocomplete: 'off' });
+    manual.appendChild(fieldWrap('장소 이름 *', mTitle));
+    manual.appendChild(fieldWrap('주소·지역 (선택)', mPlace));
+    var mrow = el('div', 'row-2');
+    var mLat = makeInput('input', 'q-lat', '', { type: 'text', inputmode: 'decimal', placeholder: '33.5933', autocomplete: 'off' });
+    var mLng = makeInput('input', 'q-lng', '', { type: 'text', inputmode: 'decimal', placeholder: '130.3515', autocomplete: 'off' });
+    mrow.appendChild(fieldWrap('위도 (선택)', mLat));
+    mrow.appendChild(fieldWrap('경도 (선택)', mLng));
+    manual.appendChild(mrow);
+    var mErr = el('p', 'search-status err');
+    mErr.setAttribute('role', 'alert');
+    manual.appendChild(mErr);
+    var mAdd = el('button', 'px-btn primary', '직접 입력해서 등록');
+    mAdd.type = 'button';
+    mAdd.id = 'q-manual-add';
+    mAdd.style.width = '100%';
+    mAdd.style.justifyContent = 'center';
+    manual.appendChild(mAdd);
+    body.appendChild(manual);
+    manualToggle.onclick = function () {
+      var on = !manual.classList.contains('open');
+      manual.classList.toggle('open', on);
+      manualToggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { mTitle.focus(); }
+    };
+
+    var searchSeq = 0;
+    function runQuickSearch() {
+      var q = sinput.value.trim();
+      if (!q) { sstat.textContent = '검색할 장소 이름을 입력해 주세요.'; sinput.focus(); return; }
+      var seq = (searchSeq += 1);
+      sstat.textContent = '검색 중…';
+      sbtn.disabled = true;
+      searchPlaces(q).then(function (list) {
+        if (seq !== searchSeq) { return; }
+        sbtn.disabled = false;
+        slist.textContent = '';
+        if (!Array.isArray(list) || !list.length) {
+          sstat.textContent = '검색 결과가 없어요. 아래에서 직접 입력해도 돼요.';
+          return;
+        }
+        sstat.textContent = list.length + '곳을 찾았어요. 누르면 ' + catNow()[1] + ' 항목으로 바로 등록돼요.';
+        list.forEach(function (r) {
+          var lat = parseFloat(r.lat), lon = parseFloat(r.lon);
+          if (!isFinite(lat) || !isFinite(lon)) { return; }
+          var full = String(r.display_name || r.name || '');
+          var parts = full.split(/\s*,\s*/);
+          var name = r.name || parts[0] || q;
+          var addr = placeTextFromResult(r);
+          var li = el('li');
+          var b = el('button', 'sr-item');
+          b.type = 'button';
+          var t = el('b');
+          t.appendChild(el('span', 'qr-tag', catNow()[1]));
+          t.appendChild(doc.createTextNode(name));
+          b.appendChild(t);
+          b.appendChild(el('span', '', full));
+          b.appendChild(el('small', '', lat.toFixed(5) + ', ' + lon.toFixed(5)));
+          b.onclick = function () {
+            addFoundPlace(quickCat, name, addr, [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6]);
+          };
+          li.appendChild(b);
+          slist.appendChild(li);
+        });
+      }).catch(function () {
+        if (seq !== searchSeq) { return; }
+        sbtn.disabled = false;
+        sstat.textContent = '장소 검색에 연결하지 못했어요. 아래에서 직접 입력해도 돼요.';
+      });
+    }
+    sbtn.onclick = runQuickSearch;
+    sinput.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); runQuickSearch(); } });
+
+    mAdd.onclick = function () {
+      var title = mTitle.value.trim();
+      if (!title) { mErr.textContent = '장소 이름을 입력해 주세요.'; mTitle.focus(); return; }
+      var la = mLat.value.trim().replace(',', '.');
+      var ln = mLng.value.trim().replace(',', '.');
+      var geo = null;
+      if (la || ln) {
+        var lat = Number(la), lng = Number(ln);
+        if (la === '' || ln === '' || !isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+          mErr.textContent = '위도·경도가 올바르지 않아요. (위도 -90~90, 경도 -180~180)';
+          return;
+        }
+        geo = [Math.round(lat * 1e6) / 1e6, Math.round(lng * 1e6) / 1e6];
+      }
+      addFoundPlace(quickCat, title, mPlace.value.trim(), geo);
+    };
+
+    byId('editor').classList.add('open');
+    syncInert();
+    sinput.focus({ preventScroll: true });
+  }
+
   /* ---------- 이벤트 ---------- */
   function onDaysClick(ev) {
     var t = ev.target;
@@ -2429,13 +3189,14 @@ var TripStore = (function () {
   }
   function topLayer() {
     if (byId('editor').classList.contains('open')) { return 'editor'; }
+    if (byId('char-modal').classList.contains('open')) { return 'char-modal'; }
     if (byId('quest').classList.contains('open')) { return 'quest'; }
     if (overlayOpen) { return 'overlay'; }
     return byId('cover').classList.contains('gone') ? 'app' : 'cover';
   }
   function syncInert() {
     var top = topLayer();
-    ['cover', 'app', 'quest', 'editor', 'overlay'].forEach(function (id) {
+    ['cover', 'app', 'quest', 'char-modal', 'editor', 'overlay'].forEach(function (id) {
       var node = byId(id);
       if (node) { node.inert = id !== top; }
     });
@@ -2451,7 +3212,7 @@ var TripStore = (function () {
   }
   function trapTab(ev) {
     var top = topLayer();
-    if (top !== 'quest' && top !== 'overlay' && top !== 'editor') { return; }
+    if (top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal') { return; }
     var box = byId(top);
     var list = focusables(box);
     if (!list.length) { ev.preventDefault(); holdFocus(box); return; }
@@ -2465,6 +3226,7 @@ var TripStore = (function () {
     if (ev.key === 'Tab') { trapTab(ev); return; }
     if (ev.key !== 'Escape') { return; }
     if (byId('editor').classList.contains('open')) { closeEditor(); return; }
+    if (byId('char-modal').classList.contains('open')) { closeCharModal(); return; }
     if (byId('quest').classList.contains('open')) { closeQuest(); return; }
     if (overlayOpen) { closeOverlay(overlayClose); return; }
     if (byId('map-wrap').classList.contains('full')) { toggleFull(); }
@@ -2497,6 +3259,24 @@ var TripStore = (function () {
     byId('map-full').onclick = toggleFull;
     byId('map-retry').onclick = retryMap;
     byId('trip-settings').onclick = openTripSettings;
+    byId('char-btn').onclick = openCharModal;
+    byId('char-close').onclick = closeCharModal;
+    byId('char-modal').addEventListener('click', function (ev) { if (ev.target === byId('char-modal')) { closeCharModal(); } });
+    byId('cover-search-btn').onclick = function () { startTrip(); openQuickSearch('sight'); };
+    byId('quick-add').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-quick]') : null;
+      if (!b) { return; }
+      openQuickSearch(b.getAttribute('data-quick'));
+    });
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      var g = t.closest ? t.closest('[data-char-gender]') : null;
+      if (g) { setCharacter({ gender: g.getAttribute('data-char-gender') }); return; }
+      var a = t.closest ? t.closest('[data-char-age]') : null;
+      if (a) { setCharacter({ age: a.getAttribute('data-char-age') }); return; }
+      var r = t.closest ? t.closest('[data-char-random]') : null;
+      if (r) { setCharacter({ random: true }); }
+    });
     bindSheetDrag();
     byId('tabs').addEventListener('click', function (ev) {
       var tab = ev.target.closest ? ev.target.closest('.tab') : null;
@@ -2538,6 +3318,7 @@ var TripStore = (function () {
     syncInert();
     watchOtherTabs();
     initMap();
+    applyCharacter();
     render();
     travel(null, 'jump', false);
   }
