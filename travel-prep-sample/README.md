@@ -3,6 +3,12 @@
 휴대폰용 여행 일정 앱(정적 페이지 한 장)입니다. 기본 샘플 없이 **빈 내 여행**으로 시작하고, 표지에서 `여행 시작`을 누르면 [여행 일정 · 가는 곳 · 여행 스케줄 등록] 창이 바로 열립니다.
 
 - 라이브: https://sungtae2216.github.io/egen-teto-test/travel-prep-sample/
+- **v7 전용 `설정` 메뉴 (상단 ⚙ 설정 · 표지 오른쪽 위 ⚙)**: 예전 `여행 설정` 편집 창을 앱 전용 설정 창 안의 `여행 정보` 탭으로 통합하고, 위쪽 탭(`앱 설정` / `여행 정보`)으로 두 구역을 나눕니다(둘 다 한 화면에 이어져 있고 탭을 누르면 해당 구역으로 이동).
+  1. **버전 & 업데이트 적용**: 현재 버전 `v7 · 2026-12-22` 표시와 `업데이트 적용` 버튼. 누르면 Service Worker 등록 해제(`unregister`) + `caches` 전체 삭제 후 캐시 버스팅 쿼리(`?v=타임스탬프`)로 최신 화면을 강제로 다시 불러옵니다. 버튼 안내 문구 `저장된 일정은 유지되고 최신 화면만 불러와요` — `localStorage`의 여행 데이터·캐릭터·설정은 지우지 않습니다.
+  2. **백업 저장 (JSON 내보내기)**: 현재 `travel-prep:my-trip:*` 데이터 전체(여행 정보·일정·예약 상태·인원수·캐릭터·닉네임·설정)를 `{ version: "v7", exportedAt, data: {...} }` 형식의 `travel-planner-backup-YYYY-MM-DD.json` 파일로 다운로드하고, `백업 파일을 저장했어요 (일정 N개)`라고 안내합니다.
+  3. **백업 불러오기 (JSON 가져오기)**: `<input type="file" accept=".json,application/json">`으로 백업 파일을 고르면 형식을 검증(여행 플래너 키가 아닌 데이터·손상된 일정은 친절한 오류)한 뒤 `일정 N개, 날짜 ... 백업을 불러올까요?` 확인 요약을 보여 주고, `이 백업 불러오기`를 누르면 `localStorage`를 복원하고 표지·헤더·DAY 탭·일정·캐릭터를 즉시 다시 그립니다. 표지(첫 화면)의 ⚙ 설정에서도 불러올 수 있어 초기화 뒤에도 백업을 되살릴 수 있습니다.
+  4. **배경음악 (BGM)**: 자체 제작한 가사 없는 여행 기악 BGM `bgm-travel.mp3`(약 60초, 128kbps, 0.96MB)을 기본 탑재했습니다. 기본값은 **BGM ON · 볼륨 45%**이고, `<audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto">`로 재생합니다. iOS 사파리·크롬 자동 재생 정책 때문에 페이지 로드 직후에는 소리가 나지 않고(`터치 시 재생 대기`), BGM ON 상태에서 첫 터치/클릭/키 입력(`pointerdown`·`touchend`·`click`·`keydown`)이 들어오면 그때 자연스럽게 재생을 시작합니다(`재생 중`). 설정 창에 `BGM 재생 / 음소거` 토글·볼륨 슬라이더(0~100%)·상태(`재생 중` / `터치 시 재생 대기` / `음소거됨`), 상단 헤더와 표지 오른쪽 위에 한 번에 끄고 켜는 작은 `🔊/🔇` 음소거 버튼이 있습니다. 설정값은 `localStorage` `travel-prep:my-trip:settings`에 저장·복원합니다.
+  5. **기본 설정 · 관리**: `여행 정보·날짜·인원수 수정`(여행 정보 구역으로 이동), `캐릭터·이름 설정`(캐릭터 모달 열기), `전체 데이터 초기화`(앱 안 확인 창 `취소` / `초기화 실행`을 거쳐 `travel-prep:my-trip:*` 전체 삭제 후 새로 시작 — `window.confirm`을 쓰지 않음).
 - **표지(처음 접속)**: 배지 `NEW TRIP`, 제목 `나만의 여행 플래너 · 어디로 떠나시나요?`, 도트 캐릭터 선택 패널(`남성/여성`, `어린이/20대/30·40대/50대+`, `랜덤 뽑기`), `여행 시작 →`. 여행을 등록하면 배지가 `D-day`로, 기간·제목·지역·스테이지/일정 수가 그 여행 정보로 바뀌고 버튼은 `이어서 하기 →`가 됩니다.
 - **여행 일정 · 가는 곳 · 여행 스케줄 등록 창**: `여행 시작`을 누르면 바로 열리고, 여행을 등록한 뒤에도 상단 파란 `+` 버튼으로 언제든 다시 열 수 있습니다.
   1. **여행 일정**: 여행 제목, 출발일·귀국일(`date`)을 고르면 날짜에 맞춰 `DAY 1, DAY 2…` 탭이 자동으로 만들어집니다(최대 31일, 기존 DAY의 스케줄은 유지). 아래 **여행 인원수 · 유형**(`혼자` 1명 / `커플/둘` 2명 / `가족` 4명 / `친구` 3명 / `단체` 10명 기본, `-`/`+`·숫자 직접 입력 1~99명)을 고르면 표지 요약 배지와 상단 헤더(`제주도 2박 3일 · 제주도 · 가족 4명`)에 표시되고 저장됩니다.
@@ -13,7 +19,7 @@
 - **기존 기능 유지**
   - **내 도트 캐릭터**: 표지·상단 캐릭터 버튼에서 성별·나이대·랜덤 뽑기 → 20×20 도트(픽셀) 사람 캐릭터(머리·안경·수염·볼터치·상의·하의·신발·배낭/캐리어)가 새로 만들어져 표지·상단 아바타·지도 위 이동 캐릭터에 똑같이 반영됩니다. (`shape-rendering="crispEdges"`, 자체 SVG)
   - **검색해서 바로 등록**: 상단 `+ 여행지·숙소·맛집·명소 검색 등록`과 카테고리 칩으로 지금 DAY 일정 끝에 바로 추가. 검색이 안 되면 `직접 입력해서 등록`.
-  - **일정 정리**: 각 DAY 아래 `+ 일정 추가`·`편집`(위로/아래로/수정/삭제)·`DAY 설정`, 맨 아래 `+ DAY 추가`. 오른쪽 위 ⚙ `여행 설정`에서 제목·부제·지역·기간 수정, `새 여행으로 비우기`.
+  - **일정 정리**: 각 DAY 아래 `+ 일정 추가`·`편집`(위로/아래로/수정/삭제)·`DAY 설정`, 맨 아래 `+ DAY 추가`. 오른쪽 위 ⚙ `설정` → `여행 정보` 구역(또는 `여행 정보·날짜·인원수 수정` 바로가기)에서 제목·부제·지역·기간·인원수 수정, `새 여행으로 비우기`.
   - **예약 체크리스트**(오른쪽 위 `예약 n/n`): 체크, 예약 추가·수정·삭제.
   - 지도(Leaflet 1.9.4 + OpenStreetMap): 핀·이동 선·거리 라벨·캐릭터 이동·전체 화면, 스테이지 진행(‹ / 다음 / ▶ 자동 재생).
   - **지도 링크**: 일정 상세 카드에 `네이버 정보`(`https://search.naver.com/search.naver?query=…`), `네이버 지도`(`https://map.naver.com/p/search/…`), `카카오맵`(`https://map.kakao.com/link/search/…`), 보조로 `구글 지도`(`target="_blank" rel="noopener noreferrer"`). 검색어는 `장소 제목 + 지역`.
@@ -23,7 +29,8 @@
   - `OFF`를 누르거나 창을 닫으면(`pagehide`/`beforeunload`) RTDB의 내 세션을 삭제하고, 5분 이상 갱신이 없는 세션은 표시하지 않습니다. 위치 권한이 거부되면 `위치 권한을 허용해 주세요` 안내를 띄웁니다.
   - RTDB 보안 규칙: 루트 읽기/쓰기 차단, `travel-prep-live/` 하위만 공개 읽기/쓰기(형식 검증). 기존 운동장 앱의 Firestore 데이터(`users/...`)와 경로가 겹치지 않습니다.
 - **사파리 홈 화면 추가(PWA)**: `manifest.webmanifest`(`여행 플래너` / `여행플래너`, `display: standalone`, `start_url: ./`, 테마 `#eef5fd`)와 `apple-touch-icon.png`(180×180), `icon-512.png`(512×512)를 두었고, `<head>`에 `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style`, `apple-mobile-web-app-title`, `apple-touch-icon`, `manifest` 링크를 넣었습니다. 아이콘은 `work/travel-prep-build/make_icons.py`로 다시 만들 수 있습니다.
-- **저장**: 새 저장소 키 `travel-prep:my-trip:*`에만 저장합니다(`trip`, `progress`, `quest:*`, `choice:*`, `character`, `live-nick`). 이전 버전의 샘플 저장값(`travel-prep:fukuoka-sample:*`)은 읽지 않아, 예전에 접속했던 브라우저도 빈 내 여행으로 깨끗하게 시작합니다. 새로 등록한 일정·여행지는 새로고침·재접속 후에도 유지됩니다.
+- **저장**: 새 저장소 키 `travel-prep:my-trip:*`에만 저장합니다(`trip`, `progress`, `quest:*`, `choice:*`, `character`, `live-nick`, `settings`). 이전 버전의 샘플 저장값(`travel-prep:fukuoka-sample:*`)은 읽지 않아, 예전에 접속했던 브라우저도 빈 내 여행으로 깨끗하게 시작합니다. 새로 등록한 일정·여행지는 새로고침·재접속 후에도 유지됩니다.
 - 디자인·캐릭터: Pretendard 기반 UI, 자체 20×20 도트 사람 캐릭터 생성기, 기차·종이비행기·숙소 핀 SVG. 하단 외부 프로모 링크는 두지 않았습니다.
-- CSP: `<meta http-equiv="Content-Security-Policy">`에 인라인 스크립트 sha256 해시, `script-src https://cdn.jsdelivr.net 'wasm-unsafe-eval'`(Tesseract.js 5.1.1 고정 버전 + tesseract.js-core WASM, SRI 해시 포함), `worker-src blob:`, `child-src blob:`, `connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com`, `manifest-src 'self'`, `img-src 'self' https://tile.openstreetmap.org ... data:`를 넣었습니다. 인라인 스크립트를 고치면 `work/travel-prep-build/build.py`로 다시 빌드해 해시를 갱신해야 합니다.
-- 검증: `work/travel-prep-build/test_v6.py`(Playwright 390×844)가 계획표 PNG(`make_test_plan.py`로 생성한 `test-plan.png`) 업로드 → OCR → 미리보기 → 일괄 등록, 인원수/유형, 이름 지우기/비우기/초기화, 빈 이름 `익명` 전송, 같은 지역 2명 위치 공유, 콘솔/CSP 에러 0건을 확인합니다. v4·v5 회귀 테스트도 그대로 통과합니다.
+- CSP: `<meta http-equiv="Content-Security-Policy">`에 인라인 스크립트 sha256 해시, `script-src https://cdn.jsdelivr.net 'wasm-unsafe-eval'`(Tesseract.js 5.1.1 고정 버전 + tesseract.js-core WASM, SRI 해시 포함), `worker-src blob:`, `child-src blob:`, `connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com`, `manifest-src 'self'`, `img-src 'self' https://tile.openstreetmap.org ... data:`, `media-src 'self'`(v7: 같은 사이트의 `bgm-travel.mp3`만 재생)를 넣었습니다. 인라인 스크립트를 고치면 `work/travel-prep-build/build.py`로 다시 빌드해 해시를 갱신해야 합니다.
+- 검증: `work/travel-prep-build/test_v7.py`(Playwright 390×844)가 `bgm-travel.mp3` HTTP 200·`<audio>`·CSP `media-src 'self'`, BGM 기본 ON·첫 터치 재생·음소거·볼륨·새로고침 유지, `설정` 창의 `백업 저장` → 다운로드 JSON 검증 → `전체 데이터 초기화` → `백업 불러오기`로 일정·인원수·캐릭터 완전 복원, `업데이트 적용` 시 `localStorage` 유지 + `?v=` 캐시 버스팅 리로드, 콘솔/CSP 에러 0건을 확인합니다. v6·v5 회귀 테스트(`test_v6.py`, `test_v5.py`)도 그대로 통과합니다.
+- v6 검증: `work/travel-prep-build/test_v6.py`(Playwright 390×844)가 계획표 PNG(`make_test_plan.py`로 생성한 `test-plan.png`) 업로드 → OCR → 미리보기 → 일괄 등록, 인원수/유형, 이름 지우기/비우기/초기화, 빈 이름 `익명` 전송, 같은 지역 2명 위치 공유, 콘솔/CSP 에러 0건을 확인합니다.

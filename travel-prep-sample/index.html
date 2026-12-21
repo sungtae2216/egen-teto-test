@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-KN0KsqyXFaRGmjgGtWuuY62bEUoEzhkngfX84rcujVY='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-M4nrQAotVHODGP8CvqMNe9yQ2DEUXbGMXSxp3yuaO5k='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -609,6 +609,53 @@
     .pin.current, .route-current, .bob, .walking .bob, .bubble.pop, .stage-flash,
     .walking .leg-l, .walking .leg-r, .live-me-pulse { animation: none; }
   }
+  /* --- v7: 전용 설정(업데이트·백업·BGM) --- */
+  .bgm-btn { width: 32px; height: 32px; padding: 0; font-size: 15px; line-height: 1; border-radius: 11px; }
+  .bgm-btn[aria-pressed="false"] { opacity: 0.72; background: #f4f7fb; }
+  .cover-icon { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 11px; border: 1px solid #d6e6fb; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 15px; line-height: 1; box-shadow: 0 3px 10px rgba(20, 45, 90, 0.08); }
+  .cover-icon[aria-pressed="false"] { opacity: 0.72; background: #f4f7fb; }
+  .as-tabs { display: flex; gap: 6px; margin: 2px 0 4px; padding: 3px; background: #eaf1fb; border-radius: 14px; }
+  .as-tab { flex: 1; border: 0; background: none; border-radius: 11px; min-height: 38px; padding: 6px 8px; font-weight: 800; font-size: 0.86rem; color: var(--sub); display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+  .as-tab[aria-pressed="true"] { background: #fff; color: var(--blue); box-shadow: 0 2px 8px rgba(20, 45, 90, 0.14); }
+  .as-sec { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+  .as-tabs + .as-sec { border-top: 0; padding-top: 0; }
+  .as-sec > h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .as-no { flex: none; width: 23px; height: 23px; border-radius: 8px; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 0.74rem; font-weight: 800; line-height: 1; }
+  .as-ver { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 0.8rem; font-weight: 800; }
+  .as-sub { margin: 0 0 9px; font-size: 0.78rem; color: var(--sub); line-height: 1.45; font-weight: 600; }
+  .as-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .as-row .px-btn { flex: 1 1 140px; }
+  .as-btn-full { width: 100%; justify-content: center; }
+  .as-update-btn { flex-direction: column; gap: 2px; padding: 10px 12px; min-height: 54px; }
+  .as-update-main { font-size: 0.92rem; font-weight: 800; }
+  .as-update-sub { font-size: 0.72rem; font-weight: 600; opacity: 0.92; }
+  .as-ver-card { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .as-status { margin: 8px 0 0; font-size: 0.8rem; font-weight: 700; color: var(--ok); min-height: 1.2em; }
+  .as-status.err { color: var(--danger); }
+  .as-msg { margin: 6px 0 0; font-size: 0.8rem; color: var(--danger); font-weight: 700; min-height: 0; line-height: 1.4; }
+  .as-msg:empty { display: none; }
+  .as-note { margin: 6px 0 0; font-size: 0.76rem; color: var(--muted); font-weight: 600; line-height: 1.45; }
+  .as-confirm { margin-top: 9px; padding: 10px 11px; border-radius: 13px; background: #fff5f3; border: 1px solid #f6cfc8; display: grid; gap: 8px; }
+  .as-confirm[hidden] { display: none; }
+  .as-confirm p { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--ink); line-height: 1.45; }
+  .as-confirm .row { display: flex; gap: 8px; }
+  .as-confirm .row .px-btn { flex: 1; }
+  .as-bgm { display: grid; gap: 9px; }
+  .as-bgm-row { display: flex; align-items: center; gap: 8px; }
+  .as-bgm-row .px-btn { flex: 1 1 auto; justify-content: center; }
+  .as-bgm-status { margin-left: auto; font-size: 0.76rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .as-bgm-status[data-state="muted"] { color: var(--todo); background: var(--todo-bg); }
+  .as-bgm-status[data-state="wait"] { color: var(--wait); background: var(--wait-bg); }
+  .as-bgm-vol { display: flex; align-items: center; gap: 10px; }
+  .as-bgm-vol input[type="range"] { flex: 1; min-width: 0; accent-color: var(--blue); height: 28px; }
+  .as-bgm-vol span { flex: none; min-width: 42px; text-align: right; font-size: 0.82rem; font-weight: 800; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .as-goto { display: grid; gap: 8px; }
+  .as-goto .px-btn { width: 100%; justify-content: flex-start; gap: 8px; }
+  .as-trip .field { margin-bottom: 8px; }
+  .as-trip .input { padding: 10px 12px; font-size: 0.92rem; border-radius: 12px; }
+  .app-toast { position: fixed; z-index: 1150; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); margin: 0; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.84rem; font-weight: 700; box-shadow: 0 8px 22px rgba(15, 28, 52, 0.28); text-align: center; }
+  .app-toast[hidden] { display: none; }
+
   @media print {
     .cover, .app, .modal, .modal-panel { position: static; display: block; height: auto; max-height: none; }
     .cover.gone { display: block; }
@@ -626,6 +673,7 @@
 </style></noscript>
 </head>
 <body>
+<audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="ic-flight" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-4.5V3.8a1.3 1.3 0 0 0-2.6 0V9L2 13.5v2l8.4-2.2V19l-2.4 1.6v1.6l3.7-1 3.7 1v-1.6L13 19v-5.7z" fill="currentColor"/></symbol>
   <symbol id="ic-food" viewBox="0 0 24 24"><path d="M6 3v5a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17 3c2 3 2 7 0 9.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -658,7 +706,7 @@
   <div class="cover-inner">
     <div class="cover-top">
       <span class="brand"><span class="brand-mark"><svg class="ic" style="width:18px;height:18px"><use href="#ic-flight"/></svg></span>여행 플래너</span>
-      <span class="cover-tags"><span class="cover-party" id="cover-party" hidden></span><span class="cover-badge" id="cover-badge">NEW TRIP</span></span>
+      <span class="cover-tags"><span class="cover-party" id="cover-party" hidden></span><span class="cover-badge" id="cover-badge">NEW TRIP</span><button type="button" class="cover-icon" id="cover-bgm-btn" aria-label="배경음악(BGM) 켜기/끄기" aria-pressed="true">🔊</button><button type="button" class="cover-icon" id="cover-settings-btn" aria-label="설정"><svg class="ic" style="width:18px;height:18px"><use href="#ic-gear"/></svg></button></span>
     </div>
     <header class="cover-head">
       <p class="dates" id="cover-dates-pill" hidden><b class="dday" id="dday" hidden></b><span id="cover-dates"></span></p>
@@ -723,7 +771,8 @@
     <div class="app-title"><p class="t" id="bar-title"></p><p class="s" id="bar-sub"></p></div>
     <button type="button" class="icon-btn char-btn" id="char-btn" aria-label="캐릭터 변경" aria-haspopup="dialog"><span class="char-avatar" id="char-btn-char" aria-hidden="true"></span></button>
     <button type="button" class="icon-btn setup-btn" id="trip-setup-btn" aria-label="여행 일정·가는 곳·스케줄 등록" aria-haspopup="dialog"><svg class="ic" style="width:20px;height:20px"><use href="#ic-plus"/></svg></button>
-    <button type="button" class="icon-btn" id="trip-settings" aria-label="여행 설정"><svg class="ic" style="width:20px;height:20px"><use href="#ic-gear"/></svg></button>
+    <button type="button" class="icon-btn bgm-btn" id="bgm-toggle" aria-label="배경음악(BGM) 켜기/끄기" aria-pressed="true">🔊</button>
+    <button type="button" class="icon-btn" id="trip-settings" aria-label="설정"><svg class="ic" style="width:20px;height:20px"><use href="#ic-gear"/></svg></button>
     <button type="button" class="quest-btn" data-open-quest aria-haspopup="dialog"><svg class="ic"><use href="#ic-list"/></svg>예약 <span class="quest-count">0/0</span></button>
   </header>
   <nav class="tabs" id="tabs" role="tablist" aria-label="날짜별 스테이지"></nav>
@@ -957,6 +1006,7 @@
 
 <div class="overlay" id="overlay" hidden></div>
 <p class="save-warn" id="save-warn" role="status" hidden>저장 안 됨 · 이 브라우저가 저장을 막아 이 화면에서만 유지돼요</p>
+<p class="app-toast" id="app-toast" role="status" aria-live="polite" hidden></p>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" integrity="sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F" crossorigin="anonymous"></script>
@@ -3603,41 +3653,598 @@ var TripStore = (function () {
       quest: []
     };
   }
-  function openTripSettings() {
-    byId('editor-h').textContent = '여행 설정';
+  /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
+  var APP_VERSION = 'v7';
+  var APP_VERSION_DATE = '2026-12-22';
+  var SETTINGS_KEY = BASE + 'settings';
+  var BGM_DEFAULT_VOLUME = 45;
+  var bgmSettings = { bgm: true, volume: BGM_DEFAULT_VOLUME };
+  var pendingBackup = null;
+  var toastTimer = 0;
+  function bgmAudioEl() { return byId('bgm-audio'); }
+  function loadBgmSettings() {
+    var v = store.get(SETTINGS_KEY);
+    var on = true;
+    var vol = BGM_DEFAULT_VOLUME;
+    if (v && typeof v === 'object') {
+      if (typeof v.bgm === 'boolean') { on = v.bgm; }
+      if (isFinite(Number(v.volume))) { vol = clamp(Math.round(Number(v.volume)), 0, 100); }
+    }
+    bgmSettings = { bgm: on, volume: vol };
+    return bgmSettings;
+  }
+  function saveBgmSettings() {
+    store.set(SETTINGS_KEY, { bgm: bgmSettings.bgm, volume: bgmSettings.volume });
+  }
+  function bgmStatusCode() {
+    var a = bgmAudioEl();
+    if (!bgmSettings.bgm) { return 'muted'; }
+    if (a && !a.paused && !a.ended) { return 'playing'; }
+    return 'wait';
+  }
+  function bgmStatusText(code) {
+    return code === 'muted' ? '음소거됨' : (code === 'playing' ? '재생 중' : '터치 시 재생 대기');
+  }
+  function applyBgmVolume() {
+    var a = bgmAudioEl();
+    if (a) { a.volume = clamp(bgmSettings.volume, 0, 100) / 100; }
+  }
+  function renderBgmUi() {
+    var code = bgmStatusCode();
+    var on = bgmSettings.bgm;
+    ['bgm-toggle', 'cover-bgm-btn'].forEach(function (id) {
+      var b = byId(id);
+      if (!b) { return; }
+      b.textContent = on ? '🔊' : '🔇';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var tg = byId('as-bgm-toggle');
+    if (tg) {
+      tg.textContent = on ? '🔊 BGM 재생 중 · 끄기' : '🔇 음소거됨 · 켜기';
+      tg.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var st = byId('as-bgm-status');
+    if (st) { st.textContent = bgmStatusText(code); st.setAttribute('data-state', code); }
+    var sl = byId('as-bgm-volume');
+    if (sl && doc.activeElement !== sl) { sl.value = String(bgmSettings.volume); }
+    var vl = byId('as-bgm-vol-label');
+    if (vl) { vl.textContent = bgmSettings.volume + '%'; }
+  }
+  function tryPlayBgm() {
+    var a = bgmAudioEl();
+    if (!a || !bgmSettings.bgm) { renderBgmUi(); return; }
+    applyBgmVolume();
+    if (!a.paused) { renderBgmUi(); return; }
+    var p = null;
+    try { p = a.play(); } catch (err) { p = null; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { renderBgmUi(); }, function () { renderBgmUi(); });
+    } else {
+      renderBgmUi();
+    }
+  }
+  function pauseBgm() {
+    var a = bgmAudioEl();
+    if (a && !a.paused) { try { a.pause(); } catch (err) { /* 무시 */ } }
+  }
+  function setBgmOn(on) {
+    bgmSettings.bgm = !!on;
+    saveBgmSettings();
+    if (bgmSettings.bgm) { tryPlayBgm(); } else { pauseBgm(); }
+    renderBgmUi();
+  }
+  function setBgmVolume(v) {
+    bgmSettings.volume = clamp(Math.round(Number(v) || 0), 0, 100);
+    applyBgmVolume();
+    saveBgmSettings();
+    renderBgmUi();
+  }
+  function initBgm() {
+    loadBgmSettings();
+    applyBgmVolume();
+    var a = bgmAudioEl();
+    if (a) {
+      a.addEventListener('play', renderBgmUi);
+      a.addEventListener('pause', renderBgmUi);
+      a.addEventListener('ended', renderBgmUi);
+    }
+    /* iOS 사파리·크롬 자동 재생 정책: BGM ON이면 첫 터치/클릭/키 입력에서 자연스럽게 재생을 시작한다. */
+    var kick = function (ev) {
+      if (!bgmSettings.bgm) { return; }
+      var t = ev && ev.target;
+      if (t && t.closest && t.closest('#bgm-toggle, #cover-bgm-btn, #as-bgm-toggle')) { return; }
+      var au = bgmAudioEl();
+      if (au && au.paused) { tryPlayBgm(); }
+    };
+    doc.addEventListener('pointerdown', kick, true);
+    doc.addEventListener('touchend', kick, true);
+    doc.addEventListener('click', kick, true);
+    doc.addEventListener('keydown', kick, true);
+    renderBgmUi();
+  }
+  function showToast(text, ms) {
+    var t = byId('app-toast');
+    if (!t) { return; }
+    clearTimeout(toastTimer);
+    t.textContent = text;
+    t.hidden = false;
+    toastTimer = setTimeout(function () { t.hidden = true; }, ms || 3200);
+  }
+
+  /* ---------- v7: 백업 (JSON 내보내기·불러오기) ---------- */
+  function countTripSteps(trip) {
+    if (!trip || !Array.isArray(trip.days)) { return 0; }
+    return trip.days.reduce(function (sum, d) { return sum + (d && Array.isArray(d.steps) ? d.steps.length : 0); }, 0);
+  }
+  function backupStamp(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function collectBackupData() {
+    var out = {};
+    var ls = storageOrNull();
+    if (ls) {
+      var keys = [];
+      var i;
+      for (i = 0; i < ls.length; i += 1) {
+        var k = ls.key(i);
+        if (k && k.indexOf(BASE) === 0) { keys.push(k); }
+      }
+      keys.sort();
+      keys.forEach(function (key) {
+        var raw = ls.getItem(key);
+        var val;
+        try { val = JSON.parse(raw); } catch (err) { val = raw; }
+        out[key] = val;
+      });
+    }
+    if (!out[SETTINGS_KEY]) { out[SETTINGS_KEY] = { bgm: bgmSettings.bgm, volume: bgmSettings.volume }; }
+    return out;
+  }
+  function exportBackup() {
+    var data = collectBackupData();
+    var now = new Date();
+    var payload = { version: APP_VERSION, exportedAt: now.toISOString(), data: data };
+    var name = 'travel-planner-backup-' + backupStamp(now) + '.json';
+    var url = '';
+    try {
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      url = URL.createObjectURL(blob);
+      var a = doc.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.style.display = 'none';
+      doc.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        if (a.parentNode) { a.parentNode.removeChild(a); }
+        if (url) { URL.revokeObjectURL(url); }
+      }, 8000);
+    } catch (err) { url = ''; }
+    var status = byId('as-backup-status');
+    if (status) {
+      status.className = url ? 'as-status' : 'as-status err';
+      status.textContent = url
+        ? '백업 파일을 저장했어요 (일정 ' + countTripSteps(DATA) + '개)'
+        : '백업 파일을 만들지 못했어요. 다시 눌러 주세요.';
+    }
+  }
+  function validateBackupPayload(obj) {
+    var bad = function (msg) { return { ok: false, error: msg }; };
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      return bad('여행 플래너 백업 JSON 파일이 아니에요. 이 앱의 [백업 저장]으로 만든 파일을 골라 주세요.');
+    }
+    var data = obj.data;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      return bad('백업 파일 안에 저장 데이터(data)가 없어요. 이 앱의 [백업 저장]으로 만든 파일인지 확인해 주세요.');
+    }
+    var keys = Object.keys(data);
+    if (!keys.length) { return bad('백업 파일이 비어 있어요. 불러올 내용이 없어요.'); }
+    var i;
+    for (i = 0; i < keys.length; i += 1) {
+      if (keys[i].indexOf(BASE) !== 0) {
+        return bad('다른 앱이나 다른 사이트의 데이터예요. 여행 플래너 백업 파일만 불러올 수 있어요.');
+      }
+    }
+    var trip = data[TRIP_KEY];
+    if (trip !== undefined && !isTrip(trip)) {
+      return bad('백업 안의 여행 일정 형식이 올바르지 않아요. 파일이 손상되지 않았는지 확인해 주세요.');
+    }
+    var charv = data[CHAR_KEY];
+    if (charv !== undefined && (typeof charv !== 'object' || charv === null)) {
+      return bad('백업 안의 캐릭터 데이터 형식이 올바르지 않아요.');
+    }
+    var steps = countTripSteps(trip);
+    var bits = ['일정 ' + steps + '개'];
+    var dates = trip && validYMD(trip.depart) && validYMD(trip.ret) ? (trip.depart + ' ~ ' + trip.ret) : '';
+    bits.push(dates ? ('날짜 ' + dates) : '날짜 없음');
+    if (trip && trip.title) { bits.push(trip.title); }
+    var party = '';
+    if (trip && partyTypeDef(trip.partyType)) {
+      party = PARTY_NAMES[trip.partyType] + ' ' + clamp(Math.round(Number(trip.partyCount)) || 1, 1, 99) + '명';
+    }
+    if (party) { bits.push(party); }
+    return { ok: true, data: data, summary: bits.join(', ') + ' 백업을 불러올까요?' };
+  }
+  function clearImportState() {
+    pendingBackup = null;
+    var box = byId('as-import-confirm');
+    if (box) { box.hidden = true; }
+  }
+  function onImportFilePick(inp) {
+    var file = inp.files && inp.files[0];
+    clearImportState();
+    var msg = byId('as-import-msg');
+    if (msg) { msg.textContent = ''; }
+    if (!file) { return; }
+    if (file.size > 5 * 1024 * 1024) {
+      if (msg) { msg.textContent = '백업 파일이 너무 커요(5MB 이하만 불러올 수 있어요).'; }
+      inp.value = '';
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed;
+      try { parsed = JSON.parse(String(reader.result || '')); } catch (err) {
+        if (msg) { msg.textContent = '백업 파일을 읽지 못했어요. 여행 플래너에서 저장한 .json 파일인지 확인해 주세요.'; }
+        return;
+      }
+      var check = validateBackupPayload(parsed);
+      if (!check.ok) { if (msg) { msg.textContent = check.error; } return; }
+      pendingBackup = check.data;
+      var sum = byId('as-import-summary');
+      if (sum) { sum.textContent = check.summary; }
+      var box = byId('as-import-confirm');
+      if (box) { box.hidden = false; }
+    };
+    reader.onerror = function () {
+      if (msg) { msg.textContent = '파일을 읽는 중 문제가 생겼어요. 다시 선택해 주세요.'; }
+    };
+    reader.readAsText(file);
+    inp.value = '';
+  }
+  function applyBackupData(data) {
+    var ls = storageOrNull();
+    if (ls) {
+      var old = [];
+      var i;
+      for (i = 0; i < ls.length; i += 1) {
+        var k = ls.key(i);
+        if (k && k.indexOf(BASE) === 0) { old.push(k); }
+      }
+      old.forEach(function (key) { try { ls.removeItem(key); } catch (err) { /* 무시 */ } });
+      Object.keys(data).forEach(function (key) {
+        if (key.indexOf(BASE) !== 0) { return; }
+        try { ls.setItem(key, JSON.stringify(data[key])); } catch (err) { /* 무시 */ }
+      });
+    }
+    loadStateFromStorage();
+    rebuildAll();
+    applyCharacter();
+    renderQuest();
+    renderBgmUi();
+  }
+  function resetAllData() {
+    var ls = storageOrNull();
+    if (ls) {
+      var keys = [];
+      var i;
+      for (i = 0; i < ls.length; i += 1) {
+        var k = ls.key(i);
+        if (k && k.indexOf(BASE) === 0) { keys.push(k); }
+      }
+      keys.forEach(function (key) { try { ls.removeItem(key); } catch (err) { /* 무시 */ } });
+    }
+    try { window.location.reload(); } catch (err) { window.location.href = window.location.href; }
+  }
+  function loadStateFromStorage() {
+    var saved = store.get(TRIP_KEY);
+    if (isTrip(saved)) {
+      DATA = clone(saved);
+      DATA.id = STORE_ID;
+      if (typeof DATA.registered !== 'boolean') { DATA.registered = true; }
+      if (!('center' in DATA)) { DATA.center = null; }
+      if (!('region' in DATA)) { DATA.region = ''; }
+      if (!('partyType' in DATA)) { DATA.partyType = ''; }
+      if (!('partyCount' in DATA)) { DATA.partyCount = 0; }
+    } else {
+      DATA = clone(RAW);
+    }
+    normalizeParty();
+    if (!Array.isArray(DATA.days) || !DATA.days.length) { DATA.days = blankTrip().days; }
+    DAYS = DATA.days;
+    choices = loadChoices();
+    questSaved = loadQuest();
+    state = restore();
+    loadBgmSettings();
+    applyBgmVolume();
+    live.nick = loadNick();
+    charState = null;
+  }
+  function runUpdateApply() {
+    var st = byId('as-update-status');
+    if (st) { st.className = 'as-status'; st.textContent = '캐시를 비우고 최신 화면을 불러오는 중…'; }
+    var jobs = [];
+    try {
+      if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
+        jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+          return Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }).catch(function () { return null; }));
+      }
+    } catch (err) { /* 무시 */ }
+    try {
+      if (window.caches && typeof window.caches.keys === 'function') {
+        jobs.push(window.caches.keys().then(function (keys) {
+          return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+        }).catch(function () { return null; }));
+      }
+    } catch (err) { /* 무시 */ }
+    /* localStorage(travel-prep:my-trip:*)는 건드리지 않고, 캐시 버스팅 쿼리(?v=timestamp)로 최신 화면만 새로 불러온다. */
+    var reloadNow = function () {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set('v', String(Date.now()));
+        window.location.replace(u.toString());
+      } catch (err) { window.location.reload(); }
+    };
+    if (jobs.length && typeof Promise !== 'undefined') {
+      Promise.all(jobs).then(reloadNow, reloadNow);
+    } else {
+      reloadNow();
+    }
+  }
+
+  /* ---------- v7: 설정 창 (앱 설정 / 여행 정보) ---------- */
+  function setSettingsTab(which) {
+    var a = byId('as-tab-app');
+    var t = byId('as-tab-trip');
+    if (a) { a.setAttribute('aria-pressed', which === 'app' ? 'true' : 'false'); }
+    if (t) { t.setAttribute('aria-pressed', which === 'trip' ? 'true' : 'false'); }
+  }
+  function jumpSettings(which) {
+    var target = byId(which === 'trip' ? 'as-sec-trip' : 'as-sec-app');
+    if (target && target.scrollIntoView) {
+      try { target.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (err) { target.scrollIntoView(); }
+    }
+    setSettingsTab(which);
+    if (which === 'trip') {
+      var ti = byId('f-triptitle');
+      if (ti) { setTimeout(function () { try { ti.focus({ preventScroll: true }); } catch (err) { /* 무시 */ } }, 80); }
+    }
+  }
+  function onSettingsScroll() {
+    if (!byId('as-sec-trip')) { return; }
+    var panel = byId('editor-panel');
+    var tripSec = byId('as-sec-trip');
+    setSettingsTab(tripSec.offsetTop < panel.scrollTop + panel.clientHeight * 0.5 ? 'trip' : 'app');
+  }
+  function openAppSettings() {
+    byId('editor-h').textContent = '설정';
     var body = byId('editor-body');
     body.textContent = '';
+    body.appendChild(el('p', 'setup-kicker', 'APP SETTINGS · ' + APP_VERSION + ' · ' + APP_VERSION_DATE));
+
+    var tabs = el('div', 'as-tabs');
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', '설정 구역');
+    var tabApp = el('button', 'as-tab', '⚙ 앱 설정');
+    tabApp.type = 'button';
+    tabApp.id = 'as-tab-app';
+    tabApp.setAttribute('aria-controls', 'as-sec-app');
+    tabApp.onclick = function () { jumpSettings('app'); };
+    var tabTrip = el('button', 'as-tab', '🧳 여행 정보');
+    tabTrip.type = 'button';
+    tabTrip.id = 'as-tab-trip';
+    tabTrip.setAttribute('aria-controls', 'as-sec-trip');
+    tabTrip.onclick = function () { jumpSettings('trip'); };
+    tabs.appendChild(tabApp);
+    tabs.appendChild(tabTrip);
+    body.appendChild(tabs);
+
+    /* 1) 버전 & 업데이트 적용 */
+    var sec1 = el('section', 'setup-sec as-sec');
+    sec1.id = 'as-sec-app';
+    sec1.appendChild(el('h3', '', '🔄 버전 · 업데이트'));
+    var verRow = el('div', 'as-ver-card');
+    var ver = el('span', 'as-ver', APP_VERSION + ' · ' + APP_VERSION_DATE);
+    ver.id = 'as-version';
+    verRow.appendChild(ver);
+    var verNote = el('span', 'as-note', '여행 플래너 현재 버전');
+    verNote.style.margin = '0';
+    verRow.appendChild(verNote);
+    sec1.appendChild(verRow);
+    var upd = el('button', 'px-btn primary as-btn-full as-update-btn');
+    upd.type = 'button';
+    upd.id = 'as-update-btn';
+    upd.appendChild(el('span', 'as-update-main', '🔄 업데이트 적용'));
+    upd.appendChild(el('span', 'as-update-sub', '저장된 일정은 유지되고 최신 화면만 불러와요'));
+    upd.onclick = runUpdateApply;
+    sec1.appendChild(upd);
+    var updSt = el('p', 'as-status');
+    updSt.id = 'as-update-status';
+    updSt.setAttribute('role', 'status');
+    sec1.appendChild(updSt);
+    body.appendChild(sec1);
+
+    /* 2) 백업 저장 · 불러오기 */
+    var sec2 = el('section', 'setup-sec as-sec');
+    sec2.id = 'as-sec-backup';
+    sec2.appendChild(el('h3', '', '💾 백업 · 복원'));
+    sec2.appendChild(el('p', 'as-sub', '여행 정보·일정·예약 체크·인원수·캐릭터·이름·설정을 JSON 파일 하나로 보관해요.'));
+    var bRow = el('div', 'as-row');
+    var bSave = el('button', 'px-btn primary', '💾 백업 저장');
+    bSave.type = 'button';
+    bSave.id = 'as-backup-save';
+    bSave.onclick = exportBackup;
+    var bLoad = el('button', 'px-btn', '📂 백업 불러오기');
+    bLoad.type = 'button';
+    bLoad.id = 'as-backup-load';
+    bLoad.onclick = function () { var f = byId('as-import-file'); if (f) { f.click(); } };
+    bRow.appendChild(bSave);
+    bRow.appendChild(bLoad);
+    sec2.appendChild(bRow);
+    var fileIn = el('input', 'sr');
+    fileIn.type = 'file';
+    fileIn.id = 'as-import-file';
+    fileIn.setAttribute('accept', '.json,application/json');
+    fileIn.setAttribute('aria-label', '백업 JSON 파일 선택');
+    fileIn.onchange = function () { onImportFilePick(fileIn); };
+    sec2.appendChild(fileIn);
+    var bStat = el('p', 'as-status');
+    bStat.id = 'as-backup-status';
+    bStat.setAttribute('role', 'status');
+    sec2.appendChild(bStat);
+    var iMsg = el('p', 'as-msg');
+    iMsg.id = 'as-import-msg';
+    iMsg.setAttribute('role', 'alert');
+    sec2.appendChild(iMsg);
+    var cBox = el('div', 'as-confirm');
+    cBox.id = 'as-import-confirm';
+    cBox.hidden = true;
+    var cSum = el('p');
+    cSum.id = 'as-import-summary';
+    cBox.appendChild(cSum);
+    var cRow = el('div', 'row');
+    var cNo = el('button', 'px-btn', '취소');
+    cNo.type = 'button';
+    cNo.id = 'as-import-no';
+    cNo.onclick = clearImportState;
+    var cYes = el('button', 'px-btn primary', '이 백업 불러오기');
+    cYes.type = 'button';
+    cYes.id = 'as-import-yes';
+    cYes.onclick = function () {
+      if (!pendingBackup) { return; }
+      var data = pendingBackup;
+      clearImportState();
+      applyBackupData(data);
+      closeEditor();
+      showToast('백업을 불러와 일정·설정을 되살렸어요');
+    };
+    cRow.appendChild(cNo);
+    cRow.appendChild(cYes);
+    cBox.appendChild(cRow);
+    sec2.appendChild(cBox);
+    body.appendChild(sec2);
+
+    /* 3) 배경음악(BGM) */
+    var sec3 = el('section', 'setup-sec as-sec');
+    sec3.id = 'as-sec-bgm';
+    sec3.appendChild(el('h3', '', '🎵 배경음악 (BGM)'));
+    sec3.appendChild(el('p', 'as-sub', '여행 분위기에 맞춘 잔잔한 기악 음악이 기본으로 켜져 있어요.'));
+    var bgmWrap = el('div', 'as-bgm');
+    var bgmRow = el('div', 'as-bgm-row');
+    var bgmTg = el('button', 'px-btn', '🔊 BGM 재생 중 · 끄기');
+    bgmTg.type = 'button';
+    bgmTg.id = 'as-bgm-toggle';
+    bgmTg.setAttribute('aria-pressed', 'true');
+    bgmTg.onclick = function () { setBgmOn(!bgmSettings.bgm); };
+    var bgmSt = el('span', 'as-bgm-status', '터치 시 재생 대기');
+    bgmSt.id = 'as-bgm-status';
+    bgmSt.setAttribute('role', 'status');
+    bgmRow.appendChild(bgmTg);
+    bgmRow.appendChild(bgmSt);
+    bgmWrap.appendChild(bgmRow);
+    var volRow = el('div', 'as-bgm-vol');
+    var volLab = el('label', '', '볼륨');
+    volLab.htmlFor = 'as-bgm-volume';
+    volLab.style.flex = 'none';
+    volLab.style.fontSize = '0.78rem';
+    volLab.style.fontWeight = '800';
+    volLab.style.color = 'var(--sub)';
+    var volSl = el('input');
+    volSl.type = 'range';
+    volSl.id = 'as-bgm-volume';
+    volSl.min = '0';
+    volSl.max = '100';
+    volSl.step = '5';
+    volSl.value = String(bgmSettings.volume);
+    volSl.setAttribute('aria-label', 'BGM 볼륨');
+    volSl.oninput = function () { setBgmVolume(volSl.value); };
+    volSl.onchange = function () { setBgmVolume(volSl.value); };
+    var volOut = el('span', '', bgmSettings.volume + '%');
+    volOut.id = 'as-bgm-vol-label';
+    volRow.appendChild(volLab);
+    volRow.appendChild(volSl);
+    volRow.appendChild(volOut);
+    bgmWrap.appendChild(volRow);
+    sec3.appendChild(bgmWrap);
+    sec3.appendChild(el('p', 'as-note', '기본값은 BGM 켜짐 · 볼륨 45%예요. 아이폰은 페이지에 처음 터치할 때 소리가 나기 시작해요.'));
+    body.appendChild(sec3);
+
+    /* 4) 기본 설정 · 관리 */
+    var sec4 = el('section', 'setup-sec as-sec');
+    sec4.id = 'as-sec-manage';
+    sec4.appendChild(el('h3', '', '🛠 기본 설정 · 관리'));
+    var gotoWrap = el('div', 'as-goto');
+    var gTrip = el('button', 'px-btn', '🧳 여행 정보·날짜·인원수 수정');
+    gTrip.type = 'button';
+    gTrip.id = 'as-goto-trip';
+    gTrip.onclick = function () { jumpSettings('trip'); };
+    var gChar = el('button', 'px-btn', '🎨 캐릭터·이름 설정');
+    gChar.type = 'button';
+    gChar.id = 'as-goto-char';
+    gChar.onclick = function () { closeEditor(); openCharModal(); };
+    var gReset = el('button', 'px-btn danger', '🗑 전체 데이터 초기화');
+    gReset.type = 'button';
+    gReset.id = 'as-reset-btn';
+    gReset.onclick = function () { var c = byId('as-reset-confirm'); if (c) { c.hidden = false; } };
+    gotoWrap.appendChild(gTrip);
+    gotoWrap.appendChild(gChar);
+    gotoWrap.appendChild(gReset);
+    sec4.appendChild(gotoWrap);
+    var rBox = el('div', 'as-confirm');
+    rBox.id = 'as-reset-confirm';
+    rBox.hidden = true;
+    rBox.appendChild(el('p', '', '이 브라우저의 여행 플래너 데이터(일정·예약·캐릭터·이름·설정)가 모두 지워지고 처음 상태로 돌아가요. 되돌릴 수 없어요.'));
+    var rRow = el('div', 'row');
+    var rNo = el('button', 'px-btn', '취소');
+    rNo.type = 'button';
+    rNo.id = 'as-reset-cancel';
+    rNo.onclick = function () { rBox.hidden = true; };
+    var rYes = el('button', 'px-btn danger', '초기화 실행');
+    rYes.type = 'button';
+    rYes.id = 'as-reset-yes';
+    rYes.onclick = function () { resetAllData(); };
+    rRow.appendChild(rNo);
+    rRow.appendChild(rYes);
+    rBox.appendChild(rRow);
+    sec4.appendChild(rBox);
+    body.appendChild(sec4);
+
+    /* 5) 여행 정보 (기존 여행 설정 편집을 설정 창 안으로 통합) */
+    var secT = el('section', 'setup-sec as-sec as-trip');
+    secT.id = 'as-sec-trip';
+    secT.appendChild(el('h3', '', '🧳 여행 정보'));
+    secT.appendChild(el('p', 'as-sub', '여행 제목·날짜·지역·인원수를 바꾸면 DAY 탭과 헤더에 바로 반영돼요.'));
     var titleIn = makeInput('input', 'f-triptitle', DATA.title || '', { type: 'text', placeholder: '예: 제주 2박 3일', autocomplete: 'off' });
     var subIn = makeInput('input', 'f-tripsub', DATA.subtitle || '', { type: 'text', placeholder: '예: 먹고 걷고 쉬는 여행', autocomplete: 'off' });
     var regionIn = makeInput('input', 'f-region', DATA.region || '', { type: 'text', placeholder: '예: 제주도 (네이버·카카오 검색에 붙여요)', autocomplete: 'off' });
     var depIn = makeInput('input', 'f-depart', validYMD(DATA.depart) ? DATA.depart : '', { type: 'date' });
     var retIn = makeInput('input', 'f-ret', validYMD(DATA.ret) ? DATA.ret : '', { type: 'date' });
-    body.appendChild(fieldWrap('여행 제목', titleIn));
-    body.appendChild(fieldWrap('부제 (강조 문구)', subIn));
-    body.appendChild(fieldWrap('여행 지역 (지도 검색어에 붙어요)', regionIn));
+    secT.appendChild(fieldWrap('여행 제목', titleIn));
+    secT.appendChild(fieldWrap('부제 (강조 문구)', subIn));
+    secT.appendChild(fieldWrap('여행 지역 (지도 검색어에 붙어요)', regionIn));
     var row2 = el('div', 'row-2');
     row2.appendChild(fieldWrap('출발일', depIn));
     row2.appendChild(fieldWrap('돌아오는 날', retIn));
-    body.appendChild(row2);
+    secT.appendChild(row2);
     var partyBox = el('div', 'party-editor');
     partyBox.id = 'f-party';
     partyBox.setAttribute('data-prefix', 'f-party');
-    body.appendChild(partyBox);
+    secT.appendChild(partyBox);
     fillPartyEditor(partyBox);
-    var errP = el('p', 'search-status err');
+    var errP = el('p', 'as-msg');
+    errP.id = 'f-err';
     errP.setAttribute('role', 'alert');
-    body.appendChild(errP);
+    secT.appendChild(errP);
     var actions = el('div', 'form-actions');
     var saveBtn = el('button', 'px-btn primary', '저장');
     saveBtn.type = 'button';
     saveBtn.id = 'f-save';
-    var cancelBtn = el('button', 'px-btn', '취소');
+    var cancelBtn = el('button', 'px-btn', '닫기');
     cancelBtn.type = 'button';
+    cancelBtn.id = 'f-cancel';
     cancelBtn.onclick = closeEditor;
     actions.appendChild(saveBtn);
     actions.appendChild(cancelBtn);
-    body.appendChild(actions);
-
+    secT.appendChild(actions);
     var sec = el('div', 'edit-section');
     sec.appendChild(el('h3', '', '새로 시작하기'));
     var blank = el('button', 'px-btn');
@@ -3655,10 +4262,12 @@ var TripStore = (function () {
       setEditMode(false);
     };
     sec.appendChild(blank);
-    body.appendChild(sec);
+    secT.appendChild(sec);
+    body.appendChild(secT);
 
     saveBtn.onclick = function () {
-      var dep = depIn.value, ret = retIn.value;
+      var dep = depIn.value;
+      var ret = retIn.value;
       var bothEmpty = !dep && !ret;
       if (!bothEmpty) {
         if (!validYMD(dep) || !validYMD(ret)) { errP.textContent = '출발일과 돌아오는 날을 둘 다 고르거나 둘 다 비워 주세요.'; return; }
@@ -3682,9 +4291,13 @@ var TripStore = (function () {
       state.day = clamp(state.day, 0, Math.max(DATA.days.length - 1, 0));
       closeEditor();
       commit();
+      showToast('여행 정보를 저장했어요');
     };
+    setSettingsTab('app');
+    renderBgmUi();
     openEditor();
   }
+
   function openQuestEditor(i) {
     var existing = i >= 0 ? DATA.quest[i] : null;
     byId('editor-h').textContent = existing ? '예약 수정' : '예약 추가';
@@ -5287,7 +5900,11 @@ var TripStore = (function () {
     byId('play').onclick = function () { setAuto(!autoOn); if (autoOn && !overlayOpen && !moving) { next(); } };
     byId('map-full').onclick = toggleFull;
     byId('map-retry').onclick = retryMap;
-    byId('trip-settings').onclick = openTripSettings;
+    byId('trip-settings').onclick = openAppSettings;
+    byId('cover-settings-btn').onclick = openAppSettings;
+    byId('bgm-toggle').onclick = function () { setBgmOn(!bgmSettings.bgm); };
+    byId('cover-bgm-btn').onclick = function () { setBgmOn(!bgmSettings.bgm); };
+    byId('editor-panel').addEventListener('scroll', onSettingsScroll);
     byId('char-btn').onclick = openCharModal;
     byId('char-close').onclick = closeCharModal;
     byId('char-modal').addEventListener('click', function (ev) { if (ev.target === byId('char-modal')) { closeCharModal(); } });
@@ -5348,24 +5965,8 @@ var TripStore = (function () {
 
   function main() {
     doc.documentElement.classList.add('js-app');
-    var saved = store.get(TRIP_KEY);
-    if (isTrip(saved)) {
-      DATA = clone(saved);
-      DATA.id = STORE_ID;
-      if (typeof DATA.registered !== 'boolean') { DATA.registered = true; }
-      if (!('center' in DATA)) { DATA.center = null; }
-      if (!('region' in DATA)) { DATA.region = ''; }
-      if (!('partyType' in DATA)) { DATA.partyType = ''; }
-      if (!('partyCount' in DATA)) { DATA.partyCount = 0; }
-    } else {
-      DATA = clone(RAW);
-    }
-    normalizeParty();
-    if (!Array.isArray(DATA.days) || !DATA.days.length) { DATA.days = blankTrip().days; }
-    DAYS = DATA.days;
-    choices = loadChoices();
-    questSaved = loadQuest();
-    state = restore();
+    loadStateFromStorage();
+    initBgm();
     initCover();
     bind();
     buildTabs();
