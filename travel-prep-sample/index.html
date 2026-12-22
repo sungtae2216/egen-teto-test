@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-v6Jjj8yHm7PNMXkc5YV/ej045qSxp1w6pbXko70B+NU='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-zM5wU+plcslViPZuoC+9yj+Uzp6FxvNtA7jSUgj2bTw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -219,6 +219,7 @@
     box-shadow: 0 3px 8px rgba(20, 45, 90, 0.18);
   }
   .dist.active { background: var(--blue); color: #fff; }
+  .dist.above { transform: translate(-50%, calc(-100% - 18px)); }
   .route-current { stroke-dasharray: 10 8; animation: route-march 0.8s linear infinite; }
   @keyframes route-march { to { stroke-dashoffset: -18px; } }
   .sprite { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); padding-bottom: 4px; display: grid; justify-items: center; pointer-events: none; }
@@ -890,6 +891,48 @@
   .fav-sheet { position: absolute; z-index: 800; left: 10px; right: 10px; bottom: 78px; background: #fff; border-radius: 16px; padding: 11px 12px 12px; box-shadow: 0 10px 28px rgba(20, 45, 90, 0.28); border: 1px solid var(--line); }
   .fav-sheet[hidden] { display: none; }
   .map-wrap.full .fav-sheet { bottom: calc(24px + env(safe-area-inset-bottom)); }
+  /* v8.1: 지도에서 고른 위치 시트 */
+  .map-pick-sheet { position: absolute; z-index: 1100; left: 10px; right: 10px; bottom: 78px; max-height: calc(100% - 92px); overflow-y: auto; background: #fff; border-radius: 16px; padding: 11px 12px 12px; box-shadow: 0 10px 28px rgba(20, 45, 90, 0.28); border: 1px solid var(--line); font-family: var(--sans); }
+  .map-pick-sheet[hidden] { display: none; }
+  .map-wrap.full .map-pick-sheet { bottom: calc(24px + env(safe-area-inset-bottom)); max-height: calc(100% - 110px); }
+  .pick-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .pick-cat-badge { min-width: 0; display: inline-flex; align-items: center; gap: 5px; width: fit-content; max-width: calc(100% - 40px); border: 1.5px solid var(--c, #059669); background: #fff; color: var(--c, #059669); border-radius: 999px; padding: 5px 12px; min-height: 34px; font-size: 0.92rem; font-weight: 900; }
+  .pick-cat-badge small { font-size: 0.64rem; font-weight: 700; color: var(--sub); margin-left: 2px; white-space: nowrap; }
+  .pick-x { flex: none; margin-left: auto; width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--sub); font-size: 0.82rem; font-weight: 800; padding: 0; }
+  .pick-cat-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 7px; }
+  .pick-cat-row[hidden] { display: none; }
+  .pick-cat-opt { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 9px; min-height: 30px; font-size: 0.72rem; font-weight: 800; color: var(--sub); }
+  .pick-cat-opt[aria-pressed="true"] { border-color: var(--c); background: var(--c); color: #fff; }
+  .pick-name { width: 100%; margin: 0 0 5px; font-size: 0.95rem; font-weight: 800; padding: 8px 10px; border-radius: 11px; }
+  .pick-addr { margin: 0 0 2px; font-size: 0.74rem; color: var(--sub); font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+  .pick-coord { margin: 0 0 6px; font-size: 0.68rem; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pick-extra { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 7px; }
+  .pick-extra:empty { display: none; }
+  .pick-chip { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; padding: 3px 8px; border-radius: 999px; background: #f1f6ff; border: 1px solid #d5e3fb; color: var(--ink); font-size: 0.7rem; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+  .pick-chip b { font-weight: 800; color: var(--blue); }
+  a.pick-chip { color: var(--blue); }
+  .pick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 6px; }
+  .pick-actions .px-btn { min-height: 40px; justify-content: center; font-size: 0.78rem; padding: 6px 8px; border-radius: 12px; }
+  .pick-actions .pick-fav { grid-column: 1 / -1; }
+  .pick-links { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pick-links a { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 34px; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; text-decoration: none; border: 1px solid transparent; }
+  .pick-links a.nv { background: #e7f9ee; color: #087a3c; border-color: #bfe8d0; }
+  .pick-links a.kk { background: #fff6c9; color: #5c4a00; border-color: #f0dc7a; }
+  .pick-note { margin: 5px 0 0; font-size: 0.66rem; color: var(--muted); font-weight: 600; }
+  .pick-pin { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); display: grid; justify-items: center; pointer-events: none; }
+  .pick-pin span { padding: 3px 8px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 0.68rem; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 8px rgba(255, 107, 90, 0.35); }
+  .pick-pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--coral); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(20, 45, 90, 0.3); }
+  /* v8.1: 이동 배지 출처 표기 · 버스 실시간 안내 */
+  .leg-btn .leg-src { color: var(--sub); font-size: 0.7rem; font-weight: 800; }
+  .leg-btn .leg-src.road { color: #0f7a4a; }
+  .leg-btn .leg-src.bus { color: #b45309; }
+  .leg-btn .leg-src.est { color: var(--muted); }
+  .bus-live { display: grid; gap: 4px; padding: 7px 8px; border-radius: 12px; background: #fff7e8; border: 1px solid #f5d9a8; }
+  .bus-live-msg { font-size: 0.7rem; font-weight: 700; color: #8a5a00; line-height: 1.35; }
+  .bus-live-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .bus-live-go { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 36px; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; text-decoration: none; border: 1.5px solid transparent; flex: 1 1 auto; }
+  .bus-live-go.kakao { background: #fee500; color: #3d3500; border-color: #e6cf00; }
+  .bus-live-go.naver { background: #03c75a; color: #fff; border-color: #02ad4e; }
   .fav-pop b { display: block; font-size: 0.92rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
   .fav-pop small { display: block; font-size: 0.7rem; color: var(--sub); margin-bottom: 6px; }
   .fav-pop .fp-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
@@ -1079,6 +1122,7 @@
     <button type="button" class="map-full" id="map-full" aria-pressed="false" aria-label="지도 전체 화면"><svg class="ic" style="width:18px;height:18px"><use href="#ic-expand"/></svg></button>
     <button type="button" class="map-fav" id="map-fav-toggle" aria-pressed="true" aria-label="지도에 즐겨찾기 별표 표시">★</button>
     <div class="fav-sheet" id="fav-sheet" role="dialog" aria-label="즐겨찾기 장소" hidden></div>
+    <div class="map-pick-sheet" id="map-pick-sheet" role="dialog" aria-label="지도에서 고른 위치" hidden></div>
     <div class="pad" role="group" aria-label="스테이지 진행">
       <button type="button" class="pad-btn side" id="prev" aria-label="이전 단계"><svg class="ic" style="width:20px;height:20px"><use href="#ic-prev"/></svg></button>
       <button type="button" class="pad-btn main" id="next"><span id="next-label">출발</span><svg class="ic" style="width:18px;height:18px"><use href="#ic-arrow"/></svg></button>
@@ -1788,6 +1832,31 @@ var TripMap = (function () {
     var f = pos - i;
     return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f];
   }
+  /* v8.1: 실제 도로 Polyline을 호장(꺾은선) 길이 비율로 따라가는 위치 (점 간격이 고르지 않아도 일정한 속도) */
+  function pathSeg(a, b) {
+    var rad = Math.PI / 180;
+    var x = (b[1] - a[1]) * rad * Math.cos((a[0] + b[0]) / 2 * rad);
+    var y = (b[0] - a[0]) * rad;
+    return Math.sqrt(x * x + y * y);
+  }
+  function alongPath(pts, t) {
+    if (!pts || !pts.length) { return [0, 0]; }
+    if (pts.length === 1) { return pts[0]; }
+    var k = Math.min(Math.max(t, 0), 1);
+    var lens = [], total = 0, i;
+    for (i = 1; i < pts.length; i += 1) { var d = pathSeg(pts[i - 1], pts[i]); lens.push(d); total += d; }
+    if (!(total > 0)) { return pts[Math.round(k * (pts.length - 1))]; }
+    var target = k * total, acc = 0;
+    for (i = 1; i < pts.length; i += 1) {
+      var dd = lens[i - 1];
+      if (acc + dd >= target) {
+        var f = dd > 0 ? (target - acc) / dd : 0;
+        return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
+      }
+      acc += dd;
+    }
+    return pts[pts.length - 1];
+  }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function durationFor(a, b) { return Math.min(Math.max(900 + km(a, b) * 260, 1100), 3400); }
   var BEND = { plane: 0.22, other: 0.16 };
@@ -1923,7 +1992,8 @@ var TripMap = (function () {
         if (o.onDone) { o.onDone(); }
         return;
       }
-      var pts = curve(from, to, mode === 'plane' ? BEND.plane : BEND.other);
+      var roadPath = (o.path && o.path.length >= 2) ? o.path : null;
+      var pts = roadPath || curve(from, to, mode === 'plane' ? BEND.plane : BEND.other);
       var ms = o.duration || durationFor(from, to);
       var west = to[1] < from[1];
       h.place(from, mode);
@@ -1933,7 +2003,8 @@ var TripMap = (function () {
       var start = performance.now();
       var tick = function (now) {
         var t = Math.min((now - start) / ms, 1);
-        hero.marker.setLatLng(along(pts, ease(t)));
+        var e = ease(t);
+        hero.marker.setLatLng(roadPath ? alongPath(roadPath, e) : along(pts, e));
         if (t < 1) { hero.raf = requestAnimationFrame(tick); return; }
         hero.raf = 0;
         hero.marker.setLatLng(to);
@@ -1953,6 +2024,19 @@ var TripMap = (function () {
     var last = null;
     var h = makeHero(L, map);
     var motion = makeMotion(h, opts);
+    /* v8.1: 지도 빈 곳·건물 탭 → 위치 고르기. 드래그·더블클릭(확대)과 충돌하지 않게 짧게 기다렸다가 단일 클릭만 통과시킨다. */
+    if (typeof opts.onMapPick === 'function') {
+      var pickTimer = 0;
+      map.on('dblclick', function () { if (pickTimer) { clearTimeout(pickTimer); pickTimer = 0; } });
+      map.on('click', function (e) {
+        var orig = e.originalEvent || {};
+        var t = orig.target;
+        if (t && t.closest && t.closest('.leaflet-marker-icon, .leaflet-popup, .leaflet-control, .map-pick-sheet, .fav-sheet')) { return; }
+        if (pickTimer) { clearTimeout(pickTimer); }
+        var ll = [e.latlng.lat, e.latlng.lng];
+        pickTimer = setTimeout(function () { pickTimer = 0; opts.onMapPick(ll); }, 250);
+      });
+    }
     return {
       map: map,
       draw: function (view) { last = view; drawRoutes(L, routes, view); drawPins(L, pins, view, opts.onPick, opts.onStay); drawLabels(L, map, labels, view); },
@@ -1983,7 +2067,10 @@ var TripMap = (function () {
     layer.clearLayers();
     view.segments.forEach(function (s) {
       if (s.skip) { return; }
-      L.polyline(curve(s.from, s.to, s.mode === 'plane' ? BEND.plane : BEND.other), segStyle(s, view)).addTo(layer);
+      var pts = (s.path && s.path.length >= 2) ? s.path : curve(s.from, s.to, s.mode === 'plane' ? BEND.plane : BEND.other);
+      var style = segStyle(s, view);
+      if (s.path && s.path.length >= 2) { style.smoothFactor = 0; }
+      L.polyline(pts, style).addTo(layer);
     });
   }
   function markerHtml(n, state) {
@@ -2018,10 +2105,12 @@ var TripMap = (function () {
       if (s.skip || !show) { return; }
       var zoom = map.getZoom();
       if (map.project(s.from, zoom).distanceTo(map.project(s.to, zoom)) < LABEL_MIN_PX) { return; }
-      var mid = along(curve(s.from, s.to, s.mode === 'plane' ? BEND.plane : BEND.other), 0.5);
-      var text = s.move || '직선 ' + distText(km(s.from, s.to));
+      var hasPath = !!(s.path && s.path.length >= 2);
+      var mid = hasPath ? alongPath(s.path, 0.5) : along(curve(s.from, s.to, s.mode === 'plane' ? BEND.plane : BEND.other), 0.5);
+      var text = s.label || s.move || '직선 ' + distText(km(s.from, s.to));
+      var cls = 'dist' + (view.moving ? ' active' : '') + (hasPath ? ' above' : '');
       L.marker(mid, {
-        icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="dist' + (view.moving ? ' active' : '') + '">' + esc(text) + '</div>' }),
+        icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="' + cls + '">' + esc(text) + '</div>' }),
         interactive: false, keyboard: false, zIndexOffset: 500
       }).addTo(layer);
     });
@@ -2051,7 +2140,7 @@ var TripMap = (function () {
 
   return {
     create: create, km: km, wraps: wraps, durationFor: durationFor, SPRITES: SPRITES,
-    _internal: { curve: curve, spriteFor: spriteFor, makeHero: makeHero, makeMotion: makeMotion, watchTiles: watchTiles, retryTiles: retryTiles, frame: frame }
+    _internal: { curve: curve, along: along, alongPath: alongPath, spriteFor: spriteFor, makeHero: makeHero, makeMotion: makeMotion, watchTiles: watchTiles, retryTiles: retryTiles, frame: frame }
   };
 }());
 
@@ -2441,15 +2530,19 @@ var TripStore = (function () {
     travel(from, how || 'jump', dayChanged);
   }
   function next() {
-    if (overlayOpen || !DAYS.length) { return; }
+    if (overlayOpen || navRestoring || !DAYS.length) { return; }
     if (moving && tm && tm.finish()) { return; }
     if (state.step < stepsOf(state.day) - 1) { go(state.day, state.step + 1, 'next'); return; }
-    if (state.day < DAYS.length - 1) { stageClear(); return; }
+    if (state.day < DAYS.length - 1) {
+      /* v8.1: 일정이 없는 빈 DAY는 스테이지 클리어를 띄우지 않고 다음 DAY로 바로 넘어간다 */
+      if (stepsOf(state.day) > 0) { stageClear(); } else { go(state.day + 1, -1, 'jump'); }
+      return;
+    }
     stopAuto();
     showEnd();
   }
   function prev() {
-    if (overlayOpen) { return; }
+    if (overlayOpen || navRestoring) { return; }
     if (state.step >= 0) { go(state.day, state.step - 1, 'prev'); return; }
     if (state.day > 0) { go(state.day - 1, stepsOf(state.day - 1) - 1, 'jump'); }
   }
@@ -2474,11 +2567,17 @@ var TripStore = (function () {
     }
     var step = DAYS[d].steps[Math.max(state.step, 0)];
     var moveSprite = how === 'prev' ? 'walk' : restSprite;
+    var segPath = null;
+    if (how !== 'prev' && state.step >= 0) {
+      var roadNow = routeForLeg(d, state.step, segMode(d, state.step));
+      if (roadNow && roadNow.pts && roadNow.pts.length >= 2) { segPath = roadNow.pts; }
+    }
     moving = !reduceMotion;
     drawMap();
-    tm.frame(how === 'next' ? 'segment' : 'point', how === 'next' ? [from, to] : [to]);
+    tm.frame(how === 'next' ? 'segment' : 'point', how === 'next' ? (segPath || [from, to]) : [to]);
     tm.move(from, to, moveSprite, {
       duration: how === 'prev' ? 450 : (how === 'pick' ? 700 : 0),
+      path: how === 'prev' ? null : segPath,
       bubble: how === 'next' ? bubbleText(step) : '', restMode: how === 'prev' ? 'walk' : restSprite, onDone: arrived
     });
   }
@@ -2500,7 +2599,7 @@ var TripStore = (function () {
   /* ---------- 자동 재생 ---------- */
   function scheduleAuto() {
     clearTimeout(timers.auto);
-    if (autoOn && !overlayOpen && !moving) { timers.auto = setTimeout(next, state.step < 0 ? START_DELAY : STEP_DELAY); }
+    if (autoOn && !overlayOpen && !moving && !navRestoring) { timers.auto = setTimeout(next, state.step < 0 ? START_DELAY : STEP_DELAY); }
   }
   function setAuto(on) {
     autoOn = on;
@@ -3039,6 +3138,7 @@ var TripStore = (function () {
     try {
       tm = window.TripMap.create({
         el: 'map', reduceMotion: reduceMotion, onFail: mapFail, onTrouble: tileTrouble,
+        onMapPick: function (ll) { onMapPick(ll); },
         onPick: function (j) { stopAuto(); if (j !== state.step) { go(state.day, j, 'pick'); } },
         onStay: function () {
           var ref = stayStepRef();
@@ -3080,6 +3180,9 @@ var TripStore = (function () {
       return cur && cur.join(',') === key ? p.j === state.step : lastAt[key] === p.j;
     }).map(function (p) { p.state = markerState(p.j); return p; });
   }
+  function segMapLabel(e) {
+    return e.info[2] + ' ' + e.info[1] + ' ' + legApproxWord(e) + fmtDistKm(e.dist) + ' · 약 ' + fmtMins(e.mins);
+  }
   function mapView() {
     var d = state.day;
     var day = DAYS[d];
@@ -3088,14 +3191,20 @@ var TripStore = (function () {
     var segments = day.steps.map(function (s, j) {
       var from = j === 0 ? origin : pos[j - 1];
       var to = pos[j];
-      return { j: j, from: from, to: to, mode: s.mode, move: s.move,
-        skip: !from || !to || same(from, to) || (j === 0 && !!day.hidden_origin) || window.TripMap.wraps(from, to) };
+      var skip = !from || !to || same(from, to) || (j === 0 && !!day.hidden_origin) || window.TripMap.wraps(from, to);
+      var mode = segMode(d, j);
+      var est = skip ? null : estimateBetween(from, to, mode, routeForEnds(from, to, mode));
+      return { j: j, from: from, to: to, mode: mode, move: s.move,
+        path: est && est.route ? est.route.pts : null,
+        label: est ? segMapLabel(est) : '',
+        skip: skip };
     });
     var sref = stayStepRef();
     return { segments: segments, pins: pinList(d), stay: DATA.stay, stayJ: sref ? sref.j : -1, step: state.step, moving: moving };
   }
   function drawMap() {
     if (!tm) { return; }
+    prefetchDayRoutes();
     var view = mapView();
     byId('map-empty').hidden = view.pins.length > 0 || !!DATA.stay;
     tm.draw(view);
@@ -4079,7 +4188,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v8';
+  var APP_VERSION = 'v8.1';
   var APP_VERSION_DATE = '2026-12-22';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -4210,7 +4319,8 @@ var TripStore = (function () {
       var i;
       for (i = 0; i < ls.length; i += 1) {
         var k = ls.key(i);
-        if (k && k.indexOf(BASE) === 0) { keys.push(k); }
+        /* v8.1: 실제 도로 경로 캐시는 백업 JSON에 넣지 않는다 — 불러온 뒤 필요할 때 다시 받는다 */
+        if (k && k.indexOf(BASE) === 0 && k !== KEY_ROUTE) { keys.push(k); }
       }
       keys.sort();
       keys.forEach(function (key) {
@@ -6229,15 +6339,15 @@ var TripStore = (function () {
   var favMapOn = true;
   var favLayer = null, favLayerMap = null, stTempLayer = null, stTempMap = null;
 
-  /* ---------- v8: 교통수단 7종 · 이동시간/거리 추정 ---------- */
+  /* ---------- v8.1: 교통수단 7종 · 실제 도로 경로(OSRM) · 이동시간/거리 ---------- */
   var TRANSPORT = [
-    ['plane', '비행기', '✈️', 650, 1.0, '직선거리 기준 · 공항 수속 별도'],
-    ['car', '자동차', '🚗', 45, 1.3, '도로 추정 · 시내·근교 혼합'],
-    ['taxi', '택시', '🚕', 40, 1.3, '도로 추정'],
-    ['bus', '버스', '🚌', 25, 1.3, '도로 추정 · 정류장 대기·정차 포함'],
-    ['moto', '오토바이', '🛵', 35, 1.3, '도로 추정'],
-    ['bike', '자전거', '🚲', 15, 1.3, '도로 추정'],
-    ['walk', '도보', '🚶', 4.5, 1.3, '도로 추정 · 2km 미만은 분 단위']
+    ['plane', '비행기', '✈️', 650, 1.0, '직선 비행 · 공항 수속 별도'],
+    ['car', '자동차', '🚗', 45, 1.3, '실제 도로 · 교통체증 미반영'],
+    ['taxi', '택시', '🚕', 40, 1.3, '실제 도로 · 교통체증 미반영'],
+    ['bus', '버스', '🚌', 25, 1.3, '버스 추정 · 실시간 시간표 아님'],
+    ['moto', '오토바이', '🛵', 35, 1.3, '실제 도로 · 교통체증 미반영'],
+    ['bike', '자전거', '🚲', 15, 1.3, '자전거 경로 · 교통체증 미반영'],
+    ['walk', '도보', '🚶', 4.5, 1.3, '보행자 경로 · 실제 도보 기준']
   ];
   var TRANSPORT_MAP = {};
   TRANSPORT.forEach(function (t) { TRANSPORT_MAP[t[0]] = t; });
@@ -6274,17 +6384,272 @@ var TripStore = (function () {
     if (mm >= 60) { var h = Math.floor(mm / 60); var r = mm % 60; return h + '시간' + (r ? ' ' + r + '분' : ''); }
     return mm + '분';
   }
-  function legEstimate(d, j) {
-    var from = stepGeo(d, j - 1);
-    var to = stepGeo(d, j);
-    if (!from || !to) { return null; }
-    var mode = legModeFor(d, j);
+
+  /* ---------- v8.1: 실제 도로 경로 (무료 OSRM · 키 불필요 · routing.openstreetmap.de 우선, FOSSGIS 무료 미러) ---------- */
+  var KEY_ROUTE = BASE + 'route-cache';
+  var ROUTE_CACHE_MAX = 50;
+  var ROUTE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+  var ROUTE_FAIL_BACKOFF = 30000;
+  var ROUTE_MAX_PTS = 280;
+  var ROUTE_ENDPOINTS = {
+    car: [
+      'https://routing.openstreetmap.de/routed-car/route/v1/driving/',
+      'https://router.project-osrm.org/route/v1/driving/'
+    ],
+    bike: ['https://routing.openstreetmap.de/routed-bike/route/v1/bike/'],
+    walk: ['https://routing.openstreetmap.de/routed-foot/route/v1/foot/']
+  };
+  var routeMem = {};
+  var routeInflight = {};
+  var routeFail = {};
+  var routeDisk = null;
+  var routeRefreshTimer = 0;
+  var routeStats = { calls: 0, ok: 0, fail: 0 };
+  var legSig = {};
+
+  function routeProfile(mode) {
+    if (mode === 'bike') { return 'bike'; }
+    if (mode === 'walk') { return 'walk'; }
+    if (mode === 'car' || mode === 'taxi' || mode === 'moto' || mode === 'bus') { return 'car'; }
+    return '';
+  }
+  function routeKey(from, to, profile) {
+    return Number(from[0]).toFixed(5) + ',' + Number(from[1]).toFixed(5) + '->' + Number(to[0]).toFixed(5) + ',' + Number(to[1]).toFixed(5) + '|' + profile;
+  }
+  function routeCacheObj() {
+    if (routeDisk) { return routeDisk; }
+    var v = store.get(KEY_ROUTE);
+    routeDisk = (v && typeof v === 'object' && v.entries && typeof v.entries === 'object') ? v : { v: 1, entries: {} };
+    if (!routeDisk.entries) { routeDisk.entries = {}; }
+    return routeDisk;
+  }
+  function routeLookup(key) {
+    if (routeMem[key]) { return routeMem[key]; }
+    var c = routeCacheObj();
+    var ent = c.entries[key];
+    if (!ent || !Array.isArray(ent.pts) || ent.pts.length < 2 || !isFinite(ent.distKm) || !isFinite(ent.durSec)) { return null; }
+    if (ent.at && Date.now() - ent.at > ROUTE_TTL_MS) { delete c.entries[key]; return null; }
+    var rec = { pts: ent.pts, distKm: Number(ent.distKm), durSec: Number(ent.durSec), src: 'road', at: ent.at || 0 };
+    routeMem[key] = rec;
+    return rec;
+  }
+  function routeCachePut(key, rec) {
+    var c = routeCacheObj();
+    c.entries[key] = { pts: rec.pts, distKm: rec.distKm, durSec: rec.durSec, at: rec.at };
+    var keys = Object.keys(c.entries);
+    if (keys.length > ROUTE_CACHE_MAX) {
+      keys.sort(function (a, b) { return (c.entries[a].at || 0) - (c.entries[b].at || 0); });
+      keys.slice(0, keys.length - ROUTE_CACHE_MAX).forEach(function (k) { delete c.entries[k]; });
+    }
+    store.set(KEY_ROUTE, c);
+  }
+  function routeUrls(profile, from, to) {
+    var pair = Number(from[1]).toFixed(6) + ',' + Number(from[0]).toFixed(6) + ';' + Number(to[1]).toFixed(6) + ',' + Number(to[0]).toFixed(6);
+    return (ROUTE_ENDPOINTS[profile] || []).map(function (base) {
+      return base + pair + '?overview=full&geometries=geojson&alternatives=false&steps=false';
+    });
+  }
+  function fetchRouteJson(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var ctrl = null;
+      try { ctrl = new AbortController(); } catch (err) { ctrl = null; }
+      var timer = setTimeout(function () {
+        if (done) { return; }
+        done = true;
+        try { if (ctrl) { ctrl.abort(); } } catch (err) { /* 무시 */ }
+        reject(new Error('timeout'));
+      }, ms);
+      var o = { method: 'GET', headers: { Accept: 'application/json' } };
+      if (ctrl) { o.signal = ctrl.signal; }
+      fetch(url, o).then(function (res) {
+        if (!res.ok) { throw new Error('HTTP ' + res.status); }
+        return res.json();
+      }).then(function (json) {
+        if (done) { return; }
+        done = true;
+        clearTimeout(timer);
+        resolve(json);
+      }).catch(function (err) {
+        if (done) { return; }
+        done = true;
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
+  }
+  /* 실제 도로 점이 너무 많으면 가볍게 다운샘플링(도로 곡률이 살아 있는 최대 280점 유지) */
+  function downsampleRoad(pts, maxPts) {
+    if (pts.length <= maxPts) { return pts; }
+    var out = [pts[0]];
+    var step = (pts.length - 1) / (maxPts - 1);
+    for (var k = 1; k < maxPts - 1; k += 1) { out.push(pts[Math.round(k * step)]); }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+  function parseRouteJson(json) {
+    if (!json || json.code !== 'Ok' || !Array.isArray(json.routes) || !json.routes.length) { throw new Error('no route'); }
+    var r = json.routes[0];
+    var coords = r.geometry && r.geometry.coordinates;
+    if (!Array.isArray(coords) || coords.length < 2) { throw new Error('no geometry'); }
+    var pts = [];
+    coords.forEach(function (p) {
+      var lat = Number(p[1]), lng = Number(p[0]);
+      if (isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) { pts.push([Math.round(lat * 1e6) / 1e6, Math.round(lng * 1e6) / 1e6]); }
+    });
+    var distM = Number(r.distance), durS = Number(r.duration);
+    if (pts.length < 2 || !isFinite(distM) || !isFinite(durS) || !(distM > 0)) { throw new Error('bad route'); }
+    return { pts: downsampleRoad(pts, ROUTE_MAX_PTS), distKm: distM / 1000, durSec: durS };
+  }
+  function fetchRoadRoute(from, to, profile) {
+    var urls = routeUrls(profile, from, to);
+    var i = 0;
+    function next(err) {
+      if (i >= urls.length) { return Promise.reject(err || new Error('no endpoint')); }
+      var url = urls[i];
+      i += 1;
+      return fetchRouteJson(url, i === 1 ? 9000 : 7000).then(parseRouteJson).catch(function (e) { return next(e); });
+    }
+    return next();
+  }
+  function requestLegRoute(from, to, mode, force) {
+    var profile = routeProfile(mode);
+    if (!profile || !from || !to) { return null; }
+    var key = routeKey(from, to, profile);
+    var hit = routeLookup(key);
+    if (hit) { return hit; }
+    if (routeInflight[key]) { return null; }
+    if (!force && routeFail[key] && (Date.now() - routeFail[key]) < ROUTE_FAIL_BACKOFF) { return null; }
+    routeInflight[key] = true;
+    routeStats.calls += 1;
+    fetchRoadRoute(from, to, profile).then(function (res) {
+      delete routeInflight[key];
+      delete routeFail[key];
+      var rec = { pts: res.pts, distKm: res.distKm, durSec: res.durSec, src: 'road', at: Date.now() };
+      routeMem[key] = rec;
+      routeCachePut(key, rec);
+      routeStats.ok += 1;
+      routeAfterLoad();
+    }).catch(function () {
+      delete routeInflight[key];
+      routeFail[key] = Date.now();
+      routeStats.fail += 1;
+      routeAfterLoad();
+    });
+    return null;
+  }
+  function routeAfterLoad() {
+    clearTimeout(routeRefreshTimer);
+    routeRefreshTimer = setTimeout(function () {
+      routeRefreshTimer = 0;
+      refreshLegsRouteChanged();
+      drawMap();
+    }, 30);
+  }
+  function legEnds(d, j) {
+    var day = DAYS[d];
+    if (!day || !day.steps[j]) { return null; }
+    var pos = positions(d);
+    var from = j === 0 ? originOf(d) : pos[j - 1];
+    var to = pos[j];
+    return from && to ? [from, to] : null;
+  }
+  function segMode(d, j) {
+    if (j >= 1) { return legModeFor(d, j); }
+    var s = DAYS[d] && DAYS[d].steps[j];
+    return s && s.mode ? s.mode : 'walk';
+  }
+  function routeForEnds(from, to, mode) {
+    var profile = routeProfile(mode);
+    if (!profile || !from || !to) { return null; }
+    return routeLookup(routeKey(from, to, profile));
+  }
+  function routeForLeg(d, j, mode) {
+    var ends = legEnds(d, j);
+    return ends ? routeForEnds(ends[0], ends[1], mode) : null;
+  }
+  /* 현재 선택된 DAY의 연속 구간만 조회(캐시·진행 중·실패 백오프는 자동으로 건너뜀) */
+  function prefetchDayRoutes() {
+    var d = state.day;
+    var day = DAYS[d];
+    if (!day) { return; }
+    day.steps.forEach(function (s, j) {
+      if (j === 0 && day.hidden_origin) { return; }
+      var ends = legEnds(d, j);
+      if (!ends || same(ends[0], ends[1]) || window.TripMap.wraps(ends[0], ends[1])) { return; }
+      requestLegRoute(ends[0], ends[1], segMode(d, j), false);
+    });
+  }
+  /* 실제 도로 소요시간(초)을 수단별 시간으로: car·taxi·bike·walk는 그대로, moto ×1.05, bus ×1.5 + 정차 5분 */
+  function roadMins(mode, durSec) {
+    var m = Math.max(1, durSec / 60);
+    if (mode === 'moto') { return m * 1.05; }
+    if (mode === 'bus') { return m * 1.5 + 5; }
+    return m;
+  }
+  function estimateBetween(from, to, mode, road) {
     var info = transInfo(mode);
     var straight = haversineKm(from, to);
+    if (mode === 'plane') {
+      var pd = straight * info[4];
+      var pm = pd / info[3] * 60;
+      return { mode: mode, info: info, straight: straight, dist: pd, mins: pm > 0 ? pm : 1, source: 'plane', route: null };
+    }
+    if (road) {
+      return { mode: mode, info: info, straight: straight, dist: road.distKm, mins: roadMins(mode, road.durSec), source: 'road', route: road };
+    }
     var dist = straight * info[4];
     var mins = dist / info[3] * 60;
     if (!(mins > 0)) { mins = 1; }
-    return { mode: mode, info: info, straight: straight, dist: dist, mins: mins };
+    return { mode: mode, info: info, straight: straight, dist: dist, mins: mins, source: 'estimate', route: null };
+  }
+  function legEstimate(d, j) {
+    var ends = legEnds(d, j);
+    if (!ends) { return null; }
+    var mode = legModeFor(d, j);
+    return estimateBetween(ends[0], ends[1], mode, routeForEnds(ends[0], ends[1], mode));
+  }
+  function legSourceText(e) {
+    if (e.source === 'road') { return e.mode === 'bus' ? '(버스 추정)' : '(실제 도로)'; }
+    if (e.source === 'plane') { return '(직선 비행)'; }
+    return '(직선 추정)';
+  }
+  function legSourceClass(e) {
+    if (e.source === 'road') { return e.mode === 'bus' ? 'bus' : 'road'; }
+    if (e.source === 'plane') { return 'plane'; }
+    return 'est';
+  }
+  function legApproxWord(e) { return e.source === 'road' ? '' : '약 '; }
+  function legBadgeText(e) {
+    return e.info[2] + ' ' + e.info[1] + ' ' + legApproxWord(e) + fmtDistKm(e.dist) + ' · 약 ' + fmtMins(e.mins) + ' ' + legSourceText(e);
+  }
+  function legTitleText(e) {
+    if (e.source === 'road') {
+      if (e.mode === 'bus') { return '무료 OSM 도로 경로 × 1.5 + 정차 5분으로 계산한 버스 추정 시간 · 실시간 시간표·배차·교통체증 미반영'; }
+      if (e.mode === 'walk') { return '무료 OSM 보행자 경로 기준 · 교통체증 없음 · 신호·체력에 따라 달라요'; }
+      if (e.mode === 'bike') { return '무료 OSM 자전거 경로 기준 · 교통체증 미반영 · 오르막·체력에 따라 달라요'; }
+      return '무료 OSM 실제 도로 경로 기준 · 교통체증 미반영 · 신호·정체에 따라 달라져요';
+    }
+    if (e.source === 'plane') { return '직선거리 기준 · 공항 수속 별도 · 실제 항로와 달라요'; }
+    return '도로 경로를 불러오지 못해 직선거리 × 1.3으로 추정 · 교통체증 미반영';
+  }
+  function legRideNote(e) {
+    if (e.source === 'road') {
+      if (e.mode === 'bus') { return '버스 시간은 도로 기준 추정 · 실시간 시간표 아님'; }
+      if (e.mode === 'walk') { return '보행자 경로 기준 · 교통체증 없음'; }
+      if (e.mode === 'bike') { return '자전거 경로 기준 · 교통체증 미반영'; }
+      return '실제 도로 경로 · 교통체증 미반영';
+    }
+    if (e.source === 'plane') { return '직선 비행 · 공항 수속 별도'; }
+    return '도로 경로를 못 불러와 직선거리 추정 · 교통체증 미반영';
+  }
+  function legSmallText(e) {
+    if (e.source === 'road') {
+      if (e.mode === 'bus') { return '도로 소요 × 1.5 + 정차 5분 추정 · 실시간 버스 시간표·도착은 위 지도 앱에서 확인 · 대략적인 예상치 · 실시간은 길찾기 확인'; }
+      return '무료 OSM 실제 도로 경로 · 교통체증 미반영 · 대략적인 예상치 · 실시간은 길찾기 확인';
+    }
+    if (e.source === 'plane') { return '대략적인 예상치 · 실시간은 길찾기 확인'; }
+    return '도로 경로를 못 불러와 직선거리로 추정 · 대략적인 예상치 · 실시간은 길찾기 확인';
   }
   function legNaviLinks(d, j, e) {
     var toGeo = stepGeo(d, j);
@@ -6296,6 +6661,20 @@ var TripStore = (function () {
       naver: 'https://map.naver.com/p/directions/' + fromGeo[1] + ',' + fromGeo[0] + ',' + enc(fromTitle) + '/' + toGeo[1] + ',' + toGeo[0] + ',' + enc(toTitle) + '/-/' + transNaviMode(e.mode)
     };
   }
+  function busLiveRow(d, j, e) {
+    var lk = legNaviLinks(d, j, e);
+    var box = el('div', 'bus-live');
+    box.appendChild(el('span', 'bus-live-msg', '실시간 버스 시간표·도착 정보는 무료 도로 API로 제공되지 않아요 — 아래 지도 앱에서 확인하세요.'));
+    var row = el('div', 'bus-live-row');
+    var k = el('a', 'bus-live-go kakao', '🚌 실시간 버스 → 카카오맵');
+    k.href = lk.kakao; k.target = '_blank'; k.rel = 'noopener noreferrer';
+    var n = el('a', 'bus-live-go naver', '🚌 실시간 버스 → 네이버 지도');
+    n.href = lk.naver; n.target = '_blank'; n.rel = 'noopener noreferrer';
+    row.appendChild(k);
+    row.appendChild(n);
+    box.appendChild(row);
+    return box;
+  }
   var legOpen = '';
   function fillLegPanel(panel, d, j) {
     var e = legEstimate(d, j);
@@ -6306,7 +6685,7 @@ var TripStore = (function () {
     prev.innerHTML = window.DotChar && window.DotChar.rideSvg ? window.DotChar.rideSvg(e.mode, { width: 64 }) : '';
     ride.appendChild(prev);
     var rtxt = el('span', 'leg-ride-txt');
-    rtxt.textContent = '내 캐릭터가 ' + e.info[2] + ' ' + e.info[1] + '를 타고 이동해요 · ' + e.info[5];
+    rtxt.textContent = '내 캐릭터가 ' + e.info[2] + ' ' + e.info[1] + '를 타고 이동해요 · ' + legRideNote(e);
     ride.appendChild(rtxt);
     panel.appendChild(ride);
     var modeRow = el('div', 'leg-modes-row');
@@ -6330,22 +6709,27 @@ var TripStore = (function () {
     a2.setAttribute('data-leg-go', 'naver');
     links.appendChild(a1); links.appendChild(a2);
     panel.appendChild(links);
-    panel.appendChild(el('span', 'leg-small', '대략적인 예상치 · 실시간은 길찾기 확인'));
+    panel.appendChild(el('span', 'leg-small', legSmallText(e)));
   }
+  function legSigOf(e) { return [e.mode, e.source, Math.round(e.dist * 100), Math.round(e.mins)].join('|'); }
   function legWrapEl(d, j) {
     var id = legId(d, j);
     var e = legEstimate(d, j);
+    legSig[id] = legSigOf(e);
     var wrap = el('div', 'leg-wrap');
     var btn = el('button', 'leg-btn');
     btn.type = 'button';
     btn.setAttribute('data-leg-toggle', id);
     btn.setAttribute('aria-expanded', legOpen === id ? 'true' : 'false');
-    btn.setAttribute('aria-label', '이동수단 바꾸기 · ' + e.info[2] + ' ' + e.info[1] + ' · 약 ' + fmtDistKm(e.dist) + ' · 약 ' + fmtMins(e.mins));
+    btn.setAttribute('aria-label', '이동수단 바꾸기 · ' + legBadgeText(e));
+    btn.title = legTitleText(e);
     btn.innerHTML = '<span class="leg-mode">' + e.info[2] + ' ' + e.info[1] + '</span>' +
-      '<span class="leg-dist">약 ' + fmtDistKm(e.dist) + '</span>' +
+      '<span class="leg-dist">' + legApproxWord(e) + fmtDistKm(e.dist) + '</span>' +
       '<span class="leg-time">· 약 ' + fmtMins(e.mins) + '</span>' +
+      '<span class="leg-src ' + legSourceClass(e) + '">' + legSourceText(e) + '</span>' +
       '<span class="leg-caret">▾</span>';
     wrap.appendChild(btn);
+    if (e.mode === 'bus') { wrap.appendChild(busLiveRow(d, j, e)); }
     if (legOpen === id) {
       var panel = el('div', 'leg-modes');
       panel.setAttribute('data-leg-panel', id);
@@ -6371,6 +6755,17 @@ var TripStore = (function () {
     li.textContent = '';
     li.appendChild(legWrapEl(d, j));
   }
+  function refreshLegsRouteChanged() {
+    var d = state.day;
+    var day = DAYS[d];
+    if (!day) { return; }
+    day.steps.forEach(function (s, j) {
+      if (j < 1 || !stepGeo(d, j - 1) || !stepGeo(d, j)) { return; }
+      var id = legId(d, j);
+      var e = legEstimate(d, j);
+      if (e && legSig[id] !== legSigOf(e)) { refreshLeg(d, j); }
+    });
+  }
   function onLegClick(ev, legEl) {
     var t = ev.target;
     var id = legEl.getAttribute('data-leg');
@@ -6384,10 +6779,13 @@ var TripStore = (function () {
       if (!legModes.legs) { legModes.legs = {}; }
       legModes.legs[id] = mode;
       store.set(KEY_LEG, legModes);
+      var ends = legEnds(d, j);
+      if (ends && routeProfile(mode)) { requestLegRoute(ends[0], ends[1], mode, true); }
       refreshLeg(d, j);
       if (tm && state.day === d && state.step === j && !moving) { tm.place(pointAt(d, j), legSprite(d, j)); }
+      drawMap();
       var e = legEstimate(d, j);
-      showToast(transInfo(mode)[2] + ' ' + transInfo(mode)[1] + '로 바꿨어요 · 약 ' + fmtMins(e.mins));
+      showToast(transInfo(mode)[2] + ' ' + transInfo(mode)[1] + '로 바꿨어요 · ' + legApproxWord(e) + fmtDistKm(e.dist) + ' · 약 ' + fmtMins(e.mins));
       return;
     }
     var tg = t.closest ? t.closest('[data-leg-toggle]') : null;
@@ -7337,7 +7735,7 @@ var TripStore = (function () {
     if (!box) { return; }
     box.textContent = '';
     if (errMsg || !listRaw) {
-      box.appendChild(el('p', 'st-status err', '정류장 정보를 불러오지 못했어요(서버 응답이 느리거나 정류장 데이터가 없어요). 아래 지도 앱에서 주변 정류장을 바로 확인해 보세요.'));
+      box.appendChild(el('p', 'st-status err', '정류장 정보를 불러오지 못했어요 — 무료 정류장 서버(Overpass)가 혼잡해요. 아래 네이버/카카오맵에서 정확한 주변 버스정류장·실시간 도착을 확인하세요.'));
     } else {
       var items = listRaw.map(function (elx) { return stationInfo(elx, geo); }).filter(Boolean);
       items.sort(function (a, b) { return a.dist - b.dist; });
@@ -7381,7 +7779,7 @@ var TripStore = (function () {
       }
     }
     var foot = el('div', 'st-foot');
-    foot.appendChild(el('p', '', '실시간 도착·상세 노선은 지도 앱에서 확인하세요. 노선 번호 배지는 OpenStreetMap에 등록된 정보예요.'));
+    foot.appendChild(el('p', '', '실시간 도착·상세 노선은 지도 앱에서 확인하세요. 노선 번호 배지는 OpenStreetMap에 등록된 정보예요 — 무료 정류장 정보에는 실시간 도착·배차 시간이 없어요.'));
     var row = el('div', 'row');
     var qq = enc(name + ' 주변 정류장');
     var nv = el('a', 'nv', '네이버 지도 주변 정류장'); nv.href = 'https://map.naver.com/p/search/' + qq; nv.target = '_blank'; nv.rel = 'noopener noreferrer';
@@ -7442,6 +7840,324 @@ var TripStore = (function () {
     map.setView([lat, lng], Math.max(map.getZoom(), 16), { animate: false });
     setTimeout(function () { if (tm) { tm.invalidate(); } }, 40);
     showToast('지도에 「' + name + '」을 임시 핀으로 표시했어요');
+  }
+
+  /* ---------- v8.1: 지도 탭 → 위치 고르기 (출발지·도착지·즐겨찾기 · 역지오코딩·카테고리 자동 분류) ---------- */
+  var PICK_CATS = [
+    ['food', '🍽️', '맛집', '#f97316'],
+    ['stay', '🏨', '숙소', '#7c3aed'],
+    ['sight', '📸', '명소', '#2563eb'],
+    ['shop', '🛍️', '쇼핑', '#ec4899'],
+    ['other', '📍', '일반 장소/일정', '#059669']
+  ];
+  var PICK_FOOD_TYPES = ['restaurant', 'cafe', 'fast_food', 'bar', 'pub', 'bakery', 'food_court', 'ice_cream', 'bistro', 'canteen', 'biergarten', 'coffee_shop', 'tea_room', 'juice_bar'];
+  var PICK_STAY_TYPES = ['hotel', 'motel', 'guest_house', 'hostel', 'resort', 'camp_site', 'apartment', 'chalet', 'alpine_hut', 'caravan_site', 'bed_and_breakfast', 'apartment_hotel', 'dormitory'];
+  var PICK_SIGHT_TYPES = ['attraction', 'museum', 'gallery', 'viewpoint', 'theme_park', 'zoo', 'park', 'monument', 'castle', 'beach', 'peak', 'artwork', 'heritage', 'memorial', 'aquarium', 'water_park', 'picnic_site', 'nature_reserve', 'ruins', 'fort', 'archaeological_site', 'garden', 'wildlife_park', 'observation_tower'];
+  var PICK_CUISINE_KO = { korean: '한식', japanese: '일식', chinese: '중식', asian: '아시안', italian: '이탈리안', pizza: '피자', chicken: '치킨', seafood: '해산물', fish: '생선', barbecue: '바비큐', dessert: '디저트', ice_cream: '아이스크림', burger: '버거', sandwich: '샌드위치', regional: '향토음식', coffee_shop: '커피', cafe: '카페', tea: '차', vietnamese: '베트남', thai: '태국', indian: '인도', mexican: '멕시칸', american: '미국식', french: '프랑스', spanish: '스페인', noodle: '면', ramen: '라멘', sushi: '초밥', steak_house: '스테이크', donut: '도넛', bagel: '베이글', juice: '주스' };
+  var PICK_BUILDING_KO = { yes: '건물', house: '주택', detached: '단독주택', apartments: '아파트', residential: '주거용 건물', retail: '상가', commercial: '상업용 건물', industrial: '산업용 건물', hotel: '호텔', church: '교회', chapel: '성당', cathedral: '성당', school: '학교', university: '대학교', hospital: '병원', public: '공공건물', civic: '공공건물', government: '관공서', museum: '박물관', office: '사무실', warehouse: '창고', roof: '지붕만 있는 구조물', garage: '차고', garage_boxes: '주차장', terrace: '연립주택', dormitory: '기숙사', kiosk: '키오스크', pavilion: '정자' };
+  var mapPick = { seq: 0, lat: 0, lng: 0, status: 'idle', name: '', addr: '', autoCat: 'other', cat: 'other', manualCat: false, catOpen: false, extras: [], typeText: '', marker: null, prevSheet: null };
+
+  function pickCatInfo(key) {
+    for (var i = 0; i < PICK_CATS.length; i += 1) { if (PICK_CATS[i][0] === key) { return PICK_CATS[i]; } }
+    return PICK_CATS[4];
+  }
+  /* OSM category/type → 맛집/숙소/명소/쇼핑/일반 (bakery·ice_cream은 맛집, shop=* 전체는 쇼핑) */
+  function pickClassify(osm) {
+    var cat = String((osm && (osm.category || osm.class)) || '').toLowerCase();
+    var type = String((osm && osm.type) || '').toLowerCase();
+    if (PICK_FOOD_TYPES.indexOf(type) >= 0) { return 'food'; }
+    if (cat === 'shop') { return 'shop'; }
+    if (PICK_STAY_TYPES.indexOf(type) >= 0) { return 'stay'; }
+    if (PICK_SIGHT_TYPES.indexOf(type) >= 0) { return 'sight'; }
+    return 'other';
+  }
+  function pickCuisineText(raw) {
+    return String(raw).split(';').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 4).map(function (s) {
+      var ko = PICK_CUISINE_KO[s.toLowerCase()];
+      return ko ? ko + ' (' + s + ')' : s;
+    }).join(' · ');
+  }
+  /* extratags에 실제로 있는 항목만 표시(없으면 생략, 추측하지 않음) */
+  function pickExtrasFrom(osm) {
+    var ex = (osm && osm.extratags) || {};
+    var out = [];
+    function val(k) { var v = ex[k]; return v === undefined || v === null ? '' : String(v).trim(); }
+    var hours = val('opening_hours');
+    if (hours) { out.push({ icon: '🕒', label: '영업시간', text: hours }); }
+    var phone = val('phone') || val('contact:phone');
+    if (phone) { out.push({ icon: '📞', label: '전화', text: phone, href: 'tel:' + phone.replace(/[^\d+]/g, '') }); }
+    var site = val('website') || val('contact:website');
+    if (site) {
+      var href = /^https?:\/\//i.test(site) ? site : ('https://' + site);
+      out.push({ icon: '🌐', label: '홈페이지', text: site.replace(/^https?:\/\//i, '').replace(/\/$/, ''), href: href, ext: true });
+    }
+    var cuisine = val('cuisine');
+    if (cuisine) { out.push({ icon: '🍴', label: '음식', text: pickCuisineText(cuisine) }); }
+    var stars = val('stars');
+    if (stars) { out.push({ icon: '⭐', label: '성급', text: /^\d+(\.\d+)?$/.test(stars) ? (stars + '성급') : stars }); }
+    var bld = val('building');
+    if (bld) { out.push({ icon: '🏢', label: '건물', text: PICK_BUILDING_KO[bld] || bld }); }
+    return out;
+  }
+  function pickFromReverse(j) {
+    var a = (j && j.address) || {};
+    var nd = (j && j.namedetails) || {};
+    var name = String(nd['name:ko'] || nd.name || (j && j.name) || '').trim();
+    var parts = (j && j.display_name ? String(j.display_name).split(',') : []).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!name) {
+      var road = a.road || '';
+      var num = a.house_number || '';
+      if (road) { name = (road + (num ? ' ' + num : '')).trim(); }
+      else if (parts.length) { name = parts[0]; }
+    }
+    if (parts.length && name && parts[0] === name) { parts.shift(); }
+    var addrParts = parts.filter(function (p) { return p !== '대한민국' && p !== 'South Korea' && !/^\d{5}$/.test(p); });
+    var addr = addrParts.slice(0, 5).join(', ');
+    return {
+      name: name, addr: addr, cat: pickClassify(j), extras: pickExtrasFrom(j),
+      typeText: String((j && j.category) || '') + (j && j.type ? ' · ' + j.type : '')
+    };
+  }
+  function mapPickReverse(lat, lng, seq) {
+    var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&limit=1&addressdetails=1&extratags=1&namedetails=1&accept-language=ko&zoom=18&lat=' + encodeURIComponent(lat.toFixed(7)) + '&lon=' + encodeURIComponent(lng.toFixed(7));
+    fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (res) {
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      return res.json();
+    }).then(function (j) {
+      if (seq !== mapPick.seq) { return; }
+      var parsed = pickFromReverse(j);
+      mapPick.status = 'ok';
+      mapPick.name = parsed.name;
+      mapPick.addr = parsed.addr;
+      mapPick.autoCat = parsed.cat;
+      if (!mapPick.manualCat) { mapPick.cat = parsed.cat; }
+      mapPick.extras = parsed.extras;
+      mapPick.typeText = parsed.typeText;
+      renderPickSheet();
+    }).catch(function () {
+      if (seq !== mapPick.seq) { return; }
+      mapPick.status = 'fail';
+      renderPickSheet();
+    });
+  }
+  function setPickMarker(lat, lng) {
+    if (!tm || !tm.map || !window.L) { return; }
+    var L = window.L;
+    if (!mapPick.marker) {
+      mapPick.marker = L.marker([lat, lng], {
+        icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="pick-pin"><span>📌 고른 위치</span><i></i></div>' }),
+        interactive: false, keyboard: false, zIndexOffset: 1600
+      }).addTo(tm.map);
+    } else { mapPick.marker.setLatLng([lat, lng]); }
+  }
+  function pickQueryText() {
+    var q = String(mapPick.name || '').trim();
+    if (q) { return q + (DATA.region ? ' ' + DATA.region : ''); }
+    return DATA.region || (mapPick.lat.toFixed(4) + ' ' + mapPick.lng.toFixed(4));
+  }
+  function updatePickLinkHrefs() {
+    var box = byId('map-pick-sheet');
+    if (!box) { return; }
+    var q = enc(pickQueryText());
+    var map = { naverInfo: 'https://search.naver.com/search.naver?query=' + q, naverMap: 'https://map.naver.com/p/search/' + q, kakao: 'https://map.kakao.com/link/search/' + q };
+    all('[data-pick-link]', box).forEach(function (a) { a.href = map[a.getAttribute('data-pick-link')] || '#'; });
+  }
+  function renderPickSheet() {
+    var box = byId('map-pick-sheet');
+    if (!box) { return; }
+    box.textContent = '';
+    var ci = pickCatInfo(mapPick.cat);
+    var head = el('div', 'pick-head');
+    var badge = el('button', 'pick-cat-badge');
+    badge.type = 'button';
+    badge.id = 'pick-cat-badge';
+    badge.style.setProperty('--c', ci[3]);
+    badge.setAttribute('aria-expanded', mapPick.catOpen ? 'true' : 'false');
+    badge.appendChild(doc.createTextNode(ci[1] + ' ' + ci[2]));
+    badge.appendChild(el('small', '', mapPick.manualCat ? '직접 선택 ✎' : '자동 분류 ✎'));
+    head.appendChild(badge);
+    var x = el('button', 'pick-x', '✕');
+    x.type = 'button'; x.id = 'pick-close'; x.setAttribute('data-pick-act', 'close'); x.setAttribute('aria-label', '닫기');
+    head.appendChild(x);
+    box.appendChild(head);
+    var row = el('div', 'pick-cat-row');
+    row.id = 'pick-cat-row';
+    row.hidden = !mapPick.catOpen;
+    PICK_CATS.forEach(function (c) {
+      var b = el('button', 'pick-cat-opt', c[1] + ' ' + c[2]);
+      b.type = 'button';
+      b.style.setProperty('--c', c[3]);
+      b.setAttribute('data-pick-cat', c[0]);
+      b.setAttribute('aria-pressed', mapPick.cat === c[0] ? 'true' : 'false');
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    var inp = el('input', 'input pick-name');
+    inp.id = 'pick-name'; inp.type = 'text'; inp.maxLength = 50; inp.autocomplete = 'off';
+    inp.value = mapPick.name;
+    inp.placeholder = mapPick.status === 'loading' ? '장소·건물 이름 찾는 중… (직접 입력 가능)' : '장소·건물 이름 (직접 수정 가능)';
+    inp.setAttribute('aria-label', '장소 이름');
+    box.appendChild(inp);
+    var addrText = mapPick.status === 'loading' ? '주소를 찾는 중…'
+      : (mapPick.status === 'fail' ? '주소를 찾지 못했어요 — 이름을 직접 입력해 주세요.' : (mapPick.addr || '주소 정보 없음'));
+    var addrP = el('p', 'pick-addr', addrText);
+    addrP.id = 'pick-addr';
+    box.appendChild(addrP);
+    box.appendChild(el('p', 'pick-coord', '📍 ' + mapPick.lat.toFixed(5) + ', ' + mapPick.lng.toFixed(5) + (mapPick.typeText ? ' · OSM ' + mapPick.typeText : '')));
+    var ext = el('div', 'pick-extra');
+    ext.id = 'pick-extra';
+    mapPick.extras.forEach(function (x2) {
+      var node;
+      if (x2.href) {
+        node = el('a', 'pick-chip');
+        node.href = x2.href;
+        if (x2.ext) { node.target = '_blank'; node.rel = 'noopener noreferrer'; }
+      } else { node = el('span', 'pick-chip'); }
+      node.appendChild(el('b', '', x2.icon + ' ' + x2.label));
+      node.appendChild(doc.createTextNode(' ' + x2.text));
+      ext.appendChild(node);
+    });
+    box.appendChild(ext);
+    var acts = el('div', 'pick-actions');
+    var dep = el('button', 'px-btn primary pick-depart', '🚀 출발지로 추가');
+    dep.type = 'button'; dep.id = 'pick-depart'; dep.setAttribute('data-pick-act', 'depart');
+    var dst = el('button', 'px-btn primary pick-dest', '📍 도착지(행선지)로 추가');
+    dst.type = 'button'; dst.id = 'pick-dest'; dst.setAttribute('data-pick-act', 'dest');
+    var fav = el('button', 'px-btn pick-fav', '★ 즐겨찾기 · ' + ci[1] + ' ' + ci[2]);
+    fav.type = 'button'; fav.id = 'pick-fav'; fav.setAttribute('data-pick-act', 'fav');
+    acts.appendChild(dep); acts.appendChild(dst); acts.appendChild(fav);
+    box.appendChild(acts);
+    var links = el('div', 'pick-links');
+    var q = pickQueryText();
+    var ls = [
+      ['naverInfo', 'nv', 'N 네이버 정보', 'https://search.naver.com/search.naver?query=' + enc(q)],
+      ['naverMap', 'nv', 'N 네이버 지도', 'https://map.naver.com/p/search/' + enc(q)],
+      ['kakao', 'kk', 'K 카카오맵', 'https://map.kakao.com/link/search/' + enc(q)]
+    ];
+    ls.forEach(function (d2) {
+      var a = el('a', d2[1], d2[2]);
+      a.href = d2[3]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('data-pick-link', d2[0]);
+      links.appendChild(a);
+    });
+    box.appendChild(links);
+    box.appendChild(el('p', 'pick-note', '리뷰·메뉴·사진은 네이버 정보에서 확인하세요 · 지도 데이터 © OpenStreetMap 기여자'));
+    box.hidden = false;
+  }
+  function onMapPick(ll) {
+    if (!tm || !tm.map || !window.L) { return; }
+    var lat = Number(ll && ll[0]), lng = Number(ll && ll[1]);
+    if (!isFinite(lat) || !isFinite(lng)) { return; }
+    stopAuto();
+    closeFavSheet();
+    mapPick.seq += 1;
+    var seq = mapPick.seq;
+    mapPick.lat = lat; mapPick.lng = lng;
+    mapPick.status = 'loading'; mapPick.name = ''; mapPick.addr = ''; mapPick.autoCat = 'other'; mapPick.cat = 'other';
+    mapPick.manualCat = false; mapPick.catOpen = false; mapPick.extras = []; mapPick.typeText = '';
+    if (!byId('map-wrap').classList.contains('full')) {
+      var app = byId('app');
+      if (sheetNow(app) !== 'low') { mapPick.prevSheet = sheetNow(app); setSheet('low'); }
+    }
+    setPickMarker(lat, lng);
+    renderPickSheet();
+    mapPickReverse(lat, lng, seq);
+  }
+  function closePickSheet() {
+    var box = byId('map-pick-sheet');
+    if (box) { box.hidden = true; box.textContent = ''; }
+    if (mapPick.marker) { try { mapPick.marker.remove(); } catch (err) { /* 무시 */ } mapPick.marker = null; }
+    mapPick.seq += 1;
+    mapPick.status = 'idle';
+    mapPick.catOpen = false;
+    if (mapPick.prevSheet !== null && !byId('map-wrap').classList.contains('full')) {
+      var app = byId('app');
+      if (sheetNow(app) === 'low') { setSheet(mapPick.prevSheet); }
+    }
+    mapPick.prevSheet = null;
+  }
+  function shiftLegModesOnInsert(d) {
+    if (!legModes.legs) { return; }
+    var day = DAYS[d];
+    if (!day) { return; }
+    var maxJ = day.steps.length - 1;
+    for (var j = maxJ; j >= 1; j -= 1) {
+      var from = legId(d, j), to = legId(d, j + 1);
+      if (legModes.legs[from] !== undefined) { legModes.legs[to] = legModes.legs[from]; }
+      else { delete legModes.legs[to]; }
+    }
+    delete legModes.legs[legId(d, 1)];
+    store.set(KEY_LEG, legModes);
+  }
+  function pickAddStep(where) {
+    var d = state.day;
+    var day = DAYS[d];
+    if (!day) { return; }
+    var name = String(mapPick.name || '').trim();
+    if (!name) { name = where === 'depart' ? '출발지' : '도착지'; }
+    var geo = [Math.round(mapPick.lat * 1e6) / 1e6, Math.round(mapPick.lng * 1e6) / 1e6];
+    var cat = pickCatInfo(mapPick.cat)[0];
+    var kind = cat === 'food' ? 'food' : (cat === 'stay' ? 'stay' : (cat === 'sight' ? 'sight' : (cat === 'shop' ? 'shop' : (where === 'depart' ? 'move' : 'other'))));
+    var step = { title: name, kind: kind, meal: null, geo: geo, mode: 'walk', move: null, time: '', place: mapPick.addr || '', note: '', gmap: { href: mapsHref(geo) }, fromSearch: true };
+    if (where === 'depart') {
+      shiftLegModesOnInsert(d);
+      day.steps.unshift(step);
+      state.step = 0;
+    } else {
+      day.steps.push(step);
+      state.step = day.steps.length - 1;
+    }
+    closePickSheet();
+    commit();
+    showToast('DAY ' + (d + 1) + ' ' + (where === 'depart' ? '출발지' : '도착지(행선지)') + '로 「' + name + '」 추가 · 실제 도로 경로를 다시 그려요');
+  }
+  function pickAddFav() {
+    var name = String(mapPick.name || '').trim() || '지도에서 고른 장소';
+    var geo = favNormalizeGeo([mapPick.lat, mapPick.lng]);
+    if (!geo) { return; }
+    var cat = pickCatInfo(mapPick.cat)[0];
+    var key = favKey(name, geo);
+    if (!findFav(key)) {
+      favs.push({ id: key, name: name, place: mapPick.addr || '', geo: geo, cat: cat });
+      store.set(KEY_FAV, favs);
+    }
+    refreshFavButtons();
+    renderFavsScreen();
+    renderFavMarkers();
+    renderCalendarScreen();
+    var ci = pickCatInfo(cat);
+    showToast('★ 즐겨찾기에 추가했어요 · ' + ci[1] + ' ' + ci[2]);
+  }
+  function onPickSheetClick(ev) {
+    var t = ev.target;
+    var catB = t.closest ? t.closest('[data-pick-cat]') : null;
+    if (catB) {
+      var ck = catB.getAttribute('data-pick-cat');
+      mapPick.cat = pickCatInfo(ck)[0];
+      mapPick.manualCat = mapPick.cat !== mapPick.autoCat;
+      mapPick.catOpen = false;
+      renderPickSheet();
+      return;
+    }
+    if (t.closest && t.closest('#pick-cat-badge')) {
+      mapPick.catOpen = !mapPick.catOpen;
+      renderPickSheet();
+      return;
+    }
+    var act = t.closest ? t.closest('[data-pick-act]') : null;
+    if (!act) { return; }
+    var a = act.getAttribute('data-pick-act');
+    if (a === 'close') { closePickSheet(); return; }
+    if (a === 'fav') { pickAddFav(); return; }
+    if (a === 'depart') { pickAddStep('depart'); return; }
+    if (a === 'dest') { pickAddStep('dest'); return; }
+  }
+  function onPickSheetInput(ev) {
+    var t = ev.target;
+    if (t && t.id === 'pick-name') {
+      mapPick.name = t.value;
+      updatePickLinkHrefs();
+    }
   }
 
   /* ---------- v8: 일정표 텍스트 복사 · 인쇄/PDF ---------- */
@@ -7666,6 +8382,7 @@ var TripStore = (function () {
   /* ---------- v8: 화면 히스토리(홈·뒤로·앞으로) + 좌우 스와이프 ---------- */
   var curTab = 'schedule';
   var navQuiet = false;
+  var navRestoring = false;
   var nav = { list: [], i: 0 };
   function currentModalId() {
     if (byId('station-modal') && byId('station-modal').classList.contains('open')) { return 'station-modal'; }
@@ -7695,6 +8412,7 @@ var TripStore = (function () {
   function showTab(tab, fromNav) {
     if (['schedule', 'calendar', 'favs', 'tools'].indexOf(tab) < 0) { tab = 'schedule'; }
     closeFavSheet();
+    if (tab !== 'schedule') { closePickSheet(); }
     curTab = tab;
     var app = byId('app');
     ['schedule', 'calendar', 'favs', 'tools'].forEach(function (t) { app.classList.toggle('view-' + t, t === tab); });
@@ -7713,12 +8431,16 @@ var TripStore = (function () {
   }
   function navApply(entry) {
     if (!entry) { return; }
+    /* 뒤로/앞으로/홈은 순수 화면 이동만: 자동 재생을 멈추고, 열린 overlay(스테이지 클리어 포함)는 진행 없이 닫는다 */
+    stopAuto();
+    if (overlayOpen) { closeOverlay(); }
     navQuiet = true;
+    navRestoring = true;
     try {
       if (entry.tab !== curTab) { showTab(entry.tab, true); }
-      if (entry.tab === 'schedule' && entry.day !== state.day) { stopAuto(); go(entry.day, -1, 'jump'); }
+      if (entry.tab === 'schedule' && entry.day !== state.day) { go(entry.day, -1, 'jump'); }
       if (entry.tab === 'schedule') { renderFavMarkers(); }
-    } finally { navQuiet = false; }
+    } finally { navQuiet = false; navRestoring = false; }
   }
   function closeTopModal() {
     var m = currentModalId();
@@ -7732,20 +8454,34 @@ var TripStore = (function () {
     return true;
   }
   function navBack() {
+    /* v8.1: 뒤로가기는 스테이지 클리어/완료를 다시 발동하지 않는다 — 자동 재생 중지 + 열린 overlay는 닫기만 한다 */
+    stopAuto();
+    if (overlayOpen) { closeOverlay(); showToast('← 뒤로'); return true; }
     if (currentModalId()) { closeTopModal(); showToast('← 뒤로'); return true; }
     if (nav.i > 0) {
-      nav.i -= 1;
-      var e = nav.list[nav.i];
-      while (e && e.modal && nav.i > 0) { nav.i -= 1; e = nav.list[nav.i]; }
-      navApply(e);
-      showToast('← 뒤로');
-      return true;
+      var e = null;
+      var j = nav.i;
+      while (j > 0) {
+        j -= 1;
+        var cand = nav.list[j];
+        if (!cand || cand.modal) { continue; }
+        if (cand.tab === curTab && cand.day === state.day) { continue; }
+        e = cand;
+        break;
+      }
+      if (e) {
+        nav.i = j;
+        navApply(e);
+        showToast('← 뒤로');
+        return true;
+      }
     }
     showToast('뒤로 갈 화면이 없어요');
     return false;
   }
   function navForward() {
-    if (currentModalId()) { return false; }
+    stopAuto();
+    if (overlayOpen || currentModalId()) { return false; }
     var j = nav.i + 1;
     while (j < nav.list.length && nav.list[j].modal) { j += 1; }
     if (j < nav.list.length) {
@@ -7755,7 +8491,6 @@ var TripStore = (function () {
       return true;
     }
     if (curTab === 'schedule' && state.day < DAYS.length - 1) {
-      stopAuto();
       go(state.day + 1, -1, 'jump');
       showToast('→ 다음 DAY');
       return true;
@@ -7764,6 +8499,8 @@ var TripStore = (function () {
     return false;
   }
   function navHome() {
+    stopAuto();
+    if (overlayOpen) { closeOverlay(); }
     while (currentModalId()) { closeTopModal(); }
     byId('cover').classList.remove('gone');
     syncInert();
@@ -7771,7 +8508,7 @@ var TripStore = (function () {
   }
   function bindSwipe() {
     var sw = null;
-    var EXCLUDE = '.leaflet-container, input, textarea, select, [type="range"], .tabs, .sheet-toggle, .btabbar, .fav-chips';
+    var EXCLUDE = '.leaflet-container, input, textarea, select, [type="range"], .tabs, .sheet-toggle, .btabbar, .fav-chips, .map-pick-sheet, .fav-sheet';
     doc.addEventListener('touchstart', function (ev) {
       if (ev.touches && ev.touches.length !== 1) { sw = null; return; }
       var t = ev.target;
@@ -7839,6 +8576,11 @@ var TripStore = (function () {
     weather = { key: '', status: 'idle', data: null, msg: '' };
     cal.y = 0; cal.m = 0; cal.sel = '';
     legOpen = '';
+    routeDisk = null;
+    routeMem = {};
+    routeInflight = {};
+    routeFail = {};
+    legSig = {};
   }
   function bindV8Events() {
     byId('btabbar').addEventListener('click', function (ev) {
@@ -7869,6 +8611,8 @@ var TripStore = (function () {
       showStationOnMap(Number(b.getAttribute('data-st-lat')), Number(b.getAttribute('data-st-lng')), b.getAttribute('data-st-name') || '정류장');
     });
     window.addEventListener('beforeprint', buildPrintSheet);
+    byId('map-pick-sheet').addEventListener('click', onPickSheetClick);
+    byId('map-pick-sheet').addEventListener('input', onPickSheetInput);
     bindSwipe();
   }
   function initV8() {
@@ -7992,7 +8736,8 @@ var TripStore = (function () {
     if (byId('trip-setup').classList.contains('open')) { closeSetup(false); return; }
     if (byId('char-modal').classList.contains('open')) { closeCharModal(); return; }
     if (byId('quest').classList.contains('open')) { closeQuest(); return; }
-    if (overlayOpen) { closeOverlay(overlayClose); return; }
+    if (overlayOpen) { closeOverlay(); return; }
+    if (byId('map-pick-sheet') && !byId('map-pick-sheet').hidden) { closePickSheet(); return; }
     if (byId('map-wrap').classList.contains('full')) { toggleFull(); }
   }
   function onTabKey(ev) {
