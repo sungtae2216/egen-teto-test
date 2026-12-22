@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-zM5wU+plcslViPZuoC+9yj+Uzp6FxvNtA7jSUgj2bTw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-sPRnjk43znPdnLlU0nIjN2Qw/3gxFvtXgY7J3prluIw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -124,6 +124,26 @@
   .tb-row .tb-pill .tb-pill-t { overflow: hidden; text-overflow: ellipsis; }
   .tb-row #char-btn.tb-pill .char-avatar { width: 24px; height: 24px; border-radius: 8px; flex: none; }
   .tb-row .quest-btn.tb-pill { background: var(--ink); color: #fff; border: 0; }
+  /* v8.2: 메인 화면 상단 액션 줄의 캐릭터 이름 칩 — 탭하면 그 자리에서 인라인 입력 바(확인/× 지우기/취소)로 바뀐다 */
+  .tb-row2 { gap: 5px; }
+  .tb-row2 .tb-pill { padding: 0 6px; }
+  .tb-row2 #char-btn { flex: 0 0 auto; }
+  .tb-row2 #trip-setup-btn { flex: 0 1 auto; }
+  .tb-row2 .quest-btn { flex: 0 0 auto; }
+  .name-chip.tb-pill { flex: 1 1 auto; justify-content: flex-start; gap: 3px; padding: 0 6px; border: 1.5px dashed #9dbcf0; background: linear-gradient(180deg, #ffffff, #f4f9ff); color: var(--blue); font-size: 0.74rem; }
+  .name-chip-ico { flex: none; font-size: 0.8rem; line-height: 1; }
+  .name-chip-t { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+  .name-chip-edit { flex: none; font-size: 0.64rem; color: var(--muted); }
+  .name-chip.named { color: var(--ink); }
+  .name-chip:active { transform: translateY(1px); }
+  .tb-row2.editing-name > :not(.name-edit-bar) { display: none; }
+  .name-edit-bar { flex: 1 1 auto; display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .name-edit-bar[hidden] { display: none; }
+  .name-edit-input { flex: 1; min-width: 0; height: 40px; padding: 0 10px; border: 1.5px solid var(--blue); border-radius: 12px; background: #fff; color: var(--ink); font-size: 0.86rem; font-weight: 700; }
+  .name-edit-save { flex: none; height: 40px; padding: 0 11px; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font-size: 0.76rem; font-weight: 800; }
+  .name-edit-clear { flex: none; width: 38px; height: 40px; border: 1px solid #f6cfc8; border-radius: 12px; background: #fff5f3; color: var(--danger); font-size: 1rem; font-weight: 800; line-height: 1; }
+  .name-edit-cancel { flex: none; height: 40px; padding: 0 7px; border: 0; border-radius: 12px; background: transparent; color: var(--sub); font-size: 0.76rem; font-weight: 800; }
+  .name-edit-save:active, .name-edit-clear:active { transform: translateY(1px); }
   .app:not(.view-schedule) > .tabs { display: none; }
   .app.view-schedule > .tabs { display: flex; }
   .app-logo { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #2563eb, #60a5fa); box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25); }
@@ -178,13 +198,16 @@
   .map-wrap.full { position: fixed; inset: 0; z-index: 10; margin: 0; border-radius: 0; }
   .app.is-map-full { z-index: 970; }
   .map-fail { position: absolute; z-index: 700; inset: 0; display: grid; place-content: center; margin: 0; padding: 20px; text-align: center; font-weight: 600; color: var(--sub); background: #e3edf8; }
-  .map-notes { position: absolute; z-index: 730; left: 12px; top: 12px; max-width: calc(100% - 118px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+  .map-notes { position: absolute; z-index: 730; left: 12px; top: 12px; max-width: calc(100% - 118px); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; }
   .map-notes > * { pointer-events: auto; }
   .app.tall .map-wrap:not(.full) .map-notes { max-width: calc(100% - 24px); }
   .map-wrap.full .map-notes { top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); }
-  .map-empty { margin: 0; padding: 7px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.95); color: var(--sub); font-size: 0.82rem; font-weight: 600; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.12); }
+  /* v8.2: 지도 좌상단은 슬림 1줄 칩만 두고, "찍을 장소 없음" 안내는 지도 하단 작은 캡션으로 옮겨 지도 시야를 넓힌다 */
+  .map-foot-notes { position: absolute; z-index: 735; left: 50%; bottom: 82px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: calc(100% - 28px); pointer-events: none; }
+  .map-wrap.full .map-foot-notes { bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .map-empty { margin: 0; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.84); color: var(--sub); font-size: 0.7rem; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 8px rgba(20, 45, 90, 0.1); }
   .map-retry { min-height: 44px; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 0.8rem; font-weight: 600; text-align: left; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.12); }
-  .map-fail[hidden], .map-empty[hidden], .map-retry[hidden] { display: none; }
+  .map-fail[hidden], .map-empty[hidden], .map-retry[hidden], .live-msg[hidden] { display: none; }
   .map-full { position: absolute; z-index: 700; right: 12px; top: 12px; width: 40px; height: 40px; border-radius: 14px; border: 0; background: #fff; color: var(--ink); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.16); }
   .map-wrap.full .map-full { top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
   .map-wrap .leaflet-top .leaflet-control-zoom { margin-top: 58px; }
@@ -253,24 +276,18 @@
   .pad-btn:disabled { opacity: 0.35; cursor: default; }
   .pad-btn:active:not(:disabled) { transform: translateY(1px); }
 
-  /* --- 같은 지역 실시간 위치 공유 --- */
-  .live-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; max-width: 100%; }
-  .live-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; max-width: 100%; }
-  .live-toggle { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 5px 10px; border: 1px solid #d6e6fb; border-radius: 999px; background: rgba(255, 255, 255, 0.96); color: var(--ink); font-size: 0.76rem; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.14); }
-  .live-toggle .live-state { display: inline-block; min-width: 28px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--todo-bg); color: var(--todo); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.03em; }
+  /* --- 같은 지역 실시간 위치 공유 (v8.2: 지도 좌상단 반투명 슬림 1줄 칩) --- */
+  .live-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 100%; }
+  .live-row { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; max-width: 100%; }
+  .live-toggle { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 4px 9px; border: 1px solid rgba(206, 224, 249, 0.9); border-radius: 999px; background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--ink); font-size: 0.74rem; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 8px rgba(20, 45, 90, 0.12); }
+  .live-toggle .live-state { display: inline-block; min-width: 24px; text-align: center; padding: 1px 5px; border-radius: 999px; background: var(--todo-bg); color: var(--todo); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.03em; }
   .live-toggle.on { border-color: var(--blue); background: var(--blue); color: #fff; }
   .live-toggle.on .live-state { background: #fff; color: var(--blue); }
   .live-toggle:active { transform: translateY(1px); }
-  .live-count { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.96); color: var(--blue); font-size: 0.72rem; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.12); }
-  .live-count[hidden], .live-nick[hidden], .live-nick-edit[hidden], .live-msg[hidden], .live-meta[hidden] { display: none; }
-  .live-nick, .live-nick-cancel { min-height: 28px; padding: 3px 9px; border: 1px dashed #9dbcf0; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--sub); font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
-  .live-nick-edit { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-  .live-nick-empty, .live-nick-clear { min-height: 30px; padding: 3px 8px; border: 1px solid #c9dbf5; border-radius: 10px; background: #fff; color: var(--sub); font-size: 0.68rem; font-weight: 800; white-space: nowrap; }
-  .live-nick-clear { color: var(--danger); border-color: #f6cfc8; background: #fff5f3; }
-  .live-nick-input { width: 84px; min-height: 30px; padding: 3px 8px; border: 1.5px solid var(--blue); border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.76rem; font-weight: 700; }
-  .live-nick-save { min-height: 30px; padding: 3px 9px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-size: 0.7rem; font-weight: 800; }
-  .live-meta { margin: 0; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); color: var(--sub); font-size: 0.66rem; font-weight: 700; }
-  .live-msg { margin: 0; max-width: 218px; padding: 7px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.97); color: var(--blue); font-size: 0.74rem; font-weight: 700; line-height: 1.4; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.14); }
+  .live-count { display: inline-flex; align-items: center; min-height: 26px; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--blue); font-size: 0.7rem; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 8px rgba(20, 45, 90, 0.1); }
+  .live-count[hidden], .live-meta[hidden], .live-msg[hidden] { display: none; }
+  .live-meta { margin: 0; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); color: var(--sub); font-size: 0.64rem; font-weight: 700; white-space: nowrap; }
+  .live-msg { margin: 0; max-width: 232px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: var(--blue); font-size: 0.72rem; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 3px 10px rgba(20, 45, 90, 0.14); }
   .live-msg.err { color: var(--danger); background: #fff5f3; }
   .live-user { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 2px; pointer-events: none; }
   .live-user-nick { display: inline-block; max-width: 124px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1.5px solid var(--coral); color: var(--ink); font-size: 0.72rem; font-weight: 800; box-shadow: 0 3px 10px rgba(20, 45, 90, 0.2); }
@@ -1087,10 +1104,17 @@
       <button type="button" class="icon-btn bgm-btn" id="bgm-toggle" aria-label="배경음악(BGM) 켜기/끄기" aria-pressed="true">🔊</button>
       <button type="button" class="icon-btn" id="trip-settings" aria-label="설정"><svg class="ic" style="width:20px;height:20px"><use href="#ic-gear"/></svg></button>
     </div>
-    <div class="tb-row tb-row2">
+    <div class="tb-row tb-row2" id="tb-row2">
       <button type="button" class="icon-btn char-btn tb-pill" id="char-btn" aria-label="캐릭터 변경" aria-haspopup="dialog"><span class="char-avatar" id="char-btn-char" aria-hidden="true"></span><span class="tb-pill-t">캐릭터</span></button>
+      <button type="button" class="name-chip tb-pill" id="main-name-chip" aria-label="캐릭터 이름 입력" title="캐릭터 이름 입력"><span class="name-chip-ico" aria-hidden="true">👤</span><span class="name-chip-t" id="main-name-text">이름 없음</span><span class="name-chip-edit" aria-hidden="true">✎</span></button>
       <button type="button" class="icon-btn setup-btn tb-pill" id="trip-setup-btn" aria-label="여행 일정·가는 곳·스케줄 등록" aria-haspopup="dialog"><svg class="ic" style="width:18px;height:18px"><use href="#ic-plus"/></svg><span class="tb-pill-t">일정 등록</span></button>
       <button type="button" class="quest-btn tb-pill" data-open-quest aria-haspopup="dialog"><svg class="ic"><use href="#ic-list"/></svg>예약 <span class="quest-count">0/0</span></button>
+      <div class="name-edit-bar" id="main-name-edit" hidden>
+        <input class="name-edit-input" id="main-name-input" type="text" maxlength="12" placeholder="캐릭터 이름 (최대 12자)" aria-label="캐릭터 이름" autocomplete="off">
+        <button type="button" class="name-edit-save" id="main-name-save">확인</button>
+        <button type="button" class="name-edit-clear" id="main-name-clear" aria-label="이름 지우기" title="이름 지우기">×</button>
+        <button type="button" class="name-edit-cancel" id="main-name-cancel">취소</button>
+      </div>
     </div>
   </header>
   <nav class="tabs" id="tabs" role="tablist" aria-label="날짜별 스테이지"></nav>
@@ -1099,23 +1123,15 @@
     <div class="map-notes">
       <div class="live-panel" id="live-panel" role="group" aria-label="같은 지역 실시간 위치 공유">
         <div class="live-row">
-          <button type="button" class="live-toggle" id="live-toggle" aria-pressed="false">📍 위치 공유 <span class="live-state" id="live-state">OFF</span></button>
-          <span class="live-count" id="live-count" hidden>같은 지역 0명</span>
+          <button type="button" class="live-toggle" id="live-toggle" aria-pressed="false" aria-label="위치 공유 켜기">📍 공유 <span class="live-state" id="live-state">OFF</span></button>
+          <span class="live-count" id="live-count" hidden>· 0명</span>
+          <span class="live-meta" id="live-meta" hidden></span>
         </div>
-        <div class="live-row">
-          <button type="button" class="live-nick" id="live-nick" aria-label="닉네임 수정">닉네임 · 이름 없음</button>
-          <span class="live-nick-edit" id="live-nick-edit" hidden>
-            <input class="live-nick-input" id="live-nick-input" type="text" maxlength="12" placeholder="이름 (12자)" aria-label="닉네임" autocomplete="off">
-            <button type="button" class="live-nick-save" id="live-nick-save">저장</button>
-            <button type="button" class="live-nick-empty" id="live-nick-empty" aria-label="이름을 비워 두기">비워 두기</button>
-            <button type="button" class="live-nick-clear" id="live-nick-clear" aria-label="이름 지우기">이름 지우기</button>
-            <button type="button" class="live-nick-cancel" id="live-nick-cancel">취소</button>
-          </span>
-        </div>
-        <p class="live-meta" id="live-meta"></p>
-        <p class="live-msg" id="live-msg" role="status" aria-live="polite" hidden></p>
       </div>
       <button type="button" class="map-retry" id="map-retry" hidden>지도 일부를 못 불러왔어요 · 다시 불러오기</button>
+    </div>
+    <div class="map-foot-notes">
+      <p class="live-msg" id="live-msg" role="status" aria-live="polite" hidden></p>
       <p class="map-empty" id="map-empty" hidden>이 날은 지도에 찍을 장소가 없어요.</p>
     </div>
     <p class="map-fail" id="map-fail" hidden>지도를 불러오지 못했어요.<br>일정 목록은 아래에서 그대로 볼 수 있어요.</p>
@@ -2099,21 +2115,8 @@ var TripMap = (function () {
   }
   function drawLabels(L, map, layer, view) {
     layer.clearLayers();
-    if (!map._loaded) { return; }
-    view.segments.forEach(function (s) {
-      var show = view.moving ? s.j === view.step : s.j === view.step + 1;
-      if (s.skip || !show) { return; }
-      var zoom = map.getZoom();
-      if (map.project(s.from, zoom).distanceTo(map.project(s.to, zoom)) < LABEL_MIN_PX) { return; }
-      var hasPath = !!(s.path && s.path.length >= 2);
-      var mid = hasPath ? alongPath(s.path, 0.5) : along(curve(s.from, s.to, s.mode === 'plane' ? BEND.plane : BEND.other), 0.5);
-      var text = s.label || s.move || '직선 ' + distText(km(s.from, s.to));
-      var cls = 'dist' + (view.moving ? ' active' : '') + (hasPath ? ' above' : '');
-      L.marker(mid, {
-        icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="' + cls + '">' + esc(text) + '</div>' }),
-        interactive: false, keyboard: false, zIndexOffset: 500
-      }).addTo(layer);
-    });
+    /* v8.2: 지도 위 파란 거리 라벨(예: 🚗 자동차 23.6km · 약 27분)은 좁은 폰에서 핀·상단 칩과 겹쳐 지도를 답답하게 해서 표시하지 않는다.
+       이동 거리·시간은 아래 일정 카드의 이동 배지에 크게 그대로 표시된다. 지도에는 실제 도로선·핀·이동 캐릭터만 남긴다. */
   }
 
   /* ---------- 화면 맞추기 ---------- */
@@ -3323,24 +3326,21 @@ var TripStore = (function () {
     return Object.keys(live.users).length + (live.myPos ? 1 : 0);
   }
   function renderLiveUi() {
-    var btn = byId('live-toggle'), st = byId('live-state'), count = byId('live-count'), nick = byId('live-nick'), meta = byId('live-meta');
+    var btn = byId('live-toggle'), st = byId('live-state'), count = byId('live-count'), meta = byId('live-meta');
     if (!btn) { return; }
     btn.setAttribute('aria-pressed', live.on ? 'true' : 'false');
     btn.classList.toggle('on', live.on);
+    btn.setAttribute('aria-label', live.on ? '위치 공유 끄기' : '위치 공유 켜기');
     if (st) { st.textContent = live.on ? 'ON' : 'OFF'; }
+    /* v8.2: OFF일 때는 `📍 공유 OFF` 한 줄만. ON일 때만 `· N명` + `제주 · 공유 중`을 같은 줄에 간결하게 보여 준다. */
     if (count) {
       count.hidden = !live.on;
-      count.textContent = '같은 지역 ' + liveCount() + '명';
+      count.textContent = '· ' + liveCount() + '명';
+      count.setAttribute('aria-label', '같은 지역 ' + liveCount() + '명');
     }
-    if (nick) { nick.textContent = '닉네임 · ' + (live.nick || '이름 없음'); }
     if (meta) {
-      if (live.on) {
-        meta.textContent = live.regionKey + ' · ' + (live.myPos ? '내 위치 공유 중' : '위치 확인 중…');
-      } else {
-        var tripKey = normalizeRegion(tripRegion());
-        meta.textContent = tripKey ? (tripKey + ' · 위치 공유 꺼짐') : '여행지를 정하면 같은 지역끼리 보여요';
-      }
-      meta.hidden = false;
+      if (live.on) { meta.textContent = live.regionKey + ' · ' + (live.myPos ? '공유 중' : '위치 확인 중…'); }
+      meta.hidden = !live.on;
     }
   }
   function updateMeMarker() {
@@ -3590,18 +3590,28 @@ var TripStore = (function () {
   function toggleLive() {
     if (live.on) { stopLive(false); } else { startLive(); }
   }
-  function openNickEdit() {
-    var box = byId('live-nick-edit'), inp = byId('live-nick-input'), btn = byId('live-nick');
-    if (!box || !inp || !btn) { return; }
-    box.hidden = false;
-    btn.hidden = true;
-    inp.value = live.nick;
+  /* v8.2: 메인 화면 상단 액션 줄의 캐릭터 이름 칩 — 탭하면 그 자리에서 인라인 입력 바(확인 · × 지우기 · 취소)로 바꾼다.
+     캐릭터 모달의 이름 칸과 위치 공유 닉네임과 같은 상태(live.nick)·저장 키(live-nick)를 쓴다. */
+  function openMainNameEdit() {
+    var row = byId('tb-row2'), bar = byId('main-name-edit'), inp = byId('main-name-input');
+    if (!row || !bar || !inp) { return; }
+    bar.hidden = false;
+    row.classList.add('editing-name');
+    inp.value = live.nick || '';
     try { inp.focus(); inp.select(); } catch (e) { /* 무시 */ }
   }
-  function closeNickEdit() {
-    var box = byId('live-nick-edit'), btn = byId('live-nick');
-    if (box) { box.hidden = true; }
-    if (btn) { btn.hidden = false; }
+  function closeMainNameEdit(refocus) {
+    var row = byId('tb-row2'), bar = byId('main-name-edit'), chip = byId('main-name-chip');
+    var wasOpen = !!(bar && !bar.hidden);
+    if (bar) { bar.hidden = true; }
+    if (row) { row.classList.remove('editing-name'); }
+    if (wasOpen && refocus && chip && chip.offsetParent) {
+      try { chip.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
+    }
+  }
+  function saveMainName() {
+    var inp = byId('main-name-input');
+    commitNick(inp ? inp.value : '', 'empty');
   }
   function commitNick(v, how) {
     var name = sanitizeNick(v);
@@ -3612,50 +3622,50 @@ var TripStore = (function () {
     } else {
       store.set(LIVE_NICK_KEY, name);
     }
-    closeNickEdit();
+    closeMainNameEdit(true);
     renderLiveUi();
     syncCharNameUi();
     var msg = byId('char-name-msg');
     if (msg) {
       msg.textContent = name ? ('이름을 저장했어요 · ' + name) : (how === 'clear' ? '이름을 지웠어요. 위치 공유에는 익명으로 표시돼요.' : '이름을 비워 두었어요. 위치 공유에는 익명으로 표시돼요.');
     }
-    liveMessage(name ? ('닉네임을 저장했어요 · ' + name) : (how === 'clear' ? '이름을 지웠어요. 위치 공유에는 익명으로 표시돼요.' : '이름을 비워 두었어요. 위치 공유에는 익명으로 표시돼요.'), false, 3000);
+    liveMessage(name ? ('이름을 저장했어요 · ' + name) : (how === 'clear' ? '이름을 지웠어요. 위치 공유에는 익명으로 표시돼요.' : '이름을 비워 두었어요. 위치 공유에는 익명으로 표시돼요.'), false, 3000);
     if (live.on && live.myPos) { live.lastPush = 0; queueLivePush(); }
     return name;
   }
-  function saveNick() {
-    var inp = byId('live-nick-input');
-    commitNick(inp ? inp.value : '', 'empty');
-  }
-  function clearNick(how) { commitNick('', how); }
   function syncCharNameUi() {
     var now = byId('char-name-now');
     if (now) { now.textContent = live.nick ? '이름 · ' + live.nick : '이름 없음'; }
     var inp = byId('char-name-input');
     if (inp && doc.activeElement !== inp) { inp.value = live.nick || ''; }
-    var liveInp = byId('live-nick-input');
-    var editBox = byId('live-nick-edit');
-    if (liveInp && editBox && editBox.hidden) { liveInp.value = live.nick || ''; }
+    var mtext = byId('main-name-text'), chip = byId('main-name-chip');
+    if (mtext) { mtext.textContent = live.nick || '이름 없음'; }
+    if (chip) {
+      chip.classList.toggle('named', !!live.nick);
+      chip.setAttribute('aria-label', live.nick ? ('캐릭터 이름 수정 · ' + live.nick) : '캐릭터 이름 입력');
+      chip.title = live.nick ? ('캐릭터 이름 수정 · ' + live.nick) : '캐릭터 이름 입력';
+    }
+    var minp = byId('main-name-input');
+    var bar = byId('main-name-edit');
+    if (minp && bar && bar.hidden) { minp.value = live.nick || ''; }
   }
   function initLive() {
     live.nick = loadNick();
     var btn = byId('live-toggle');
     if (btn) { btn.onclick = toggleLive; }
-    var nick = byId('live-nick');
-    if (nick) { nick.onclick = openNickEdit; }
-    var save = byId('live-nick-save');
-    if (save) { save.onclick = saveNick; }
-    var empty = byId('live-nick-empty');
-    if (empty) { empty.onclick = function () { clearNick('empty'); }; }
-    var clear = byId('live-nick-clear');
-    if (clear) { clear.onclick = function () { clearNick('clear'); }; }
-    var cancel = byId('live-nick-cancel');
-    if (cancel) { cancel.onclick = function () { closeNickEdit(); renderLiveUi(); }; }
-    var inp = byId('live-nick-input');
-    if (inp) {
-      inp.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter') { ev.preventDefault(); saveNick(); }
-        else if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); closeNickEdit(); renderLiveUi(); }
+    var chip = byId('main-name-chip');
+    if (chip) { chip.onclick = openMainNameEdit; }
+    var msave = byId('main-name-save');
+    if (msave) { msave.onclick = saveMainName; }
+    var mclear = byId('main-name-clear');
+    if (mclear) { mclear.onclick = function () { commitNick('', 'clear'); }; }
+    var mcancel = byId('main-name-cancel');
+    if (mcancel) { mcancel.onclick = function () { closeMainNameEdit(true); }; }
+    var minp = byId('main-name-input');
+    if (minp) {
+      minp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); saveMainName(); }
+        else if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); closeMainNameEdit(true); }
       });
     }
     window.addEventListener('pagehide', function () { if (live.on) { stopLive(true); } });
@@ -4188,7 +4198,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v8.1';
+  var APP_VERSION = 'v8.2';
   var APP_VERSION_DATE = '2026-12-22';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
