@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com 'wasm-unsafe-eval' 'sha256-C7nd5dIfzBDvi9qVKuPJ1Q9CXhClLnYbTb0hFwvgIrY='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com 'wasm-unsafe-eval' 'sha256-tL5qG5ToQLGSLWQd0m9d28/OozuuDyx3xVEbL2EG+68='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1519,6 +1519,65 @@
   .app.view-schedule .tb-row2 .quest-btn { flex: 1 1 0; }
   .app-title .t { font-size: 0.94rem; line-height: 1.25; }
   .app-title .s { white-space: normal; overflow: visible; text-overflow: clip; font-size: 0.69rem; line-height: 1.24; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
+  /* --- v10.1: 사진으로 맛집·장소 가져오기 + 즐겨찾기 일정 넣기/빼기 토글 --- */
+  .fav-photo-add { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; margin: 0 0 10px; padding: 12px 14px; border-radius: 16px; border: 1.5px dashed #8fb6f2; background: linear-gradient(135deg, #f2f8ff, #eaf3ff); color: var(--blue); text-align: left; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08); min-height: 56px; }
+  .fav-photo-add b { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; }
+  .fav-photo-add span { font-size: 0.72rem; font-weight: 600; color: var(--sub); line-height: 1.4; }
+  .fav-photo-add:active { transform: translateY(1px); }
+  .fav-status-chips { margin-top: -2px; }
+  .fav-status-chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .fav-card.in-trip { box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14); }
+  .fav-badge { flex: none; font-size: 0.66rem; font-weight: 800; border-radius: 999px; padding: 3px 8px; white-space: nowrap; line-height: 1.25; }
+  .fav-badge.in { color: #0b6b47; background: var(--ok-bg); border: 1px solid #bfe8d0; }
+  .fav-badge.out { color: var(--sub); background: #eef2f7; border: 1px solid var(--line); }
+  .fav-info { display: grid; gap: 3px; padding: 7px 9px; border-radius: 11px; background: #f6faff; font-size: 0.78rem; color: var(--ink); font-weight: 600; line-height: 1.4; }
+  .fav-info p { margin: 0; overflow-wrap: anywhere; }
+  .fav-info a.fav-tel { color: var(--blue); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+  .fav-actions .fav-remove-day { grid-column: 1 / -1; min-height: 40px; justify-content: center; background: #fff; color: var(--danger); border: 1.5px solid #f0b9b1; font-weight: 800; box-shadow: none; }
+  .fav-actions .fav-remove-day:active { transform: translateY(1px); }
+  .step-tel { display: inline-flex; align-items: center; gap: 4px; margin: 2px 2px 0; font-size: 0.84rem; font-weight: 800; color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+  .focr-panel .modal-head h2 { font-size: 1.06rem; }
+  .focr-preview { margin-top: 12px; }
+  .focr-preview[hidden] { display: none; }
+  .focr-head h3 { margin: 0 0 2px; font-size: 0.95rem; font-weight: 800; }
+  .focr-head p { margin: 0 0 6px; font-size: 0.78rem; color: var(--sub); font-weight: 700; }
+  .focr-note { margin: 0 0 9px; padding: 7px 10px; border-radius: 11px; background: #fff6e5; color: #8a5a00; font-size: 0.74rem; font-weight: 700; line-height: 1.45; }
+  .focr-rows { display: grid; gap: 8px; }
+  .focr-row { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 9px 10px; display: grid; gap: 7px; }
+  .focr-row.off { opacity: 0.5; }
+  .focr-row[data-lookup="pending"] { border-color: #9dbcf0; }
+  .focr-top { display: flex; align-items: center; gap: 6px; }
+  .focr-chk { width: 20px; height: 20px; accent-color: var(--blue); flex: none; }
+  .focr-name { flex: 1; min-width: 0; padding: 8px 9px; font-size: 0.9rem; font-weight: 800; border-radius: 11px; }
+  .focr-del { flex: none; width: 34px; min-height: 34px; border-radius: 10px; }
+  .focr-mid { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .focr-cat { width: auto; flex: none; padding: 6px 24px 6px 9px; font-size: 0.78rem; font-weight: 800; border-radius: 10px; background-position: right 6px center; }
+  .focr-status { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .focr-pill { display: inline-flex; align-items: center; font-size: 0.66rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #eef2f7; color: var(--sub); white-space: nowrap; }
+  .focr-pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .focr-pill.warn { background: #fff0e6; color: #b45309; }
+  .focr-pill.look { background: var(--blue-soft); color: var(--blue); }
+  .focr-info { display: grid; gap: 4px; }
+  .focr-field { display: grid; gap: 2px; font-size: 0.68rem; font-weight: 800; color: var(--sub); }
+  .focr-field input { padding: 7px 9px; font-size: 0.82rem; border-radius: 10px; }
+  .focr-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .focr-lookup-btn { min-height: 34px; padding: 5px 10px; font-size: 0.74rem; border-radius: 10px; }
+  .focr-nv { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 10px; border-radius: 10px; background: #e7f9ee; color: #087a3c; border: 1px solid #bfe8d0; font-size: 0.74rem; font-weight: 800; text-decoration: none; }
+  .focr-manual { width: 100%; justify-content: center; margin-top: 8px; min-height: 42px; }
+  .focr-lookup-note { margin: 9px 0 10px; font-size: 0.7rem; color: var(--muted); line-height: 1.45; }
+  .focr-preview .px-btn.primary.big { width: 100%; justify-content: center; min-height: 50px; font-size: 1rem; }
+  #focr-raw { margin-top: 9px; }
+  .fdp-panel { max-height: 80vh; }
+  .fdp-place { margin: 6px 0 10px; font-size: 0.88rem; font-weight: 800; color: var(--ink); }
+  .fdp-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 7px; }
+  .fdp-day { border: 1.5px solid var(--line); background: #fff; border-radius: 13px; padding: 9px 8px; min-height: 58px; display: grid; gap: 1px; justify-items: center; align-content: center; }
+  .fdp-day b { font-size: 0.86rem; font-weight: 800; color: var(--ink); }
+  .fdp-day span { font-size: 0.68rem; font-weight: 700; color: var(--sub); }
+  .fdp-day em { font-style: normal; font-size: 0.6rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 1px 6px; }
+  .fdp-day.current, .fdp-day[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+  .fdp-note { margin: 10px 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
+  .quick-place-ocr { margin-top: 5px; border-color: #bfd7fb; background: #f3f8ff; }
+  @media print { .fav-photo-add, .fav-status-chips { display: none !important; } }
 </style>
 <noscript><style>
   /* 스크립트가 꺼진 브라우저: 안내만 보여 준다 */
@@ -1691,6 +1750,7 @@
         <button type="button" class="qchip" data-quick="move">교통</button>
       </div>
       <button type="button" class="quick-ocr" id="quick-ocr-btn">📷 계획표 사진으로 자동 입력<span>계획표·일정표 사진을 읽어 날짜별로 등록</span></button>
+      <button type="button" class="quick-ocr quick-place-ocr" id="quick-place-ocr-btn">📷 장소 사진에서 불러오기<span>맛집·명소 사진에서 이름·주소·전화를 읽어 즐겨찾기로</span></button>
     </section>
     <div class="stage-card" id="stage-card">
       <p class="stage-top"><span class="stage-no" id="stage-no"></span><span id="stage-done"></span></p>
@@ -1780,6 +1840,51 @@
   </div>
 </div>
 
+<div class="modal" id="fav-ocr-modal" role="dialog" aria-modal="true" aria-labelledby="focr-h">
+  <div class="modal-panel focr-panel">
+    <div class="modal-head">
+      <div><p class="setup-kicker">PHOTO PLACE IMPORT</p><h2 id="focr-h">📷 사진으로 맛집·장소 추가</h2></div>
+      <button type="button" class="modal-close" id="focr-close" aria-label="닫기">×</button>
+    </div>
+    <section class="ocr-pick" aria-label="맛집·장소 사진 고르기">
+      <p class="ocr-guide">네이버 플레이스 캡처·지도·간판·명함 사진을 고르면 가게·장소 이름과 주소·전화·영업시간을 읽어 즐겨찾기 후보로 모아요. 여러 장을 한 번에 고를 수 있고, 글자 인식은 이 브라우저 안에서만 무료로 처리돼요.</p>
+      <label class="ocr-file-btn" for="focr-file"><span aria-hidden="true">📷</span> 사진 선택 · 여러 장 가능</label>
+      <input type="file" id="focr-file" class="sr ocr-file-input" accept="image/*" multiple aria-label="맛집·장소 사진 선택 (여러 장 가능)">
+      <p class="ocr-file-name" id="focr-file-name"></p>
+      <div class="ocr-prog" id="focr-prog" hidden>
+        <div class="ocr-bar"><span id="focr-bar-fill"></span></div>
+        <p class="ocr-prog-text" id="focr-prog-text" role="status" aria-live="polite">사진에서 글자 읽는 중…</p>
+      </div>
+      <p class="search-status err" id="focr-err" role="alert"></p>
+    </section>
+    <section class="focr-preview" id="focr-preview" hidden aria-label="인식한 장소 미리보기">
+      <div class="focr-head"><h3>인식한 장소 미리보기</h3><p id="focr-summary" role="status"></p></div>
+      <p class="focr-note">배경이 복잡한 지도 이미지는 글자가 일부 빠질 수 있어요. 빠진 곳은 직접 추가하거나 수정해 주세요.</p>
+      <div id="focr-rows" class="focr-rows"></div>
+      <button type="button" class="px-btn focr-manual" id="focr-add-manual">+ 직접 한 곳 추가</button>
+      <details class="ocr-raw" id="focr-raw">
+        <summary>인식 결과 텍스트 보기·고치기</summary>
+        <p class="ocr-raw-hint">글자를 잘못 읽었으면 아래에서 고쳐 [이 텍스트로 다시 정리]를 눌러 주세요.</p>
+        <textarea class="input ocr-raw-text" id="focr-raw-text" rows="6" aria-label="사진에서 인식한 텍스트"></textarea>
+        <button type="button" class="px-btn" id="focr-reparse">이 텍스트로 다시 정리</button>
+      </details>
+      <p class="focr-lookup-note">주소·전화·좌표는 OpenStreetMap Nominatim에서 자동으로 찾아요(한 번에 8곳까지). 작은 식당은 전화번호가 없을 수 있어 [네이버 정보]로 확인해 주세요.</p>
+      <button type="button" class="px-btn primary big" id="focr-save">즐겨찾기에 추가 (0곳)</button>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="fav-day-pick" role="dialog" aria-modal="true" aria-labelledby="fdp-h">
+  <div class="modal-panel fdp-panel">
+    <div class="modal-head">
+      <div><p class="setup-kicker">ADD TO ITINERARY</p><h2 id="fdp-h">일정에 넣기</h2></div>
+      <button type="button" class="modal-close" id="fdp-close" aria-label="닫기">×</button>
+    </div>
+    <p class="fdp-place" id="fdp-place"></p>
+    <div class="fdp-days" id="fdp-days" role="group" aria-label="DAY 선택"></div>
+    <p class="fdp-note">DAY를 누르면 그날 일정 끝에 바로 추가돼요. 즐겨찾기에는 그대로 남아 있어요.</p>
+  </div>
+</div>
 <div class="modal" id="quest" role="dialog" aria-modal="true" aria-labelledby="quest-h">
   <div class="modal-panel" id="quest-panel">
     <div class="modal-head"><h2 id="quest-h">예약 · 여행 정보</h2><button type="button" class="modal-close" id="quest-close" aria-label="닫기">×</button></div>
@@ -1922,6 +2027,7 @@
     <section class="setup-sec" aria-labelledby="setup-3">
       <h3 id="setup-3"><span class="setup-n">3</span>여행 스케줄 등록</h3>
       <button type="button" class="ocr-entry" id="s-ocr-btn">📷 계획표 사진으로 자동 입력</button>
+      <button type="button" class="ocr-entry" id="s-photo-import-btn">📷 장소 사진에서 불러오기</button>
       <div class="field"><label for="s-day">DAY</label><select class="input" id="s-day"></select></div>
       <div class="cat-chips" id="s-cat-chips" role="group" aria-label="스케줄 카테고리"></div>
       <div class="row-2">
@@ -3911,6 +4017,12 @@ var TripStore = (function () {
     if (s.rsv && s.rsv.text) { li.appendChild(el('span', 'rsv ' + (s.rsv.cls || ''), s.rsv.text)); }
     var more = el('div', 'more');
     if (s.note) { more.appendChild(el('p', 'note', s.note)); }
+    if (s.phone) {
+      var telA = el('a', 'step-tel', '📞 ' + s.phone);
+      telA.href = 'tel:' + String(s.phone).replace(/[^\d+]/g, '');
+      telA.setAttribute('data-step-tel', '');
+      more.appendChild(telA);
+    }
     if (s.facts && s.facts.length) {
       var dl = el('dl', 'facts');
       s.facts.forEach(function (f) {
@@ -5188,8 +5300,8 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.0';
-  var APP_VERSION_DATE = '2026-12-22';
+  var APP_VERSION = 'v10.1';
+  var APP_VERSION_DATE = '2026-12-23';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
   var bgmSettings = { bgm: true, volume: BGM_DEFAULT_VOLUME };
@@ -6640,6 +6752,11 @@ var TripStore = (function () {
     var body = byId('editor-body');
     body.textContent = '';
     body.appendChild(el('p', 'quick-where', 'DAY ' + (state.day + 1) + (day && day.tab ? ' · ' + day.tab : '') + ' 일정 끝에 바로 추가돼요.'));
+    var qPhotoBtn = el('button', 'ocr-entry', '📷 장소 사진에서 불러오기');
+    qPhotoBtn.type = 'button';
+    qPhotoBtn.id = 'q-photo-import';
+    qPhotoBtn.onclick = function () { openFavPhotoImport(); };
+    body.appendChild(qPhotoBtn);
 
     var chipBtns = [];
     function catNow() {
@@ -7785,20 +7902,23 @@ var TripStore = (function () {
   /* ---------- v8: 장소 즐겨찾기 (별표 ★ · 카테고리 색) ---------- */
   var FAV_CATS = [
     ['food', '맛집', '#f97316'],
-    ['stay', '숙소', '#7c3aed'],
+    ['cafe', '카페', '#92400e'],
     ['sight', '명소', '#2563eb'],
+    ['stay', '숙소', '#7c3aed'],
     ['shop', '쇼핑', '#ec4899'],
     ['other', '일정/기타', '#059669']
   ];
   function favCatInfo(cat) {
+    if (cat === 'cafe') { return FAV_CATS[1]; }
     for (var i = 0; i < FAV_CATS.length; i += 1) { if (FAV_CATS[i][0] === cat) { return FAV_CATS[i]; } }
-    return FAV_CATS[4];
+    return FAV_CATS[FAV_CATS.length - 1];
   }
   function favCatOfKind(kind) {
-    if (kind === 'food' || kind === 'stay' || kind === 'sight' || kind === 'shop') { return kind; }
+    if (kind === 'food' || kind === 'cafe' || kind === 'stay' || kind === 'sight' || kind === 'shop') { return kind; }
     return 'other';
   }
   function favCatToKind(cat) {
+    if (cat === 'cafe') { return 'food'; }
     if (cat === 'food' || cat === 'stay' || cat === 'sight' || cat === 'shop') { return cat; }
     return 'other';
   }
@@ -7881,122 +8001,7 @@ var TripStore = (function () {
   function addFavToToday(id) {
     var f = findFav(id);
     if (!f) { return; }
-    addFoundPlace(favCatToKind(f.cat), f.name, f.place || '', f.geo || null);
-    showToast('DAY ' + (state.day + 1) + ' 일정에 「' + f.name + '」을 추가했어요');
-  }
-  function renderFavsScreen() {
-    var box = byId('screen-favs');
-    if (!box) { return; }
-    var top0 = box.scrollTop;
-    box.textContent = '';
-    var head = el('div', 'scr-head');
-    head.appendChild(el('h2', '', '★ 장소 즐겨찾기'));
-    head.appendChild(el('p', 'scr-sub', '검색 결과·일정 카드·지도에서 별표(★)를 누르면 카테고리 색으로 여기에 모여요.'));
-    box.appendChild(head);
-    var chips = el('div', 'fav-chips');
-    chips.setAttribute('role', 'group');
-    chips.setAttribute('aria-label', '즐겨찾기 카테고리 필터');
-    var counts = { all: favs.length };
-    FAV_CATS.forEach(function (c) { counts[c[0]] = 0; });
-    favs.forEach(function (f) { var ci = favCatInfo(f.cat); counts[ci[0]] = (counts[ci[0]] || 0) + 1; });
-    function addChip(cat, label, color) {
-      var b = el('button', 'fav-chip');
-      b.type = 'button';
-      b.setAttribute('data-fav-filter', cat);
-      b.setAttribute('aria-pressed', favFilter === cat ? 'true' : 'false');
-      if (color) { var dot = el('span', 'dot'); dot.style.setProperty('--c', color); b.appendChild(dot); }
-      b.appendChild(doc.createTextNode(label + ' ' + (counts[cat] || 0)));
-      chips.appendChild(b);
-    }
-    addChip('all', '전체', '');
-    FAV_CATS.forEach(function (c) { addChip(c[0], c[1], c[2]); });
-    box.appendChild(chips);
-    var list = favs.filter(function (f) { return favFilter === 'all' || favCatInfo(f.cat)[0] === favFilter; });
-    if (!list.length) {
-      box.appendChild(el('p', 'fav-empty', favs.length ? '이 카테고리에 저장된 즐겨찾기가 없어요.' : '아직 즐겨찾기가 없어요. 장소 검색 결과나 일정 카드의 ☆ 별표를 눌러 보세요.'));
-      box.scrollTop = top0;
-      return;
-    }
-    list.forEach(function (f) {
-      var ci = favCatInfo(f.cat);
-      var card = el('article', 'fav-card');
-      card.style.setProperty('--fav', ci[2]);
-      card.setAttribute('data-fav-card', f.id);
-      var top = el('div', 'fav-card-top');
-      top.appendChild(el('span', 'fav-star-big', '★'));
-      var nm = el('div', 'fav-name');
-      nm.appendChild(el('b', '', f.name));
-      nm.appendChild(el('span', '', ci[1] + (f.place ? ' · ' + f.place : '') + (f.geo ? ' · ' + f.geo[0].toFixed(4) + ', ' + f.geo[1].toFixed(4) : ' · 좌표 없음')));
-      top.appendChild(nm);
-      var x = el('button', 'fav-x', '✕');
-      x.type = 'button';
-      x.setAttribute('data-fav-remove', f.id);
-      x.setAttribute('aria-label', f.name + ' 즐겨찾기 삭제');
-      top.appendChild(x);
-      card.appendChild(top);
-      var acts = el('div', 'fav-actions');
-      var add = el('button', 'px-btn primary fav-add', '+ 오늘 일정에 추가');
-      add.type = 'button';
-      add.setAttribute('data-fav-add', f.id);
-      acts.appendChild(add);
-      var q = f.name + (DATA.region ? ' ' + DATA.region : '');
-      var links = [
-        ['nv', '네이버 정보', 'https://search.naver.com/search.naver?query=' + enc(q)],
-        ['nv', '네이버 지도', 'https://map.naver.com/p/search/' + enc(q)],
-        ['kk', '카카오맵', 'https://map.kakao.com/link/search/' + enc(q)]
-      ];
-      links.forEach(function (d) {
-        var a = el('a', d[0], d[1]);
-        a.href = d[2]; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        acts.appendChild(a);
-      });
-      if (f.geo) {
-        var st = el('button', 'fav-stn', '🚌 주변 정류장·노선');
-        st.type = 'button';
-        st.setAttribute('data-fav-stn', f.id);
-        acts.appendChild(st);
-      }
-      card.appendChild(acts);
-      var rc = el('div', 'fav-recolor');
-      rc.appendChild(el('span', '', '별 색깔'));
-      FAV_CATS.forEach(function (c) {
-        var b = el('button');
-        b.type = 'button';
-        b.style.setProperty('--c', c[2]);
-        b.setAttribute('data-fav-recat', f.id);
-        b.setAttribute('data-fav-cat', c[0]);
-        b.setAttribute('aria-label', c[1] + ' 색으로 변경');
-        b.setAttribute('aria-pressed', ci[0] === c[0] ? 'true' : 'false');
-        rc.appendChild(b);
-      });
-      card.appendChild(rc);
-      box.appendChild(card);
-    });
-    box.scrollTop = top0;
-  }
-  function onFavsClick(ev) {
-    var t = ev.target;
-    var fl = t.closest ? t.closest('[data-fav-filter]') : null;
-    if (fl) { favFilter = fl.getAttribute('data-fav-filter') || 'all'; renderFavsScreen(); return; }
-    var rm = t.closest ? t.closest('[data-fav-remove]') : null;
-    if (rm) { removeFavById(rm.getAttribute('data-fav-remove')); showToast('☆ 즐겨찾기에서 뺐어요'); return; }
-    var ad = t.closest ? t.closest('[data-fav-add]') : null;
-    if (ad) { addFavToToday(ad.getAttribute('data-fav-add')); return; }
-    var rc = t.closest ? t.closest('[data-fav-recat]') : null;
-    if (rc) {
-      var f = findFav(rc.getAttribute('data-fav-recat'));
-      if (!f) { return; }
-      f.cat = favCatInfo(rc.getAttribute('data-fav-cat'))[0];
-      store.set(KEY_FAV, favs);
-      refreshFavButtons(); renderFavsScreen(); renderFavMarkers(); renderCalendarScreen();
-      showToast('별 색깔을 ' + favCatInfo(f.cat)[1] + ' 색으로 바꿨어요');
-      return;
-    }
-    var st = t.closest ? t.closest('[data-fav-stn]') : null;
-    if (st) {
-      var f2 = findFav(st.getAttribute('data-fav-stn'));
-      if (f2 && f2.geo) { openStationsFor(f2.name, f2.geo); }
-    }
+    favAddToDay(id, state.day);
   }
   function renderFavMarkers() {
     if (!tm || !tm.map || !window.L) { return; }
@@ -9382,6 +9387,8 @@ var TripStore = (function () {
   var navRestoring = false;
   var nav = { list: [], i: 0 };
   function currentModalId() {
+    if (byId('fav-day-pick') && byId('fav-day-pick').classList.contains('open')) { return 'fav-day-pick'; }
+    if (byId('fav-ocr-modal') && byId('fav-ocr-modal').classList.contains('open')) { return 'fav-ocr-modal'; }
     if (byId('v10-trip-new') && byId('v10-trip-new').classList.contains('open')) { return 'v10-trip-new'; }
     if (byId('station-modal') && byId('station-modal').classList.contains('open')) { return 'station-modal'; }
     if (byId('ocr-modal').classList.contains('open')) { return 'ocr-modal'; }
@@ -9443,7 +9450,9 @@ var TripStore = (function () {
   function closeTopModal() {
     var m = currentModalId();
     if (!m) { return false; }
-    if (m === 'station-modal') { closeStations(); }
+    if (m === 'fav-day-pick') { closeFavDayPick(); }
+    else if (m === 'fav-ocr-modal') { closeFavPhotoImport(); }
+    else if (m === 'station-modal') { closeStations(); }
     else if (m === 'ocr-modal') { closeOcr(); }
     else if (m === 'editor') { closeEditor(); }
     else if (m === 'trip-setup') { closeSetup(false); }
@@ -9544,7 +9553,8 @@ var TripStore = (function () {
     memos = (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
     var f = store.get(KEY_FAV);
     favs = Array.isArray(f) ? f.filter(function (x) { return x && typeof x === 'object' && x.id; }).map(function (x) {
-      return { id: String(x.id), name: String(x.name || ''), place: String(x.place || ''), geo: favNormalizeGeo(x.geo), cat: favCatInfo(x.cat)[0] };
+      return { id: String(x.id), name: String(x.name || ''), place: String(x.place || ''), geo: favNormalizeGeo(x.geo), cat: favCatInfo(x.cat)[0],
+        address: String(x.address || ''), phone: String(x.phone || ''), hours: String(x.hours || ''), src: String(x.src || '') };
     }) : [];
     var p = store.get(KEY_PREP);
     if (p && typeof p === 'object' && Array.isArray(p.items)) {
@@ -9567,6 +9577,7 @@ var TripStore = (function () {
       legModes = { def: TRANSPORT_MAP[lm.def] ? lm.def : 'car', legs: (lm.legs && typeof lm.legs === 'object') ? lm.legs : {} };
     } else { legModes = { def: 'car', legs: {} }; }
     favFilter = 'all';
+    favStatusFilter = 'all';
     weather = { key: '', status: 'idle', data: null, msg: '' };
     cal.y = 0; cal.m = 0; cal.sel = '';
     legOpen = '';
@@ -9752,7 +9763,7 @@ var TripStore = (function () {
   function xpAwardPhoto(kind, file) {
     if (!file) { return 0; }
     var id = 'photo:' + kind + ':' + fileSig(file);
-    var got = awardXp(id, 25, kind === 'ocr' ? '계획표 사진 OCR 업로드' : '여행 인증샷 업로드');
+    var got = awardXp(id, 25, kind === 'ocr' ? '계획표 사진 OCR 업로드' : (kind === 'place' ? '장소 사진 가져오기' : '여행 인증샷 업로드'));
     if (got) {
       xpState.photos.unshift({ id: id, name: String(file.name || '사진'), at: Date.now() });
       saveXpState();
@@ -12148,6 +12159,1077 @@ var TripStore = (function () {
     if (hasTrip || hasChar || logged) { v10OpenHub(); }
   }
 
+  /* =====================================================================
+     v10.1: 사진으로 맛집·장소 가져오기 (Tesseract.js 재사용) →
+            즐겨찾기 후보 리스트 + Nominatim 주소·전화·좌표 보강 +
+            즐겨찾기에서 일정에 넣기 / 일정에서 빼기 토글
+     ===================================================================== */
+  var FOCR_AUTO_MAX = 8;
+  var FOCR_CATS = [['food', '맛집'], ['cafe', '카페'], ['sight', '명소'], ['stay', '숙소'], ['shop', '쇼핑']];
+  var FOCR_UI_WORDS = ['리뷰', '길찾기', '거리뷰', '저장', '공유', '지도', '복사', '전화', '예약', '주문', '톡톡', '찜', '신고', '더보기',
+    '닫기', '뒤로', '검색', '메뉴', '홈', '사진', '정보', '블로그', '카페', '식당', '맛집', '명소', '숙소', '쇼핑', '영업종료', '영업시작',
+    '영업시간', '포장', '주차', '유아의자', '화장실', '단체', '안심식당', '쿠폰', '전체', '접기', '펼치기'];
+  var focr = { open: false, opener: null, seq: 0, busy: false, rows: [], idSeq: 0, autoUsed: 0, dayFavId: '' };
+  var favStatusFilter = 'all';
+
+  function focrRowById(id) {
+    for (var i = 0; i < focr.rows.length; i += 1) { if (focr.rows[i].id === id) { return focr.rows[i]; } }
+    return null;
+  }
+  function focrNormName(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, '').replace(/[()\[\]{}·.,\-_'"~!?]/g, '');
+  }
+  function focrSleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function focrRegionShort() {
+    var r = String((DATA && DATA.region) || '').trim();
+    if (!r) { return ''; }
+    var s = r.replace(/특별자치도$|특별자치시$|특별시$|광역시$|도$/g, '').trim();
+    return s || r;
+  }
+
+  /* ---------- OCR 텍스트 → 장소 후보 파서 ---------- */
+  function focrCleanLine(raw) {
+    var s = String(raw || '').replace(/\u00a0/g, ' ').replace(/[│┃]/g, '|').replace(/[ \t]+/g, ' ').trim();
+    if (!s) { return ''; }
+    s = s.replace(/^[\-–—•·*●○▶▷>»※]+[ \t]*/, '').replace(/^[|｜][ \t]*/, '').trim();
+    if (/^[\-_=~*·•.…\s]{2,}$/.test(s)) { return ''; }
+    return s;
+  }
+  function focrIsNoiseLine(raw) {
+    var s = focrCleanLine(raw);
+    if (!s) { return true; }
+    var t = s.toLowerCase().replace(/\s+/g, ' ').trim();
+    if (/^(cafe|food|spot|always|always jeju|jeju|map|지도|menu)$/.test(t)) { return true; }
+    if (/^@/.test(t)) { return true; }
+    if (/^[\d\s.,+%()\-~:：/#]+$/.test(s)) { return true; }
+    if (/(방문자\s*리뷰|블로그\s*리뷰|리뷰\s*\d|\d+\s*개?\s*리뷰|길찾기|거리뷰|민생회복|소비쿠폰|안심식당|농림축산|축산식품부|사용\s*가능\s*매장|영업\s*종료|영업\s*시작|에\s*영업|리뷰노마드|가로모드|체험단|추가됐어요|신기능)/.test(s)) { return true; }
+    if (/^(저장|공유|포장|단체\s*이용|유아|주차|남녀|화장실|예약|주문|혜택|쿠폰|찜|톡톡|신고|복사|지도|더보기|닫기|뒤로|검색|전체\s*보기|접기|펼치기)/.test(s)) { return true; }
+    if (/^[~+\-|]+$/.test(s)) { return true; }
+    var parts = s.split(/\s*,\s*/);
+    if (parts.length >= 2) {
+      var hits = parts.filter(function (p) { return /(포장|단체|유아|주차|화장실|예약|와이파이|반려|금연|콘센트|테라스|룸|주류|대관|가능)/.test(p); }).length;
+      if (hits >= 2) { return true; }
+    }
+    return false;
+  }
+  function focrFindPhone(raw) {
+    var s = focrCleanLine(raw);
+    var m = /(0507[-.\s]?\d{3,4}[-.\s]?\d{4}|0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}|1[5-9]\d{2}[-.\s]?\d{4})/.exec(s);
+    if (!m) { return ''; }
+    return m[1].replace(/\s+/g, '-').replace(/\./g, '-');
+  }
+  function focrFindAddress(raw) {
+    var s = focrCleanLine(raw);
+    if (!s) { return ''; }
+    s = s.replace(/[~+]+/g, ' ').replace(/\s+/g, ' ').trim();
+    s = s.replace(/\s*(지도|복사)\s*$/g, '').replace(/\s*(지도|복사)\s+/g, ' ').trim();
+    if (s.length > 48) { return ''; }
+    if (focrFindPhone(s)) { return ''; }
+    if (/(영업|리뷰|영업\s*시간)/.test(s)) { return ''; }
+    if (/(특별시|광역시|특별자치시|특별자치도|도|시|군|구|읍|면)\s/.test(s) && /(로|길|번길)\s?\d+(-\d+)?(\s|$)/.test(s)) { return s; }
+    if (/^(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)/.test(s) && /(로|길|동|리|읍|면|가)\s?\d+(-\d+)?/.test(s)) { return s; }
+    if (/^[가-힣]+(시|군|구)\s+[가-힣]+(동|읍|면|리)\s?\d+(-\d+)?(\s|$)/.test(s)) { return s; }
+    return '';
+  }
+  function focrIsHoursLine(raw) {
+    var s = focrCleanLine(raw);
+    return /(\d{1,2}:\d{2}\s*에?\s*영업\s*(시작|종료)|\d{1,2}:\d{2}\s*[-~–]\s*\d{1,2}:\d{2}|영업\s*종료\s*[ㆍ·.,]?\s*\d{1,2}:\d{2})/.test(s);
+  }
+  function focrExtractHours(lines) {
+    var start = '', end = '', range = '';
+    lines.forEach(function (l) {
+      var s = focrCleanLine(l);
+      if (!s) { return; }
+      var m = /(\d{1,2}:\d{2})\s*에?\s*영업\s*시작/.exec(s);
+      if (m && !start) { start = m[1]; }
+      var m2 = /(\d{1,2}:\d{2})\s*에?\s*영업\s*종료/.exec(s);
+      if (m2 && !end) { end = m2[1]; }
+      var o = /(오픈|영업\s*시작)\s*(\d{1,2}:\d{2})/.exec(s);
+      if (o && !start) { start = o[2]; }
+      var r = /(\d{1,2}:\d{2})\s*[-~–]\s*(\d{1,2}:\d{2})/.exec(s);
+      if (r && !range && /(영업|매일|오늘|평일|주말|브레이크|라스트|휴무|오픈)/.test(s)) { range = r[1] + '~' + r[2]; }
+    });
+    if (start && end) { return start + '~' + end + ' 영업'; }
+    if (start) { return start + ' 영업 시작'; }
+    if (end) { return end + ' 영업 종료'; }
+    if (range) { return range; }
+    return '';
+  }
+  function focrCleanName(raw) {
+    var s = focrCleanLine(raw);
+    s = s.replace(/^\d+[).]\s*/, '');
+    s = s.replace(/\s*[+|~]+$/g, '').trim();
+    if (/[가-힣]/.test(s)) { s = s.replace(/^[A-Za-z]{1,3}\s+/, '').replace(/\s+[A-Za-z]{1,3}$/, '').trim(); }
+    return s.replace(/\s{2,}/g, ' ');
+  }
+  function focrValidName(s) {
+    if (!s) { return false; }
+    if (s.length < 2 || s.length > 28) { return false; }
+    if (focrIsNoiseLine(s)) { return false; }
+    if (focrFindPhone(s) || focrFindAddress(s) || focrIsHoursLine(s)) { return false; }
+    if (/\d{1,2}:\d{2}/.test(s)) { return false; }
+    if (/^\d/.test(s)) { return false; }
+    var ko = (s.match(/[가-힣]/g) || []).length;
+    var en = (s.match(/[A-Za-z]/g) || []).length;
+    var dg = (s.match(/\d/g) || []).length;
+    if (dg >= 1 && ko < 4) { return false; }
+    if (/[=\[\]{}|\\;<>*^_~]/.test(s)) { return false; }
+    if ((s.match(/[():]/g) || []).length > 1) { return false; }
+    if (ko === 1) { return false; }
+    if (ko < 1 && !(en >= 4 && /^[A-Z][A-Za-z &'.\-]+$/.test(s))) { return false; }
+    if (s.replace(/[가-힣A-Za-z0-9\s&'.\-()·/+]/g, '').length > 2) { return false; }
+    if (FOCR_UI_WORDS.indexOf(s.replace(/\s+/g, '')) >= 0) { return false; }
+    return true;
+  }
+  function focrSplitNameAndCat(line) {
+    var s = focrCleanName(line);
+    var m = /^(.+?)\s+(국수|한식|중식|일식|양식|분식|카페|디저트|베이커리|횟집|해산물|고기|구이|흑돼지|치킨|피자|레스토랑|주점|호텔|리조트|펜션|숙소|명소|관광|쇼핑)$/.exec(s);
+    if (m && focrValidName(m[1].trim())) { return { name: m[1].trim(), hint: m[2] }; }
+    return { name: s, hint: '' };
+  }
+  function focrGuessCat(name, hints) {
+    var txt = (String(name || '') + ' ' + String(hints || '')).trim();
+    if (/(호텔|리조트|펜션|게스트하우스|모텔|콘도|민박|스테이|hostel|hotel)/i.test(txt)) { return 'stay'; }
+    if (/(카페|cafe|커피|coffee|베이커리|bakery|베이글|디저트|dessert|브런치|제과|도넛|빙수|로스터리|블루보틀|스타벅스)/i.test(txt)) { return 'cafe'; }
+    if (/(시장|마트|아울렛|면세|백화점|상점|기념품|올리브영|다이소|샵|shop|store|마켓|shirts|굿즈|기프트)/i.test(txt)) { return 'shop'; }
+    if (/(오름|해변|해수욕장|폭포|공원|산$|봉$|일출|일몰|박물관|미술관|전망대|등대|해안로|바닷길|수목원|정원|동굴|터널|포구|항구|섬|사찰|성당|유적|가든|garden|beach|falls|park|spot)/i.test(txt)) { return 'sight'; }
+    return 'food';
+  }
+  function focrParseText(text) {
+    var chunks = String(text || '').split(/^\s*=+\s*사진\s*\d+\s*=+\s*$/m);
+    var all = [];
+    chunks.forEach(function (ch) {
+      if (!String(ch || '').trim()) { return; }
+      focrParseChunk(ch).forEach(function (c) { all.push(c); });
+    });
+    return focrMergeCandidates(all);
+  }
+  function focrMergeCandidates(out) {
+    var merged = [];
+    var byKey = {};
+    out.forEach(function (c) {
+      var key = focrNormName(c.name);
+      if (!key) { return; }
+      if (byKey[key]) {
+        var m = byKey[key];
+        if (!m.address && c.address) { m.address = c.address; }
+        if (!m.phone && c.phone) { m.phone = c.phone; }
+        if (!m.hours && c.hours) { m.hours = c.hours; }
+        return;
+      }
+      byKey[key] = c;
+      merged.push(c);
+    });
+    return merged;
+  }
+  function focrParseChunk(chunk) {
+    var lines = String(chunk || '').split(/\r?\n/).map(focrCleanLine);
+    var hasAnchor = lines.some(function (l) { return /(방문자\s*리뷰|블로그\s*리뷰)/.test(l); });
+    if (hasAnchor) { return focrParseAnchored(lines); }
+    return focrParseGeneric(lines);
+  }
+  /* 네이버 플레이스 스크린샷: "방문자 리뷰" 줄을 기준으로 위(이름) · 아래(주소·영업시간·전화)를 묶는다. */
+  function focrParseAnchored(lines) {
+    var used = {};
+    var out = [];
+    var anchors = [];
+    var i;
+    for (i = 0; i < lines.length; i += 1) {
+      if (/(방문자\s*리뷰|블로그\s*리뷰)/.test(lines[i])) { anchors.push(i); }
+    }
+    anchors.forEach(function (ai, ai2) {
+      var name = '', hint = '';
+      for (var k = ai - 1; k >= Math.max(0, ai - 4); k -= 1) {
+        if (used[k]) { continue; }
+        var ln = focrCleanName(lines[k]);
+        var sp = focrSplitNameAndCat(ln);
+        if (focrValidName(sp.name)) { name = sp.name; hint = sp.hint; used[k] = true; break; }
+      }
+      if (!name) { return; }
+      var end = ai2 + 1 < anchors.length ? anchors[ai2 + 1] : lines.length;
+      var block = [];
+      var addr = '', phone = '';
+      for (var j2 = ai + 1; j2 < end; j2 += 1) {
+        if (!lines[j2]) { continue; }
+        block.push(lines[j2]);
+        if (!addr) { var a = focrFindAddress(lines[j2]); if (a) { addr = a; used[j2] = true; } }
+        if (!phone) { var p = focrFindPhone(lines[j2]); if (p) { phone = p; used[j2] = true; } }
+        if (focrIsHoursLine(lines[j2])) { used[j2] = true; }
+      }
+      var hours = focrExtractHours(block);
+      used[ai] = true;
+      out.push({ name: name, cat: focrGuessCat(name, hint), address: addr, phone: phone, hours: hours });
+    });
+    return out;
+  }
+  function focrParseGeneric(lines) {
+    var out = [];
+    var i;
+    for (i = 0; i < lines.length; i += 1) {
+      var raw = lines[i];
+      if (!raw || focrIsNoiseLine(raw)) { continue; }
+      if (focrFindPhone(raw) || focrFindAddress(raw) || focrIsHoursLine(raw)) { continue; }
+      var parts = raw.split(/\s*[,，·]\s*/).filter(function (x) { return x && x.trim(); });
+      if (parts.length >= 2) {
+        parts.forEach(function (p) {
+          var pn = focrCleanName(p);
+          if (!focrValidName(pn)) { return; }
+          var s2 = focrSplitNameAndCat(pn);
+          if (focrValidName(s2.name)) { out.push({ name: s2.name, cat: focrGuessCat(s2.name, s2.hint), address: '', phone: '', hours: '' }); }
+        });
+      } else {
+        var nm = focrCleanName(raw);
+        if (!focrValidName(nm)) { continue; }
+        var sp2 = focrSplitNameAndCat(nm);
+        if (focrValidName(sp2.name)) { out.push({ name: sp2.name, cat: focrGuessCat(sp2.name, sp2.hint), address: '', phone: '', hours: '' }); }
+      }
+    }
+    return out;
+  }
+
+  /* ---------- Nominatim 주소·전화·좌표 보강 ---------- */
+  function focrNominatim(query) {
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&extratags=1&addressdetails=1&accept-language=ko&q=' + encodeURIComponent(query);
+    return fetch(url, { headers: { Accept: 'application/json' } }).then(function (res) {
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      return res.json();
+    });
+  }
+  function focrStripProv(s) {
+    return String(s || '').trim().replace(/특별자치도$|특별자치시$|특별시$|광역시$|도$/g, '').trim();
+  }
+  function focrFormatAddr(r) {
+    if (!r) { return ''; }
+    var a = r.address && typeof r.address === 'object' ? r.address : null;
+    if (a) {
+      var prov = focrStripProv(a.province || a.state || a.region || '');
+      var city = String(a.city || a.county || a.municipality || a.town || '').trim();
+      var dist = String(a.borough || a.district || a.city_district || a.suburb || a.village || a.neighbourhood || a.quarter || '').trim();
+      var road = String(a.road || a.pedestrian || a.footway || a.path || '').trim();
+      var num = String(a.house_number || '').trim();
+      var parts = [];
+      if (prov) { parts.push(prov); }
+      if (city && city !== prov) { parts.push(city); }
+      if (dist && dist !== city && dist !== prov) { parts.push(dist); }
+      if (road) { parts.push(road + (num ? ' ' + num : '')); }
+      if (parts.length >= 2) { return parts.join(' ').slice(0, 60); }
+    }
+    var dn = String(r.display_name || '').split(/\s*,\s*/).map(function (x) { return x.trim(); }).filter(function (x) {
+      return x && !/^\d{4,6}$/.test(x) && !isCountryToken(x) && !/^(대한민국|south korea|korea)$/i.test(x);
+    });
+    if (!dn.length) { return ''; }
+    return dn.slice(0, 4).reverse().join(' ').slice(0, 60);
+  }
+  function focrApplyResult(r, res) {
+    if (!r || !res) { return false; }
+    var lat = parseFloat(res.lat), lon = parseFloat(res.lon);
+    if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+      r.geo = [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6];
+    }
+    var ex = res.extratags && typeof res.extratags === 'object' ? res.extratags : {};
+    if (!r.address) { var a = focrFormatAddr(res); if (a) { r.address = a; } }
+    if (!r.phone) {
+      var ph = ex.phone || ex['contact:phone'] || ex['contact:mobile'] || '';
+      if (ph) { r.phone = String(ph).replace(/[^0-9+\-(). ]/g, '').trim(); }
+    }
+    if (!r.hours) {
+      var hr = ex.opening_hours || ex.hours || '';
+      if (hr) { r.hours = String(hr).slice(0, 80); }
+    }
+    return !!r.geo;
+  }
+  function focrLookupQuery(name, address, region) {
+    var q = String(name || '').trim();
+    if (region && q && q.indexOf(region) < 0) { q = region + ' ' + q; }
+    var a = String(address || '').trim();
+    return { name: q, addr: a };
+  }
+  function focrLookupRow(r) {
+    var name = String(r.name || '').trim();
+    if (!name) { r.lookup = 'fail'; return Promise.resolve(); }
+    var qs = focrLookupQuery(name, r.address, focrRegionShort());
+    return focrNominatim(qs.name).then(function (list) {
+      if ((!Array.isArray(list) || !list.length) && qs.addr) {
+        return focrSleep(1100).then(function () { return focrNominatim(qs.addr); });
+      }
+      return list;
+    }).then(function (list) {
+      if (!Array.isArray(list) || !list.length) { r.lookup = 'fail'; return; }
+      focrApplyResult(r, list[0]);
+      r.lookup = 'done';
+    }).catch(function () { r.lookup = 'fail'; });
+  }
+  function focrNeedsLookup(r) {
+    return r.src !== 'manual' && (!r.geo || !r.address || !r.phone || !r.hours);
+  }
+
+  /* ---------- 사진 가져오기 모달 UI ---------- */
+  function focrNaverHref(name) {
+    var q = String(name || '').trim();
+    var reg = focrRegionShort();
+    if (reg && q.indexOf(reg) < 0) { q += ' ' + reg; }
+    return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q || '');
+  }
+  function focrPill(text, cls) {
+    return el('span', 'focr-pill' + (cls ? ' ' + cls : ''), text);
+  }
+  function focrRowStatusNode(r) {
+    var wrap = el('span', 'focr-status');
+    wrap.setAttribute('data-frow-status', '');
+    var st = r.lookup || 'idle';
+    if (st === 'pending') {
+      wrap.appendChild(focrPill('🔍 조회중...', 'look'));
+    } else if (st === 'done') {
+      wrap.appendChild(focrPill(r.address && r.geo ? '✓ 주소·좌표 자동 연결' : '✓ 좌표 자동 연결', 'ok'));
+      if (!r.phone) { wrap.appendChild(focrPill('전화 정보 없음', 'warn')); }
+    } else if (st === 'fail') {
+      wrap.appendChild(focrPill('주소를 찾지 못했어요 · 직접 확인', 'warn'));
+      if (!r.phone) { wrap.appendChild(focrPill('전화 정보 없음', 'warn')); }
+    } else if (st === 'skip') {
+      wrap.appendChild(focrPill('자동 조회는 ' + FOCR_AUTO_MAX + '곳까지 · 직접 조회', ''));
+    }
+    if (!r.phone && st !== 'pending' && st !== 'done' && st !== 'fail' && st !== 'skip') {
+      wrap.appendChild(focrPill('전화 정보 없음', 'warn'));
+    }
+    return wrap;
+  }
+  function focrRowCard(r) {
+    var card = el('article', 'focr-row' + (r.checked ? '' : ' off'));
+    card.setAttribute('data-frow', r.id);
+    card.setAttribute('data-lookup', r.lookup || 'idle');
+    var top = el('div', 'focr-top');
+    var chk = el('input', 'focr-chk');
+    chk.type = 'checkbox';
+    chk.checked = !!r.checked;
+    chk.setAttribute('data-fact', 'check');
+    chk.setAttribute('aria-label', (r.name || '장소') + ' 추가 선택');
+    top.appendChild(chk);
+    var nameIn = el('input', 'input focr-name');
+    nameIn.type = 'text';
+    nameIn.value = r.name || '';
+    nameIn.placeholder = '장소 이름';
+    nameIn.autocomplete = 'off';
+    nameIn.setAttribute('data-fact', 'name');
+    nameIn.setAttribute('aria-label', '장소 이름');
+    top.appendChild(nameIn);
+    var del = el('button', 'tool danger focr-del', '✕');
+    del.type = 'button';
+    del.setAttribute('data-fact', 'del');
+    del.setAttribute('aria-label', '이 장소 빼기');
+    top.appendChild(del);
+    card.appendChild(top);
+    var mid = el('div', 'focr-mid');
+    var catSel = el('select', 'input focr-cat');
+    catSel.setAttribute('data-fact', 'cat');
+    catSel.setAttribute('aria-label', '카테고리');
+    FOCR_CATS.forEach(function (c) {
+      var o = el('option', '', c[1]);
+      o.value = c[0];
+      if (c[0] === r.cat) { o.selected = true; }
+      catSel.appendChild(o);
+    });
+    mid.appendChild(catSel);
+    mid.appendChild(focrRowStatusNode(r));
+    card.appendChild(mid);
+    var info = el('div', 'focr-info');
+    [['address', '📍 주소', '주소 (자동 조회)'], ['phone', '📞 전화', '전화번호'], ['hours', '🕒 영업시간', '영업시간']].forEach(function (d) {
+      var lab = el('label', 'focr-field');
+      lab.appendChild(el('span', '', d[1]));
+      var inp = el('input', 'input focr-' + d[0]);
+      inp.type = d[0] === 'phone' ? 'tel' : 'text';
+      inp.value = r[d[0]] || '';
+      inp.placeholder = d[2];
+      inp.autocomplete = 'off';
+      inp.setAttribute('data-fact', d[0]);
+      inp.setAttribute('aria-label', d[1].replace(/^\S+\s/, '') + ' (' + (r.name || '장소') + ')');
+      lab.appendChild(inp);
+      info.appendChild(lab);
+    });
+    card.appendChild(info);
+    var tools = el('div', 'focr-tools');
+    var lbtn = el('button', 'px-btn focr-lookup-btn', '🔍 주소·전화 찾기');
+    lbtn.type = 'button';
+    lbtn.setAttribute('data-fact', 'lookup');
+    if (r.lookup === 'pending') { lbtn.disabled = true; }
+    tools.appendChild(lbtn);
+    var nav = el('a', 'focr-nv', 'N 네이버 정보');
+    nav.target = '_blank';
+    nav.rel = 'noopener noreferrer';
+    nav.setAttribute('data-fact', 'naver');
+    nav.href = focrNaverHref(r.name);
+    tools.appendChild(nav);
+    card.appendChild(tools);
+    return card;
+  }
+  function focrUpdateSummary() {
+    var sum = byId('focr-summary');
+    var btn = byId('focr-save');
+    var picked = focr.rows.filter(function (r) { return r.checked && String(r.name || '').trim(); });
+    if (sum) {
+      if (!focr.rows.length) { sum.textContent = '사진에서 장소 이름을 찾지 못했어요. [+ 직접 한 곳 추가]로 직접 적거나 아래 [인식 결과 텍스트 보기·고치기]에서 고쳐 다시 정리해 주세요.'; }
+      else { sum.textContent = focr.rows.length + '곳을 찾았어요 · 저장할 ' + picked.length + '곳을 체크했어요.'; }
+    }
+    if (btn) { btn.textContent = '즐겨찾기에 추가 (' + picked.length + '곳)'; }
+  }
+  function focrRenderRows() {
+    var box = byId('focr-rows');
+    if (!box) { return; }
+    box.textContent = '';
+    focr.rows.forEach(function (r) { box.appendChild(focrRowCard(r)); });
+    var prev = byId('focr-preview');
+    if (prev) { prev.hidden = false; }
+    focrUpdateSummary();
+  }
+  function focrUpdateRowDom(r) {
+    var box = byId('focr-rows');
+    var card = box ? box.querySelector('[data-frow="' + r.id + '"]') : null;
+    if (!card) { return; }
+    card.setAttribute('data-lookup', r.lookup || 'idle');
+    card.classList.toggle('off', !r.checked);
+    ['address', 'phone', 'hours'].forEach(function (k) {
+      var inp = card.querySelector('[data-fact="' + k + '"]');
+      if (inp && !inp.value && r[k]) { inp.value = r[k]; }
+    });
+    var old = card.querySelector('[data-frow-status]');
+    if (old && old.parentNode) { old.parentNode.replaceChild(focrRowStatusNode(r), old); }
+    var lb = card.querySelector('[data-fact="lookup"]');
+    if (lb) { lb.disabled = r.lookup === 'pending'; }
+    var nv = card.querySelector('[data-fact="naver"]');
+    if (nv) { nv.href = focrNaverHref(r.name); }
+    focrUpdateSummary();
+  }
+  function focrSetProgress(text, pct) {
+    var box = byId('focr-prog'), p = byId('focr-prog-text'), fill = byId('focr-bar-fill');
+    if (box) { box.hidden = false; }
+    if (p) { p.textContent = text; }
+    if (fill) { fill.style.width = clamp(Math.round(Number(pct) || 0), 0, 100) + '%'; }
+  }
+  function focrAutoLookup() {
+    var seq = focr.seq;
+    var targets = focr.rows.filter(function (r) { return r.checked && !r.lookupTried && focrNeedsLookup(r); });
+    var i = 0;
+    function next() {
+      if (seq !== focr.seq) { return; }
+      while (i < targets.length) {
+        var r = targets[i];
+        i += 1;
+        if (focr.rows.indexOf(r) < 0) { continue; }
+        if (focr.autoUsed >= FOCR_AUTO_MAX) {
+          r.lookup = 'skip';
+          focrUpdateRowDom(r);
+          continue;
+        }
+        focr.autoUsed += 1;
+        r.lookupTried = true;
+        r.lookup = 'pending';
+        focrUpdateRowDom(r);
+        (function (rr, wait) {
+          focrSleep(wait).then(function () {
+            if (seq !== focr.seq) { return; }
+            return focrLookupRow(rr).then(function () {
+              focrUpdateRowDom(rr);
+              return focrSleep(60);
+            }).then(next);
+          });
+        })(r, focr.autoUsed === 1 ? 400 : 1150);
+        return;
+      }
+    }
+    next();
+  }
+  function focrManualLookup(r) {
+    if (r.lookup === 'pending') { return; }
+    r.lookupTried = true;
+    r.lookup = 'pending';
+    focrUpdateRowDom(r);
+    focrLookupRow(r).then(function () { focrUpdateRowDom(r); });
+  }
+  function focrAddManualRow() {
+    focr.idSeq += 1;
+    var r = { id: 'fm' + focr.idSeq, checked: true, name: '', cat: 'food', address: '', phone: '', hours: '', geo: null, src: 'manual', lookup: 'idle', lookupTried: false };
+    focr.rows.push(r);
+    focrRenderRows();
+    var inp = byId('focr-rows').querySelector('[data-frow="' + r.id + '"] [data-fact="name"]');
+    if (inp) { inp.focus(); }
+  }
+  function focrApplyText(text) {
+    focr.seq += 1;
+    var parsed = focrParseText(text);
+    var manual = focr.rows.filter(function (r) { return r.src === 'manual'; });
+    focr.rows = [];
+    parsed.forEach(function (c) {
+      focr.idSeq += 1;
+      focr.rows.push({
+        id: 'fp' + focr.idSeq, checked: true, name: c.name, cat: c.cat, address: c.address || '', phone: c.phone || '',
+        hours: c.hours || '', geo: null, src: 'ocr', lookup: 'idle', lookupTried: false
+      });
+    });
+    manual.forEach(function (m) { focr.rows.push(m); });
+    focrRenderRows();
+    focrAutoLookup();
+  }
+  function xpAwardPhotoPlace(file) { return xpAwardPhoto('place', file); }
+  function focrRunFiles(files) {
+    var list = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type || ''); });
+    var err = byId('focr-err');
+    if (!list.length) { if (err) { err.textContent = '이미지 파일(PNG·JPG·스크린샷)을 골라 주세요.'; } return; }
+    if (focr.busy) { err.textContent = '아직 사진에서 글자를 읽는 중이에요. 잠시만 기다려 주세요.'; return; }
+    var seq = (focr.seq += 1);
+    focr.busy = true;
+    err.textContent = '';
+    byId('focr-preview').hidden = true;
+    byId('focr-file-name').textContent = '선택한 사진 · ' + list.length + '장' + (list.length <= 3 ? ' (' + list.map(function (f) { return f.name || '사진'; }).join(', ') + ')' : '');
+    focrSetProgress('사진에서 글자 읽는 중… (0/' + list.length + ')', 0);
+    var texts = [];
+    ocrWorker().then(function (w) {
+      var idx = 0;
+      function step() {
+        if (seq !== focr.seq) { return null; }
+        if (idx >= list.length) {
+          var joined = '';
+          for (var t = 0; t < texts.length; t += 1) { joined += (t ? '\n\n' : '') + '===== 사진 ' + (t + 1) + ' =====\n' + texts[t]; }
+          return joined;
+        }
+        var f = list[idx];
+        focrSetProgress('사진 ' + (idx + 1) + '/' + list.length + ' 글자 읽는 중… ' + (f.name || ''), Math.round((idx / list.length) * 100));
+        return w.recognize(f).then(function (res) {
+          if (seq !== focr.seq) { return null; }
+          texts.push((res && res.data && res.data.text) || '');
+          xpAwardPhotoPlace(f);
+          idx += 1;
+          return step();
+        });
+      }
+      return step();
+    }).then(function (text) {
+      if (seq !== focr.seq || text === null) { return; }
+      focr.busy = false;
+      var box = byId('focr-prog');
+      if (box) { box.hidden = true; }
+      byId('focr-raw-text').value = text;
+      focrApplyText(text);
+    }).catch(function (e) {
+      if (seq !== focr.seq) { return; }
+      focr.busy = false;
+      ocr.worker = null;
+      ocr.workerPromise = null;
+      var box = byId('focr-prog');
+      if (box) { box.hidden = true; }
+      err.textContent = (e && e.message === 'OCR_ENGINE')
+        ? '글자 인식 엔진을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'
+        : '사진에서 글자를 읽지 못했어요. 잠시 후 다시 시도하거나 [+ 직접 한 곳 추가]로 직접 적어 주세요.';
+    });
+  }
+  function focrSave() {
+    var err = byId('focr-err');
+    var picked = focr.rows.filter(function (r) { return r.checked && String(r.name || '').trim(); });
+    if (!picked.length) { err.textContent = '즐겨찾기에 추가할 장소를 하나 이상 체크하고 이름을 입력해 주세요.'; return; }
+    err.textContent = '';
+    var added = 0, updated = 0, skipped = 0;
+    picked.forEach(function (r) {
+      var name = String(r.name || '').trim().replace(/\s+/g, ' ');
+      var cat = r.cat;
+      var okCat = false;
+      FOCR_CATS.forEach(function (c) { if (c[0] === cat) { okCat = true; } });
+      if (!okCat) { cat = focrGuessCat(name, ''); }
+      var address = String(r.address || '').trim();
+      var phone = String(r.phone || '').trim();
+      var hours = String(r.hours || '').trim();
+      var geo = favNormalizeGeo(r.geo);
+      var existing = favFindByNormName(name);
+      if (existing) {
+        var changed = false;
+        if (address && !existing.address) { existing.address = address; existing.place = existing.place || address; changed = true; }
+        if (phone && !existing.phone) { existing.phone = phone; changed = true; }
+        if (hours && !existing.hours) { existing.hours = hours; changed = true; }
+        if (geo && !existing.geo) { existing.geo = geo; changed = true; }
+        if (changed) { updated += 1; } else { skipped += 1; }
+        return;
+      }
+      var id = favKey(name, geo);
+      if (findFav(id)) {
+        var n = 2;
+        while (findFav(id + '~' + n)) { n += 1; }
+        id = id + '~' + n;
+      }
+      favs.push({
+        id: id, name: name, place: address || '', geo: geo, cat: cat,
+        address: address, phone: phone, hours: hours, src: 'photo', createdAt: Date.now()
+      });
+      added += 1;
+      xpAwardFav(id);
+    });
+    store.set(KEY_FAV, favs);
+    refreshFavButtons();
+    renderFavsScreen();
+    renderFavMarkers();
+    renderCalendarScreen();
+    closeFavPhotoImport();
+    showToast('★ 즐겨찾기에 ' + added + '곳을 추가했어요' + (updated ? ' · ' + updated + '곳 정보 보완' : '') + (skipped ? ' · ' + skipped + '곳은 이미 있어요' : ''));
+  }
+  function openFavPhotoImport() {
+    stopAuto();
+    focr.opener = doc.activeElement;
+    focr.seq += 1;
+    focr.busy = false;
+    focr.rows = [];
+    focr.autoUsed = 0;
+    focr.dayFavId = '';
+    if (byId('editor').classList.contains('open')) { closeEditor(); }
+    var f = byId('focr-file');
+    if (f) { f.value = ''; }
+    byId('focr-file-name').textContent = '';
+    byId('focr-raw-text').value = '';
+    var raw = byId('focr-raw');
+    if (raw) { raw.open = false; }
+    byId('focr-prog').hidden = true;
+    byId('focr-bar-fill').style.width = '0%';
+    byId('focr-prog-text').textContent = '';
+    byId('focr-err').textContent = '';
+    byId('focr-preview').hidden = true;
+    byId('focr-rows').textContent = '';
+    byId('focr-summary').textContent = '';
+    byId('focr-save').textContent = '즐겨찾기에 추가 (0곳)';
+    focr.open = true;
+    byId('fav-ocr-modal').classList.add('open');
+    syncInert();
+    navRecord();
+    holdFocus(byId('fav-ocr-modal').querySelector('.modal-panel'));
+  }
+  function closeFavPhotoImport() {
+    var box = byId('fav-ocr-modal');
+    if (!box.classList.contains('open')) { return; }
+    box.classList.remove('open');
+    focr.open = false;
+    focr.seq += 1;
+    focr.busy = false;
+    syncInert();
+    navRecord();
+    var back = focr.opener;
+    focr.opener = null;
+    if (back && back.offsetParent && back.focus) { try { back.focus({ preventScroll: true }); } catch (errBack) { /* 무시 */ } }
+  }
+  function bindFavDayPick() {
+    var dp = byId('fav-day-pick');
+    if (!dp) { return; }
+    byId('fdp-close').onclick = closeFavDayPick;
+    dp.addEventListener('click', function (ev) {
+      if (ev.target === dp) { closeFavDayPick(); return; }
+      var b = ev.target.closest ? ev.target.closest('[data-fdp-day]') : null;
+      if (!b) { return; }
+      var d = Number(b.getAttribute('data-fdp-day'));
+      var fid = focr.dayFavId;
+      closeFavDayPick();
+      favAddWithLookup(fid, d);
+    });
+  }
+  function initV101() {
+    var closeBtn = byId('focr-close');
+    if (closeBtn) { closeBtn.onclick = closeFavPhotoImport; }
+    var fm = byId('fav-ocr-modal');
+    if (fm) { fm.addEventListener('click', function (ev) { if (ev.target === fm) { closeFavPhotoImport(); } }); }
+    var file = byId('focr-file');
+    if (file) {
+      file.addEventListener('change', function () {
+        var fs = Array.prototype.slice.call(file.files || []);
+        file.value = '';
+        focrRunFiles(fs);
+      });
+    }
+    var reparse = byId('focr-reparse');
+    if (reparse) { reparse.onclick = function () { byId('focr-err').textContent = ''; focrApplyText(byId('focr-raw-text').value || ''); }; }
+    var addM = byId('focr-add-manual');
+    if (addM) { addM.onclick = focrAddManualRow; }
+    var save = byId('focr-save');
+    if (save) { save.onclick = focrSave; }
+    var rows = byId('focr-rows');
+    if (rows) {
+      rows.addEventListener('click', function (ev) {
+        var b = ev.target.closest ? ev.target.closest('[data-fact]') : null;
+        if (!b) { return; }
+        var fact = b.getAttribute('data-fact');
+        if (fact !== 'del' && fact !== 'lookup') { return; }
+        var card = b.closest('.focr-row');
+        if (!card) { return; }
+        var r = focrRowById(card.getAttribute('data-frow'));
+        if (!r) { return; }
+        if (fact === 'del') {
+          focr.rows = focr.rows.filter(function (x) { return x !== r; });
+          focrRenderRows();
+        } else { focrManualLookup(r); }
+      });
+      rows.addEventListener('input', function (ev) {
+        var t = ev.target;
+        var fact = t && t.getAttribute ? t.getAttribute('data-fact') : '';
+        if (!fact) { return; }
+        var card = t.closest ? t.closest('.focr-row') : null;
+        if (!card) { return; }
+        var r = focrRowById(card.getAttribute('data-frow'));
+        if (!r) { return; }
+        if (fact === 'name') {
+          r.name = t.value;
+          var nv = card.querySelector('[data-fact="naver"]');
+          if (nv) { nv.href = focrNaverHref(r.name); }
+          focrUpdateSummary();
+        } else if (fact === 'address' || fact === 'phone' || fact === 'hours') { r[fact] = t.value; }
+      });
+      rows.addEventListener('change', function (ev) {
+        var t = ev.target;
+        var fact = t && t.getAttribute ? t.getAttribute('data-fact') : '';
+        if (!fact) { return; }
+        var card = t.closest ? t.closest('.focr-row') : null;
+        if (!card) { return; }
+        var r = focrRowById(card.getAttribute('data-frow'));
+        if (!r) { return; }
+        if (fact === 'check') {
+          r.checked = !!t.checked;
+          card.classList.toggle('off', !r.checked);
+          focrUpdateSummary();
+        } else if (fact === 'cat') { r.cat = t.value; }
+        else if (fact === 'address' || fact === 'phone' || fact === 'hours') { r[fact] = t.value; focrUpdateRowDom(r); }
+      });
+    }
+    bindFavDayPick();
+    var qp = byId('quick-place-ocr-btn');
+    if (qp) { qp.onclick = function () { openFavPhotoImport(); }; }
+    var sp = byId('s-photo-import-btn');
+    if (sp) { sp.onclick = function () { openFavPhotoImport(); }; }
+  }
+
+  /* ---------- 즐겨찾기 ↔ 일정 넣기 / 빼기 ---------- */
+  function favFindByNormName(name) {
+    var key = focrNormName(name);
+    if (!key) { return null; }
+    for (var i = 0; i < favs.length; i += 1) { if (focrNormName(favs[i].name) === key) { return favs[i]; } }
+    return null;
+  }
+  function favFindInItinerary(f) {
+    if (!f) { return null; }
+    var key = focrNormName(f.name);
+    for (var d = 0; d < DAYS.length; d += 1) {
+      var steps = (DAYS[d] && DAYS[d].steps) || [];
+      for (var j = 0; j < steps.length; j += 1) {
+        var s = steps[j];
+        if (s.favId && f.id && s.favId === f.id) { return { day: d, j: j }; }
+        var t = s.options ? (s.options.length ? s.options[chosen(s)].title : '') : (s.title || '');
+        if (key && focrNormName(t) === key) { return { day: d, j: j }; }
+      }
+    }
+    return null;
+  }
+  function favFallbackGeo() {
+    if (DATA && Array.isArray(DATA.center) && DATA.center.length >= 2) {
+      var lat = Number(DATA.center[0]), lng = Number(DATA.center[1]);
+      if (isFinite(lat) && isFinite(lng)) { return [lat, lng]; }
+    }
+    var rc = v10RegionCoord(CURRENT_TRIP_REGION());
+    if (rc) { return rc; }
+    return null;
+  }
+  function CURRENT_TRIP_REGION() { return (DATA && (DATA.region || DATA.title)) || ''; }
+  function favInfoNote(f) {
+    var bits = [];
+    if (f && f.address) { bits.push('📍 ' + f.address); }
+    if (f && f.phone) { bits.push('☎ ' + f.phone); }
+    if (f && f.hours) { bits.push('🕒 ' + f.hours); }
+    return bits.join(' · ');
+  }
+  function favAddToDay(id, dayIdx) {
+    var f = findFav(id);
+    if (!f) { return false; }
+    var d = clamp(Number(dayIdx) || 0, 0, Math.max(DAYS.length - 1, 0));
+    if (!DAYS[d]) { return false; }
+    var geo = f.geo || favFallbackGeo();
+    var address = String(f.address || '').trim();
+    var phone = String(f.phone || '').trim();
+    var hours = String(f.hours || '').trim();
+    var step = {
+      title: f.name, kind: favCatToKind(f.cat), meal: null, geo: geo, mode: 'walk', move: null,
+      time: '', note: favInfoNote(f), place: address || f.place || '',
+      phone: phone, address: address, hours: hours, favId: f.id,
+      gmap: geo ? { href: mapsHref(geo) } : null, fromSearch: true, fromFav: true
+    };
+    DAYS[d].steps.push(step);
+    state.day = d;
+    state.step = DAYS[d].steps.length - 1;
+    xpOnStepSaved(step, true);
+    commit();
+    showToast('DAY ' + (d + 1) + ' 일정에 「' + f.name + '」을 넣었어요');
+    return true;
+  }
+  function favRemoveFromItinerary(id) {
+    var f = findFav(id);
+    if (!f) { return 0; }
+    var key = focrNormName(f.name);
+    var removed = 0;
+    for (var d = 0; d < DAYS.length; d += 1) {
+      var steps = (DAYS[d] && DAYS[d].steps) || [];
+      for (var j = steps.length - 1; j >= 0; j -= 1) {
+        var s = steps[j];
+        var t = s.options ? (s.options.length ? s.options[chosen(s)].title : '') : (s.title || '');
+        if ((s.favId && s.favId === f.id) || (key && focrNormName(t) === key)) {
+          steps.splice(j, 1);
+          removed += 1;
+        }
+      }
+    }
+    if (!removed) { return 0; }
+    commit();
+    showToast('일정에서 「' + f.name + '」을 뺐어요 · 즐겨찾기에는 남아 있어요');
+    return removed;
+  }
+  function favLookupFill(f) {
+    var name = String((f && f.name) || '').trim();
+    if (!name) { return Promise.resolve(); }
+    var qs = focrLookupQuery(name, f.address, focrRegionShort());
+    return focrNominatim(qs.name).then(function (list) {
+      if ((!Array.isArray(list) || !list.length) && qs.addr) {
+        return focrSleep(1100).then(function () { return focrNominatim(qs.addr); });
+      }
+      return list;
+    }).then(function (list) {
+      if (Array.isArray(list) && list.length && f) { focrApplyResult(f, list[0]); }
+    }).catch(function () { /* 못 찾아도 지역 좌표로 추가한다 */ });
+  }
+  function favAddWithLookup(id, dayIdx) {
+    var f = findFav(id);
+    if (!f) { return; }
+    if (f.geo) { favAddToDay(id, dayIdx); return; }
+    var btns = all('#screen-favs [data-fav-add]');
+    btns.forEach(function (b) { if (b.getAttribute('data-fav-add') === id) { b.disabled = true; b.textContent = '📍 위치 찾는 중…'; } });
+    favLookupFill(f).then(function () {
+      if (f.geo) {
+        f.place = f.place || f.address || '';
+        store.set(KEY_FAV, favs);
+      }
+      favAddToDay(id, dayIdx);
+    });
+  }
+  function openFavDayPick(fid) {
+    var f = findFav(fid);
+    if (!f) { return; }
+    focr.dayFavId = fid;
+    byId('fdp-place').textContent = '「' + f.name + '」을(를) 어느 날 일정에 넣을까요?';
+    var wrap = byId('fdp-days');
+    wrap.textContent = '';
+    DAYS.forEach(function (day, d) {
+      var b = el('button', 'fdp-day' + (d === state.day ? ' current' : ''));
+      b.type = 'button';
+      b.setAttribute('data-fdp-day', String(d));
+      b.setAttribute('aria-pressed', d === state.day ? 'true' : 'false');
+      b.appendChild(el('b', '', 'DAY ' + (d + 1)));
+      var sub = day.tab || '';
+      if (sub) { b.appendChild(el('span', '', sub)); }
+      if (d === state.day) { b.appendChild(el('em', '', '지금 보는 날')); }
+      wrap.appendChild(b);
+    });
+    byId('fav-day-pick').classList.add('open');
+    syncInert();
+    navRecord();
+    holdFocus(byId('fav-day-pick').querySelector('.modal-panel'));
+  }
+  function closeFavDayPick() {
+    var box = byId('fav-day-pick');
+    if (!box.classList.contains('open')) { return; }
+    box.classList.remove('open');
+    focr.dayFavId = '';
+    syncInert();
+    navRecord();
+  }
+
+  /* ---------- 즐겨찾기 화면 (v10.1: 사진 추가 버튼 + 상태 필터 + 일정 토글) ---------- */
+  function favStatusOf(f) { return favFindInItinerary(f) ? 'in' : 'out'; }
+  function renderFavsScreen() {
+    var box = byId('screen-favs');
+    if (!box) { return; }
+    var top0 = box.scrollTop;
+    box.textContent = '';
+    var head = el('div', 'scr-head');
+    head.appendChild(el('h2', '', '★ 장소 즐겨찾기'));
+    head.appendChild(el('p', 'scr-sub', '검색 결과·일정 카드·지도에서 별표(★)를 누르거나 사진으로 가져온 맛집·장소가 여기에 모여요. 카드에서 내 일정에 넣거나 뺄 수 있어요.'));
+    box.appendChild(head);
+
+    var photoAdd = el('button', 'fav-photo-add');
+    photoAdd.type = 'button';
+    photoAdd.id = 'fav-photo-add';
+    photoAdd.setAttribute('data-fav-photo-add', '');
+    photoAdd.appendChild(el('b', '', '📷 사진으로 맛집·장소 추가'));
+    photoAdd.appendChild(el('span', '', '네이버 플레이스·지도·간판 사진에서 이름·주소·전화·영업시간을 읽어 후보로 모아요'));
+    box.appendChild(photoAdd);
+
+    var chips = el('div', 'fav-chips');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', '즐겨찾기 카테고리 필터');
+    var counts = { all: favs.length };
+    FAV_CATS.forEach(function (c) { counts[c[0]] = 0; });
+    var inCount = 0;
+    favs.forEach(function (f) {
+      var ci = favCatInfo(f.cat);
+      counts[ci[0]] = (counts[ci[0]] || 0) + 1;
+      if (favFindInItinerary(f)) { inCount += 1; }
+    });
+    function addChip(cat, label, color) {
+      var b = el('button', 'fav-chip');
+      b.type = 'button';
+      b.setAttribute('data-fav-filter', cat);
+      b.setAttribute('aria-pressed', favFilter === cat ? 'true' : 'false');
+      if (color) { var dot = el('span', 'dot'); dot.style.setProperty('--c', color); b.appendChild(dot); }
+      b.appendChild(doc.createTextNode(label + ' ' + (counts[cat] || 0)));
+      chips.appendChild(b);
+    }
+    addChip('all', '전체', '');
+    FAV_CATS.forEach(function (c) { addChip(c[0], c[1], c[2]); });
+    box.appendChild(chips);
+
+    var schips = el('div', 'fav-chips fav-status-chips');
+    schips.setAttribute('role', 'group');
+    schips.setAttribute('aria-label', '즐겨찾기 일정 포함 상태 필터');
+    [['all', '전체 상태', favs.length], ['out', '후보만', favs.length - inCount], ['in', '일정 포함', inCount]].forEach(function (s) {
+      var b = el('button', 'fav-chip fav-status-chip');
+      b.type = 'button';
+      b.setAttribute('data-fav-status-filter', s[0]);
+      b.setAttribute('aria-pressed', favStatusFilter === s[0] ? 'true' : 'false');
+      b.appendChild(doc.createTextNode(s[1] + ' ' + s[2]));
+      schips.appendChild(b);
+    });
+    box.appendChild(schips);
+
+    var list = favs.filter(function (f) {
+      if (favFilter !== 'all' && favCatInfo(f.cat)[0] !== favFilter) { return false; }
+      var st = favStatusOf(f);
+      if (favStatusFilter === 'out' && st !== 'out') { return false; }
+      if (favStatusFilter === 'in' && st !== 'in') { return false; }
+      return true;
+    });
+    if (!list.length) {
+      var msg = favs.length ? '이 필터에 맞는 즐겨찾기가 없어요.' : '아직 즐겨찾기가 없어요. 위 [📷 사진으로 맛집·장소 추가]로 사진에서 가져오거나, 장소 검색 결과·일정 카드의 ☆ 별표를 눌러 보세요.';
+      box.appendChild(el('p', 'fav-empty', msg));
+      box.scrollTop = top0;
+      return;
+    }
+    list.forEach(function (f) {
+      var ci = favCatInfo(f.cat);
+      var hit = favFindInItinerary(f);
+      var card = el('article', 'fav-card' + (hit ? ' in-trip' : ''));
+      card.style.setProperty('--fav', ci[2]);
+      card.setAttribute('data-fav-card', f.id);
+      card.setAttribute('data-fav-status', hit ? 'in' : 'out');
+      if (hit) { card.setAttribute('data-fav-day', String(hit.day + 1)); }
+      var top = el('div', 'fav-card-top');
+      top.appendChild(el('span', 'fav-star-big', '★'));
+      var nm = el('div', 'fav-name');
+      nm.appendChild(el('b', '', f.name));
+      var addr = f.address || '';
+      nm.appendChild(el('span', '', ci[1] + (addr ? ' · ' + addr : (f.place ? ' · ' + f.place : '')) + (f.geo ? '' : ' · 좌표 없음')));
+      top.appendChild(nm);
+      var badge = el('span', 'fav-badge ' + (hit ? 'in' : 'out'), hit ? ('✓ DAY ' + (hit.day + 1) + ' 포함') : '후보');
+      badge.setAttribute('data-fav-badge', '');
+      top.appendChild(badge);
+      var x = el('button', 'fav-x', '✕');
+      x.type = 'button';
+      x.setAttribute('data-fav-remove', f.id);
+      x.setAttribute('aria-label', f.name + ' 즐겨찾기 삭제');
+      top.appendChild(x);
+      card.appendChild(top);
+      if (f.address || f.phone || f.hours) {
+        var info = el('div', 'fav-info');
+        if (f.address) { info.appendChild(el('p', '', '📍 ' + f.address)); }
+        if (f.phone) {
+          var pl = el('p');
+          pl.appendChild(doc.createTextNode('📞 '));
+          var tel = el('a', 'fav-tel', f.phone);
+          tel.href = 'tel:' + String(f.phone).replace(/[^\d+]/g, '');
+          tel.setAttribute('data-fav-tel', '');
+          pl.appendChild(tel);
+          info.appendChild(pl);
+        }
+        if (f.hours) { info.appendChild(el('p', '', '🕒 ' + f.hours)); }
+        card.appendChild(info);
+      }
+      var acts = el('div', 'fav-actions');
+      if (hit) {
+        var rb = el('button', 'px-btn fav-remove-day', '− 일정에서 빼기');
+        rb.type = 'button';
+        rb.setAttribute('data-fav-remove-day', f.id);
+        rb.setAttribute('aria-label', f.name + ' 일정에서 빼기 (즐겨찾기에는 유지)');
+        acts.appendChild(rb);
+      } else {
+        var add = el('button', 'px-btn primary fav-add', '+ 일정에 넣기');
+        add.type = 'button';
+        add.setAttribute('data-fav-add', f.id);
+        add.setAttribute('aria-label', f.name + ' 일정에 넣기');
+        acts.appendChild(add);
+      }
+      var q = f.name + (DATA.region ? ' ' + DATA.region : '');
+      var links = [
+        ['nv', '네이버 정보', 'https://search.naver.com/search.naver?query=' + enc(q)],
+        ['nv', '네이버 지도', 'https://map.naver.com/p/search/' + enc(q)],
+        ['kk', '카카오맵', 'https://map.kakao.com/link/search/' + enc(q)]
+      ];
+      links.forEach(function (d) {
+        var a = el('a', d[0], d[1]);
+        a.href = d[2];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        acts.appendChild(a);
+      });
+      if (f.geo) {
+        var st = el('button', 'fav-stn', '🚌 주변 정류장·노선');
+        st.type = 'button';
+        st.setAttribute('data-fav-stn', f.id);
+        acts.appendChild(st);
+      }
+      card.appendChild(acts);
+      var rc = el('div', 'fav-recolor');
+      rc.appendChild(el('span', '', '별 색깔'));
+      FAV_CATS.forEach(function (c) {
+        var b = el('button');
+        b.type = 'button';
+        b.style.setProperty('--c', c[2]);
+        b.setAttribute('data-fav-recat', f.id);
+        b.setAttribute('data-fav-cat', c[0]);
+        b.setAttribute('aria-label', c[1] + ' 색으로 변경');
+        b.setAttribute('aria-pressed', ci[0] === c[0] ? 'true' : 'false');
+        rc.appendChild(b);
+      });
+      card.appendChild(rc);
+      box.appendChild(card);
+    });
+    box.scrollTop = top0;
+  }
+  function onFavsClick(ev) {
+    var t = ev.target;
+    var fl = t.closest ? t.closest('[data-fav-filter]') : null;
+    if (fl) { favFilter = fl.getAttribute('data-fav-filter') || 'all'; renderFavsScreen(); return; }
+    var sf = t.closest ? t.closest('[data-fav-status-filter]') : null;
+    if (sf) { favStatusFilter = sf.getAttribute('data-fav-status-filter') || 'all'; renderFavsScreen(); return; }
+    if (t.closest && t.closest('[data-fav-photo-add]')) { openFavPhotoImport(); return; }
+    var rm = t.closest ? t.closest('[data-fav-remove]') : null;
+    if (rm) { removeFavById(rm.getAttribute('data-fav-remove')); showToast('☆ 즐겨찾기에서 뺐어요'); return; }
+    var rd = t.closest ? t.closest('[data-fav-remove-day]') : null;
+    if (rd) { favRemoveFromItinerary(rd.getAttribute('data-fav-remove-day')); return; }
+    var ad = t.closest ? t.closest('[data-fav-add]') : null;
+    if (ad) { openFavDayPick(ad.getAttribute('data-fav-add')); return; }
+    var rc = t.closest ? t.closest('[data-fav-recat]') : null;
+    if (rc) {
+      var f = findFav(rc.getAttribute('data-fav-recat'));
+      if (!f) { return; }
+      f.cat = favCatInfo(rc.getAttribute('data-fav-cat'))[0];
+      store.set(KEY_FAV, favs);
+      refreshFavButtons();
+      renderFavsScreen();
+      renderFavMarkers();
+      renderCalendarScreen();
+      showToast('별 색깔을 ' + favCatInfo(f.cat)[1] + ' 색으로 바꿨어요');
+      return;
+    }
+    var st = t.closest ? t.closest('[data-fav-stn]') : null;
+    if (st) {
+      var f2 = findFav(st.getAttribute('data-fav-stn'));
+      if (f2 && f2.geo) { openStationsFor(f2.name, f2.geo); }
+    }
+  }
+
   /* ---------- 이벤트 ---------- */
   function onDaysClick(ev) {
     var t = ev.target;
@@ -12214,6 +13296,8 @@ var TripStore = (function () {
     if (btns[k]) { btns[k].focus(); }
   }
   function topLayer() {
+    if (byId('fav-day-pick') && byId('fav-day-pick').classList.contains('open')) { return 'fav-day-pick'; }
+    if (byId('fav-ocr-modal') && byId('fav-ocr-modal').classList.contains('open')) { return 'fav-ocr-modal'; }
     if (byId('v10-trip-new') && byId('v10-trip-new').classList.contains('open')) { return 'v10-trip-new'; }
     if (byId('station-modal') && byId('station-modal').classList.contains('open')) { return 'station-modal'; }
     if (byId('ocr-modal').classList.contains('open')) { return 'ocr-modal'; }
@@ -12227,7 +13311,7 @@ var TripStore = (function () {
   }
   function syncInert() {
     var top = topLayer();
-    ['cover', 'app', 'home-hub', 'quest', 'char-modal', 'editor', 'trip-setup', 'ocr-modal', 'overlay', 'station-modal', 'v10-trip-new'].forEach(function (id) {
+    ['cover', 'app', 'home-hub', 'quest', 'char-modal', 'editor', 'trip-setup', 'ocr-modal', 'overlay', 'station-modal', 'v10-trip-new', 'fav-ocr-modal', 'fav-day-pick'].forEach(function (id) {
       var node = byId(id);
       if (node) { node.inert = id !== top; }
     });
@@ -12243,7 +13327,7 @@ var TripStore = (function () {
   }
   function trapTab(ev) {
     var top = topLayer();
-    if (top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal' && top !== 'trip-setup' && top !== 'ocr-modal' && top !== 'station-modal' && top !== 'v10-trip-new') { return; }
+    if (top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal' && top !== 'trip-setup' && top !== 'ocr-modal' && top !== 'station-modal' && top !== 'v10-trip-new' && top !== 'fav-ocr-modal' && top !== 'fav-day-pick') { return; }
     var box = byId(top);
     var list = focusables(box);
     if (!list.length) { ev.preventDefault(); holdFocus(box); return; }
@@ -12256,6 +13340,8 @@ var TripStore = (function () {
   function onKey(ev) {
     if (ev.key === 'Tab') { trapTab(ev); return; }
     if (ev.key !== 'Escape') { return; }
+    if (byId('fav-day-pick') && byId('fav-day-pick').classList.contains('open')) { closeFavDayPick(); return; }
+    if (byId('fav-ocr-modal') && byId('fav-ocr-modal').classList.contains('open')) { closeFavPhotoImport(); return; }
     if (byId('station-modal').classList.contains('open')) { closeStations(); return; }
     if (byId('ocr-modal').classList.contains('open')) { closeOcr(); return; }
     if (byId('editor').classList.contains('open')) { closeEditor(); return; }
@@ -12389,6 +13475,7 @@ var TripStore = (function () {
     render();
     travel(null, 'jump', false);
     initV10();
+    initV101();
   }
   main();
 }());
