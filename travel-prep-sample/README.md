@@ -21,7 +21,7 @@
          }
        }
        ```
-     - CSP: `script-src`에 `https://www.gstatic.com` 추가, `connect-src`에 `https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com` 추가, `frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com` 추가.
+     - CSP: `script-src`에 `https://www.gstatic.com https://apis.google.com` 추가(Firebase Auth가 `https://apis.google.com/js/api.js`를 불러오므로 필수), `connect-src`에 `https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com` 추가, `frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com` 추가.
   9. **지도 탭 등록 유지**: v8.1/v8.2의 지도 아무 곳이나 탭 → `#map-pick-sheet`(역지오코딩·자동 카테고리·출발지/도착지/즐겨찾기 추가) 그대로 유지합니다.
   10. **v9 저장 키**: 기존 `travel-prep:my-trip:*`에 `character`(v9 형식), `companions`, `xp`, `auth`(마지막 Google 로그인 표시용)가 추가되어 **백업 JSON 저장/불러오기·전체 초기화에 자동 포함**됩니다(`route-cache`는 계속 제외).
   - 버전 표시는 `v9.0 · 2026-12-22`입니다.
