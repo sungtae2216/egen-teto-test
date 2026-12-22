@@ -1,14 +1,22 @@
 {
+  "id": "./",
   "name": "여행 플래너",
   "short_name": "여행플래너",
-  "description": "내 여행 일정·지도와 같은 지역 실시간 위치 공유를 담은 휴대폰 여행 플래너",
+  "description": "내 여행 일정·지도, 실시간 GPS 내 위치 추적, 캐릭터 꾸미기·레벨업과 같은 지역 실시간 위치 공유를 담은 휴대폰 여행 플래너",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
   "orientation": "portrait",
   "theme_color": "#eef5fd",
   "background_color": "#eef5fd",
+  "categories": [
+    "travel",
+    "navigation"
+  ],
   "icons": [
     {
       "src": "apple-touch-icon.png",

@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-sPRnjk43znPdnLlU0nIjN2Qw/3gxFvtXgY7J3prluIw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com 'wasm-unsafe-eval' 'sha256-TMk77EVr7IPy9zDL2t6m0LcCISXvov9bjHGdbW1i3uY='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="여행 플래너">
+<meta name="application-name" content="여행 플래너">
+<meta name="mobile-web-app-capable" content="yes">
 <title>여행 플래너</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -994,6 +996,130 @@
     .print-sheet .ps-sum th, .print-sheet .ps-sum td { border: 1px solid #9ca3af; padding: 4px 6px; text-align: left; }
     .print-sheet .ps-foot { margin-top: 12px; font-size: 8.5pt; color: #6b7280; }
   }
+  /* --- v9: 상단 프로필 칩 · 지도 내 위치 · 동행 캐릭터 · 프로필 시트 · XP/꾸미기 --- */
+  .profile-chip { flex: 0 1 auto; max-width: 136px; min-width: 0; height: 38px; padding: 0 7px 0 4px; border-radius: 13px; border: 1px solid var(--line); background: #fff; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 3px 10px rgba(20, 45, 90, 0.05); }
+  .profile-chip:active { transform: translateY(1px); }
+  .profile-chip.logged { border-color: #b9d4fb; background: linear-gradient(180deg, #ffffff, #f3f8ff); }
+  .profile-avatar { flex: none; width: 28px; height: 28px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(180deg, #eaf3ff, #dbeafe); }
+  .profile-avatar svg { display: block; width: 28px; height: 28px; }
+  .profile-name { min-width: 0; max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.76rem; font-weight: 800; color: var(--ink); }
+  .profile-chip:not(.named) .profile-name { color: var(--blue); }
+  .profile-lv { flex: none; font-size: 0.62rem; font-weight: 900; color: #fff; background: linear-gradient(135deg, #f59e0b, #f97316); border-radius: 999px; padding: 3px 6px; line-height: 1.15; white-space: nowrap; letter-spacing: -0.01em; }
+  .tb-row2 #char-btn { flex: 1 1 0; }
+  .tb-row2 #trip-setup-btn { flex: 1.35 1 0; }
+  .tb-row2 .quest-btn { flex: 1 1 0; }
+
+  .map-gps { position: absolute; z-index: 700; right: 12px; top: 126px; height: 36px; padding: 0 10px; border-radius: 13px; border: 0; background: #fff; color: var(--ink); font-size: 0.74rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 3px; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.16); }
+  .map-gps.on { background: var(--blue); color: #fff; }
+  .map-gps.paused { background: #fff7e8; color: #b45309; box-shadow: 0 0 0 1.5px #f5d9a8, 0 4px 12px rgba(20, 45, 90, 0.16); }
+  .map-gps:active { transform: translateY(1px); }
+  .map-fav { top: 170px; }
+  .map-wrap.full .map-gps { top: calc(126px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
+  .map-wrap.full .map-fav { top: calc(170px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); }
+  .app.tall .map-wrap:not(.full) .map-gps { display: none; }
+  .gps-msg { margin: 0; max-width: 250px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: var(--blue); font-size: 0.72rem; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 3px 10px rgba(20, 45, 90, 0.14); }
+  .gps-msg.err { color: var(--danger); background: #fff5f3; }
+  .gps-msg.paused { color: #b45309; background: #fff7e8; }
+  .gps-msg[hidden] { display: none; }
+  .gps-me { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); width: 30px; height: 30px; pointer-events: none; }
+  .gps-me-pulse { position: absolute; inset: 0; border-radius: 50%; background: rgba(37, 99, 235, 0.32); animation: live-pulse 1.8s ease-out infinite; }
+  .gps-me-dot { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(20, 45, 90, 0.35); }
+  .gps-me-ring { position: absolute; inset: -7px; border-radius: 50%; border: 1.5px solid rgba(37, 99, 235, 0.55); }
+
+  .comp-sprite { position: absolute; left: 0; top: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-100% + 6px)); display: grid; justify-items: center; pointer-events: none; }
+  .comp-name { font-size: 0.6rem; font-weight: 800; color: var(--ink); background: rgba(255, 255, 255, 0.95); border: 1px solid #d6e6fb; border-radius: 999px; padding: 1px 7px; margin-bottom: 2px; white-space: nowrap; box-shadow: 0 2px 6px rgba(20, 45, 90, 0.16); }
+  .comp-bob { animation: hero-bob 1.6s ease-in-out infinite; }
+  .comp-bob svg { display: block; }
+  .comp-shadow { width: 22px; height: 5px; margin-top: 1px; border-radius: 50%; background: rgba(18, 32, 59, 0.16); filter: blur(1px); }
+
+  .char-head-btns { display: flex; align-items: center; gap: 6px; flex: none; }
+  .char-head-btns .modal-close { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; font-size: 1.05rem; }
+  .char-head-btns #char-settings-btn svg { width: 19px; height: 19px; }
+  .acct-card { margin-top: 8px; background: #fff; border-radius: 16px; padding: 10px 11px; box-shadow: 0 4px 14px rgba(20, 45, 90, 0.06); display: grid; gap: 6px; }
+  .acct-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .acct-ic { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #fff; border: 1px solid #e2ebf5; color: #2563eb; font-weight: 900; font-size: 0.9rem; }
+  .acct-ic.on { background: #e8f5ee; color: #0b8f63; border-color: #bfe8d0; }
+  .acct-info { min-width: 0; flex: 1; display: grid; line-height: 1.3; }
+  .acct-info b { font-size: 0.82rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acct-info span { font-size: 0.66rem; color: var(--sub); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acct-go { flex: none; min-height: 36px; padding: 6px 10px; font-size: 0.76rem; border-radius: 11px; white-space: nowrap; justify-content: center; }
+  .acct-msg { margin: 0; font-size: 0.72rem; font-weight: 700; color: var(--blue); line-height: 1.35; }
+  .acct-msg:empty { display: none; }
+  .acct-msg.err { color: var(--danger); }
+  .acct-sync { margin: 0; font-size: 0.68rem; color: var(--ok); font-weight: 700; line-height: 1.35; }
+  .acct-sync[hidden] { display: none; }
+  .acct-sync.err { color: var(--danger); }
+  .acct-soon-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .acct-soon-btn { display: grid; justify-items: center; gap: 1px; min-height: 42px; padding: 5px 8px; border-radius: 11px; border: 1.5px dashed #cfd9e8; background: #f8fafc; color: var(--sub); font-size: 0.74rem; font-weight: 800; line-height: 1.25; }
+  .acct-soon-btn small { font-size: 0.58rem; font-weight: 700; color: var(--muted); }
+
+  .char-tabs { display: flex; gap: 4px; margin-top: 9px; padding: 3px; background: #eaf1fb; border-radius: 14px; }
+  .char-tab { flex: 1 1 0; min-height: 36px; border: 0; background: none; border-radius: 11px; font-size: 0.76rem; font-weight: 800; color: var(--sub); padding: 5px 2px; white-space: nowrap; }
+  .char-tab[aria-selected="true"] { background: #fff; color: var(--blue); box-shadow: 0 2px 8px rgba(20, 45, 90, 0.14); }
+  .char-pane { margin-top: 8px; }
+  .char-pane[hidden] { display: none; }
+  .look-sec { margin-top: 10px; }
+  .look-lab { margin: 0 0 5px; font-size: 0.74rem; font-weight: 800; color: var(--sub); }
+  .opt-chips, .deco-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .opt-chip { border: 1.5px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 6px 10px; min-height: 34px; font-size: 0.76rem; font-weight: 800; }
+  .opt-chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .opt-chip:active { transform: translateY(1px); }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+  .swatch { width: 32px; height: 32px; border-radius: 10px; border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--line); padding: 0; flex: none; }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--blue), 0 2px 8px rgba(37, 99, 235, 0.35); }
+  .deco-slot { margin-top: 10px; }
+  .deco-chip { border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 6px 9px; min-height: 36px; font-size: 0.74rem; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
+  .deco-chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .deco-chip.locked { opacity: 0.66; border-style: dashed; color: var(--muted); }
+  .deco-chip small { font-size: 0.62rem; font-weight: 800; color: var(--muted); }
+  .char-stage.small { width: 120px; height: 120px; border-radius: 20px; }
+  .char-stage.small svg { display: block; }
+  .deco-preview-wrap { display: grid; justify-items: center; gap: 4px; padding: 6px 0 2px; }
+  .deco-tip { margin: 6px 0 0; font-size: 0.72rem; color: var(--muted); font-weight: 600; line-height: 1.45; }
+
+  .xp-card { margin-top: 8px; background: #fff; border-radius: 18px; padding: 12px 13px; box-shadow: 0 4px 14px rgba(20, 45, 90, 0.06); display: grid; gap: 6px; }
+  .xp-top { display: flex; align-items: center; gap: 8px; }
+  .xp-lv { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; color: var(--blue); line-height: 1; }
+  .xp-title { font-size: 0.78rem; font-weight: 800; color: var(--sub); background: var(--blue-soft); border-radius: 999px; padding: 3px 9px; }
+  .xp-bar { height: 12px; border-radius: 999px; background: #e6f0ff; overflow: hidden; }
+  .xp-bar span { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #60a5fa); transition: width 0.25s ease-out; }
+  .xp-stats { margin: 0; font-size: 0.8rem; font-weight: 800; color: var(--ink); }
+  .xp-total { margin: 0; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .xp-guide { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .xp-guide li { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 11px; padding: 7px 10px; font-size: 0.76rem; font-weight: 700; color: var(--ink); box-shadow: 0 2px 8px rgba(20, 45, 90, 0.05); }
+  .xp-guide li b { margin-left: auto; color: var(--blue); font-weight: 900; white-space: nowrap; }
+  .xp-guide li .cnt { color: var(--muted); font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
+  .xp-unlock { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--ink); line-height: 1.45; }
+  .shot-btn { width: 100%; justify-content: center; min-height: 44px; gap: 6px; cursor: pointer; }
+  .shot-btn span { color: #fde68a; font-weight: 900; }
+  .xp-photos { margin: 6px 0 0; font-size: 0.7rem; color: var(--muted); font-weight: 600; line-height: 1.4; }
+
+  .mate-card { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 15px; padding: 8px 10px; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.06); margin-top: 7px; }
+  .mate-avatar { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(180deg, #eaf3ff, #dbeafe); overflow: hidden; }
+  .mate-avatar svg { display: block; }
+  .mate-info { flex: 1; min-width: 0; display: grid; gap: 1px; }
+  .mate-info b { font-size: 0.86rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mate-info span { font-size: 0.68rem; color: var(--sub); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mate-actions { display: flex; gap: 5px; flex: none; }
+  .mate-actions button { min-height: 34px; padding: 5px 9px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 0.72rem; font-weight: 800; }
+  .mate-actions .mate-del { color: var(--danger); border-color: #f6cfc8; background: #fff5f3; }
+  .mate-empty { margin: 8px 0 0; padding: 14px 12px; text-align: center; border: 1.5px dashed var(--line); border-radius: 14px; background: #fff; color: var(--sub); font-size: 0.8rem; font-weight: 700; line-height: 1.5; }
+  .mate-editor { margin-top: 9px; background: #fff; border-radius: 16px; padding: 11px 12px; box-shadow: 0 4px 14px rgba(20, 45, 90, 0.07); display: grid; gap: 7px; }
+  .mate-editor .input { padding: 9px 11px; font-size: 0.9rem; border-radius: 12px; }
+  .mate-editor .seg { margin-top: 0; }
+  .mate-preview-row { display: flex; align-items: center; gap: 10px; }
+  .mate-stage { width: 92px; height: 92px; border-radius: 18px; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e3efff 70%, #d3e6ff 100%); box-shadow: inset 0 0 0 1px #d6e6fb; flex: none; }
+  .mate-editor-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .mate-editor-acts .px-btn { justify-content: center; min-height: 42px; }
+  .mates-add-btn { width: 100%; justify-content: center; min-height: 44px; margin-top: 8px; }
+
+  .levelup-banner { position: fixed; z-index: 1250; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -20px); opacity: 0; pointer-events: none; background: linear-gradient(135deg, #f59e0b, #f97316); color: #fff; border-radius: 18px; padding: 11px 18px; display: grid; justify-items: center; gap: 2px; box-shadow: 0 12px 30px rgba(249, 115, 22, 0.35); max-width: calc(100% - 28px); text-align: center; transition: opacity 0.25s ease, transform 0.25s ease; }
+  .levelup-banner.show { opacity: 1; transform: translate(-50%, 0); }
+  .levelup-banner[hidden] { display: none; }
+  .levelup-banner b { font-size: 0.98rem; font-weight: 900; letter-spacing: -0.02em; }
+  .levelup-banner span { font-size: 0.74rem; font-weight: 700; opacity: 0.95; }
+  .xp-toast { position: fixed; z-index: 1152; left: 50%; bottom: calc(126px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); margin: 0; padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; font-size: 0.8rem; font-weight: 800; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35); text-align: center; }
+  .xp-toast[hidden] { display: none; }
 </style>
 <noscript><style>
   /* 스크립트가 꺼진 브라우저: 안내만 보여 준다 */
@@ -1036,7 +1162,7 @@
   <div class="cover-inner">
     <div class="cover-top">
       <span class="brand"><span class="brand-mark"><svg class="ic" style="width:18px;height:18px"><use href="#ic-flight"/></svg></span>여행 플래너</span>
-      <span class="cover-tags"><span class="cover-party" id="cover-party" hidden></span><span class="cover-badge" id="cover-badge">NEW TRIP</span><button type="button" class="cover-icon" id="cover-bgm-btn" aria-label="배경음악(BGM) 켜기/끄기" aria-pressed="true">🔊</button><button type="button" class="cover-icon" id="cover-settings-btn" aria-label="설정"><svg class="ic" style="width:18px;height:18px"><use href="#ic-gear"/></svg></button></span>
+      <span class="cover-tags"><span class="cover-party" id="cover-party" hidden></span><span class="cover-badge" id="cover-badge">NEW TRIP</span><button type="button" class="cover-icon" id="cover-settings-btn" aria-label="설정"><svg class="ic" style="width:18px;height:18px"><use href="#ic-gear"/></svg></button></span>
     </div>
     <header class="cover-head">
       <p class="dates" id="cover-dates-pill" hidden><b class="dday" id="dday" hidden></b><span id="cover-dates"></span></p>
@@ -1075,10 +1201,13 @@
           <button type="button" class="char-random" data-char-random><svg class="ic" aria-hidden="true"><use href="#ic-dice"/></svg>랜덤 뽑기</button>
         </div>
         <div class="char-ages" role="group" aria-label="나이대">
-          <button type="button" data-char-age="child" aria-pressed="false">어린이</button>
+          <button type="button" data-char-age="10s" aria-pressed="false">10대</button>
           <button type="button" data-char-age="20s" aria-pressed="false">20대</button>
-          <button type="button" data-char-age="30s40s" aria-pressed="true">30·40대</button>
-          <button type="button" data-char-age="50plus" aria-pressed="false">50대+</button>
+          <button type="button" data-char-age="30s" aria-pressed="true">30대</button>
+          <button type="button" data-char-age="40s" aria-pressed="false">40대</button>
+          <button type="button" data-char-age="50s" aria-pressed="false">50대</button>
+          <button type="button" data-char-age="60s" aria-pressed="false">60대</button>
+          <button type="button" data-char-age="70s" aria-pressed="false">70대 이상</button>
         </div>
         <p class="char-desc" id="cover-char-desc"></p>
       </div>
@@ -1101,20 +1230,13 @@
       <button type="button" class="icon-btn nav-btn" id="home-btn" aria-label="표지 홈으로 이동" title="홈">🏠</button>
       <button type="button" class="icon-btn nav-btn" id="back-btn" aria-label="뒤로 가기" title="뒤로 가기">←</button>
       <div class="app-title"><p class="t" id="bar-title"></p><p class="s" id="bar-sub"></p></div>
-      <button type="button" class="icon-btn bgm-btn" id="bgm-toggle" aria-label="배경음악(BGM) 켜기/끄기" aria-pressed="true">🔊</button>
+      <button type="button" class="profile-chip" id="profile-btn" aria-label="내 캐릭터·프로필 열기" aria-haspopup="dialog"><span class="profile-avatar" id="profile-avatar" aria-hidden="true"></span><span class="profile-name" id="profile-name">로그인</span><span class="profile-lv" id="profile-lv">Lv.1</span></button>
       <button type="button" class="icon-btn" id="trip-settings" aria-label="설정"><svg class="ic" style="width:20px;height:20px"><use href="#ic-gear"/></svg></button>
     </div>
     <div class="tb-row tb-row2" id="tb-row2">
       <button type="button" class="icon-btn char-btn tb-pill" id="char-btn" aria-label="캐릭터 변경" aria-haspopup="dialog"><span class="char-avatar" id="char-btn-char" aria-hidden="true"></span><span class="tb-pill-t">캐릭터</span></button>
-      <button type="button" class="name-chip tb-pill" id="main-name-chip" aria-label="캐릭터 이름 입력" title="캐릭터 이름 입력"><span class="name-chip-ico" aria-hidden="true">👤</span><span class="name-chip-t" id="main-name-text">이름 없음</span><span class="name-chip-edit" aria-hidden="true">✎</span></button>
       <button type="button" class="icon-btn setup-btn tb-pill" id="trip-setup-btn" aria-label="여행 일정·가는 곳·스케줄 등록" aria-haspopup="dialog"><svg class="ic" style="width:18px;height:18px"><use href="#ic-plus"/></svg><span class="tb-pill-t">일정 등록</span></button>
       <button type="button" class="quest-btn tb-pill" data-open-quest aria-haspopup="dialog"><svg class="ic"><use href="#ic-list"/></svg>예약 <span class="quest-count">0/0</span></button>
-      <div class="name-edit-bar" id="main-name-edit" hidden>
-        <input class="name-edit-input" id="main-name-input" type="text" maxlength="12" placeholder="캐릭터 이름 (최대 12자)" aria-label="캐릭터 이름" autocomplete="off">
-        <button type="button" class="name-edit-save" id="main-name-save">확인</button>
-        <button type="button" class="name-edit-clear" id="main-name-clear" aria-label="이름 지우기" title="이름 지우기">×</button>
-        <button type="button" class="name-edit-cancel" id="main-name-cancel">취소</button>
-      </div>
     </div>
   </header>
   <nav class="tabs" id="tabs" role="tablist" aria-label="날짜별 스테이지"></nav>
@@ -1131,11 +1253,13 @@
       <button type="button" class="map-retry" id="map-retry" hidden>지도 일부를 못 불러왔어요 · 다시 불러오기</button>
     </div>
     <div class="map-foot-notes">
+      <p class="gps-msg" id="gps-msg" role="status" aria-live="polite" hidden></p>
       <p class="live-msg" id="live-msg" role="status" aria-live="polite" hidden></p>
       <p class="map-empty" id="map-empty" hidden>이 날은 지도에 찍을 장소가 없어요.</p>
     </div>
     <p class="map-fail" id="map-fail" hidden>지도를 불러오지 못했어요.<br>일정 목록은 아래에서 그대로 볼 수 있어요.</p>
     <button type="button" class="map-full" id="map-full" aria-pressed="false" aria-label="지도 전체 화면"><svg class="ic" style="width:18px;height:18px"><use href="#ic-expand"/></svg></button>
+    <button type="button" class="map-gps" id="gps-btn" data-state="off" aria-pressed="false" aria-label="◎ 내 위치로 복귀 · 실시간 위치 추적 켜기" title="◎ 내 위치로 복귀 · 실시간 위치 추적 켜기">◎ 내 위치<span class="gps-dot" aria-hidden="true"></span></button>
     <button type="button" class="map-fav" id="map-fav-toggle" aria-pressed="true" aria-label="지도에 즐겨찾기 별표 표시">★</button>
     <div class="fav-sheet" id="fav-sheet" role="dialog" aria-label="즐겨찾기 장소" hidden></div>
     <div class="map-pick-sheet" id="map-pick-sheet" role="dialog" aria-label="지도에서 고른 위치" hidden></div>
@@ -1206,38 +1330,84 @@
 </div>
 
 <div class="modal" id="char-modal" role="dialog" aria-modal="true" aria-labelledby="char-h">
-  <div class="modal-panel">
-    <div class="modal-head"><h2 id="char-h">내 여행 캐릭터</h2><button type="button" class="modal-close" id="char-close" aria-label="닫기">×</button></div>
-    <div class="char-big">
-      <div class="char-stage" id="char-preview" aria-hidden="true"></div>
-      <p class="char-desc" id="char-desc"></p>
-    </div>
-    <div class="char-name-box" role="group" aria-label="캐릭터 이름 설정">
-      <p class="char-name-lab">캐릭터 이름 · 위치 공유 닉네임</p>
-      <p class="char-name-now" id="char-name-now">이름 없음</p>
-      <div class="char-name-row">
-        <input class="input" id="char-name-input" type="text" maxlength="12" placeholder="이름 (최대 12자)" aria-label="캐릭터 이름" autocomplete="off">
-        <button type="button" class="px-btn primary" id="char-name-save">이름 저장</button>
+  <div class="modal-panel char-panel">
+    <div class="modal-head">
+      <div><p class="setup-kicker">MY CHARACTER · PROFILE</p><h2 id="char-h">내 여행 캐릭터</h2></div>
+      <div class="char-head-btns">
+        <button type="button" class="modal-close" id="char-settings-btn" aria-label="설정 열기" title="설정"><svg class="ic" style="width:19px;height:19px"><use href="#ic-gear"/></svg></button>
+        <button type="button" class="modal-close" id="char-close" aria-label="닫기">×</button>
       </div>
-      <div class="char-name-actions">
-        <button type="button" class="px-btn" id="char-name-empty">비워 두기</button>
-        <button type="button" class="px-btn danger" id="char-name-clear">이름 지우기</button>
+    </div>
+    <div class="acct-card" id="acct-card">
+      <div class="acct-main">
+        <span class="acct-ic" id="acct-ic" aria-hidden="true">G</span>
+        <div class="acct-info"><b id="acct-title">로컬 모드</b><span id="acct-sub">이 기기에만 저장 · 로그인 없이도 모든 기능 사용</span></div>
+        <button type="button" class="px-btn primary acct-go" id="acct-google-btn">Google 로그인</button>
       </div>
-      <p class="char-name-msg" id="char-name-msg" role="status" aria-live="polite"></p>
+      <p class="acct-msg" id="acct-msg" role="status" aria-live="polite"></p>
+      <p class="acct-sync" id="acct-sync" hidden></p>
+      <div class="acct-soon-row">
+        <button type="button" class="acct-soon-btn" id="acct-naver-btn">N 네이버 <small>준비 중 (앱 키 발급 후 연동)</small></button>
+        <button type="button" class="acct-soon-btn" id="acct-kakao-btn">K 카카오 <small>준비 중 (앱 키 발급 후 연동)</small></button>
+      </div>
     </div>
-    <div class="seg char-gender" role="group" aria-label="성별">
-      <button type="button" data-char-gender="male" aria-pressed="true">남성</button>
-      <button type="button" data-char-gender="female" aria-pressed="false">여성</button>
+    <div class="char-tabs" role="tablist" aria-label="캐릭터 시트 구역">
+      <button type="button" class="char-tab" role="tab" data-char-tab="look" aria-selected="true">외형</button>
+      <button type="button" class="char-tab" role="tab" data-char-tab="deco" aria-selected="false">꾸미기</button>
+      <button type="button" class="char-tab" role="tab" data-char-tab="mates" aria-selected="false">동행(멀티)</button>
+      <button type="button" class="char-tab" role="tab" data-char-tab="level" aria-selected="false">레벨·XP</button>
     </div>
-    <div class="char-ages" role="group" aria-label="나이대">
-      <button type="button" data-char-age="child" aria-pressed="false">어린이</button>
-      <button type="button" data-char-age="20s" aria-pressed="false">20대</button>
-      <button type="button" data-char-age="30s40s" aria-pressed="true">30·40대</button>
-      <button type="button" data-char-age="50plus" aria-pressed="false">50대+</button>
-    </div>
-    <button type="button" class="char-random big" data-char-random><svg class="ic" aria-hidden="true"><use href="#ic-dice"/></svg>랜덤 뽑기</button>
-    <button type="button" class="px-btn char-reset" id="char-reset">캐릭터 초기화</button>
-    <p class="hint">성별·나이대를 고르거나 랜덤 뽑기를 누르면 20×20 도트 캐릭터가 새로 만들어져요. 표지와 지도 위 이동 캐릭터에 똑같이 반영되고 이 브라우저에 저장돼요. 이름을 비우거나 지우면 표시명이 ‘이름 없음’으로 유지되고, 위치 공유에는 안전하게 ‘익명’으로 보내요.</p>
+    <section class="char-pane" data-char-pane="look" role="tabpanel" aria-label="외형">
+      <div class="char-big">
+        <div class="char-stage" id="char-preview" aria-hidden="true"></div>
+        <p class="char-desc" id="char-desc"></p>
+      </div>
+      <div class="char-name-box" role="group" aria-label="캐릭터 이름 설정">
+        <p class="char-name-lab">캐릭터 이름 · 위치 공유 닉네임</p>
+        <p class="char-name-now" id="char-name-now">이름 없음</p>
+        <div class="char-name-row">
+          <input class="input" id="char-name-input" type="text" maxlength="12" placeholder="이름 (최대 12자)" aria-label="캐릭터 이름" autocomplete="off">
+          <button type="button" class="px-btn primary" id="char-name-save">이름 저장</button>
+        </div>
+        <div class="char-name-actions">
+          <button type="button" class="px-btn" id="char-name-empty">비워 두기</button>
+          <button type="button" class="px-btn danger" id="char-name-clear">이름 지우기</button>
+        </div>
+        <p class="char-name-msg" id="char-name-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="seg char-gender" role="group" aria-label="성별">
+        <button type="button" data-char-gender="male" aria-pressed="true">남성</button>
+        <button type="button" data-char-gender="female" aria-pressed="false">여성</button>
+      </div>
+      <div class="char-ages" role="group" aria-label="나이대">
+        <button type="button" data-char-age="10s" aria-pressed="false">10대</button>
+        <button type="button" data-char-age="20s" aria-pressed="false">20대</button>
+        <button type="button" data-char-age="30s" aria-pressed="true">30대</button>
+        <button type="button" data-char-age="40s" aria-pressed="false">40대</button>
+        <button type="button" data-char-age="50s" aria-pressed="false">50대</button>
+        <button type="button" data-char-age="60s" aria-pressed="false">60대</button>
+        <button type="button" data-char-age="70s" aria-pressed="false">70대 이상</button>
+      </div>
+      <button type="button" class="char-random big" data-char-random><svg class="ic" aria-hidden="true"><use href="#ic-dice"/></svg>랜덤 뽑기 (외형 새로)</button>
+      <button type="button" class="px-btn char-reset" id="char-reset">캐릭터 초기화</button>
+      <div id="look-editor"></div>
+      <p class="hint">한 번 정한 캐릭터는 [랜덤 뽑기]나 외형 선택을 직접 바꾸기 전까지 새로고침·일정 변경에도 그대로 유지돼요. 이름을 비우거나 지우면 표시명이 ‘이름 없음’으로 유지되고, 위치 공유에는 안전하게 ‘익명’으로 보내요.</p>
+    </section>
+    <section class="char-pane" data-char-pane="deco" role="tabpanel" aria-label="꾸미기" hidden>
+      <div class="deco-preview-wrap">
+        <div class="char-stage small" id="deco-preview" aria-hidden="true"></div>
+        <p class="char-desc" id="deco-desc"></p>
+      </div>
+      <div id="deco-editor"></div>
+      <p class="deco-tip">기본 아이템은 Lv.1부터, 나머지는 레벨업할 때마다 하나씩 열려요. 잠긴 아이템은 <b>🔒 Lv.N 해금</b>으로 표시돼요.</p>
+    </section>
+    <section class="char-pane" data-char-pane="mates" role="tabpanel" aria-label="동행 멀티 캐릭터" hidden>
+      <p class="deco-tip" style="margin-top:4px">여행 인원이 여러 명이면 엄마·아빠·배우자·아이 같은 동행 캐릭터를 추가해 보세요. 지도 위에서 내 캐릭터와 나란히 함께 이동해요.</p>
+      <div id="mates-body"></div>
+    </section>
+    <section class="char-pane" data-char-pane="level" role="tabpanel" aria-label="레벨과 경험치" hidden>
+      <div id="level-body"></div>
+    </section>
   </div>
 </div>
 
@@ -1364,42 +1534,79 @@
 <div class="overlay" id="overlay" hidden></div>
 <p class="save-warn" id="save-warn" role="status" hidden>저장 안 됨 · 이 브라우저가 저장을 막아 이 화면에서만 유지돼요</p>
 <p class="app-toast" id="app-toast" role="status" aria-live="polite" hidden></p>
+<p class="xp-toast" id="xp-toast" role="status" aria-live="polite" hidden></p>
+<div class="levelup-banner" id="levelup-banner" role="status" aria-live="polite" hidden><b id="levelup-title">🎉 Lv.2 달성!</b><span id="levelup-sub"></span></div>
 <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" integrity="sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F" crossorigin="anonymous"></script>
 <script type="application/json" id="trip-data">{"id":"my-trip","registered":false,"title":"","subtitle":"","people":"","partyType":"","partyCount":0,"region":"","center":null,"depart":"","ret":"","summary":"","stay":null,"sampleInfo":false,"days":[{"tab":"DAY 1","title":"","origin":"출발 지점","hidden_origin":null,"steps":[]}],"quest":[]}</script>
 <script id="app-js">/* 여행 플래너: Leaflet 지도, 새로 만든 20×20 도트 사람 캐릭터(DotChar), 핀·이동 선·거리 라벨, 검색 등록, 네이버·카카오 지도 링크. */
-/* 100% 자체 제작 도트(픽셀) 사람 캐릭터 생성기: 20×20 격자, shape-rendering="crispEdges".
-   성별·나이대·랜덤 시드 조합으로 머리(짧은머리/가르마/단발/장발/모자), 머리색, 안경/수염/볼터치,
-   상의(티/줄무늬/후디/재킷)·하의(바지/반바지/치마)·신발, 배낭/캐리어를 고른다. */
+/* 100% 자체 제작 도트(픽셀) 사람 캐릭터 생성기 v9: 20×20 격자, shape-rendering="crispEdges".
+   연령대 10대·20대·30대·40대·50대·60대·70대 이상, 헤어 스타일/색·피부 톤·눈/입 표정·안경·수염·볼터치·
+   상의/하의/신발/소지품 선택, 꾸미기 아이템(모자·선글라스·목도리·배낭/카메라·배지·배경 오라)을 그린다.
+   choice(사용자가 고른 값) 와 deco(꾸미기)를 저장해 두면 같은 캐릭터가 영구히 유지된다. */
 var DotChar = (function () {
   'use strict';
   var W = 20, H = 20;
   var GENDERS = [['male', '남성'], ['female', '여성']];
-  var AGES = [['child', '어린이'], ['20s', '20대'], ['30s40s', '30·40대'], ['50plus', '50대+']];
-  var HAIR_LABEL = { short: '짧은머리', part: '가르마', bob: '단발', long: '장발', cap: '모자' };
-  var GEAR_LABEL = { backpack: '배낭', suitcase: '캐리어', both: '배낭+캐리어' };
-  var HAIR = {
-    child: ['#2a2119', '#4a2f1f', '#6a4526', '#8a5a2b'],
-    '20s': ['#1d212b', '#2e2620', '#4b3221', '#6b4527', '#8a4a25', '#c4883c'],
-    '30s40s': ['#1d212b', '#2a221c', '#3e2c1f', '#553824', '#6b4528'],
-    '50plus': ['#3a3f4a', '#5a6270', '#7b8492', '#a4adb9', '#cbd2da', '#2c3038']
+  var AGES = [['10s', '10대'], ['20s', '20대'], ['30s', '30대'], ['40s', '40대'], ['50s', '50대'], ['60s', '60대'], ['70s', '70대 이상']];
+  var AGE_KEYS = ['10s', '20s', '30s', '40s', '50s', '60s', '70s'];
+  var HAIR_STYLES = [['short', '짧은머리'], ['part', '가르마'], ['bob', '단발'], ['long', '장발'], ['ponytail', '포니테일'], ['bun', '올림머리'], ['curly', '곱슬'], ['buzz', '삭발'], ['cap', '야구모자']];
+  var HAIR_LABEL = {};
+  HAIR_STYLES.forEach(function (x) { HAIR_LABEL[x[0]] = x[1]; });
+  var HAIR_COLORS = [
+    ['#1d212b', '흑발'], ['#3e2c1f', '진갈색'], ['#6b4527', '갈색'], ['#a06a3a', '밝은 갈색'], ['#c4883c', '금발'],
+    ['#b5523b', '붉은 갈색'], ['#8a919b', '회색'], ['#dfe2e6', '흰머리'], ['#e879f9', '핑크'], ['#60a5fa', '파랑']
+  ];
+  var AGE_HAIR = {
+    '10s': ['#1d212b', '#3e2c1f', '#6b4527', '#a06a3a'],
+    '20s': ['#1d212b', '#3e2c1f', '#6b4527', '#a06a3a', '#c4883c', '#b5523b'],
+    '30s': ['#1d212b', '#3e2c1f', '#6b4527', '#a06a3a', '#c4883c'],
+    '40s': ['#1d212b', '#3e2c1f', '#6b4527', '#a06a3a', '#8a919b'],
+    '50s': ['#1d212b', '#3e2c1f', '#6b4527', '#8a919b', '#dfe2e6'],
+    '60s': ['#6b727c', '#8a919b', '#b0b6be', '#dfe2e6'],
+    '70s': ['#b0b6be', '#cfd4da', '#dfe2e6', '#f5f6f8']
   };
-  var SKINS = ['#ffe2c0', '#ffd4aa', '#f2bd8e', '#dca373', '#bd8154'];
-  var TOPS = ['#2563eb', '#0ea774', '#ff6b5a', '#f59e0b', '#8b5cf6', '#0ea5e9', '#ec4899', '#16a34a', '#f97316', '#334155'];
-  var PANTS = ['#1e293b', '#334155', '#475569', '#1d4ed8', '#3f6212', '#9a3412', '#44403c'];
-  var SHOES = ['#f8fafc', '#111827', '#b91c1c', '#1d4ed8', '#f59e0b', '#0f766e'];
-  var GEARS = ['#0ea774', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#14b8a6', '#ec4899', '#f97316'];
+  var SKINS = ['#ffe7cc', '#ffd9b8', '#f7c59c', '#e3a97b', '#c98a5b', '#a66b42', '#7d4e2d'];
+  var TOPS = ['#2563eb', '#0ea774', '#ff6b5a', '#f59e0b', '#8b5cf6', '#0ea5e9', '#ec4899', '#16a34a', '#f97316', '#334155', '#14b8a6', '#e11d48'];
+  var PANTS = ['#1e293b', '#334155', '#475569', '#1d4ed8', '#3f6212', '#9a3412', '#44403c', '#7c3aed', '#0f766e'];
+  var SHOES = ['#f8fafc', '#111827', '#b91c1c', '#1d4ed8', '#f59e0b', '#0f766e', '#ec4899'];
+  var GEARS = ['#0ea774', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#14b8a6', '#ec4899', '#f97316', '#334155'];
   var CAPS = ['#2563eb', '#ef4444', '#f59e0b', '#0ea774', '#8b5cf6', '#334155', '#f8fafc'];
-  var STRIPES = ['#ffffff', '#fef3c7', '#dbeafe', '#111827'];
+  var STRIPES = ['#ffffff', '#fef3c7', '#dbeafe', '#111827', '#fecaca', '#bbf7d0'];
+  var EYE_STYLES = [['normal', '기본'], ['happy', '웃는 눈'], ['wink', '윙크']];
+  var MOUTH_STYLES = [['smile', '미소'], ['open', '벌린 입'], ['flat', '무표정']];
+  var GLASSES_STYLES = [['', '없음'], ['round', '둥근 안경'], ['square', '사각 안경']];
+  var BEARD_STYLES = [['', '없음'], ['mustache', '콧수염'], ['full', '수염']];
+  var TOP_STYLES = [['tee', '반팔 티'], ['stripe', '줄무늬 티'], ['hoodie', '후디'], ['jacket', '재킷'], ['shirt', '셔츠'], ['sweater', '스웨터'], ['dress', '원피스']];
+  var BOTTOM_STYLES = [['pants', '바지'], ['shorts', '반바지'], ['skirt', '치마']];
+  var GEAR_STYLES = [['none', '없음'], ['backpack', '배낭'], ['suitcase', '캐리어'], ['both', '배낭+캐리어']];
+
+  /* 꾸미기 아이템 — 기본 제공(Lv.1) + 레벨업 순차 해금 */
+  var DECOS = [
+    { id: 'hat_cap', slot: 'hat', name: '야구 캡', lvl: 1, emoji: '🧢' },
+    { id: 'hat_straw', slot: 'hat', name: '밀짚모자', lvl: 2, emoji: '👒' },
+    { id: 'hat_beanie', slot: 'hat', name: '비니', lvl: 3, emoji: '🧶' },
+    { id: 'hat_crown', slot: 'hat', name: '황금 왕관', lvl: 6, emoji: '👑' },
+    { id: 'eye_sun', slot: 'eyes', name: '선글라스', lvl: 1, emoji: '🕶️' },
+    { id: 'eye_star', slot: 'eyes', name: '별 선글라스', lvl: 4, emoji: '⭐' },
+    { id: 'neck_scarf', slot: 'neck', name: '여행 목도리', lvl: 3, emoji: '🧣' },
+    { id: 'back_pack', slot: 'back', name: '큰 배낭', lvl: 1, emoji: '🎒' },
+    { id: 'back_camera', slot: 'back', name: '여행 카메라', lvl: 2, emoji: '📷' },
+    { id: 'badge_star', slot: 'badge', name: '여행 배지', lvl: 4, emoji: '🎖️' },
+    { id: 'badge_wing', slot: 'badge', name: '월계관 배지', lvl: 7, emoji: '🏅' },
+    { id: 'aura_sky', slot: 'aura', name: '하늘 오라', lvl: 2, emoji: '💙' },
+    { id: 'aura_gold', slot: 'aura', name: '골드 오라', lvl: 5, emoji: '✨' },
+    { id: 'aura_rainbow', slot: 'aura', name: '무지개 오라', lvl: 8, emoji: '🌈' }
+  ];
+  var DECO_SLOTS = [['hat', '모자'], ['eyes', '선글라스'], ['neck', '목도리'], ['back', '배낭·카메라'], ['badge', '배지'], ['aura', '배경 오라']];
+  var DECO_BY_ID = {};
+  DECOS.forEach(function (d) { DECO_BY_ID[d.id] = d; });
 
   function hashStr(s) {
     var h = 2166136261;
-    for (var i = 0; i < s.length; i += 1) {
-      h ^= s.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
+    for (var i = 0; i < s.length; i += 1) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
   function seedNum(seed) { return (Number(seed) >>> 0) || 1; }
@@ -1436,55 +1643,163 @@ var DotChar = (function () {
       return (Math.floor(Math.random() * 0xffffffff) >>> 0) || 1;
     }
   }
-
-  function specFor(gender, age, seed) {
+  function normAge(a) {
+    var s = String(a || '');
+    if (s === 'child' || s === '10대') { return '10s'; }
+    if (s === '30s40s') { return '30s'; }
+    if (s === '50plus' || s === '50대+') { return '50s'; }
+    return AGE_KEYS.indexOf(s) >= 0 ? s : '30s';
+  }
+  function ageLabel(a) {
+    var k = normAge(a);
+    for (var i = 0; i < AGES.length; i += 1) { if (AGES[i][0] === k) { return AGES[i][1]; } }
+    return k;
+  }
+  function pickKey(v, options, fb) {
+    var s = String(v === undefined || v === null ? '' : v);
+    for (var i = 0; i < options.length; i += 1) { if (String(options[i][0]) === s) { return String(options[i][0]); } }
+    return fb;
+  }
+  function pickColor(v, palette, fb) {
+    var s = String(v || '').toLowerCase();
+    for (var i = 0; i < palette.length; i += 1) {
+      var c = Array.isArray(palette[i]) ? palette[i][0] : palette[i];
+      if (c.toLowerCase() === s) { return c; }
+    }
+    return fb;
+  }
+  /* 랜덤 뽑기는 '명시적 버튼'에서만: gender·age·seed 로 결정적인 외형 선택값을 만든다 */
+  function choiceFor(gender, age, seed) {
     var g = gender === 'female' ? 'female' : 'male';
-    var a = HAIR[age] ? age : '20s';
+    var a = normAge(age);
     var sd = seedNum(seed);
     var r = rng((sd ^ (g === 'female' ? 0x9e3779b9 : 0x1b873593) ^ hashStr(a + ':' + g)) >>> 0);
-    var styles;
-    if (g === 'female') { styles = ['bob', 'long', 'cap', 'bob']; }
-    else if (a === 'child') { styles = ['short', 'short', 'cap']; }
-    else { styles = ['short', 'part', 'cap', 'short']; }
+    var styles = a === '10s' ? (g === 'female' ? ['bob', 'ponytail', 'curly', 'bun', 'short'] : ['short', 'curly', 'cap', 'short', 'buzz'])
+      : (g === 'female' ? ['bob', 'long', 'ponytail', 'bun', 'curly', 'short', 'long'] : ['short', 'part', 'buzz', 'curly', 'cap', 'short', 'ponytail']);
     var hair = pick(r, styles);
-    var hairColor = pick(r, HAIR[a]);
+    var hairColor = pick(r, AGE_HAIR[a]);
     var skin = pick(r, SKINS);
-    var glasses = chance(r, a === '50plus' ? 0.5 : (a === 'child' ? 0.15 : 0.3));
-    var beard = g === 'male' && (a === '30s40s' || a === '50plus') && chance(r, a === '50plus' ? 0.55 : 0.3);
-    var blush = chance(r, g === 'female' ? 0.85 : (a === 'child' ? 0.9 : 0.35));
-    var top = pick(r, a === 'child' ? ['tee', 'stripe', 'hoodie'] : ['tee', 'stripe', 'hoodie', 'jacket']);
+    var glassesP = a === '70s' ? 0.72 : (a === '60s' ? 0.6 : (a === '50s' ? 0.5 : (a === '10s' ? 0.15 : 0.28)));
+    var glasses = chance(r, glassesP) ? pick(r, ['round', 'square']) : '';
+    var beardEligible = g === 'male' && (a === '30s' || a === '40s' || a === '50s' || a === '60s' || a === '70s');
+    var beard = beardEligible && chance(r, (a === '60s' || a === '70s') ? 0.55 : 0.28) ? (chance(r, 0.45) ? 'mustache' : 'full') : '';
+    var blush = chance(r, g === 'female' ? 0.8 : (a === '10s' ? 0.85 : 0.3));
+    var eyes = a === '10s' ? pick(r, ['normal', 'happy', 'wink', 'normal']) : pick(r, ['normal', 'normal', 'happy', 'wink']);
+    var mouth = pick(r, ['smile', 'smile', 'open', 'flat']);
+    var topStyles = a === '10s' ? ['tee', 'stripe', 'hoodie', 'shirt'] : (g === 'female' ? ['tee', 'stripe', 'hoodie', 'jacket', 'shirt', 'sweater', 'dress'] : ['tee', 'stripe', 'hoodie', 'jacket', 'shirt', 'sweater']);
+    var top = pick(r, topStyles);
     var topColor = pick(r, TOPS);
     var stripeColor = pick(r, STRIPES);
-    var bottom = g === 'female' ? pick(r, ['pants', 'skirt', 'pants']) : (a === 'child' ? pick(r, ['shorts', 'pants', 'shorts']) : 'pants');
+    var bottom = top === 'dress' ? 'skirt' : (g === 'female' ? pick(r, ['pants', 'skirt', 'shorts', 'pants']) : (a === '10s' ? pick(r, ['shorts', 'pants']) : pick(r, ['pants', 'pants', 'pants', 'shorts'])));
     var bottomColor = pick(r, PANTS);
     var shoeColor = pick(r, SHOES);
     var gearRoll = r();
-    var gear = gearRoll < 0.42 ? 'backpack' : (gearRoll < 0.78 ? 'suitcase' : 'both');
+    var gear = gearRoll < 0.36 ? 'backpack' : (gearRoll < 0.66 ? 'suitcase' : (gearRoll < 0.82 ? 'both' : 'none'));
     var gearColor = pick(r, GEARS);
-    var capColor = hair === 'cap' ? pick(r, CAPS) : null;
+    var capColor = pick(r, CAPS);
+    return sanitizeChoice({
+      hair: hair, hairColor: hairColor, capColor: capColor, skin: skin, eyes: eyes, mouth: mouth, glasses: glasses, beard: beard,
+      blush: blush, top: top, topColor: topColor, stripeColor: stripeColor, bottom: bottom, bottomColor: bottomColor,
+      shoeColor: shoeColor, gear: gear, gearColor: gearColor
+    }, g, a, sd);
+  }
+  function sanitizeChoice(c, gender, age, seed) {
+    var g = gender === 'female' ? 'female' : 'male';
+    var a = normAge(age);
+    var sd = seedNum(seed);
+    var d = c && typeof c === 'object' ? c : {};
+    var fb = choiceForRaw(g, a, sd);
+    var hair = pickKey(d.hair, HAIR_STYLES, fb.hair);
+    var top = pickKey(d.top, TOP_STYLES, fb.top);
+    var bottom = pickKey(d.bottom, BOTTOM_STYLES, fb.bottom);
+    if (top === 'dress') { bottom = 'skirt'; }
     return {
-      gender: g, age: a, seed: sd,
-      hair: hair, hairColor: hairColor, hairShade: shade(hairColor, -0.28),
-      capColor: capColor, capShade: capColor ? shade(capColor, -0.25) : null,
-      skin: skin, skinShade: shade(skin, -0.16),
-      eye: '#1b2434', mouth: '#8a3d33', blushColor: '#ff9a8f',
-      glasses: glasses, beard: beard, blush: blush,
-      top: top, topColor: topColor, topShade: shade(topColor, -0.2), topLight: shade(topColor, 0.3),
-      stripeColor: stripeColor,
-      bottom: bottom, bottomColor: bottomColor, bottomShade: shade(bottomColor, -0.25),
-      shoeColor: shoeColor,
-      gear: gear, gearColor: gearColor, gearShade: shade(gearColor, -0.24), gearLight: shade(gearColor, 0.3)
+      hair: hair,
+      hairColor: pickColor(d.hairColor, HAIR_COLORS, fb.hairColor),
+      capColor: pickColor(d.capColor, CAPS, fb.capColor),
+      skin: pickColor(d.skin, SKINS, fb.skin),
+      eyes: pickKey(d.eyes, EYE_STYLES, fb.eyes),
+      mouth: pickKey(d.mouth, MOUTH_STYLES, fb.mouth),
+      glasses: pickKey(d.glasses, GLASSES_STYLES, fb.glasses),
+      beard: pickKey(d.beard, BEARD_STYLES, fb.beard),
+      blush: d.blush === undefined || d.blush === null ? fb.blush : !!d.blush,
+      top: top,
+      topColor: pickColor(d.topColor, TOPS, fb.topColor),
+      stripeColor: pickColor(d.stripeColor, STRIPES, fb.stripeColor),
+      bottom: bottom,
+      bottomColor: pickColor(d.bottomColor, PANTS, fb.bottomColor),
+      shoeColor: pickColor(d.shoeColor, SHOES, fb.shoeColor),
+      gear: pickKey(d.gear, GEAR_STYLES, fb.gear),
+      gearColor: pickColor(d.gearColor, GEARS, fb.gearColor)
     };
+  }
+  /* choiceFor 원본(검증 전) — sanitizeChoice 안에서만 사용한다 */
+  function choiceForRaw(g, a, sd) {
+    var r = rng((sd ^ (g === 'female' ? 0x9e3779b9 : 0x1b873593) ^ hashStr(a + ':' + g)) >>> 0);
+    var styles = a === '10s' ? ['short', 'bob', 'curly', 'cap'] : (g === 'female' ? ['bob', 'long', 'ponytail', 'bun'] : ['short', 'part', 'buzz', 'curly']);
+    var top = pick(r, ['tee', 'stripe', 'hoodie', 'jacket', 'shirt', 'sweater']);
+    return {
+      hair: pick(r, styles), hairColor: pick(r, AGE_HAIR[a]), capColor: pick(r, CAPS), skin: pick(r, SKINS),
+      eyes: pick(r, ['normal', 'happy']), mouth: pick(r, ['smile', 'open', 'flat']), glasses: pick(r, ['', '', 'round', 'square']),
+      beard: '', blush: false, top: top, topColor: pick(r, TOPS), stripeColor: pick(r, STRIPES),
+      bottom: top === 'dress' ? 'skirt' : pick(r, ['pants', 'shorts', 'skirt']), bottomColor: pick(r, PANTS),
+      shoeColor: pick(r, SHOES), gear: pick(r, ['none', 'backpack', 'suitcase', 'both']), gearColor: pick(r, GEARS)
+    };
+  }
+  function sanitizeDeco(deco) {
+    var d = deco && typeof deco === 'object' ? deco : {};
+    var out = {};
+    DECO_SLOTS.forEach(function (s) {
+      var id = String(d[s[0]] || '');
+      var item = DECO_BY_ID[id];
+      out[s[0]] = (item && item.slot === s[0]) ? id : '';
+    });
+    return out;
+  }
+  function decoName(id) { return DECO_BY_ID[id] ? DECO_BY_ID[id].name : ''; }
+
+  function specFromChoice(choice, gender, age, seed, deco) {
+    var g = gender === 'female' ? 'female' : 'male';
+    var a = normAge(age);
+    var sd = seedNum(seed);
+    var c = sanitizeChoice(choice, g, a, sd);
+    var dc = sanitizeDeco(deco || (choice && choice.deco));
+    return {
+      gender: g, age: a, seed: sd, choice: c, deco: dc,
+      hair: c.hair, hairColor: c.hairColor, hairShade: shade(c.hairColor, -0.28),
+      capColor: c.hair === 'cap' ? c.capColor : null, capShade: c.hair === 'cap' ? shade(c.capColor, -0.25) : null,
+      skin: c.skin, skinShade: shade(c.skin, -0.16),
+      eye: '#1b2434', mouthColor: '#8a3d33', blushColor: '#ff9a8f',
+      eyes: c.eyes, mouthStyle: c.mouth, glasses: c.glasses, beard: c.beard, blush: !!c.blush,
+      top: c.top, topColor: c.topColor, topShade: shade(c.topColor, -0.2), topLight: shade(c.topColor, 0.3),
+      stripeColor: c.stripeColor,
+      bottom: c.bottom, bottomColor: c.bottomColor, bottomShade: shade(c.bottomColor, -0.25),
+      shoeColor: c.shoeColor,
+      gear: c.gear, gearColor: c.gearColor, gearShade: shade(c.gearColor, -0.24), gearLight: shade(c.gearColor, 0.3),
+      wrinkle: a === '60s' || a === '70s', cane: (a === '70s' || (a === '60s' && sd % 3 === 0)) && c.gear !== 'suitcase' && c.gear !== 'both'
+    };
+  }
+  /* 예전 시그니처(성별·나이대·시드): 랜덤 외형을 결정적으로 만든다 */
+  function specFor(gender, age, seed) {
+    var g = gender === 'female' ? 'female' : 'male';
+    var a = normAge(age);
+    var sd = seedNum(seed);
+    return specFromChoice(choiceFor(g, a, sd), g, a, sd, null);
   }
 
   function descFor(sp) {
     var gLabel = sp.gender === 'female' ? '여성' : '남성';
-    var aLabel = '20대';
-    for (var i = 0; i < AGES.length; i += 1) { if (AGES[i][0] === sp.age) { aLabel = AGES[i][1]; } }
-    var bits = [aLabel + ' ' + gLabel, HAIR_LABEL[sp.hair] || sp.hair];
-    if (sp.glasses) { bits.push('안경'); }
-    if (sp.beard) { bits.push('수염'); }
-    bits.push(GEAR_LABEL[sp.gear] || sp.gear);
+    var bits = [ageLabel(sp.age) + ' ' + gLabel, HAIR_LABEL[sp.hair] || sp.hair];
+    if (sp.glasses) { bits.push(sp.glasses === 'round' ? '둥근 안경' : '사각 안경'); }
+    if (sp.beard === 'full') { bits.push('수염'); } else if (sp.beard === 'mustache') { bits.push('콧수염'); }
+    if (sp.gear === 'backpack' || sp.gear === 'both') { bits.push('배낭'); }
+    if (sp.gear === 'suitcase' || sp.gear === 'both') { bits.push('캐리어'); }
+    if (sp.deco) {
+      DECO_SLOTS.forEach(function (s) {
+        var id = sp.deco[s[0]];
+        if (id && DECO_BY_ID[id]) { bits.push(DECO_BY_ID[id].name); }
+      });
+    }
     return bits.join(' · ');
   }
 
@@ -1501,8 +1816,9 @@ var DotChar = (function () {
     function legPx(xx, yy, c) {
       if (xx >= 0 && xx < W && yy >= 0 && yy < H) { g[yy][xx] = c; lg[yy][xx] = xx <= 9 ? 'l' : 'r'; }
     }
+    var dc = sp.deco || {};
 
-    /* 1. 배낭 (몸 뒤 왼쪽) */
+    /* 1. 배낭 (외형 소지품, 몸 뒤 왼쪽) */
     if (sp.gear === 'backpack' || sp.gear === 'both') {
       box(1, 11, 3, 15, sp.gearColor);
       box(2, 10, 3, 10, sp.gearColor);
@@ -1511,14 +1827,20 @@ var DotChar = (function () {
       p(2, 10, sp.gearShade);
     }
 
-    /* 2. 다리·신발 */
+    /* 2. 다리·신발 (원피스는 치마 모양으로 그린다) */
     var legXs = [6, 7, 8, 11, 12, 13];
-    if (sp.bottom === 'skirt') {
+    var bottomStyle = sp.top === 'dress' ? 'dress' : sp.bottom;
+    if (bottomStyle === 'dress') {
+      for (i = 0; i < legXs.length; i += 1) {
+        legPx(legXs[i], 17, sp.skin);
+        legPx(legXs[i], 18, sp.skin);
+      }
+    } else if (bottomStyle === 'skirt') {
       box(6, 16, 13, 16, sp.bottomColor);
       box(5, 17, 14, 17, sp.bottomColor);
       p(5, 17, sp.bottomShade); p(14, 17, sp.bottomShade);
       for (i = 0; i < legXs.length; i += 1) { legPx(legXs[i], 18, sp.skin); }
-    } else if (sp.bottom === 'shorts') {
+    } else if (bottomStyle === 'shorts') {
       for (i = 0; i < legXs.length; i += 1) {
         legPx(legXs[i], 16, sp.bottomColor);
         legPx(legXs[i], 17, sp.skin);
@@ -1543,6 +1865,11 @@ var DotChar = (function () {
     box(4, 12, 4, 14, sp.topColor);
     box(15, 12, 15, 14, sp.topColor);
     box(5, 13, 14, 15, sp.topColor);
+    if (sp.top === 'dress') {
+      box(6, 16, 13, 16, sp.topColor);
+      box(5, 17, 14, 17, sp.topColor);
+      p(5, 17, sp.topShade); p(14, 17, sp.topShade); p(9, 16, sp.topShade); p(10, 16, sp.topShade);
+    }
 
     /* 4. 상의 무늬 */
     if (sp.top === 'hoodie') {
@@ -1560,6 +1887,17 @@ var DotChar = (function () {
       p(8, 11, sp.topShade); p(11, 11, sp.topShade);
       p(9, 13, sp.topShade);
       p(4, 14, sp.topShade); p(15, 14, sp.topShade);
+    } else if (sp.top === 'shirt') {
+      box(9, 11, 10, 12, '#f8fafc');
+      p(8, 11, sp.topShade); p(11, 11, sp.topShade); p(9, 14, sp.topShade); p(4, 14, sp.topShade); p(15, 14, sp.topShade);
+    } else if (sp.top === 'sweater') {
+      box(9, 11, 10, 11, sp.skinShade);
+      box(5, 15, 14, 15, sp.topShade);
+      p(6, 13, sp.topLight); p(10, 13, sp.topLight); p(13, 13, sp.topLight);
+    } else if (sp.top === 'dress') {
+      box(9, 11, 10, 11, sp.skinShade);
+      box(7, 12, 12, 12, sp.topLight);
+      p(4, 14, sp.topShade); p(15, 14, sp.topShade); p(9, 14, sp.topLight); p(10, 14, sp.topLight);
     } else {
       box(9, 11, 10, 11, sp.skinShade);
       p(4, 14, sp.topShade); p(15, 14, sp.topShade);
@@ -1604,6 +1942,36 @@ var DotChar = (function () {
       for (y = 4; y <= 13; y += 1) { box(3, y, 4, y, sp.hairColor); box(15, y, 16, y, sp.hairColor); }
       box(3, 4, 6, 4, sp.hairColor); box(13, 4, 16, 4, sp.hairColor);
       box(3, 13, 4, 13, sp.hairShade); box(15, 13, 16, 13, sp.hairShade);
+    } else if (sp.hair === 'ponytail') {
+      box(6, 1, 13, 1, sp.hairColor);
+      box(5, 2, 14, 2, sp.hairColor);
+      box(4, 3, 15, 3, sp.hairColor);
+      box(4, 4, 6, 4, sp.hairColor); box(13, 4, 15, 4, sp.hairColor);
+      box(4, 5, 4, 6, sp.hairColor); box(15, 5, 15, 6, sp.hairColor);
+      box(16, 4, 16, 9, sp.hairColor); box(17, 6, 17, 11, sp.hairColor);
+      p(16, 5, '#f472b6'); p(16, 6, '#f472b6');
+      p(17, 11, sp.hairShade); p(16, 9, sp.hairShade);
+    } else if (sp.hair === 'bun') {
+      box(8, 0, 11, 0, sp.hairColor); p(9, 0, sp.hairLight || sp.hairColor); p(10, 0, sp.hairShade);
+      box(6, 1, 13, 1, sp.hairColor);
+      box(5, 2, 14, 2, sp.hairColor);
+      box(4, 3, 15, 3, sp.hairColor);
+      box(4, 4, 4, 6, sp.hairColor); box(15, 4, 15, 6, sp.hairColor);
+      box(5, 4, 6, 4, sp.hairColor); box(13, 4, 14, 4, sp.hairColor);
+      p(4, 3, sp.hairShade); p(15, 3, sp.hairShade);
+    } else if (sp.hair === 'curly') {
+      box(6, 1, 13, 1, sp.hairColor);
+      box(5, 2, 14, 2, sp.hairColor);
+      box(4, 3, 15, 3, sp.hairColor);
+      box(3, 4, 4, 8, sp.hairColor); box(15, 4, 16, 8, sp.hairColor);
+      p(2, 5, sp.hairColor); p(2, 8, sp.hairColor); p(17, 5, sp.hairColor); p(17, 8, sp.hairColor);
+      box(5, 4, 7, 4, sp.hairColor); box(12, 4, 14, 4, sp.hairColor);
+      p(5, 1, sp.hairColor); p(10, 1, sp.hairColor); p(14, 1, sp.hairColor); p(8, 2, sp.hairShade); p(12, 3, sp.hairShade);
+      p(15, 7, sp.hairShade); p(3, 7, sp.hairShade);
+    } else if (sp.hair === 'buzz') {
+      box(7, 2, 12, 2, sp.hairColor);
+      p(5, 3, sp.hairShade); p(7, 3, sp.hairShade); p(9, 3, sp.hairShade); p(12, 3, sp.hairShade); p(14, 3, sp.hairShade);
+      p(4, 4, sp.hairShade); p(15, 4, sp.hairShade);
     } else {
       box(6, 1, 13, 1, sp.hairColor);
       box(5, 2, 14, 2, sp.hairColor);
@@ -1614,29 +1982,68 @@ var DotChar = (function () {
     }
 
     /* 7. 눈·볼·입 */
-    box(6, 7, 7, 8, sp.eye); box(12, 7, 13, 8, sp.eye);
-    p(6, 7, '#ffffff'); p(12, 7, '#ffffff');
+    var ec = sp.eye;
+    if (sp.eyes === 'happy') {
+      p(6, 8, ec); p(7, 7, ec); p(8, 8, ec);
+      p(11, 8, ec); p(12, 7, ec); p(13, 8, ec);
+    } else if (sp.eyes === 'wink') {
+      box(6, 7, 7, 8, ec); p(6, 7, '#ffffff');
+      p(11, 8, ec); p(12, 7, ec); p(13, 8, ec);
+    } else {
+      box(6, 7, 7, 8, ec); box(12, 7, 13, 8, ec);
+      p(6, 7, '#ffffff'); p(12, 7, '#ffffff');
+    }
     if (sp.blush) { p(5, 9, sp.blushColor); p(14, 9, sp.blushColor); }
-    p(9, 9, sp.mouth); p(10, 9, sp.mouth);
+    if (sp.mouthStyle === 'open') {
+      box(9, 9, 10, 9, sp.mouthColor); p(9, 10, sp.mouthColor); p(10, 10, sp.mouthColor);
+    } else if (sp.mouthStyle === 'flat') {
+      box(9, 9, 10, 9, sp.mouthColor);
+    } else {
+      p(9, 9, sp.mouthColor); p(10, 9, sp.mouthColor);
+    }
 
     /* 8. 수염 */
-    if (sp.beard) {
+    if (sp.beard === 'full') {
       box(6, 10, 13, 10, sp.hairColor);
       p(5, 9, sp.hairColor); p(6, 9, sp.hairColor); p(13, 9, sp.hairColor); p(14, 9, sp.hairColor);
-      p(9, 9, sp.mouth); p(10, 9, sp.mouth);
+      p(9, 9, sp.mouthColor); p(10, 9, sp.mouthColor);
+    } else if (sp.beard === 'mustache') {
+      box(8, 9, 11, 9, sp.hairColor);
+      p(9, 9, sp.mouthColor); p(10, 9, sp.mouthColor);
     }
 
-    /* 9. 안경: 렌즈 안에 피부가 보이도록 한 칸 넓게 잡은 사각 테 */
+    /* 9. 안경 */
     if (sp.glasses) {
-      var gc = '#64748b';
-      box(4, 6, 8, 6, gc); box(11, 6, 15, 6, gc);
-      box(4, 9, 8, 9, gc); box(11, 9, 15, 9, gc);
-      box(4, 7, 4, 8, gc); box(8, 7, 8, 8, gc);
-      box(11, 7, 11, 8, gc); box(15, 7, 15, 8, gc);
-      box(9, 7, 10, 7, gc);
+      var gc = sp.glasses === 'round' ? '#334155' : '#64748b';
+      if (sp.glasses === 'round') {
+        box(5, 6, 8, 6, gc); box(11, 6, 14, 6, gc);
+        box(5, 9, 8, 9, gc); box(11, 9, 14, 9, gc);
+        box(5, 7, 5, 8, gc); box(8, 7, 8, 8, gc);
+        box(11, 7, 11, 8, gc); box(14, 7, 14, 8, gc);
+        box(9, 7, 10, 7, gc);
+      } else {
+        box(4, 6, 8, 6, gc); box(11, 6, 15, 6, gc);
+        box(4, 9, 8, 9, gc); box(11, 9, 15, 9, gc);
+        box(4, 7, 4, 8, gc); box(8, 7, 8, 8, gc);
+        box(11, 7, 11, 8, gc); box(15, 7, 15, 8, gc);
+        box(9, 7, 10, 7, gc);
+      }
     }
 
-    /* 10. 캐리어 */
+    /* 10. 나이 주름 (60대·70대) */
+    if (sp.wrinkle) {
+      p(5, 10, sp.skinShade); p(14, 10, sp.skinShade);
+      p(5, 7, sp.skinShade); p(14, 7, sp.skinShade);
+      if (sp.age === '70s') { p(7, 10, sp.skinShade); p(12, 10, sp.skinShade); p(3, 9, sp.skinShade); p(16, 9, sp.skinShade); }
+    }
+
+    /* 11. 70대 지팡이 (캐리어가 없을 때) */
+    if (sp.cane) {
+      box(17, 12, 17, 18, '#92400e');
+      p(16, 12, '#92400e'); p(16, 11, '#92400e'); p(15, 11, '#92400e');
+    }
+
+    /* 12. 캐리어 */
     if (sp.gear === 'suitcase' || sp.gear === 'both') {
       box(17, 9, 18, 9, sp.gearShade);
       box(18, 10, 18, 11, sp.gearShade);
@@ -1646,7 +2053,71 @@ var DotChar = (function () {
       box(16, 16, 18, 16, sp.gearShade);
       p(16, 19, '#1f2937'); p(18, 19, '#1f2937');
     }
+
+    /* 13. 꾸미기 아이템 */
+    if (dc.back === 'back_pack') {
+      box(0, 10, 3, 16, '#f59e0b');
+      box(1, 9, 2, 9, '#fbbf24');
+      p(0, 10, '#b45309'); p(3, 10, '#b45309'); p(0, 16, '#b45309'); p(3, 16, '#b45309');
+      box(0, 12, 0, 13, '#b45309'); p(1, 11, '#fde68a'); p(2, 12, '#fde68a');
+    } else if (dc.back === 'back_camera') {
+      p(6, 12, '#334155'); p(7, 13, '#334155'); p(13, 12, '#334155'); p(12, 13, '#334155');
+      box(9, 13, 12, 15, '#1f2937');
+      box(9, 13, 12, 13, '#374151');
+      p(10, 14, '#93c5fd'); p(11, 14, '#60a5fa'); p(12, 14, '#93c5fd'); p(9, 15, '#111827'); p(12, 15, '#111827');
+    }
+    if (dc.neck === 'neck_scarf') {
+      box(5, 10, 14, 10, '#dc2626');
+      box(5, 11, 6, 12, '#dc2626'); p(5, 12, '#b91c1c');
+      p(14, 10, '#b91c1c'); p(13, 10, '#fca5a5');
+      box(11, 11, 12, 12, '#dc2626'); p(11, 12, '#fca5a5'); p(12, 12, '#b91c1c');
+    }
+    if (dc.badge === 'badge_star') {
+      box(12, 12, 13, 12, '#f59e0b'); p(12, 13, '#facc15'); p(13, 13, '#facc15'); box(12, 14, 13, 14, '#f59e0b');
+    } else if (dc.badge === 'badge_wing') {
+      p(11, 12, '#fde047'); p(12, 12, '#f59e0b'); p(13, 12, '#fde047'); p(14, 12, '#fde047');
+      p(11, 13, '#f59e0b'); p(12, 13, '#fde047'); p(13, 13, '#f59e0b'); p(14, 13, '#f59e0b');
+      p(11, 14, '#fde047'); p(12, 14, '#f59e0b'); p(13, 14, '#fde047'); p(14, 14, '#fde047');
+    }
+    if (dc.eyes === 'eye_sun') {
+      box(5, 7, 8, 8, '#0f172a'); box(11, 7, 14, 8, '#0f172a'); box(9, 7, 10, 7, '#0f172a');
+      p(6, 7, '#475569'); p(12, 7, '#475569'); p(5, 7, '#1e293b'); p(14, 8, '#1e293b');
+    } else if (dc.eyes === 'eye_star') {
+      box(5, 7, 8, 8, '#7c3aed'); box(11, 7, 14, 8, '#7c3aed'); box(9, 7, 10, 7, '#5b21b6');
+      p(6, 7, '#fde047'); p(7, 8, '#fde047'); p(12, 7, '#fde047'); p(13, 8, '#fde047');
+      p(5, 7, '#a78bfa'); p(14, 8, '#4c1d95');
+    }
+    if (dc.hat === 'hat_cap') {
+      box(6, 1, 13, 1, '#2563eb'); box(5, 2, 14, 2, '#2563eb'); box(4, 3, 15, 3, '#1d4ed8');
+      box(2, 4, 16, 4, '#1d4ed8'); p(4, 4, '#2563eb'); p(15, 4, '#2563eb'); p(9, 2, '#f8fafc'); p(10, 2, '#f8fafc');
+    } else if (dc.hat === 'hat_straw') {
+      box(6, 1, 13, 1, '#eab308'); box(5, 2, 14, 2, '#facc15'); box(5, 3, 14, 3, '#92400e');
+      box(2, 4, 17, 4, '#eab308'); box(1, 5, 18, 5, '#ca8a04');
+      p(6, 1, '#fde047'); p(13, 2, '#fef08a'); p(2, 4, '#fde047'); p(17, 4, '#fde047'); p(10, 5, '#a16207');
+    } else if (dc.hat === 'hat_beanie') {
+      box(9, 0, 10, 0, '#f8fafc'); box(8, 1, 11, 1, '#f8fafc'); box(6, 1, 13, 1, '#ef4444');
+      box(5, 2, 14, 2, '#ef4444'); box(4, 3, 15, 3, '#dc2626'); box(5, 4, 14, 4, '#b91c1c');
+      p(6, 1, '#fca5a5'); p(12, 2, '#fca5a5'); p(7, 3, '#fca5a5');
+    } else if (dc.hat === 'hat_crown') {
+      box(5, 3, 14, 3, '#f59e0b');
+      p(5, 2, '#fbbf24'); p(9, 2, '#fbbf24'); p(10, 2, '#fbbf24'); p(14, 2, '#fbbf24');
+      p(5, 1, '#fde047'); p(14, 1, '#fde047');
+      p(9, 3, '#ef4444'); p(10, 3, '#3b82f6'); p(12, 3, '#ef4444'); p(5, 3, '#b45309'); p(14, 3, '#b45309');
+    }
     return { grid: g, legs: lg };
+  }
+
+  function auraSvg(id) {
+    if (id === 'aura_sky') {
+      return '<rect x="2" y="1" width="16" height="18" rx="5" fill="#38bdf8" opacity=".2"/><ellipse cx="10" cy="18.6" rx="9" ry="1.7" fill="#38bdf8" opacity=".45"/>';
+    }
+    if (id === 'aura_gold') {
+      return '<rect x="2" y="1" width="16" height="18" rx="5" fill="#fbbf24" opacity=".24"/><ellipse cx="10" cy="18.6" rx="9" ry="1.7" fill="#fbbf24" opacity=".5"/><path d="M2.4 3.2l1-1 .7 1.1 1.1-.5-.3 1.2 1.2.6-1.2.5.3 1.2-1.1-.6-.7 1.1-1-1z" fill="#fef08a" opacity=".9"/>';
+    }
+    if (id === 'aura_rainbow') {
+      return '<rect x="1.5" y="0.6" width="17" height="18.8" rx="6" fill="#f472b6" opacity=".18"/><rect x="3" y="2" width="14" height="16" rx="5" fill="#fde047" opacity=".22"/><rect x="4.5" y="3.4" width="11" height="13.2" rx="4" fill="#34d399" opacity=".24"/><ellipse cx="10" cy="18.6" rx="9.4" ry="1.8" fill="#a78bfa" opacity=".42"/>';
+    }
+    return '';
   }
 
   function render(sp, opts) {
@@ -1670,7 +2141,9 @@ var DotChar = (function () {
     }
     var cls = 'dot-char' + (opts.className ? ' ' + opts.className : '');
     var a11y = opts.hidden ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(descFor(sp)) + ' 도트 캐릭터"';
+    var aura = opts.noAura ? '' : auraSvg(sp.deco && sp.deco.aura);
     return '<svg class="' + cls + '" viewBox="0 0 20 20" width="' + size + '" height="' + size + '" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"' + a11y + '>' +
+      (aura ? '<g class="dc-aura-g">' + aura + '</g>' : '') +
       '<g class="dc-body">' + body.join('') + '</g>' +
       '<g class="leg leg-l">' + legL.join('') + '</g>' +
       '<g class="leg leg-r">' + legR.join('') + '</g>' +
@@ -1679,12 +2152,12 @@ var DotChar = (function () {
 
   var currentSpec = null;
   function setCurrent(sp) { currentSpec = sp; return sp; }
-  function current() { return currentSpec || (currentSpec = specFor('male', '30s40s', 20261221)); }
+  function current() { return currentSpec || (currentSpec = specFor('male', '30s', 20261221)); }
   function currentSvg(opts) { return render(current(), opts || { size: 48 }); }
 
   /* v8: 지도 위 탈것 탑승 도트 캐릭터 — 현재 도트 캐릭터의 얼굴·상의를 창문 안에 크롭해서 넣는다. */
   function charInWindow(sp, x, y, w, h, vb) {
-    var full = render(sp, { size: 20, hidden: true });
+    var full = render(sp, { size: 20, hidden: true, noAura: true });
     var body = full.slice(full.indexOf('>') + 1);
     return '<svg class="dot-char" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" viewBox="' + vb + '" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">' + body;
   }
@@ -1764,11 +2237,17 @@ var DotChar = (function () {
   }
 
   return {
-    GENDERS: GENDERS, AGES: AGES, specFor: specFor, descFor: descFor, render: render,
-    randomSeed: randomSeed, setCurrent: setCurrent, current: current, currentSvg: currentSvg,
-    rideSvg: rideSvg, RIDE_KINDS: RIDE_KINDS
+    GENDERS: GENDERS, AGES: AGES, normAge: normAge, ageLabel: ageLabel,
+    HAIR_STYLES: HAIR_STYLES, HAIR_COLORS: HAIR_COLORS, SKINS: SKINS, TOPS: TOPS, PANTS: PANTS, SHOES: SHOES, GEARS: GEARS, CAPS: CAPS, STRIPES: STRIPES,
+    EYE_STYLES: EYE_STYLES, MOUTH_STYLES: MOUTH_STYLES, GLASSES_STYLES: GLASSES_STYLES, BEARD_STYLES: BEARD_STYLES,
+    TOP_STYLES: TOP_STYLES, BOTTOM_STYLES: BOTTOM_STYLES, GEAR_STYLES: GEAR_STYLES,
+    DECOS: DECOS, DECO_SLOTS: DECO_SLOTS, DECO_BY_ID: DECO_BY_ID, decoName: decoName,
+    choiceFor: choiceFor, sanitizeChoice: sanitizeChoice, sanitizeDeco: sanitizeDeco, specFromChoice: specFromChoice,
+    specFor: specFor, descFor: descFor, render: render, randomSeed: randomSeed, setCurrent: setCurrent, current: current,
+    currentSvg: currentSvg, rideSvg: rideSvg, RIDE_KINDS: RIDE_KINDS
   };
 }());
+
 
 var TripMap = (function () {
   'use strict';
@@ -1924,11 +2403,11 @@ var TripMap = (function () {
     return '<div class="sprite mode-' + mode + '"><div class="bubble" hidden></div><div class="face"><div class="bob">' +
       SPRITES[mode]() + '</div></div><div class="shadow"></div></div>';
   }
-  function makeHero(L, map) {
-    var hero = { marker: null, mode: '', raf: 0, bubbleTimer: 0, done: null, to: null, walking: false, west: false };
+  function makeHero(L, map, onPos) {
+    var hero = { marker: null, mode: '', raf: 0, bubbleTimer: 0, done: null, to: null, walking: false, west: false, onPos: typeof onPos === 'function' ? onPos : null };
     function icon(html) { return L.divIcon({ className: '', iconSize: [0, 0], html: html }); }
     function heroEl() { return hero.marker && hero.marker.getElement(); }
-    function removeHero() { if (hero.marker) { hero.marker.remove(); hero.marker = null; hero.mode = ''; } }
+    function removeHero() { if (hero.marker) { hero.marker.remove(); hero.marker = null; hero.mode = ''; } if (hero.onPos) { hero.onPos(null); } }
     function setMode(mode) {
       var kind = spriteFor(mode);
       if (hero.mode === kind) { return; }
@@ -1977,6 +2456,7 @@ var TripMap = (function () {
       setMode(mode || 'walk');
       setFlags(false, false);
       hero.marker.setLatLng(pt);
+      if (hero.onPos) { hero.onPos(pt, hero.mode); }
     }
     return { state: hero, setMode: setMode, setFlags: setFlags, say: say, hush: hush, place: place, refresh: refresh };
   }
@@ -1989,6 +2469,7 @@ var TripMap = (function () {
       cancelAnimationFrame(hero.raf);
       hero.raf = 0;
       hero.marker.setLatLng(hero.to);
+      if (hero.onPos) { hero.onPos(hero.to, hero.mode); }
       var done = hero.done;
       hero.done = null;
       if (done) { done(); }
@@ -2020,10 +2501,13 @@ var TripMap = (function () {
       var tick = function (now) {
         var t = Math.min((now - start) / ms, 1);
         var e = ease(t);
-        hero.marker.setLatLng(roadPath ? alongPath(roadPath, e) : along(pts, e));
+        var hp = roadPath ? alongPath(roadPath, e) : along(pts, e);
+        hero.marker.setLatLng(hp);
+        if (hero.onPos) { hero.onPos(hp, hero.mode); }
         if (t < 1) { hero.raf = requestAnimationFrame(tick); return; }
         hero.raf = 0;
         hero.marker.setLatLng(to);
+        if (hero.onPos) { hero.onPos(to, hero.mode); }
         var d = hero.done;
         hero.done = null;
         if (d) { d(); }
@@ -2038,7 +2522,7 @@ var TripMap = (function () {
     var pins = L.layerGroup().addTo(map);
     var labels = L.layerGroup().addTo(map);
     var last = null;
-    var h = makeHero(L, map);
+    var h = makeHero(L, map, opts.onHeroPos);
     var motion = makeMotion(h, opts);
     /* v8.1: 지도 빈 곳·건물 탭 → 위치 고르기. 드래그·더블클릭(확대)과 충돌하지 않게 짧게 기다렸다가 단일 클릭만 통과시킨다. */
     if (typeof opts.onMapPick === 'function') {
@@ -2553,6 +3037,7 @@ var TripStore = (function () {
 
   function travel(from, how, dayChanged) {
     clearTimeout(timers.auto);
+    if (gps.on) { drawMap(); if (gps.pos) { positionHeroAtGps(); } return; }
     if (!tm) { scheduleAuto(); return; }
     tm.cancel();
     var d = state.day;
@@ -2565,6 +3050,7 @@ var TripStore = (function () {
       tm.place(to, landing ? 'plane' : restSprite);
       tm.frame(state.step < 0 ? 'stage' : 'point', state.step < 0 ? stagePoints(d) : [to]);
       if (!to) { showDestination(); }
+      if (how === 'next' && state.step >= 0) { xpOnVisit(); }
       scheduleAuto();
       return;
     }
@@ -2587,6 +3073,7 @@ var TripStore = (function () {
   function arrived() {
     moving = false;
     drawMap();
+    xpOnVisit();
     var to = pointAt(state.day, state.step);
     if (tm && to && tm.map.getZoom() < 14) { tm.frame('point', [to]); }
     scheduleAuto();
@@ -3117,6 +3604,9 @@ var TripStore = (function () {
     tm = null;
     moving = false;
     if (live.on) { stopLive(true); }
+    if (gps.on) { gpsStop(true); }
+    gpsClearMarker();
+    clearCompMarkers();
     if (old) {
       old.cancel();
       setTimeout(function () { try { old.map.remove(); } catch (err) { /* 이미 정리됨 */ } }, 0);
@@ -3142,6 +3632,7 @@ var TripStore = (function () {
       tm = window.TripMap.create({
         el: 'map', reduceMotion: reduceMotion, onFail: mapFail, onTrouble: tileTrouble,
         onMapPick: function (ll) { onMapPick(ll); },
+        onHeroPos: function (pt) { onHeroPos(pt); },
         onPick: function (j) { stopAuto(); if (j !== state.step) { go(state.day, j, 'pick'); } },
         onStay: function () {
           var ref = stayStepRef();
@@ -3155,6 +3646,7 @@ var TripStore = (function () {
     }
     if (!tm) { mapFail(); return; }
     tm.map.on('zoomend', tm.refreshLabels);
+    tm.map.on('dragstart', function () { gpsOnUserDrag(); });
   }
   /* 숙소 핀을 눌렀을 때 열 숙소(stay) 일정 찾기 */
   function stayStepRef() {
@@ -3411,7 +3903,7 @@ var TripStore = (function () {
       out[id] = {
         nick: sanitizeNick(u.nick) || '익명', lat: lat, lng: lng, updatedAt: at,
         gender: u.gender === 'female' ? 'female' : 'male',
-        age: /^(child|20s|30s40s|50plus)$/.test(String(u.age)) ? String(u.age) : '30s40s',
+        age: /^(10s|20s|30s|40s|50s|60s|70s|child|30s40s|50plus)$/.test(String(u.age)) ? String(u.age) : '30s',
         seed: isFinite(Number(u.seed)) ? ((Number(u.seed) >>> 0) || 1) : 1
       };
     });
@@ -3631,6 +4123,7 @@ var TripStore = (function () {
     }
     liveMessage(name ? ('이름을 저장했어요 · ' + name) : (how === 'clear' ? '이름을 지웠어요. 위치 공유에는 익명으로 표시돼요.' : '이름을 비워 두었어요. 위치 공유에는 익명으로 표시돼요.'), false, 3000);
     if (live.on && live.myPos) { live.lastPush = 0; queueLivePush(); }
+    cloudQueuePush();
     return name;
   }
   function syncCharNameUi() {
@@ -3648,6 +4141,7 @@ var TripStore = (function () {
     var minp = byId('main-name-input');
     var bar = byId('main-name-edit');
     if (minp && bar && bar.hidden) { minp.value = live.nick || ''; }
+    renderProfileChip();
   }
   function initLive() {
     live.nick = loadNick();
@@ -3909,6 +4403,7 @@ var TripStore = (function () {
   /* ---------- 일정 편집 ---------- */
   function saveStep(d, j, draft) {
     var steps = DAYS[d].steps;
+    var isNewStep = !(j >= 0 && steps[j]);
     if (j >= 0 && steps[j]) {
       var s = steps[j];
       s.title = draft.title;
@@ -3929,6 +4424,7 @@ var TripStore = (function () {
     }
     state.day = d;
     state.step = j;
+    xpOnStepSaved(steps[j], isNewStep);
     commit();
   }
   function openStepEditor(d, j) {
@@ -4198,7 +4694,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v8.2';
+  var APP_VERSION = 'v9.0';
   var APP_VERSION_DATE = '2026-12-22';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -4465,6 +4961,10 @@ var TripStore = (function () {
     applyCharacter();
     renderQuest();
     renderBgmUi();
+    renderAuthUi();
+    renderXpUi();
+    renderMatesPane();
+    renderCompanionMarkers();
   }
   function resetAllData() {
     var ls = storageOrNull();
@@ -4503,6 +5003,7 @@ var TripStore = (function () {
     live.nick = loadNick();
     charState = null;
     loadV8State();
+    loadV9State();
   }
   function runUpdateApply() {
     var st = byId('as-update-status');
@@ -4596,6 +5097,7 @@ var TripStore = (function () {
     verNote.style.margin = '0';
     verRow.appendChild(verNote);
     sec1.appendChild(verRow);
+    sec1.appendChild(el('p', 'as-note', '📱 아이폰 Safari·안드로이드 Chrome/삼성인터넷 홈 화면 추가(PWA standalone)를 지원해요. 웹앱 특성상 화면을 켜 둔 상태에서만 실시간 GPS 추적·위치 공유가 되고, 화면을 끄거나 앱을 내리면 멈춰요.'));
     var upd = el('button', 'px-btn primary as-btn-full as-update-btn');
     upd.type = 'button';
     upd.id = 'as-update-btn';
@@ -4613,7 +5115,7 @@ var TripStore = (function () {
     var sec2 = el('section', 'setup-sec as-sec');
     sec2.id = 'as-sec-backup';
     sec2.appendChild(el('h3', '', '💾 백업 · 복원'));
-    sec2.appendChild(el('p', 'as-sub', '여행 정보·일정·예약 체크·인원수·캐릭터·이름·설정과 v8의 날짜/전체 메모·즐겨찾기·준비물·경비·이동수단까지 JSON 파일 하나로 보관해요.'));
+    sec2.appendChild(el('p', 'as-sub', '여행 정보·일정·예약 체크·인원수·캐릭터(외형·꾸미기)·레벨/XP·동행 캐릭터·이름·설정과 날짜/전체 메모·즐겨찾기·준비물·경비·이동수단까지 JSON 파일 하나로 보관해요.'));
     var bRow = el('div', 'as-row');
     var bSave = el('button', 'px-btn primary', '💾 백업 저장');
     bSave.type = 'button';
@@ -4672,8 +5174,8 @@ var TripStore = (function () {
     /* 3) 배경음악(BGM) */
     var sec3 = el('section', 'setup-sec as-sec');
     sec3.id = 'as-sec-bgm';
-    sec3.appendChild(el('h3', '', '🎵 배경음악 (BGM)'));
-    sec3.appendChild(el('p', 'as-sub', '여행 분위기에 맞춘 잔잔한 기악 음악이 기본으로 켜져 있어요.'));
+    sec3.appendChild(el('h3', '', '🔊 사운드 · 배경음악 (BGM)'));
+    sec3.appendChild(el('p', 'as-sub', '여행 분위기에 맞춘 잔잔한 기악 음악이 기본으로 켜져 있어요. 상단 우측 스피커 버튼은 이 설정 안으로 옮겨 재생·음소거·볼륨을 여기서 한 번에 바꿔요.'));
     var bgmWrap = el('div', 'as-bgm');
     var bgmRow = el('div', 'as-bgm-row');
     var bgmTg = el('button', 'px-btn', '🔊 BGM 재생 중 · 끄기');
@@ -4713,6 +5215,29 @@ var TripStore = (function () {
     sec3.appendChild(bgmWrap);
     sec3.appendChild(el('p', 'as-note', '기본값은 BGM 켜짐 · 볼륨 45%예요. 아이폰은 페이지에 처음 터치할 때 소리가 나기 시작해요.'));
     body.appendChild(sec3);
+
+    /* 3-2) 로그인 · 클라우드 (v9) */
+    var secAcct = el('section', 'setup-sec as-sec');
+    secAcct.id = 'as-sec-account';
+    secAcct.appendChild(el('h3', '', '🔐 로그인 · 클라우드 백업'));
+    var acctState = el('p', 'as-sub', '로컬 모드 (이 기기에만 저장)');
+    acctState.id = 'as-acct-state';
+    acctState.setAttribute('role', 'status');
+    secAcct.appendChild(acctState);
+    var acctRow = el('div', 'as-row');
+    var asGoogle = el('button', 'px-btn primary', 'G Google 로그인');
+    asGoogle.type = 'button';
+    asGoogle.id = 'as-google-btn';
+    asGoogle.onclick = function () { if (authState.user) { googleSignOut(); } else { googleSignIn(); } };
+    acctRow.appendChild(asGoogle);
+    var acctGo = el('button', 'px-btn', '👤 프로필에서 로그인 · 동기화');
+    acctGo.type = 'button';
+    acctGo.id = 'as-open-profile';
+    acctGo.onclick = function () { closeEditor(); openCharModal(); };
+    acctRow.appendChild(acctGo);
+    secAcct.appendChild(acctRow);
+    secAcct.appendChild(el('p', 'as-note', 'Google 로그인(기존 field-manager-sync 프로젝트)을 하면 캐릭터·꾸미기·XP·동행 캐릭터를 RTDB travel-prep-users/{uid}에 자동 백업해요. 로그인하지 않아도 이 기기에서 모든 기능을 그대로 써요. 네이버·카카오 로그인은 앱 키 발급 후 연동 예정이에요.'));
+    body.appendChild(secAcct);
 
     /* 4) 기본 설정 · 관리 */
     var sec4 = el('section', 'setup-sec as-sec');
@@ -4850,6 +5375,7 @@ var TripStore = (function () {
     };
     setSettingsTab('app');
     renderBgmUi();
+    renderAuthUi();
     openEditor();
   }
 
@@ -4967,75 +5493,6 @@ var TripStore = (function () {
       questSaved = loadQuest();
       rebuildAll();
     });
-  }
-
-  /* ---------- 도트 캐릭터 (성별·나이대·랜덤 뽑기) ---------- */
-  var charState = null;
-  var charReturn = null;
-  function loadCharacter() {
-    var v = store.get(CHAR_KEY);
-    var gender = v && (v.gender === 'female' || v.gender === 'male') ? v.gender : 'male';
-    var age = v && /^(child|20s|30s40s|50plus)$/.test(String(v.age)) ? v.age : '30s40s';
-    var seed = v && isFinite(Number(v.seed)) ? (Number(v.seed) >>> 0) : 20261221;
-    return { gender: gender, age: age, seed: seed || 1 };
-  }
-  function renderCharacterUi(spec) {
-    var desc = window.DotChar.descFor(spec);
-    var cover = byId('cover-char');
-    if (cover) { cover.innerHTML = window.DotChar.render(spec, { size: 118, hidden: true }); }
-    var avatar = byId('char-btn-char');
-    if (avatar) { avatar.innerHTML = window.DotChar.render(spec, { size: 28, hidden: true }); }
-    var preview = byId('char-preview');
-    if (preview) { preview.innerHTML = window.DotChar.render(spec, { size: 160, hidden: true }); }
-    var d1 = byId('cover-char-desc');
-    if (d1) { d1.textContent = desc; }
-    var d2 = byId('char-desc');
-    if (d2) { d2.textContent = desc; }
-    all('[data-char-gender]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-char-gender') === spec.gender ? 'true' : 'false'); });
-    all('[data-char-age]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-char-age') === spec.age ? 'true' : 'false'); });
-  }
-  function applyCharacter() {
-    if (!charState) { charState = loadCharacter(); }
-    var spec = window.DotChar.specFor(charState.gender, charState.age, charState.seed);
-    window.DotChar.setCurrent(spec);
-    renderCharacterUi(spec);
-    if (tm && tm.refreshSprite) { tm.refreshSprite(); }
-    if (live.on) { live.lastPush = 0; queueLivePush(); }
-    return spec;
-  }
-  function setCharacter(patch) {
-    if (patch.gender) { charState.gender = patch.gender; charState.seed = window.DotChar.randomSeed(); }
-    if (patch.age) { charState.age = patch.age; charState.seed = window.DotChar.randomSeed(); }
-    if (patch.random) { charState.seed = window.DotChar.randomSeed(); }
-    store.set(CHAR_KEY, { gender: charState.gender, age: charState.age, seed: charState.seed });
-    applyCharacter();
-  }
-  function openCharModal() {
-    charReturn = doc.activeElement;
-    var msg = byId('char-name-msg');
-    if (msg) { msg.textContent = ''; }
-    syncCharNameUi();
-    byId('char-modal').classList.add('open');
-    syncInert();
-    navRecord();
-    byId('char-close').focus();
-  }
-  function resetCharacter() {
-    charState = { gender: 'male', age: '30s40s', seed: 20261221 };
-    store.remove(CHAR_KEY);
-    applyCharacter();
-    var msg = byId('char-name-msg');
-    if (msg) { msg.textContent = '캐릭터를 기본값으로 되돌렸어요.'; }
-  }
-  function closeCharModal() {
-    var box = byId('char-modal');
-    if (!box.classList.contains('open')) { return; }
-    box.classList.remove('open');
-    syncInert();
-    navRecord();
-    var back = charReturn;
-    charReturn = null;
-    if (back && back.offsetParent && back.focus) { try { back.focus({ preventScroll: true }); } catch (err) { /* 무시 */ } }
   }
 
   /* ---------- 계획표 사진 OCR 자동 입력 (Tesseract.js, 이 브라우저 안에서만 무료 처리) ---------- */
@@ -5413,6 +5870,7 @@ var TripStore = (function () {
     }).then(function (res) {
       if (seq !== ocr.seq) { return; }
       ocr.busy = false;
+      xpAwardOcrUpload(file);
       var text = (res && res.data && res.data.text) || '';
       byId('ocr-raw-text').value = text;
       var box = byId('ocr-prog');
@@ -5521,6 +5979,7 @@ var TripStore = (function () {
         time: it.time || '', note: '', place: it.place || '',
         gmap: it.geo ? { href: mapsHref(it.geo) } : null, fromSearch: true, fromOcr: true
       });
+      xpOnStepSaved(day.steps[day.steps.length - 1], true);
     });
     DATA.registered = true;
     if (!String(DATA.title || '').trim()) { DATA.title = autoTripTitle(); }
@@ -5656,6 +6115,7 @@ var TripStore = (function () {
     };
     DAYS[d].steps.push(step);
     state.step = DAYS[d].steps.length - 1;
+    xpOnStepSaved(step, true);
     closeEditor();
     commit();
   }
@@ -6173,6 +6633,7 @@ var TripStore = (function () {
     setup.day = d;
     state.day = d;
     state.step = day.steps.length - 1;
+    xpOnStepSaved(day.steps[day.steps.length - 1], true);
     byId('s-time').value = '';
     byId('s-note').value = '';
     byId('s-place-q').value = '';
@@ -6888,6 +7349,7 @@ var TripStore = (function () {
         geo: favNormalizeGeo(geo), cat: favCatInfo(btn.getAttribute('data-fav-cat'))[0]
       });
       showToast('★ 즐겨찾기에 추가했어요');
+      xpAwardFav(key);
     }
     store.set(KEY_FAV, favs);
     refreshFavButtons();
@@ -7271,11 +7733,13 @@ var TripStore = (function () {
       if (!d) { return; }
       memos[d] = t.value;
       saveMemos();
+      xpOnMemo(d, t.value);
       var cell = byId('screen-calendar').querySelector('.cal-cell[data-cal-date="' + d + '"]');
       if (cell) { cell.classList.toggle('has-memo', !!String(t.value || '').trim()); }
     } else if (t.id === 'all-memo') {
       memos.__all = t.value;
       saveMemos();
+      xpOnMemo('all', t.value);
     }
   }
 
@@ -8117,6 +8581,7 @@ var TripStore = (function () {
       day.steps.push(step);
       state.step = day.steps.length - 1;
     }
+    xpOnStepSaved(step, true);
     closePickSheet();
     commit();
     showToast('DAY ' + (d + 1) + ' ' + (where === 'depart' ? '출발지' : '도착지(행선지)') + '로 「' + name + '」 추가 · 실제 도로 경로를 다시 그려요');
@@ -8130,6 +8595,7 @@ var TripStore = (function () {
     if (!findFav(key)) {
       favs.push({ id: key, name: name, place: mapPick.addr || '', geo: geo, cat: cat });
       store.set(KEY_FAV, favs);
+      xpAwardFav(key);
     }
     refreshFavButtons();
     renderFavsScreen();
@@ -8334,6 +8800,18 @@ var TripStore = (function () {
     share.appendChild(st);
     share.appendChild(el('p', 'share-note', '텍스트 복사는 카톡·단톡방에 붙여넣기 좋은 요약이에요. 인쇄 / PDF 저장은 A4에 여행 제목·날짜·인원수·DAY별 표·준비물·예산이 깔끔하게 나와요.'));
     box.appendChild(share);
+    var cfgCard = el('div', 'v8-card');
+    cfgCard.id = 'tools-settings';
+    cfgCard.appendChild(el('h3', '', '⚙ 설정 · 내 캐릭터'));
+    var cfgRow = el('div', 'share-row');
+    var cfgBtn = el('button', 'px-btn primary', '⚙ 설정 열기');
+    cfgBtn.type = 'button'; cfgBtn.id = 'tools-settings-btn'; cfgBtn.onclick = openAppSettings;
+    var profBtn = el('button', 'px-btn', '👤 캐릭터·프로필');
+    profBtn.type = 'button'; profBtn.id = 'tools-profile-btn'; profBtn.onclick = openCharModal;
+    cfgRow.appendChild(cfgBtn); cfgRow.appendChild(profBtn);
+    cfgCard.appendChild(cfgRow);
+    cfgCard.appendChild(el('p', 'share-note', '배경음악(사운드)·백업·업데이트·Google 로그인 상태는 설정에서 바꿔요. 캐릭터 외형·꾸미기·동행·레벨은 프로필에서 관리해요.'));
+    box.appendChild(cfgCard);
     box.scrollTop = top0;
     if (keepPrepFocus) { var pi = byId('prep-input'); if (pi) { pi.focus({ preventScroll: true }); } }
   }
@@ -8634,6 +9112,1120 @@ var TripStore = (function () {
     bindV8Events();
   }
 
+  /* ========================================================================
+     v9: 캐릭터 고정·외형 확장·꾸미기·레벨/XP·동행 캐릭터·실시간 GPS·Google 로그인
+     ======================================================================== */
+  var COMP_KEY = BASE + 'companions';
+  var XP_KEY = BASE + 'xp';
+  var AUTH_KEY = BASE + 'auth';
+  var MAX_MATES = 6;
+  var charState = null;
+  var charReturn = null;
+  var charTabNow = 'look';
+  var companions = [];
+  var compUpdatedAt = 0;
+  var compMarkers = {};
+  var heroPos = null;
+  var mateDraft = null;
+  var xpState = { total: 0, claimed: {}, photos: [], updatedAt: 0 };
+  var levelBannerTimer = 0;
+  var xpToastTimer = 0;
+  function showXpToast(text, ms) {
+    var t = byId('xp-toast');
+    if (!t) { showToast(text, ms); return; }
+    clearTimeout(xpToastTimer);
+    t.textContent = text;
+    t.hidden = false;
+    xpToastTimer = setTimeout(function () { t.hidden = true; }, ms || 3200);
+  }
+
+  function mergeObj(a, b) {
+    var out = {};
+    Object.keys(a || {}).forEach(function (k) { out[k] = a[k]; });
+    Object.keys(b || {}).forEach(function (k) { out[k] = b[k]; });
+    return out;
+  }
+  function escAttr(s) {
+    return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* ---------- 레벨 · 경험치(XP) ---------- */
+  function xpNeed(level) { return 40 + (Math.max(1, level) - 1) * 20; }
+  function xpLevelInfo(total) {
+    var t = Math.max(0, Math.floor(Number(total) || 0));
+    var lvl = 1, rem = t;
+    while (lvl < 99 && rem >= xpNeed(lvl)) { rem -= xpNeed(lvl); lvl += 1; }
+    var need = xpNeed(lvl);
+    return { level: lvl, into: rem, need: need, remain: need - rem, total: t };
+  }
+  function xpTitle(level) {
+    if (level <= 2) { return '여행 새싹'; }
+    if (level <= 4) { return '여행 탐험가'; }
+    if (level <= 6) { return '여행 베테랑'; }
+    if (level <= 9) { return '여행 마스터'; }
+    return '여행 전설';
+  }
+  function normalizeXp(v) {
+    var out = { total: 0, claimed: {}, photos: [], updatedAt: 0 };
+    if (!v || typeof v !== 'object') { return out; }
+    out.total = Math.max(0, Math.floor(Number(v.total) || 0));
+    if (v.claimed && typeof v.claimed === 'object') {
+      Object.keys(v.claimed).forEach(function (k) { if (v.claimed[k]) { out.claimed[String(k)] = true; } });
+    }
+    if (Array.isArray(v.photos)) {
+      out.photos = v.photos.filter(function (p) { return p && typeof p === 'object'; }).slice(0, 200).map(function (p) {
+        return { id: String(p.id || ''), name: String(p.name || '사진'), at: Number(p.at) || 0 };
+      });
+    }
+    out.updatedAt = Number(v.updatedAt) || 0;
+    return out;
+  }
+  function loadXpState() { xpState = normalizeXp(store.get(XP_KEY)); }
+  function saveXpState(touch) { if (touch !== false) { xpState.updatedAt = Date.now(); } store.set(XP_KEY, xpState); }
+  function xpClaimedCount(prefix) {
+    var n = 0;
+    Object.keys(xpState.claimed).forEach(function (k) { if (k.indexOf(prefix) === 0) { n += 1; } });
+    return n;
+  }
+  function unlockedBetween(oldLv, newLv) {
+    return DotChar.DECOS.filter(function (d) { return d.lvl > oldLv && d.lvl <= newLv; });
+  }
+  function levelUpCelebrate(newLv, oldLv) {
+    var box = byId('levelup-banner');
+    if (!box) { return; }
+    var got = unlockedBetween(oldLv, newLv).map(function (d) { return d.emoji + ' ' + d.name; });
+    var t = byId('levelup-title'), s = byId('levelup-sub');
+    if (t) { t.textContent = '🎉 Lv.' + newLv + ' 달성!'; }
+    if (s) { s.textContent = got.length ? ('새 아이템 해금 · ' + got.join(', ')) : ('다음 레벨까지 ' + xpLevelInfo(xpState.total).remain + ' XP'); }
+    box.hidden = false;
+    box.classList.remove('show');
+    void box.offsetWidth;
+    box.classList.add('show');
+    clearTimeout(levelBannerTimer);
+    levelBannerTimer = setTimeout(function () {
+      box.classList.remove('show');
+      setTimeout(function () { box.hidden = true; }, 320);
+    }, 3800);
+  }
+  function awardXp(id, amount, label) {
+    if (!id || !(amount > 0) || xpState.claimed[id]) { return 0; }
+    var before = xpLevelInfo(xpState.total).level;
+    xpState.claimed[id] = true;
+    xpState.total += amount;
+    saveXpState();
+    var info = xpLevelInfo(xpState.total);
+    showXpToast('+' + amount + ' XP · ' + label + ' · Lv.' + info.level + ' (' + info.into + '/' + info.need + ')', 3200);
+    if (info.level > before) { levelUpCelebrate(info.level, before); }
+    renderXpUi();
+    renderProfileChip();
+    cloudQueuePush();
+    return amount;
+  }
+  function stepSigOf(s) {
+    var t = String((s && s.title) || '').trim().replace(/\s+/g, ' ');
+    var g = s && s.geo ? (Math.round(Number(s.geo[0]) * 10000) / 10000) + ',' + (Math.round(Number(s.geo[1]) * 10000) / 10000) : '';
+    return t + '@' + g;
+  }
+  function xpOnStepSaved(step, isNew) {
+    if (!step) { return; }
+    var sig = stepSigOf(step);
+    if (isNew) { awardXp('step:' + sig, 15, '일정·장소 등록'); }
+    if (String(step.note || '').trim()) { awardXp('note:' + sig, 15, '메모·기록 작성'); }
+  }
+  function xpAwardFav(key) { awardXp('fav:' + key, 10, '즐겨찾기 추가'); }
+  function xpOnVisit() {
+    var d = state.day, j = state.step;
+    if (j < 0 || !DAYS[d] || !DAYS[d].steps[j]) { return; }
+    awardXp('visit:' + stepSigOf(DAYS[d].steps[j]), 30, '방문 완료');
+  }
+  function xpOnMemo(key, value) {
+    if (!String(value || '').trim()) { return; }
+    awardXp('memo:' + key, 15, '메모·기록 작성');
+  }
+  function fileSig(file) { return [String(file && file.name || 'file'), Number(file && file.size) || 0, Number(file && file.lastModified) || 0].join('|'); }
+  function xpAwardPhoto(kind, file) {
+    if (!file) { return 0; }
+    var id = 'photo:' + kind + ':' + fileSig(file);
+    var got = awardXp(id, 25, kind === 'ocr' ? '계획표 사진 OCR 업로드' : '여행 인증샷 업로드');
+    if (got) {
+      xpState.photos.unshift({ id: id, name: String(file.name || '사진'), at: Date.now() });
+      saveXpState();
+      renderXpUi();
+      renderProfileChip();
+    }
+    return got;
+  }
+  function xpAwardOcrUpload(file) { return xpAwardPhoto('ocr', file); }
+  function xpAwardShot(file) { return xpAwardPhoto('shot', file); }
+
+  /* ---------- 내 캐릭터 (v9: 선택값·꾸미기 포함 영구 고정 저장) ---------- */
+  function defaultCharRecord() {
+    return { v: 9, gender: 'male', age: '30s', seed: 20261221, choice: DotChar.choiceFor('male', '30s', 20261221), deco: DotChar.sanitizeDeco(null), updatedAt: 0 };
+  }
+  function normalizeCharRecord(v) {
+    if (!v || typeof v !== 'object') { return null; }
+    var gender = v.gender === 'female' ? 'female' : 'male';
+    var age = DotChar.normAge(v.age);
+    var seed = isFinite(Number(v.seed)) ? ((Number(v.seed) >>> 0) || 1) : 20261221;
+    var hasChoice = !!(v.choice && typeof v.choice === 'object');
+    var choice = hasChoice ? DotChar.sanitizeChoice(v.choice, gender, age, seed) : DotChar.choiceFor(gender, age, seed);
+    if (choice.top === 'dress') { choice.bottom = 'skirt'; }
+    return { v: 9, gender: gender, age: age, seed: seed, choice: choice, deco: DotChar.sanitizeDeco(v.deco), updatedAt: Number(v.updatedAt) || 0 };
+  }
+  function loadCharacter() {
+    var v = store.get(CHAR_KEY);
+    var rec = normalizeCharRecord(v);
+    if (!rec) {
+      rec = defaultCharRecord();
+      rec.updatedAt = Date.now();
+      store.set(CHAR_KEY, rec);
+    } else if (!(v && v.v === 9 && v.choice && v.deco)) {
+      rec.updatedAt = rec.updatedAt || Date.now();
+      store.set(CHAR_KEY, rec);
+    }
+    return rec;
+  }
+  function charSpecOf(rec) { return DotChar.specFromChoice(rec.choice, rec.gender, rec.age, rec.seed, rec.deco); }
+
+  function profileDisplayName() {
+    if (live && live.nick) { return live.nick; }
+    if (authState && authState.user) { return String(authState.user.name || authState.user.email || '').split('@')[0] || '내 계정'; }
+    return '로그인';
+  }
+  function renderProfileChip() {
+    var btn = byId('profile-btn');
+    if (!btn) { return; }
+    var rec = charState || loadCharacter();
+    var spec = charSpecOf(rec);
+    var avatar = byId('profile-avatar');
+    if (avatar) { avatar.innerHTML = DotChar.render(spec, { size: 28, hidden: true }); }
+    var display = profileDisplayName();
+    var info = xpLevelInfo(xpState.total);
+    var nm = byId('profile-name'), lv = byId('profile-lv');
+    if (nm) { nm.textContent = display; }
+    if (lv) { lv.textContent = 'Lv.' + info.level; }
+    btn.classList.toggle('named', !!(live && live.nick));
+    btn.classList.toggle('logged', !!(authState && authState.user));
+    btn.setAttribute('aria-label', '내 캐릭터·프로필 열기 · ' + display + ' · Lv.' + info.level);
+  }
+  function renderCharacterUi(spec) {
+    var desc = DotChar.descFor(spec);
+    var cover = byId('cover-char');
+    if (cover) { cover.innerHTML = DotChar.render(spec, { size: 118, hidden: true }); }
+    var avatar = byId('char-btn-char');
+    if (avatar) { avatar.innerHTML = DotChar.render(spec, { size: 24, hidden: true }); }
+    var preview = byId('char-preview');
+    if (preview) { preview.innerHTML = DotChar.render(spec, { size: 160, hidden: true }); }
+    var decoPrev = byId('deco-preview');
+    if (decoPrev) { decoPrev.innerHTML = DotChar.render(spec, { size: 120, hidden: true }); }
+    var d1 = byId('cover-char-desc');
+    if (d1) { d1.textContent = desc; }
+    var d2 = byId('char-desc');
+    if (d2) { d2.textContent = desc; }
+    var d3 = byId('deco-desc');
+    if (d3) { d3.textContent = desc; }
+    all('[data-char-gender]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-char-gender') === spec.gender ? 'true' : 'false'); });
+    all('[data-char-age]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-char-age') === spec.age ? 'true' : 'false'); });
+  }
+  function applyCharacter() {
+    if (!charState) { charState = loadCharacter(); }
+    var spec = charSpecOf(charState);
+    DotChar.setCurrent(spec);
+    renderCharacterUi(spec);
+    renderProfileChip();
+    if (tm && tm.refreshSprite) { tm.refreshSprite(); }
+    if (live && live.on) { live.lastPush = 0; queueLivePush(); }
+    return spec;
+  }
+  function setCharacter(patch) {
+    if (!charState) { charState = loadCharacter(); }
+    patch = patch || {};
+    if (patch.gender === 'male' || patch.gender === 'female') {
+      charState.gender = patch.gender;
+      charState.choice = DotChar.choiceFor(charState.gender, charState.age, charState.seed);
+    }
+    if (patch.age) {
+      charState.age = DotChar.normAge(patch.age);
+      charState.choice = DotChar.choiceFor(charState.gender, charState.age, charState.seed);
+    }
+    if (patch.random) {
+      charState.seed = DotChar.randomSeed();
+      charState.choice = DotChar.choiceFor(charState.gender, charState.age, charState.seed);
+    }
+    if (patch.look && typeof patch.look === 'object') {
+      var merged = mergeObj(charState.choice, patch.look);
+      charState.choice = DotChar.sanitizeChoice(merged, charState.gender, charState.age, charState.seed);
+      if (charState.choice.top === 'dress') { charState.choice.bottom = 'skirt'; }
+    }
+    if (patch.deco && typeof patch.deco === 'object') {
+      charState.deco = DotChar.sanitizeDeco(mergeObj(charState.deco, patch.deco));
+    }
+    charState.v = 9;
+    charState.updatedAt = Date.now();
+    store.set(CHAR_KEY, charState);
+    applyCharacter();
+    refreshCharModal();
+    cloudQueuePush();
+  }
+  function resetCharacter() {
+    var rec = defaultCharRecord();
+    rec.updatedAt = Date.now();
+    charState = rec;
+    store.set(CHAR_KEY, rec);
+    applyCharacter();
+    refreshCharModal();
+    cloudQueuePush();
+    var msg = byId('char-name-msg');
+    if (msg) { msg.textContent = '캐릭터를 기본값으로 되돌렸어요.'; }
+  }
+
+  /* ---------- 동행(멀티) 캐릭터 ---------- */
+  function normalizeMate(m) {
+    if (!m || typeof m !== 'object') { return null; }
+    var gender = m.gender === 'female' ? 'female' : 'male';
+    var age = DotChar.normAge(m.age);
+    var seed = isFinite(Number(m.seed)) ? ((Number(m.seed) >>> 0) || 1) : (DotChar.randomSeed() || 1);
+    var choice = m.choice && typeof m.choice === 'object' ? DotChar.sanitizeChoice(m.choice, gender, age, seed) : DotChar.choiceFor(gender, age, seed);
+    return {
+      id: String(m.id || ('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6))),
+      rel: String(m.rel || '동행').slice(0, 8),
+      name: String(m.name || '').slice(0, 12),
+      gender: gender, age: age, seed: seed, choice: choice, deco: DotChar.sanitizeDeco(m.deco),
+      updatedAt: Number(m.updatedAt) || 0
+    };
+  }
+  function loadCompanions() {
+    var v = store.get(COMP_KEY);
+    companions = Array.isArray(v) ? v.map(normalizeMate).filter(Boolean).slice(0, MAX_MATES) : [];
+    compUpdatedAt = 0;
+    companions.forEach(function (c) { if (c.updatedAt > compUpdatedAt) { compUpdatedAt = c.updatedAt; } });
+  }
+  function saveCompanions() {
+    compUpdatedAt = Date.now();
+    companions.forEach(function (c) { if (!c.updatedAt) { c.updatedAt = compUpdatedAt; } });
+    store.set(COMP_KEY, companions);
+    renderCompanionMarkers();
+    renderMatesPane();
+    refreshDecoIfOpen();
+    cloudQueuePush();
+  }
+  var COMP_DX = [-40, 40, -76, 76, -110, 110];
+  function companionHtml(c, idx) {
+    var sp = DotChar.specFromChoice(c.choice, c.gender, c.age, c.seed, c.deco);
+    var nm = c.name || c.rel || '동행';
+    return '<div class="comp-sprite" data-comp-id="' + escAttr(c.id) + '" style="--dx:' + (COMP_DX[idx] || 0) + 'px">' +
+      '<span class="comp-name">' + escHtml(nm) + '</span>' +
+      '<div class="comp-bob">' + DotChar.render(sp, { size: 34, hidden: true }) + '</div>' +
+      '<div class="comp-shadow"></div></div>';
+  }
+  function clearCompMarkers() {
+    Object.keys(compMarkers).forEach(function (id) {
+      try { compMarkers[id].marker.remove(); } catch (e) { /* 무시 */ }
+      delete compMarkers[id];
+    });
+  }
+  function onHeroPos(pt) {
+    heroPos = pt || null;
+    if (!window.L || !tm || !tm.map) { return; }
+    if (!pt) { clearCompMarkers(); return; }
+    var L = window.L, seen = {};
+    companions.forEach(function (c, i) {
+      seen[c.id] = true;
+      var sig = [c.gender, c.age, c.seed, c.name, c.rel, JSON.stringify(c.choice), JSON.stringify(c.deco), i].join('|');
+      var rec = compMarkers[c.id];
+      if (!rec) {
+        var mk = L.marker(pt, { icon: L.divIcon({ className: '', iconSize: [0, 0], html: companionHtml(c, i) }), interactive: false, keyboard: false, zIndexOffset: 1950 });
+        mk.addTo(tm.map);
+        compMarkers[c.id] = { marker: mk, sig: sig };
+      } else {
+        rec.marker.setLatLng(pt);
+        if (rec.sig !== sig) {
+          rec.marker.setIcon(L.divIcon({ className: '', iconSize: [0, 0], html: companionHtml(c, i) }));
+          rec.sig = sig;
+        }
+      }
+    });
+    Object.keys(compMarkers).forEach(function (id) {
+      if (!seen[id]) {
+        try { compMarkers[id].marker.remove(); } catch (e) { /* 무시 */ }
+        delete compMarkers[id];
+      }
+    });
+  }
+  function renderCompanionMarkers() { onHeroPos(heroPos); }
+
+  /* ---------- 프로필 시트(외형·꾸미기·동행·레벨) ---------- */
+  function lookEditorHtml(choice, attr) {
+    var h = '';
+    function sec(label, inner) { return '<div class="look-sec"><p class="look-lab">' + label + '</p>' + inner + '</div>'; }
+    function chips(field, opts, cur) {
+      return '<div class="opt-chips">' + opts.map(function (o) {
+        return '<button type="button" class="opt-chip" ' + attr + '="' + field + '" data-v="' + escAttr(o[0]) + '" aria-pressed="' + (String(cur) === String(o[0]) ? 'true' : 'false') + '">' + escHtml(o[1]) + '</button>';
+      }).join('') + '</div>';
+    }
+    function swatches(field, colors, cur) {
+      return '<div class="swatches">' + colors.map(function (c) {
+        var hex = Array.isArray(c) ? c[0] : c;
+        var nm = Array.isArray(c) ? c[1] : hex;
+        return '<button type="button" class="swatch" ' + attr + '="' + field + '" data-v="' + hex + '" aria-pressed="' + (String(cur || '').toLowerCase() === hex.toLowerCase() ? 'true' : 'false') + '" aria-label="' + escAttr(nm) + '" title="' + escAttr(nm) + '" style="background:' + hex + '"></button>';
+      }).join('') + '</div>';
+    }
+    h += sec('헤어 스타일', chips('hair', DotChar.HAIR_STYLES, choice.hair));
+    h += sec('헤어 색', swatches('hairColor', DotChar.HAIR_COLORS, choice.hairColor));
+    if (choice.hair === 'cap') { h += sec('야구모자 색', swatches('capColor', DotChar.CAPS, choice.capColor)); }
+    h += sec('피부 톤', swatches('skin', DotChar.SKINS, choice.skin));
+    h += sec('눈 표정', chips('eyes', DotChar.EYE_STYLES, choice.eyes));
+    h += sec('입 모양', chips('mouth', DotChar.MOUTH_STYLES, choice.mouth));
+    h += sec('안경', chips('glasses', DotChar.GLASSES_STYLES, choice.glasses));
+    h += sec('수염', chips('beard', DotChar.BEARD_STYLES, choice.beard));
+    h += sec('볼터치', chips('blush', [['1', '볼터치 있음'], ['0', '없음']], choice.blush ? '1' : '0'));
+    h += sec('상의 스타일', chips('top', DotChar.TOP_STYLES, choice.top));
+    h += sec('상의 색', swatches('topColor', DotChar.TOPS, choice.topColor));
+    if (choice.top === 'stripe') { h += sec('줄무늬 색', swatches('stripeColor', DotChar.STRIPES, choice.stripeColor)); }
+    if (choice.top !== 'dress') {
+      h += sec('하의 스타일', chips('bottom', DotChar.BOTTOM_STYLES, choice.bottom));
+      h += sec('하의 색', swatches('bottomColor', DotChar.PANTS, choice.bottomColor));
+    }
+    h += sec('신발 색', swatches('shoeColor', DotChar.SHOES, choice.shoeColor));
+    h += sec('소지품', chips('gear', DotChar.GEAR_STYLES, choice.gear));
+    if (choice.gear !== 'none') { h += sec('소지품 색', swatches('gearColor', DotChar.GEARS, choice.gearColor)); }
+    return h;
+  }
+  function decoEditorHtml(deco, attr) {
+    var lvl = xpLevelInfo(xpState.total).level;
+    return DotChar.DECO_SLOTS.map(function (s) {
+      var slot = s[0];
+      var items = DotChar.DECOS.filter(function (d) { return d.slot === slot; });
+      var chips = '<button type="button" class="deco-chip" ' + attr + '="' + slot + ':' + '" aria-pressed="' + (!deco[slot] ? 'true' : 'false') + '">없음</button>' + items.map(function (d) {
+        var locked = lvl < d.lvl;
+        return '<button type="button" class="deco-chip' + (locked ? ' locked' : '') + '" ' + attr + '="' + slot + ':' + d.id + '" data-deco-id="' + d.id + '" data-locked="' + (locked ? 'true' : 'false') + '" aria-pressed="' + (deco[slot] === d.id ? 'true' : 'false') + '">' + d.emoji + ' ' + escHtml(d.name) + (locked ? ' <small>🔒 Lv.' + d.lvl + ' 해금</small>' : '') + '</button>';
+      }).join('');
+      return '<div class="deco-slot" data-slot="' + slot + '"><p class="look-lab">' + s[1] + '</p><div class="deco-chips">' + chips + '</div></div>';
+    }).join('');
+  }
+  function renderLookEditor() {
+    var box = byId('look-editor');
+    if (box && charState) { box.innerHTML = lookEditorHtml(charState.choice, 'data-look-f'); }
+  }
+  function renderDecoPane() {
+    if (!charState) { return; }
+    var prev = byId('deco-preview');
+    if (prev) { prev.innerHTML = DotChar.render(charSpecOf(charState), { size: 120, hidden: true }); }
+    var desc = byId('deco-desc');
+    if (desc) { desc.textContent = DotChar.descFor(charSpecOf(charState)); }
+    var box = byId('deco-editor');
+    if (box) { box.innerHTML = decoEditorHtml(charState.deco || {}, 'data-deco-opt'); }
+  }
+  function renderLevelPane() {
+    var box = byId('level-body');
+    if (!box) { return; }
+    var info = xpLevelInfo(xpState.total);
+    var pct = info.need ? Math.round(Math.min(1, info.into / info.need) * 100) : 0;
+    var nextItems = DotChar.DECOS.filter(function (d) { return d.lvl === info.level + 1; }).map(function (d) { return d.emoji + ' ' + d.name; });
+    var nextTxt;
+    if (nextItems.length) { nextTxt = 'Lv.' + (info.level + 1) + ' 달성 시 해금: ' + nextItems.join(', ') + ' (' + info.remain + ' XP 남음)'; }
+    else {
+      var later = DotChar.DECOS.filter(function (d) { return d.lvl > info.level; });
+      nextTxt = later.length ? ('다음 해금은 Lv.' + later[0].lvl + ' · ' + later[0].emoji + ' ' + later[0].name + ' — ' + info.remain + ' XP 남음') : '모든 꾸미기 아이템을 해금했어요!';
+    }
+    var rows = [
+      ['🗓️ 여행 일정·장소 등록', '+15 XP', xpClaimedCount('step:')],
+      ['★ 명소·맛집·숙소 즐겨찾기 추가', '+10 XP', xpClaimedCount('fav:')],
+      ['📍 방문 완료 체크 (도착 →)', '+30 XP', xpClaimedCount('visit:')],
+      ['📝 메모·기록 작성', '+15 XP', xpClaimedCount('memo:') + xpClaimedCount('note:')],
+      ['📸 사진 업로드 (계획표 OCR·여행 인증샷)', '+25 XP', xpClaimedCount('photo:')]
+    ];
+    var guide = '<ul class="xp-guide">' + rows.map(function (r) {
+      return '<li>' + r[0] + ' <span class="cnt">' + (r[2] ? r[2] + '회' : '아직') + '</span><b>' + r[1] + '</b></li>';
+    }).join('') + '</ul>';
+    var photos = xpState.photos.length;
+    box.innerHTML =
+      '<div class="xp-card">' +
+        '<div class="xp-top"><span class="xp-lv" id="xp-level">Lv.' + info.level + '</span><span class="xp-title">' + xpTitle(info.level) + '</span></div>' +
+        '<div class="xp-bar" id="xp-bar" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="' + info.need + '" aria-valuenow="' + info.into + '"><span id="xp-bar-fill" style="width:' + pct + '%"></span></div>' +
+        '<p class="xp-stats" id="xp-stats">경험치 ' + info.into + ' / ' + info.need + ' XP · 다음 레벨까지 ' + info.remain + ' XP</p>' +
+        '<p class="xp-total" id="xp-total">누적 ' + info.total + ' XP · 레벨이 오를수록 필요 XP가 20씩 늘어요 (Lv.1→2는 40 XP)</p>' +
+      '</div>' +
+      '<div class="look-sec"><p class="look-lab">경험치 받는 방법 — 같은 기록은 1번만 지급</p>' + guide + '</div>' +
+      '<div class="look-sec"><p class="look-lab">꾸미기 해금</p><p class="xp-unlock" id="xp-next-unlock">' + escHtml(nextTxt) + '</p></div>' +
+      '<div class="look-sec"><p class="look-lab">📸 여행 인증샷 (+25 XP)</p>' +
+        '<label class="px-btn primary shot-btn" for="shot-file">📸 여행 인증샷 올리기 <span>+25 XP</span></label>' +
+        '<input type="file" id="shot-file" class="sr" accept="image/*" aria-label="여행 인증샷 사진 선택">' +
+        '<p class="xp-photos" id="xp-photos">' + (photos ? ('사진 ' + photos + '장 기록됨') : '아직 올린 사진이 없어요') + ' · 사진 내용은 어디에도 올리지 않고 올린 기록만 남겨요</p>' +
+      '</div>';
+  }
+  function mateDescOf(m) { return DotChar.descFor(DotChar.specFromChoice(m.choice, m.gender, m.age, m.seed, m.deco)); }
+  function mateEditorHtml(d) {
+    var rels = ['엄마', '아빠', '배우자', '아이', '친구', '기타'];
+    var spec = DotChar.specFromChoice(d.choice, d.gender, d.age, d.seed, d.deco);
+    var h = '<div class="mate-editor" id="mate-editor">';
+    h += '<div class="mate-preview-row"><span class="mate-stage" id="mate-preview" aria-hidden="true">' + DotChar.render(spec, { size: 84, hidden: true }) + '</span>' +
+      '<div class="acct-info"><b>' + (d.idx >= 0 ? '동행 캐릭터 수정' : '새 동행 캐릭터') + '</b><span id="mate-preview-desc">' + escHtml(DotChar.descFor(spec)) + '</span></div></div>';
+    h += '<div class="field"><label for="mate-name">이름</label><input class="input" id="mate-name" type="text" maxlength="10" placeholder="예: 엄마, 지민이" autocomplete="off" value="' + escAttr(d.name || '') + '"></div>';
+    h += '<div class="look-sec"><p class="look-lab">관계</p><div class="opt-chips">' + rels.map(function (r) {
+      return '<button type="button" class="opt-chip" data-mate-rel="' + r + '" aria-pressed="' + (d.rel === r ? 'true' : 'false') + '">' + r + '</button>';
+    }).join('') + '</div></div>';
+    h += '<div class="look-sec"><p class="look-lab">성별</p><div class="seg char-gender" role="group" aria-label="동행 성별"><button type="button" data-mate-gender="male" aria-pressed="' + (d.gender === 'male' ? 'true' : 'false') + '">남성</button><button type="button" data-mate-gender="female" aria-pressed="' + (d.gender === 'female' ? 'true' : 'false') + '">여성</button></div></div>';
+    h += '<div class="look-sec"><p class="look-lab">연령대</p><div class="char-ages">' + DotChar.AGES.map(function (a) {
+      return '<button type="button" data-mate-age="' + a[0] + '" aria-pressed="' + (d.age === a[0] ? 'true' : 'false') + '">' + a[1] + '</button>';
+    }).join('') + '</div></div>';
+    h += '<button type="button" class="char-random" id="mate-reroll" style="width:100%;justify-content:center;min-height:42px">🎲 다른 외형 뽑기</button>';
+    h += '<div class="look-sec"><p class="look-lab">외형 세부</p></div>' + lookEditorHtml(d.choice, 'data-mlook-f');
+    h += '<div class="look-sec"><p class="look-lab">꾸미기</p></div>' + decoEditorHtml(d.deco || {}, 'data-mdeco-opt');
+    h += '<div class="mate-editor-acts"><button type="button" class="px-btn primary" id="mate-save">' + (d.idx >= 0 ? '수정 저장' : '동행 추가') + '</button><button type="button" class="px-btn" id="mate-cancel">취소</button></div>';
+    h += '</div>';
+    return h;
+  }
+  function renderMatesPane() {
+    var box = byId('mates-body');
+    if (!box) { return; }
+    if (mateDraft) { box.innerHTML = mateEditorHtml(mateDraft); return; }
+    var h = '';
+    if (!companions.length) {
+      h += '<p class="mate-empty">아직 동행 캐릭터가 없어요. 아래 [+ 동행 캐릭터 추가]로 엄마·아빠·배우자·아이를 추가하면 지도 위에서 내 캐릭터와 나란히 함께 이동해요.</p>';
+    }
+    companions.forEach(function (c, i) {
+      var sp = DotChar.specFromChoice(c.choice, c.gender, c.age, c.seed, c.deco);
+      h += '<div class="mate-card" data-mate-card="' + escAttr(c.id) + '"><span class="mate-avatar" aria-hidden="true">' + DotChar.render(sp, { size: 44, hidden: true }) + '</span>' +
+        '<span class="mate-info"><b>' + escHtml(c.name || c.rel || ('동행 ' + (i + 1))) + '</b><span>' + escHtml(c.rel || '동행') + ' · ' + escHtml(DotChar.descFor(sp)) + '</span></span>' +
+        '<span class="mate-actions"><button type="button" data-mate-edit="' + escAttr(c.id) + '">수정</button><button type="button" class="mate-del" data-mate-del="' + escAttr(c.id) + '">삭제</button></span></div>';
+    });
+    h += '<button type="button" class="px-btn primary mates-add-btn" id="mate-add-btn"' + (companions.length >= MAX_MATES ? ' disabled' : '') + '>＋ 동행 캐릭터 추가</button>';
+    h += '<p class="deco-tip">동행 캐릭터도 이름·관계·성별·연령대(10대~70대 이상)·외형·꾸미기를 정할 수 있어요. 꾸미기 잠금은 내 레벨을 따라요.</p>';
+    box.innerHTML = h;
+  }
+  function syncMateDraftFromDom() {
+    if (!mateDraft) { return; }
+    var inp = byId('mate-name');
+    if (inp) { mateDraft.name = String(inp.value || '').slice(0, 10); }
+  }
+  function startMateDraft(idx) {
+    if (idx >= 0 && companions[idx]) {
+      var c = companions[idx];
+      mateDraft = { idx: idx, id: c.id, rel: c.rel, name: c.name, gender: c.gender, age: c.age, seed: c.seed, choice: clone(c.choice), deco: clone(c.deco || {}) };
+    } else {
+      if (companions.length >= MAX_MATES) { showToast('동행 캐릭터는 최대 ' + MAX_MATES + '명까지 추가할 수 있어요'); return; }
+      var seed = DotChar.randomSeed();
+      var gender = 'female', age = '30s';
+      mateDraft = { idx: -1, id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), rel: '엄마', name: '', gender: gender, age: age, seed: seed, choice: DotChar.choiceFor(gender, age, seed), deco: DotChar.sanitizeDeco(null) };
+    }
+    renderMatesPane();
+    var inp = byId('mate-name');
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+  }
+  function saveMateDraft() {
+    if (!mateDraft) { return; }
+    syncMateDraftFromDom();
+    var name = String(mateDraft.name || '').trim().slice(0, 10) || mateDraft.rel || '동행';
+    var rec = normalizeMate({
+      id: mateDraft.id, rel: mateDraft.rel, name: name, gender: mateDraft.gender, age: mateDraft.age, seed: mateDraft.seed,
+      choice: mateDraft.choice, deco: mateDraft.deco, updatedAt: Date.now()
+    });
+    if (mateDraft.idx >= 0 && companions[mateDraft.idx]) {
+      companions[mateDraft.idx] = rec;
+      showToast('동행 캐릭터 「' + rec.name + '」을 수정했어요');
+    } else {
+      if (companions.length >= MAX_MATES) { showToast('동행 캐릭터는 최대 ' + MAX_MATES + '명까지 추가할 수 있어요'); return; }
+      companions.push(rec);
+      showToast('동행 캐릭터 「' + rec.name + '」 추가 · 지도에서 함께 이동해요');
+    }
+    mateDraft = null;
+    saveCompanions();
+  }
+  function deleteMate(id) {
+    var i = -1;
+    for (var k = 0; k < companions.length; k += 1) { if (companions[k].id === id) { i = k; break; } }
+    if (i < 0) { return; }
+    var nm = companions[i].name || companions[i].rel || '동행';
+    companions.splice(i, 1);
+    if (mateDraft && mateDraft.id === id) { mateDraft = null; }
+    saveCompanions();
+    showToast('동행 캐릭터 「' + nm + '」을 삭제했어요');
+  }
+  function applyLookField(field, value) {
+    var patch = {};
+    patch[field] = field === 'blush' ? value === '1' : value;
+    setCharacter({ look: patch });
+  }
+  function applyLookFieldTo(rec, field, value) {
+    var merged = mergeObj(rec.choice, {});
+    merged[field] = field === 'blush' ? value === '1' : value;
+    rec.choice = DotChar.sanitizeChoice(merged, rec.gender, rec.age, rec.seed);
+    if (rec.choice.top === 'dress') { rec.choice.bottom = 'skirt'; }
+  }
+  function applyDecoPick(rec, key, isMate) {
+    var i = String(key || '').indexOf(':');
+    if (i < 0) { return; }
+    var slot = key.slice(0, i), id = key.slice(i + 1);
+    var item = id ? DotChar.DECO_BY_ID[id] : null;
+    if (item) {
+      var lvl = xpLevelInfo(xpState.total).level;
+      if (lvl < item.lvl) { showToast(item.emoji + ' ' + item.name + '은 Lv.' + item.lvl + '에서 해금돼요'); return; }
+    }
+    if (isMate) {
+      var d = mergeObj(rec.deco, {});
+      d[slot] = id;
+      rec.deco = DotChar.sanitizeDeco(d);
+      return;
+    }
+    var patch = {};
+    patch[slot] = id;
+    setCharacter({ deco: patch });
+    var slotName = '꾸미기';
+    DotChar.DECO_SLOTS.forEach(function (s) { if (s[0] === slot) { slotName = s[1]; } });
+    showToast(id ? ('꾸미기 장착 · ' + item.emoji + ' ' + item.name) : (slotName + ' 해제'), 1800);
+  }
+  function setCharTab(tab) {
+    if (['look', 'deco', 'mates', 'level'].indexOf(tab) < 0) { tab = 'look'; }
+    charTabNow = tab;
+    all('[data-char-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-char-tab') === tab ? 'true' : 'false'); });
+    all('[data-char-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-char-pane') !== tab; });
+    if (tab === 'look') { renderLookEditor(); }
+    else if (tab === 'deco') { renderDecoPane(); }
+    else if (tab === 'mates') { renderMatesPane(); }
+    else if (tab === 'level') { renderLevelPane(); }
+  }
+  function refreshDecoIfOpen() {
+    var box = byId('char-modal');
+    if (box && box.classList.contains('open') && charTabNow === 'deco') { renderDecoPane(); }
+  }
+  function refreshCharModal() {
+    var box = byId('char-modal');
+    if (!box || !box.classList.contains('open')) { return; }
+    if (charTabNow === 'look') { renderLookEditor(); }
+    else if (charTabNow === 'deco') { renderDecoPane(); }
+    else if (charTabNow === 'level') { renderLevelPane(); }
+  }
+  function openCharModal() {
+    charReturn = doc.activeElement;
+    var msg = byId('char-name-msg');
+    if (msg) { msg.textContent = ''; }
+    if (!charState) { charState = loadCharacter(); }
+    syncCharNameUi();
+    renderAuthUi();
+    var box = byId('char-modal');
+    box.classList.add('open');
+    var panel = box.querySelector('.modal-panel');
+    if (panel) { panel.scrollTop = 0; }
+    setCharTab('look');
+    renderDecoPane();
+    renderLevelPane();
+    renderMatesPane();
+    syncInert();
+    navRecord();
+    byId('char-close').focus();
+  }
+  function closeCharModal() {
+    var box = byId('char-modal');
+    if (!box.classList.contains('open')) { return; }
+    box.classList.remove('open');
+    mateDraft = null;
+    syncInert();
+    navRecord();
+    var back = charReturn;
+    charReturn = null;
+    if (back && back.offsetParent && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+  }
+
+  /* ---------- 실시간 GPS · ◎ 내 위치 ---------- */
+  var GPS_OPTS = { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 };
+  var gps = { on: false, following: false, paused: false, watchId: null, pos: null, acc: null, marker: null, circle: null, msgTimer: 0 };
+  function gpsMessage(text, kind, hideAfter) {
+    var p = byId('gps-msg');
+    if (!p) { return; }
+    clearTimeout(gps.msgTimer);
+    if (!text) { p.hidden = true; p.textContent = ''; p.className = 'gps-msg'; return; }
+    p.textContent = text;
+    p.className = 'gps-msg' + (kind ? ' ' + kind : '');
+    p.hidden = false;
+    if (hideAfter) { gps.msgTimer = setTimeout(function () { if (p.textContent === text) { p.hidden = true; } }, hideAfter); }
+  }
+  function gpsStateNow() { return !gps.on ? 'off' : (gps.paused ? 'paused' : 'on'); }
+  function renderGpsUi() {
+    var btn = byId('gps-btn');
+    if (!btn) { return; }
+    var st = gpsStateNow();
+    btn.setAttribute('data-state', st);
+    btn.setAttribute('aria-pressed', gps.on ? 'true' : 'false');
+    btn.classList.toggle('on', st === 'on');
+    btn.classList.toggle('paused', st === 'paused');
+    btn.setAttribute('aria-label', st === 'off' ? '◎ 내 위치로 복귀 · 실시간 위치 추적 켜기' : (st === 'paused' ? '◎ 내 위치로 다시 따라가기 (일시정지됨)' : '◎ 실시간 위치 추적 끄기'));
+    btn.title = btn.getAttribute('aria-label');
+  }
+  function gpsUpdateMarker() {
+    if (!window.L || !tm || !tm.map || !gps.pos) { return; }
+    var L = window.L, pos = gps.pos;
+    var acc = Math.max(3, Math.min(Number(gps.acc) || 20, 2000));
+    if (!gps.marker) {
+      var html = '<div class="gps-me"><span class="gps-me-pulse"></span><span class="gps-me-ring"></span><span class="gps-me-dot"></span></div>';
+      gps.marker = L.marker(pos, { icon: L.divIcon({ className: '', iconSize: [0, 0], html: html }), interactive: false, keyboard: false, zIndexOffset: 1500 });
+      gps.marker.addTo(tm.map);
+    } else { gps.marker.setLatLng(pos); }
+    if (!gps.circle) {
+      gps.circle = L.circle(pos, { radius: acc, className: 'gps-acc', color: '#2563eb', weight: 1, opacity: 0.55, fillColor: '#3b82f6', fillOpacity: 0.14, interactive: false });
+      gps.circle.addTo(tm.map);
+    } else { gps.circle.setLatLng(pos); gps.circle.setRadius(acc); }
+  }
+  function gpsClearMarker() {
+    if (gps.marker) { try { gps.marker.remove(); } catch (e) { /* 무시 */ } gps.marker = null; }
+    if (gps.circle) { try { gps.circle.remove(); } catch (e) { /* 무시 */ } gps.circle = null; }
+  }
+  function positionHeroAtGps() {
+    if (!tm || !gps.pos) { return; }
+    if (tm.cancel) { tm.cancel(); }
+    moving = false;
+    tm.place(gps.pos, 'walk');
+  }
+  function gpsCenter(zoom) {
+    if (!tm || !gps.pos) { return; }
+    var z = zoom || Math.max(tm.map.getZoom(), 16);
+    tm.map.setView(gps.pos, z, { animate: false });
+  }
+  function gpsOnPos(pos) {
+    if (!gps.on) { return; }
+    var c = pos && pos.coords;
+    var lat = c ? Number(c.latitude) : NaN, lng = c ? Number(c.longitude) : NaN;
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) { return; }
+    var first = !gps.pos;
+    gps.pos = [lat, lng];
+    gps.acc = (c && isFinite(Number(c.accuracy))) ? Number(c.accuracy) : 20;
+    gpsUpdateMarker();
+    positionHeroAtGps();
+    if (gps.following) { gpsCenter(first ? 16 : 0); }
+    gpsMessage('', '', 0);
+    renderGpsUi();
+  }
+  function gpsOnErr(err) {
+    if (!gps.on) { return; }
+    var code = err && err.code;
+    if (code === 1 || code === 0) {
+      var text = code === 0
+        ? '이 브라우저에서는 위치 기능을 지원하지 않아요.'
+        : '위치 권한이 거부됐어요. 브라우저 설정에서 이 사이트의 위치를 허용한 뒤 ◎ 내 위치를 다시 눌러 주세요.';
+      gpsStop(true);
+      gpsMessage(text, 'err', 0);
+      showToast(text, 3800);
+      return;
+    }
+    if (gps.pos) { return; }
+    var t2 = code === 3 ? '위치 확인이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.' : '현재 위치를 찾을 수 없어요. 실내·지하에서는 잠시 후 다시 시도해 주세요.';
+    gpsMessage(t2, 'err', 4500);
+  }
+  function gpsStart() {
+    if (!navigator.geolocation || typeof navigator.geolocation.watchPosition !== 'function') {
+      gpsMessage('이 브라우저에서는 위치 기능을 지원하지 않아요. 사파리나 크롬에서 사용해 주세요.', 'err');
+      return;
+    }
+    if (!tm || !tm.map) {
+      gpsMessage('지도를 불러온 뒤 내 위치를 따라갈 수 있어요.', 'err');
+      return;
+    }
+    gps.on = true; gps.paused = false; gps.following = true; gps.pos = null; gps.acc = null;
+    gpsMessage('현재 위치를 확인하는 중…', '', 0);
+    renderGpsUi();
+    try {
+      gps.watchId = navigator.geolocation.watchPosition(gpsOnPos, gpsOnErr, GPS_OPTS);
+    } catch (e) { gpsOnErr({ code: 0 }); }
+    showToast('◎ 실시간 위치 추적 ON · 화면을 켜 둔 동안에만 따라가요', 3000);
+  }
+  function gpsResume() {
+    if (!gps.on) { gpsStart(); return; }
+    gps.paused = false; gps.following = true;
+    if (gps.pos) { gpsCenter(16); positionHeroAtGps(); }
+    gpsMessage('', '', 0);
+    renderGpsUi();
+    showToast('◎ 다시 내 위치를 따라가요', 2200);
+  }
+  function gpsPauseByDrag() {
+    if (!gps.on || !gps.following) { return; }
+    gps.following = false; gps.paused = true;
+    gpsMessage('지도를 옮겨 추적을 일시정지했어요 · ◎ 내 위치를 누르면 다시 따라가요', 'paused', 0);
+    renderGpsUi();
+  }
+  function gpsStop(quiet) {
+    var was = gps.on;
+    gps.on = false; gps.following = false; gps.paused = false;
+    if (gps.watchId !== null && navigator.geolocation && navigator.geolocation.clearWatch) {
+      try { navigator.geolocation.clearWatch(gps.watchId); } catch (e) { /* 무시 */ }
+    }
+    gps.watchId = null; gps.pos = null; gps.acc = null;
+    gpsClearMarker();
+    renderGpsUi();
+    if (!quiet && was) {
+      gpsMessage('위치 추적을 껐어요. 일정 위치로 돌아왔어요.', '', 3000);
+      if (tm) { travel(null, 'jump', false); }
+    } else if (quiet) {
+      gpsMessage('', '', 0);
+    }
+  }
+  function gpsToggle() {
+    if (!gps.on) { gpsStart(); return; }
+    if (gps.paused) { gpsResume(); return; }
+    gpsStop(false);
+  }
+  function gpsOnUserDrag() { gpsPauseByDrag(); }
+
+  /* ---------- Google 로그인(Firebase Auth) · RTDB 클라우드 백업 ---------- */
+  var FIREBASE_CFG = {
+    apiKey: 'AIzaSyBvOhM1kyOh6NKTv5c4v_lY4DBmA7KF3Ho',
+    authDomain: 'field-manager-sync.firebaseapp.com',
+    databaseURL: 'https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'field-manager-sync',
+    storageBucket: 'field-manager-sync.firebasestorage.app',
+    messagingSenderId: '331398725469',
+    appId: '1:331398725469:web:94d448595a022e6148b2b4'
+  };
+  var FB_SDK_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  var CLOUD_USERS_ROOT = 'travel-prep-users';
+  var authState = { user: null, busy: false, msg: '', msgErr: false, sync: '', syncErr: false, mods: null, sdkLoading: null, sdkFailed: false, pushTimer: 0, pushing: false };
+
+  function loadAuthSaved() {
+    var v = store.get(AUTH_KEY);
+    authState.user = (v && typeof v === 'object' && v.uid) ? { uid: String(v.uid), email: String(v.email || ''), name: String(v.name || '') } : null;
+  }
+  function authMsg(text, isErr) {
+    authState.msg = String(text || '');
+    authState.msgErr = !!isErr;
+  }
+  function fbErrText(e) {
+    var code = (e && e.code) || '';
+    if (code === 'auth/popup-closed-by-user') { return '로그인 창을 닫았어요. Google 로그인을 다시 눌러 주세요.'; }
+    if (code === 'auth/cancelled-popup-request') { return '다른 로그인 창이 먼저 열려 있어요. 잠시 후 다시 눌러 주세요.'; }
+    if (code === 'auth/unauthorized-domain') { return '이 주소가 Firebase 승인된 도메인에 없어요. Firebase 콘솔 > Authentication > Settings > 승인된 도메인에 추가해 주세요.'; }
+    if (code === 'auth/operation-not-allowed') { return 'Firebase 콘솔에서 Google 로그인이 꺼져 있어요. Authentication > Sign-in method > Google을 사용 설정해 주세요.'; }
+    if (code === 'auth/network-request-failed') { return '인터넷 연결을 확인한 뒤 다시 눌러 주세요.'; }
+    if (code === 'auth/popup-blocked') { return '팝업이 차단됐어요. 브라우저에서 팝업을 허용한 뒤 다시 눌러 주세요.'; }
+    if (/operation-not-supported|disallowed-useragent/.test(code)) { return '이 브라우저/앱에서는 팝업 로그인이 제한돼요. 일반 브라우저에서 다시 시도해 주세요.'; }
+    return 'Google 로그인을 시작하지 못했어요' + (code ? ' (' + code + ')' : '') + '.';
+  }
+  function ensureFbSdk() {
+    if (authState.mods) { return Promise.resolve(authState.mods); }
+    if (authState.sdkFailed) { return Promise.reject(new Error('Firebase SDK를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')); }
+    if (authState.sdkLoading) { return authState.sdkLoading; }
+    authState.sdkLoading = Promise.all([
+      import(FB_SDK_BASE + 'firebase-app.js'),
+      import(FB_SDK_BASE + 'firebase-auth.js')
+    ]).then(function (mods) {
+      var appM = mods[0], authM = mods[1];
+      var app;
+      try { app = (appM.getApps && appM.getApps().length) ? appM.getApp() : appM.initializeApp(FIREBASE_CFG); }
+      catch (e) { app = appM.initializeApp(FIREBASE_CFG); }
+      var auth = authM.getAuth(app);
+      var bundle = { appM: appM, authM: authM, app: app, auth: auth };
+      authState.mods = bundle;
+      authM.onAuthStateChanged(auth, function (u) { onFbUser(u); });
+      try {
+        var pr = authM.getRedirectResult ? authM.getRedirectResult(auth) : null;
+        if (pr && typeof pr.catch === 'function') {
+          pr.catch(function (err) { if (err && err.code && !/no-auth-event/.test(err.code)) { authMsg(fbErrText(err), true); renderAuthUi(); } });
+        }
+      } catch (e2) { /* 무시 */ }
+      return bundle;
+    }).catch(function () {
+      authState.sdkLoading = null;
+      authState.sdkFailed = true;
+      throw new Error('Firebase SDK를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+    });
+    return authState.sdkLoading;
+  }
+  function onFbUser(u) {
+    if (u) {
+      authState.user = { uid: String(u.uid), email: String(u.email || ''), name: String(u.displayName || u.email || '') };
+      store.set(AUTH_KEY, authState.user);
+      authMsg('Google 로그인 완료', false);
+      authState.busy = false;
+      renderAuthUi();
+      renderProfileChip();
+      cloudSyncNow();
+    } else {
+      var had = !!authState.user;
+      authState.user = null;
+      authState.busy = false;
+      try { store.remove(AUTH_KEY); } catch (e) { /* 무시 */ }
+      if (had) { authMsg('로그아웃했어요 · 이 기기의 데이터는 그대로예요', false); }
+      authState.sync = '';
+      authState.syncErr = false;
+      renderAuthUi();
+      renderProfileChip();
+    }
+  }
+  function googleSignIn() {
+    if (authState.busy) { return; }
+    authState.busy = true;
+    authMsg('Google 로그인 창을 여는 중…', false);
+    renderAuthUi();
+    if (!authState.mods && authState.sdkFailed) { authState.sdkFailed = false; authState.sdkLoading = null; }
+    ensureFbSdk().then(function (m) {
+      var provider = new m.authM.GoogleAuthProvider();
+      return m.authM.signInWithPopup(m.auth, provider).catch(function (err) {
+        var code = (err && err.code) || '';
+        var standalone = false;
+        try { standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { standalone = false; }
+        if (/popup-blocked|operation-not-supported/.test(code) || standalone) {
+          authMsg('Google 로그인 화면으로 이동합니다…', false);
+          renderAuthUi();
+          return m.authM.signInWithRedirect(m.auth, provider);
+        }
+        throw err;
+      });
+    }).then(function () {
+      if (!authState.user) { authState.busy = false; renderAuthUi(); }
+    }).catch(function (err) {
+      authState.busy = false;
+      authMsg(fbErrText(err), true);
+      renderAuthUi();
+    });
+  }
+  function googleSignOut() {
+    if (!authState.mods) { onFbUser(null); return; }
+    try {
+      authState.mods.authM.signOut(authState.mods.auth).catch(function () { /* 무시 */ }).then(function () { onFbUser(null); });
+    } catch (e) { onFbUser(null); }
+  }
+  function cloudProfile() {
+    var rec = charState || loadCharacter();
+    return {
+      app: 'travel-prep', v: 9,
+      updatedAt: Math.max(Number(rec.updatedAt) || 0, Number(compUpdatedAt) || 0, Number(xpState.updatedAt) || 0),
+      name: (live && live.nick) || '',
+      email: (authState.user && authState.user.email) || '',
+      character: { gender: rec.gender, age: rec.age, seed: rec.seed, choice: rec.choice, deco: rec.deco, updatedAt: rec.updatedAt || 0 },
+      companions: companions.map(function (c) { return { id: c.id, rel: c.rel, name: c.name, gender: c.gender, age: c.age, seed: c.seed, choice: c.choice, deco: c.deco, updatedAt: c.updatedAt || 0 }; }),
+      xp: { total: xpState.total, claimed: xpState.claimed, updatedAt: xpState.updatedAt || 0 }
+    };
+  }
+  function cloudSetSync(text, isErr) {
+    authState.sync = text || '';
+    authState.syncErr = !!isErr;
+    var s = byId('acct-sync');
+    if (s) { s.hidden = !authState.sync; s.textContent = authState.sync; s.classList.toggle('err', !!authState.syncErr); }
+  }
+  function cloudToken() {
+    if (!authState.mods || !authState.mods.auth) { return Promise.reject(new Error('no-sdk')); }
+    var u = authState.mods.auth.currentUser;
+    if (!u) { return Promise.reject(new Error('no-user')); }
+    return u.getIdToken();
+  }
+  function cloudUrl(uid, token) { return LIVE_URL + '/' + CLOUD_USERS_ROOT + '/' + encodeURIComponent(uid) + '.json?auth=' + encodeURIComponent(token); }
+  function cloudQueuePush() {
+    if (!authState.user) { return; }
+    if (authState.pushTimer) { clearTimeout(authState.pushTimer); }
+    authState.pushTimer = setTimeout(function () { authState.pushTimer = 0; cloudPush(false); }, 1200);
+  }
+  function cloudPush(force) {
+    if (!authState.user) { return Promise.resolve(false); }
+    if (authState.pushing) { cloudQueuePush(); return Promise.resolve(false); }
+    var uid = authState.user.uid;
+    authState.pushing = true;
+    cloudSetSync('☁ 클라우드에 저장하는 중…', false);
+    return ensureFbSdk().then(cloudToken).then(function (token) {
+      return fetch(cloudUrl(uid, token), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cloudProfile()), cache: 'no-store' });
+    }).then(function (res) {
+      authState.pushing = false;
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          cloudSetSync('☁ 로그인됨 · 클라우드 저장 권한 없음 — Firebase RTDB에 travel-prep-users/' + uid + ' 보안 규칙을 추가해 주세요', true);
+        } else { cloudSetSync('☁ 클라우드 저장 실패 (HTTP ' + res.status + ')', true); }
+        return false;
+      }
+      var d = new Date();
+      cloudSetSync('☁ 클라우드에 저장됨 · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()), false);
+      return true;
+    }).catch(function (err) {
+      authState.pushing = false;
+      if (err && err.message === 'no-user') { cloudSetSync('', false); return false; }
+      cloudSetSync('☁ 클라우드 연결 실패 — 인터넷 연결을 확인해 주세요', true);
+      return false;
+    });
+  }
+  function mergeCloudProfile(cloud) {
+    var changed = false;
+    if (cloud.xp && typeof cloud.xp === 'object') {
+      var nx = normalizeXp(cloud.xp);
+      var merged = mergeObj(xpState.claimed, nx.claimed);
+      var tot = Math.max(xpState.total, nx.total);
+      if (Object.keys(merged).length !== Object.keys(xpState.claimed).length || tot !== xpState.total) {
+        xpState.claimed = merged;
+        xpState.total = tot;
+        saveXpState();
+        changed = true;
+        renderXpUi();
+        renderProfileChip();
+      }
+    }
+    var cloudTs = Number(cloud.updatedAt) || 0;
+    var localTs = Math.max((charState && charState.updatedAt) || 0, compUpdatedAt || 0);
+    if (cloudTs > localTs) {
+      if (cloud.character && typeof cloud.character === 'object') {
+        var rec = normalizeCharRecord(cloud.character);
+        if (rec) {
+          rec.updatedAt = Number(cloud.character.updatedAt) || cloudTs;
+          charState = rec;
+          store.set(CHAR_KEY, rec);
+          applyCharacter();
+          changed = true;
+        }
+      }
+      if (Array.isArray(cloud.companions)) {
+        companions = cloud.companions.map(normalizeMate).filter(Boolean).slice(0, MAX_MATES);
+        compUpdatedAt = cloudTs;
+        store.set(COMP_KEY, companions);
+        renderCompanionMarkers();
+        renderMatesPane();
+        changed = true;
+      }
+    }
+    return changed;
+  }
+  function cloudPullThenPush() {
+    if (!authState.user) { return Promise.resolve(false); }
+    var uid = authState.user.uid;
+    cloudSetSync('☁ 클라우드와 동기화하는 중…', false);
+    return ensureFbSdk().then(cloudToken).then(function (token) {
+      return fetch(cloudUrl(uid, token), { cache: 'no-store' }).then(function (res) {
+        if (res.status === 401 || res.status === 403) { throw new Error('denied'); }
+        if (!res.ok) { throw new Error('HTTP ' + res.status); }
+        return res.json();
+      }).then(function (cloud) {
+        if (cloud && typeof cloud === 'object') { mergeCloudProfile(cloud); }
+        return cloudPush(true);
+      });
+    }).catch(function (err) {
+      if (err && err.message === 'denied') {
+        cloudSetSync('☁ 로그인됨 · 클라우드 권한 없음 — Firebase RTDB에 travel-prep-users/' + uid + ' 규칙(auth.uid == $uid)을 추가해 주세요', true);
+        return false;
+      }
+      cloudSetSync('☁ 클라우드 동기화 실패 — 인터넷 연결을 확인해 주세요', true);
+      return false;
+    });
+  }
+  function cloudSyncNow() { return cloudPullThenPush(); }
+
+  function renderAuthUi() {
+    var card = byId('acct-card');
+    if (!card) { renderProfileChip(); return; }
+    var ic = byId('acct-ic'), title = byId('acct-title'), sub = byId('acct-sub'), go = byId('acct-google-btn');
+    var msg = byId('acct-msg'), sync = byId('acct-sync');
+    var u = authState.user;
+    if (u) {
+      if (ic) { ic.textContent = 'G'; ic.classList.add('on'); }
+      if (title) { title.textContent = 'Google 로그인됨 · ' + ((u.name && u.name !== u.email) ? u.name : u.email); }
+      if (sub) { sub.textContent = '내 캐릭터·꾸미기·XP·동행을 이 Google 계정(uid)에 자동 백업'; }
+      if (go) { go.textContent = authState.busy ? '처리 중…' : '로그아웃'; go.disabled = !!authState.busy; }
+    } else {
+      if (ic) { ic.textContent = 'G'; ic.classList.remove('on'); }
+      if (title) { title.textContent = '로컬 모드'; }
+      if (sub) { sub.textContent = '이 기기에만 저장 · 로그인 없이도 모든 기능 사용'; }
+      if (go) { go.textContent = authState.busy ? 'Google 로그인 여는 중…' : 'Google 로그인'; go.disabled = !!authState.busy; }
+    }
+    if (msg) { msg.textContent = authState.msg || ''; msg.classList.toggle('err', !!authState.msgErr); }
+    if (sync) { sync.hidden = !authState.sync; sync.textContent = authState.sync || ''; sync.classList.toggle('err', !!authState.syncErr); }
+    var asState = byId('as-acct-state');
+    if (asState) { asState.textContent = u ? ('Google 로그인됨 · ' + u.email + ' · ' + (authState.sync || '동기화 대기')) : '로컬 모드 (이 기기에만 저장)'; }
+    var asG = byId('as-google-btn');
+    if (asG) { asG.textContent = u ? 'G Google 로그아웃' : 'G Google 로그인'; asG.disabled = !!authState.busy; }
+    renderProfileChip();
+  }
+  function onCharModalInput(ev) {
+    var t = ev.target;
+    if (t && t.id === 'mate-name' && mateDraft) { mateDraft.name = String(t.value || '').slice(0, 10); }
+  }
+  function onCharModalChange(ev) {
+    var t = ev.target;
+    if (t && t.id === 'shot-file' && t.files && t.files[0]) {
+      var f = t.files[0];
+      t.value = '';
+      if (!/^image\//.test(f.type || '')) { showToast('이미지 파일(사진·스크린샷)을 골라 주세요'); return; }
+      xpAwardShot(f);
+      renderLevelPane();
+    }
+  }
+  function onCharModalClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) { return; }
+    var tab = t.closest('[data-char-tab]');
+    if (tab) { setCharTab(tab.getAttribute('data-char-tab')); return; }
+    var lf = t.closest('[data-look-f]');
+    if (lf) { applyLookField(lf.getAttribute('data-look-f'), lf.getAttribute('data-v')); return; }
+    var dopt = t.closest('[data-deco-opt]');
+    if (dopt) { if (charState) { applyDecoPick(charState, dopt.getAttribute('data-deco-opt'), false); } return; }
+    if (t.closest('#mate-add-btn')) { startMateDraft(-1); return; }
+    var ed = t.closest('[data-mate-edit]');
+    if (ed) {
+      var id = ed.getAttribute('data-mate-edit');
+      for (var i = 0; i < companions.length; i += 1) { if (companions[i].id === id) { startMateDraft(i); return; } }
+      return;
+    }
+    var dl = t.closest('[data-mate-del]');
+    if (dl) { deleteMate(dl.getAttribute('data-mate-del')); return; }
+    if (t.closest('#mate-save')) { saveMateDraft(); return; }
+    if (t.closest('#mate-cancel')) { mateDraft = null; renderMatesPane(); return; }
+    if (t.closest('#mate-reroll')) {
+      if (!mateDraft) { return; }
+      syncMateDraftFromDom();
+      mateDraft.seed = DotChar.randomSeed();
+      mateDraft.choice = DotChar.choiceFor(mateDraft.gender, mateDraft.age, mateDraft.seed);
+      renderMatesPane();
+      return;
+    }
+    var mrel = t.closest('[data-mate-rel]');
+    if (mrel) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.rel = mrel.getAttribute('data-mate-rel'); renderMatesPane(); } return; }
+    var mg = t.closest('[data-mate-gender]');
+    if (mg) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.gender = mg.getAttribute('data-mate-gender'); mateDraft.choice = DotChar.choiceFor(mateDraft.gender, mateDraft.age, mateDraft.seed); renderMatesPane(); } return; }
+    var ma = t.closest('[data-mate-age]');
+    if (ma) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.age = DotChar.normAge(ma.getAttribute('data-mate-age')); mateDraft.choice = DotChar.choiceFor(mateDraft.gender, mateDraft.age, mateDraft.seed); renderMatesPane(); } return; }
+    var mlf = t.closest('[data-mlook-f]');
+    if (mlf) { if (mateDraft) { syncMateDraftFromDom(); applyLookFieldTo(mateDraft, mlf.getAttribute('data-mlook-f'), mlf.getAttribute('data-v')); renderMatesPane(); } return; }
+    var mdc = t.closest('[data-mdeco-opt]');
+    if (mdc) { if (mateDraft) { syncMateDraftFromDom(); applyDecoPick(mateDraft, mdc.getAttribute('data-mdeco-opt'), true); renderMatesPane(); } return; }
+  }
+  function renderXpUi() {
+    var box = byId('char-modal');
+    if (box && box.classList.contains('open') && charTabNow === 'level') { renderLevelPane(); }
+    var btn = byId('profile-btn');
+    if (btn) {
+      var lv = byId('profile-lv');
+      if (lv) { lv.textContent = 'Lv.' + xpLevelInfo(xpState.total).level; }
+    }
+  }
+  function loadV9State() {
+    loadXpState();
+    loadCompanions();
+    loadAuthSaved();
+    charState = null;
+    mateDraft = null;
+    authState.msg = ''; authState.msgErr = false; authState.sync = ''; authState.syncErr = false;
+  }
+  function initV9() {
+    var pb = byId('profile-btn');
+    if (pb) { pb.onclick = openCharModal; }
+    var gb = byId('gps-btn');
+    if (gb) { gb.onclick = gpsToggle; }
+    var cs = byId('char-settings-btn');
+    if (cs) { cs.onclick = function () { closeCharModal(); openAppSettings(); }; }
+    var modal = byId('char-modal');
+    if (modal) {
+      modal.addEventListener('click', onCharModalClick);
+      modal.addEventListener('input', onCharModalInput);
+      modal.addEventListener('change', onCharModalChange);
+    }
+    var ab = byId('acct-google-btn');
+    if (ab) { ab.onclick = function () { if (authState.user) { googleSignOut(); } else { googleSignIn(); } }; }
+    var nb = byId('acct-naver-btn');
+    if (nb) { nb.onclick = function () { authMsg('네이버 로그인은 준비 중이에요 (앱 키 발급 후 연동)', false); renderAuthUi(); }; }
+    var kb = byId('acct-kakao-btn');
+    if (kb) { kb.onclick = function () { authMsg('카카오 로그인은 준비 중이에요 (앱 키 발급 후 연동)', false); renderAuthUi(); }; }
+    window.addEventListener('pagehide', function () { if (gps.on) { gpsStop(true); } });
+    renderGpsUi();
+    renderAuthUi();
+    renderProfileChip();
+    if (authState.user && navigator.onLine !== false) {
+      ensureFbSdk().catch(function () {
+        cloudSetSync('☁ 로그인 세션을 확인하지 못했어요 — 인터넷 연결 후 다시 열어 주세요', true);
+      });
+    }
+  }
+
   /* ---------- 이벤트 ---------- */
   function onDaysClick(ev) {
     var t = ev.target;
@@ -8780,8 +10372,10 @@ var TripStore = (function () {
     byId('map-retry').onclick = retryMap;
     byId('trip-settings').onclick = openAppSettings;
     byId('cover-settings-btn').onclick = openAppSettings;
-    byId('bgm-toggle').onclick = function () { setBgmOn(!bgmSettings.bgm); };
-    byId('cover-bgm-btn').onclick = function () { setBgmOn(!bgmSettings.bgm); };
+    var bgb = byId('bgm-toggle');
+    if (bgb) { bgb.onclick = function () { setBgmOn(!bgmSettings.bgm); }; }
+    var cbg = byId('cover-bgm-btn');
+    if (cbg) { cbg.onclick = function () { setBgmOn(!bgmSettings.bgm); }; }
     byId('editor-panel').addEventListener('scroll', onSettingsScroll);
     byId('char-btn').onclick = openCharModal;
     byId('char-close').onclick = closeCharModal;
@@ -8861,6 +10455,7 @@ var TripStore = (function () {
     initMap();
     applyCharacter();
     initLive();
+    initV9();
     render();
     travel(null, 'jump', false);
   }
