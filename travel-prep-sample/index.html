@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com 'wasm-unsafe-eval' 'sha256-tL5qG5ToQLGSLWQd0m9d28/OozuuDyx3xVEbL2EG+68='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com 'wasm-unsafe-eval' 'sha256-Hc9zLw2sjB3EWYxUrcC3MF8ClVP2v+G+Ee2NjvFpwIQ='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1557,6 +1557,8 @@
   .focr-pill.ok { background: var(--ok-bg); color: var(--ok); }
   .focr-pill.warn { background: #fff0e6; color: #b45309; }
   .focr-pill.look { background: var(--blue-soft); color: var(--blue); }
+  .focr-pill.mid { background: #e8f1fb; color: #2c5a99; }
+  .focr-pill.mute { background: #eef2f7; color: var(--muted); font-weight: 700; }
   .focr-info { display: grid; gap: 4px; }
   .focr-field { display: grid; gap: 2px; font-size: 0.68rem; font-weight: 800; color: var(--sub); }
   .focr-field input { padding: 7px 9px; font-size: 0.82rem; border-radius: 10px; }
@@ -1868,7 +1870,7 @@
         <textarea class="input ocr-raw-text" id="focr-raw-text" rows="6" aria-label="사진에서 인식한 텍스트"></textarea>
         <button type="button" class="px-btn" id="focr-reparse">이 텍스트로 다시 정리</button>
       </details>
-      <p class="focr-lookup-note">주소·전화·좌표는 OpenStreetMap Nominatim에서 자동으로 찾아요(한 번에 8곳까지). 작은 식당은 전화번호가 없을 수 있어 [네이버 정보]로 확인해 주세요.</p>
+      <p class="focr-lookup-note">주소·전화·좌표는 OpenStreetMap Nominatim에서 자동으로 찾아요(한 번에 8곳까지). 이름으로 못 찾으면 주소로 다시 찾고, 주소·전화가 없는데 못 찾은 곳은 체크를 풀어 둬요. 작은 식당은 전화번호가 없을 수 있어 [네이버 정보]로 확인해 주세요.</p>
       <button type="button" class="px-btn primary big" id="focr-save">즐겨찾기에 추가 (0곳)</button>
     </section>
   </div>
@@ -5300,7 +5302,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.1';
+  var APP_VERSION = 'v10.2';
   var APP_VERSION_DATE = '2026-12-23';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -12163,6 +12165,11 @@ var TripStore = (function () {
      v10.1: 사진으로 맛집·장소 가져오기 (Tesseract.js 재사용) →
             즐겨찾기 후보 리스트 + Nominatim 주소·전화·좌표 보강 +
             즐겨찾기에서 일정에 넣기 / 일정에서 빼기 토글
+     v10.2: OCR 장소 이름·주소 세정("효퇴국수국밥한:" → "효퇴국수국밥",
+            "제주 제주시 천수로 12 v" → "제주 제주시 천수로 12") · 광고/배너 문구 차단 ·
+            지역→이름만→OCR 주소 순 재조회 · OCR 주소가 있으면 "주소를 찾지 못했어요" 대신
+            "✓ OCR 주소 인식됨 (좌표 미확인)" · 검증 안 된 이름은 기본 체크 해제 ·
+            이름 수정 후 [🔍 주소·전화 찾기] 즉시 재세정 조회
      ===================================================================== */
   var FOCR_AUTO_MAX = 8;
   var FOCR_CATS = [['food', '맛집'], ['cafe', '카페'], ['sight', '명소'], ['stay', '숙소'], ['shop', '쇼핑']];
@@ -12195,9 +12202,21 @@ var TripStore = (function () {
     if (/^[\-_=~*·•.…\s]{2,}$/.test(s)) { return ''; }
     return s;
   }
+  /* ---------- v10.2: 광고·배너·일반 문장 잡음 거르기 ---------- */
+  var FOCR_PROMO_RE = /(\+로|EASY!|하이퍼|프로\s*플러스|더\s*쉽게|신기능|체험단|추가됐어요|업데이트|할인|이벤트|쿠폰|무료|광고|SPONSORED|배너|구독|시작해|알아보|클릭|(^|\s)(AD|ad|Ad)(\s|$)|(^|\s)지금(\s|$))/;
+  var FOCR_SENTENCE_END_RE = /(더\s*쉽게|했어요|됩니다|입니다|하세요|세요|해요|드려요|있어요|없어요|할게요|주세요|보세요)\s*[.?!~…]*$/;
+  function focrIsPromoLine(raw) {
+    var s = focrCleanLine(raw);
+    if (!s) { return true; }
+    if (FOCR_PROMO_RE.test(s)) { return true; }
+    if (/[!]/.test(s)) { return true; }
+    if (FOCR_SENTENCE_END_RE.test(s)) { return true; }
+    return false;
+  }
   function focrIsNoiseLine(raw) {
     var s = focrCleanLine(raw);
     if (!s) { return true; }
+    if (focrIsPromoLine(s)) { return true; }
     var t = s.toLowerCase().replace(/\s+/g, ' ').trim();
     if (/^(cafe|food|spot|always|always jeju|jeju|map|지도|menu)$/.test(t)) { return true; }
     if (/^@/.test(t)) { return true; }
@@ -12212,6 +12231,23 @@ var TripStore = (function () {
     }
     return false;
   }
+  /* ---------- v10.2: 주소 꼬리 OCR 잡음 제거 ("제주 제주시 천수로 12 v" → "제주 제주시 천수로 12") ---------- */
+  function focrCleanAddress(raw) {
+    var s = focrCleanLine(raw);
+    if (!s) { return ''; }
+    s = s.replace(/[~+]+/g, ' ').replace(/\s+/g, ' ').trim();
+    var prev = '';
+    while (s && s !== prev) {
+      prev = s;
+      s = s.replace(/\s*(지도|복사)\s*$/g, '').trim();
+      s = s.replace(/\s*[vV∨⌄›>▼▽↓]+$/g, '').trim();
+      s = s.replace(/\s*[:;,.·|]+$/g, '').trim();
+    }
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  function focrRowHasContact(r) {
+    return !!(r && (String(r.address || '').trim() || String(r.phone || '').trim()));
+  }
   function focrFindPhone(raw) {
     var s = focrCleanLine(raw);
     var m = /(0507[-.\s]?\d{3,4}[-.\s]?\d{4}|0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}|1[5-9]\d{2}[-.\s]?\d{4})/.exec(s);
@@ -12219,10 +12255,9 @@ var TripStore = (function () {
     return m[1].replace(/\s+/g, '-').replace(/\./g, '-');
   }
   function focrFindAddress(raw) {
-    var s = focrCleanLine(raw);
+    var s = focrCleanAddress(raw);
     if (!s) { return ''; }
-    s = s.replace(/[~+]+/g, ' ').replace(/\s+/g, ' ').trim();
-    s = s.replace(/\s*(지도|복사)\s*$/g, '').replace(/\s*(지도|복사)\s+/g, ' ').trim();
+    s = s.replace(/\s*(지도|복사)\s+/g, ' ').trim();
     if (s.length > 48) { return ''; }
     if (focrFindPhone(s)) { return ''; }
     if (/(영업|리뷰|영업\s*시간)/.test(s)) { return ''; }
@@ -12255,12 +12290,33 @@ var TripStore = (function () {
     if (range) { return range; }
     return '';
   }
+  var FOCR_CAT_SUFFIXES = ['한식', '중식', '일식', '양식', '분식', '국수', '카페', '베이커리', '고깃집', '횟집', '해산물', '치킨', '피자', '디저트', '고기', '구이', '흑돼지', '레스토랑', '주점', '호텔', '리조트', '펜션', '숙소', '명소', '관광', '쇼핑'];
+  /* v10.2: 이름에 붙어 버린 꼬리 카테고리 낱말을 뗀다.
+     - 구두점 꼬리("한:")는 OCR이 "한식"의 "식"을 잘못 읽은 조각 → 짧은 앞부분도 허용
+     - 붙어 있는 카테고리("골막식당국수")는 앞부분이 4글자 이상일 때만 뗀다("비타민국수" 같은 진짜 이름 보호)
+     - 띄어쓰기로 분리된 꼬리("골막식당 국수")는 focrSplitNameAndCat이 hint로 처리한다 */
+  function focrStripTrailingCat(s, trailJunk) {
+    var t = String(s || '').trim();
+    var names = FOCR_CAT_SUFFIXES.slice();
+    if (trailJunk) { names.push('한'); }
+    for (var i = 0; i < names.length; i += 1) {
+      var suf = names[i];
+      if (t.length <= suf.length || t.slice(-suf.length) !== suf) { continue; }
+      var head = t.slice(0, -suf.length);
+      if (/\s$/.test(head)) { continue; }
+      var pre = head.trim();
+      if (pre.length >= (trailJunk ? 2 : 4)) { return pre; }
+    }
+    return t;
+  }
   function focrCleanName(raw) {
     var s = focrCleanLine(raw);
     s = s.replace(/^\d+[).]\s*/, '');
-    s = s.replace(/\s*[+|~]+$/g, '').trim();
+    var trailJunk = /[:;,.·|!]\s*$/.test(s);
+    s = s.replace(/\s*[+|~]+$/g, '').replace(/[\s:;,.·|!]+$/g, '').trim();
     if (/[가-힣]/.test(s)) { s = s.replace(/^[A-Za-z]{1,3}\s+/, '').replace(/\s+[A-Za-z]{1,3}$/, '').trim(); }
-    return s.replace(/\s{2,}/g, ' ');
+    s = focrStripTrailingCat(s, trailJunk);
+    return s.replace(/\s{2,}/g, ' ').trim();
   }
   function focrValidName(s) {
     if (!s) { return false; }
@@ -12282,9 +12338,14 @@ var TripStore = (function () {
     return true;
   }
   function focrSplitNameAndCat(line) {
+    var raw = focrCleanLine(line);
     var s = focrCleanName(line);
-    var m = /^(.+?)\s+(국수|한식|중식|일식|양식|분식|카페|디저트|베이커리|횟집|해산물|고기|구이|흑돼지|치킨|피자|레스토랑|주점|호텔|리조트|펜션|숙소|명소|관광|쇼핑)$/.exec(s);
-    if (m && focrValidName(m[1].trim())) { return { name: m[1].trim(), hint: m[2] }; }
+    var tailJunk = /[:;,.·|!]\s*$/.test(raw);
+    var m = /^(.+?)\s+(국수|한식|중식|일식|양식|분식|카페|디저트|베이커리|횟집|해산물|고기|구이|흑돼지|치킨|피자|레스토랑|주점|호텔|리조트|펜션|숙소|명소|관광|쇼핑|고깃집|한)$/.exec(s);
+    if (m && focrValidName(m[1].trim())) {
+      if (m[2] === '한' && !tailJunk) { return { name: s, hint: '' }; }
+      return { name: m[1].trim(), hint: m[2] === '한' ? '한식' : m[2] };
+    }
     return { name: s, hint: '' };
   }
   function focrGuessCat(name, hints) {
@@ -12444,20 +12505,60 @@ var TripStore = (function () {
     var a = String(address || '').trim();
     return { name: q, addr: a };
   }
+  /* v10.2: ① <지역> <이름> → ② 이름만 → ③ OCR 주소 순으로 차례로 다시 찾는다. 빈 응답이면 1.1초 간격. */
+  function focrLookupQueries(name, address) {
+    var out = [];
+    var nm = focrCleanName(String(name || '').trim());
+    var addr = focrCleanAddress(address || '');
+    var reg = focrRegionShort();
+    if (nm) {
+      var q1 = (reg && nm.indexOf(reg) < 0) ? (reg + ' ' + nm) : nm;
+      out.push(q1);
+      if (q1 !== nm) { out.push(nm); }
+    }
+    if (addr && out.indexOf(addr) < 0) { out.push(addr); }
+    return out;
+  }
+  function focrLookupSeq(queries) {
+    var i = 0;
+    function attempt() {
+      if (i >= queries.length) { return Promise.resolve([]); }
+      var q = queries[i];
+      i += 1;
+      return focrNominatim(q).then(function (list) {
+        if (Array.isArray(list) && list.length) { return list; }
+        if (i >= queries.length) { return []; }
+        return focrSleep(1100).then(attempt);
+      });
+    }
+    return attempt();
+  }
   function focrLookupRow(r) {
-    var name = String(r.name || '').trim();
-    if (!name) { r.lookup = 'fail'; return Promise.resolve(); }
-    var qs = focrLookupQuery(name, r.address, focrRegionShort());
-    return focrNominatim(qs.name).then(function (list) {
-      if ((!Array.isArray(list) || !list.length) && qs.addr) {
-        return focrSleep(1100).then(function () { return focrNominatim(qs.addr); });
+    if (!r) { return Promise.resolve(); }
+    var queries = focrLookupQueries(r.name, r.address);
+    if (!queries.length) {
+      r.lookup = 'fail';
+      r.unverified = !focrRowHasContact(r);
+      if (r.unverified && !r.userTouched) { r.checked = false; }
+      return Promise.resolve();
+    }
+    r.unverified = false;
+    return focrLookupSeq(queries).then(function (list) {
+      if (!Array.isArray(list) || !list.length) {
+        r.lookup = 'fail';
+        r.unverified = !focrRowHasContact(r);
+        if (r.unverified && !r.userTouched) { r.checked = false; }
+        return;
       }
-      return list;
-    }).then(function (list) {
-      if (!Array.isArray(list) || !list.length) { r.lookup = 'fail'; return; }
       focrApplyResult(r, list[0]);
       r.lookup = 'done';
-    }).catch(function () { r.lookup = 'fail'; });
+      r.unverified = false;
+      if (!r.userTouched) { r.checked = true; }
+    }).catch(function () {
+      r.lookup = 'fail';
+      r.unverified = !focrRowHasContact(r);
+      if (r.unverified && !r.userTouched) { r.checked = false; }
+    });
   }
   function focrNeedsLookup(r) {
     return r.src !== 'manual' && (!r.geo || !r.address || !r.phone || !r.hours);
@@ -12477,18 +12578,28 @@ var TripStore = (function () {
     var wrap = el('span', 'focr-status');
     wrap.setAttribute('data-frow-status', '');
     var st = r.lookup || 'idle';
+    var hasAddr = !!String(r.address || '').trim();
+    var hasPhone = !!String(r.phone || '').trim();
+    var unverified = !!r.unverified && !hasAddr && !hasPhone;
     if (st === 'pending') {
       wrap.appendChild(focrPill('🔍 조회중...', 'look'));
     } else if (st === 'done') {
-      wrap.appendChild(focrPill(r.address && r.geo ? '✓ 주소·좌표 자동 연결' : '✓ 좌표 자동 연결', 'ok'));
-      if (!r.phone) { wrap.appendChild(focrPill('전화 정보 없음', 'warn')); }
+      wrap.appendChild(focrPill(hasAddr && r.geo ? '✓ 주소·좌표 자동 연결' : '✓ 좌표 자동 연결', 'ok'));
+      if (!hasPhone) { wrap.appendChild(focrPill('전화 정보 없음', 'warn')); }
     } else if (st === 'fail') {
-      wrap.appendChild(focrPill('주소를 찾지 못했어요 · 직접 확인', 'warn'));
-      if (!r.phone) { wrap.appendChild(focrPill('전화 정보 없음', 'warn')); }
+      if (hasAddr) {
+        /* v10.2: OCR이 이미 주소를 읽었으면 "주소를 찾지 못했어요" 대신 중립 안내 */
+        wrap.appendChild(focrPill('✓ OCR 주소 인식됨 (좌표 미확인)', 'mid'));
+        if (!hasPhone) { wrap.appendChild(focrPill('전화 정보 없음', 'warn')); }
+      } else if (unverified && !r.checked) {
+        wrap.appendChild(focrPill('장소 확인 필요 · 체크 해제됨', 'mute'));
+      } else {
+        wrap.appendChild(focrPill('주소를 찾지 못했어요 · 직접 확인', 'warn'));
+        if (!hasPhone) { wrap.appendChild(focrPill('전화 정보 없음', 'warn')); }
+      }
     } else if (st === 'skip') {
       wrap.appendChild(focrPill('자동 조회는 ' + FOCR_AUTO_MAX + '곳까지 · 직접 조회', ''));
-    }
-    if (!r.phone && st !== 'pending' && st !== 'done' && st !== 'fail' && st !== 'skip') {
+    } else if (!hasPhone) {
       wrap.appendChild(focrPill('전화 정보 없음', 'warn'));
     }
     return wrap;
@@ -12586,6 +12697,8 @@ var TripStore = (function () {
     if (!card) { return; }
     card.setAttribute('data-lookup', r.lookup || 'idle');
     card.classList.toggle('off', !r.checked);
+    var ck = card.querySelector('[data-fact="check"]');
+    if (ck) { ck.checked = !!r.checked; }
     ['address', 'phone', 'hours'].forEach(function (k) {
       var inp = card.querySelector('[data-fact="' + k + '"]');
       if (inp && !inp.value && r[k]) { inp.value = r[k]; }
@@ -12606,7 +12719,8 @@ var TripStore = (function () {
   }
   function focrAutoLookup() {
     var seq = focr.seq;
-    var targets = focr.rows.filter(function (r) { return r.checked && !r.lookupTried && focrNeedsLookup(r); });
+    /* v10.2: 이름만 있는 행도 검증을 위해 자동 조회한다(성공하면 체크, 실패하면 체크 해제). */
+    var targets = focr.rows.filter(function (r) { return !r.lookupTried && focrNeedsLookup(r) && (r.checked || r.src === 'ocr'); });
     var i = 0;
     function next() {
       if (seq !== focr.seq) { return; }
@@ -12639,14 +12753,29 @@ var TripStore = (function () {
   }
   function focrManualLookup(r) {
     if (r.lookup === 'pending') { return; }
+    /* v10.2: 지금 입력된 이름·주소를 다시 세정한 뒤 그 값으로 바로 조회한다. */
+    var cleaned = focrCleanName(String(r.name || '').trim());
+    var sp = focrSplitNameAndCat(cleaned);
+    if (sp.name) { cleaned = sp.name; }
+    if (cleaned) { r.name = cleaned; }
+    r.address = focrCleanAddress(r.address || '');
+    var box = byId('focr-rows');
+    var card = box ? box.querySelector('[data-frow="' + r.id + '"]') : null;
+    if (card) {
+      var ni = card.querySelector('[data-fact="name"]');
+      if (ni && ni.value !== r.name) { ni.value = r.name; }
+      var ai = card.querySelector('[data-fact="address"]');
+      if (ai && ai.value !== r.address) { ai.value = r.address; }
+    }
     r.lookupTried = true;
+    r.unverified = false;
     r.lookup = 'pending';
     focrUpdateRowDom(r);
     focrLookupRow(r).then(function () { focrUpdateRowDom(r); });
   }
   function focrAddManualRow() {
     focr.idSeq += 1;
-    var r = { id: 'fm' + focr.idSeq, checked: true, name: '', cat: 'food', address: '', phone: '', hours: '', geo: null, src: 'manual', lookup: 'idle', lookupTried: false };
+    var r = { id: 'fm' + focr.idSeq, checked: true, name: '', cat: 'food', address: '', phone: '', hours: '', geo: null, src: 'manual', lookup: 'idle', lookupTried: false, userTouched: false, unverified: false };
     focr.rows.push(r);
     focrRenderRows();
     var inp = byId('focr-rows').querySelector('[data-frow="' + r.id + '"] [data-fact="name"]');
@@ -12659,9 +12788,11 @@ var TripStore = (function () {
     focr.rows = [];
     parsed.forEach(function (c) {
       focr.idSeq += 1;
+      var hasContact = focrRowHasContact(c);
+      /* v10.2: 네이버 플레이스처럼 주소·전화가 함께 읽힌 곳만 기본 체크. 이름만 있는 곳은 자동 조회로 확인된 뒤 체크된다. */
       focr.rows.push({
-        id: 'fp' + focr.idSeq, checked: true, name: c.name, cat: c.cat, address: c.address || '', phone: c.phone || '',
-        hours: c.hours || '', geo: null, src: 'ocr', lookup: 'idle', lookupTried: false
+        id: 'fp' + focr.idSeq, checked: hasContact, name: c.name, cat: c.cat, address: c.address || '', phone: c.phone || '',
+        hours: c.hours || '', geo: null, src: 'ocr', lookup: 'idle', lookupTried: false, userTouched: false, unverified: false
       });
     });
     manual.forEach(function (m) { focr.rows.push(m); });
@@ -12727,12 +12858,12 @@ var TripStore = (function () {
     err.textContent = '';
     var added = 0, updated = 0, skipped = 0;
     picked.forEach(function (r) {
-      var name = String(r.name || '').trim().replace(/\s+/g, ' ');
+      var name = focrCleanName(String(r.name || '').trim()).replace(/\s+/g, ' ');
       var cat = r.cat;
       var okCat = false;
       FOCR_CATS.forEach(function (c) { if (c[0] === cat) { okCat = true; } });
       if (!okCat) { cat = focrGuessCat(name, ''); }
-      var address = String(r.address || '').trim();
+      var address = focrCleanAddress(String(r.address || '').trim());
       var phone = String(r.phone || '').trim();
       var hours = String(r.hours || '').trim();
       var geo = favNormalizeGeo(r.geo);
@@ -12883,8 +13014,8 @@ var TripStore = (function () {
         if (!r) { return; }
         if (fact === 'check') {
           r.checked = !!t.checked;
-          card.classList.toggle('off', !r.checked);
-          focrUpdateSummary();
+          r.userTouched = true;
+          focrUpdateRowDom(r);
         } else if (fact === 'cat') { r.cat = t.value; }
         else if (fact === 'address' || fact === 'phone' || fact === 'hours') { r[fact] = t.value; focrUpdateRowDom(r); }
       });
@@ -12979,15 +13110,11 @@ var TripStore = (function () {
     return removed;
   }
   function favLookupFill(f) {
-    var name = String((f && f.name) || '').trim();
+    var name = focrCleanName(String((f && f.name) || '').trim());
     if (!name) { return Promise.resolve(); }
-    var qs = focrLookupQuery(name, f.address, focrRegionShort());
-    return focrNominatim(qs.name).then(function (list) {
-      if ((!Array.isArray(list) || !list.length) && qs.addr) {
-        return focrSleep(1100).then(function () { return focrNominatim(qs.addr); });
-      }
-      return list;
-    }).then(function (list) {
+    var queries = focrLookupQueries(name, f.address);
+    if (!queries.length) { return Promise.resolve(); }
+    return focrLookupSeq(queries).then(function (list) {
       if (Array.isArray(list) && list.length && f) { focrApplyResult(f, list[0]); }
     }).catch(function () { /* 못 찾아도 지역 좌표로 추가한다 */ });
   }
