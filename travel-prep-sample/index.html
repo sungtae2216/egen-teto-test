@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-WMO0KmjaFen3PVzwVLgr0XARVr6Cz0RC/+kz/OBp2Gs='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-OZ9E7MpkkNdsXoTtUHZ+fW1Ves/ZOotsR4hxlTNYvqM='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1590,6 +1590,72 @@
   .xp-honest { margin: 8px 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.5; }
   .focr-kk { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 10px; border-radius: 10px; background: #fff6c9; color: #5c4a00; border: 1px solid #f0dc7a; font-size: 0.74rem; font-weight: 800; text-decoration: none; }
   .focr-kk[hidden] { display: none; }
+  /* --- v10.4: 도장 찍기(스탬프 투어) 현장 인증 --- */
+  .timeline .stamp-btn { margin: 2px 0 8px 6px; min-height: 40px; font-size: 0.82rem; border-color: #e8c9c2; color: #a13d2c; background: #fff6f2; }
+  .timeline .stamp-btn.done { background: #f6ece9; border-color: #d9a79c; color: #8a3a2a; }
+  .fav-card .fav-stamp { flex: 1 1 100%; justify-content: center; }
+  .fav-card .fav-stamp.done { background: #f6ece9; border-color: #d9a79c; color: #8a3a2a; }
+  .stamp-panel .stamp-place { margin: 2px 0 10px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); display: grid; gap: 2px; }
+  .stamp-place b { font-size: 1rem; font-weight: 900; color: var(--ink); }
+  .stamp-place small { font-size: 0.74rem; color: var(--sub); }
+  .stamp-done-card { display: flex; gap: 12px; align-items: center; margin: 8px 0 10px; padding: 10px 12px; border-radius: 16px; background: #fff6f2; border: 1.5px solid #e8c9c2; }
+  .stamp-done-card svg { flex: none; }
+  .stamp-done-title { margin: 0 0 2px; font-size: 0.9rem; font-weight: 900; color: #a13d2c; }
+  .stamp-done-meta { margin: 0 0 6px; font-size: 0.74rem; color: var(--sub); }
+  .stamp-chk { margin: 8px 0; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; display: grid; gap: 6px; }
+  .stamp-chk.pass { border-color: #bfe8d0; background: #f4fbf7; }
+  .stamp-chk.fail { border-color: #f3c6c6; background: #fff7f7; }
+  .stamp-chk-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+  .stamp-chk-title { margin: 0; font-size: 0.86rem; font-weight: 900; color: var(--ink); }
+  .stamp-chk-title small { font-weight: 700; font-size: 0.68rem; color: var(--muted); margin-left: 4px; }
+  .stamp-pill { flex: none; font-size: 0.68rem; font-weight: 800; border-radius: 999px; padding: 3px 8px; background: #eef2f8; color: var(--sub); }
+  .stamp-pill.pass { background: var(--ok-bg); color: var(--ok); }
+  .stamp-pill.fail { background: #fde8e8; color: #b42318; }
+  .stamp-pill.wait { background: #fff4d6; color: #8a6100; }
+  .stamp-chk-msg { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--sub); line-height: 1.45; }
+  .stamp-chk-msg.ok { color: var(--ok); }
+  .stamp-chk-msg.err { color: #b42318; }
+  .stamp-chk-msg.warn { color: #8a6100; }
+  .stamp-chk-note { margin: 0; font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
+  .stamp-mini { min-height: 36px; font-size: 0.78rem; padding: 6px 10px; justify-self: start; }
+  .stamp-file-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .stamp-file-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid #b9cce6; background: #f6faff; color: var(--blue); font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+  .stamp-photo-prev { display: flex; gap: 10px; align-items: center; }
+  .stamp-photo-prev img { width: 76px; height: 76px; object-fit: cover; border-radius: 12px; border: 1.5px solid var(--line); background: #111; flex: none; }
+  .stamp-photo-meta { display: grid; gap: 2px; min-width: 0; }
+  .stamp-photo-meta b { font-size: 0.78rem; font-weight: 800; color: var(--ink); word-break: break-all; }
+  .stamp-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .stamp-actions .px-btn { flex: 1 1 120px; justify-content: center; }
+  .stamp-actions .px-btn.primary { flex: 2 1 190px; }
+  .stamp-block { margin: 8px 0 0; font-size: 0.76rem; font-weight: 700; color: #8a6100; background: #fff8e6; border: 1px solid #f2dfa8; border-radius: 12px; padding: 8px 10px; line-height: 1.45; }
+  .stamp-block.ok { color: var(--ok); background: var(--ok-bg); border-color: #bfe8d0; }
+  .stamp-honest { margin: 10px 0 0; font-size: 0.7rem; color: var(--muted); line-height: 1.5; }
+  .stamp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stamp-card { display: grid; justify-items: center; gap: 4px; padding: 10px 6px 8px; border-radius: 16px; border: 1.5px solid #ecd5cf; background: #fffaf7; cursor: pointer; }
+  .stamp-card-name { font-size: 0.78rem; font-weight: 900; color: var(--ink); line-height: 1.25; word-break: break-word; text-align: center; }
+  .stamp-card-meta { font-size: 0.66rem; font-weight: 700; color: #a3563f; }
+  .stamp-empty { margin: 4px 0 0; font-size: 0.78rem; color: var(--sub); line-height: 1.5; }
+  .stamp-svg { display: block; }
+  .stamp-view { position: fixed; inset: 0; z-index: 1400; background: rgba(8, 16, 30, 0.88); display: grid; place-items: center; padding: 18px; }
+  .stamp-view[hidden] { display: none !important; }
+  .stamp-view-panel { width: 100%; max-width: 480px; max-height: 100%; overflow-y: auto; display: grid; gap: 6px; justify-items: center; position: relative; background: #fffaf7; border-radius: 20px; padding: 18px 14px 16px; }
+  .stamp-view-panel .modal-close { position: absolute; right: 8px; top: 8px; }
+  .stamp-view-name { margin: 4px 0 0; font-size: 1.05rem; font-weight: 900; color: #7f3324; text-align: center; }
+  .stamp-view-meta { margin: 0; font-size: 0.78rem; font-weight: 800; color: #a3563f; text-align: center; }
+  .stamp-view-coord, .stamp-view-exif { margin: 0; font-size: 0.7rem; color: var(--sub); text-align: center; }
+  .stamp-view-photo { width: 100%; display: grid; place-items: center; }
+  .stamp-view-photo img { max-width: 100%; max-height: 46vh; border-radius: 14px; background: #111; }
+  .stamp-view-loading { margin: 12px 0; font-size: 0.78rem; color: var(--muted); }
+  .stamp-bang { position: fixed; z-index: 1260; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -20px) scale(0.86) rotate(-4deg); opacity: 0; pointer-events: none; background: linear-gradient(135deg, #c95b4a, #a13d2c); color: #fff; border-radius: 18px; padding: 12px 20px; display: grid; justify-items: center; gap: 2px; box-shadow: 0 12px 30px rgba(161, 61, 44, 0.4); max-width: calc(100% - 24px); text-align: center; transition: opacity 0.22s ease, transform 0.22s ease; }
+  .stamp-bang.show { opacity: 1; transform: translate(-50%, 0) scale(1) rotate(-2deg); }
+  .stamp-bang[hidden] { display: none; }
+  .stamp-bang b { font-size: 1.02rem; font-weight: 900; letter-spacing: -0.02em; }
+  .stamp-bang span { font-size: 0.74rem; font-weight: 700; opacity: 0.95; }
+  .hh-pp-stamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 8px; }
+  .hh-pp-stamp { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 6px; border-radius: 14px; border: 1.5px dashed #e2c4b8; background: #fffaf4; cursor: pointer; }
+  .hh-pp-stamp small { font-size: 0.68rem; font-weight: 800; color: #7f3324; line-height: 1.2; text-align: center; word-break: break-word; }
+  .hh-pp-stamps-empty { margin: 4px 0 10px; padding: 10px 12px; border-radius: 14px; border: 1.5px dashed #e2c4b8; background: #fffaf4; font-size: 0.76rem; color: var(--sub); line-height: 1.5; }
+  .hh-pp-stamp-all { width: 100%; min-height: 38px; margin: 0 0 6px; border-radius: 12px; border: 1.5px solid #e2c4b8; background: #fff; color: #a13d2c; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
 </style>
 <noscript><style>
   /* 스크립트가 꺼진 브라우저: 안내만 보여 준다 */
@@ -1999,6 +2065,22 @@
   </div>
 </div>
 
+<div class="modal" id="stamp-modal" role="dialog" aria-modal="true" aria-labelledby="stamp-h">
+  <div class="modal-panel stamp-panel">
+    <div class="modal-head">
+      <div><p class="setup-kicker">FIELD STAMP · V10.4</p><h2 id="stamp-h">📍 도장 찍기 현장 인증</h2></div>
+      <button type="button" class="modal-close" id="stamp-close" aria-label="닫기">×</button>
+    </div>
+    <div id="stamp-body"></div>
+  </div>
+</div>
+<div class="stamp-view" id="stamp-view" role="dialog" aria-modal="true" aria-label="도장 자세히 보기" hidden>
+  <div class="stamp-view-panel">
+    <button type="button" class="modal-close" id="stamp-view-close" aria-label="닫기">×</button>
+    <div id="stamp-view-body"></div>
+  </div>
+</div>
+
 <div class="modal" id="trip-setup" role="dialog" aria-modal="true" aria-labelledby="setup-h">
   <div class="modal-panel setup-panel">
     <div class="modal-head">
@@ -2125,6 +2207,7 @@
 <p class="app-toast" id="app-toast" role="status" aria-live="polite" hidden></p>
 <p class="xp-toast" id="xp-toast" role="status" aria-live="polite" hidden></p>
 <div class="levelup-banner" id="levelup-banner" role="status" aria-live="polite" hidden><b id="levelup-title">🎉 Lv.2 달성!</b><span id="levelup-sub"></span></div>
+<div class="stamp-bang" id="stamp-bang" role="status" aria-live="polite" hidden><b id="stamp-bang-title">📮 도장 쾅!</b><span id="stamp-bang-sub"></span></div>
 <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
@@ -4155,6 +4238,16 @@ var TripStore = (function () {
     vbtn.setAttribute('aria-label', stepTitle(d, j) + ' 방문 완료 체크 (누르면 +30 XP)');
     if (vdone) { vbtn.classList.add('done'); }
     more.appendChild(vbtn);
+    /* v10.4: 도장 찍기 현장 인증 버튼 (GPS 200m + 현장 사진, 장소당 1회 +50 XP) */
+    var skey0 = stampStepKey(d, j);
+    var sdone = !!(skey0 && stampByKey(skey0));
+    var sbtn = el('button', 'px-btn stamp-btn' + (sdone ? ' done' : ''), sdone ? '✓ 도장 완료' : '📮 도장 찍기 (+50 XP)');
+    sbtn.type = 'button';
+    sbtn.setAttribute('data-act', 'stamp');
+    sbtn.setAttribute('data-j', String(j));
+    sbtn.setAttribute('aria-pressed', sdone ? 'true' : 'false');
+    sbtn.setAttribute('aria-label', stepTitle(d, j) + ' 도장 찍기 현장 인증 (GPS 200m + 현장 사진, +50 XP)');
+    more.appendChild(sbtn);
     if (s.note) { more.appendChild(el('p', 'note', s.note)); }
     if (s.phone) {
       var telA = el('a', 'step-tel', '📞 ' + s.phone);
@@ -5453,7 +5546,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.3';
+  var APP_VERSION = 'v10.4';
   var APP_VERSION_DATE = '2026-12-23';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -9579,6 +9672,7 @@ var TripStore = (function () {
   var navRestoring = false;
   var nav = { list: [], i: 0 };
   function currentModalId() {
+    if (byId('stamp-modal') && byId('stamp-modal').classList.contains('open')) { return 'stamp-modal'; }
     if (byId('fav-day-pick') && byId('fav-day-pick').classList.contains('open')) { return 'fav-day-pick'; }
     if (byId('fav-ocr-modal') && byId('fav-ocr-modal').classList.contains('open')) { return 'fav-ocr-modal'; }
     if (byId('v10-trip-new') && byId('v10-trip-new').classList.contains('open')) { return 'v10-trip-new'; }
@@ -9642,6 +9736,7 @@ var TripStore = (function () {
   function closeTopModal() {
     var m = currentModalId();
     if (!m) { return false; }
+    if (m === 'stamp-modal') { closeStampSheet(); }
     if (m === 'fav-day-pick') { closeFavDayPick(); }
     else if (m === 'fav-ocr-modal') { closeFavPhotoImport(); }
     else if (m === 'station-modal') { closeStations(); }
@@ -9974,6 +10069,7 @@ var TripStore = (function () {
       b.classList.toggle('done', done);
       b.textContent = visitBtnLabel(done);
     });
+    refreshStampButtons();
   }
   function xpOnVisitCheck(d, j) {
     var step = DAYS[d] && DAYS[d].steps && DAYS[d].steps[j];
@@ -10291,6 +10387,8 @@ var TripStore = (function () {
       ['🗓️ 일정·장소 등록 (실제 추가·저장된 일정만)', '+15 XP', xpClaimedCount('step:')],
       ['★ 즐겨찾기 추가 (즐겨찾기에 저장된 곳만)', '+10 XP', xpClaimedCount('fav:')],
       ['📍 방문 완료 체크 (일정 카드의 [방문 완료 체크]를 눌렀을 때만)', '+30 XP', xpClaimedCount('visit:')],
+      ['📮 도장 찍기 현장 인증 (실시간 GPS 200m + 현장 인증 사진 · 장소당 1회)', '+50 XP', xpClaimedCount('stamp:')],
+      ['🔤 간판 일치 보너스 (도장 인증 사진에서 간판 글자 일치)', '+10 XP', xpClaimedCount('stamp-ocr:')],
       ['📝 메모·기록 (공백 제외 5자 이상 저장 시 1회)', '+15 XP', xpClaimedCount('memo:') + xpClaimedCount('note:')],
       ['📸 사진 저장 (추억 사진첩·여행 인증샷 저장 성공 시)', '+25 XP', xpClaimedCount('photo:')]
     ];
@@ -10307,6 +10405,8 @@ var TripStore = (function () {
       '</div>' +
       '<div class="look-sec"><p class="look-lab">경험치 받는 방법 — 확정 저장된 행동에만, 같은 기록은 1번만 지급</p>' + guide +
         '<p class="xp-honest" id="xp-honest">사진을 고르기만 하거나 중간에 취소하면 XP는 오르지 않아요. 계획표 사진(OCR)은 일정에 실제로 추가했을 때, 장소 사진은 즐겨찾기·일정에 실제로 넣었을 때만 받아요. 다음으로 넘기기만 해도 방문 완료 XP는 오르지 않아요.</p></div>' +
+      '<div class="look-sec" id="stamp-collection-sec"><p class="look-lab" id="stamp-collection-title">📮 내 여행 도장 (' + v10Stamps.length + '개)</p>' + stampCollectionHtml() +
+        '<p class="xp-honest" id="stamp-honest">무료 웹앱 기준 GPS·사진 촬영 정보(EXIF)·간판 OCR로 확인해요. 간판·GPS가 없는 음식/풍경 모양 자체 판독은 지원하지 않아요.</p></div>' +
       '<div class="look-sec"><p class="look-lab">꾸미기 해금</p><p class="xp-unlock" id="xp-next-unlock">' + escHtml(nextTxt) + '</p></div>' +
       '<div class="look-sec"><p class="look-lab">📸 여행 인증샷 (+25 XP)</p>' +
         '<label class="px-btn primary shot-btn" for="shot-file">📸 여행 인증샷 사진 고르기</label>' +
@@ -11133,7 +11233,7 @@ var TripStore = (function () {
       id: String(a.id), caption: String(a.caption || '사진').slice(0, 40), tripId: String(a.tripId || ''),
       tripTitle: String(a.tripTitle || '').slice(0, 40), date: validYMD(a.date) ? a.date : '',
       createdAt: Number(a.createdAt) || 0, w: Math.round(Number(a.w) || 0), h: Math.round(Number(a.h) || 0),
-      hasIdb: !!a.hasIdb
+      hasIdb: !!a.hasIdb, stamp: !!a.stamp
     };
     if (typeof a.src === 'string' && a.src.indexOf('data:') === 0) { rec.src = a.src; }
     return rec;
@@ -11194,8 +11294,10 @@ var TripStore = (function () {
     v10Album.forEach(function (a) {
       if (v10AlbumSrc[a.id] || !a.hasIdb) { return; }
       v10IdbGet(a.id).then(function (v) {
-        if (typeof v === 'string' && v) {
-          v10AlbumSrc[a.id] = v;
+        /* v10.4: 스탬프 인증 사진은 {dataUrl, stamp, placeName, ...} 객체로 저장된다 */
+        var src = (typeof v === 'string') ? v : (v && typeof v === 'object' && typeof v.dataUrl === 'string' ? v.dataUrl : '');
+        if (src) {
+          v10AlbumSrc[a.id] = src;
           if (hubOpen && (hhTab === 'album' || hhTab === 'home')) { v10RenderHub(); }
         }
       }).catch(function () { /* 무시 */ });
@@ -11252,6 +11354,7 @@ var TripStore = (function () {
   }
   function v10AfterLoad() {
     v10LoadAlbumImages();
+    v10LoadStamps();
   }
   function v10SyncActiveTrip() {
     if (!v10ActiveId) { return; }
@@ -11673,6 +11776,7 @@ var TripStore = (function () {
       h += '<p class="hh-pp-next">첫 여행:</p><p class="hh-pp-dest">어디로 갈까요?</p><button type="button" class="hh-pp-open" data-hh-newtrip>+ 새 여행</button>';
     }
     h += '</div></div></div>';
+    h += v10PassportStampsHtml();
     h += '<h3 class="hh-sec-title">✨ 내 여행 기록</h3>';
     h += '<div class="hh-pp-grid">' +
       '<button type="button" class="hh-pp-tile t-wood" data-hh-tab="trips"><span class="hh-pp-ic" aria-hidden="true">🎒</span><span><b>여행 리스트</b><small>' + v10Trips.length + '개 · 지도</small></span></button>' +
@@ -12270,7 +12374,9 @@ var TripStore = (function () {
   /* ---------- 백업/복원 훅 ---------- */
   function v10AfterRestore() {
     v10LoadAlbumImages();
+    v10LoadStamps();
     v10EnsureActiveMirror();
+    refreshStampButtons();
     if (hubOpen) { v10RenderHub(); }
   }
 
@@ -12324,6 +12430,9 @@ var TripStore = (function () {
     if (aopen) { v10OpenLightbox(aopen.getAttribute('data-album-open')); return; }
     var aho = t.closest('[data-hh-album-open]');
     if (aho) { v10OpenLightbox(aho.getAttribute('data-hh-album-open')); return; }
+    var stopen = t.closest('[data-stamp-open]');
+    if (stopen) { openStampView(stopen.getAttribute('data-stamp-open')); return; }
+    if (t.closest('[data-stamp-collection]')) { openStampCollection(); return; }
     var hcnav = t.closest('[data-hc-nav]');
     if (hcnav) {
       v10Cal.m += Number(hcnav.getAttribute('data-hc-nav'));
@@ -13610,6 +13719,13 @@ var TripStore = (function () {
         add.setAttribute('aria-label', f.name + ' 일정에 넣기');
         acts.appendChild(add);
       }
+      var fsk = f.geo ? stampPlaceKey(f.name, f.geo[0], f.geo[1]) : '';
+      var fstRec = fsk ? stampByKey(fsk) : null;
+      var fsb = el('button', 'px-btn fav-stamp' + (fstRec ? ' done' : ''), fstRec ? '✓ 도장 완료' : '📮 도장 찍기 (+50 XP)');
+      fsb.type = 'button';
+      fsb.setAttribute('data-fav-stamp', f.id);
+      fsb.setAttribute('aria-label', f.name + ' 도장 찍기 현장 인증');
+      acts.appendChild(fsb);
       var q = f.name + (DATA.region ? ' ' + DATA.region : '');
       var links = [
         ['nv', '네이버 정보', 'https://search.naver.com/search.naver?query=' + enc(q)],
@@ -13678,6 +13794,830 @@ var TripStore = (function () {
       var f2 = findFav(st.getAttribute('data-fav-stn'));
       if (f2 && f2.geo) { openStationsFor(f2.name, f2.geo); }
     }
+    var fstBtn = t.closest ? t.closest('[data-fav-stamp]') : null;
+    if (fstBtn) {
+      var f3 = findFav(fstBtn.getAttribute('data-fav-stamp'));
+      if (f3) { openStampSheetForFav(f3); }
+    }
+  }
+
+  /* ========================================================================
+     v10.4: 도장 찍기(스탬프 투어) 현장 인증
+     — ① 실시간 GPS 200m 이내(필수) + ② 현장 인증 사진(EXIF GPS 500m·촬영 시각 확인, 필수)
+       + ③ 간판·상호 글자 OCR 일치(+10 XP 보너스, 선택)
+     — 완료 시: 사진 IndexedDB('travel-prep-v10' photos) + travel-prep:v10:stamps + 사진첩(스탬프 사진) 저장,
+       XP는 'stamp:<장소>@좌표' 장소당 1회 +50, 간판 일치 시 'stamp-ocr:<장소>@좌표' +10.
+       취소·닫기 시 +0 XP. 스탬프 완료 장소는 일반 방문 완료로도 자동 기록(중복 지급 없음).
+     ======================================================================== */
+  var V10_STAMPS_KEY = V10_PREFIX + 'stamps';
+  var STAMP_GPS_OPTS = { enableHighAccuracy: true, timeout: 12000, maximumAge: 10000 };
+  var STAMP_GPS_RADIUS_M = 200;
+  var STAMP_EXIF_RADIUS_M = 500;
+  var v10Stamps = [];
+  var stampCtx = null;
+  var stampOcr = { worker: null, promise: null };
+  var stampBangTimer = 0;
+  var stampViewId = '';
+
+  function stampPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stampRound4(n) { return Math.round(Number(n) * 10000) / 10000; }
+  function stampPlaceKey(name, lat, lng) {
+    return String(name || '').trim().replace(/\s+/g, ' ') + '@' + stampRound4(lat) + ',' + stampRound4(lng);
+  }
+  function stampDateDot(at) { var d = new Date(Number(at) || Date.now()); return d.getFullYear() + '.' + stampPad2(d.getMonth() + 1) + '.' + stampPad2(d.getDate()); }
+  function stampDateLabel(at) { var d = new Date(Number(at) || Date.now()); return d.getFullYear() + '-' + stampPad2(d.getMonth() + 1) + '-' + stampPad2(d.getDate()) + ' ' + stampPad2(d.getHours()) + ':' + stampPad2(d.getMinutes()); }
+  function stampFmtDist(m) { var mm = Math.round(Number(m) || 0); return mm >= 1000 ? (mm / 1000).toFixed(1) + ' km' : mm + ' m'; }
+  function stampDistBetween(aLat, aLng, bLat, bLng) { return Math.round(haversineKm([Number(aLat), Number(aLng)], [Number(bLat), Number(bLng)]) * 1000); }
+
+  /* ---------- 저장 (travel-prep:v10:stamps) ---------- */
+  function v10NormStamp(s) {
+    if (!s || typeof s !== 'object' || !s.id) { return null; }
+    var lat = Number(s.lat), lng = Number(s.lng);
+    if (!isFinite(lat) || !isFinite(lng)) { return null; }
+    var rec = {
+      id: String(s.id), key: String(s.key || stampPlaceKey(s.placeName, lat, lng)), tripId: String(s.tripId || ''),
+      placeName: String(s.placeName || '도장'), lat: lat, lng: lng, distM: Math.max(0, Math.round(Number(s.distM) || 0)),
+      at: Number(s.at) || 0, exifTime: String(s.exifTime || ''),
+      exifDistM: (s.exifDistM === null || s.exifDistM === undefined || s.exifDistM === '') ? null : Math.max(0, Math.round(Number(s.exifDistM) || 0)),
+      ocrMatched: !!s.ocrMatched, photoId: String(s.photoId || '')
+    };
+    /* IndexedDB 저장 실패 시에만 data URL fallback */
+    if (typeof s.src === 'string' && s.src.indexOf('data:') === 0) { rec.src = s.src; }
+    return rec;
+  }
+  function v10LoadStamps() {
+    var raw = store.get(V10_STAMPS_KEY);
+    v10Stamps = Array.isArray(raw) ? raw.map(v10NormStamp).filter(Boolean) : [];
+  }
+  function v10SaveStamps() { return store.set(V10_STAMPS_KEY, v10Stamps); }
+  function stampByKey(key) {
+    for (var i = 0; i < v10Stamps.length; i += 1) { if (v10Stamps[i].key === key) { return v10Stamps[i]; } }
+    return null;
+  }
+  function stampById(id) {
+    for (var i = 0; i < v10Stamps.length; i += 1) { if (v10Stamps[i].id === id) { return v10Stamps[i]; } }
+    return null;
+  }
+  function v10StampsSorted() { return v10Stamps.slice().sort(function (a, b) { return b.at - a.at; }); }
+  function stampStepKey(d, j) {
+    var s = DAYS[d] && DAYS[d].steps && DAYS[d].steps[j];
+    if (!s) { return ''; }
+    var g = stepGeo(d, j);
+    if (!g || g.length < 2) { return ''; }
+    var lat = Number(g[0]), lng = Number(g[1]);
+    if (!isFinite(lat) || !isFinite(lng)) { return ''; }
+    return stampPlaceKey(stepTitle(d, j), lat, lng);
+  }
+  function refreshStampButtons() {
+    all('.timeline [data-act="stamp"]').forEach(function (b) {
+      var li = b.closest('li'), dayEl = b.closest('.day');
+      if (!li || !dayEl) { return; }
+      var d = Number(dayEl.getAttribute('data-d'));
+      var j = Number(li.getAttribute('data-j'));
+      var key = stampStepKey(d, j);
+      var done = !!(key && stampByKey(key));
+      b.setAttribute('aria-pressed', done ? 'true' : 'false');
+      b.classList.toggle('done', done);
+      b.textContent = done ? '✓ 도장 완료' : '📮 도장 찍기 (+50 XP)';
+    });
+  }
+
+  /* ---------- 순수 JS 경량 EXIF 파서 (JPEG APP1 TIFF/EXIF · GPS · DateTimeOriginal) ---------- */
+  function stampExifNormTime(s) {
+    var m = /^(\d{4})[:\-](\d{2})[:\-](\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(s || '').trim());
+    if (!m) { return ''; }
+    return m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5] + ':' + (m[6] || '00');
+  }
+  function stampExifParse(arrayBuffer) {
+    var out = { gpsLat: null, gpsLng: null, exifTime: '' };
+    try {
+      var dv = new DataView(arrayBuffer);
+      if (dv.byteLength < 4 || dv.getUint16(0) !== 0xFFD8) { return out; }
+      var off = 2, tiff = -1;
+      while (off + 4 <= dv.byteLength) {
+        if (dv.getUint8(off) !== 0xFF) { break; }
+        var marker = dv.getUint8(off + 1);
+        if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { off += 2; continue; }
+        if (marker === 0xDA || marker === 0xD9) { break; }
+        var len = dv.getUint16(off + 2);
+        if (len < 2) { break; }
+        if (marker === 0xE1 && off + 10 <= dv.byteLength && dv.getUint32(off + 4) === 0x45786966) { tiff = off + 10; break; }
+        off += 2 + len;
+      }
+      if (tiff < 0 || tiff + 8 > dv.byteLength) { return out; }
+      var le = dv.getUint16(tiff) === 0x4949;
+      if (!le && dv.getUint16(tiff) !== 0x4D4D) { return out; }
+      function u16(p) { return dv.getUint16(p, le); }
+      function u32(p) { return dv.getUint32(p, le); }
+      function ifdEntries(start) {
+        var map = {};
+        if (start <= 0 || start + 2 > dv.byteLength) { return map; }
+        var n = u16(start);
+        if (n > 512) { return map; }
+        for (var i = 0; i < n; i += 1) {
+          var e = start + 2 + i * 12;
+          if (e + 12 > dv.byteLength) { break; }
+          map[u16(e)] = { type: u16(e + 2), count: u32(e + 4), at: e + 8 };
+        }
+        return map;
+      }
+      function strVal(ent) {
+        if (!ent) { return ''; }
+        var bytes = Math.min(ent.count, 512);
+        var start = bytes > 4 ? tiff + u32(ent.at) : ent.at;
+        var s = '';
+        for (var i = 0; i < bytes && start + i < dv.byteLength; i += 1) {
+          var c = dv.getUint8(start + i);
+          if (c === 0) { break; }
+          s += String.fromCharCode(c);
+        }
+        return s.replace(/\0+$/, '').trim();
+      }
+      function dmsVal(ent) {
+        if (!ent || ent.count < 3) { return null; }
+        var start = tiff + u32(ent.at);
+        if (start + 24 > dv.byteLength) { return null; }
+        var n1 = u32(start), d1 = u32(start + 4), n2 = u32(start + 8), d2 = u32(start + 12), n3 = u32(start + 16), d3 = u32(start + 20);
+        if (!d1 || !d2 || !d3) { return null; }
+        return n1 / d1 + n2 / d2 / 60 + n3 / d3 / 3600;
+      }
+      var ifd0Start = tiff + u32(tiff + 4);
+      var ifd0 = ifdEntries(ifd0Start);
+      var exifIfd = ifd0[0x8769] ? ifdEntries(tiff + u32(ifd0[0x8769].at)) : null;
+      var gpsIfd = ifd0[0x8825] ? ifdEntries(tiff + u32(ifd0[0x8825].at)) : null;
+      var dt = '';
+      if (exifIfd && exifIfd[0x9003]) { dt = strVal(exifIfd[0x9003]); }
+      if (!dt && exifIfd && exifIfd[0x9004]) { dt = strVal(exifIfd[0x9004]); }
+      if (!dt && ifd0[0x0132]) { dt = strVal(ifd0[0x0132]); }
+      out.exifTime = stampExifNormTime(dt);
+      if (gpsIfd && gpsIfd[2] && gpsIfd[4]) {
+        var lat = dmsVal(gpsIfd[2]), lng = dmsVal(gpsIfd[4]);
+        var latRef = gpsIfd[1] ? strVal(gpsIfd[1]).toUpperCase() : 'N';
+        var lngRef = gpsIfd[3] ? strVal(gpsIfd[3]).toUpperCase() : 'E';
+        if (lat !== null && lng !== null && isFinite(lat) && isFinite(lng)) {
+          if (latRef.indexOf('S') === 0) { lat = -lat; }
+          if (lngRef.indexOf('W') === 0) { lng = -lng; }
+          if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) { out.gpsLat = lat; out.gpsLng = lng; }
+        }
+      }
+    } catch (e) { /* EXIF 없음으로 간주 */ }
+    return out;
+  }
+  function stampTimeCheck(exifTime) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(String(exifTime || ''));
+    if (!m) { return { known: false, ok: false, old: false, label: '' }; }
+    var t = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6] || 0)).getTime();
+    var now = Date.now();
+    var ymd = m[1] + '-' + m[2] + '-' + m[3];
+    if (ymd === todayYMD()) { return { known: true, ok: true, old: false, ymd: ymd, label: '✓ 오늘 촬영 (' + ymd + ' ' + m[4] + ':' + m[5] + ')' }; }
+    if ((now - t) <= 24 * 3600 * 1000 && (t - now) <= 5 * 60 * 1000) { return { known: true, ok: true, old: false, ymd: ymd, label: '✓ 최근 24시간 내 촬영 (' + ymd.slice(5) + ' ' + m[4] + ':' + m[5] + ')' }; }
+    return { known: true, ok: false, old: true, ymd: ymd, label: '⚠ 예전 사진 (' + ymd + ')' };
+  }
+
+  /* ---------- 간판 글자(OCR) 이름 토큰 매칭 ---------- */
+  function stampNameTokens(name) {
+    var s = String(name || '').toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    var parts = s.split(' ').filter(function (t) { return t.length >= 2; });
+    var generic = { '제주': 1, '제주도': 1, '제주시': 1, '서귀포': 1, '서울': 1, '부산': 1, '호텔': 1, '식당': 1, '카페': 1, '명소': 1 };
+    var out = [];
+    parts.forEach(function (t) {
+      if (!generic[t] && out.indexOf(t) < 0) { out.push(t); }
+      var base = t.replace(/(점|지점|본점|호점)$/, '');
+      if (base.length >= 2 && base !== t && !generic[base] && out.indexOf(base) < 0) { out.push(base); }
+    });
+    if (!out.length) { out = parts; }
+    return out;
+  }
+  function stampOcrMatch(placeName, text) {
+    var normText = String(text || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+    if (!normText) { return false; }
+    var tokens = stampNameTokens(placeName);
+    for (var i = 0; i < tokens.length; i += 1) {
+      var tk = tokens[i].replace(/[^0-9a-z가-힣]/g, '');
+      if (tk.length >= 2 && normText.indexOf(tk) >= 0) { return true; }
+    }
+    return false;
+  }
+  function stampOcrWorker() {
+    if (stampOcr.worker) { return Promise.resolve(stampOcr.worker); }
+    if (stampOcr.promise) { return stampOcr.promise; }
+    if (!window.Tesseract || typeof window.Tesseract.createWorker !== 'function') {
+      return Promise.reject(new Error('OCR_ENGINE'));
+    }
+    stampOcr.promise = window.Tesseract.createWorker('kor+eng', 1, {
+      logger: function (m) {
+        if (!stampCtx || !stampCtx.ocr || stampCtx.ocr.status !== 'running' || !m) { return; }
+        var pct = Math.round(Math.max(0, Math.min(1, Number(m.progress) || 0)) * 100);
+        stampCtx.ocr.pct = pct;
+        var b = byId('stamp-ocr-btn');
+        if (b && m.status === 'recognizing text') { b.textContent = '간판 글자 읽는 중… ' + pct + '%'; }
+      }
+    }).then(function (w) { stampOcr.worker = w; stampOcr.promise = null; return w; }).catch(function (err) { stampOcr.promise = null; throw err; });
+    return stampOcr.promise;
+  }
+  function stampRunOcr() {
+    var c = stampCtx;
+    if (!c || !c.photo || c.photo.status !== 'ready' || !c.photo.file) { return; }
+    if (c.ocr.status === 'running') { return; }
+    c.ocr = { status: 'running', pct: 0, matched: false, text: '', err: '' };
+    renderStampSheet();
+    var file = c.photo.file;
+    stampOcrWorker().then(function (w) {
+      if (!stampCtx || stampCtx !== c || c.ocr.status !== 'running') { return null; }
+      return w.recognize(file);
+    }).then(function (res) {
+      if (!stampCtx || stampCtx !== c || c.ocr.status !== 'running') { return; }
+      var text = (res && res.data && res.data.text) || '';
+      var matched = stampOcrMatch(c.placeName, text);
+      c.ocr.status = matched ? 'match' : 'nomatch';
+      c.ocr.matched = matched;
+      c.ocr.text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+      renderStampSheet();
+    }).catch(function (err) {
+      if (!stampCtx || stampCtx !== c || c.ocr.status !== 'running') { return; }
+      c.ocr.status = 'error';
+      c.ocr.matched = false;
+      c.ocr.err = (err && err.message === 'OCR_ENGINE') ? '글자 인식 엔진을 불러오지 못했어요' : '글자를 읽지 못했어요';
+      stampOcr.worker = null; stampOcr.promise = null;
+      renderStampSheet();
+    });
+  }
+
+  /* ---------- 도장 SVG · 컬렉션 · 여권 섹션 ---------- */
+  function stampSvgHtml(st, size) {
+    var name = String(st.placeName || '도장').trim();
+    var lines = name.length <= 5 ? [name] : [name.slice(0, Math.ceil(name.length / 2)), name.slice(Math.ceil(name.length / 2))];
+    var date = stampDateDot(st.at);
+    var code = 0;
+    var idStr = String(st.id || 'st0000');
+    for (var i = 0; i < idStr.length; i += 1) { code = (code + idStr.charCodeAt(i)) % 17; }
+    var rot = -12 + code;
+    var ts = lines.map(function (ln, k) {
+      var y = lines.length === 1 ? 64 : (54 + k * 14);
+      return '<text x="58" y="' + y + '" text-anchor="middle" font-size="' + (ln.length > 6 ? 9.4 : 12) + '" font-weight="900" fill="#c95b4a">' + escHtml(ln) + '</text>';
+    }).join('');
+    return '<svg class="stamp-svg" viewBox="0 0 116 116" width="' + size + '" height="' + size + '" role="img" aria-label="' + escAttr(name + ' 도장 ' + date) + '">' +
+      '<g transform="rotate(' + rot + ' 58 58)">' +
+        '<circle cx="58" cy="58" r="52" fill="none" stroke="#c95b4a" stroke-width="3.4"/>' +
+        '<circle cx="58" cy="58" r="45" fill="none" stroke="#c95b4a" stroke-width="1.3" stroke-dasharray="3 3"/>' +
+        '<text x="58" y="27" text-anchor="middle" font-size="7" font-weight="800" letter-spacing="1.4" fill="#c95b4a">TRAVEL STAMP</text>' +
+        ts +
+        '<text x="58" y="81" text-anchor="middle" font-size="7.4" font-weight="700" fill="#c95b4a">' + escHtml(String(st.distM || 0) + 'm 인증') + '</text>' +
+        '<text x="58" y="95" text-anchor="middle" font-size="8.6" font-weight="900" fill="#c95b4a">' + escHtml(date) + '</text>' +
+      '</g></svg>';
+  }
+  function stampCollectionHtml() {
+    var list = v10StampsSorted();
+    if (!list.length) {
+      return '<p class="stamp-empty" id="stamp-empty">아직 도장이 없어요. 일정 카드의 [📮 도장 찍기 (+50 XP)]나 즐겨찾기 카드에서 현장 인증을 해 보세요.</p>';
+    }
+    var h = '<div class="stamp-grid" id="stamp-grid">';
+    list.forEach(function (st) {
+      h += '<button type="button" class="stamp-card" data-stamp-open="' + escAttr(st.id) + '" aria-label="' + escAttr(st.placeName + ' 도장 인증 사진 보기') + '">' +
+        stampSvgHtml(st, 96) +
+        '<span class="stamp-card-name">' + escHtml(st.placeName) + '</span>' +
+        '<span class="stamp-card-meta">' + escHtml(stampDateDot(st.at)) + ' · ' + st.distM + ' m' + (st.ocrMatched ? ' · 간판 일치' : '') + '</span>' +
+        '</button>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function v10PassportStampsHtml() {
+    var list = v10StampsSorted();
+    var h = '<h3 class="hh-sec-title">📮 내 여행 도장 <small id="hh-pp-stamp-count">' + list.length + '개</small></h3>';
+    if (!list.length) {
+      h += '<p class="hh-pp-stamps-empty" id="hh-pp-stamps-empty">아직 도장이 없어요. 일정 카드·즐겨찾기의 [📮 도장 찍기]로 현장에서 GPS·사진 인증을 하면 이 여권에 쾅 찍혀요.</p>';
+      return h;
+    }
+    h += '<div class="hh-pp-stamps" id="hh-pp-stamps">';
+    list.slice(0, 6).forEach(function (st) {
+      h += '<button type="button" class="hh-pp-stamp" data-stamp-open="' + escAttr(st.id) + '" aria-label="' + escAttr(st.placeName + ' 도장 인증 사진 보기') + '">' + stampSvgHtml(st, 64) + '<small>' + escHtml(st.placeName) + '</small></button>';
+    });
+    h += '</div><button type="button" class="hh-pp-stamp-all" data-stamp-collection>도장 컬렉션 전체 보기 →</button>';
+    return h;
+  }
+  function openStampCollection() {
+    openCharModal();
+    setCharTab('level');
+  }
+
+  /* ---------- 도장 자세히 보기 (인증 사진 미리보기) ---------- */
+  function openStampView(id) {
+    var st = stampById(id);
+    var box = byId('stamp-view');
+    var body = byId('stamp-view-body');
+    if (!st || !box || !body) { return; }
+    stampViewId = id;
+    var exifLine = st.exifTime
+      ? ('사진 촬영 시각 ' + escHtml(st.exifTime) + (st.exifDistM !== null && st.exifDistM !== undefined ? ' · 사진 GPS ' + st.exifDistM + ' m' : ''))
+      : '사진 EXIF 없음 · 실시간 GPS로 인증';
+    body.innerHTML =
+      '<div class="stamp-view-svg">' + stampSvgHtml(st, 150) + '</div>' +
+      '<h3 class="stamp-view-name" id="stamp-view-name">' + escHtml(st.placeName) + '</h3>' +
+      '<p class="stamp-view-meta" id="stamp-view-meta">' + escHtml(stampDateLabel(st.at)) + ' · 현장 ' + st.distM + ' m' + (st.ocrMatched ? ' · 간판 일치' : '') + '</p>' +
+      '<p class="stamp-view-coord">' + escHtml(stampRound4(st.lat) + ', ' + stampRound4(st.lng)) + '</p>' +
+      '<p class="stamp-view-exif">' + exifLine + '</p>' +
+      '<div class="stamp-view-photo" id="stamp-view-photo"><p class="stamp-view-loading">사진 불러오는 중…</p></div>';
+    box.hidden = false;
+    box.classList.add('open');
+    var show = function (src) {
+      var ph = byId('stamp-view-photo');
+      if (!ph) { return; }
+      ph.innerHTML = src
+        ? '<img id="stamp-view-img" src="' + escAttr(src) + '" alt="' + escAttr(st.placeName + ' 도장 인증 사진') + '">'
+        : '<p class="stamp-view-loading" id="stamp-view-nophoto">인증 사진을 찾지 못했어요</p>';
+    };
+    var cached = v10AlbumSrc[st.photoId] || st.src || '';
+    if (cached) { show(cached); return; }
+    v10IdbGet(st.photoId).then(function (v) {
+      var src = (typeof v === 'string') ? v : (v && typeof v === 'object' && typeof v.dataUrl === 'string' ? v.dataUrl : '');
+      if (src) { v10AlbumSrc[st.photoId] = src; show(src); } else { show(''); }
+    }).catch(function () { show(''); });
+  }
+  function closeStampView() {
+    var box = byId('stamp-view');
+    if (box) { box.hidden = true; box.classList.remove('open'); }
+    stampViewId = '';
+  }
+
+  /* ---------- 도장 찍기 시트 상태 ---------- */
+  function stampPhotoGpsLabel(c) {
+    var p = c.photo;
+    if (p.exifStatus === 'gps-match') { return { cls: 'ok', text: '✓ 사진 GPS 일치' + (p.exifDistM !== null && p.exifDistM !== undefined ? ' (' + p.exifDistM + ' m)' : '') }; }
+    if (p.exifStatus === 'gps-far') { return { cls: 'err', text: '✗ 사진 속 위치가 다름' + (p.exifDistM !== null && p.exifDistM !== undefined ? ' (약 ' + stampFmtDist(p.exifDistM) + ' 떨어짐)' : '') }; }
+    if (c.gps && c.gps.status === 'pass') { return { cls: '', text: 'EXIF 없음 · 실시간 GPS로 확인됨' }; }
+    return { cls: '', text: 'EXIF 없음 — 실시간 GPS 확인이 필요해요' };
+  }
+  function stampCanComplete() {
+    var c = stampCtx;
+    if (!c || c.submitting) { return false; }
+    if (c.already) { return false; }
+    if (!c.hasCoord) { return false; }
+    if (!c.gps || c.gps.status !== 'pass') { return false; }
+    if (!c.photo || c.photo.status !== 'ready' || !c.photo.file) { return false; }
+    if (c.photo.exifStatus === 'gps-far') { return false; }
+    return true;
+  }
+  function stampBlockReason() {
+    var c = stampCtx;
+    if (!c) { return ''; }
+    if (!c.hasCoord) { return '장소 좌표가 없어요. 먼저 [🔍 장소 좌표 찾기]로 좌표를 확인해 주세요.'; }
+    if (!c.gps || c.gps.status === 'locating') { return '현재 위치를 확인하는 중이에요…'; }
+    if (c.gps.status === 'fail') { return '아직 현재 위치가 200m 밖이에요 (약 ' + c.gps.msg + ' 떨어짐). 장소에 도착한 뒤 [현재 위치 다시 확인]을 눌러 주세요.'; }
+    if (c.gps.status === 'error') { return c.gps.msg || '현재 위치를 확인하지 못했어요.'; }
+    if (c.gps.status !== 'pass') { return '실시간 GPS로 현재 위치를 확인해 주세요.'; }
+    if (!c.photo || c.photo.status !== 'ready' || !c.photo.file) { return '현장 인증 사진을 첨부해 주세요 (카메라 촬영 또는 사진 선택).'; }
+    if (c.photo.exifStatus === 'gps-far') { return '사진 속 위치가 장소와 500m 넘게 달라요 (약 ' + stampFmtDist(c.photo.exifDistM || 0) + '). 이 장소에서 찍은 사진으로 다시 인증해 주세요.'; }
+    return '';
+  }
+  function stampCoordLine(c) {
+    if (!c.hasCoord) { return '장소 좌표 없음 — 좌표를 먼저 확인해 주세요'; }
+    return '장소 좌표 ' + stampRound4(c.lat) + ', ' + stampRound4(c.lng);
+  }
+  function stampGpsItemHtml(c) {
+    var g = c.gps || {};
+    var cls = 'stamp-chk', pill = '', msg = '', extra = '';
+    if (!c.hasCoord) {
+      cls += ' fail';
+      pill = '<span class="stamp-pill fail" id="stamp-gps-pill">✗ 좌표 없음</span>';
+      msg = '<p class="stamp-chk-msg err" id="stamp-gps-msg">장소 좌표가 없어요. 먼저 [🔍 장소 좌표 찾기]로 좌표를 확인해 주세요.</p>';
+      extra = '<button type="button" class="px-btn stamp-mini" id="stamp-find-coord"' + (c.lookBusy ? ' disabled' : '') + '>' + (c.lookBusy ? '좌표 찾는 중…' : '🔍 장소 좌표 찾기') + '</button>';
+    } else if (g.status === 'pass') {
+      cls += ' pass';
+      pill = '<span class="stamp-pill pass" id="stamp-gps-pill">✓ 통과</span>';
+      msg = '<p class="stamp-chk-msg ok" id="stamp-gps-msg">✓ 현장 위치 확인 (' + g.distM + ' m)</p>';
+      if (g.acc >= 150) { extra = '<p class="stamp-chk-note" id="stamp-gps-acc">GPS 정확도가 낮아요(±' + Math.round(g.acc) + ' m). 실외에서 [현재 위치 다시 확인]을 눌러 주세요.</p>'; }
+    } else if (g.status === 'fail') {
+      cls += ' fail';
+      pill = '<span class="stamp-pill fail" id="stamp-gps-pill">✗ 멀어요</span>';
+      msg = '<p class="stamp-chk-msg err" id="stamp-gps-msg">✗ 현재 위치가 너무 멀어요 (약 ' + escHtml(g.msg) + ' 떨어짐)</p>';
+      if (g.acc >= 150) { extra = '<p class="stamp-chk-note" id="stamp-gps-acc">GPS 정확도가 낮아요(±' + Math.round(g.acc) + ' m).</p>'; }
+    } else if (g.status === 'error') {
+      cls += ' fail';
+      pill = '<span class="stamp-pill fail" id="stamp-gps-pill">✗ 위치 오류</span>';
+      msg = '<p class="stamp-chk-msg err" id="stamp-gps-msg">✗ ' + escHtml(g.msg || '현재 위치를 확인하지 못했어요') + '</p>';
+    } else if (g.status === 'locating') {
+      pill = '<span class="stamp-pill wait" id="stamp-gps-pill">확인 중…</span>';
+      msg = '<p class="stamp-chk-msg" id="stamp-gps-msg">현재 위치를 확인하는 중이에요…</p>';
+    } else {
+      pill = '<span class="stamp-pill wait" id="stamp-gps-pill">대기</span>';
+      msg = '<p class="stamp-chk-msg" id="stamp-gps-msg">[📍 현재 위치 확인]으로 실시간 GPS를 확인해 주세요.</p>';
+    }
+    var btn = '';
+    if (c.hasCoord && g.status !== 'locating') {
+      btn = '<button type="button" class="px-btn stamp-mini" id="stamp-gps-btn">📍 ' + (g.status === 'idle' ? '현재 위치 확인' : '현재 위치 다시 확인') + '</button>';
+    }
+    var lookNote = c.lookMsg ? ('<p class="stamp-chk-note" id="stamp-look-msg">' + escHtml(c.lookMsg) + '</p>') : '';
+    return '<section class="' + cls + '" id="stamp-step-gps" aria-label="실시간 GPS 반경 체크">' +
+      '<div class="stamp-chk-head"><p class="stamp-chk-title">① 실시간 GPS 반경 체크 <small>필수 · 200m 이내</small></p>' + pill + '</div>' +
+      msg + extra + btn + lookNote + '</section>';
+  }
+  function stampPhotoItemHtml(c) {
+    var p = c.photo || {};
+    if (p.status === 'ready' && p.file) {
+      var ex = stampPhotoGpsLabel(c);
+      var pill = p.exifStatus === 'gps-far'
+        ? '<span class="stamp-pill fail" id="stamp-photo-pill">✗ 위치 다름</span>'
+        : '<span class="stamp-pill pass" id="stamp-photo-pill">✓ 첨부됨</span>';
+      var mb = Math.max(1, Math.round((p.size || 0) / 1024));
+      return '<section class="stamp-chk' + (p.exifStatus === 'gps-far' ? ' fail' : ' pass') + '" id="stamp-step-photo" aria-label="현장 인증 사진">' +
+        '<div class="stamp-chk-head"><p class="stamp-chk-title">② 현장 인증 사진 <small>필수 · 이 장소에서 찍은 사진</small></p>' + pill + '</div>' +
+        '<div class="stamp-photo-prev">' + (p.preview ? '<img id="stamp-preview" src="' + escAttr(p.preview) + '" alt="현장 인증 사진 미리보기">' : '') +
+        '<div class="stamp-photo-meta"><b id="stamp-photo-name">' + escHtml(p.name) + ' (' + mb + 'KB)</b>' +
+        '<p class="stamp-chk-msg ' + ex.cls + '" id="stamp-exif-gps">' + escHtml(ex.text) + '</p>' +
+        (p.exifTime ? '<p class="stamp-chk-msg ' + (p.timeWarn ? 'warn' : 'ok') + '" id="stamp-exif-time">' + escHtml(p.timeLabel) + '</p>' : '<p class="stamp-chk-note" id="stamp-exif-time">사진 촬영 시각 정보(EXIF) 없음</p>') +
+        '</div></div>' +
+        '<div class="stamp-file-row"><label class="stamp-file-btn" for="stamp-camera">📷 다른 사진 촬영</label><label class="stamp-file-btn" for="stamp-photo-file">🖼 다른 사진 선택</label></div>' +
+        '<input type="file" id="stamp-camera" class="sr" accept="image/*" capture="environment" aria-label="현장 인증 사진 카메라로 촬영">' +
+        '<input type="file" id="stamp-photo-file" class="sr" accept="image/*" aria-label="현장 인증 사진 선택">' +
+        '</section>';
+    }
+    return '<section class="stamp-chk" id="stamp-step-photo" aria-label="현장 인증 사진">' +
+      '<div class="stamp-chk-head"><p class="stamp-chk-title">② 현장 인증 사진 <small>필수 · 이 장소에서 찍은 사진</small></p><span class="stamp-pill wait" id="stamp-photo-pill">대기</span></div>' +
+      '<p class="stamp-chk-msg" id="stamp-photo-msg">현장에서 찍은 인증 사진을 첨부해 주세요. 카메라 직촬영 등으로 위치·시각 정보(EXIF)가 없어도 실시간 GPS가 통과했으면 인증돼요.</p>' +
+      '<div class="stamp-file-row"><label class="stamp-file-btn" for="stamp-camera">📷 카메라로 촬영</label><label class="stamp-file-btn" for="stamp-photo-file">🖼 사진 선택</label></div>' +
+      '<input type="file" id="stamp-camera" class="sr" accept="image/*" capture="environment" aria-label="현장 인증 사진 카메라로 촬영">' +
+      '<input type="file" id="stamp-photo-file" class="sr" accept="image/*" aria-label="현장 인증 사진 선택">' +
+      (p.err ? '<p class="stamp-chk-msg err" id="stamp-photo-err">' + escHtml(p.err) + '</p>' : '') +
+      '</section>';
+  }
+  function stampOcrItemHtml(c) {
+    var o = c.ocr || { status: 'idle', pct: 0, matched: false, text: '' };
+    var ready = c.photo && c.photo.status === 'ready';
+    var pill = '<span class="stamp-pill wait" id="stamp-ocr-pill">선택</span>';
+    var msg = '<p class="stamp-chk-note" id="stamp-ocr-msg">사진 속 간판·상호 글자가 장소 이름과 맞는지 무료 Tesseract.js(한국어+영어)로 확인해요. 건너뛰어도 기본 인증(+50 XP)이 돼요.</p>';
+    var btnTxt = '🔤 간판 글자 확인(선택)';
+    var cls = 'stamp-chk';
+    if (o.status === 'running') {
+      pill = '<span class="stamp-pill wait" id="stamp-ocr-pill">읽는 중</span>';
+      btnTxt = '간판 글자 읽는 중… ' + (o.pct || 0) + '%';
+    } else if (o.status === 'match') {
+      cls += ' pass';
+      pill = '<span class="stamp-pill pass" id="stamp-ocr-pill">✓ 일치</span>';
+      msg = '<p class="stamp-chk-msg ok" id="stamp-ocr-msg">✓ 간판 일치 (+10 XP 보너스)</p>' + (o.text ? '<p class="stamp-chk-note" id="stamp-ocr-text">인식 글자: ' + escHtml(o.text) + '</p>' : '');
+    } else if (o.status === 'nomatch') {
+      pill = '<span class="stamp-pill" id="stamp-ocr-pill">불일치</span>';
+      msg = '<p class="stamp-chk-msg" id="stamp-ocr-msg">간판 글자를 찾지 못했어요 — GPS·현장 사진만으로 기본 인증(+50 XP)돼요</p>' + (o.text ? '<p class="stamp-chk-note" id="stamp-ocr-text">인식 글자: ' + escHtml(o.text) + '</p>' : '');
+    } else if (o.status === 'error') {
+      pill = '<span class="stamp-pill" id="stamp-ocr-pill">건너뜀</span>';
+      msg = '<p class="stamp-chk-msg warn" id="stamp-ocr-msg">' + escHtml(o.err || '글자 인식을 하지 못했어요') + ' — 선택 항목이라 없어도 인증돼요</p>';
+    }
+    return '<section class="' + cls + '" id="stamp-step-ocr" aria-label="간판 글자 확인 보조 체크">' +
+      '<div class="stamp-chk-head"><p class="stamp-chk-title">③ 간판·상호 글자 확인 (OCR) <small>선택 · 일치 시 +10 XP</small></p>' + pill + '</div>' +
+      msg + '<button type="button" class="px-btn stamp-mini" id="stamp-ocr-btn"' + ((ready && o.status !== 'running') ? '' : ' disabled') + '>' + btnTxt + '</button></section>';
+  }
+  function stampDoneCardHtml(c) {
+    var st = c.already;
+    return '<div class="stamp-done-card" id="stamp-done-card">' + stampSvgHtml(st, 86) +
+      '<div><p class="stamp-done-title">✓ 이미 도장을 찍은 장소예요</p>' +
+      '<p class="stamp-done-meta" id="stamp-done-meta">' + escHtml(stampDateLabel(st.at)) + ' · ' + st.distM + ' m 인증' + (st.ocrMatched ? ' · 간판 일치' : '') + '</p>' +
+      '<button type="button" class="px-btn stamp-mini" data-stamp-open="' + escAttr(st.id) + '">인증 사진 보기</button></div></div>';
+  }
+  function renderStampSheet() {
+    var c = stampCtx;
+    var body = byId('stamp-body');
+    if (!c || !body) { return; }
+    var can = stampCanComplete();
+    var reason = stampBlockReason();
+    var h = '';
+    h += '<div class="stamp-place"><b id="stamp-place-name">' + escHtml(c.placeName) + '</b>' +
+      '<small id="stamp-place-coord">' + escHtml(stampCoordLine(c)) + (c.address ? ' · ' + escHtml(c.address) : '') + '</small></div>';
+    if (c.already) { h += stampDoneCardHtml(c); }
+    h += stampGpsItemHtml(c);
+    h += stampPhotoItemHtml(c);
+    h += stampOcrItemHtml(c);
+    h += '<div class="stamp-actions">' +
+      '<button type="button" class="px-btn primary big" id="stamp-complete"' + (can ? '' : ' disabled') + '>' + (c.already ? '✓ 도장 완료' : (c.ocr.matched ? '📮 도장 찍기 완료! (+60 XP)' : '📮 도장 찍기 완료! (+50 XP)')) + '</button>' +
+      '<button type="button" class="px-btn" id="stamp-cancel">닫기 (취소 · +0 XP)</button></div>';
+    var blockTxt;
+    if (c.already) { blockTxt = '이미 도장을 찍은 장소예요. 도장은 장소당 1번만 인정돼요 (+0 XP)'; }
+    else if (can) { blockTxt = '모든 필수 확인을 통과했어요. [도장 찍기 완료!]를 누르면 +' + (c.ocr.matched ? '60' : '50') + ' XP를 받아요.'; }
+    else { blockTxt = '아직 도장을 찍을 수 없어요 — ' + reason; }
+    h += '<p class="stamp-block' + ((can || c.already) ? ' ok' : '') + '" id="stamp-block" role="status">' + escHtml(blockTxt) + '</p>';
+    h += '<p class="stamp-honest" id="stamp-honest">무료 웹앱 기준 GPS·사진 촬영 정보(EXIF)·간판 OCR로 확인해요. 간판·GPS가 없는 음식/풍경 모양 자체 판독은 지원하지 않아요.</p>';
+    body.innerHTML = h;
+  }
+
+  /* ---------- 시트 열기/닫기 ---------- */
+  function openStampSheet(o) {
+    var g = (o.geo && o.geo.length >= 2) ? [Number(o.geo[0]), Number(o.geo[1])] : null;
+    var hasCoord = !!(g && isFinite(g[0]) && isFinite(g[1]) && Math.abs(g[0]) <= 90 && Math.abs(g[1]) <= 180);
+    var key = hasCoord ? stampPlaceKey(o.placeName, g[0], g[1]) : '';
+    stampCtx = {
+      source: o.source || 'step', d: (o.d === undefined ? -1 : o.d), j: (o.j === undefined ? -1 : o.j), favId: o.favId || '',
+      key: key, placeName: String(o.placeName || '장소'), lat: hasCoord ? g[0] : 0, lng: hasCoord ? g[1] : 0, hasCoord: hasCoord,
+      address: String(o.address || ''), tripId: v10ActiveId || '',
+      gps: { status: hasCoord ? 'idle' : 'nocoord', lat: 0, lng: 0, acc: 0, distM: 0, msg: '' },
+      photo: { status: 'none', file: null, name: '', size: 0, preview: '', exifStatus: '', exifTime: '', exifDistM: null, timeLabel: '', timeWarn: false, err: '' },
+      ocr: { status: 'idle', pct: 0, matched: false, text: '', err: '' },
+      already: key ? stampByKey(key) : null,
+      submitting: false, lookBusy: false, lookMsg: '', seq: 0, backFocus: doc.activeElement
+    };
+    var box = byId('stamp-modal');
+    if (box) { box.classList.add('open'); }
+    renderStampSheet();
+    syncInert();
+    navRecord();
+    if (stampCtx.hasCoord && !stampCtx.already) { stampLocate(); }
+  }
+  function openStampSheetForStep(d, j) {
+    var s = DAYS[d] && DAYS[d].steps && DAYS[d].steps[j];
+    if (!s) { return; }
+    var g = stepGeo(d, j);
+    openStampSheet({ source: 'step', d: d, j: j, placeName: stepTitle(d, j), geo: g ? [g[0], g[1]] : null, address: String(s.place || s.address || '') });
+  }
+  function openStampSheetForFav(f) {
+    if (!f) { return; }
+    openStampSheet({ source: 'fav', favId: f.id, placeName: f.name, geo: f.geo ? [f.geo[0], f.geo[1]] : null, address: String(f.address || f.place || '') });
+  }
+  function closeStampSheet(silent) {
+    var c = stampCtx;
+    var box = byId('stamp-modal');
+    if (box) { box.classList.remove('open'); }
+    stampCtx = null;
+    if (c && c.photo && c.photo.preview) { try { URL.revokeObjectURL(c.photo.preview); } catch (e) { /* 무시 */ } }
+    if (!silent && c && !c.already && c.photo && c.photo.status === 'ready') {
+      showToast('도장 찍기를 취소했어요 · XP는 오르지 않아요');
+    }
+    syncInert();
+    navRecord();
+    if (c && c.backFocus && c.backFocus.focus && c.backFocus.offsetParent) { try { c.backFocus.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+  }
+
+  /* ---------- ① 실시간 GPS 반경 체크 ---------- */
+  function stampLocate() {
+    var c = stampCtx;
+    if (!c || !c.hasCoord) { return; }
+    if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+      c.gps = { status: 'error', lat: 0, lng: 0, acc: 0, distM: 0, msg: '이 브라우저에서는 위치 기능을 지원하지 않아요.' };
+      renderStampSheet(); return;
+    }
+    c.gps = { status: 'locating', lat: 0, lng: 0, acc: 0, distM: 0, msg: '' };
+    c.seq = (c.seq || 0) + 1;
+    var seq = c.seq;
+    renderStampSheet();
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        if (!stampCtx || stampCtx !== c || c.seq !== seq) { return; }
+        var co = pos && pos.coords;
+        var lat = Number(co && co.latitude), lng = Number(co && co.longitude), acc = Number(co && co.accuracy);
+        if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+          c.gps = { status: 'error', lat: 0, lng: 0, acc: 0, distM: 0, msg: '현재 위치를 읽지 못했어요. 다시 시도해 주세요.' };
+          renderStampSheet(); return;
+        }
+        var dist = stampDistBetween(c.lat, c.lng, lat, lng);
+        var accOk = isFinite(acc) ? acc : 0;
+        if (dist <= STAMP_GPS_RADIUS_M) {
+          c.gps = { status: 'pass', lat: lat, lng: lng, acc: accOk, distM: dist, msg: '' };
+        } else {
+          c.gps = { status: 'fail', lat: lat, lng: lng, acc: accOk, distM: dist, msg: (dist >= 1000 ? (dist / 1000).toFixed(1) + ' km' : dist + ' m') };
+        }
+        renderStampSheet();
+      }, function (err) {
+        if (!stampCtx || stampCtx !== c || c.seq !== seq) { return; }
+        var code = err && err.code;
+        var msg = code === 1 ? '위치 권한이 거부됐어요. 브라우저 설정에서 이 사이트의 위치를 허용한 뒤 다시 확인해 주세요.'
+          : (code === 3 ? '위치 확인이 늦어지고 있어요. 실외에서 다시 확인해 주세요.' : '현재 위치를 찾을 수 없어요. 실내·지하에서는 잠시 후 다시 확인해 주세요.');
+        c.gps = { status: 'error', lat: 0, lng: 0, acc: 0, distM: 0, msg: msg };
+        renderStampSheet();
+      }, STAMP_GPS_OPTS);
+    } catch (e) {
+      c.gps = { status: 'error', lat: 0, lng: 0, acc: 0, distM: 0, msg: '현재 위치를 확인하지 못했어요.' };
+      renderStampSheet();
+    }
+  }
+
+  /* ---------- ② 현장 인증 사진 (EXIF 확인) ---------- */
+  function stampOnPhotoFile(file) {
+    var c = stampCtx;
+    if (!c) { return; }
+    if (!/^image\//.test(file.type || 'image/')) { c.photo.err = '이미지 파일만 첨부할 수 있어요.'; renderStampSheet(); return; }
+    if (c.photo && c.photo.preview) { try { URL.revokeObjectURL(c.photo.preview); } catch (e) { /* 무시 */ } }
+    var photo = { status: 'ready', file: file, name: String(file.name || '사진'), size: Number(file.size) || 0, preview: '', exifStatus: 'no-exif', exifTime: '', exifDistM: null, timeLabel: '', timeWarn: false, err: '' };
+    try { photo.preview = URL.createObjectURL(file); } catch (e) { photo.preview = ''; }
+    c.photo = photo;
+    c.ocr = { status: 'idle', pct: 0, matched: false, text: '', err: '' };
+    renderStampSheet();
+    var read = (typeof file.arrayBuffer === 'function') ? file.arrayBuffer() : new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(fr.result); };
+      fr.onerror = function () { reject(fr.error); };
+      fr.readAsArrayBuffer(file);
+    });
+    read.then(function (buf) {
+      if (!stampCtx || stampCtx !== c || c.photo !== photo) { return; }
+      var ex = stampExifParse(buf);
+      if (ex.gpsLat !== null && ex.gpsLng !== null) {
+        if (c.hasCoord) {
+          var d = stampDistBetween(c.lat, c.lng, ex.gpsLat, ex.gpsLng);
+          photo.exifDistM = d;
+          photo.exifStatus = d <= STAMP_EXIF_RADIUS_M ? 'gps-match' : 'gps-far';
+        } else {
+          photo.exifStatus = 'gps-match';
+        }
+      } else {
+        photo.exifStatus = 'no-exif';
+      }
+      if (ex.exifTime) {
+        photo.exifTime = ex.exifTime;
+        var tc = stampTimeCheck(ex.exifTime);
+        photo.timeLabel = tc.label;
+        photo.timeWarn = !!tc.old;
+      }
+      renderStampSheet();
+    }).catch(function () { /* EXIF 없이 진행 */ });
+  }
+
+  /* ---------- 좌표가 없는 장소: 카카오 로컬(Places) → Nominatim으로 좌표 찾기 ---------- */
+  function stampFindCoord() {
+    var c = stampCtx;
+    if (!c || c.lookBusy) { return; }
+    c.lookBusy = true;
+    c.lookMsg = '장소 좌표를 찾는 중이에요…';
+    renderStampSheet();
+    var region = (DATA && DATA.region) ? String(DATA.region) : '';
+    var q = c.placeName + ((region && c.placeName.indexOf(region) < 0) ? ' ' + region : '');
+    searchPlaces(q).then(function (list) {
+      if (!stampCtx || stampCtx !== c) { return; }
+      c.lookBusy = false;
+      var r = Array.isArray(list) && list.length ? list[0] : null;
+      var lat = r ? parseFloat(r.lat) : NaN, lng = r ? parseFloat(r.lon) : NaN;
+      if (r && isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+        c.lat = Math.round(lat * 1e6) / 1e6;
+        c.lng = Math.round(lng * 1e6) / 1e6;
+        c.hasCoord = true;
+        c.key = stampPlaceKey(c.placeName, c.lat, c.lng);
+        c.already = stampByKey(c.key);
+        if (r.addrText) { c.address = String(r.addrText); }
+        c.lookMsg = '✓ 좌표 확인 · ' + stampRound4(c.lat) + ', ' + stampRound4(c.lng) + (r.addrText ? ' · ' + r.addrText : '');
+        if (c.source === 'step' && c.d >= 0 && c.j >= 0) {
+          var stp = DAYS[c.d] && DAYS[c.d].steps && DAYS[c.d].steps[c.j];
+          if (stp && !stp.options) {
+            stp.geo = [c.lat, c.lng];
+            if (r.addrText && !stp.place) { stp.place = String(r.addrText); }
+            if (r.phone && !stp.phone) { stp.phone = String(r.phone); }
+            if (r.placeUrl && !stp.kakaoUrl) { stp.kakaoUrl = String(r.placeUrl); }
+            commit();
+          }
+        } else if (c.source === 'fav') {
+          var f = findFav(c.favId);
+          if (f) {
+            f.geo = [c.lat, c.lng];
+            if (r.addrText) { f.address = String(r.addrText); }
+            if (r.phone) { f.phone = String(r.phone); }
+            if (r.placeUrl) { f.placeUrl = String(r.placeUrl); }
+            store.set(KEY_FAV, favs);
+          }
+        }
+        renderStampSheet();
+        if (c.hasCoord && !c.already) { stampLocate(); }
+      } else {
+        c.lookMsg = '장소 좌표를 찾지 못했어요. 장소 검색에서 이 장소를 다시 골라 좌표를 넣어 주세요.';
+        renderStampSheet();
+      }
+    }).catch(function () {
+      if (!stampCtx || stampCtx !== c) { return; }
+      c.lookBusy = false;
+      c.lookMsg = '장소 좌표를 찾지 못했어요. 잠시 후 다시 시도해 주세요.';
+      renderStampSheet();
+    });
+  }
+
+  /* ---------- 완료: 저장 + XP + 배너 ---------- */
+  function showStampBang(title, sub) {
+    var b = byId('stamp-bang');
+    if (!b) { showToast(title + ' · ' + sub); return; }
+    var bt = byId('stamp-bang-title'), bs = byId('stamp-bang-sub');
+    if (bt) { bt.textContent = title; }
+    if (bs) { bs.textContent = sub; }
+    b.hidden = false;
+    b.classList.remove('show');
+    void b.offsetWidth;
+    b.classList.add('show');
+    clearTimeout(stampBangTimer);
+    stampBangTimer = setTimeout(function () {
+      b.classList.remove('show');
+      setTimeout(function () { b.hidden = true; }, 320);
+    }, 3600);
+  }
+  function stampSubmit() {
+    var c = stampCtx;
+    if (!c || !stampCanComplete()) { return; }
+    c.submitting = true;
+    renderStampSheet();
+    var file = c.photo.file;
+    var exifStatus = c.photo.exifStatus || 'no-exif';
+    v10CompressImage(file, function (err, res) {
+      if (!stampCtx || stampCtx !== c) { return; }
+      if (err || !res || !res.src) {
+        c.submitting = false;
+        c.photo.err = '사진을 읽지 못했어요. 다른 사진을 골라 주세요';
+        renderStampSheet();
+        return;
+      }
+      var at = Date.now();
+      var photoId = 'st' + at.toString(36) + Math.random().toString(36).slice(2, 6);
+      var trip = v10ActiveRec();
+      var payload = { dataUrl: res.src, stamp: true, placeName: c.placeName, distM: c.gps.distM, exifStatus: exifStatus, ocrMatched: !!c.ocr.matched, w: res.w, h: res.h, at: at };
+      v10IdbPut(photoId, payload).then(function () { return true; }, function () { return false; }).then(function (idbOk) {
+        if (!stampCtx || stampCtx !== c) { return; }
+        var rec = {
+          id: 'st' + at.toString(36) + Math.random().toString(36).slice(2, 8),
+          key: c.key, tripId: trip ? trip.id : (v10ActiveId || ''),
+          placeName: c.placeName,
+          lat: Math.round(c.lat * 1e6) / 1e6, lng: Math.round(c.lng * 1e6) / 1e6,
+          distM: c.gps.distM, at: at,
+          exifTime: c.photo.exifTime || '',
+          exifDistM: (c.photo.exifDistM === null || c.photo.exifDistM === undefined) ? null : c.photo.exifDistM,
+          ocrMatched: !!c.ocr.matched, photoId: photoId
+        };
+        if (!idbOk) { rec.src = res.src; }
+        var alb = {
+          id: photoId, caption: ('📮 ' + c.placeName + ' 도장 인증').slice(0, 40), tripId: rec.tripId,
+          tripTitle: trip ? (trip.title || trip.region || '') : '', date: todayYMD(), createdAt: at, w: res.w, h: res.h,
+          hasIdb: idbOk, stamp: true
+        };
+        if (!idbOk) { alb.src = res.src; }
+        v10Stamps.push(rec);
+        v10Album.unshift(alb);
+        v10AlbumSrc[photoId] = res.src;
+        var sv = v10SaveStamps();
+        var av = v10SaveAlbum();
+        if (!sv || !sv.ok) {
+          v10Stamps = v10Stamps.filter(function (x) { return x.id !== rec.id; });
+          v10Album = v10Album.filter(function (a) { return a.id !== photoId; });
+          delete v10AlbumSrc[photoId];
+          try { v10IdbDel(photoId).catch(function () { /* 무시 */ }); } catch (e) { /* 무시 */ }
+          c.submitting = false;
+          c.photo.err = '저장 공간이 부족해요. 사진을 정리한 뒤 다시 시도해 주세요';
+          renderStampSheet();
+          return;
+        }
+        if (!av || !av.ok) {
+          v10Album = v10Album.filter(function (a) { return a.id !== photoId; });
+        }
+        if (c.key && !xpState.claimed['visit:' + c.key]) {
+          xpState.claimed['visit:' + c.key] = true;
+          saveXpState();
+        }
+        var got = c.key ? awardXp('stamp:' + c.key, 50, '도장 찍기 현장 인증') : 0;
+        var bonus = (c.key && c.ocr.matched) ? awardXp('stamp-ocr:' + c.key, 10, '간판 인증 보너스') : 0;
+        c.already = rec;
+        c.submitting = false;
+        var total = got + bonus;
+        showStampBang('📮 도장 쾅! ' + c.placeName, total > 0 ? ('+' + total + ' XP' + (bonus ? ' · 간판 일치 보너스 +' + bonus + ' XP' : '')) : '이미 찍은 도장이에요 (+0 XP)');
+        refreshVisitButtons();
+        renderXpUi();
+        if (hubOpen) { v10RenderHub(); }
+        if (curTab === 'favs') { renderFavsScreen(); }
+        closeStampSheet(true);
+      });
+    });
+  }
+
+  function onStampSheetClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) { return; }
+    if (t.closest('#stamp-gps-btn')) { stampLocate(); return; }
+    if (t.closest('#stamp-find-coord')) { stampFindCoord(); return; }
+    if (t.closest('#stamp-ocr-btn')) { stampRunOcr(); return; }
+    if (t.closest('#stamp-complete')) { stampSubmit(); return; }
+    if (t.closest('#stamp-cancel')) { closeStampSheet(); return; }
+    var so = t.closest('[data-stamp-open]');
+    if (so) { openStampView(so.getAttribute('data-stamp-open')); return; }
+  }
+  function initV104() {
+    var closeB = byId('stamp-close');
+    if (closeB) { closeB.onclick = function () { closeStampSheet(); }; }
+    var modal = byId('stamp-modal');
+    if (modal) {
+      modal.addEventListener('click', function (ev) { if (ev.target === modal) { closeStampSheet(); } });
+      modal.addEventListener('change', function (ev) {
+        var t = ev.target;
+        if (t && (t.id === 'stamp-camera' || t.id === 'stamp-photo-file')) {
+          var f = t.files && t.files[0];
+          t.value = '';
+          if (f) { stampOnPhotoFile(f); }
+        }
+      });
+      modal.addEventListener('click', onStampSheetClick);
+    }
+    var sv = byId('stamp-view');
+    if (sv) {
+      var svc = byId('stamp-view-close');
+      if (svc) { svc.onclick = closeStampView; }
+      sv.addEventListener('click', function (ev) { if (ev.target === sv) { closeStampView(); } });
+    }
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) { return; }
+      if (t.closest('#home-hub')) { return; }
+      var so = t.closest('[data-stamp-open]');
+      if (so) { openStampView(so.getAttribute('data-stamp-open')); return; }
+      if (t.closest('[data-stamp-collection]')) { openStampCollection(); return; }
+    });
+    v10LoadStamps();
+    refreshStampButtons();
   }
 
   /* ---------- 이벤트 ---------- */
@@ -13703,6 +14643,7 @@ var TripStore = (function () {
       if (act === 'edit-step') { openStepEditor(d, j); return; }
       if (act === 'del-step') { deleteStep(d, j); return; }
       if (act === 'visit') { xpOnVisitCheck(d, j); return; }
+      if (act === 'stamp') { openStampSheetForStep(d, j); return; }
       return;
     }
     var choice = t.closest ? t.closest('.choice') : null;
@@ -13747,6 +14688,7 @@ var TripStore = (function () {
     if (btns[k]) { btns[k].focus(); }
   }
   function topLayer() {
+    if (byId('stamp-modal') && byId('stamp-modal').classList.contains('open')) { return 'stamp-modal'; }
     if (byId('fav-day-pick') && byId('fav-day-pick').classList.contains('open')) { return 'fav-day-pick'; }
     if (byId('fav-ocr-modal') && byId('fav-ocr-modal').classList.contains('open')) { return 'fav-ocr-modal'; }
     if (byId('v10-trip-new') && byId('v10-trip-new').classList.contains('open')) { return 'v10-trip-new'; }
@@ -13762,7 +14704,7 @@ var TripStore = (function () {
   }
   function syncInert() {
     var top = topLayer();
-    ['cover', 'app', 'home-hub', 'quest', 'char-modal', 'editor', 'trip-setup', 'ocr-modal', 'overlay', 'station-modal', 'v10-trip-new', 'fav-ocr-modal', 'fav-day-pick'].forEach(function (id) {
+    ['cover', 'app', 'home-hub', 'quest', 'char-modal', 'editor', 'trip-setup', 'ocr-modal', 'overlay', 'station-modal', 'v10-trip-new', 'fav-ocr-modal', 'fav-day-pick', 'stamp-modal'].forEach(function (id) {
       var node = byId(id);
       if (node) { node.inert = id !== top; }
     });
@@ -13778,7 +14720,7 @@ var TripStore = (function () {
   }
   function trapTab(ev) {
     var top = topLayer();
-    if (top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal' && top !== 'trip-setup' && top !== 'ocr-modal' && top !== 'station-modal' && top !== 'v10-trip-new' && top !== 'fav-ocr-modal' && top !== 'fav-day-pick') { return; }
+    if (top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal' && top !== 'trip-setup' && top !== 'ocr-modal' && top !== 'station-modal' && top !== 'v10-trip-new' && top !== 'fav-ocr-modal' && top !== 'fav-day-pick' && top !== 'stamp-modal') { return; }
     var box = byId(top);
     var list = focusables(box);
     if (!list.length) { ev.preventDefault(); holdFocus(box); return; }
@@ -13791,6 +14733,8 @@ var TripStore = (function () {
   function onKey(ev) {
     if (ev.key === 'Tab') { trapTab(ev); return; }
     if (ev.key !== 'Escape') { return; }
+    if (byId('stamp-view') && !byId('stamp-view').hidden) { closeStampView(); return; }
+    if (byId('stamp-modal') && byId('stamp-modal').classList.contains('open')) { closeStampSheet(); return; }
     if (byId('fav-day-pick') && byId('fav-day-pick').classList.contains('open')) { closeFavDayPick(); return; }
     if (byId('fav-ocr-modal') && byId('fav-ocr-modal').classList.contains('open')) { closeFavPhotoImport(); return; }
     if (byId('station-modal').classList.contains('open')) { closeStations(); return; }
@@ -13927,6 +14871,7 @@ var TripStore = (function () {
     travel(null, 'jump', false);
     initV10();
     initV101();
+    initV104();
   }
   main();
 }());
