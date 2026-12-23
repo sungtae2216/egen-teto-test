@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com 'wasm-unsafe-eval' 'sha256-Hc9zLw2sjB3EWYxUrcC3MF8ClVP2v+G+Ee2NjvFpwIQ='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data:; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'sha256-WMO0KmjaFen3PVzwVLgr0XARVr6Cz0RC/+kz/OBp2Gs='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1580,6 +1580,16 @@
   .fdp-note { margin: 10px 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
   .quick-place-ocr { margin-top: 5px; border-color: #bfd7fb; background: #f3f8ff; }
   @media print { .fav-photo-add, .fav-status-chips { display: none !important; } }
+  /* --- v10.3: XP 확정 지급 · 방문 완료 버튼 · 인증샷 저장 확인 · 카카오맵 링크 --- */
+  .timeline .visit-btn { margin: 2px 0 8px; min-height: 40px; font-size: 0.82rem; }
+  .timeline .visit-btn[aria-pressed="true"] { background: var(--ok-bg); border-color: #bfe8d0; color: var(--ok); }
+  .shot-pending { margin-top: 8px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: #fff; display: grid; gap: 6px; }
+  .shot-pending-name { margin: 0; font-size: 0.86rem; font-weight: 700; color: var(--ink); word-break: break-all; }
+  .shot-pending-note { margin: 0; font-size: 0.78rem; color: var(--sub); line-height: 1.5; }
+  .shot-pending-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .xp-honest { margin: 8px 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.5; }
+  .focr-kk { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 10px; border-radius: 10px; background: #fff6c9; color: #5c4a00; border: 1px solid #f0dc7a; font-size: 0.74rem; font-weight: 800; text-decoration: none; }
+  .focr-kk[hidden] { display: none; }
 </style>
 <noscript><style>
   /* 스크립트가 꺼진 브라우저: 안내만 보여 준다 */
@@ -1870,7 +1880,7 @@
         <textarea class="input ocr-raw-text" id="focr-raw-text" rows="6" aria-label="사진에서 인식한 텍스트"></textarea>
         <button type="button" class="px-btn" id="focr-reparse">이 텍스트로 다시 정리</button>
       </details>
-      <p class="focr-lookup-note">주소·전화·좌표는 OpenStreetMap Nominatim에서 자동으로 찾아요(한 번에 8곳까지). 이름으로 못 찾으면 주소로 다시 찾고, 주소·전화가 없는데 못 찾은 곳은 체크를 풀어 둬요. 작은 식당은 전화번호가 없을 수 있어 [네이버 정보]로 확인해 주세요.</p>
+      <p class="focr-lookup-note">주소·전화·좌표·카테고리는 카카오 로컬(Places)에서 먼저 찾고, 못 찾으면 OpenStreetMap Nominatim에서 대신 찾아요(한 번에 8곳까지). 이름으로 못 찾으면 주소로 다시 찾고, 주소·전화가 없는데 못 찾은 곳은 체크를 풀어 둬요. 작은 식당은 전화번호가 없을 수 있어 [네이버 정보]로 확인해 주세요.</p>
       <button type="button" class="px-btn primary big" id="focr-save">즐겨찾기에 추가 (0곳)</button>
     </section>
   </div>
@@ -3460,10 +3470,11 @@ var TripStore = (function () {
     var eq = enc(q);
     var box = el('div', 'more-maps');
     var main = el('div', 'maps-main');
+    var kakaoHref = (s && s.kakaoUrl) ? String(s.kakaoUrl) : ('https://map.kakao.com/link/search/' + eq);
     var defs = [
       ['naver-info', 'nv', 'N', '네이버 정보', 'https://search.naver.com/search.naver?query=' + eq],
       ['naver-map', 'nk', 'N', '네이버 지도', 'https://map.naver.com/p/search/' + eq],
-      ['kakao-map', 'kk', 'K', '카카오맵', 'https://map.kakao.com/link/search/' + eq]
+      ['kakao-map', 'kk', 'K', '카카오맵', kakaoHref]
     ];
     defs.forEach(function (d) {
       var a = el('a', 'map-link ' + d[0]);
@@ -3488,14 +3499,132 @@ var TripStore = (function () {
     box.appendChild(ga);
     return box;
   }
-  function searchPlaces(q) {
+  /* ========================================================================
+     v10.3: 카카오 로컬(Places) 하이브리드 검색
+     — 화면에 보이는 지도 배경(OpenStreetMap 타일·도트 감성 맵)은 그대로 두고,
+       뒤에서 주소·전화번호·좌표·카테고리를 찾는 '검색 엔진'만 카카오 로컬(Places)을 1순위로 쓴다.
+     — 실패·해외 장소·SDK 미로드·키 오류면 기존 Nominatim으로 자동 폴백.
+     — 공개 JavaScript 키(도메인 제한: sungtae2216.github.io)만 사용한다. REST/어드민 키는 넣지 않는다.
+     ======================================================================== */
+  var KAKAO_JS_KEY = '2a8d3d80c5cb30073fc2e6fd4a3b2658';
+  var KAKAO_SDK_URL = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + KAKAO_JS_KEY + '&libraries=services&autoload=false';
+  var kakaoSdkPromise = null;
+  function hasHangul(s) { return /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(String(s || '')); }
+  function kakaoEnsure() {
+    if (kakaoSdkPromise) { return kakaoSdkPromise; }
+    kakaoSdkPromise = new Promise(function (resolve) {
+      var settled = false;
+      function done(ok) { if (settled) { return; } settled = true; resolve(ok && window.kakao ? window.kakao : null); }
+      function boot() {
+        try {
+          if (!(window.kakao && window.kakao.maps && typeof window.kakao.maps.load === 'function')) { done(false); return; }
+          window.kakao.maps.load(function () {
+            done(!!(window.kakao && window.kakao.maps && window.kakao.maps.services && typeof window.kakao.maps.services.Places === 'function'));
+          });
+        } catch (e) { done(false); }
+      }
+      try {
+        if (window.kakao && window.kakao.maps && typeof window.kakao.maps.load === 'function') { boot(); return; }
+        var s = doc.createElement('script');
+        s.src = KAKAO_SDK_URL;
+        s.async = true;
+        s.setAttribute('data-kakao-sdk', '');
+        s.onload = boot;
+        s.onerror = function () { done(false); };
+        (doc.head || doc.documentElement).appendChild(s);
+      } catch (e) { done(false); }
+      setTimeout(function () { done(false); }, 12000);
+    });
+    return kakaoSdkPromise;
+  }
+  /* 카카오 로컬 Places().keywordSearch — 한글 쿼리만 카카오 1순위로 시도 */
+  function kakaoKeywordSearch(query) {
+    var q = String(query || '').trim();
+    if (!q || !hasHangul(q)) { return Promise.resolve([]); }
+    return kakaoEnsure().then(function (k) {
+      if (!k) { return []; }
+      return new Promise(function (resolve) {
+        var settled = false;
+        function finish(list) { if (settled) { return; } settled = true; resolve(Array.isArray(list) ? list : []); }
+        try {
+          var ps = new k.maps.services.Places();
+          ps.keywordSearch(q, function (data, status) {
+            if (status === k.maps.services.Status.OK && Array.isArray(data)) { finish(data); }
+            else { finish([]); }
+          }, { size: 5, page: 1 });
+        } catch (e) { finish([]); }
+        setTimeout(function () { finish([]); }, 8000);
+      });
+    }).catch(function () { return []; });
+  }
+  function kakaoPlaceToResult(d) {
+    if (!d) { return null; }
+    var lat = parseFloat(d.y), lon = parseFloat(d.x);
+    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) { return null; }
+    var name = String(d.place_name || '').trim();
+    var addr = String(d.road_address_name || d.address_name || '').trim();
+    var phone = String(d.phone || '').trim();
+    return {
+      lat: lat, lon: lon, name: name,
+      display_name: [name, addr].filter(Boolean).join(', ') + (phone ? ' · ' + phone : ''),
+      addrText: addr, phone: phone, placeUrl: String(d.place_url || '').trim(),
+      categoryName: String(d.category_name || ''), addressName: String(d.address_name || '').trim(),
+      source: 'kakao'
+    };
+  }
+  function kakaoSearchPlaces(q) {
+    return kakaoKeywordSearch(q).then(function (list) {
+      return list.map(kakaoPlaceToResult).filter(Boolean);
+    });
+  }
+  function nomSearchPlaces(q) {
     return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=ko&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
       .then(function (res) { if (!res.ok) { throw new Error('HTTP ' + res.status); } return res.json(); });
   }
+  /* v10.3: 국내(한글) 검색은 카카오 Places 1순위 → 결과 없으면 기존 Nominatim 폴백 */
+  function searchPlaces(q) {
+    return kakaoSearchPlaces(q).then(function (klist) {
+      if (klist && klist.length) { return klist; }
+      return nomSearchPlaces(q);
+    });
+  }
   function placeTextFromResult(r) {
+    if (r && typeof r.addrText === 'string') { return r.addrText; }
     var full = String(r.display_name || r.name || '');
     var parts = full.split(/\s*,\s*/);
     return parts.slice(1).filter(function (p) { return p && !/\d/.test(p) && !isCountryToken(p); }).slice(0, 3).join(', ');
+  }
+  /* 카카오 category_name(예: '음식점 > 한식 > 국수') → 이 앱 카테고리 키 */
+  function kakaoCatToKey(catName) {
+    var c = String(catName || '');
+    if (/카페|커피|디저트|베이커리|제과/.test(c)) { return 'cafe'; }
+    if (/숙박|호텔|모텔|펜션|리조트|게스트하우스/.test(c)) { return 'stay'; }
+    if (/관광|명소|여행|문화|공원|해변|박물관|사적지|전시|종교/.test(c)) { return 'sight'; }
+    if (/쇼핑|시장|마트|백화점|아울렛/.test(c)) { return 'shop'; }
+    if (/음식|식당|한식|중식|일식|양식|분식|국수|고기|횟집|치킨|주점|술집|간식/.test(c)) { return 'food'; }
+    return '';
+  }
+  /* 카카오 Geocoder().coord2Address() — 지도 탭에서 고른 위치의 한국 도로명·지번 주소 보강용 */
+  function kakaoCoord2Address(lat, lng) {
+    return kakaoEnsure().then(function (k) {
+      if (!k || !k.maps || !k.maps.services || typeof k.maps.services.Geocoder !== 'function') { return null; }
+      return new Promise(function (resolve) {
+        var settled = false;
+        function finish(v) { if (settled) { return; } settled = true; resolve(v || null); }
+        try {
+          var geocoder = new k.maps.services.Geocoder();
+          geocoder.coord2Address(lng, lat, function (result, status) {
+            if (status === k.maps.services.Status.OK && Array.isArray(result) && result.length) {
+              var r0 = result[0] || {};
+              var road = r0.road_address && r0.road_address.address_name ? String(r0.road_address.address_name) : '';
+              var jibun = r0.address && r0.address.address_name ? String(r0.address.address_name) : '';
+              finish({ road: road, jibun: jibun });
+            } else { finish(null); }
+          });
+        } catch (e) { finish(null); }
+        setTimeout(function () { finish(null); }, 4000);
+      });
+    }).catch(function () { return null; });
   }
 
   /* ---------- 상태 ---------- */
@@ -3629,7 +3758,7 @@ var TripStore = (function () {
       tm.place(to, landing ? 'plane' : restSprite);
       tm.frame(state.step < 0 ? 'stage' : 'point', state.step < 0 ? stagePoints(d) : [to]);
       if (!to) { showDestination(); }
-      if (how === 'next' && state.step >= 0) { xpOnVisit(); }
+      /* v10.3: '다음' 넘기기만으로는 방문 완료 XP를 주지 않는다 — 일정 카드의 [방문 완료 체크]에서만 */
       scheduleAuto();
       return;
     }
@@ -3652,7 +3781,6 @@ var TripStore = (function () {
   function arrived() {
     moving = false;
     drawMap();
-    xpOnVisit();
     var to = pointAt(state.day, state.step);
     if (tm && to && tm.map.getZoom() < 14) { tm.frame('point', [to]); }
     scheduleAuto();
@@ -4018,6 +4146,15 @@ var TripStore = (function () {
     }
     if (s.rsv && s.rsv.text) { li.appendChild(el('span', 'rsv ' + (s.rsv.cls || ''), s.rsv.text)); }
     var more = el('div', 'more');
+    var vdone = visitClaimed(d, j);
+    var vbtn = el('button', 'px-btn visit-btn', visitBtnLabel(vdone));
+    vbtn.type = 'button';
+    vbtn.setAttribute('data-act', 'visit');
+    vbtn.setAttribute('data-j', String(j));
+    vbtn.setAttribute('aria-pressed', vdone ? 'true' : 'false');
+    vbtn.setAttribute('aria-label', stepTitle(d, j) + ' 방문 완료 체크 (누르면 +30 XP)');
+    if (vdone) { vbtn.classList.add('done'); }
+    more.appendChild(vbtn);
     if (s.note) { more.appendChild(el('p', 'note', s.note)); }
     if (s.phone) {
       var telA = el('a', 'step-tel', '📞 ' + s.phone);
@@ -5021,19 +5158,24 @@ var TripStore = (function () {
       s.place = draft.place;
       s.geo = draft.geo;
       s.mode = draft.mode;
+      if (draft.phone) { s.phone = draft.phone; }
+      if (draft.kakaoUrl) { s.kakaoUrl = draft.kakaoUrl; }
       s.gmap = draft.geo ? { href: mapsHref(draft.geo) } : null;
     } else {
-      steps.push({
+      var ns = {
         title: draft.title, kind: draft.kind, meal: null, geo: draft.geo, mode: draft.mode, move: null,
         time: draft.time, note: draft.note, place: draft.place,
         gmap: draft.geo ? { href: mapsHref(draft.geo) } : null
-      });
+      };
+      if (draft.phone) { ns.phone = draft.phone; }
+      if (draft.kakaoUrl) { ns.kakaoUrl = draft.kakaoUrl; }
+      steps.push(ns);
       j = steps.length - 1;
     }
     state.day = d;
     state.step = j;
-    xpOnStepSaved(steps[j], isNewStep);
-    commit();
+    var savedOk = commit();
+    if (savedOk) { xpOnStepSaved(steps[j], isNewStep); }
   }
   function openStepEditor(d, j) {
     var existing = j >= 0 ? DAYS[d].steps[j] : null;
@@ -5114,14 +5256,15 @@ var TripStore = (function () {
     body.appendChild(actions);
 
     var searchSeq = 0;
+    var pickedInfo = null;
     function runSearch() {
       var q = sinput.value.trim();
       if (!q) { sstat.textContent = '검색할 장소를 입력해 주세요.'; sinput.focus(); return; }
       var seq = (searchSeq += 1);
       sstat.textContent = '검색 중…';
       sbtn.disabled = true;
-      fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=ko&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
-        .then(function (res) { if (!res.ok) { throw new Error('HTTP ' + res.status); } return res.json(); })
+      /* v10.3: 한글 검색은 카카오 Places 1순위 → 없으면 Nominatim 폴백 */
+      searchPlaces(q)
         .then(function (list) {
           if (seq !== searchSeq) { return; }
           sbtn.disabled = false;
@@ -5149,13 +5292,19 @@ var TripStore = (function () {
               if (addr) { placeIn.value = addr; }
               latIn.value = lat.toFixed(6);
               lngIn.value = lon.toFixed(6);
+              pickedInfo = { phone: r.phone || '', placeUrl: r.placeUrl || '' };
+              if (r.source === 'kakao') {
+                var kk = kakaoCatToKey(r.categoryName);
+                if (kk === 'cafe') { kk = 'food'; }
+                if (kk && KINDS.some(function (k) { return k[0] === kk; })) { kindSel.value = kk; }
+              }
               errP.textContent = '';
               sstat.textContent = '선택: ' + name + ' (' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ')';
               slist.textContent = '';
               titleIn.focus();
             };
             li.appendChild(b);
-            li.appendChild(favBtnEl(name, placeTextFromResult(r), [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6], favCatOfKind(kindSel.value)));
+            li.appendChild(favBtnEl(name, placeTextFromResult(r), [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6], favCatOfKind(kindSel.value), { phone: r.phone, placeUrl: r.placeUrl }));
             slist.appendChild(li);
           });
         })
@@ -5182,7 +5331,9 @@ var TripStore = (function () {
         }
         geo = [Math.round(lat * 1e6) / 1e6, Math.round(lng * 1e6) / 1e6];
       }
-      var draft = { title: t, kind: kindSel.value, time: timeIn.value.trim(), place: placeIn.value.trim(), note: noteIn.value.trim(), geo: geo, mode: modeSel.value };
+      var draft = { title: t, kind: kindSel.value, time: timeIn.value.trim(), place: placeIn.value.trim(), note: noteIn.value.trim(), geo: geo, mode: modeSel.value,
+        phone: pickedInfo ? pickedInfo.phone : (existing && existing.phone ? existing.phone : ''),
+        kakaoUrl: pickedInfo ? pickedInfo.placeUrl : (existing && existing.kakaoUrl ? existing.kakaoUrl : '') };
       closeEditor();
       saveStep(d, j, draft);
     };
@@ -5302,7 +5453,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.2';
+  var APP_VERSION = 'v10.3';
   var APP_VERSION_DATE = '2026-12-23';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -6091,7 +6242,7 @@ var TripStore = (function () {
     }
   }
   function commit(reloadQuest) {
-    store.set(TRIP_KEY, DATA);
+    var res = store.set(TRIP_KEY, DATA);
     v10SyncActiveTrip();
     if (reloadQuest !== false) {
       var fresh = loadQuest();
@@ -6099,6 +6250,7 @@ var TripStore = (function () {
       Object.keys(fresh).forEach(function (id) { if (!(id in questSaved)) { questSaved[id] = fresh[id]; } });
     }
     rebuildAll();
+    return !!(res && res.ok);
   }
 
   /* ---------- 다른 탭 반영 ---------- */
@@ -6495,7 +6647,7 @@ var TripStore = (function () {
     }).then(function (res) {
       if (seq !== ocr.seq) { return; }
       ocr.busy = false;
-      xpAwardOcrUpload(file);
+      /* v10.3: 사진을 고르는 것만으로는 XP를 주지 않는다 — 미리보기에서 실제로 일정을 추가(확정)했을 때 xpOnStepSaved로만 */
       var text = (res && res.data && res.data.text) || '';
       byId('ocr-raw-text').value = text;
       var box = byId('ocr-prog');
@@ -6597,6 +6749,7 @@ var TripStore = (function () {
       return a._target - b._target || ocr.items.indexOf(a) - ocr.items.indexOf(b);
     });
     var firstDay = ordered[0]._target;
+    var addedSteps = [];
     ordered.forEach(function (it) {
       var day = DATA.days[it._target];
       day.steps.push({
@@ -6604,13 +6757,15 @@ var TripStore = (function () {
         time: it.time || '', note: '', place: it.place || '',
         gmap: it.geo ? { href: mapsHref(it.geo) } : null, fromSearch: true, fromOcr: true
       });
-      xpOnStepSaved(day.steps[day.steps.length - 1], true);
+      addedSteps.push(day.steps[day.steps.length - 1]);
     });
     DATA.registered = true;
     if (!String(DATA.title || '').trim()) { DATA.title = autoTripTitle(); }
     state.day = firstDay;
     state.step = -1;
-    commit();
+    var ocrSaved = commit();
+    /* v10.3: OCR 사진을 골랐을 때가 아니라, 미리보기에서 실제로 일정을 추가(확정)했을 때만 XP */
+    if (ocrSaved) { addedSteps.forEach(function (st) { xpOnStepSaved(st, true); }); }
     ocr.seq += 1;
     ocr.busy = false;
     var wasSetup = byId('trip-setup').classList.contains('open');
@@ -6731,18 +6886,20 @@ var TripStore = (function () {
   }
 
   /* ---------- 검색해서 바로 등록 (여행지·숙소·맛집·명소) ---------- */
-  function addFoundPlace(kind, title, place, geo) {
+  function addFoundPlace(kind, title, place, geo, info) {
     var d = state.day;
     if (!DAYS[d]) { return; }
     var step = {
       title: title, kind: kind, meal: null, geo: geo, mode: 'walk', move: null,
       time: '', place: place || '', note: '', gmap: geo ? { href: mapsHref(geo) } : null, fromSearch: true
     };
+    if (info && info.phone) { step.phone = String(info.phone).trim(); }
+    if (info && info.placeUrl) { step.kakaoUrl = String(info.placeUrl); }
     DAYS[d].steps.push(step);
     state.step = DAYS[d].steps.length - 1;
-    xpOnStepSaved(step, true);
     closeEditor();
-    commit();
+    var savedOk = commit();
+    if (savedOk) { xpOnStepSaved(step, true); }
   }
   function openQuickSearch(cat) {
     if (SEARCH_CATS.some(function (c) { return c[0] === cat; })) { quickCat = cat; }
@@ -6875,10 +7032,10 @@ var TripStore = (function () {
           b.appendChild(el('small', '', lat.toFixed(5) + ', ' + lon.toFixed(5)));
           var geo = [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6];
           b.onclick = function () {
-            addFoundPlace(quickCat, name, addr, geo);
+            addFoundPlace(quickCat, name, addr, geo, { phone: r.phone, placeUrl: r.placeUrl });
           };
           li.appendChild(b);
-          li.appendChild(favBtnEl(name, addr, geo, favCatOfKind(quickCat)));
+          li.appendChild(favBtnEl(name, addr, geo, favCatOfKind(quickCat), { phone: r.phone, placeUrl: r.placeUrl }));
           slist.appendChild(li);
         });
       }).catch(function () {
@@ -7251,25 +7408,28 @@ var TripStore = (function () {
     byId('s-dest-stat').textContent = '여행지 설정: ' + name + (isFinite(lat) ? ' (' + lat.toFixed(4) + ', ' + lng.toFixed(4) + ')' : '');
     byId('s-dest-list').textContent = '';
   }
-  function addSetupStep(d, kind, title, place, geo) {
+  function addSetupStep(d, kind, title, place, geo, info) {
     var day = DATA.days[d] || DATA.days[0];
     if (!day) { return; }
     d = DATA.days.indexOf(day);
-    day.steps.push({
+    var newStep = {
       title: title, kind: kind, meal: null, geo: geo || null, mode: 'walk', move: null,
       time: byId('s-time').value.trim(), note: byId('s-note').value.trim(), place: place || '',
       gmap: geo ? { href: mapsHref(geo) } : null, fromSearch: true
-    });
+    };
+    if (info && info.phone) { newStep.phone = String(info.phone).trim(); }
+    if (info && info.placeUrl) { newStep.kakaoUrl = String(info.placeUrl); }
+    day.steps.push(newStep);
     setup.day = d;
     state.day = d;
     state.step = day.steps.length - 1;
-    xpOnStepSaved(day.steps[day.steps.length - 1], true);
     byId('s-time').value = '';
     byId('s-note').value = '';
     byId('s-place-q').value = '';
     byId('s-place-list').textContent = '';
     byId('s-place-stat').textContent = '스케줄에 추가했어요: ' + title;
-    commit();
+    var savedOk = commit();
+    if (savedOk) { xpOnStepSaved(newStep, true); }
     renderSetupDays();
     renderSetupList();
   }
@@ -7310,10 +7470,10 @@ var TripStore = (function () {
         b.appendChild(el('small', '', lat.toFixed(5) + ', ' + lon.toFixed(5)));
         var geo = [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6];
         b.onclick = function () {
-          addSetupStep(setup.day, cat, name, addr, geo);
+          addSetupStep(setup.day, cat, name, addr, geo, { phone: r.phone, placeUrl: r.placeUrl });
         };
         li.appendChild(b);
-        li.appendChild(favBtnEl(name, addr, geo, favCatOfKind(cat)));
+        li.appendChild(favBtnEl(name, addr, geo, favCatOfKind(cat), { phone: r.phone, placeUrl: r.placeUrl }));
         list.appendChild(li);
       });
     }).catch(function () {
@@ -7939,7 +8099,7 @@ var TripStore = (function () {
     for (var i = 0; i < favs.length; i += 1) { if (favs[i].id === key) { return favs[i]; } }
     return null;
   }
-  function favBtnEl(name, place, geo, cat) {
+  function favBtnEl(name, place, geo, cat, info) {
     var g = favNormalizeGeo(geo);
     var key = favKey(name, g);
     var b = el('button', 'fav-btn');
@@ -7949,6 +8109,8 @@ var TripStore = (function () {
     b.setAttribute('data-fav-place', String(place || ''));
     b.setAttribute('data-fav-geo', g ? JSON.stringify([Math.round(g[0] * 1e6) / 1e6, Math.round(g[1] * 1e6) / 1e6]) : '');
     b.setAttribute('data-fav-cat', favCatOfKind(cat));
+    if (info && info.phone) { b.setAttribute('data-fav-phone', String(info.phone)); }
+    if (info && info.placeUrl) { b.setAttribute('data-fav-url', String(info.placeUrl)); }
     var f = findFav(key);
     b.setAttribute('aria-pressed', f ? 'true' : 'false');
     b.textContent = f ? '★' : '☆';
@@ -7971,20 +8133,34 @@ var TripStore = (function () {
     var key = btn.getAttribute('data-fav-toggle');
     var idx = -1;
     for (var i = 0; i < favs.length; i += 1) { if (favs[i].id === key) { idx = i; break; } }
+    var favAdded = false;
     if (idx >= 0) {
       favs.splice(idx, 1);
-      showToast('☆ 즐겨찾기에서 뺐어요');
     } else {
       var geo = null;
       try { geo = btn.getAttribute('data-fav-geo') ? JSON.parse(btn.getAttribute('data-fav-geo')) : null; } catch (err) { geo = null; }
-      favs.push({
+      var newFav = {
         id: key, name: btn.getAttribute('data-fav-name') || '', place: btn.getAttribute('data-fav-place') || '',
         geo: favNormalizeGeo(geo), cat: favCatInfo(btn.getAttribute('data-fav-cat'))[0]
-      });
+      };
+      var favPhone = btn.getAttribute('data-fav-phone') || '';
+      var favUrl = btn.getAttribute('data-fav-url') || '';
+      if (favPhone) { newFav.phone = favPhone; }
+      if (favUrl) { newFav.placeUrl = favUrl; }
+      favs.push(newFav);
+      favAdded = true;
+    }
+    var favSaved = store.set(KEY_FAV, favs);
+    if (favAdded && favSaved && favSaved.ok) {
       showToast('★ 즐겨찾기에 추가했어요');
       xpAwardFav(key);
+    } else if (favAdded) {
+      favs.pop();
+      store.set(KEY_FAV, favs);
+      showToast('즐겨찾기 저장 공간이 부족해 저장하지 못했어요');
+    } else {
+      showToast('☆ 즐겨찾기에서 뺐어요');
     }
-    store.set(KEY_FAV, favs);
     refreshFavButtons();
     renderFavsScreen();
     renderFavMarkers();
@@ -8177,7 +8353,7 @@ var TripStore = (function () {
     }
     var lab = el('div', 'cal-memo-lab');
     lab.appendChild(el('span', '', '📝 ' + sel + ' 날짜별 메모'));
-    lab.appendChild(el('small', '', '자동 저장'));
+    lab.appendChild(el('small', '', '자동 저장 · 5자 이상 +15 XP'));
     dayCard.appendChild(lab);
     var ta = el('textarea', 'memo-area');
     ta.id = 'cal-memo';
@@ -8194,7 +8370,7 @@ var TripStore = (function () {
     allCard.appendChild(el('h3', '', '📒 전체 여행 메모'));
     var alab = el('div', 'cal-memo-lab');
     alab.appendChild(el('span', '', '예약번호·짐·유의사항 등 자유 기록'));
-    alab.appendChild(el('small', '', '자동 저장'));
+    alab.appendChild(el('small', '', '자동 저장 · 5자 이상 +15 XP'));
     allCard.appendChild(alab);
     var ata = el('textarea', 'memo-area');
     ata.id = 'all-memo';
@@ -8207,7 +8383,7 @@ var TripStore = (function () {
     box.scrollTop = top0;
   }
   function cellsMemo(ymd) { return !!(memos[ymd] && String(memos[ymd]).trim()); }
-  function saveMemos() { store.set(KEY_MEMOS, memos); v10SyncActiveTrip(); }
+  function saveMemos() { var r = store.set(KEY_MEMOS, memos); v10SyncActiveTrip(); return !!(r && r.ok); }
   function onCalendarClick(ev) {
     var t = ev.target;
     var navB = t.closest ? t.closest('[data-cal-nav]') : null;
@@ -8250,14 +8426,12 @@ var TripStore = (function () {
       var d = t.getAttribute('data-memo-date') || cal.sel;
       if (!d) { return; }
       memos[d] = t.value;
-      saveMemos();
-      xpOnMemo(d, t.value);
+      if (saveMemos()) { xpOnMemo(d, t.value); }
       var cell = byId('screen-calendar').querySelector('.cal-cell[data-cal-date="' + d + '"]');
       if (cell) { cell.classList.toggle('has-memo', !!String(t.value || '').trim()); }
     } else if (t.id === 'all-memo') {
       memos.__all = t.value;
-      saveMemos();
-      xpOnMemo('all', t.value);
+      if (saveMemos()) { xpOnMemo('all', t.value); }
     }
   }
 
@@ -8912,12 +9086,28 @@ var TripStore = (function () {
   }
   function mapPickReverse(lat, lng, seq) {
     var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&limit=1&addressdetails=1&extratags=1&namedetails=1&accept-language=ko&zoom=18&lat=' + encodeURIComponent(lat.toFixed(7)) + '&lon=' + encodeURIComponent(lng.toFixed(7));
-    fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (res) {
+    var nomP = fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(function (res) {
       if (!res.ok) { throw new Error('HTTP ' + res.status); }
       return res.json();
-    }).then(function (j) {
+    }).catch(function () { return null; });
+    /* v10.3: 카카오 Geocoder가 한국 도로명/지번 주소를 주면 보강한다(실패 시 기존 Nominatim 유지) */
+    var kakaoP = kakaoCoord2Address(lat, lng);
+    Promise.all([nomP, kakaoP]).then(function (pair) {
       if (seq !== mapPick.seq) { return; }
-      var parsed = pickFromReverse(j);
+      var j = pair[0], ka = pair[1];
+      var hasKa = !!(ka && (ka.road || ka.jibun));
+      if (!j && !hasKa) {
+        mapPick.status = 'fail';
+        renderPickSheet();
+        return;
+      }
+      var parsed = pickFromReverse(j || {});
+      if (hasKa) {
+        var kAddr = ka.road || ka.jibun;
+        parsed.addr = kAddr;
+        parsed.extras = (parsed.extras || []).concat([{ icon: '📍', label: '카카오 주소', text: kAddr }]);
+        if (!parsed.name) { parsed.name = kAddr; }
+      }
       mapPick.status = 'ok';
       mapPick.name = parsed.name;
       mapPick.addr = parsed.addr;
@@ -9099,9 +9289,9 @@ var TripStore = (function () {
       day.steps.push(step);
       state.step = day.steps.length - 1;
     }
-    xpOnStepSaved(step, true);
     closePickSheet();
-    commit();
+    var savedOk = commit();
+    if (savedOk) { xpOnStepSaved(step, true); }
     showToast('DAY ' + (d + 1) + ' ' + (where === 'depart' ? '출발지' : '도착지(행선지)') + '로 「' + name + '」 추가 · 실제 도로 경로를 다시 그려요');
   }
   function pickAddFav() {
@@ -9112,8 +9302,8 @@ var TripStore = (function () {
     var key = favKey(name, geo);
     if (!findFav(key)) {
       favs.push({ id: key, name: name, place: mapPick.addr || '', geo: geo, cat: cat });
-      store.set(KEY_FAV, favs);
-      xpAwardFav(key);
+      var pickFavSaved = store.set(KEY_FAV, favs);
+      if (pickFavSaved && pickFavSaved.ok) { xpAwardFav(key); }
     }
     refreshFavButtons();
     renderFavsScreen();
@@ -9647,6 +9837,7 @@ var TripStore = (function () {
   var heroPos = null;
   var mateDraft = null;
   var xpState = { total: 0, claimed: {}, photos: [], updatedAt: 0 };
+  var shotPending = null;
   var levelBannerTimer = 0;
   var xpToastTimer = 0;
   function showXpToast(text, ms) {
@@ -9700,7 +9891,14 @@ var TripStore = (function () {
     return out;
   }
   function loadXpState() { xpState = normalizeXp(store.get(XP_KEY)); }
-  function saveXpState(touch) { if (touch !== false) { xpState.updatedAt = Date.now(); } store.set(XP_KEY, xpState); }
+  function saveXpState(touch) { if (touch !== false) { xpState.updatedAt = Date.now(); } var r = store.set(XP_KEY, xpState); return !!(r && r.ok); }
+  /* v10.3: XP는 확정 저장된 실제 행동에만 지급한다.
+     · 계획표·장소 사진은 고르기만 하거나 취소해도 0 (실제로 일정·즐겨찾기에 넣었을 때만)
+     · 방문 완료는 일정 카드의 [방문 완료 체크]를 눌렀을 때만 (다음으로 넘기기만 해도 0)
+     · 메모는 공백 제외 5자 이상 저장됐을 때만
+     · 여행 인증샷은 [저장하고 +25 XP] 확인 저장 시에만, 추억 사진첩은 저장 성공 시에만
+     · 같은 기록(id)은 1번만 지급 */
+  function xpMeaningful(text) { return String(text || '').replace(/\s+/g, '').length >= 5; }
   function xpClaimedCount(prefix) {
     var n = 0;
     Object.keys(xpState.claimed).forEach(function (k) { if (k.indexOf(prefix) === 0) { n += 1; } });
@@ -9729,9 +9927,15 @@ var TripStore = (function () {
   function awardXp(id, amount, label) {
     if (!id || !(amount > 0) || xpState.claimed[id]) { return 0; }
     var before = xpLevelInfo(xpState.total).level;
+    var prevTotal = xpState.total;
     xpState.claimed[id] = true;
-    xpState.total += amount;
-    saveXpState();
+    xpState.total = prevTotal + amount;
+    if (!saveXpState()) {
+      /* 저장소에 남기지 못했으면 XP도 올리지 않는다 */
+      delete xpState.claimed[id];
+      xpState.total = prevTotal;
+      return 0;
+    }
     var info = xpLevelInfo(xpState.total);
     showXpToast('+' + amount + ' XP · ' + label + ' · Lv.' + info.level + ' (' + info.into + '/' + info.need + ')', 3200);
     if (info.level > before) { levelUpCelebrate(info.level, before); }
@@ -9749,23 +9953,50 @@ var TripStore = (function () {
     if (!step) { return; }
     var sig = stepSigOf(step);
     if (isNew) { awardXp('step:' + sig, 15, '일정·장소 등록'); }
-    if (String(step.note || '').trim()) { awardXp('note:' + sig, 15, '메모·기록 작성'); }
+    if (xpMeaningful(step.note)) { awardXp('note:' + sig, 15, '메모·기록 작성'); }
   }
-  function xpAwardFav(key) { awardXp('fav:' + key, 10, '즐겨찾기 추가'); }
-  function xpOnVisit() {
-    var d = state.day, j = state.step;
-    if (j < 0 || !DAYS[d] || !DAYS[d].steps[j]) { return; }
-    awardXp('visit:' + stepSigOf(DAYS[d].steps[j]), 30, '방문 완료');
+  function xpAwardFav(key) { return awardXp('fav:' + key, 10, '즐겨찾기 추가'); }
+  /* v10.3: 방문 완료는 '다음' 넘기기로 주지 않는다 — 일정 카드의 [방문 완료 체크]를 눌렀을 때만 +30 */
+  function visitClaimed(d, j) {
+    var s = DAYS[d] && DAYS[d].steps && DAYS[d].steps[j];
+    return !!(s && xpState.claimed['visit:' + stepSigOf(s)]);
+  }
+  function visitBtnLabel(done) { return done ? '✓ 방문 완료' : '📍 방문 완료 체크 (+30 XP)'; }
+  function refreshVisitButtons() {
+    all('.timeline [data-act="visit"]').forEach(function (b) {
+      var li = b.closest('li');
+      var dayEl = b.closest('.day');
+      if (!li || !dayEl) { return; }
+      var d = Number(dayEl.getAttribute('data-d'));
+      var j = Number(li.getAttribute('data-j'));
+      var done = visitClaimed(d, j);
+      b.setAttribute('aria-pressed', done ? 'true' : 'false');
+      b.classList.toggle('done', done);
+      b.textContent = visitBtnLabel(done);
+    });
+  }
+  function xpOnVisitCheck(d, j) {
+    var step = DAYS[d] && DAYS[d].steps && DAYS[d].steps[j];
+    if (!step) { return 0; }
+    if (visitClaimed(d, j)) {
+      showToast('이미 방문 완료로 기록한 곳이에요');
+      return 0;
+    }
+    var got = awardXp('visit:' + stepSigOf(step), 30, '방문 완료');
+    refreshVisitButtons();
+    return got;
   }
   function xpOnMemo(key, value) {
-    if (!String(value || '').trim()) { return; }
-    awardXp('memo:' + key, 15, '메모·기록 작성');
+    if (!xpMeaningful(value)) { return 0; }
+    return awardXp('memo:' + key, 15, '메모·기록 작성');
   }
   function fileSig(file) { return [String(file && file.name || 'file'), Number(file && file.size) || 0, Number(file && file.lastModified) || 0].join('|'); }
+  /* v10.3: 사진 XP는 '실제로 저장이 끝난' 추억 사진첩·여행 인증샷(저장 확인)에만 준다.
+     계획표 OCR·장소 사진 가져오기는 사진을 고르는 것만으로 XP를 주지 않는다(실제로 일정·즐겨찾기에 넣었을 때만). */
   function xpAwardPhoto(kind, file) {
     if (!file) { return 0; }
     var id = 'photo:' + kind + ':' + fileSig(file);
-    var got = awardXp(id, 25, kind === 'ocr' ? '계획표 사진 OCR 업로드' : (kind === 'place' ? '장소 사진 가져오기' : '여행 인증샷 업로드'));
+    var got = awardXp(id, 25, kind === 'album' ? '추억 사진첩 사진 저장' : '여행 인증샷 저장');
     if (got) {
       xpState.photos.unshift({ id: id, name: String(file.name || '사진'), at: Date.now() });
       saveXpState();
@@ -9774,7 +10005,6 @@ var TripStore = (function () {
     }
     return got;
   }
-  function xpAwardOcrUpload(file) { return xpAwardPhoto('ocr', file); }
   function xpAwardShot(file) { return xpAwardPhoto('shot', file); }
 
   /* ---------- 내 캐릭터 (v9: 선택값·꾸미기 포함 영구 고정 저장) ---------- */
@@ -10035,6 +10265,16 @@ var TripStore = (function () {
     var box = byId('deco-editor');
     if (box) { box.innerHTML = decoEditorHtml(charState.deco || {}, 'data-deco-opt'); }
   }
+  function shotPendingHtml() {
+    var p = shotPending || {};
+    var kb = p.size ? (' (' + Math.max(1, Math.round(p.size / 1024)) + 'KB)') : '';
+    var dup = !!xpState.claimed['photo:shot:' + fileSig(p)];
+    return '<div class="shot-pending" id="shot-pending">' +
+      '<p class="shot-pending-name">선택한 사진 · <b>' + escHtml(p.name || '사진') + '</b>' + escHtml(kb) + '</p>' +
+      '<p class="shot-pending-note">' + (dup ? '이미 기록한 사진이에요. 같은 사진은 XP가 한 번만 지급돼요.' : '아직 저장 전이에요. [저장하고 +25 XP]를 눌러야 기록되고 XP가 지급돼요. 취소하면 XP는 오르지 않아요.') + '</p>' +
+      '<div class="shot-pending-acts"><button type="button" class="px-btn primary" id="shot-save" data-shot-act="save">저장하고 +25 XP</button><button type="button" class="px-btn" id="shot-cancel" data-shot-act="cancel">취소</button></div>' +
+      '</div>';
+  }
   function renderLevelPane() {
     var box = byId('level-body');
     if (!box) { return; }
@@ -10048,11 +10288,11 @@ var TripStore = (function () {
       nextTxt = later.length ? ('다음 해금은 Lv.' + later[0].lvl + ' · ' + later[0].emoji + ' ' + later[0].name + ' — ' + info.remain + ' XP 남음') : '모든 꾸미기 아이템을 해금했어요!';
     }
     var rows = [
-      ['🗓️ 여행 일정·장소 등록', '+15 XP', xpClaimedCount('step:')],
-      ['★ 명소·맛집·숙소 즐겨찾기 추가', '+10 XP', xpClaimedCount('fav:')],
-      ['📍 방문 완료 체크 (도착 →)', '+30 XP', xpClaimedCount('visit:')],
-      ['📝 메모·기록 작성', '+15 XP', xpClaimedCount('memo:') + xpClaimedCount('note:')],
-      ['📸 사진 업로드 (계획표 OCR·여행 인증샷)', '+25 XP', xpClaimedCount('photo:')]
+      ['🗓️ 일정·장소 등록 (실제 추가·저장된 일정만)', '+15 XP', xpClaimedCount('step:')],
+      ['★ 즐겨찾기 추가 (즐겨찾기에 저장된 곳만)', '+10 XP', xpClaimedCount('fav:')],
+      ['📍 방문 완료 체크 (일정 카드의 [방문 완료 체크]를 눌렀을 때만)', '+30 XP', xpClaimedCount('visit:')],
+      ['📝 메모·기록 (공백 제외 5자 이상 저장 시 1회)', '+15 XP', xpClaimedCount('memo:') + xpClaimedCount('note:')],
+      ['📸 사진 저장 (추억 사진첩·여행 인증샷 저장 성공 시)', '+25 XP', xpClaimedCount('photo:')]
     ];
     var guide = '<ul class="xp-guide">' + rows.map(function (r) {
       return '<li>' + r[0] + ' <span class="cnt">' + (r[2] ? r[2] + '회' : '아직') + '</span><b>' + r[1] + '</b></li>';
@@ -10065,12 +10305,14 @@ var TripStore = (function () {
         '<p class="xp-stats" id="xp-stats">경험치 ' + info.into + ' / ' + info.need + ' XP · 다음 레벨까지 ' + info.remain + ' XP</p>' +
         '<p class="xp-total" id="xp-total">누적 ' + info.total + ' XP · 레벨이 오를수록 필요 XP가 20씩 늘어요 (Lv.1→2는 40 XP)</p>' +
       '</div>' +
-      '<div class="look-sec"><p class="look-lab">경험치 받는 방법 — 같은 기록은 1번만 지급</p>' + guide + '</div>' +
+      '<div class="look-sec"><p class="look-lab">경험치 받는 방법 — 확정 저장된 행동에만, 같은 기록은 1번만 지급</p>' + guide +
+        '<p class="xp-honest" id="xp-honest">사진을 고르기만 하거나 중간에 취소하면 XP는 오르지 않아요. 계획표 사진(OCR)은 일정에 실제로 추가했을 때, 장소 사진은 즐겨찾기·일정에 실제로 넣었을 때만 받아요. 다음으로 넘기기만 해도 방문 완료 XP는 오르지 않아요.</p></div>' +
       '<div class="look-sec"><p class="look-lab">꾸미기 해금</p><p class="xp-unlock" id="xp-next-unlock">' + escHtml(nextTxt) + '</p></div>' +
       '<div class="look-sec"><p class="look-lab">📸 여행 인증샷 (+25 XP)</p>' +
-        '<label class="px-btn primary shot-btn" for="shot-file">📸 여행 인증샷 올리기 <span>+25 XP</span></label>' +
+        '<label class="px-btn primary shot-btn" for="shot-file">📸 여행 인증샷 사진 고르기</label>' +
         '<input type="file" id="shot-file" class="sr" accept="image/*" aria-label="여행 인증샷 사진 선택">' +
-        '<p class="xp-photos" id="xp-photos">' + (photos ? ('사진 ' + photos + '장 기록됨') : '아직 올린 사진이 없어요') + ' · 사진 내용은 어디에도 올리지 않고 올린 기록만 남겨요</p>' +
+        (shotPending ? shotPendingHtml() : '') +
+        '<p class="xp-photos" id="xp-photos">' + (photos ? ('사진 ' + photos + '장 기록됨') : '아직 기록한 사진이 없어요') + ' · 사진 내용은 어디에도 올리지 않고, [저장]을 눌러 기록한 사진에만 XP를 줘요</p>' +
       '</div>';
   }
   function mateDescOf(m) { return DotChar.descFor(DotChar.specFromChoice(m.choice, m.gender, m.age, m.seed, m.deco)); }
@@ -10197,6 +10439,7 @@ var TripStore = (function () {
   function setCharTab(tab) {
     if (['look', 'deco', 'mates', 'level'].indexOf(tab) < 0) { tab = 'look'; }
     charTabNow = tab;
+    if (tab !== 'level') { shotPending = null; }
     all('[data-char-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-char-tab') === tab ? 'true' : 'false'); });
     all('[data-char-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-char-pane') !== tab; });
     if (tab === 'look') { renderLookEditor(); }
@@ -10217,6 +10460,7 @@ var TripStore = (function () {
   }
   function openCharModal() {
     charReturn = doc.activeElement;
+    shotPending = null;
     var msg = byId('char-name-msg');
     if (msg) { msg.textContent = ''; }
     if (!charState) { charState = loadCharacter(); }
@@ -10659,7 +10903,8 @@ var TripStore = (function () {
       var f = t.files[0];
       t.value = '';
       if (!/^image\//.test(f.type || '')) { showToast('이미지 파일(사진·스크린샷)을 골라 주세요'); return; }
-      xpAwardShot(f);
+      /* v10.3: 고르기만 하면 XP 0 — 아래 [저장하고 +25 XP]를 눌렀을 때만 지급 */
+      shotPending = { name: String(f.name || '사진'), size: Number(f.size) || 0, lastModified: Number(f.lastModified) || 0 };
       renderLevelPane();
     }
   }
@@ -10668,6 +10913,26 @@ var TripStore = (function () {
     if (!t || !t.closest) { return; }
     var tab = t.closest('[data-char-tab]');
     if (tab) { setCharTab(tab.getAttribute('data-char-tab')); return; }
+    var shotAct = t.closest('[data-shot-act]');
+    if (shotAct) {
+      var sa = shotAct.getAttribute('data-shot-act');
+      if (sa === 'cancel') {
+        shotPending = null;
+        renderLevelPane();
+        showToast('인증샷 저장을 취소했어요 · XP는 오르지 않아요');
+        return;
+      }
+      if (sa === 'save') {
+        if (!shotPending) { return; }
+        var pend = shotPending;
+        shotPending = null;
+        var shotGot = xpAwardShot(pend);
+        renderLevelPane();
+        if (shotGot) { showToast('📸 여행 인증샷을 저장했어요'); }
+        else { showToast('이미 기록한 사진이에요 · 같은 사진은 XP가 한 번만 지급돼요'); }
+        return;
+      }
+    }
     var lf = t.closest('[data-look-f]');
     if (lf) { applyLookField(lf.getAttribute('data-look-f'), lf.getAttribute('data-v')); return; }
     var dopt = t.closest('[data-deco-opt]');
@@ -11568,9 +11833,9 @@ var TripStore = (function () {
     } else {
       h += '<p class="hc-empty">' + (sdi >= 0 ? '이 날 등록된 일정이 없어요. [지도·일정]에서 추가해 보세요.' : '이 날은 여행 일정(DAY)이 없어요. 메모는 자유롭게 남길 수 있어요.') + '</p>';
     }
-    h += '<label class="hc-lab" for="hh-cal-memo"><span>📝 ' + sel + ' 날짜별 메모</span><small>자동 저장 · +15 XP</small></label>';
+    h += '<label class="hc-lab" for="hh-cal-memo"><span>📝 ' + sel + ' 날짜별 메모</span><small>자동 저장 · 5자 이상 +15 XP</small></label>';
     h += '<textarea class="memo-area" id="hh-cal-memo" data-hc-memo-date="' + sel + '" rows="3" placeholder="예: 18시 호텔 체크인, 저녁은 흑돼지 거리…" aria-label="' + sel + ' 날짜별 메모">' + escHtml(memos[sel] || '') + '</textarea></div>';
-    h += '<div class="hc-card"><h3 class="hc-all-h">📒 여행 전체 메모</h3><p class="hc-sub">예약번호·짐·유의사항 등 자유 기록 · 자동 저장 · +15 XP</p>';
+    h += '<div class="hc-card"><h3 class="hc-all-h">📒 여행 전체 메모</h3><p class="hc-sub">예약번호·짐·유의사항 등 자유 기록 · 자동 저장 · 5자 이상 쓰면 +15 XP (1회)</p>';
     h += '<textarea class="memo-area" id="hh-all-memo" rows="4" placeholder="예: 렌터카 예약번호 / 우비 챙기기 / 24시간 패스…" aria-label="전체 여행 메모">' + escHtml(memos.__all || '') + '</textarea></div>';
     box.innerHTML = h;
     if (rec && v10CalFocusedMemo) { v10CalFocusedMemo = false; setTimeout(function () { var ta = byId('hh-cal-memo'); if (ta) { try { ta.scrollIntoView({ block: 'center' }); ta.focus({ preventScroll: true }); } catch (e) {} } }, 40); }
@@ -11590,10 +11855,10 @@ var TripStore = (function () {
     if (!box) { return; }
     var h = '';
     h += '<div class="ha-head"><div><h2>🖼 추억 사진첩</h2><p>사진 ' + v10Album.length + '장 · 이 기기에만 안전하게 저장돼요</p></div></div>';
-    h += '<div class="ha-add-card"><label class="ha-add-btn" for="hh-album-file">📷 사진 추가 <span>+25 XP</span></label><input type="file" id="hh-album-file" class="sr" accept="image/*" aria-label="사진 추가">' +
+    h += '<div class="ha-add-card"><label class="ha-add-btn" for="hh-album-file">📷 사진 추가 <span>저장 시 +25 XP</span></label><input type="file" id="hh-album-file" class="sr" accept="image/*" aria-label="사진 추가">' +
       '<div class="field"><label for="hh-album-caption">한 줄 메모 (선택)</label><input class="input" id="hh-album-caption" type="text" maxlength="40" placeholder="예: 해운대 바다 🌊" autocomplete="off"></div>' +
       '<div class="field"><label for="hh-album-trip">여행 선택</label><select class="input" id="hh-album-trip">' + v10AlbumTripOptions() + '</select></div>' +
-      '<p class="as-note">사진은 자동으로 900px·500KB 안팎으로 압축돼 기기 안(IndexedDB)에 저장되고, 같은 사진은 XP가 한 번만 지급돼요.</p></div>';
+      '<p class="as-note">사진은 자동으로 900px·500KB 안팎으로 압축돼 기기 안(IndexedDB)에 저장되고, 저장이 끝난 사진에만 +25 XP를 한 번 지급해요(같은 사진은 중복 지급 없음).</p></div>';
     h += '<div class="ha-chips" role="group" aria-label="여행별 사진 필터"><button type="button" class="tl-chip" data-album-filter="all" aria-pressed="' + (hhAlbumFilter === 'all') + '">전체 <b>' + v10Album.length + '</b></button>';
     v10Trips.forEach(function (r) {
       var n = v10PhotoCount(r.id);
@@ -12090,8 +12355,7 @@ var TripStore = (function () {
       var d = t.getAttribute('data-hc-memo-date') || v10Cal.sel;
       if (!d) { return; }
       memos[d] = t.value;
-      saveMemos();
-      xpOnMemo(d, t.value);
+      if (saveMemos()) { xpOnMemo(d, t.value); }
       var vbox = byId('hh-view-cal');
       if (vbox) {
         var cell = vbox.querySelector('.cal-cell[data-hc-date="' + d + '"]');
@@ -12099,8 +12363,7 @@ var TripStore = (function () {
       }
     } else if (t.id === 'hh-all-memo') {
       memos.__all = t.value;
-      saveMemos();
-      xpOnMemo('all', t.value);
+      if (saveMemos()) { xpOnMemo('all', t.value); }
     }
   }
   function onHubChange(ev) {
@@ -12519,16 +12782,39 @@ var TripStore = (function () {
     if (addr && out.indexOf(addr) < 0) { out.push(addr); }
     return out;
   }
+  /* v10.3: 카카오 Places 결과를 OCR 후보 행에 반영 — OCR이 이미 읽은 주소·전화·영업시간은 덮어쓰지 않는다. */
+  function focrApplyKakao(r, d, keepCat) {
+    if (!r || !d) { return false; }
+    var lat = parseFloat(d.y), lon = parseFloat(d.x);
+    if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+      r.geo = [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6];
+    }
+    var addr = String(d.road_address_name || d.address_name || '').trim();
+    if (!r.address && addr) { r.address = addr.slice(0, 80); }
+    if (!r.phone && d.phone) { r.phone = String(d.phone).replace(/[^0-9+\-(). ]/g, '').trim(); }
+    if (d.place_url && !r.placeUrl) { r.placeUrl = String(d.place_url).trim(); }
+    if (d.place_name && !r.kakaoName) { r.kakaoName = String(d.place_name).trim(); }
+    if (!keepCat) {
+      var catKey = kakaoCatToKey(d.category_name);
+      if (catKey && !r.catTouched) { r.cat = catKey; }
+    }
+    r.source = 'kakao';
+    return !!r.geo || !!r.address;
+  }
+  /* v10.3: ① <지역> <이름> → ② 이름만 → ③ OCR 주소 순. 각 단계에서 카카오 Places 1순위 → 없으면 Nominatim 폴백. */
   function focrLookupSeq(queries) {
     var i = 0;
     function attempt() {
-      if (i >= queries.length) { return Promise.resolve([]); }
+      if (i >= queries.length) { return Promise.resolve({ kakao: null, list: [] }); }
       var q = queries[i];
       i += 1;
-      return focrNominatim(q).then(function (list) {
-        if (Array.isArray(list) && list.length) { return list; }
-        if (i >= queries.length) { return []; }
-        return focrSleep(1100).then(attempt);
+      return kakaoKeywordSearch(q).then(function (klist) {
+        if (klist && klist.length) { return { kakao: klist[0], list: [] }; }
+        return focrNominatim(q).then(function (list) {
+          if (Array.isArray(list) && list.length) { return { kakao: null, list: list }; }
+          if (i >= queries.length) { return { kakao: null, list: [] }; }
+          return focrSleep(1100).then(attempt);
+        });
       });
     }
     return attempt();
@@ -12543,7 +12829,16 @@ var TripStore = (function () {
       return Promise.resolve();
     }
     r.unverified = false;
-    return focrLookupSeq(queries).then(function (list) {
+    return focrLookupSeq(queries).then(function (res) {
+      var kdoc = res && res.kakao;
+      var list = (res && res.list) || [];
+      if (kdoc) {
+        focrApplyKakao(r, kdoc);
+        r.lookup = 'done';
+        r.unverified = false;
+        if (!r.userTouched) { r.checked = true; }
+        return;
+      }
       if (!Array.isArray(list) || !list.length) {
         r.lookup = 'fail';
         r.unverified = !focrRowHasContact(r);
@@ -12551,6 +12846,7 @@ var TripStore = (function () {
         return;
       }
       focrApplyResult(r, list[0]);
+      r.source = 'nominatim';
       r.lookup = 'done';
       r.unverified = false;
       if (!r.userTouched) { r.checked = true; }
@@ -12570,6 +12866,12 @@ var TripStore = (function () {
     var reg = focrRegionShort();
     if (reg && q.indexOf(reg) < 0) { q += ' ' + reg; }
     return 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q || '');
+  }
+  function focrKakaoHref(name) {
+    var q = String(name || '').trim();
+    var reg = focrRegionShort();
+    if (reg && q.indexOf(reg) < 0) { q += ' ' + reg; }
+    return 'https://map.kakao.com/link/search/' + encodeURIComponent(q || '');
   }
   function focrPill(text, cls) {
     return el('span', 'focr-pill' + (cls ? ' ' + cls : ''), text);
@@ -12608,6 +12910,7 @@ var TripStore = (function () {
     var card = el('article', 'focr-row' + (r.checked ? '' : ' off'));
     card.setAttribute('data-frow', r.id);
     card.setAttribute('data-lookup', r.lookup || 'idle');
+    card.setAttribute('data-src', r.source || '');
     var top = el('div', 'focr-top');
     var chk = el('input', 'focr-chk');
     chk.type = 'checkbox';
@@ -12669,6 +12972,12 @@ var TripStore = (function () {
     nav.setAttribute('data-fact', 'naver');
     nav.href = focrNaverHref(r.name);
     tools.appendChild(nav);
+    var kkl = el('a', 'focr-kk', 'K 카카오맵');
+    kkl.target = '_blank';
+    kkl.rel = 'noopener noreferrer';
+    kkl.setAttribute('data-fact', 'kakao');
+    kkl.href = r.placeUrl || focrKakaoHref(r.name);
+    tools.appendChild(kkl);
     card.appendChild(tools);
     return card;
   }
@@ -12696,6 +13005,7 @@ var TripStore = (function () {
     var card = box ? box.querySelector('[data-frow="' + r.id + '"]') : null;
     if (!card) { return; }
     card.setAttribute('data-lookup', r.lookup || 'idle');
+    card.setAttribute('data-src', r.source || '');
     card.classList.toggle('off', !r.checked);
     var ck = card.querySelector('[data-fact="check"]');
     if (ck) { ck.checked = !!r.checked; }
@@ -12703,12 +13013,16 @@ var TripStore = (function () {
       var inp = card.querySelector('[data-fact="' + k + '"]');
       if (inp && !inp.value && r[k]) { inp.value = r[k]; }
     });
+    var csel = card.querySelector('[data-fact="cat"]');
+    if (csel && r.cat) { csel.value = r.cat; }
     var old = card.querySelector('[data-frow-status]');
     if (old && old.parentNode) { old.parentNode.replaceChild(focrRowStatusNode(r), old); }
     var lb = card.querySelector('[data-fact="lookup"]');
     if (lb) { lb.disabled = r.lookup === 'pending'; }
     var nv = card.querySelector('[data-fact="naver"]');
     if (nv) { nv.href = focrNaverHref(r.name); }
+    var kkl = card.querySelector('[data-fact="kakao"]');
+    if (kkl) { kkl.href = r.placeUrl || focrKakaoHref(r.name); }
     focrUpdateSummary();
   }
   function focrSetProgress(text, pct) {
@@ -12799,7 +13113,6 @@ var TripStore = (function () {
     focrRenderRows();
     focrAutoLookup();
   }
-  function xpAwardPhotoPlace(file) { return xpAwardPhoto('place', file); }
   function focrRunFiles(files) {
     var list = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type || ''); });
     var err = byId('focr-err');
@@ -12826,7 +13139,7 @@ var TripStore = (function () {
         return w.recognize(f).then(function (res) {
           if (seq !== focr.seq) { return null; }
           texts.push((res && res.data && res.data.text) || '');
-          xpAwardPhotoPlace(f);
+          /* v10.3: 장소 사진을 고르기만 해도 주던 +25 XP 제거 — 즐겨찾기·일정에 실제로 추가 확정했을 때만 지급 */
           idx += 1;
           return step();
         });
@@ -12856,7 +13169,7 @@ var TripStore = (function () {
     var picked = focr.rows.filter(function (r) { return r.checked && String(r.name || '').trim(); });
     if (!picked.length) { err.textContent = '즐겨찾기에 추가할 장소를 하나 이상 체크하고 이름을 입력해 주세요.'; return; }
     err.textContent = '';
-    var added = 0, updated = 0, skipped = 0;
+    var added = 0, updated = 0, skipped = 0, addedIds = [];
     picked.forEach(function (r) {
       var name = focrCleanName(String(r.name || '').trim()).replace(/\s+/g, ' ');
       var cat = r.cat;
@@ -12874,6 +13187,7 @@ var TripStore = (function () {
         if (phone && !existing.phone) { existing.phone = phone; changed = true; }
         if (hours && !existing.hours) { existing.hours = hours; changed = true; }
         if (geo && !existing.geo) { existing.geo = geo; changed = true; }
+        if (r.placeUrl && !existing.placeUrl) { existing.placeUrl = r.placeUrl; changed = true; }
         if (changed) { updated += 1; } else { skipped += 1; }
         return;
       }
@@ -12883,14 +13197,19 @@ var TripStore = (function () {
         while (findFav(id + '~' + n)) { n += 1; }
         id = id + '~' + n;
       }
-      favs.push({
+      var newFav = {
         id: id, name: name, place: address || '', geo: geo, cat: cat,
         address: address, phone: phone, hours: hours, src: 'photo', createdAt: Date.now()
-      });
+      };
+      if (r.placeUrl) { newFav.placeUrl = r.placeUrl; }
+      if (r.kakaoName) { newFav.kakaoName = r.kakaoName; }
+      favs.push(newFav);
+      addedIds.push(id);
       added += 1;
-      xpAwardFav(id);
     });
-    store.set(KEY_FAV, favs);
+    var favSaved = store.set(KEY_FAV, favs);
+    /* v10.3: 즐겨찾기에 실제로 저장된 곳에만 +10 XP (사진을 고른 것만으로는 지급하지 않음) */
+    if (favSaved && favSaved.ok) { addedIds.forEach(function (fid) { xpAwardFav(fid); }); }
     refreshFavButtons();
     renderFavsScreen();
     renderFavMarkers();
@@ -13001,6 +13320,8 @@ var TripStore = (function () {
           r.name = t.value;
           var nv = card.querySelector('[data-fact="naver"]');
           if (nv) { nv.href = focrNaverHref(r.name); }
+          var kkl = card.querySelector('[data-fact="kakao"]');
+          if (kkl) { kkl.href = focrKakaoHref(r.name); }
           focrUpdateSummary();
         } else if (fact === 'address' || fact === 'phone' || fact === 'hours') { r[fact] = t.value; }
       });
@@ -13016,7 +13337,7 @@ var TripStore = (function () {
           r.checked = !!t.checked;
           r.userTouched = true;
           focrUpdateRowDom(r);
-        } else if (fact === 'cat') { r.cat = t.value; }
+        } else if (fact === 'cat') { r.cat = t.value; r.catTouched = true; }
         else if (fact === 'address' || fact === 'phone' || fact === 'hours') { r[fact] = t.value; focrUpdateRowDom(r); }
       });
     }
@@ -13077,14 +13398,14 @@ var TripStore = (function () {
     var step = {
       title: f.name, kind: favCatToKind(f.cat), meal: null, geo: geo, mode: 'walk', move: null,
       time: '', note: favInfoNote(f), place: address || f.place || '',
-      phone: phone, address: address, hours: hours, favId: f.id,
+      phone: phone, address: address, hours: hours, favId: f.id, kakaoUrl: f.placeUrl || '',
       gmap: geo ? { href: mapsHref(geo) } : null, fromSearch: true, fromFav: true
     };
     DAYS[d].steps.push(step);
     state.day = d;
     state.step = DAYS[d].steps.length - 1;
-    xpOnStepSaved(step, true);
-    commit();
+    var savedOk = commit();
+    if (savedOk) { xpOnStepSaved(step, true); }
     showToast('DAY ' + (d + 1) + ' 일정에 「' + f.name + '」을 넣었어요');
     return true;
   }
@@ -13114,8 +13435,10 @@ var TripStore = (function () {
     if (!name) { return Promise.resolve(); }
     var queries = focrLookupQueries(name, f.address);
     if (!queries.length) { return Promise.resolve(); }
-    return focrLookupSeq(queries).then(function (list) {
-      if (Array.isArray(list) && list.length && f) { focrApplyResult(f, list[0]); }
+    return focrLookupSeq(queries).then(function (res) {
+      if (!f || !res) { return; }
+      if (res.kakao) { focrApplyKakao(f, res.kakao, true); }
+      else if (Array.isArray(res.list) && res.list.length) { focrApplyResult(f, res.list[0]); }
     }).catch(function () { /* 못 찾아도 지역 좌표로 추가한다 */ });
   }
   function favAddWithLookup(id, dayIdx) {
@@ -13291,7 +13614,7 @@ var TripStore = (function () {
       var links = [
         ['nv', '네이버 정보', 'https://search.naver.com/search.naver?query=' + enc(q)],
         ['nv', '네이버 지도', 'https://map.naver.com/p/search/' + enc(q)],
-        ['kk', '카카오맵', 'https://map.kakao.com/link/search/' + enc(q)]
+        ['kk', '카카오맵', f.placeUrl || ('https://map.kakao.com/link/search/' + enc(q))]
       ];
       links.forEach(function (d) {
         var a = el('a', d[0], d[1]);
@@ -13379,6 +13702,7 @@ var TripStore = (function () {
       if (act === 'down') { moveStep(d, j, 1); return; }
       if (act === 'edit-step') { openStepEditor(d, j); return; }
       if (act === 'del-step') { deleteStep(d, j); return; }
+      if (act === 'visit') { xpOnVisitCheck(d, j); return; }
       return;
     }
     var choice = t.closest ? t.closest('.choice') : null;
