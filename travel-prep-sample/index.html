@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-+hnYKwqSNbB4HHYbWAEzSIFdh4JOTeVWj+91Gm1ULyE='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-SHcLg8OFY31fjjgWRWMzvvWmGGzjvh3QQ4ao39hi/+g='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13248,6 +13248,12 @@ var TripStore = (function () {
       }
       add((reg && nm.indexOf(reg) < 0) ? (reg + ' ' + nm) : nm);
       add(nm);
+      /* v10.7: 붙여 쓴 변형("리틀프린스 뮤지엄" → "리틀프린스뮤지엄") 보정 조회 */
+      var compactNm = nm.replace(/\s+/g, '');
+      if (compactNm !== nm && compactNm.length >= 3) {
+        add((reg && compactNm.indexOf(reg) < 0) ? (reg + ' ' + compactNm) : compactNm);
+        add(compactNm);
+      }
       var head = focrHeadToken(nm);
       if (head && head !== nm) {
         add((reg && head.indexOf(reg) < 0) ? (reg + ' ' + head) : head);
@@ -13258,6 +13264,12 @@ var TripStore = (function () {
         var pre = parts.slice(0, -1).join(' ');
         add((reg && pre.indexOf(reg) < 0) ? (reg + ' ' + pre) : pre);
         add(pre);
+      }
+      /* v10.7: 꼬리 업종어가 잘린 원문("대포동산횟집" → "대포동산")도 마지막에 다시 찾는다 */
+      var rawBare = focrCleanLine(rawName || '').trim();
+      if (rawBare && !/\s/.test(rawBare) && /^[가-힣A-Za-z0-9&'.\-]+$/.test(rawBare)
+          && focrNormName(rawBare) !== focrNormName(nm) && focrValidName(rawBare)) {
+        add((reg && rawBare.indexOf(reg) < 0) ? (reg + ' ' + rawBare) : rawBare);
       }
     }
     if (addr) { add(addr); }
