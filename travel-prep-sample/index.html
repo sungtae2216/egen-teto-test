@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-0N5XBy0zoGLJDmXCOX7aDlQLzQ6OndR7Kr1NffYjz2s='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-wLcTDJElXy81QVNvO0z9AiGJ2aSzWgzF9tGpjxgYwuw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13360,10 +13360,11 @@ var TripStore = (function () {
     score += FOCR_KAKAO_GROUP_BONUS[g] || 0;
     var paddr = String(d.road_address_name || '') + ' ' + String(d.address_name || '');
     var reg = ctx.region || '';
+    var mismatch = false;
     if (reg && paddr.replace(/\s+/g, '').indexOf(reg) >= 0) { score += 15; }
     else {
       var prov = focrProvinceKey(paddr), regProv = focrProvinceKey(reg);
-      if (prov && regProv && prov !== regProv) { score -= 25; }
+      if (prov && regProv && prov !== regProv) { score -= 25; mismatch = true; }
     }
     var genericOnly = !!FOCR_KAKAO_GENERIC[focrNormName(ctx.name)];
     var ok = false;
@@ -13372,14 +13373,16 @@ var TripStore = (function () {
     else if (sim >= 0.62) { ok = true; }
     else if (am && sim >= 0.5) { ok = true; }
     if (genericOnly && !pm && !am) { ok = false; }
-    return { score: score, sim: sim, pm: pm, am: am, ok: ok };
+    /* v10.6: 현재 여행 지역과 다른 시·도 후보는 전화·주소 근거 없이는 자동 연결하지 않는다(제주 여행 중 서울 동명이 식당 오매칭 차단) */
+    if (mismatch && !pm && !am) { ok = false; }
+    return { score: score, sim: sim, pm: pm, am: am, ok: ok, mismatch: mismatch };
   }
   function focrPickKakao(list, ctx, relax) {
     var best = null;
     (list || []).forEach(function (d) {
       var sc = focrKakaoScore(d, ctx);
       if (relax) {
-        sc.ok = sc.ok || sc.pm || sc.sim >= 0.5 || (sc.am && (sc.sim >= 0.4 || ctx.orphan));
+        sc.ok = sc.ok || sc.pm || (!sc.mismatch && (sc.sim >= 0.5 || (sc.am && (sc.sim >= 0.4 || ctx.orphan))));
       }
       if (!sc.ok) { return; }
       if (!best || sc.score > best.score) { best = { doc: d, score: sc.score, sim: sc.sim, pm: sc.pm, am: sc.am }; }
@@ -13394,6 +13397,7 @@ var TripStore = (function () {
       if (seen[id]) { return; }
       seen[id] = true;
       var sc = focrKakaoScore(d, ctx);
+      if (sc.mismatch && !sc.pm && !sc.am) { return; }
       if (sc.sim >= 0.5 || sc.pm || sc.am) { out.push({ d: d, score: sc.score }); }
     });
     out.sort(function (a, b) { return b.score - a.score; });
