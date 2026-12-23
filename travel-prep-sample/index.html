@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-OZ9E7MpkkNdsXoTtUHZ+fW1Ves/ZOotsR4hxlTNYvqM='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-YePAwpoAJIxRzKpvd8paWhUDM48MSQ3EWE/9jGZikCQ='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1590,6 +1590,50 @@
   .xp-honest { margin: 8px 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.5; }
   .focr-kk { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 10px; border-radius: 10px; background: #fff6c9; color: #5c4a00; border: 1px solid #f0dc7a; font-size: 0.74rem; font-weight: 800; text-decoration: none; }
   .focr-kk[hidden] { display: none; }
+
+  /* --- v10.5: OCR 미리보기 모바일 390/360 가로 오버플로 0px · 메모 입력 · 제외된 글자 --- */
+  .focr-panel { width: 100%; max-width: min(560px, 100vw); min-width: 0; box-sizing: border-box; overflow-x: hidden; }
+  .focr-panel .modal-head { min-width: 0; }
+  .focr-panel .modal-head > div { min-width: 0; }
+  .focr-panel .modal-head h2 { overflow-wrap: anywhere; }
+  .focr-preview { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-head { min-width: 0; max-width: 100%; }
+  .focr-head h3, .focr-head p { overflow-wrap: anywhere; }
+  .focr-note, .focr-lookup-note { max-width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; word-break: keep-all; }
+  .focr-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-top { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-top .focr-name { flex: 1 1 0%; width: 0; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .focr-del { flex: 0 0 34px; width: 34px; min-width: 34px; min-height: 34px; box-sizing: border-box; }
+  .focr-mid { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-cat { max-width: 100%; box-sizing: border-box; }
+  .focr-status { display: inline-flex; gap: 4px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+  .focr-pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .focr-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-field > span { min-width: 0; overflow-wrap: anywhere; }
+  .focr-field input { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-tools { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-tools > * { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-manual, .focr-preview .px-btn.primary.big { width: 100%; max-width: 100%; box-sizing: border-box; }
+  #focr-raw, .ocr-raw { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .ocr-raw textarea, #focr-raw-text { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .focr-memo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; }
+  .focr-memo-label { font-size: 0.76rem; font-weight: 800; color: var(--sub); }
+  .focr-memo-text { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; font-size: 0.86rem; min-height: 76px; resize: vertical; line-height: 1.5; padding: 9px 11px; border-radius: 12px; }
+  .focr-memo-btn { width: 100%; max-width: 100%; justify-content: center; min-height: 42px; border-radius: 12px; font-size: 0.86rem; box-sizing: border-box; }
+  .focr-rejected { margin-top: 8px; background: #fff; border: 1px dashed #cdd8e8; border-radius: 14px; padding: 8px 10px; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .focr-rejected[hidden] { display: none; }
+  .focr-rejected summary { cursor: pointer; font-size: 0.8rem; font-weight: 800; color: var(--sub); padding: 2px 0; overflow-wrap: anywhere; }
+  .focr-rejected-note { margin: 4px 0 6px; font-size: 0.68rem; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+  .focr-rejected-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; max-width: 100%; min-width: 0; }
+  .focr-rej-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 6px 8px; border-radius: 10px; background: #f7f9fc; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .focr-rej-text { font-size: 0.76rem; font-weight: 700; color: var(--sub); overflow-wrap: anywhere; word-break: break-all; min-width: 0; }
+  .focr-rej-why { font-size: 0.62rem; font-weight: 800; color: var(--muted); background: #eef2f7; border-radius: 999px; padding: 1px 7px; white-space: nowrap; justify-self: start; }
+  .focr-rej-item .focr-rej-add { grid-column: 1 / -1; justify-content: center; min-height: 32px; font-size: 0.72rem; border-radius: 9px; padding: 4px 8px; box-sizing: border-box; max-width: 100%; }
+  @supports (-webkit-touch-callout: none) {
+    .focr-panel .focr-name, .focr-panel .focr-field input, .focr-panel .focr-memo-text, .focr-panel .ocr-raw textarea { font-size: 16px; }
+  }
   /* --- v10.4: 도장 찍기(스탬프 투어) 현장 인증 --- */
   .timeline .stamp-btn { margin: 2px 0 8px 6px; min-height: 40px; font-size: 0.82rem; border-color: #e8c9c2; color: #a13d2c; background: #fff6f2; }
   .timeline .stamp-btn.done { background: #f6ece9; border-color: #d9a79c; color: #8a3a2a; }
@@ -1925,7 +1969,7 @@
       <button type="button" class="modal-close" id="focr-close" aria-label="닫기">×</button>
     </div>
     <section class="ocr-pick" aria-label="맛집·장소 사진 고르기">
-      <p class="ocr-guide">네이버 플레이스 캡처·지도·간판·명함 사진을 고르면 가게·장소 이름과 주소·전화·영업시간을 읽어 즐겨찾기 후보로 모아요. 여러 장을 한 번에 고를 수 있고, 글자 인식은 이 브라우저 안에서만 무료로 처리돼요.</p>
+      <p class="ocr-guide">카카오맵·네이버 플레이스 캡처, 메모, 일러스트 지도, 식당 이름만 있는 사진 모두 좋아요. 사진에서 가게·장소 이름과 주소·전화·영업시간을 읽고, 이름만 있어도 카카오맵·네이버 정보에서 주소·전화·좌표를 찾아 즐겨찾기 후보로 모아요. 여러 장을 한 번에 고를 수 있고, 글자 인식은 이 브라우저 안에서만 무료로 처리돼요.</p>
       <label class="ocr-file-btn" for="focr-file"><span aria-hidden="true">📷</span> 사진 선택 · 여러 장 가능</label>
       <input type="file" id="focr-file" class="sr ocr-file-input" accept="image/*" multiple aria-label="맛집·장소 사진 선택 (여러 장 가능)">
       <p class="ocr-file-name" id="focr-file-name"></p>
@@ -1933,12 +1977,22 @@
         <div class="ocr-bar"><span id="focr-bar-fill"></span></div>
         <p class="ocr-prog-text" id="focr-prog-text" role="status" aria-live="polite">사진에서 글자 읽는 중…</p>
       </div>
+      <div class="focr-memo" id="focr-memo-box">
+        <label class="focr-memo-label" for="focr-memo-text">📝 메모·식당 이름으로 찾기 (한 줄에 한 곳씩)</label>
+        <textarea class="input focr-memo-text" id="focr-memo-text" rows="3" placeholder="송원참치&#10;골막식당&#10;성심조림 제주공항점" aria-label="메모·식당 이름 (한 줄에 한 곳씩)"></textarea>
+        <button type="button" class="px-btn focr-memo-btn" id="focr-memo-run">🔍 이름으로 자동 찾기</button>
+      </div>
       <p class="search-status err" id="focr-err" role="alert"></p>
     </section>
     <section class="focr-preview" id="focr-preview" hidden aria-label="인식한 장소 미리보기">
       <div class="focr-head"><h3>인식한 장소 미리보기</h3><p id="focr-summary" role="status"></p></div>
       <p class="focr-note">배경이 복잡한 지도 이미지는 글자가 일부 빠질 수 있어요. 빠진 곳은 직접 추가하거나 수정해 주세요.</p>
       <div id="focr-rows" class="focr-rows"></div>
+      <details class="focr-rejected" id="focr-rejected" hidden>
+        <summary id="focr-rejected-sum">확인 필요 · 제외된 글자 (0건)</summary>
+        <p class="focr-rejected-note">지도(카카오·OSM)에서 확인되지 않았거나 장소 이름이 아닌 글자예요. 진짜 가게라면 [목록에 추가]로 옮겨 주세요.</p>
+        <ul class="focr-rejected-list" id="focr-rejected-list"></ul>
+      </details>
       <button type="button" class="px-btn focr-manual" id="focr-add-manual">+ 직접 한 곳 추가</button>
       <details class="ocr-raw" id="focr-raw">
         <summary>인식 결과 텍스트 보기·고치기</summary>
@@ -1946,7 +2000,7 @@
         <textarea class="input ocr-raw-text" id="focr-raw-text" rows="6" aria-label="사진에서 인식한 텍스트"></textarea>
         <button type="button" class="px-btn" id="focr-reparse">이 텍스트로 다시 정리</button>
       </details>
-      <p class="focr-lookup-note">주소·전화·좌표·카테고리는 카카오 로컬(Places)에서 먼저 찾고, 못 찾으면 OpenStreetMap Nominatim에서 대신 찾아요(한 번에 8곳까지). 이름으로 못 찾으면 주소로 다시 찾고, 주소·전화가 없는데 못 찾은 곳은 체크를 풀어 둬요. 작은 식당은 전화번호가 없을 수 있어 [네이버 정보]로 확인해 주세요.</p>
+      <p class="focr-lookup-note">주소·전화·좌표·카테고리는 카카오 로컬(Places · 카카오맵)에서 먼저 찾고, 못 찾으면 OpenStreetMap Nominatim에서 대신 찾아요(한 번에 8곳까지). 사진·메모에 이름만 있어도 찾고, 이름으로 못 찾으면 공백 앞 상호 → 주소 순으로 다시 찾아요. 지도에서 확인되지 않은 이름은 아래 [확인 필요 · 제외된 글자]로 모아 둬요. 작은 식당은 전화번호가 없을 수 있어 [네이버 정보]·[카카오맵]으로 확인해 주세요.</p>
       <button type="button" class="px-btn primary big" id="focr-save">즐겨찾기에 추가 (0곳)</button>
     </section>
   </div>
@@ -3677,8 +3731,11 @@ var TripStore = (function () {
     var parts = full.split(/\s*,\s*/);
     return parts.slice(1).filter(function (p) { return p && !/\d/.test(p) && !isCountryToken(p); }).slice(0, 3).join(', ');
   }
-  /* 카카오 category_name(예: '음식점 > 한식 > 국수') → 이 앱 카테고리 키 */
-  function kakaoCatToKey(catName) {
+  /* 카카오 category_group_code / category_name(예: '음식점 > 한식 > 국수') → 이 앱 카테고리 키 */
+  function kakaoCatToKey(catName, groupCode) {
+    var g = String(groupCode || '').trim().toUpperCase();
+    var byGroup = { FD6: 'food', CE7: 'cafe', AT4: 'sight', CT1: 'sight', AD5: 'stay', MT1: 'shop', CS2: 'shop' };
+    if (byGroup[g]) { return byGroup[g]; }
     var c = String(catName || '');
     if (/카페|커피|디저트|베이커리|제과/.test(c)) { return 'cafe'; }
     if (/숙박|호텔|모텔|펜션|리조트|게스트하우스/.test(c)) { return 'stay'; }
@@ -5546,7 +5603,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.4';
+  var APP_VERSION = 'v10.5';
   var APP_VERSION_DATE = '2026-12-23';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -12548,7 +12605,7 @@ var TripStore = (function () {
   var FOCR_UI_WORDS = ['리뷰', '길찾기', '거리뷰', '저장', '공유', '지도', '복사', '전화', '예약', '주문', '톡톡', '찜', '신고', '더보기',
     '닫기', '뒤로', '검색', '메뉴', '홈', '사진', '정보', '블로그', '카페', '식당', '맛집', '명소', '숙소', '쇼핑', '영업종료', '영업시작',
     '영업시간', '포장', '주차', '유아의자', '화장실', '단체', '안심식당', '쿠폰', '전체', '접기', '펼치기'];
-  var focr = { open: false, opener: null, seq: 0, busy: false, rows: [], idSeq: 0, autoUsed: 0, dayFavId: '' };
+  var focr = { open: false, opener: null, seq: 0, busy: false, rows: [], rejected: [], idSeq: 0, autoUsed: 0, dayFavId: '' };
   var favStatusFilter = 'all';
 
   function focrRowById(id) {
@@ -12574,9 +12631,16 @@ var TripStore = (function () {
     if (/^[\-_=~*·•.…\s]{2,}$/.test(s)) { return ''; }
     return s;
   }
-  /* ---------- v10.2: 광고·배너·일반 문장 잡음 거르기 ---------- */
+  /* ---------- v10.5: 엄격한 필드 분류기 (전화번호 · 주소 · 영업시간) ---------- */
+  var FOCR_PROV_RE = /^(서울|서울특별시|부산|부산광역시|대구|대구광역시|인천|인천광역시|광주|광주광역시|대전|대전광역시|울산|울산광역시|세종|세종특별자치시|경기|경기도|강원|강원도|강원특별자치도|충북|충청북도|충남|충청남도|전북|전라북도|전북특별자치도|전남|전라남도|경북|경상북도|경남|경상남도|제주|제주도|제주특별자치도)\s+/;
+  var FOCR_PROV_ANY_RE = /(특별시|광역시|특별자치시|특별자치도)\s+/;
+  var FOCR_ROAD_RE = /(?:로|길|대로)\s?\d+(?:-\d+)?(?:\s|$)/;
+  var FOCR_ROAD_BUN_RE = /(?:로|길|대로)\d+번길\s?\d+(?:-\d+)?/;
+  var FOCR_JIBUN_RE = /(?:동|읍|면|리|가)\s?\d+(?:-\d+)?(?:\s|$)/;
+  /* ---------- v10.2/v10.5: 광고·배너·일반 문장 + 감성·홍보 카피 + 깨진 글자 잡음 거르기 ---------- */
   var FOCR_PROMO_RE = /(\+로|EASY!|하이퍼|프로\s*플러스|더\s*쉽게|신기능|체험단|추가됐어요|업데이트|할인|이벤트|쿠폰|무료|광고|SPONSORED|배너|구독|시작해|알아보|클릭|(^|\s)(AD|ad|Ad)(\s|$)|(^|\s)지금(\s|$))/;
   var FOCR_SENTENCE_END_RE = /(더\s*쉽게|했어요|됩니다|입니다|하세요|세요|해요|드려요|있어요|없어요|할게요|주세요|보세요)\s*[.?!~…]*$/;
+  var FOCR_COPY_RE = /(가득한\s*(공간|곳|집|매장|순간|시간|분위기)|(분위기|감성|힐링|낭만|행복|아늑|포근|편안)[가-힣]*\s*(공간|분위기|곳|집|시간)|분위기\s*(좋은|최고|굿)|(?:한|는|던)\s*공간$|숨은\s*맛집|인생\s*맛집|웨이팅|현지인\s*추천|줄\s*서는|(?:와|과)\s*[가-힣]{1,8}\s*(?:이|가)\s*어울)/;
   function focrIsPromoLine(raw) {
     var s = focrCleanLine(raw);
     if (!s) { return true; }
@@ -12585,10 +12649,40 @@ var TripStore = (function () {
     if (FOCR_SENTENCE_END_RE.test(s)) { return true; }
     return false;
   }
+  /* v10.5: "참치와 감성 가득한 공간"·"분위기 좋은 집" 같은 서술·수식 홍보 카피 */
+  function focrIsCopyLine(raw) {
+    var s = focrCleanLine(raw);
+    if (!s) { return false; }
+    if (FOCR_COPY_RE.test(s)) { return true; }
+    if (/(?:와|과)\s+[가-힣\s]{1,14}$/.test(s.replace(/\s*(?:공간|곳|집)$/, '')) && /(감성|분위기|정취|매력|여유|낭만|힐링)/.test(s)) { return true; }
+    if (/\s(?:공간|분위기)$/.test(s) && s.length >= 6) { return true; }
+    return false;
+  }
+  /* v10.5: 깨진 영문 조각 + 단일 한글 음절 + 특수기호 혼합 노이즈("들 VE - on 투니 고 )") */
+  function focrIsGarbledLine(raw) {
+    var t = focrCleanLine(raw);
+    if (!t) { return true; }
+    var opens = (t.match(/\(/g) || []).length, closes = (t.match(/\)/g) || []).length;
+    if (closes > opens) { return true; }
+    if (opens > closes && /\(\s*$/.test(t)) { return true; }
+    var ko = (t.match(/[가-힣]/g) || []).length;
+    var en = (t.match(/[A-Za-z]/g) || []).length;
+    var toks = t.split(/\s+/).filter(Boolean);
+    var shortEn = toks.filter(function (x) { return /^[A-Za-z]{1,3}$/.test(x); }).length;
+    var dash = /(^|\s)[-–—~]+(\s|$)/.test(t);
+    if (ko >= 1 && en >= 2 && (dash || shortEn >= 2) && ko <= 8 && toks.length >= 3) { return true; }
+    if (ko >= 1 && en >= 1 && dash && toks.length >= 4) {
+      var frag = toks.filter(function (x) { return /^[가-힣]$/.test(x) || /^[A-Za-z]{1,2}$/.test(x) || /^[-–—~():]+$/.test(x); }).length;
+      if (frag >= 3) { return true; }
+    }
+    return false;
+  }
   function focrIsNoiseLine(raw) {
     var s = focrCleanLine(raw);
     if (!s) { return true; }
     if (focrIsPromoLine(s)) { return true; }
+    if (focrIsCopyLine(s)) { return true; }
+    if (focrIsGarbledLine(s)) { return true; }
     var t = s.toLowerCase().replace(/\s+/g, ' ').trim();
     if (/^(cafe|food|spot|always|always jeju|jeju|map|지도|menu)$/.test(t)) { return true; }
     if (/^@/.test(t)) { return true; }
@@ -12603,7 +12697,7 @@ var TripStore = (function () {
     }
     return false;
   }
-  /* ---------- v10.2: 주소 꼬리 OCR 잡음 제거 ("제주 제주시 천수로 12 v" → "제주 제주시 천수로 12") ---------- */
+  /* ---------- v10.2/v10.5: 주소 꼬리 OCR 잡음 제거 + 엄격한 주소 판별 ---------- */
   function focrCleanAddress(raw) {
     var s = focrCleanLine(raw);
     if (!s) { return ''; }
@@ -12620,27 +12714,47 @@ var TripStore = (function () {
   function focrRowHasContact(r) {
     return !!(r && (String(r.address || '').trim() || String(r.phone || '').trim()));
   }
+  /* v10.5: 유효한 한국 전화번호만 전화 칸에 배정 — 02 / 0[3-6][1-5] / 01[016789] / 050x / 070 / 15xx~18xx */
   function focrFindPhone(raw) {
     var s = focrCleanLine(raw);
-    var m = /(0507[-.\s]?\d{3,4}[-.\s]?\d{4}|0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}|1[5-9]\d{2}[-.\s]?\d{4})/.exec(s);
-    if (!m) { return ''; }
-    return m[1].replace(/\s+/g, '-').replace(/\./g, '-');
+    if (!s) { return ''; }
+    var m15 = /(^|[^\d])(1[5-9]\d\d)[-.\s]?(\d{4})(?=$|[^\d])/.exec(s);
+    if (m15) { return m15[2] + '-' + m15[3]; }
+    var re = /(^|[^\d])(050\d|0[3-6][1-5]|02|070|01[016789])[-.\s]?(\d{3,4})[-.\s]?(\d{4})(?=$|[^\d])/g;
+    var m;
+    while ((m = re.exec(s)) !== null) {
+      var head = m[2], mid = m[3], last = m[4];
+      var digits = head + mid + last;
+      if (mid.length < 3 || last.length !== 4) { continue; }
+      if (/^01[016789]$/.test(head)) { if (digits.length < 10 || digits.length > 11) { continue; } }
+      else if (head === '02') { if (digits.length < 9 || digits.length > 10) { continue; } }
+      else if (digits.length < 9 || digits.length > 11) { continue; }
+      return head + '-' + mid + '-' + last;
+    }
+    return '';
   }
   function focrFindAddress(raw) {
     var s = focrCleanAddress(raw);
     if (!s) { return ''; }
     s = s.replace(/\s*(지도|복사)\s+/g, ' ').trim();
-    if (s.length > 48) { return ''; }
+    if (s.length > 60) { return ''; }
     if (focrFindPhone(s)) { return ''; }
-    if (/(영업|리뷰|영업\s*시간)/.test(s)) { return ''; }
-    if (/(특별시|광역시|특별자치시|특별자치도|도|시|군|구|읍|면)\s/.test(s) && /(로|길|번길)\s?\d+(-\d+)?(\s|$)/.test(s)) { return s; }
-    if (/^(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)/.test(s) && /(로|길|동|리|읍|면|가)\s?\d+(-\d+)?/.test(s)) { return s; }
-    if (/^[가-힣]+(시|군|구)\s+[가-힣]+(동|읍|면|리)\s?\d+(-\d+)?(\s|$)/.test(s)) { return s; }
+    if (/(영업|리뷰|영업\s*시간|영업시간|휴무|브레이크|라스트)/.test(s)) { return ''; }
+    var hasProv = FOCR_PROV_RE.test(s) || FOCR_PROV_ANY_RE.test(s) || /(^|\s)(제주시|서귀포시|서울시|부산시)(\s|$)/.test(s);
+    var hasRoad = FOCR_ROAD_RE.test(s) || FOCR_ROAD_BUN_RE.test(s);
+    var hasJibun = FOCR_JIBUN_RE.test(s);
+    if (hasProv && (hasRoad || hasJibun)) { return s; }
+    if (/^[가-힣]{1,6}(?:시|군|구)\s+[가-힣]{1,8}(?:동|읍|면|리)\s?\d+(?:-\d+)?(?:\s|$)/.test(s)) { return s; }
     return '';
   }
+  /* v10.5: HH:MM · 영업 · 휴무 · 브레이크 · 라스트오더 · 오픈/마감 패턴만 영업시간으로 배정 */
   function focrIsHoursLine(raw) {
     var s = focrCleanLine(raw);
-    return /(\d{1,2}:\d{2}\s*에?\s*영업\s*(시작|종료)|\d{1,2}:\d{2}\s*[-~–]\s*\d{1,2}:\d{2}|영업\s*종료\s*[ㆍ·.,]?\s*\d{1,2}:\d{2})/.test(s);
+    if (!s) { return false; }
+    if (/\d{1,2}\s*:\s*\d{2}/.test(s)) { return true; }
+    if (/(영업\s*시간|영업\s*시작|영업\s*종료|영업중|영업\s*중|휴무|정기\s*휴무|브레이크\s*타임|브레이크|라스트\s*오더|라스트오더|24시간\s*영업|영업\s*마감)/.test(s)) { return true; }
+    if (/(^|\s)(오픈|마감)(\s|$)/.test(s) && /영업|매장|주문|오늘|매일|평일|주말/.test(s)) { return true; }
+    return false;
   }
   function focrExtractHours(lines) {
     var start = '', end = '', range = '';
@@ -12655,6 +12769,7 @@ var TripStore = (function () {
       if (o && !start) { start = o[2]; }
       var r = /(\d{1,2}:\d{2})\s*[-~–]\s*(\d{1,2}:\d{2})/.exec(s);
       if (r && !range && /(영업|매일|오늘|평일|주말|브레이크|라스트|휴무|오픈)/.test(s)) { range = r[1] + '~' + r[2]; }
+      if (/24시간\s*영업/.test(s) && !range) { range = '24시간 영업'; }
     });
     if (start && end) { return start + '~' + end + ' 영업'; }
     if (start) { return start + ' 영업 시작'; }
@@ -12684,8 +12799,18 @@ var TripStore = (function () {
   function focrCleanName(raw) {
     var s = focrCleanLine(raw);
     s = s.replace(/^\d+[).]\s*/, '');
+    /* v10.5: 이름 앞 특수기호 잔재 제거 ("% 소소" → "소소", "· 송원참치" → "송원참치") */
+    s = s.replace(/^(?:[%•·|>\-–—)\](\[{\/\\※★☆@#~^*_=+:;,.!?]+\s*)+/, '');
     var trailJunk = /[:;,.·|!]\s*$/.test(s);
     s = s.replace(/\s*[+|~]+$/g, '').replace(/[\s:;,.·|!]+$/g, '').trim();
+    /* v10.5: 홀로 닫히는 꼬리 괄호 제거 ("들 VE - on 투니 고 )" → "들 VE - on 투니 고") */
+    var guard = 0;
+    while (/\)\s*$/.test(s) && guard < 4) {
+      var opens = (s.match(/\(/g) || []).length, closes = (s.match(/\)/g) || []).length;
+      if (closes <= opens) { break; }
+      s = s.replace(/\s*\)\s*$/, '').trim();
+      guard += 1;
+    }
     if (/[가-힣]/.test(s)) { s = s.replace(/^[A-Za-z]{1,3}\s+/, '').replace(/\s+[A-Za-z]{1,3}$/, '').trim(); }
     s = focrStripTrailingCat(s, trailJunk);
     return s.replace(/\s{2,}/g, ' ').trim();
@@ -12709,14 +12834,20 @@ var TripStore = (function () {
     if (FOCR_UI_WORDS.indexOf(s.replace(/\s+/g, '')) >= 0) { return false; }
     return true;
   }
+  /* v10.5: 공백으로 분리된 업종·메뉴 꼬리 목록(참치회·국밥·식당·횟집 …). 붙어 있는 이름은 기존 FOCR_CAT_SUFFIXES만 사용 */
+  var FOCR_TAIL_LIST = ['국수', '한식', '중식', '일식', '양식', '분식', '카페', '디저트', '베이커리', '횟집', '참치회', '참치', '물회', '해산물', '해물', '고기', '구이', '흑돼지', '고깃집', '치킨', '피자', '레스토랑', '주점', '호텔', '리조트', '펜션', '숙소', '명소', '관광', '쇼핑', '한', '식당', '국밥', '맛집', '밥집', '술집', '포차', '호프', '뷔페', '돈까스', '초밥', '스시', '라멘', '우동', '냉면', '칼국수', '보쌈', '족발', '찜닭', '닭갈비', '곱창', '막창', '해장국', '감자탕', '백반', '한정식', '파스타', '스테이크', '버거', '샌드위치', '브런치', '조개', '갈비', '삼겹살', '생선', '회'];
+  var FOCR_TAIL_SET = {};
+  FOCR_TAIL_LIST.forEach(function (w) { FOCR_TAIL_SET[w] = true; });
+  var FOCR_TAIL_RE = new RegExp('^(.+?)\\s+(' + FOCR_TAIL_LIST.join('|') + ')$');
+  var FOCR_HINT_MAP = { '참치': '참치회', '회': '횟집', '식당': '한식', '맛집': '한식', '밥집': '한식', '술집': '주점', '포차': '주점', '호프': '주점' };
   function focrSplitNameAndCat(line) {
     var raw = focrCleanLine(line);
     var s = focrCleanName(line);
     var tailJunk = /[:;,.·|!]\s*$/.test(raw);
-    var m = /^(.+?)\s+(국수|한식|중식|일식|양식|분식|카페|디저트|베이커리|횟집|해산물|고기|구이|흑돼지|치킨|피자|레스토랑|주점|호텔|리조트|펜션|숙소|명소|관광|쇼핑|고깃집|한)$/.exec(s);
+    var m = FOCR_TAIL_RE.exec(s);
     if (m && focrValidName(m[1].trim())) {
       if (m[2] === '한' && !tailJunk) { return { name: s, hint: '' }; }
-      return { name: m[1].trim(), hint: m[2] === '한' ? '한식' : m[2] };
+      return { name: m[1].trim(), hint: FOCR_HINT_MAP[m[2]] || m[2] };
     }
     return { name: s, hint: '' };
   }
@@ -12728,14 +12859,43 @@ var TripStore = (function () {
     if (/(오름|해변|해수욕장|폭포|공원|산$|봉$|일출|일몰|박물관|미술관|전망대|등대|해안로|바닷길|수목원|정원|동굴|터널|포구|항구|섬|사찰|성당|유적|가든|garden|beach|falls|park|spot)/i.test(txt)) { return 'sight'; }
     return 'food';
   }
+  function focrJunkReason(raw) {
+    var s = focrCleanLine(raw);
+    if (!s) { return '일반 글자'; }
+    if (focrFindPhone(s)) { return '전화번호'; }
+    if (focrFindAddress(s)) { return '주소'; }
+    if (focrIsHoursLine(s)) { return '영업시간'; }
+    if (focrIsPromoLine(s)) { return '홍보·배너 문구'; }
+    if (focrIsCopyLine(s)) { return '홍보·감성 문구'; }
+    if (focrIsGarbledLine(s)) { return '깨진 글자'; }
+    return '일반 글자';
+  }
+  function focrMergeJunk(list) {
+    var out = [];
+    var seen = {};
+    list.forEach(function (j) {
+      var t = String(j && j.text || '').trim();
+      if (!t) { return; }
+      var key = t.replace(/\s+/g, ' ').toLowerCase();
+      if (seen[key]) { return; }
+      seen[key] = true;
+      out.push({ text: t, reason: String(j.reason || '일반 글자') });
+    });
+    return out;
+  }
   function focrParseText(text) {
+    return focrParseAll(text).cands;
+  }
+  function focrParseAll(text) {
     var chunks = String(text || '').split(/^\s*=+\s*사진\s*\d+\s*=+\s*$/m);
-    var all = [];
+    var cands = [], junk = [];
     chunks.forEach(function (ch) {
       if (!String(ch || '').trim()) { return; }
-      focrParseChunk(ch).forEach(function (c) { all.push(c); });
+      var r = focrParseChunk(ch);
+      r.cands.forEach(function (c) { cands.push(c); });
+      r.junk.forEach(function (j) { junk.push(j); });
     });
-    return focrMergeCandidates(all);
+    return { cands: focrMergeCandidates(cands), junk: focrMergeJunk(junk) };
   }
   function focrMergeCandidates(out) {
     var merged = [];
@@ -12765,20 +12925,21 @@ var TripStore = (function () {
   function focrParseAnchored(lines) {
     var used = {};
     var out = [];
+    var junk = [];
     var anchors = [];
     var i;
     for (i = 0; i < lines.length; i += 1) {
       if (/(방문자\s*리뷰|블로그\s*리뷰)/.test(lines[i])) { anchors.push(i); }
     }
     anchors.forEach(function (ai, ai2) {
-      var name = '', hint = '';
+      var name = '', hint = '', nameRaw = '';
       for (var k = ai - 1; k >= Math.max(0, ai - 4); k -= 1) {
-        if (used[k]) { continue; }
+        if (used[k] || !lines[k]) { continue; }
         var ln = focrCleanName(lines[k]);
         var sp = focrSplitNameAndCat(ln);
-        if (focrValidName(sp.name)) { name = sp.name; hint = sp.hint; used[k] = true; break; }
+        if (focrValidName(sp.name)) { name = sp.name; hint = sp.hint; nameRaw = lines[k]; used[k] = true; break; }
       }
-      if (!name) { return; }
+      if (!name) { used[ai] = true; return; }
       var end = ai2 + 1 < anchors.length ? anchors[ai2 + 1] : lines.length;
       var block = [];
       var addr = '', phone = '';
@@ -12791,33 +12952,47 @@ var TripStore = (function () {
       }
       var hours = focrExtractHours(block);
       used[ai] = true;
-      out.push({ name: name, cat: focrGuessCat(name, hint), address: addr, phone: phone, hours: hours });
+      out.push({ name: name, raw: nameRaw, cat: focrGuessCat(name, hint), address: addr, phone: phone, hours: hours });
     });
-    return out;
+    for (i = 0; i < lines.length; i += 1) {
+      if (!lines[i] || used[i]) { continue; }
+      if (/(방문자\s*리뷰|블로그\s*리뷰)/.test(lines[i])) { continue; }
+      junk.push({ text: lines[i], reason: focrJunkReason(lines[i]) });
+    }
+    return { cands: out, junk: junk };
   }
   function focrParseGeneric(lines) {
     var out = [];
+    var junk = [];
     var i;
+    function pushJunk(txt) { if (txt) { junk.push({ text: txt, reason: focrJunkReason(txt) }); } }
     for (i = 0; i < lines.length; i += 1) {
       var raw = lines[i];
-      if (!raw || focrIsNoiseLine(raw)) { continue; }
-      if (focrFindPhone(raw) || focrFindAddress(raw) || focrIsHoursLine(raw)) { continue; }
+      if (!raw) { continue; }
+      if (focrFindPhone(raw)) { pushJunk(raw); continue; }
+      if (focrFindAddress(raw)) { pushJunk(raw); continue; }
+      if (focrIsHoursLine(raw)) { pushJunk(raw); continue; }
       var parts = raw.split(/\s*[,，·]\s*/).filter(function (x) { return x && x.trim(); });
       if (parts.length >= 2) {
         parts.forEach(function (p) {
-          var pn = focrCleanName(p);
-          if (!focrValidName(pn)) { return; }
+          var rawp = focrCleanLine(p);
+          if (focrFindPhone(rawp) || focrFindAddress(rawp) || focrIsHoursLine(rawp) || focrIsNoiseLine(rawp)) { pushJunk(rawp); return; }
+          var pn = focrCleanName(rawp);
+          if (!focrValidName(pn)) { pushJunk(rawp); return; }
           var s2 = focrSplitNameAndCat(pn);
-          if (focrValidName(s2.name)) { out.push({ name: s2.name, cat: focrGuessCat(s2.name, s2.hint), address: '', phone: '', hours: '' }); }
+          if (focrValidName(s2.name)) { out.push({ name: s2.name, raw: rawp, cat: focrGuessCat(s2.name, s2.hint), address: '', phone: '', hours: '' }); }
+          else { pushJunk(rawp); }
         });
       } else {
+        if (focrIsNoiseLine(raw)) { pushJunk(raw); continue; }
         var nm = focrCleanName(raw);
-        if (!focrValidName(nm)) { continue; }
+        if (!focrValidName(nm)) { pushJunk(raw); continue; }
         var sp2 = focrSplitNameAndCat(nm);
-        if (focrValidName(sp2.name)) { out.push({ name: sp2.name, cat: focrGuessCat(sp2.name, sp2.hint), address: '', phone: '', hours: '' }); }
+        if (focrValidName(sp2.name)) { out.push({ name: sp2.name, raw: raw, cat: focrGuessCat(sp2.name, sp2.hint), address: '', phone: '', hours: '' }); }
+        else { pushJunk(raw); }
       }
     }
-    return out;
+    return { cands: out, junk: junk };
   }
 
   /* ---------- Nominatim 주소·전화·좌표 보강 ---------- */
@@ -12877,21 +13052,56 @@ var TripStore = (function () {
     var a = String(address || '').trim();
     return { name: q, addr: a };
   }
-  /* v10.2: ① <지역> <이름> → ② 이름만 → ③ OCR 주소 순으로 차례로 다시 찾는다. 빈 응답이면 1.1초 간격. */
-  function focrLookupQueries(name, address) {
+  /* v10.5: 공백 앞 토큰(상호) 폴백 — "송원참치 참치회" 전체가 실패하면 "제주 송원참치" → "송원참치" 순으로 다시 찾는다. */
+  var FOCR_GENERIC_TOKENS = ['카페', '식당', '맛집', '밥집', '국밥', '국수', '한식', '중식', '일식', '양식', '분식', '횟집', '참치회', '참치', '해물', '해산물', '고기', '구이', '흑돼지', '고깃집', '치킨', '피자', '베이커리', '디저트', '브런치', '주점', '술집', '포차', '호프', '뷔페', '호텔', '리조트', '펜션', '숙소', '명소', '관광', '쇼핑', '시장', '마트', '제주', '제주도', '서귀포', '서귀포시', '제주시', '여행', '추천', '맥주', '와인', '펍'];
+  function focrHeadToken(name) {
+    var toks = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (toks.length < 2) { return ''; }
+    var head = toks[0].replace(/[(){}\[\].,·\-–—~!?'"|]/g, '').trim();
+    if (head.length < 2) { return ''; }
+    if (/^\d+$/.test(head)) { return ''; }
+    if (FOCR_GENERIC_TOKENS.indexOf(head) >= 0 || FOCR_TAIL_SET[head]) { return ''; }
+    var reg = focrRegionShort();
+    if (reg && head.indexOf(reg) === 0) { return ''; }
+    return head;
+  }
+  /* v10.5: 기호 접두사가 붙은 OCR 원문("% 소소")은 원문 그대로 먼저 검색해 사용자가 이미 확인한 매칭(대포로 69-12)을 유지하고, 없으면 세정한 이름("소소")으로 다시 찾는다. */
+  function focrRawSymbolQuery(rawName) {
+    var raw = focrCleanLine(String(rawName || '')).trim();
+    if (!raw) { return ''; }
+    if (!/^[%•·|>\-–—)\](\[{\/\\※★☆@#~^*_=+:;,.!?]/.test(raw)) { return ''; }
+    var cleaned = focrCleanName(raw);
+    if (!cleaned || cleaned === raw) { return ''; }
+    return raw;
+  }
+  /* v10.2/v10.5: ① 기호 원문(있으면) → ② <지역> <이름> → ③ 이름만 → ④ 앞 토큰(상호) → ⑤ OCR 주소 순으로 다시 찾는다. */
+  function focrLookupQueries(name, address, rawName) {
     var out = [];
     var nm = focrCleanName(String(name || '').trim());
     var addr = focrCleanAddress(address || '');
     var reg = focrRegionShort();
+    function add(q) { if (q && out.indexOf(q) < 0) { out.push(q); } }
     if (nm) {
-      var q1 = (reg && nm.indexOf(reg) < 0) ? (reg + ' ' + nm) : nm;
-      out.push(q1);
-      if (q1 !== nm) { out.push(nm); }
+      var rawq = focrRawSymbolQuery(rawName || '');
+      if (rawq) { add((reg && rawq.indexOf(reg) < 0) ? (reg + ' ' + rawq) : rawq); }
+      add((reg && nm.indexOf(reg) < 0) ? (reg + ' ' + nm) : nm);
+      add(nm);
+      var head = focrHeadToken(nm);
+      if (head && head !== nm) {
+        add((reg && head.indexOf(reg) < 0) ? (reg + ' ' + head) : head);
+        add(head);
+      }
+      var parts = nm.split(/\s+/).filter(Boolean);
+      if (parts.length >= 3) {
+        var pre = parts.slice(0, -1).join(' ');
+        add((reg && pre.indexOf(reg) < 0) ? (reg + ' ' + pre) : pre);
+        add(pre);
+      }
     }
-    if (addr && out.indexOf(addr) < 0) { out.push(addr); }
+    if (addr) { add(addr); }
     return out;
   }
-  /* v10.3: 카카오 Places 결과를 OCR 후보 행에 반영 — OCR이 이미 읽은 주소·전화·영업시간은 덮어쓰지 않는다. */
+  /* v10.3/v10.5: 카카오 Places 결과를 OCR 후보 행에 반영 — OCR이 이미 읽은 주소·전화·영업시간은 덮어쓰지 않는다. */
   function focrApplyKakao(r, d, keepCat) {
     if (!r || !d) { return false; }
     var lat = parseFloat(d.y), lon = parseFloat(d.x);
@@ -12903,14 +13113,16 @@ var TripStore = (function () {
     if (!r.phone && d.phone) { r.phone = String(d.phone).replace(/[^0-9+\-(). ]/g, '').trim(); }
     if (d.place_url && !r.placeUrl) { r.placeUrl = String(d.place_url).trim(); }
     if (d.place_name && !r.kakaoName) { r.kakaoName = String(d.place_name).trim(); }
+    if (d.category_name) { r.kakaoCat = String(d.category_name).trim(); }
+    if (d.category_group_code) { r.kakaoGroup = String(d.category_group_code).trim(); }
     if (!keepCat) {
-      var catKey = kakaoCatToKey(d.category_name);
+      var catKey = kakaoCatToKey(d.category_name, d.category_group_code);
       if (catKey && !r.catTouched) { r.cat = catKey; }
     }
     r.source = 'kakao';
     return !!r.geo || !!r.address;
   }
-  /* v10.3: ① <지역> <이름> → ② 이름만 → ③ OCR 주소 순. 각 단계에서 카카오 Places 1순위 → 없으면 Nominatim 폴백. */
+  /* v10.3: 각 단계에서 카카오 Places 1순위 → 없으면 Nominatim 폴백. */
   function focrLookupSeq(queries) {
     var i = 0;
     function attempt() {
@@ -12930,7 +13142,7 @@ var TripStore = (function () {
   }
   function focrLookupRow(r) {
     if (!r) { return Promise.resolve(); }
-    var queries = focrLookupQueries(r.name, r.address);
+    var queries = focrLookupQueries(r.name, r.address, r.rawName);
     if (!queries.length) {
       r.lookup = 'fail';
       r.unverified = !focrRowHasContact(r);
@@ -13094,11 +13306,88 @@ var TripStore = (function () {
     var sum = byId('focr-summary');
     var btn = byId('focr-save');
     var picked = focr.rows.filter(function (r) { return r.checked && String(r.name || '').trim(); });
+    var nMain = focr.rows.filter(function (r) { return String(r.name || '').trim(); }).length;
+    var nRej = (focr.rejected || []).length;
     if (sum) {
-      if (!focr.rows.length) { sum.textContent = '사진에서 장소 이름을 찾지 못했어요. [+ 직접 한 곳 추가]로 직접 적거나 아래 [인식 결과 텍스트 보기·고치기]에서 고쳐 다시 정리해 주세요.'; }
-      else { sum.textContent = focr.rows.length + '곳을 찾았어요 · 저장할 ' + picked.length + '곳을 체크했어요.'; }
+      if (!nMain && !nRej) { sum.textContent = '사진에서 장소 이름을 찾지 못했어요. [+ 직접 한 곳 추가]로 직접 적거나 아래 [인식 결과 텍스트 보기·고치기]에서 고쳐 다시 정리해 주세요.'; }
+      else if (!nMain) { sum.textContent = '실제 장소를 찾지 못했어요 · 일반/미확인 글자 ' + nRej + '건은 아래로 분리했어요.'; }
+      else if (nRej) { sum.textContent = '실제 장소 ' + nMain + '곳 확인 · 일반/미확인 글자 ' + nRej + '건은 아래로 분리했어요.'; }
+      else { sum.textContent = '실제 장소 ' + nMain + '곳 확인 · 저장할 ' + picked.length + '곳을 체크했어요.'; }
     }
     if (btn) { btn.textContent = '즐겨찾기에 추가 (' + picked.length + '곳)'; }
+  }
+  function focrAddRejected(text, reason, name) {
+    var t = String(text || '').trim();
+    if (!t) { return; }
+    var key = focrNormName(t) + '|' + String(name || '');
+    for (var i = 0; i < focr.rejected.length; i += 1) {
+      var j = focr.rejected[i];
+      if ((focrNormName(j.text) + '|' + String(j.name || '')) === key) { return; }
+    }
+    focr.idSeq += 1;
+    focr.rejected.push({ id: 'fj' + focr.idSeq, text: t, reason: String(reason || '일반 글자'), name: String(name || '') });
+  }
+  function focrRenderRejected(resetOpen) {
+    var box = byId('focr-rejected');
+    var list = byId('focr-rejected-list');
+    var sum = byId('focr-rejected-sum');
+    if (!box || !list) { return; }
+    var rej = focr.rejected || [];
+    if (resetOpen) { box.open = false; }
+    list.textContent = '';
+    if (!rej.length) { box.hidden = true; if (sum) { sum.textContent = '확인 필요 · 제외된 글자 (0건)'; } return; }
+    box.hidden = false;
+    if (sum) { sum.textContent = '확인 필요 · 제외된 글자 (' + rej.length + '건)'; }
+    rej.forEach(function (j) {
+      var li = el('li', 'focr-rej-item');
+      li.setAttribute('data-frej', j.id);
+      var txt = el('span', 'focr-rej-text', j.text);
+      txt.title = j.text;
+      li.appendChild(txt);
+      li.appendChild(el('span', 'focr-rej-why', j.reason));
+      var b = el('button', 'px-btn focr-rej-add', '목록에 추가');
+      b.type = 'button';
+      b.setAttribute('data-fact', 'promote');
+      b.setAttribute('data-frej-btn', j.id);
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+  function focrPromoteRejected(jid) {
+    var j = null;
+    for (var i = 0; i < focr.rejected.length; i += 1) { if (focr.rejected[i].id === jid) { j = focr.rejected[i]; break; } }
+    if (!j) { return; }
+    focr.rejected = focr.rejected.filter(function (x) { return x !== j; });
+    focr.idSeq += 1;
+    var nm = j.name ? String(j.name) : focrCleanName(j.text);
+    if (!nm) { nm = j.text; }
+    var sp = focrSplitNameAndCat(nm);
+    if (sp.name) { nm = sp.name; }
+    var r = { id: 'fp' + focr.idSeq, checked: true, name: nm, cat: focrGuessCat(nm, ''), address: '', phone: '', hours: '', geo: null,
+      src: 'ocr', lookup: 'idle', lookupTried: false, userTouched: true, unverified: false, promoted: true, rawName: '' };
+    focr.rows.push(r);
+    focrRenderRows();
+    focrRenderRejected(false);
+    focrManualLookup(r);
+  }
+  function focrMoveToRejected(r, reason) {
+    focr.rows = focr.rows.filter(function (x) { return x !== r; });
+    focrAddRejected(r.name || '', reason, r.name || '');
+    focrRenderRows();
+    focrRenderRejected(false);
+  }
+  /* v10.5: 자동 조회가 끝난 뒤 — 확인된 곳(또는 OCR 주소+전화가 함께 있는 확실한 곳)만 메인에 남기고,
+     확인되지 않은 이름만 있는 행은 접힌 [확인 필요 · 제외된 글자]로 옮긴다. */
+  function focrAfterAutoLookup(r) {
+    if (!r) { return; }
+    if (r.lookup === 'fail' || r.lookup === 'skip') {
+      var solid = !!(String(r.address || '').trim() && String(r.phone || '').trim());
+      if (!solid && !r.userTouched && r.src === 'ocr' && focr.rows.indexOf(r) >= 0) {
+        focrMoveToRejected(r, r.lookup === 'skip' ? '자동 조회 한도 초과' : '검색 결과 없음');
+        return;
+      }
+    }
+    focrUpdateRowDom(r);
   }
   function focrRenderRows() {
     var box = byId('focr-rows');
@@ -13142,7 +13431,7 @@ var TripStore = (function () {
   }
   function focrAutoLookup() {
     var seq = focr.seq;
-    /* v10.2: 이름만 있는 행도 검증을 위해 자동 조회한다(성공하면 체크, 실패하면 체크 해제). */
+    /* v10.2/v10.5: 이름만 있는 행도 검증을 위해 자동 조회한다(확인되면 체크·메인 유지, 실패하면 제외된 글자로 이동). */
     var targets = focr.rows.filter(function (r) { return !r.lookupTried && focrNeedsLookup(r) && (r.checked || r.src === 'ocr'); });
     var i = 0;
     function next() {
@@ -13153,7 +13442,7 @@ var TripStore = (function () {
         if (focr.rows.indexOf(r) < 0) { continue; }
         if (focr.autoUsed >= FOCR_AUTO_MAX) {
           r.lookup = 'skip';
-          focrUpdateRowDom(r);
+          focrAfterAutoLookup(r);
           continue;
         }
         focr.autoUsed += 1;
@@ -13164,7 +13453,7 @@ var TripStore = (function () {
           focrSleep(wait).then(function () {
             if (seq !== focr.seq) { return; }
             return focrLookupRow(rr).then(function () {
-              focrUpdateRowDom(rr);
+              focrAfterAutoLookup(rr);
               return focrSleep(60);
             }).then(next);
           });
@@ -13181,6 +13470,7 @@ var TripStore = (function () {
     var sp = focrSplitNameAndCat(cleaned);
     if (sp.name) { cleaned = sp.name; }
     if (cleaned) { r.name = cleaned; }
+    r.rawName = '';
     r.address = focrCleanAddress(r.address || '');
     var box = byId('focr-rows');
     var card = box ? box.querySelector('[data-frow="' + r.id + '"]') : null;
@@ -13206,21 +13496,34 @@ var TripStore = (function () {
   }
   function focrApplyText(text) {
     focr.seq += 1;
-    var parsed = focrParseText(text);
+    var parsed = focrParseAll(text);
     var manual = focr.rows.filter(function (r) { return r.src === 'manual'; });
     focr.rows = [];
-    parsed.forEach(function (c) {
+    focr.rejected = [];
+    focr.autoUsed = 0;
+    parsed.junk.forEach(function (j) { focrAddRejected(j.text, j.reason, ''); });
+    parsed.cands.forEach(function (c) {
       focr.idSeq += 1;
-      var hasContact = focrRowHasContact(c);
-      /* v10.2: 네이버 플레이스처럼 주소·전화가 함께 읽힌 곳만 기본 체크. 이름만 있는 곳은 자동 조회로 확인된 뒤 체크된다. */
+      var solid = !!(c.address && c.phone);
+      /* v10.5: OCR에서 유효한 주소+전화가 함께 읽힌 확실한 장소만 기본 체크 ON. 이름만 있는 후보는 조회로 확인되면 체크, 실패하면 제외된 글자로 이동. */
       focr.rows.push({
-        id: 'fp' + focr.idSeq, checked: hasContact, name: c.name, cat: c.cat, address: c.address || '', phone: c.phone || '',
-        hours: c.hours || '', geo: null, src: 'ocr', lookup: 'idle', lookupTried: false, userTouched: false, unverified: false
+        id: 'fp' + focr.idSeq, checked: solid, name: c.name, cat: c.cat, address: c.address || '', phone: c.phone || '',
+        hours: c.hours || '', geo: null, src: 'ocr', lookup: 'idle', lookupTried: false, userTouched: false, unverified: false,
+        rawName: c.raw || ''
       });
     });
     manual.forEach(function (m) { focr.rows.push(m); });
     focrRenderRows();
+    focrRenderRejected(true);
     focrAutoLookup();
+  }
+  function focrRunMemo() {
+    var ta = byId('focr-memo-text');
+    var err = byId('focr-err');
+    var text = ta ? String(ta.value || '') : '';
+    if (!text.trim()) { if (err) { err.textContent = '메모나 식당 이름을 한 줄에 한 곳씩 적어 주세요.'; } return; }
+    if (err) { err.textContent = ''; }
+    focrApplyText(text);
   }
   function focrRunFiles(files) {
     var list = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type || ''); });
@@ -13349,6 +13652,10 @@ var TripStore = (function () {
     byId('focr-rows').textContent = '';
     byId('focr-summary').textContent = '';
     byId('focr-save').textContent = '즐겨찾기에 추가 (0곳)';
+    var memoIn = byId('focr-memo-text');
+    if (memoIn) { memoIn.value = ''; }
+    focr.rejected = [];
+    focrRenderRejected(true);
     focr.open = true;
     byId('fav-ocr-modal').classList.add('open');
     syncInert();
@@ -13427,6 +13734,7 @@ var TripStore = (function () {
         if (!r) { return; }
         if (fact === 'name') {
           r.name = t.value;
+          r.rawName = '';
           var nv = card.querySelector('[data-fact="naver"]');
           if (nv) { nv.href = focrNaverHref(r.name); }
           var kkl = card.querySelector('[data-fact="kakao"]');
@@ -13448,6 +13756,17 @@ var TripStore = (function () {
           focrUpdateRowDom(r);
         } else if (fact === 'cat') { r.cat = t.value; r.catTouched = true; }
         else if (fact === 'address' || fact === 'phone' || fact === 'hours') { r[fact] = t.value; focrUpdateRowDom(r); }
+      });
+    }
+    var memoRun = byId('focr-memo-run');
+    if (memoRun) { memoRun.onclick = focrRunMemo; }
+    var rejList = byId('focr-rejected-list');
+    if (rejList) {
+      rejList.addEventListener('click', function (ev) {
+        var b = ev.target.closest ? ev.target.closest('[data-fact="promote"]') : null;
+        if (!b) { return; }
+        var jid = b.getAttribute('data-frej-btn');
+        if (jid) { focrPromoteRejected(jid); }
       });
     }
     bindFavDayPick();
