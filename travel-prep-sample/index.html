@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-VqFW2RDnx767/PjJ/c7lUzEvrAVRZS6XDdLAUbf+qQc='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-c5s8gw1HIcrzgXfNy6t7dFRAXtN+6S3JUqI3HNNFcow='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2153,6 +2153,71 @@
   .v14-pal-dots i { width: 8px; height: 15px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); }
   .v14-pal-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .v14-room-cozy { border-top: 2px dashed #dbe8fb; padding-top: 8px; }
+
+  /* ================= v10.15 진짜 도트 스프라이트 WebP · 나의 공간 · sticky 미리보기 ================= */
+  img.dot-sprite15 { display: block; object-fit: contain; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
+  .cover-char img.dot-sprite15 { width: 118px; height: 118px; }
+  .profile-avatar img.dot-sprite15 { width: 28px; height: 28px; }
+  .sc-char img.dot-sprite15, .comp-bob img.dot-sprite15, .mate-avatar img.dot-sprite15, .mate-stage img.dot-sprite15 { display: block; }
+  .room-day-card .rdc-wrap img.dot-sprite15 { display: block; width: 46px; height: 46px; }
+  .room-char img.dot-sprite15 { display: block; filter: drop-shadow(0 3px 0 rgba(10, 24, 48, 0.28)); }
+
+  /* --- 캐릭터 모달: 미리보기 상단 고정(sticky) + 캐릭터 카드 --- */
+  #char-modal .char-big { top: -16px; background: #f3f7ff; }
+  .v15-pool { padding-bottom: 8px; }
+  .v15-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; min-width: 0; max-width: 100%; }
+  .v15-card { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; border: 2px solid var(--line); background: linear-gradient(180deg, #ffffff 0%, #f0f6ff 100%); border-radius: 16px; padding: 7px 5px 8px; min-width: 0; }
+  .v15-card.on { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+  .v15-card.locked { opacity: 0.58; border-style: dashed; }
+  .v15-card:active { transform: translateY(1px); }
+  .v15-card-img { width: 100%; display: grid; place-items: center; }
+  .v15-card-img img { display: block; width: 100px; max-width: 100%; height: 100px; object-fit: contain; image-rendering: pixelated; }
+  .v15-card-name { font-size: 0.76rem; font-weight: 900; color: #12304f; line-height: 1.2; text-align: center; word-break: keep-all; }
+  .v15-card-tag { font-size: 0.6rem; font-weight: 800; color: var(--sub); background: #eef4ff; border: 1px solid #d6e4fb; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+  .v15-card.on .v15-card-tag { background: #fff; color: var(--blue); border-color: #bcd4fb; }
+  .v15-lock { position: absolute; top: 5px; right: 5px; font-size: 0.56rem; font-weight: 900; color: #b45309; background: #fff7e6; border: 1px solid #fde3a7; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+  .v15-desc { margin: 8px 2px 2px; font-size: 0.7rem; font-weight: 700; line-height: 1.45; color: var(--sub); word-break: keep-all; }
+  .v15-empty { grid-column: 1 / -1; margin: 2px 0 4px; padding: 14px 8px; border: 1.5px dashed var(--line); border-radius: 14px; font-size: 0.76rem; font-weight: 800; color: var(--sub); text-align: center; background: #f8fbff; }
+  .room-grid .v15-card-img img { width: 92px; height: 92px; }
+
+  /* --- 공간 테마 카드 · 소품 토글 --- */
+  .v15-spaces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .v15-space { display: grid; gap: 2px; border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 5px 5px 7px; text-align: center; min-width: 0; }
+  .v15-space.on { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+  .v15-space-img { display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; background: #e8f1fb; }
+  .v15-space-img img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+  .v15-space b { font-size: 0.76rem; font-weight: 900; color: #12304f; margin-top: 2px; }
+  .v15-space small { font-size: 0.6rem; font-weight: 700; color: var(--muted); line-height: 1.25; word-break: keep-all; }
+  .v15-props { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v15-prop { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 4px 9px 4px 4px; min-height: 40px; font-size: 0.74rem; font-weight: 800; line-height: 1.1; }
+  .v15-prop img { width: 30px; height: 30px; display: block; object-fit: contain; image-rendering: pixelated; }
+  .v15-prop.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14); }
+  .v15-prop.locked { opacity: 0.58; border-style: dashed; color: var(--muted); }
+  .v15-prop small { font-size: 0.58rem; font-weight: 900; color: #b45309; white-space: nowrap; }
+
+  /* --- 🏠 나의 공간: 상단 고정(sticky) 히어로 + 배경 테마 탭 --- */
+  .room-wrap { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .room-wrap > *, .room-sec, .room-wardrobe, .v13-slot, .v13-chips, .v14-themes { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .room-day-row { max-width: 100%; }
+  .room-sticky { position: sticky; top: 0; z-index: 30; display: grid; gap: 6px; margin: -10px -12px 0; padding: 10px 12px 7px; background: rgba(238, 245, 253, 0.97);
+    border-radius: 0 0 20px 20px; box-shadow: 0 8px 16px -10px rgba(20, 45, 90, 0.35); }
+  .room-sticky .room-hero { margin: 0; }
+  .room-hero-art { aspect-ratio: 16 / 8.6; }
+  .room-props { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .room-prop { position: absolute; display: block; height: auto; image-rendering: pixelated; filter: drop-shadow(0 2px 0 rgba(10, 24, 48, 0.22)); }
+  .room-char { z-index: 6; }
+  .room-bubble { z-index: 5; max-width: 44%; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .room-hero-top { z-index: 7; }
+  .room-space-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 14px; background: #e3ecf9; }
+  .room-space-tab { flex: 1 1 0; min-width: 0; min-height: 34px; border: 0; border-radius: 11px; background: none; color: var(--sub); font-weight: 800; font-size: 0.7rem; padding: 4px 2px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; letter-spacing: -0.02em; }
+  .room-space-tab.on { background: #fff; color: var(--blue); box-shadow: 0 1px 4px rgba(20, 45, 90, 0.16); }
+  .room-space-tab:active { transform: translateY(1px); }
+  #room-prop-cnt { color: #1d4ed8; background: #eef4ff; border-color: #c9ddfb; }
+
+  /* --- 가로 오버플로 0 가드 (390·360px) --- */
+  .hh-scroll { overflow-x: hidden; }
+  .room-wrap * { box-sizing: border-box; }
+
 </style>
 <noscript><style>
   /* 스크립트가 꺼진 브라우저: 안내만 보여 준다 */
@@ -2244,7 +2309,7 @@
           <button type="button" data-char-age="70s" aria-pressed="false">70대 이상</button>
         </div>
         <p class="char-desc" id="cover-char-desc"></p>
-        <button type="button" class="cover-char-make" id="cover-char-make">🎨 내 캐릭터 만들기 — 얼굴형·헤어·2026 코디 1,000+ 조합</button>
+        <button type="button" class="cover-char-make" id="cover-char-make">🎨 내 캐릭터 만들기 — 진짜 도트 캐릭터 44종</button>
       </div>
     </div>
     <div class="cover-actions">
@@ -2359,7 +2424,7 @@
   </div>
   <nav class="hh-tabbar" id="hh-tabbar" role="tablist" aria-label="홈 탭">
     <button type="button" class="hh-tab" role="tab" data-hh-tab="home" aria-selected="true"><span class="hh-tab-ic" aria-hidden="true">⛺</span><span class="hh-tab-t">홈</span></button>
-    <button type="button" class="hh-tab" role="tab" data-hh-tab="room" aria-selected="false"><span class="hh-tab-ic" aria-hidden="true">🏠</span><span class="hh-tab-t">내 방</span></button>
+    <button type="button" class="hh-tab" role="tab" data-hh-tab="room" aria-selected="false"><span class="hh-tab-ic" aria-hidden="true">🏠</span><span class="hh-tab-t">나의 공간</span></button>
     <button type="button" class="hh-tab" role="tab" data-hh-tab="cal" aria-selected="false"><span class="hh-tab-ic" aria-hidden="true">📅</span><span class="hh-tab-t">달력·메모</span></button>
     <button type="button" class="hh-tab" role="tab" data-hh-tab="album" aria-selected="false"><span class="hh-tab-ic" aria-hidden="true">🖼</span><span class="hh-tab-t">사진첩</span></button>
     <button type="button" class="hh-tab" role="tab" data-hh-tab="settings" aria-selected="false"><span class="hh-tab-ic" aria-hidden="true">⚙</span><span class="hh-tab-t">설정</span></button>
@@ -2524,7 +2589,7 @@
     </div>
     <div class="char-tabs" role="tablist" aria-label="캐릭터 시트 구역">
       <button type="button" class="char-tab" role="tab" data-char-tab="look" aria-selected="true">외형</button>
-      <button type="button" class="char-tab" role="tab" data-char-tab="deco" aria-selected="false">꾸미기</button>
+      <button type="button" class="char-tab" role="tab" data-char-tab="deco" aria-selected="false">공간·소품</button>
       <button type="button" class="char-tab" role="tab" data-char-tab="mates" aria-selected="false">동행(멀티)</button>
       <button type="button" class="char-tab" role="tab" data-char-tab="level" aria-selected="false">레벨·XP</button>
     </div>
@@ -2563,16 +2628,16 @@
       </div>
       <button type="button" class="px-btn char-reset" id="char-reset">캐릭터 초기화</button>
       <div id="look-editor"></div>
-      <p class="hint">한 번 정한 캐릭터는 [랜덤 뽑기]나 외형 선택을 직접 바꾸기 전까지 새로고침·일정 변경에도 그대로 유지돼요. 이름을 비우거나 지우면 표시명이 ‘이름 없음’으로 유지되고, 위치 공유에는 안전하게 ‘익명’으로 보내요.</p>
+      <p class="hint">한 번 정한 캐릭터는 [랜덤 뽑기]나 캐릭터 선택을 직접 바꾸기 전까지 새로고침·일정 변경에도 그대로 유지돼요. 이름을 비우거나 지우면 표시명이 ‘이름 없음’으로 유지되고, 위치 공유에는 안전하게 ‘익명’으로 보내요.</p>
     </section>
-    <section class="char-pane" data-char-pane="deco" role="tabpanel" aria-label="꾸미기" hidden>
+    <section class="char-pane" data-char-pane="deco" role="tabpanel" aria-label="공간·소품" hidden>
       <div class="deco-preview-wrap">
         <div class="char-stage small" id="deco-preview" aria-hidden="true"></div>
         <p class="char-desc" id="deco-desc"></p>
       </div>
-      <div id="tone-editor-deco"></div>
+      <div id="tone-editor-deco" hidden></div>
       <div id="deco-editor"></div>
-      <p class="deco-tip">모자 8 · 안경·선글라스 5 · 목 3 · 가방·등 6 · 손 소품 4 · 배지 2 · 배경 오라 4 = <b>꾸미기 32종</b> + 헤어 <b>18종</b> — Lv.1·2·3·5·7·10·13·16·20에서 열려요(잠긴 아이템은 <b>🔒 Lv.N</b>). 위 설명에는 <b>실제로 입고 있는 것만</b> 표시되고, 성별·나이대는 그대로 둔 채 <b>🎲 랜덤 뽑기 (나이·성별 유지)</b>로 외형·코디만 바꿀 수 있어요.</p>
+      <p class="deco-tip">🏠 <b>나의 공간</b>의 배경 테마(내 방 · 캠핑장 · 감성 카페 · 여행 숙소)와 배치할 소품(텐트 · 랜턴 · 반려견 · 캐리어 · 화분 · 기타)을 켜고 끌 수 있어요. 잠긴 소품은 <b>🔒 Lv.N</b>으로 표시되고, 켠 소품은 이 기기에 저장돼요. 캐릭터의 꾸미기(모자 · 안경 · 가방)는 이제 <b>진짜 도트 스프라이트</b> 안에 그려져 있고, 위 설명에는 <b>실제로 입고 있는 것만</b> 표시돼요.</p>
     </section>
     <section class="char-pane" data-char-pane="mates" role="tabpanel" aria-label="동행 멀티 캐릭터" hidden>
       <p class="deco-tip" style="margin-top:4px">여행 인원이 여러 명이면 엄마·아빠·배우자·아이 같은 동행 캐릭터를 추가해 보세요. 지도 위에서 내 캐릭터와 나란히 함께 이동해요.</p>
@@ -5375,6 +5440,213 @@ var DotChar = (function () {
 }());
 
 
+/* ========================================================================
+   v10.15 진짜 16비트 도트 캐릭터 44종 (images 명령으로 생성한 스프라이트 WebP)
+   - 코드로 그린 SVG/Canvas 캐릭터 완전 폐기 → assets/pixel/chars/<id>.webp (투명 배경 160×160)
+   - 8개 연령대 × 남/여: 유아·어린이 4 · 10대 4 · 20대 8 · 30대 8 · 40대 8 · 50대 4 · 60대 4 · 70대+ 4 = 44종
+   - 🎲 랜덤 뽑기: 성별·나이대 100% 고정, 그 성별·나이대 풀 안에서만 전환
+   - 룩 테마 필터: 전체 | 여행룩 | 캠핑룩 | 캐주얼 | 미니멀 | 고프코어 | 리조트
+   ======================================================================== */
+var V1015 = (function () {
+  'use strict';
+  var BASE = 'assets/pixel/chars/';
+  var CHARS = [
+    {id:"m_child_1",file:"m_child_1.webp",gender:"male",age:"child",styleTag:"casual",label:"키즈 바시티 재킷",faceDesc:"둥근 얼굴·볼터치·활짝 웃음",hairDesc:"흑발 바가지 머리",outfitDesc:"네이비 바시티 재킷·화이트 티·청바지·화이트 스니커즈",unlockLevel:1},
+    {id:"m_child_2",file:"m_child_2.webp",gender:"male",age:"child",styleTag:"camp",label:"키즈 옐로 후디",faceDesc:"동그란 눈·볼터치·활짝 웃음",hairDesc:"브라운 짧은 머리",outfitDesc:"옐로 후디·카키 카고 쇼츠·블루 스니커즈",unlockLevel:2},
+    {id:"f_child_1",file:"f_child_1.webp",gender:"female",age:"child",styleTag:"casual",label:"키즈 핑크 패딩",faceDesc:"둥근 얼굴·볼터치·방긋 미소",hairDesc:"흑발 단발 앞머리·핑크 헤어핀",outfitDesc:"핑크 패딩 점퍼·네이비 주름치마·화이트 타이츠·핑크 스니커즈",unlockLevel:1},
+    {id:"f_child_2",file:"f_child_2.webp",gender:"female",age:"child",styleTag:"resort",label:"키즈 민트 카디건",faceDesc:"갈색 눈·수줍은 미소",hairDesc:"브라운 양갈래 머리·컬러 머리끈",outfitDesc:"민트 니트 카디건·화이트 원피스·화이트 레깅스·옐로 레인부츠",unlockLevel:2},
+    {id:"m_10s_1",file:"m_10s_1.webp",gender:"male",age:"10s",styleTag:"casual",label:"크림 바시티 재킷",faceDesc:"또렷한 눈·방긋 미소",hairDesc:"옆으로 넘긴 흑발",outfitDesc:"크림 바시티 재킷(네이비 소매)·그레이 티·청바지·화이트 스니커즈",unlockLevel:1},
+    {id:"m_10s_2",file:"m_10s_2.webp",gender:"male",age:"10s",styleTag:"casual",label:"그레이 후디·백팩",faceDesc:"웃는 눈·활짝 미소",hairDesc:"브라운 웨이브 머리",outfitDesc:"그레이 후디·오렌지 백팩 스트랩·블랙 조거 팬츠·화이트 스니커즈",unlockLevel:2},
+    {id:"f_10s_1",file:"f_10s_1.webp",gender:"female",age:"10s",styleTag:"casual",label:"교복 블레이저",faceDesc:"큰 눈·단아한 미소",hairDesc:"검정 긴 생머리 앞머리",outfitDesc:"네이비 교복 블레이저·리본 타이·주름치마·검정 니삭스·브라운 로퍼",unlockLevel:1},
+    {id:"f_10s_2",file:"f_10s_2.webp",gender:"female",age:"10s",styleTag:"casual",label:"머스터드 카디건",faceDesc:"웃는 눈·환한 미소",hairDesc:"브라운 웨이브 하프업",outfitDesc:"머스터드 니트 카디건·화이트 티·와이드 청바지·화이트 스니커즈",unlockLevel:2},
+    {id:"m_20s_1",file:"m_20s_1.webp",gender:"male",age:"20s",styleTag:"travel",label:"네이비 오버셔츠",faceDesc:"계란형 얼굴·잔잔한 미소",hairDesc:"가운데 가르마 흑발",outfitDesc:"네이비 오버셔츠 재킷·화이트 티·베이지 와이드 슬랙스·화이트 스니커즈·크림 크로스백",unlockLevel:1},
+    {id:"m_20s_2",file:"m_20s_2.webp",gender:"male",age:"20s",styleTag:"casual",label:"올리브 필드 재킷",faceDesc:"둥근 얼굴·부드러운 미소",hairDesc:"브라운 곱슬 펌",outfitDesc:"올리브 필드 재킷·그레이 후디·블랙 카고 팬츠·청키 스니커즈",unlockLevel:1},
+    {id:"m_20s_3",file:"m_20s_3.webp",gender:"male",age:"20s",styleTag:"minimal",label:"카멜 울코트",faceDesc:"각진 얼굴·차분한 표정",hairDesc:"검정 콤마 헤어",outfitDesc:"카멜 울 코트·블랙 터틀넥·블랙 슬랙스·블랙 더비",unlockLevel:2},
+    {id:"m_20s_4",file:"m_20s_4.webp",gender:"male",age:"20s",styleTag:"resort",label:"틸 트로피컬 셔츠",faceDesc:"건강한 태닝 피부·활짝 웃음",hairDesc:"탠 브라운 짧은 머리",outfitDesc:"틸 트로피컬 셔츠·화이트 린넨 쇼츠·브라운 샌들",unlockLevel:3},
+    {id:"f_20s_1",file:"f_20s_1.webp",gender:"female",age:"20s",styleTag:"travel",label:"크림 카디건",faceDesc:"큰 눈·다정한 미소",hairDesc:"다크브라운 긴 웨이브",outfitDesc:"크림 니트 카디건·화이트 캐미솔·라이트블루 와이드 청바지·화이트 스니커즈·블랙 크로스백",unlockLevel:1},
+    {id:"f_20s_2",file:"f_20s_2.webp",gender:"female",age:"20s",styleTag:"casual",label:"그레이 후디",faceDesc:"동그란 눈·수줍은 미소",hairDesc:"검정 단발 앞머리",outfitDesc:"그레이 오버핏 후디·블랙 와이드 팬츠·화이트 청키 스니커즈",unlockLevel:1},
+    {id:"f_20s_3",file:"f_20s_3.webp",gender:"female",age:"20s",styleTag:"minimal",label:"베이지 트렌치",faceDesc:"슬림한 얼굴·차분한 미소",hairDesc:"검정 긴 생머리",outfitDesc:"베이지 트렌치 코트·화이트 셔츠·블랙 슬랙스·블랙 로퍼",unlockLevel:2},
+    {id:"f_20s_4",file:"f_20s_4.webp",gender:"female",age:"20s",styleTag:"resort",label:"옐로 블라우스",faceDesc:"웃는 눈·환한 미소",hairDesc:"브라운 웨이브 업스타일",outfitDesc:"옐로 숏 블라우스·화이트 린넨 와이드 팬츠·브라운 샌들",unlockLevel:3},
+    {id:"m_30s_1",file:"m_30s_1.webp",gender:"male",age:"30s",styleTag:"travel",label:"네이비 집업·치노",faceDesc:"둥근 얼굴·환한 웃음",hairDesc:"옆가르마 흑발",outfitDesc:"네이비 집업 재킷·화이트 티·카키 치노·브라운 스니커즈·크로스백 스트랩",unlockLevel:1},
+    {id:"m_30s_2",file:"m_30s_2.webp",gender:"male",age:"30s",styleTag:"gorpcore",label:"올리브 쉘·버킷햇",faceDesc:"부드러운 인상·미소",hairDesc:"올리브 버킷햇(짧은 흑발)",outfitDesc:"올리브 쉘 재킷·차콜 플리스 조끼·그레이 카고 팬츠·트레일화",unlockLevel:2},
+    {id:"m_30s_3",file:"m_30s_3.webp",gender:"male",age:"30s",styleTag:"casual",label:"네이비 블레이저",faceDesc:"각진 얼굴·사각 안경",hairDesc:"짧은 흑발",outfitDesc:"네이비 블레이저·하늘색 셔츠·차콜 슬랙스·브라운 더비",unlockLevel:1},
+    {id:"m_30s_4",file:"m_30s_4.webp",gender:"male",age:"30s",styleTag:"minimal",label:"차콜 해링턴",faceDesc:"갈색 눈·온화한 미소",hairDesc:"다크브라운 짧은 웨이브",outfitDesc:"차콜 해링턴 재킷·화이트 티·와이드 청바지·화이트 스니커즈",unlockLevel:3},
+    {id:"f_30s_1",file:"f_30s_1.webp",gender:"female",age:"30s",styleTag:"travel",label:"트렌치·크로스백",faceDesc:"큰 눈·부드러운 미소",hairDesc:"브라운 레이어드 웨이브",outfitDesc:"베이지 트렌치 코트·화이트 니트·청바지·화이트 스니커즈·블랙 크로스백",unlockLevel:1},
+    {id:"f_30s_2",file:"f_30s_2.webp",gender:"female",age:"30s",styleTag:"camp",label:"다크그린 쉘",faceDesc:"단정한 인상·미소",hairDesc:"검정 포니테일",outfitDesc:"다크그린 쉘 재킷·크림 플리스·카키 카고 팬츠·하이킹화",unlockLevel:2},
+    {id:"f_30s_3",file:"f_30s_3.webp",gender:"female",age:"30s",styleTag:"minimal",label:"크림 블레이저·안경",faceDesc:"갸름한 얼굴·둥근 안경",hairDesc:"검정 보브",outfitDesc:"크림 블레이저·블랙 탑·베이지 슬랙스·브라운 로퍼",unlockLevel:1},
+    {id:"f_30s_4",file:"f_30s_4.webp",gender:"female",age:"30s",styleTag:"resort",label:"스트라이프 니트",faceDesc:"웃는 눈·환한 미소",hairDesc:"다크브라운 롱 웨이브",outfitDesc:"블루 스트라이프 니트·화이트 린넨 와이드 팬츠·브라운 샌들",unlockLevel:3},
+    {id:"m_40s_1",file:"m_40s_1.webp",gender:"male",age:"40s",styleTag:"travel",label:"카멜 스위트 블루종",faceDesc:"계란형 얼굴·잔잔한 미소",hairDesc:"옆가르마 흑발(관자놀이 살짝 흰머리)",outfitDesc:"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼",unlockLevel:1},
+    {id:"m_40s_2",file:"m_40s_2.webp",gender:"male",age:"40s",styleTag:"gorpcore",label:"올리브 고프코어 쉘",faceDesc:"네모난 턱선·옅은 수염 자국",hairDesc:"올리브 버킷햇(짧은 흑발)",outfitDesc:"올리브 고프코어 쉘·차콜 플리스 조끼·차콜 카고 팬츠·다크그레이 트레일화",unlockLevel:1},
+    {id:"m_40s_3",file:"m_40s_3.webp",gender:"male",age:"40s",styleTag:"casual",label:"모카 니트·코듀로이",faceDesc:"둥근 얼굴·웜 스마일·둥근 호박 안경",hairDesc:"옆으로 넘긴 다크브라운 웨이브",outfitDesc:"모카 니트·화이트 옥스퍼드 칼라·브라운 코듀로이 팬츠·다크브라운 더비",unlockLevel:2},
+    {id:"m_40s_4",file:"m_40s_4.webp",gender:"male",age:"40s",styleTag:"minimal",label:"차콜 해링턴·볼캡",faceDesc:"각진 얼굴·뚜렷한 턱선·짧은 콧수염",hairDesc:"네이비 볼캡(짧은 흑발)",outfitDesc:"차콜 해링턴 집업·화이트 티·와이드 청바지·화이트 스니커즈·블랙 백팩 스트랩",unlockLevel:3},
+    {id:"f_40s_1",file:"f_40s_1.webp",gender:"female",age:"40s",styleTag:"travel",label:"카멜 블루종·크로스백",faceDesc:"계란형 얼굴·잔잔한 미소",hairDesc:"어깨까지 오는 다크브라운 웨이브",outfitDesc:"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼·탠 크로스백",unlockLevel:1},
+    {id:"f_40s_2",file:"f_40s_2.webp",gender:"female",age:"40s",styleTag:"gorpcore",label:"올리브 쉘·버킷햇",faceDesc:"둥근 얼굴·다정한 미소",hairDesc:"짧은 검정 단발 앞머리·올리브 버킷햇",outfitDesc:"올리브 쉘 재킷·크림 플리스·카키 카고 팬츠·다크그레이 트레일화",unlockLevel:1},
+    {id:"f_40s_3",file:"f_40s_3.webp",gender:"female",age:"40s",styleTag:"casual",label:"모카 니트·안경",faceDesc:"갸름한 얼굴·온화한 미소·둥근 안경",hairDesc:"다크브라운 로우 포니테일",outfitDesc:"모카 니트·화이트 셔츠 칼라·브라운 코듀로이 팬츠·다크브라운 로퍼",unlockLevel:2},
+    {id:"f_40s_4",file:"f_40s_4.webp",gender:"female",age:"40s",styleTag:"minimal",label:"차콜 해링턴·토트백",faceDesc:"각진 얼굴·차분한 미소",hairDesc:"검정 긴 생머리 반묶음",outfitDesc:"차콜 해링턴 재킷·화이트 티·와이드 청바지·화이트 스니커즈·캔버스 토트백",unlockLevel:3},
+    {id:"m_50s_1",file:"m_50s_1.webp",gender:"male",age:"50s",styleTag:"travel",label:"네이비 카디건·안경",faceDesc:"듬직한 얼굴·미소·얇은 사각 안경",hairDesc:"흰머리 섞인 옆가르마",outfitDesc:"네이비 카디건·화이트 셔츠·그레이 슬랙스·브라운 로퍼",unlockLevel:1},
+    {id:"m_50s_2",file:"m_50s_2.webp",gender:"male",age:"50s",styleTag:"camp",label:"올리브 퀼팅 조끼",faceDesc:"갸름한 얼굴·잔잔한 미소",hairDesc:"짧은 흑발(흰머리 섞임)",outfitDesc:"올리브 퀼팅 조끼·베이지 롱슬리브 티·차콜 카고 팬츠·다크 하이킹화",unlockLevel:2},
+    {id:"f_50s_1",file:"f_50s_1.webp",gender:"female",age:"50s",styleTag:"minimal",label:"베이지 카디건·스카프",faceDesc:"우아한 인상·온화한 미소",hairDesc:"그레이브라운 숏 펌·베이지 넥 스카프",outfitDesc:"베이지 카디건·크림 블라우스·다크브라운 슬랙스·브라운 플랫슈즈",unlockLevel:1},
+    {id:"f_50s_2",file:"f_50s_2.webp",gender:"female",age:"50s",styleTag:"resort",label:"파스텔 블루 카디건",faceDesc:"부드러운 인상·미소",hairDesc:"어깨 길이 흑발 사이드 스웹",outfitDesc:"파스텔 블루 카디건·화이트 블라우스·화이트 슬랙스·베이지 샌들",unlockLevel:2},
+    {id:"m_60s_1",file:"m_60s_1.webp",gender:"male",age:"60s",styleTag:"travel",label:"베이지 트렌치·조끼",faceDesc:"품격 있는 인상·잔잔한 미소·골드 테 안경",hairDesc:"은발 옆가르마",outfitDesc:"베이지 트렌치 코트·버건디 니트 조끼·화이트 셔츠·다크 트라우저·브라운 구두",unlockLevel:1},
+    {id:"m_60s_2",file:"m_60s_2.webp",gender:"male",age:"60s",styleTag:"camp",label:"카키 윈드브레이커",faceDesc:"온화한 미소",hairDesc:"짧은 은회색 머리",outfitDesc:"카키 윈드브레이커·화이트 셔츠·차콜 슬랙스·다크 워킹화",unlockLevel:2},
+    {id:"f_60s_1",file:"f_60s_1.webp",gender:"female",age:"60s",styleTag:"casual",label:"라벤더 카디건·스카프",faceDesc:"다정한 미소",hairDesc:"은회색 숏 컬·플라워 스카프",outfitDesc:"라벤더 카디건·화이트 블라우스·다크그레이 팬츠·베이지 컴포트화",unlockLevel:1},
+    {id:"f_60s_2",file:"f_60s_2.webp",gender:"female",age:"60s",styleTag:"minimal",label:"민트 카디건·안경",faceDesc:"둥근 얼굴·둥근 안경·온화한 미소",hairDesc:"회색 단발",outfitDesc:"민트 카디건·화이트 티·크림 팬츠·화이트 워킹화",unlockLevel:2},
+    {id:"m_70s_1",file:"m_70s_1.webp",gender:"male",age:"70s",styleTag:"casual",label:"브라운 조끼·안경",faceDesc:"주름진 온화한 얼굴·미소·둥근 안경",hairDesc:"백발",outfitDesc:"브라운 니트 조끼·화이트 셔츠·다크브라운 팬츠·브라운 슬립온",unlockLevel:1},
+    {id:"m_70s_2",file:"m_70s_2.webp",gender:"male",age:"70s",styleTag:"travel",label:"버킷햇·반팔 셔츠",faceDesc:"주름진 얼굴·따뜻한 미소",hairDesc:"백발·베이지 버킷햇",outfitDesc:"베이지 버킷햇·라이트블루 반팔 셔츠·카키 팬츠·다크 워킹화",unlockLevel:2},
+    {id:"f_70s_1",file:"f_70s_1.webp",gender:"female",age:"70s",styleTag:"casual",label:"핑크 카디건·스카프",faceDesc:"주름진 온화한 얼굴·미소",hairDesc:"백발 숏 컬·플라워 스카프",outfitDesc:"핑크 카디건·네이비 슬랙스·베이지 워킹화",unlockLevel:1},
+    {id:"f_70s_2",file:"f_70s_2.webp",gender:"female",age:"70s",styleTag:"travel",label:"민트그린 카디건·가방",faceDesc:"주름진 온화한 얼굴·미소",hairDesc:"백발 번 머리",outfitDesc:"민트그린 카디건·크림 팬츠·브라운 핸드백·브라운 플랫슈즈",unlockLevel:2}
+  ];
+  var BY_ID = {};
+  CHARS.forEach(function (c) { BY_ID[c.id] = c; });
+  var TAGS = [['all', '전체'], ['travel', '여행룩'], ['camp', '캠핑룩'], ['casual', '캐주얼'], ['minimal', '미니멀'], ['gorpcore', '고프코어'], ['resort', '리조트']];
+  var TAG_LABEL = {};
+  TAGS.forEach(function (t) { TAG_LABEL[t[0]] = t[1]; });
+  var SPACES = [
+    { key: 'room', icon: '🏠', name: '내 방', bg: 'assets/pixel/bg/home-room.webp', desc: '옷장과 침대가 있는 포근한 내 방' },
+    { key: 'camp', icon: '⛺', name: '캠핑장', bg: 'assets/pixel/bg/camp-site.webp', desc: '노을 지는 호숫가 캠핑장' },
+    { key: 'cafe', icon: '☕', name: '감성 카페', bg: 'assets/pixel/bg/cafe-space.webp', desc: '햇살 드는 우드톤 카페' },
+    { key: 'stay', icon: '🛏️', name: '여행 숙소', bg: 'assets/pixel/bg/stay-room.webp', desc: '바다가 보이는 여행 숙소' }
+  ];
+  /* 소품: x,y,w = 히어로 아트 기준 % (left / top / width) */
+  var PROPS = [
+    { key: 'tent', name: '텐트', src: 'assets/pixel/props/tent.webp', lvl: 3, x: 33, y: 5, w: 21 },
+    { key: 'lantern', name: '랜턴', src: 'assets/pixel/props/lantern.webp', lvl: 2, x: 58, y: 9, w: 6.5 },
+    { key: 'dog', name: '반려견', src: 'assets/pixel/props/dog.webp', lvl: 5, x: 47, y: 60, w: 14 },
+    { key: 'carrier', name: '캐리어', src: 'assets/pixel/props/carrier.webp', lvl: 1, x: 1.5, y: 24, w: 11 },
+    { key: 'plant', name: '화분', src: 'assets/pixel/props/plant.webp', lvl: 1, x: 86.5, y: 30, w: 11 },
+    { key: 'guitar', name: '기타', src: 'assets/pixel/props/guitar.webp', lvl: 7, x: 25, y: 44, w: 8.5 }
+  ];
+  function normGender(g) { return g === 'female' ? 'female' : 'male'; }
+  function normAge(a) { return DotChar.normAge(a); }
+  function pool(gender, age, theme) {
+    var g = normGender(gender), a = normAge(age), th = theme || 'all';
+    return CHARS.filter(function (c) { return c.gender === g && c.age === a && (th === 'all' || c.styleTag === th); });
+  }
+  function byId(id) { return BY_ID[id] || null; }
+  function validFor(id, gender, age) {
+    var c = BY_ID[id];
+    return !!(c && c.gender === normGender(gender) && c.age === normAge(age));
+  }
+  function defaultId(gender, age) {
+    var p = pool(gender, age, 'all');
+    return p.length ? p[0].id : CHARS[0].id;
+  }
+  function hashSeed(s) {
+    var h = 2166136261;
+    String(s).split('').forEach(function (ch) { h ^= ch.charCodeAt(0); h = (h * 16777619) >>> 0; });
+    return h >>> 0;
+  }
+  function resolveId(choice, gender, age, seed) {
+    var g = normGender(gender), a = normAge(age);
+    var want = (choice && typeof choice === 'object') ? String(choice.sprite || '') : '';
+    if (validFor(want, g, a)) { return want; }
+    var p = pool(g, a, 'all');
+    if (!p.length) { return CHARS[0].id; }
+    if (!seed) { return p[0].id; }
+    return p[hashSeed(seed + ':' + g + ':' + a) % p.length].id;
+  }
+  function randomId(gender, age, level, seed, theme, excludeId) {
+    var lv = Math.max(1, Math.floor(Number(level) || 1));
+    function unlocked(list) { return list.filter(function (c) { return (c.unlockLevel || 1) <= lv; }); }
+    var p = unlocked(pool(gender, age, theme));
+    if (!p.length) { p = unlocked(pool(gender, age, 'all')); }
+    if (!p.length) { p = pool(gender, age, 'all'); }
+    var cand = p.filter(function (c) { return c.id !== excludeId; });
+    if (!cand.length) { cand = p; }
+    if (cand.length === 1) { return cand[0].id; }
+    var pickIdx = -1;
+    if (seed) {
+      var st = [seed, gender, age, level, theme || 'all', excludeId || '', Date.now()].join(':');
+      pickIdx = hashSeed(st) % cand.length;
+    } else {
+      pickIdx = Math.floor(Math.random() * cand.length);
+    }
+    return cand[pickIdx].id;
+  }
+  function url(id) { return BASE + (BY_ID[id] ? BY_ID[id].file : id + '.webp'); }
+  function tagLabel(t) { return TAG_LABEL[t] || t; }
+  function descFor(sp) {
+    var c = BY_ID[sp && sp.spriteId];
+    if (!c) { return ''; }
+    return DotChar.ageLabel(c.age) + (c.gender === 'female' ? ' 여성' : ' 남성') + ' · ' + c.faceDesc + ' · ' + c.hairDesc + ' · ' + c.outfitDesc;
+  }
+  function descForId(id) { return BY_ID[id] ? descFor({ spriteId: id }) : ''; }
+  function labelOf(id) { return BY_ID[id] ? BY_ID[id].label : ''; }
+  function titleOf(id) { var c = BY_ID[id]; return c ? (c.label + ' · ' + tagLabel(c.styleTag)) : ''; }
+  function unlocks() {
+    var out = [];
+    CHARS.forEach(function (c) {
+      if ((c.unlockLevel || 1) > 1) {
+        out.push({ lvl: c.unlockLevel, emoji: '🧍', name: DotChar.ageLabel(c.age) + (c.gender === 'female' ? ' 여성' : ' 남성') + ' ' + c.label });
+      }
+    });
+    PROPS.forEach(function (p) { if ((p.lvl || 1) > 1) { out.push({ lvl: p.lvl, emoji: '🧸', name: p.name + ' 소품' }); } });
+    out.sort(function (a, b) { return a.lvl - b.lvl; });
+    return out;
+  }
+  return {
+    BASE: BASE, CHARS: CHARS, BY_ID: BY_ID, TAGS: TAGS, TAG_LABEL: TAG_LABEL, SPACES: SPACES, PROPS: PROPS,
+    pool: pool, byId: byId, validFor: validFor, defaultId: defaultId, resolveId: resolveId, randomId: randomId,
+    url: url, tagLabel: tagLabel, descFor: descFor, descForId: descForId, labelOf: labelOf, titleOf: titleOf, unlocks: unlocks
+  };
+}());
+
+/* v10.15: 코드로 그린 v10.14 엔진은 폐기 — 모든 렌더는 위 스프라이트 WebP <img> 로 나간다.
+   (호출부 API 이름·시그니처는 그대로 유지해 지도·만화 도착 씬 7종·열린 캐리어·OOTD·동행이 같은 스프라이트를 쓴다) */
+(function () {
+  'use strict';
+  if (typeof DotChar === 'undefined' || !DotChar) { return; }
+  var DC = DotChar;
+  function mkSpec(choice, gender, age, seed, tone) {
+    var g = gender === 'female' ? 'female' : 'male';
+    var a = DC.normAge(age);
+    var id = V1015.resolveId(choice, g, a, seed);
+    return { v: 15, spriteId: id, gender: g, age: a, tone: DC.sanitizeTone(tone), choice: { sprite: id } };
+  }
+  DC.VERSION = 'v10.15';
+  DC.specFromChoice = function (choice, gender, age, seed, deco, tone) { return mkSpec(choice, gender, age, seed, tone); };
+  DC.specFor = function (gender, age, seed) { return mkSpec(null, gender, age, seed, ''); };
+  DC.choiceFor = function (gender, age, seed) { return { sprite: V1015.resolveId(null, gender, age, seed) }; };
+  DC.sanitizeChoice = function (c, gender, age, seed) { return { sprite: V1015.resolveId(c, gender, age, seed) }; };
+  DC.sanitizeDeco = function () { return {}; };
+  DC.randomLook = function (gender, age, level, seed, theme, excludeId) {
+    var g = gender === 'female' ? 'female' : 'male';
+    var a = DC.normAge(age);
+    var sd = seed || DC.randomSeed();
+    var id = V1015.randomId(g, a, level, sd, theme, excludeId);
+    return { choice: { sprite: id }, deco: {}, tone: '', seed: sd };
+  };
+  DC.descFor = function (sp) { return V1015.descFor(sp); };
+  DC.specUrl = function (sp) { return V1015.url(sp && sp.spriteId); };
+  DC.specSig = function (sp) { return String(sp && sp.spriteId || ''); };
+  function escT(text) { return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  DC.render = function (sp, opts) {
+    opts = opts || {};
+    var size = opts.size || 48;
+    var c = V1015.byId(sp && sp.spriteId);
+    var cls = 'dot-char dot-px dot-sprite15 dot-hi15' + (opts.className ? ' ' + opts.className : '');
+    var a11y = opts.hidden ? ' aria-hidden="true"' : ' role="img" aria-label="' + escT(DC.descFor(sp)) + ' 도트 캐릭터"';
+    return '<img class="' + cls + '" src="' + V1015.url(sp && sp.spriteId) + '" width="' + size + '" height="' + size + '" alt="" draggable="false" decoding="sync"' + a11y + '>';
+  };
+  DC.currentSvg = function (opts) { return DC.render(DC.current(), opts || { size: 48 }); };
+  DC.rideSvg = function (mode, opts) {
+    opts = opts || {};
+    if (!mode || mode === 'walk' || !DC.VEHICLE_FILES[mode]) { return DC.render(DC.current(), { size: opts.size || 48, hidden: true }); }
+    return DC.rideImg(mode, opts.width || DC.VEHICLE_PX[mode] || 80);
+  };
+  DC.spriteFile = function (gender, age) {
+    var cur = DC.current();
+    var g = gender === 'female' ? 'female' : 'male';
+    var a = DC.normAge(age);
+    if (cur && cur.spriteId && cur.gender === g && cur.age === a) { return V1015.url(cur.spriteId).replace(V1015.BASE, ''); }
+    return V1015.defaultId(g, a) + '.webp';
+  };
+  DC.AGE_SPRITE = { child: 'child', '10s': '10s', '20s': '20s', '30s': '30s', '40s': '40s', '50s': '50s', '60s': '60s', '70s': '70s' };
+  DC.ALL_UNLOCKS = V1015.unlocks();
+  DC.CHARS_V1015 = V1015.CHARS;
+}());
+
+
 var TripMap = (function () {
   'use strict';
 
@@ -8061,7 +8333,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.14';
+  var APP_VERSION = 'v10.15';
   var APP_VERSION_DATE = '2026-12-24';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -13061,25 +13333,18 @@ var TripStore = (function () {
   }
   function xpAwardShot(file) { return xpAwardPhoto('shot', file); }
 
-  /* ---------- 내 캐릭터 (v9: 선택값·꾸미기 포함 영구 고정 저장) ---------- */
+  /* ---------- 내 캐릭터 (v10.15: 진짜 도트 스프라이트 고정 저장 — choice = {sprite: id}) ---------- */
   function defaultCharRecord() {
-    var rl = DotChar.randomLook('male', '30s', 1, 20261221);
-    return { v: 9, gender: 'male', age: '30s', seed: 20261221, choice: rl.choice, deco: rl.deco, decoSet: true, tone: rl.tone, updatedAt: 0 };
+    return { v: 15, gender: 'male', age: '30s', seed: 20261221, choice: { sprite: V1015.defaultId('male', '30s') }, deco: {}, decoSet: true, tone: '', updatedAt: 0 };
   }
   function normalizeCharRecord(v) {
     if (!v || typeof v !== 'object') { return null; }
     var gender = v.gender === 'female' ? 'female' : 'male';
     var age = DotChar.normAge(v.age);
     var seed = isFinite(Number(v.seed)) ? ((Number(v.seed) >>> 0) || 1) : 20261221;
-    var hasChoice = !!(v.choice && typeof v.choice === 'object');
-    var choice = hasChoice ? DotChar.sanitizeChoice(v.choice, gender, age, seed) : DotChar.choiceFor(gender, age, seed);
-    if (choice.top === 'dress') { choice.bottom = 'skirt'; }
-    var dc0 = DotChar.sanitizeDeco(v.deco);
-    var anyDeco = false;
-    Object.keys(dc0).forEach(function (k) { if (dc0[k]) { anyDeco = true; } });
-    /* v10.13: 꾸미기 칸이 전부 '없음'인 기존 캐릭터는 그 성별·나이대에 어울리는 기본 코디(레벨 1 해금템)로 채워 준다 */
-    if (!anyDeco && !v.decoSet) { dc0 = DotChar.randomLook(gender, age, 1, seed).deco; anyDeco = true; }
-    return { v: 9, gender: gender, age: age, seed: seed, choice: choice, deco: dc0, decoSet: anyDeco || !!v.decoSet, tone: DotChar.sanitizeTone(v.tone), updatedAt: Number(v.updatedAt) || 0 };
+    var want = (v.choice && typeof v.choice === 'object') ? String(v.choice.sprite || '') : '';
+    var sprite = V1015.validFor(want, gender, age) ? want : V1015.resolveId({ sprite: want }, gender, age, seed);
+    return { v: 15, gender: gender, age: age, seed: seed, choice: { sprite: sprite }, deco: {}, decoSet: true, tone: '', updatedAt: Number(v.updatedAt) || 0 };
   }
   function loadCharacter() {
     var v = store.get(CHAR_KEY);
@@ -13088,13 +13353,13 @@ var TripStore = (function () {
       rec = defaultCharRecord();
       rec.updatedAt = Date.now();
       store.set(CHAR_KEY, rec);
-    } else if (!(v && v.v === 9 && v.choice && v.deco && v.choice.face && v.choice.build && v.decoSet)) {
+    } else if (!(v && v.v === 15 && v.choice && typeof v.choice.sprite === 'string' && V1015.validFor(v.choice.sprite, rec.gender, rec.age))) {
       rec.updatedAt = rec.updatedAt || Date.now();
       store.set(CHAR_KEY, rec);
     }
     return rec;
   }
-  function charSpecOf(rec) { return DotChar.specFromChoice(rec.choice, rec.gender, rec.age, rec.seed, rec.deco, rec.tone); }
+  function charSpecOf(rec) { return DotChar.specFromChoice(rec.choice, rec.gender, rec.age, rec.seed, null, ''); }
 
   function profileDisplayName() {
     if (live && live.nick) { return live.nick; }
@@ -13136,10 +13401,8 @@ var TripStore = (function () {
     all('[data-char-gender]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-char-gender') === spec.gender ? 'true' : 'false'); });
     all('[data-char-age]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-char-age') === spec.age ? 'true' : 'false'); });
     all('[data-tone-opt]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tone-opt') === (spec.tone || '') ? 'true' : 'false'); });
-    all('[data-char-pick]').forEach(function (b) {
-      var pk = String(b.getAttribute('data-char-pick') || '').split(':');
-      var ag = spec.age === '40s' ? '30s' : (spec.age === '70s' ? '60s' : spec.age);
-      b.setAttribute('aria-pressed', (pk[0] === spec.gender && pk[1] === ag) ? 'true' : 'false');
+    all('[data-char-sprite]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-char-sprite') === spec.spriteId ? 'true' : 'false');
     });
   }
   function applyCharacter() {
@@ -13158,7 +13421,9 @@ var TripStore = (function () {
   function setCharacter(patch) {
     if (!charState) { charState = loadCharacter(); }
     patch = patch || {};
+    var lvlNow = xpLevelInfo(xpState.total).level;
     var reroll = false;
+    var touched = '';
     if (patch.gender === 'male' || patch.gender === 'female') {
       if (charState.gender !== patch.gender) { charState.gender = patch.gender; reroll = true; }
     }
@@ -13166,44 +13431,33 @@ var TripStore = (function () {
       var na = DotChar.normAge(patch.age);
       if (charState.age !== na) { charState.age = na; reroll = true; }
     }
+    var curId = (charState.choice && charState.choice.sprite) || '';
     if (reroll) {
-      /* v10.13: 성별·나이대를 바꾸면 그 성별·나이대에 어울리는 얼굴형·헤어·의상·소품·톤으로 새로 맞춘다 */
-      var rl0 = DotChar.randomLook(charState.gender, charState.age, xpLevelInfo(xpState.total).level);
-      charState.seed = rl0.seed;
-      charState.choice = rl0.choice;
-      charState.deco = rl0.deco;
-      charState.tone = rl0.tone;
-      charState.decoSet = true;
+      /* 성별·나이대를 바꾸면 그 성별·나이대 풀의 캐릭터로 새로 맞춘다 */
+      charState.seed = DotChar.randomSeed();
+      charState.choice = { sprite: V1015.randomId(charState.gender, charState.age, lvlNow, charState.seed) };
+    } else if (patch.random) {
+      /* 🎲 랜덤 뽑기 — 성별·나이대는 100% 고정, 같은 풀의 다른 완성형 도트 캐릭터로만 전환 */
+      charState.seed = DotChar.randomSeed();
+      charState.choice = { sprite: V1015.randomId(charState.gender, charState.age, lvlNow, charState.seed, V1014_THEME, curId) };
+    } else if (patch.sprite) {
+      var c = V1015.byId(String(patch.sprite));
+      if (!c || !V1015.validFor(c.id, charState.gender, charState.age)) { return; }
+      if ((c.unlockLevel || 1) > lvlNow && curId !== c.id) { showToast('🔒 ' + c.label + '은 Lv.' + c.unlockLevel + '에서 해금돼요'); return; }
+      charState.choice = { sprite: c.id };
+      touched = c.label;
     }
-    if (patch.tone !== undefined) {
-      charState.tone = DotChar.sanitizeTone(patch.tone);
-    }
-    if (patch.random) {
-      /* v10.13: 랜덤 뽑기 — 성별·나이대는 100% 고정, 그 나이대에 어울리는 헤어·의상·색감 톤·모자·안경·가방·소품만 새로 뽑는다 */
-      var rl = DotChar.randomLook(charState.gender, charState.age, xpLevelInfo(xpState.total).level);
-      charState.seed = rl.seed;
-      charState.choice = rl.choice;
-      charState.deco = rl.deco;
-      charState.tone = rl.tone;
-      charState.decoSet = true;
-    }
-    if (patch.look && typeof patch.look === 'object') {
-      var merged = mergeObj(charState.choice, patch.look);
-      charState.choice = DotChar.sanitizeChoice(merged, charState.gender, charState.age, charState.seed);
-      if (charState.choice.top === 'dress') { charState.choice.bottom = 'skirt'; }
-    }
-    if (patch.deco && typeof patch.deco === 'object') {
-      charState.deco = DotChar.sanitizeDeco(mergeObj(charState.deco, patch.deco));
-      charState.decoSet = true;
-    }
-    charState.v = 9;
+    charState.v = 15;
+    charState.deco = {};
+    charState.decoSet = true;
     charState.updatedAt = Date.now();
     store.set(CHAR_KEY, charState);
     applyCharacter();
     refreshCharModal();
     cloudQueuePush();
-    if (patch.random) { showToast('🎲 ' + DotChar.ageLabel(charState.age) + (charState.gender === 'female' ? ' 여성' : ' 남성') + ' 그대로 · 외형·코디만 새로 뽑았어요', 2200); }
-    else if (reroll) { showToast(DotChar.ageLabel(charState.age) + (charState.gender === 'female' ? ' 여성' : ' 남성') + '에 어울리는 외형으로 바꿨어요', 2200); }
+    if (patch.random) { showToast('🎲 ' + DotChar.ageLabel(charState.age) + (charState.gender === 'female' ? ' 여성' : ' 남성') + ' 그대로 · 다른 도트 캐릭터로 바꿨어요', 2200); }
+    else if (reroll) { showToast(DotChar.ageLabel(charState.age) + (charState.gender === 'female' ? ' 여성' : ' 남성') + ' 캐릭터로 바꿨어요', 2200); }
+    else if (touched) { showToast('👗 ' + touched + ' 선택', 1500); }
   }
   function resetCharacter() {
     var rec = defaultCharRecord();
@@ -13216,7 +13470,6 @@ var TripStore = (function () {
     var msg = byId('char-name-msg');
     if (msg) { msg.textContent = '캐릭터를 기본값으로 되돌렸어요.'; }
   }
-
   /* ---------- 동행(멀티) 캐릭터 ---------- */
   function normalizeMate(m) {
     if (!m || typeof m !== 'object') { return null; }
@@ -13228,7 +13481,7 @@ var TripStore = (function () {
       id: String(m.id || ('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6))),
       rel: String(m.rel || '동행').slice(0, 8),
       name: String(m.name || '').slice(0, 12),
-      gender: gender, age: age, seed: seed, choice: choice, deco: DotChar.sanitizeDeco(m.deco), tone: DotChar.sanitizeTone(m.tone),
+      gender: gender, age: age, seed: seed, choice: choice, deco: {}, tone: '',
       updatedAt: Number(m.updatedAt) || 0
     };
   }
@@ -13341,9 +13594,9 @@ var TripStore = (function () {
     var desc = byId('deco-desc');
     if (desc) { desc.textContent = DotChar.descFor(charSpecOf(charState)); }
     var te = byId('tone-editor-deco');
-    if (te) { te.innerHTML = v1012ToneSectionHtml(charState, 'data-tone-opt'); }
+    if (te) { te.innerHTML = ''; }
     var box = byId('deco-editor');
-    if (box) { box.innerHTML = decoEditorHtml(charState.deco || {}, 'data-deco-opt'); }
+    if (box) { box.innerHTML = v1015SpaceEditorHtml(); }
   }
   function shotPendingHtml() {
     var p = shotPending || {};
@@ -13415,9 +13668,10 @@ var TripStore = (function () {
     h += '<div class="look-sec"><p class="look-lab">연령대</p><div class="char-ages">' + DotChar.AGES.map(function (a) {
       return '<button type="button" data-mate-age="' + a[0] + '" aria-pressed="' + (d.age === a[0] ? 'true' : 'false') + '">' + a[1] + '</button>';
     }).join('') + '</div></div>';
-    h += '<button type="button" class="char-random" id="mate-reroll" style="width:100%;justify-content:center;min-height:42px">🎲 다른 외형 뽑기</button>';
-    h += '<div class="look-sec"><p class="look-lab">색감 톤</p><div class="tone-chips">' + v1012ToneChipsHtml(d.tone || '', 'data-mtone-opt') + '</div></div>';
-    h += '<div class="look-sec"><p class="look-lab">꾸미기</p></div>' + decoEditorHtml(d.deco || {}, 'data-mdeco-opt');
+    h += '<button type="button" class="char-random" id="mate-reroll" style="width:100%;justify-content:center;min-height:42px">🎲 랜덤 뽑기 (나이·성별 유지)</button>';
+    var mdlvl = xpLevelInfo(xpState.total).level;
+    var mcur = (d.choice && d.choice.sprite) || V1015.resolveId(d.choice, d.gender, d.age, d.seed);
+    h += '<div class="look-sec"><p class="look-lab">도트 캐릭터 고르기 <small>' + V1015.pool(d.gender, d.age, 'all').length + '종 · 잠긴 캐릭터는 🔒 Lv.N</small></p><div class="v15-grid" id="mate-sprite-grid">' + v1015SpriteCardsHtml(d.gender, d.age, mcur, 'all', 'data-mate-sprite', mdlvl) + '</div></div>';
     h += '<div class="mate-editor-acts"><button type="button" class="px-btn primary" id="mate-save">' + (d.idx >= 0 ? '수정 저장' : '동행 추가') + '</button><button type="button" class="px-btn" id="mate-cancel">취소</button></div>';
     h += '</div>';
     return h;
@@ -14041,6 +14295,23 @@ var TripStore = (function () {
     if (lf) { applyLookField(lf.getAttribute('data-look-f'), lf.getAttribute('data-v')); return; }
     var dopt = t.closest('[data-deco-opt]');
     if (dopt) { if (charState) { applyDecoPick(charState, dopt.getAttribute('data-deco-opt'), false); } return; }
+    var csp = t.closest('[data-char-sprite]');
+    if (csp) { setCharacter({ sprite: csp.getAttribute('data-char-sprite') }); return; }
+    var msp = t.closest('[data-mate-sprite]');
+    if (msp) {
+      if (mateDraft) {
+        syncMateDraftFromDom();
+        var mspId = msp.getAttribute('data-mate-sprite');
+        var mspC = V1015.byId(mspId);
+        var mlvl = xpLevelInfo(xpState.total).level;
+        var mcurId = mateDraft.choice && mateDraft.choice.sprite;
+        if (mspC && !V1015.validFor(mspId, mateDraft.gender, mateDraft.age)) { return; }
+        if (mspC && (mspC.unlockLevel || 1) > mlvl && mcurId !== mspId) { showToast('🔒 ' + mspC.label + '은 Lv.' + mspC.unlockLevel + '에서 해금돼요'); return; }
+        mateDraft.choice = { sprite: mspId };
+        renderMatesPane();
+      }
+      return;
+    }
     if (t.closest('#mate-add-btn')) { startMateDraft(-1); return; }
     var ed = t.closest('[data-mate-edit]');
     if (ed) {
@@ -14055,19 +14326,18 @@ var TripStore = (function () {
     if (t.closest('#mate-reroll')) {
       if (!mateDraft) { return; }
       syncMateDraftFromDom();
+      var mcurS = mateDraft.choice && mateDraft.choice.sprite;
       mateDraft.seed = DotChar.randomSeed();
-      var mrT = DotChar.TONES.map(function (t) { return t[0]; });
-      mateDraft.tone = mrT[Math.floor(Math.random() * mrT.length)];
-      mateDraft.choice = DotChar.choiceFor(mateDraft.gender, mateDraft.age, mateDraft.seed);
+      mateDraft.choice = { sprite: V1015.randomId(mateDraft.gender, mateDraft.age, xpLevelInfo(xpState.total).level, mateDraft.seed, 'all', mcurS) };
       renderMatesPane();
       return;
     }
     var mrel = t.closest('[data-mate-rel]');
     if (mrel) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.rel = mrel.getAttribute('data-mate-rel'); renderMatesPane(); } return; }
     var mg = t.closest('[data-mate-gender]');
-    if (mg) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.gender = mg.getAttribute('data-mate-gender'); mateDraft.choice = DotChar.choiceFor(mateDraft.gender, mateDraft.age, mateDraft.seed); renderMatesPane(); } return; }
+    if (mg) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.gender = mg.getAttribute('data-mate-gender'); mateDraft.choice = { sprite: V1015.defaultId(mateDraft.gender, mateDraft.age) }; renderMatesPane(); } return; }
     var ma = t.closest('[data-mate-age]');
-    if (ma) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.age = DotChar.normAge(ma.getAttribute('data-mate-age')); mateDraft.choice = DotChar.choiceFor(mateDraft.gender, mateDraft.age, mateDraft.seed); renderMatesPane(); } return; }
+    if (ma) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.age = DotChar.normAge(ma.getAttribute('data-mate-age')); mateDraft.choice = { sprite: V1015.defaultId(mateDraft.gender, mateDraft.age) }; renderMatesPane(); } return; }
     var mlf = t.closest('[data-mlook-f]');
     if (mlf) { if (mateDraft) { syncMateDraftFromDom(); applyLookFieldTo(mateDraft, mlf.getAttribute('data-mlook-f'), mlf.getAttribute('data-v')); renderMatesPane(); } return; }
     var mdc = t.closest('[data-mdeco-opt]');
@@ -14618,7 +14888,7 @@ var TripStore = (function () {
       '<button type="button" class="hh-card hh-quick" data-hh-tab="cal"><span class="hh-q-ic" aria-hidden="true">🗓</span><b>달력·메모</b><small>메모 ' + (main ? v10MemoCount(main) : 0) + '개</small></button>' +
       '<button type="button" class="hh-card hh-quick" data-hh-tab="album"><span class="hh-q-ic" aria-hidden="true">🖼</span><b>추억 사진첩</b><small>사진 ' + v10Album.length + '장</small></button>' +
       '</div>' +
-      '<button type="button" class="hh-card hh-next hh-room-link" id="hh-room-card" data-hh-tab="room"><span class="hh-next-head"><b>🏠 내 방 · 옷장 &amp; 열린 캐리어</b><span class="hh-dday">' + v1013PackedText() + '</span></span><span class="hh-next-dates">DAY별 코디를 입어보고 캐리어에 챙겨 담아요 · 챙긴 코디 ' + v1013PackedText() + '</span></button>';
+      '<button type="button" class="hh-card hh-next hh-room-link" id="hh-room-card" data-hh-tab="room"><span class="hh-next-head"><b>🏠 나의 공간 · 옷장 &amp; 열린 캐리어</b><span class="hh-dday">' + v1013PackedText() + '</span></span><span class="hh-next-dates">DAY별 코디를 입어보고 캐리어에 챙겨 담아요 · 챙긴 코디 ' + v1013PackedText() + '</span></button>';
 
     var others = v10SortedTrips().filter(function (r) { return !main || r.id !== main.id; }).slice(0, 3);
     h += '<div class="hh-card hh-stamps" id="hh-stamps"><div class="hh-sec-head"><b>' + (others.some(function (r) { return v10StatusOf(r).kind === 'past'; }) ? '다녀온 여행' : '내 여행') + '</b><button type="button" class="hh-link" data-hh-tab="trips">여행 리스트 지도 →</button></div><div class="hh-stamp-grid">';
@@ -14683,7 +14953,7 @@ var TripStore = (function () {
         '<span class="hh-trip-date">' + v10RangeDot(r) + '</span></button>';
     });
     h += '<button type="button" class="hh-new-trip-btn" data-hh-newtrip>＋ 새 여행</button>';
-    h += '<button type="button" class="hh-new-trip-btn" data-hh-tab="room">🏠 내 방 · 옷장 &amp; 캐리어 →</button>';
+    h += '<button type="button" class="hh-new-trip-btn" data-hh-tab="room">🏠 나의 공간 · 옷장 &amp; 캐리어 →</button>';
     h += '<button type="button" class="hh-map-link" data-hh-tab="trips">🗺 여행 리스트 · 지도에서 보기 →</button>';
     h += '</div>';
     h += '</div></div>';
@@ -14750,7 +15020,7 @@ var TripStore = (function () {
     } else {
       h += '<p class="hh-empty">아직 여행이 없어요. ＋ 새 여행으로 첫 여행을 추가해 보세요.</p>';
     }
-    h += '<div class="hh-pill-row"><button type="button" data-hh-tab="cal">🗓 달력·메모</button><button type="button" data-hh-tab="album">🖼 사진첩</button><button type="button" data-hh-tab="room">🏠 내 방</button></div>';
+    h += '<div class="hh-pill-row"><button type="button" data-hh-tab="cal">🗓 달력·메모</button><button type="button" data-hh-tab="album">🖼 사진첩</button><button type="button" data-hh-tab="room">🏠 나의 공간</button></div>';
     h += '<button type="button" class="hh-new-big" data-hh-newtrip>＋ 새 여행</button>';
     h += '<button type="button" class="hh-link center" data-hh-tab="trips">🧳 여행 리스트 · 지도 전체 보기 →</button>';
     h += '</div></div>';
@@ -14794,7 +15064,7 @@ var TripStore = (function () {
       '<button type="button" class="hh-pp-tile t-blue" data-hh-tab="cal"><span class="hh-pp-ic" aria-hidden="true">🗓</span><span><b>달력</b><small>' + (main ? v10DayCount(main) : 0) + '일 일정</small></span></button>' +
       '<button type="button" class="hh-pp-tile t-wood" data-hh-tab="cal" data-hh-focus="memo"><span class="hh-pp-ic" aria-hidden="true">📝</span><span><b>메모</b><small>' + (main ? v10MemoCount(main) : 0) + '개</small></span></button>' +
       '<button type="button" class="hh-pp-tile t-blue" data-hh-tab="album"><span class="hh-pp-ic" aria-hidden="true">📷</span><span><b>사진첩</b><small>' + v10Album.length + '장</small></span></button>' +
-      '<button type="button" class="hh-pp-tile t-wood" data-hh-tab="room"><span class="hh-pp-ic" aria-hidden="true">🏠</span><span><b>내 방</b><small>옷장 · 캐리어</small></span></button>' +
+      '<button type="button" class="hh-pp-tile t-wood" data-hh-tab="room"><span class="hh-pp-ic" aria-hidden="true">🏠</span><span><b>나의 공간</b><small>옷장 · 소품</small></span></button>' +
       '</div>';
     h += '<h3 class="hh-sec-title">🖼 최근 추억 사진</h3><div class="hh-polaroids">';
     var recent = v10Album.slice().sort(function (a, b) { return b.createdAt - a.createdAt; }).slice(0, 3);
@@ -14839,7 +15109,7 @@ var TripStore = (function () {
       var sel = t === (hhTab === 'trips' ? 'home' : hhTab);
       b.setAttribute('aria-selected', sel ? 'true' : 'false');
     });
-    var hubAria = hhTab === 'home' ? '여행 플래너 홈' : (hhTab === 'room' ? '내 방 · 옷장과 캐리어' : (hhTab === 'cal' ? '달력·메모' : (hhTab === 'album' ? '추억 사진첩' : '여행 리스트')));
+    var hubAria = hhTab === 'home' ? '여행 플래너 홈' : (hhTab === 'room' ? '나의 공간 · 옷장과 캐리어' : (hhTab === 'cal' ? '달력·메모' : (hhTab === 'album' ? '추억 사진첩' : '여행 리스트')));
     hub.setAttribute('data-hh-view', hhTab);
     hub.setAttribute('data-hh-theme', v10Theme);
     hub.setAttribute('aria-label', hubAria);
@@ -19723,34 +19993,21 @@ var TripStore = (function () {
     if (box) { box.hidden = true; box.innerHTML = ''; }
   }
 
-  /* ---------- DAY별 OOTD (localStorage 하위호환 확장) ---------- */
+  /* ---------- DAY별 OOTD (v10.15: 그날 입을 진짜 도트 스프라이트) ---------- */
   var OOTD_KEY = BASE + 'ootd';
-  var ootdState = { v: 1, days: {}, updatedAt: 0 };
+  var ootdState = { v: 3, days: {}, updatedAt: 0 };
   var v1013AppliedDay = -1;
   var v1013RoomDay = null;
-  var V1014_OOTD_KEYS = ['hair', 'hairColor', 'outer', 'inner', 'bottom', 'shoe', 'palette'];
-  function v1014BlankOotd() { return { hair: '', hairColor: '', outer: '', inner: '', bottom: '', shoe: '', palette: '' }; }
-  function v1014ValidOotdKey(kind, v) {
-    var s = String(v || '');
-    if (!s) { return ''; }
-    if (kind === 'hair') { return DotChar.HAIR_LABEL[s] ? s : ''; }
-    if (kind === 'hairColor') { return DotChar.sanitizeChoice({ hairColor: s }, 'male', '30s', 1).hairColor === s ? s : ''; }
-    var list = kind === 'outer' ? DotChar.OUTERS : (kind === 'inner' ? DotChar.INNERS : (kind === 'bottom' ? DotChar.BOTTOMS : (kind === 'shoe' ? DotChar.SHOES_ITEMS : (kind === 'palette' ? DotChar.PALETTES : []))));
-    for (var i = 0; i < list.length; i += 1) { if (list[i].key === s) { return s; } }
-    return '';
-  }
   function v1013NormOotd(v) {
-    var out = { v: 2, days: {}, updatedAt: 0 };
+    var out = { v: 3, days: {}, updatedAt: 0 };
     if (!v || typeof v !== 'object') { return out; }
     out.updatedAt = Number(v.updatedAt) || 0;
     if (v.days && typeof v.days === 'object') {
       Object.keys(v.days).forEach(function (k) {
         var r = v.days[k];
         if (!r || typeof r !== 'object' || !/^\d+$/.test(k)) { return; }
-        var rec = { deco: DotChar.sanitizeDeco(r.deco), packed: r.packed !== false, updatedAt: Number(r.updatedAt) || 0 };
-        V1014_OOTD_KEYS.forEach(function (f) { rec[f] = v1014ValidOotdKey(f, r[f]); });
-        /* v10.13 이전 DAY OOTD(deco.outfit)는 새 코디 칸이 비어 있으면 기본 코디로 자연스럽게 이어짐 */
-        out.days[k] = rec;
+        var sid = String(r.sprite || '');
+        out.days[k] = { sprite: V1015.byId(sid) ? sid : '', packed: r.packed !== false, updatedAt: Number(r.updatedAt) || 0 };
       });
     }
     return out;
@@ -19758,43 +20015,21 @@ var TripStore = (function () {
   function v1013LoadOotd() { ootdState = v1013NormOotd(store.get(OOTD_KEY)); }
   function v1013SaveOotd() { ootdState.updatedAt = Date.now(); var r = store.set(OOTD_KEY, ootdState); return !!(r && r.ok); }
   function v1013OotdRec(d) { return ootdState.days[String(d)] || null; }
-  function v1013OotdSig(d) {
+  function v1013OotdSpriteId(d) {
+    if (!charState) { charState = loadCharacter(); }
     var r = v1013OotdRec(d);
-    if (!r) { return 'base'; }
-    return JSON.stringify([r.hair || '', r.hairColor || '', r.outer || '', r.inner || '', r.bottom || '', r.shoe || '', r.palette || '', r.deco || {}]);
+    var sid = r && r.sprite;
+    if (sid && V1015.validFor(sid, charState.gender, charState.age)) { return sid; }
+    return V1015.resolveId(charState.choice, charState.gender, charState.age, charState.seed);
   }
-  function v1013DecoForDay(d) {
-    var r = v1013OotdRec(d);
-    return (r && r.deco) ? r.deco : (charState ? charState.deco : null);
-  }
+  function v1013OotdSig(d) { return v1013OotdSpriteId(d); }
   function v1013SpecForDay(d) {
     if (!charState) { charState = loadCharacter(); }
-    var r = v1013OotdRec(d);
-    var ch = mergeObj(charState.choice, {});
-    if (r) {
-      V1014_OOTD_KEYS.forEach(function (f) { if (r[f]) { ch[f] = r[f]; } });
-    }
-    return DotChar.specFromChoice(ch, charState.gender, charState.age, charState.seed, v1013DecoForDay(d), charState.tone);
+    return DotChar.specFromChoice({ sprite: v1013OotdSpriteId(d) }, charState.gender, charState.age, charState.seed, null, '');
   }
   function v1013OotdSummary(d) {
-    if (!charState) { charState = loadCharacter(); }
-    var rec = v1013OotdRec(d) || {};
-    var choice = charState.choice;
-    function pick(f) { return rec[f] || choice[f]; }
-    var bits = [];
-    bits.push(DotChar.HAIR_LABEL[pick('hair')] || '헤어');
-    var o = DotChar.OUTER_BY[pick('outer')], i = DotChar.INNER_BY[pick('inner')], b = DotChar.BOTTOM_BY[pick('bottom')], s = DotChar.SHOE_BY[pick('shoe')], p = DotChar.PALETTE_BY[pick('palette')];
-    if (o && o.key !== 'none') { bits.push(o.name); }
-    if (i) { bits.push(i.name); }
-    if (b) { bits.push(b.name); }
-    if (s) { bits.push(s.name); }
-    if (p) { bits.push(p.name + ' 컬러'); }
-    var deco = (rec && rec.deco) ? rec.deco : charState.deco;
-    ['hat', 'eyes', 'back', 'hand'].forEach(function (sl) {
-      var id = deco[sl];
-      if (id && DotChar.DECO_BY_ID[id]) { bits.push(DotChar.DECO_BY_ID[id].name); }
-    });
-    return bits.join(' · ');
+    var c = V1015.byId(v1013OotdSpriteId(d));
+    return c ? (c.label + ' · ' + V1015.tagLabel(c.styleTag)) : '도트 캐릭터';
   }
   function v1013PackedCount() {
     var n = 0;
@@ -19803,81 +20038,113 @@ var TripStore = (function () {
   }
   function v1013PackedText() { return v1013PackedCount() + '/' + DAYS.length + '일'; }
 
-  /* ---------- 🏠 내 방 (옷장 & 열린 캐리어) ---------- */
-  function v1013OnRoomOpen() {
-    if (v1013RoomDay === null || v1013RoomDay === undefined || !DAYS[v1013RoomDay]) { v1013RoomDay = state.day || 0; }
+  /* ---------- 🏠 나의 공간 (배경 테마 4종 · 소품 토글 · 옷장 · 열린 캐리어) ---------- */
+  var SPACE_KEY = BASE + 'space';
+  var spaceState = { theme: 'room', props: {}, updatedAt: 0 };
+  function v1015NormSpace(v) {
+    var out = { theme: 'room', props: {}, updatedAt: 0 };
+    if (!v || typeof v !== 'object') { return out; }
+    var ok = false;
+    V1015.SPACES.forEach(function (s) { if (s.key === v.theme) { ok = true; } });
+    if (ok) { out.theme = v.theme; }
+    V1015.PROPS.forEach(function (p) { if (v.props && v.props[p.key]) { out.props[p.key] = true; } });
+    out.updatedAt = Number(v.updatedAt) || 0;
+    return out;
   }
-  function v1014RoomEff(d, f) {
-    if (!charState) { charState = loadCharacter(); }
-    var rec = v1013OotdRec(d);
-    return (rec && rec[f]) ? rec[f] : charState.choice[f];
+  function v1015LoadSpace() { spaceState = v1015NormSpace(store.get(SPACE_KEY)); }
+  function v1015SaveSpace() { spaceState.updatedAt = Date.now(); var r = store.set(SPACE_KEY, spaceState); return !!(r && r.ok); }
+  function v1015SpaceBy(key) {
+    for (var i = 0; i < V1015.SPACES.length; i += 1) { if (V1015.SPACES[i].key === key) { return V1015.SPACES[i]; } }
+    return V1015.SPACES[0];
   }
-  function v1014RoomItemChips(field, list, cur, eff, lvl) {
-    var th = V1014_THEME || 'all';
-    var shown = list.filter(function (it) {
-      if (it.key === eff) { return true; }
-      if (it.themes.indexOf('*') < 0 && th !== 'all' && it.themes.indexOf(th) < 0) { return false; }
-      return DotChar.itemAllowed(it, charState.gender, charState.age, 99);
-    });
+  function v1015PropBy(key) {
+    for (var i = 0; i < V1015.PROPS.length; i += 1) { if (V1015.PROPS[i].key === key) { return V1015.PROPS[i]; } }
+    return null;
+  }
+  function v1015PropCount() {
+    var n = 0;
+    V1015.PROPS.forEach(function (p) { if (spaceState.props[p.key]) { n += 1; } });
+    return n;
+  }
+  function v1015SetSpaceTheme(key) {
+    var sp = v1015SpaceBy(key);
+    if (spaceState.theme === sp.key) { return; }
+    spaceState.theme = sp.key;
+    v1015SaveSpace();
+    v1015RefreshSpaceUi();
+    showToast(sp.icon + ' 배경 테마 · ' + sp.name, 1500);
+  }
+  function v1015ToggleProp(key) {
+    var p = v1015PropBy(key);
+    if (!p) { return; }
+    var lvl = xpLevelInfo(xpState.total).level;
+    if (!spaceState.props[key] && (p.lvl || 1) > lvl) { showToast('🔒 ' + p.name + ' 소품은 Lv.' + p.lvl + '에서 해금돼요'); return; }
+    if (spaceState.props[key]) { delete spaceState.props[key]; } else { spaceState.props[key] = true; }
+    v1015SaveSpace();
+    v1015RefreshSpaceUi();
+    showToast((spaceState.props[key] ? '🧸 ' + p.name + ' 소품 켜기' : p.name + ' 소품 끄기') + ' · 나의 공간', 1500);
+  }
+  function v1015RefreshSpaceUi() {
+    var roomBox = byId('hh-view-room');
+    if (roomBox && !roomBox.hidden) { try { v1013RenderRoom(); } catch (e1) { /* 무시 */ } }
+    var cm = byId('char-modal');
+    if (cm && cm.classList.contains('open') && charTabNow === 'deco') { try { renderDecoPane(); } catch (e2) { /* 무시 */ } }
+  }
+  function v1015ThemeChipsHtml() {
+    return '<div class="v14-themes" role="group" aria-label="룩 테마 필터">' + V1015.TAGS.map(function (t) {
+      return '<button type="button" class="v14-theme' + (V1014_THEME === t[0] ? ' on' : '') + '" data-v14-theme="' + t[0] + '" aria-pressed="' + (V1014_THEME === t[0] ? 'true' : 'false') + '">' + escHtml(t[1]) + '</button>';
+    }).join('') + '</div>';
+  }
+  function v1015SpriteCardsHtml(gender, age, curId, theme, attrName, lvl) {
+    var pool = V1015.pool(gender, age, theme);
     var h = '';
-    if (field !== 'outer') {
-      h += '<button type="button" class="v13-chip" data-room-set="' + field + ':" aria-pressed="' + (!cur ? 'true' : 'false') + '">기본</button>';
+    if (!pool.length) {
+      h += '<p class="v15-empty">이 테마에 맞는 캐릭터가 없어요. <b>[전체]</b>로 바꿔 보세요.</p>';
     }
-    shown.forEach(function (it) {
-      var locked = (it.lvl || 1) > lvl && eff !== it.key;
-      h += '<button type="button" class="v13-chip' + (locked ? ' locked' : '') + '" data-room-set="' + field + ':' + it.key + '" data-room-lvl="' + it.lvl + '" data-room-lock="' + (locked ? '1' : '0') + '" aria-pressed="' + (eff === it.key ? 'true' : 'false') + '">' + (it.emoji || '') + ' ' + escHtml(it.name) + (locked ? ' <small>🔒 Lv.' + it.lvl + '</small>' : '') + '</button>';
+    pool.forEach(function (c) {
+      var locked = (c.unlockLevel || 1) > lvl && curId !== c.id;
+      h += '<button type="button" class="v15-card' + (locked ? ' locked' : '') + (curId === c.id ? ' on' : '') + '" ' + attrName + '="' + c.id + '" data-locked="' + (locked ? 'true' : 'false') + '" aria-pressed="' + (curId === c.id ? 'true' : 'false') + '" aria-label="' + escAttr(c.label + ' · ' + V1015.tagLabel(c.styleTag) + ' · ' + c.outfitDesc) + '">' +
+        '<span class="v15-card-img"><img src="' + V1015.url(c.id) + '" alt="" draggable="false"></span>' +
+        '<span class="v15-card-name">' + escHtml(c.label) + '</span>' +
+        '<span class="v15-card-tag">' + escHtml(V1015.tagLabel(c.styleTag)) + '</span>' +
+        (locked ? '<small class="v15-lock">🔒 Lv.' + c.unlockLevel + '</small>' : '') +
+        '</button>';
     });
     return h;
+  }
+  function v1015RoomPropsHtml() {
+    var h = '';
+    V1015.PROPS.forEach(function (p) {
+      if (!spaceState.props[p.key]) { return; }
+      h += '<img class="room-prop room-prop-' + p.key + '" src="' + p.src + '" alt="" draggable="false" style="left:' + p.x + '%;top:' + p.y + '%;width:' + p.w + '%">';
+    });
+    return h;
+  }
+  function v1015SpaceTabsHtml() {
+    return '<div class="room-space-tabs" role="group" aria-label="나의 공간 배경 테마">' + V1015.SPACES.map(function (s) {
+      var on = spaceState.theme === s.key;
+      return '<button type="button" class="room-space-tab' + (on ? ' on' : '') + '" data-space-theme="' + s.key + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span aria-hidden="true">' + s.icon + '</span>' + escHtml(s.name) + '</button>';
+    }).join('') + '</div>';
+  }
+  function v1015PropChipsHtml(lvl) {
+    return '<div class="v15-props" id="room-prop-chips">' + V1015.PROPS.map(function (p) {
+      var on = !!spaceState.props[p.key];
+      var locked = (p.lvl || 1) > lvl && !on;
+      return '<button type="button" class="v15-prop' + (on ? ' on' : '') + (locked ? ' locked' : '') + '" data-prop-toggle="' + p.key + '" aria-pressed="' + (on ? 'true' : 'false') + '"><img src="' + p.src + '" alt=""><span>' + escHtml(p.name) + '</span>' + (locked ? '<small>🔒 Lv.' + p.lvl + '</small>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function v1013OnRoomOpen() {
+    if (v1013RoomDay === null || v1013RoomDay === undefined || !DAYS[v1013RoomDay]) { v1013RoomDay = state.day || 0; }
   }
   function v1013RoomWardrobeHtml(d) {
     var lvl = xpLevelInfo(xpState.total).level;
     if (!charState) { charState = loadCharacter(); }
-    var rec = v1013OotdRec(d) || {};
-    var effHair = rec.hair || charState.choice.hair;
-    var effCol = rec.hairColor || charState.choice.hairColor;
-    var effDeco = rec.deco || charState.deco;
+    var cur = v1013OotdSpriteId(d);
+    var total = V1015.pool(charState.gender, charState.age, 'all').length;
     var h = '';
-    h += '<div class="v13-slot"><p class="look-lab">헤어 스타일 <small>' + DotChar.HAIR_STYLES.length + '종 · 잠긴 스타일은 🔒 Lv.N</small></p><div class="v13-chips">';
-    DotChar.HAIR_STYLES.forEach(function (hs) {
-      var locked = lvl < hs[2] && effHair !== hs[0];
-      h += '<button type="button" class="v13-chip' + (locked ? ' locked' : '') + '" data-room-set="hair:' + hs[0] + '" data-room-lvl="' + hs[2] + '" data-room-lock="' + (locked ? '1' : '0') + '" aria-pressed="' + (effHair === hs[0] ? 'true' : 'false') + '">' + escHtml(hs[1]) + (locked ? ' <small>🔒 Lv.' + hs[2] + '</small>' : '') + '</button>';
-    });
-    h += '<button type="button" class="v13-chip" data-room-set="hair:" aria-pressed="' + (rec.hair ? 'false' : 'true') + '">기본(' + escHtml(DotChar.HAIR_LABEL[charState.choice.hair] || '') + ')</button>';
-    h += '</div></div>';
-    h += '<div class="v13-slot"><p class="look-lab">헤어 색 <small>' + DotChar.HAIR_COLORS.length + '색</small></p><div class="v13-chips">';
-    DotChar.HAIR_COLORS.forEach(function (hc) {
-      var on = String(effCol || '').toLowerCase() === hc[0].toLowerCase();
-      h += '<button type="button" class="v13-chip" data-room-set="hairColor:' + hc[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="헤어 색 ' + escAttr(hc[1]) + '"><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:' + hc[0] + ';box-shadow:0 0 0 1px rgba(0,0,0,.2)"></i>' + escHtml(hc[1]) + '</button>';
-    });
-    h += '<button type="button" class="v13-chip" data-room-set="hairColor:" aria-pressed="' + (rec.hairColor ? 'false' : 'true') + '">기본</button>';
-    h += '</div></div>';
-
-    /* 2026 코디 옷장 */
-    h += '<div class="v13-slot v14-room-cozy"><p class="look-lab">룩 테마 필터 <small>옷장 추천을 테마별로</small></p>' + v1014ThemeChips() + '</div>';
-    h += '<div class="v13-slot" data-room-slot="outer"><p class="look-lab">아우터 <small>' + DotChar.OUTERS.length + '종</small></p><div class="v13-chips">' + v1014RoomItemChips('outer', DotChar.OUTERS, rec.outer || '', v1014RoomEff(d, 'outer'), lvl) + '</div></div>';
-    h += '<div class="v13-slot" data-room-slot="inner"><p class="look-lab">상의(이너) <small>' + DotChar.INNERS.length + '종</small></p><div class="v13-chips">' + v1014RoomItemChips('inner', DotChar.INNERS, rec.inner || '', v1014RoomEff(d, 'inner'), lvl) + '</div></div>';
-    h += '<div class="v13-slot" data-room-slot="bottom"><p class="look-lab">하의 <small>' + DotChar.BOTTOMS.length + '종</small></p><div class="v13-chips">' + v1014RoomItemChips('bottom', DotChar.BOTTOMS, rec.bottom || '', v1014RoomEff(d, 'bottom'), lvl) + '</div></div>';
-    h += '<div class="v13-slot" data-room-slot="shoe"><p class="look-lab">신발 <small>' + DotChar.SHOES_ITEMS.length + '종</small></p><div class="v13-chips">' + v1014RoomItemChips('shoe', DotChar.SHOES_ITEMS, rec.shoe || '', v1014RoomEff(d, 'shoe'), lvl) + '</div></div>';
-    h += '<div class="v13-slot" data-room-slot="palette"><p class="look-lab">컬러 팔레트 <small>' + DotChar.PALETTES.length + '종</small></p><div class="v13-chips">';
-    h += '<button type="button" class="v13-chip" data-room-set="palette:" aria-pressed="' + (!rec.palette ? 'true' : 'false') + '">기본</button>';
-    DotChar.PALETTES.forEach(function (p) {
-      var locked = (p.lvl || 1) > lvl && v1014RoomEff(d, 'palette') !== p.key;
-      h += '<button type="button" class="v13-chip' + (locked ? ' locked' : '') + '" data-room-set="palette:' + p.key + '" data-room-lvl="' + p.lvl + '" data-room-lock="' + (locked ? '1' : '0') + '" aria-pressed="' + (v1014RoomEff(d, 'palette') === p.key ? 'true' : 'false') + '"><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,' + p.outer + ' 0 33%,' + p.inner + ' 33% 66%,' + p.bottom + ' 66% 100%);box-shadow:0 0 0 1px rgba(0,0,0,.2)"></i>' + escHtml(p.name) + (locked ? ' <small>🔒 Lv.' + p.lvl + '</small>' : '') + '</button>';
-    });
-    h += '</div></div>';
-
-    /* 꾸미기 */
-    DotChar.DECO_SLOTS.forEach(function (s) {
-      var slot = s[0];
-      var items = DotChar.DECOS.filter(function (x) { return x.slot === slot; });
-      h += '<div class="v13-slot" data-room-slot="' + slot + '"><p class="look-lab">' + s[1] + ' <small>' + items.length + '종</small></p><div class="v13-chips">';
-      h += '<button type="button" class="v13-chip" data-room-set="deco:' + slot + ':" aria-pressed="' + (!effDeco[slot] ? 'true' : 'false') + '">없음</button>';
-      items.forEach(function (it) {
-        var locked = lvl < it.lvl && effDeco[slot] !== it.id;
-        h += '<button type="button" class="v13-chip' + (locked ? ' locked' : '') + '" data-room-set="deco:' + slot + ':' + it.id + '" data-room-lvl="' + it.lvl + '" data-room-lock="' + (locked ? '1' : '0') + '" aria-pressed="' + (effDeco[slot] === it.id ? 'true' : 'false') + '">' + it.emoji + ' ' + escHtml(it.name) + (locked ? ' <small>🔒 Lv.' + it.lvl + '</small>' : '') + '</button>';
-      });
-      h += '</div></div>';
-    });
+    h += '<div class="v13-slot v14-room-cozy"><p class="look-lab">테마 필터 <small>옷장 추천을 테마별로</small></p>' + v1015ThemeChipsHtml() + '</div>';
+    h += '<div class="v13-slot"><p class="look-lab">' + escHtml(DotChar.ageLabel(charState.age) + (charState.gender === 'female' ? ' 여성' : ' 남성')) + ' 캐릭터 <small>' + total + '종 · 잠긴 캐릭터는 🔒 Lv.N</small></p>';
+    h += '<div class="v15-grid room-grid" id="room-sprite-grid">' + v1015SpriteCardsHtml(charState.gender, charState.age, cur, V1014_THEME, 'data-room-sprite', lvl) + '</div></div>';
     return h;
   }
   function v1013RenderRoom() {
@@ -19891,13 +20158,18 @@ var TripStore = (function () {
     var lvl = xpLevelInfo(xpState.total).level;
     var spec = v1013SpecForDay(d);
     var total = DAYS.length, packedN = v1013PackedCount();
+    var sp0 = v1015SpaceBy(spaceState.theme);
     var h = '<div class="room-wrap" data-room-wrap="1">';
+    h += '<div class="room-sticky" id="room-sticky" data-space="' + sp0.key + '">';
     h += '<div class="room-hero"><div class="room-hero-art">';
-    h += '<img class="room-bg" src="assets/pixel/bg/home-room.webp" alt="옷장과 열린 캐리어가 있는 내 방" draggable="false">';
-    h += '<div class="room-hero-top"><b>🏠 내 방</b><span class="room-lv">Lv.' + lvl + ' · ' + escHtml(xpTitle(lvl)) + '</span></div>';
+    h += '<img class="room-bg" src="' + sp0.bg + '" alt="' + escAttr(sp0.desc) + ' 16비트 도트 배경" draggable="false">';
+    h += '<div class="room-props" aria-hidden="true">' + v1015RoomPropsHtml() + '</div>';
+    h += '<div class="room-hero-top"><b>🏠 나의 공간</b><span class="room-lv">Lv.' + lvl + ' · ' + escHtml(xpTitle(lvl)) + '</span></div>';
     h += '<div class="room-bubble">DAY ' + (d + 1) + ' 코디<br>' + escHtml(v1013OotdSummary(d)) + '</div>';
     h += '<div class="room-char"><span class="sc-bob">' + DotChar.render(spec, { size: 112, hidden: true, className: 'room-me-svg' }) + '</span></div>';
     h += '</div><div class="room-hero-foot"><span>👗 옷장 · 🧳 열린 캐리어</span><span>챙긴 코디 <b class="room-pack-inline">' + packedN + '/' + total + '일</b></span></div></div>';
+    h += v1015SpaceTabsHtml();
+    h += '</div>';
     h += '<section class="room-sec" id="room-suitcase"><div class="room-sec-head"><b>🧳 열린 캐리어 · 짐 싸기</b><span class="room-pack-cnt' + (packedN >= total && total > 0 ? '' : ' warn') + '" id="room-pack-cnt">챙긴 코디 ' + packedN + '/' + total + '일</span></div>';
     h += '<div class="room-suitcase-art"><span class="rs-open" aria-hidden="true">🧳</span><p>DAY 카드를 누르면 그날 옷을 입어보고, <b>담기/빼기</b>로 캐리어에 챙긴 코디를 체크해요. 담은 코디는 지도에서 그 DAY 탭으로 바꾸면 자동으로 갈아입어요.</p></div>';
     h += '<div class="room-day-row" role="group" aria-label="DAY별 코디">';
@@ -19915,9 +20187,11 @@ var TripStore = (function () {
         '</div>';
     });
     h += '</div></section>';
+    h += '<section class="room-sec" id="room-props-sec"><div class="room-sec-head"><b>🧸 소품 꾸미기</b><span class="room-pack-cnt" id="room-prop-cnt">' + v1015PropCount() + '개 배치</span></div>' + v1015PropChipsHtml(lvl) +
+      '<p class="room-hint">배경 위에 켜고 끌 수 있어요 · 잠긴 소품은 <b>🔒 Lv.N</b> (내 레벨 Lv.' + lvl + ') · 켠 소품은 이 기기에 저장돼요</p></section>';
     h += '<section class="room-sec" id="room-wardrobe-sec"><div class="room-sec-head"><b>👗 옷장 — DAY ' + (d + 1) + ' 코디 입어보기</b><button type="button" class="v13-rand" id="room-random-btn" data-room-random="1">🎲 랜덤 코디</button></div>';
     h += '<div class="v13-room-btns"><button type="button" class="px-btn" data-room-copy="' + d + '">↩ 기본 코디로 되돌리기</button></div>';
-    h += '<p class="room-hint">아이템을 누르면 바로 <b>DAY ' + (d + 1) + '</b> 코디로 저장되고 캐리어에 담겨요. 잠긴 아이템은 <b>🔒 Lv.N</b>으로 미리 볼 수 있어요. (내 레벨 Lv.' + lvl + ')</p>';
+    h += '<p class="room-hint">캐릭터를 누르면 바로 <b>DAY ' + (d + 1) + '</b> 코디로 저장되고 캐리어에 담겨요. 잠긴 캐릭터는 <b>🔒 Lv.N</b>으로 미리 볼 수 있어요. (내 레벨 Lv.' + lvl + ')</p>';
     h += '<div class="room-wardrobe" id="room-wardrobe">' + v1013RoomWardrobeHtml(d) + '</div>';
     h += '</section>';
     h += '</div>';
@@ -19927,55 +20201,22 @@ var TripStore = (function () {
     if (!charState) { charState = loadCharacter(); }
     var rec = v1013OotdRec(d);
     if (!rec) {
-      rec = v1014BlankOotd();
-      rec.deco = DotChar.sanitizeDeco(mergeObj(charState.deco || {}, {}));
-      rec.packed = true;
-      rec.updatedAt = Date.now();
+      rec = { sprite: '', packed: true, updatedAt: Date.now() };
     }
     return rec;
   }
-  var V1014_SLOT_LIST = { outer: 'OUTERS', inner: 'INNERS', bottom: 'BOTTOMS', shoe: 'SHOES_ITEMS', palette: 'PALETTES' };
-  function v1013RoomSet(key) {
+  function v1013RoomSprite(id) {
     if (v1013RoomDay === null || v1013RoomDay === undefined) { v1013RoomDay = state.day || 0; }
     var d = v1013RoomDay;
     if (!DAYS[d]) { return; }
     if (!charState) { charState = loadCharacter(); }
+    var c = V1015.byId(id);
+    if (!c || !V1015.validFor(id, charState.gender, charState.age)) { return; }
     var lvl = xpLevelInfo(xpState.total).level;
-    var parts = String(key || '').split(':');
     var rec = v1013EnsureDayRec(d);
-    var kind = parts[0];
-    if (kind === 'hair') {
-      var hv = parts[1] || '';
-      if (hv) {
-        var hl = DotChar.HAIR_LVL[hv] || 1;
-        if (lvl < hl && (rec.hair || charState.choice.hair) !== hv) { showToast('🔒 ' + (DotChar.HAIR_LABEL[hv] || hv) + '은 Lv.' + hl + '에서 해금돼요'); return; }
-      }
-      rec.hair = hv;
-      rec.packed = true;
-    } else if (kind === 'hairColor') {
-      rec.hairColor = parts[1] || '';
-      rec.packed = true;
-    } else if (V1014_SLOT_LIST[kind]) {
-      var v = parts[1] || '';
-      if (v) {
-        var list = DotChar[V1014_SLOT_LIST[kind]];
-        var it = null;
-        for (var i = 0; i < list.length; i += 1) { if (list[i].key === v) { it = list[i]; break; } }
-        if (it && lvl < (it.lvl || 1) && v1014RoomEff(d, kind) !== v) { showToast('🔒 ' + (it.name || v) + '은 Lv.' + it.lvl + '에서 해금돼요'); return; }
-      }
-      rec[kind] = v;
-      rec.packed = true;
-    } else if (kind === 'deco') {
-      var slot = parts[1], id = parts[2] || '';
-      if (id) {
-        var itd = DotChar.DECO_BY_ID[id];
-        if (itd && lvl < itd.lvl && rec.deco[slot] !== id) { showToast('🔒 ' + itd.name + '은 Lv.' + itd.lvl + '에서 해금돼요'); return; }
-      }
-      rec.deco = mergeObj(rec.deco, {});
-      rec.deco[slot] = id;
-      rec.deco = DotChar.sanitizeDeco(rec.deco);
-      rec.packed = true;
-    } else { return; }
+    if ((c.unlockLevel || 1) > lvl && rec.sprite !== id) { showToast('🔒 ' + c.label + '은 Lv.' + c.unlockLevel + '에서 해금돼요'); return; }
+    rec.sprite = id;
+    rec.packed = true;
     rec.updatedAt = Date.now();
     ootdState.days[String(d)] = rec;
     if (!v1013SaveOotd()) { showToast('저장 공간이 부족해 OOTD를 저장하지 못했어요'); return; }
@@ -20002,13 +20243,18 @@ var TripStore = (function () {
     if (!DAYS[d]) { return; }
     if (!charState) { charState = loadCharacter(); }
     var lvl = xpLevelInfo(xpState.total).level;
-    var rl = DotChar.randomLook(charState.gender, charState.age, lvl, null, V1014_THEME);
-    var rec = { hair: rl.choice.hair, hairColor: rl.choice.hairColor, outer: rl.choice.outer, inner: rl.choice.inner, bottom: rl.choice.bottom, shoe: rl.choice.shoe, palette: rl.choice.palette, deco: rl.deco, packed: true, updatedAt: Date.now() };
+    var cur = v1013OotdSpriteId(d);
+    var sid = V1015.randomId(charState.gender, charState.age, lvl, DotChar.randomSeed(), V1014_THEME, cur);
+    var rec = v1013EnsureDayRec(d);
+    rec.sprite = sid;
+    rec.packed = true;
+    rec.updatedAt = Date.now();
     ootdState.days[String(d)] = rec;
     if (!v1013SaveOotd()) { showToast('저장 공간이 부족해 OOTD를 저장하지 못했어요'); return; }
     if (d === state.day) { try { applyCharacter(); } catch (e4) { /* 무시 */ } }
     v1013RenderRoom();
     showToast('🎲 DAY ' + (d + 1) + ' OOTD · ' + v1013OotdSummary(d), 2000);
+    cloudQueuePush();
   }
   function v1013RoomReset(d) {
     d = Number(d);
@@ -20018,15 +20264,20 @@ var TripStore = (function () {
     if (d === state.day) { try { applyCharacter(); } catch (e5) { /* 무시 */ } }
     v1013RenderRoom();
     showToast('↩ DAY ' + (d + 1) + ' 코디를 기본 코디로 되돌렸어요', 1700);
+    cloudQueuePush();
   }
   function v1013OnHubClick(ev) {
     var t = ev.target;
     if (!t || !t.closest) { return; }
     if (!t.closest('#hh-view-room')) { return; }
+    var spB = t.closest('[data-space-theme]');
+    if (spB) { v1015SetSpaceTheme(spB.getAttribute('data-space-theme')); return; }
+    var prB = t.closest('[data-prop-toggle]');
+    if (prB) { v1015ToggleProp(prB.getAttribute('data-prop-toggle')); return; }
+    var srB = t.closest('[data-room-sprite]');
+    if (srB) { v1013RoomSprite(srB.getAttribute('data-room-sprite')); return; }
     var packB = t.closest('[data-room-pack]');
     if (packB) { v1013RoomPack(packB.getAttribute('data-room-pack')); return; }
-    var setB = t.closest('[data-room-set]');
-    if (setB) { v1013RoomSet(setB.getAttribute('data-room-set')); return; }
     var cardB = t.closest('[data-room-card]');
     if (cardB) { v1013RoomDay = Number(cardB.getAttribute('data-room-card')); v1013RenderRoom(); return; }
     var rndB = t.closest('[data-room-random]');
@@ -20040,139 +20291,68 @@ var TripStore = (function () {
   function v1013CurveBadgeHtml() {
     if (!xpState.migratedFrom) {
       return '<span class="xp-curve-badge" id="xp-curve-badge">📈 v10.13 새 레벨 곡선</span>' +
-        '<p class="xp-curve-note" id="xp-curve-note">Lv.1·2·3·5·7·10·13·16·20에서 새 헤어·의상·소품이 열려요. Lv.10까지 누적 ' + xpTotalFor(10).toLocaleString() + ' XP, Lv.20까지 ' + xpTotalFor(20).toLocaleString() + ' XP.</p>';
+        '<p class="xp-curve-note" id="xp-curve-note">Lv.1·2·3·5·7·10·13·16·20에서 새 캐릭터·소품이 열려요. Lv.10까지 누적 ' + xpTotalFor(10).toLocaleString() + ' XP, Lv.20까지 ' + xpTotalFor(20).toLocaleString() + ' XP.</p>';
     }
     var m = xpState.migratedFrom;
     return '<span class="xp-curve-badge" id="xp-curve-badge">📈 v10.13 레벨 기준 변경</span>' +
       '<p class="xp-curve-note" id="xp-curve-note">기존 누적 ' + m.total + ' XP · Lv.' + m.level + '을 그대로 유지하도록 새 곡선 XP로 환산했어요. 다음 레벨부터 새 기준(필요 XP 증가)이 적용돼요.</p>';
   }
 
-  /* ---------- v10.14 외형·헤어·코디 에디터 (난세표류기 3등신 도트 · 1/2/3단계 캐릭터 생성) ---------- */
+  /* ---------- v10.15 외형 에디터: 진짜 도트 캐릭터 44종 고르기 · 단일 🎲 랜덤 뽑기 · 테마 필터 ---------- */
   var V1014_THEME = 'all';
-  var V1014_PRESETS = [
-    ['male', 'child', '어린이 남'], ['female', 'child', '어린이 여'], ['male', '10s', '10대 남'], ['female', '10s', '10대 여'],
-    ['male', '20s', '20대 남'], ['female', '20s', '20대 여'], ['male', '30s', '30대 남'], ['female', '30s', '30대 여'],
-    ['male', '40s', '40대 남'], ['female', '40s', '40대 여'], ['male', '50s', '50대 남'], ['female', '50s', '50대 여'],
-    ['male', '60s', '60대 남'], ['female', '60s', '60대 여'], ['male', '70s', '70대+ 남'], ['female', '70s', '70대+ 여']
-  ];
   function v1014Fmt(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function v1014Combo(rec, theme) {
-    return DotChar.outfitCombos(rec.gender, rec.age, xpLevelInfo(xpState.total).level, theme || V1014_THEME);
-  }
-  function v1014ComboHtml(rec, theme) {
-    var th = theme || V1014_THEME || 'all';
-    var cb = v1014Combo(rec, th);
-    return '<div class="v14-combo" id="v14-combo" data-total="' + cb.total + '">' +
-      '<b>' + (DotChar.THEME_LABEL[th] || '전체') + '</b> 코디 조합 가능 <b class="v14-combo-n">' + v1014Fmt(cb.total) + '가지</b>' +
-      '<span class="v14-combo-bd">아우터 ' + cb.outer + ' × 상의 ' + cb.inner + ' × 하의 ' + cb.bottom + ' × 신발 ' + cb.shoe + ' × 컬러 ' + cb.palette +
-      ' · ' + DotChar.ageLabel(rec.age) + (rec.gender === 'female' ? ' 여성' : ' 남성') + ' · Lv.' + xpLevelInfo(xpState.total).level + ' 해금 기준</span></div>';
-  }
-  function v1014PresetPickerHtml(rec) {
-    var g = rec.gender, a = rec.age;
-    var h = '<div class="look-sec"><p class="look-lab">나이대·성별 프리셋 16종 — 누르면 그 나이대에 맞는 얼굴·헤어·코디로 새로 만들어요</p><div class="v14-prv-grid">';
-    V1014_PRESETS.forEach(function (c2, i) {
-      var rl = DotChar.randomLook(c2[0], c2[1], 1, 20261224 + i * 11);
-      var sp = DotChar.specFromChoice(rl.choice, c2[0], c2[1], 20261224 + i * 11, rl.deco, '');
-      var on = c2[0] === g && c2[1] === a;
-      h += '<button type="button" class="v14-prv" data-char-pick="' + c2[0] + ':' + c2[1] + '" aria-label="' + escAttr(c2[2] + ' 프리셋') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        DotChar.render(sp, { size: 44, hidden: true, className: 'v14-prv-img' }) + '<span>' + c2[2] + '</span></button>';
-    });
-    h += '</div></div>';
-    return h;
-  }
-  function v1014LookChips(field, opts, cur) {
-    return '<div class="opt-chips">' + opts.map(function (o) {
-      return '<button type="button" class="opt-chip" data-look-f="' + field + '" data-v="' + escAttr(o[0]) + '" aria-pressed="' + (String(cur) === String(o[0]) ? 'true' : 'false') + '">' + escHtml(o[1]) + '</button>';
-    }).join('') + '</div>';
-  }
-  function v1014LookSwatches(field, colors, cur) {
-    return '<div class="swatches">' + colors.map(function (c) {
-      var hex = Array.isArray(c) ? c[0] : c;
-      var nm = Array.isArray(c) ? c[1] : hex;
-      return '<button type="button" class="swatch" data-look-f="' + field + '" data-v="' + hex + '" aria-pressed="' + (String(cur || '').toLowerCase() === hex.toLowerCase() ? 'true' : 'false') + '" aria-label="' + escAttr(nm) + '" title="' + escAttr(nm) + '" style="background:' + hex + '"></button>';
-    }).join('') + '</div>';
-  }
-  /* 2026 코디 아이템 칩 (테마 필터 · 성별/나이대 적합 · 레벨 잠금 🔒) */
-  function v1014ItemChips(field, list, cur, rec) {
+  function v1014Combo(rec, theme) { return DotChar.outfitCombos(rec.gender, rec.age, xpLevelInfo(xpState.total).level, theme || V1014_THEME); }
+  function v1014ComboHtml(rec, theme) { return ''; }
+  function v1014ThemeChips() { return v1015ThemeChipsHtml(); }
+  function v1015SpaceEditorHtml() {
     var lvl = xpLevelInfo(xpState.total).level;
-    var th = V1014_THEME || 'all';
-    var shown = list.filter(function (it) {
-      if (it.key === cur) { return true; }
-      if (it.themes.indexOf('*') < 0 && th !== 'all' && it.themes.indexOf(th) < 0) { return false; }
-      return DotChar.itemAllowed(it, rec.gender, rec.age, 99);
-    });
-    var h = '<div class="v14-items" data-field="' + field + '">';
-    shown.forEach(function (it) {
-      var locked = (it.lvl || 1) > lvl && it.key !== cur;
-      h += '<button type="button" class="v14-item' + (locked ? ' locked' : '') + '" data-look-f="' + field + '" data-v="' + it.key + '" data-locked="' + (locked ? 'true' : 'false') + '" aria-pressed="' + (cur === it.key ? 'true' : 'false') + '">' +
-        '<span class="v14-item-emoji" aria-hidden="true">' + (it.emoji || '') + '</span><span class="v14-item-name">' + escHtml(it.name) + '</span>' +
-        (locked ? '<small class="v14-lock">🔒 Lv.' + it.lvl + '</small>' : '') + '</button>';
-    });
-    h += '</div>';
+    var h = '';
+    h += '<div class="look-sec"><p class="look-lab">배경 테마 4종 <small>나의 공간 · 같은 16비트 도트</small></p><div class="v15-spaces">' + V1015.SPACES.map(function (s) {
+      var on = spaceState.theme === s.key;
+      return '<button type="button" class="v15-space' + (on ? ' on' : '') + '" data-space-theme="' + s.key + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="v15-space-img"><img src="' + s.bg + '" alt="" draggable="false"></span><b>' + s.icon + ' ' + escHtml(s.name) + '</b><small>' + escHtml(s.desc) + '</small></button>';
+    }).join('') + '</div></div>';
+    h += '<div class="look-sec"><p class="look-lab">소품 배치 <small>배경 위에 켜고 끄기 · 저장됨</small></p>' + v1015PropChipsHtml(lvl) +
+      '<p class="v15-desc">지금 배치 <b id="v15-space-count">' + v1015PropCount() + '개</b> · 잠긴 소품은 <b>🔒 Lv.N</b> (내 레벨 Lv.' + lvl + ')</p></div>';
     return h;
-  }
-  function v1014PaletteChips(cur, rec) {
-    var lvl = xpLevelInfo(xpState.total).level;
-    var h = '<div class="v14-pals" data-field="palette">';
-    DotChar.PALETTES.forEach(function (p) {
-      var locked = (p.lvl || 1) > lvl && p.key !== cur;
-      h += '<button type="button" class="v14-pal' + (locked ? ' locked' : '') + '" data-look-f="palette" data-v="' + p.key + '" data-locked="' + (locked ? 'true' : 'false') + '" aria-pressed="' + (cur === p.key ? 'true' : 'false') + '">' +
-        '<span class="v14-pal-dots" aria-hidden="true"><i style="background:' + p.outer + '"></i><i style="background:' + p.inner + '"></i><i style="background:' + p.bottom + '"></i><i style="background:' + p.accent + '"></i></span>' +
-        '<span class="v14-pal-name">' + escHtml(p.name) + '</span>' + (locked ? '<small class="v14-lock">🔒 Lv.' + p.lvl + '</small>' : '') + '</button>';
-    });
-    h += '</div>';
-    return h;
-  }
-  function v1014ThemeChips() {
-    return '<div class="v14-themes" role="group" aria-label="룩 테마 필터">' + DotChar.THEMES.map(function (t) {
-      return '<button type="button" class="v14-theme' + (V1014_THEME === t[0] ? ' on' : '') + '" data-v14-theme="' + t[0] + '" aria-pressed="' + (V1014_THEME === t[0] ? 'true' : 'false') + '">' + escHtml(t[1]) + '</button>';
-    }).join('') + '</div>';
   }
   function v1014LookEditorHtml(rec) {
-    var c = rec.choice;
+    var g = rec.gender, a = rec.age;
     var lvl = xpLevelInfo(xpState.total).level;
+    var cur = (rec.choice && rec.choice.sprite) || V1015.resolveId(rec.choice, g, a, rec.seed);
+    var total = V1015.pool(g, a, 'all').length;
+    var poolN = V1015.pool(g, a, V1014_THEME).length;
+    var curC = V1015.byId(cur);
     var h = '';
     /* 단 하나의 랜덤 뽑기 — 나이·성별 100% 고정 */
     h += '<div class="look-sec v14-rand-sec"><button type="button" class="char-random big" data-char-random="1">🎲 랜덤 뽑기 (나이·성별 유지)</button>' +
-      '<p class="v14-rand-note"><b>' + escHtml(DotChar.ageLabel(rec.age) + (rec.gender === 'female' ? ' 여성' : ' 남성')) + '</b> 고정 · 이 나이대에 어울리는 얼굴형·헤어·2026 코디(아우터·상의·하의·신발·컬러)만 새로 뽑아요.</p></div>';
-    /* 1단계 기본 정보 안내 */
-    h += '<div class="v14-step-bar"><span class="v14-step-chip on">1 기본 정보</span><span class="v14-step-chip on">2 얼굴·헤어</span><span class="v14-step-chip on">3 코디</span></div>';
-
-    /* ---------- 2. 얼굴·헤어 ---------- */
-    h += '<section class="v14-step" data-v14-step="2"><h3 class="v14-h"><span class="v14-n">2</span>얼굴·헤어 <small>얼굴형·눈·눈썹·입·피부·헤어</small></h3>';
-    h += v1014PresetPickerHtml(rec);
-    h += '<div class="look-sec"><p class="look-lab">얼굴형 5종</p>' + v1014LookChips('face', DotChar.FACE_SHAPES, c.face) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">체형 3종 (어깨·몸 너비)</p>' + v1014LookChips('build', DotChar.BUILDS, c.build) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">피부 톤 ' + DotChar.SKINS.length + '종</p>' + v1014LookSwatches('skin', DotChar.SKINS, c.skin) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">눈매 5종</p>' + v1014LookChips('eyes', DotChar.EYE_STYLES, c.eyes) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">눈동자 색 4종</p>' + v1014LookChips('eyeColor', DotChar.EYE_COLORS.map(function (e) { return [e[0], e[1]]; }), c.eyeColor) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">눈썹 4종</p>' + v1014LookChips('brows', DotChar.BROW_STYLES, c.brows) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">입·표정 4종</p>' + v1014LookChips('mouth', DotChar.MOUTH_STYLES, c.mouth) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">디테일</p>' + v1014LookChips('freckles', [['1', '주근깨 있음'], ['0', '주근깨 없음']], c.freckles ? '1' : '0') + '<div style="height:5px"></div>' + v1014LookChips('blush', [['1', '볼터치 있음'], ['0', '볼터치 없음']], c.blush ? '1' : '0') + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">안경 (꾸미기 안경·선글라스를 끼면 그게 우선)</p>' + v1014LookChips('glasses', DotChar.GLASSES_STYLES, c.glasses) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">수염</p>' + v1014LookChips('beard', DotChar.BEARD_STYLES, c.beard) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">헤어 스타일 ' + DotChar.HAIR_STYLES.length + '종 — 잠긴 스타일은 🔒 Lv.N</p><div class="v13-look-head">' + DotChar.HAIR_STYLES.map(function (hs) {
-      var locked = lvl < hs[2] && c.hair !== hs[0];
-      return '<button type="button" class="look-btn' + (locked ? ' locked' : '') + '" data-look-f="hair" data-v="' + hs[0] + '" data-locked="' + (locked ? 'true' : 'false') + '" aria-pressed="' + (c.hair === hs[0] ? 'true' : 'false') + '">' + escHtml(hs[1]) + (locked ? ' <small>🔒 Lv.' + hs[2] + '</small>' : '') + '</button>';
-    }).join('') + '</div></div>';
-    h += '<div class="look-sec"><p class="look-lab">헤어 색 ' + DotChar.HAIR_COLORS.length + '종</p>' + v1014LookSwatches('hairColor', DotChar.HAIR_COLORS, c.hairColor) + '</div>';
-    if (c.hair === 'cap') { h += '<div class="look-sec"><p class="look-lab">야구모자 색</p>' + v1014LookSwatches('capColor', DotChar.CAPS, c.capColor) + '</div>'; }
-    h += v1012ToneSectionHtml(rec, 'data-tone-opt');
-    h += '</section>';
-
-    /* ---------- 3. 코디 ---------- */
-    h += '<section class="v14-step" data-v14-step="3"><h3 class="v14-h"><span class="v14-n">3</span>코디 <small>무신사·유니클로·자라 2026 트렌드</small></h3>';
-    h += v1014ComboHtml(rec);
-    h += '<div class="look-sec"><p class="look-lab">룩 테마 필터 8종</p>' + v1014ThemeChips() + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">아우터 ' + DotChar.OUTERS.length + '종 <small>스웨이드 블루종·M-65 파카·해링턴·퍼프테크·트렌치…</small></p>' + v1014ItemChips('outer', DotChar.OUTERS, c.outer, rec) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">상의(이너) ' + DotChar.INNERS.length + '종 <small>터틀넥·옥스퍼드·니트 베스트·후디…</small></p>' + v1014ItemChips('inner', DotChar.INNERS, c.inner, rec) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">하의 ' + DotChar.BOTTOMS.length + '종 <small>와이드·커브드·배럴 레그·카고 조거·롤업…</small></p>' + v1014ItemChips('bottom', DotChar.BOTTOMS, c.bottom, rec) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">신발 ' + DotChar.SHOES_ITEMS.length + '종 <small>스니커즈·트레일 러너·로퍼·더비·부츠…</small></p>' + v1014ItemChips('shoe', DotChar.SHOES_ITEMS, c.shoe, rec) + '</div>';
-    h += '<div class="look-sec"><p class="look-lab">컬러 팔레트 ' + DotChar.PALETTES.length + '종 <small>어스·브라운·올리브·차콜·네이비·모카·에크루…</small></p>' + v1014PaletteChips(c.palette, rec) + '</div>';
+      '<p class="v14-rand-note"><b>' + escHtml(DotChar.ageLabel(a) + (g === 'female' ? ' 여성' : ' 남성')) + '</b> 고정 · 이 나이대의 다른 완성형 도트 캐릭터로만 바꿔요. (총 44종)</p></div>';
+    h += '<section class="v14-step v15-pool"><h3 class="v14-h"><span class="v14-n">2</span>도트 캐릭터 고르기 <small>' + escHtml(DotChar.ageLabel(a) + (g === 'female' ? ' 여성' : ' 남성')) + ' ' + total + '종 · 지금 보이는 ' + poolN + '종</small></h3>';
+    h += '<div class="look-sec"><p class="look-lab">테마 필터</p>' + v1015ThemeChipsHtml() + '</div>';
+    h += '<div class="v15-grid" id="v15-sprite-grid">' + v1015SpriteCardsHtml(g, a, cur, V1014_THEME, 'data-char-sprite', lvl) + '</div>';
+    h += '<p class="v15-desc" id="v15-picked-desc"><b>지금 캐릭터</b> · ' + escHtml(curC ? (curC.label + ' (' + V1015.tagLabel(curC.styleTag) + ')') : '') + '<br>' + escHtml(V1015.descForId(cur)) + '</p>';
     h += '</section>';
     return h;
   }
   function v1013LookEditorHtml(rec) { return v1014LookEditorHtml(rec); }
+
+  /* ---------- v10.15 초기화: 공간 테마·소품 토글(모달 공간 탭 + 나의 공간 공용) ---------- */
+  function initV1015() {
+    v1015LoadSpace();
+    /* 캡처 단계에서 먼저 받아 나의 공간(#hh-view-room) 안 클릭은 v1013OnHubClick 에만 맡긴다
+       (허브 핸들러가 방을 다시 그려 ev.target 이 DOM에서 떨어져도 두 번 토글되지 않게) */
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) { return; }
+      var path = (ev.composedPath && ev.composedPath()) || [];
+      var rv = byId('hh-view-room');
+      if ((rv && path.indexOf(rv) >= 0) || t.closest('#hh-view-room')) { return; }
+      var sp = t.closest('[data-space-theme]');
+      if (sp) { v1015SetSpaceTheme(sp.getAttribute('data-space-theme')); ev.stopPropagation(); return; }
+      var pr = t.closest('[data-prop-toggle]');
+      if (pr) { v1015ToggleProp(pr.getAttribute('data-prop-toggle')); ev.stopPropagation(); return; }
+    }, true);
+  }
+
 
   /* ---------- v10.14 꾸미기 에디터 (32종 · 레벨 잠금 미리보기) ---------- */
   function v1014DecoEditorHtml(deco, attr) {
@@ -20268,6 +20448,7 @@ var TripStore = (function () {
     initV1012();
     initV1013();
     initV1014();
+    initV1015();
   }
   main();
 }());
