@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-c5s8gw1HIcrzgXfNy6t7dFRAXtN+6S3JUqI3HNNFcow='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-9bLOLSneFH/wTxryCy9+4CrJajiWZ04pnNFPYAWG8Bg='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2218,6 +2218,57 @@
   .hh-scroll { overflow-x: hidden; }
   .room-wrap * { box-sizing: border-box; }
 
+  /* ================= v10.16 동행 밀착·한몸 이동 · 도착 만화컷 중앙 팝업 · 하단 현재 위치 ================= */
+  /* --- 지도 위 동행(주인공과 한 마커 안): 옹기종기 밀착 / 탈 것 위 탑승 연출 --- */
+  .sprite .face { position: relative; z-index: 2; }
+  .sprite .shadow { position: relative; z-index: 1; }
+  .party-mates { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; z-index: 1; pointer-events: none; }
+  .pm { position: absolute; left: 0; bottom: 0; display: grid; justify-items: center; transform: translate(calc(-50% + var(--dx, 0px)), calc(var(--lift, 0px) * -1 - 11px)); }
+  .pm-bob { display: block; animation: hero-bob 1.6s ease-in-out infinite; }
+  .walking .pm-bob { animation-duration: 0.36s; }
+  .pm-bob img.dot-sprite15 { display: block; width: 34px; height: 34px; filter: drop-shadow(0 2px 0 rgba(10, 24, 48, 0.16)); }
+  .pm-shadow { display: block; width: 20px; height: 4px; margin-top: 1px; border-radius: 50%; background: rgba(18, 32, 59, 0.16); filter: blur(1px); }
+  .pm-name { position: absolute; left: 50%; bottom: var(--nb, 0px); transform: translateX(-50%); margin-bottom: 1px; max-width: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.56rem; font-weight: 900; line-height: 1.45; color: #12324f; background: rgba(255, 255, 255, 0.96); border: 1.5px solid #bcd4fb; border-radius: 999px; padding: 0 5px; box-shadow: 0 2px 5px rgba(20, 45, 90, 0.18); }
+  .pm-name { bottom: calc(100% + var(--nb, 0px)); }
+  .party-ride { position: absolute; left: 50%; top: 17%; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 3px; pointer-events: none; white-space: nowrap; }
+  .pr-chip { display: inline-block; font-size: 0.54rem; font-weight: 900; line-height: 1.5; color: #ffffff; background: #16324f; border: 1.5px solid #ffe08a; border-radius: 999px; padding: 0 5px; box-shadow: 0 2px 5px rgba(20, 45, 90, 0.25); }
+  .pr-minis { display: inline-flex; align-items: flex-end; }
+  .pr-mini { display: block; margin-left: -7px; }
+  .pr-mini:first-child { margin-left: 0; }
+  .pr-mini img.dot-sprite15 { display: block; width: 22px; height: 22px; filter: drop-shadow(0 1px 0 rgba(10, 24, 48, 0.3)); }
+  @media (prefers-reduced-motion: reduce) { .pm-bob { animation: none !important; } }
+
+  /* --- 도착 만화컷: 화면 정중앙 팝업 (5초 자동 닫기 + 닫기 버튼 + 진행 바) --- */
+  .sc-pop { position: fixed; inset: 0; z-index: 1600; display: grid; place-items: center; padding: 14px; background: rgba(8, 16, 32, 0.66); }
+  .sc-pop[hidden] { display: none !important; }
+  .sc-pop-panel { position: relative; width: 100%; max-width: 430px; background: #16324f; border: 3px solid #16324f; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 44px rgba(4, 12, 28, 0.55); animation: scpop-in 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.22) both; }
+  .sc-pop-panel .sc-art { aspect-ratio: 16 / 9; border-radius: 0; }
+  .sc-pop-panel .sc-art .sc-bubble { font-size: 0.9rem; bottom: 16px; left: 10px; padding: 8px 11px 9px; max-width: 45%; }
+  .sc-pop-panel .sc-art .sc-chars { right: 10px; bottom: 4px; }
+  .sc-pop-panel .sc-art .sc-tag { left: 10px; top: 12px; }
+  .sc-pop-bar { position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 30; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+  .sc-pop-bar i { display: block; width: 100%; height: 100%; background: #ffe08a; transform-origin: left center; animation: scpop-bar 5s linear forwards; }
+  .sc-pop-x { position: absolute; right: 10px; top: 12px; z-index: 31; width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid #16324f; background: #ffffff; color: #16324f; font-size: 1.16rem; font-weight: 900; line-height: 1; display: grid; place-items: center; box-shadow: 0 3px 0 rgba(22, 50, 79, 0.4); }
+  .sc-pop-x:active { transform: translateY(1px); }
+  .sc-pop-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 9px; background: #16324f; color: #ffffff; }
+  .sc-pop-meta { min-width: 0; display: grid; gap: 1px; font-size: 0.76rem; font-weight: 800; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sc-pop-meta b { color: #ffe08a; }
+  .sc-pop-meta small { font-size: 0.64rem; font-weight: 700; opacity: 0.86; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sc-pop-close { flex: none; min-height: 40px; padding: 7px 15px; border-radius: 999px; border: 2px solid #ffe08a; background: #ffffff; color: #16324f; font-size: 0.82rem; font-weight: 900; white-space: nowrap; }
+  .sc-pop-close:active { transform: translateY(1px); }
+  @keyframes scpop-in { from { opacity: 0; transform: translateY(14px) scale(0.9); } to { opacity: 1; transform: none; } }
+  @keyframes scpop-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .sc-pop-panel { animation: none; } .sc-pop-bar i { animation: none; } }
+
+  /* --- 하단 시트 현재 위치 카드: 메모 · 한 줄 설명 즉시 표시 · 2줄 액션 버튼 --- */
+  .cur-mini-sum { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.74rem; font-weight: 800; color: #1d4ed8; line-height: 1.35; overflow-wrap: anywhere; }
+  .cur-mini-sum:empty { display: none; }
+  .app.sheet-min #cur-card .cur-mini-sum { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: 0.7rem; font-weight: 700; color: var(--sub); }
+  .app.sheet-min #cur-card .cur-mini-sum:empty { display: none; }
+  .cur-note { margin: 0; font-size: 0.76rem; font-weight: 800; line-height: 1.42; color: #16324f; background: #f4f8ff; border: 1px solid #d7e6fa; border-radius: 10px; padding: 5px 8px; overflow-wrap: anywhere; }
+  .cur-acts-main { grid-template-columns: 1.05fr 0.82fr 1.6fr; }
+  .cur-acts-sub { grid-template-columns: repeat(4, 1fr); }
+  .cur-act.sc { background: #fff7dc; border-color: #f0d089; color: #5c4a00; }
 </style>
 <noscript><style>
   /* 스크립트가 꺼진 브라우저: 안내만 보여 준다 */
@@ -2800,6 +2851,7 @@
 <p class="xp-toast" id="xp-toast" role="status" aria-live="polite" hidden></p>
 <div class="levelup-banner" id="levelup-banner" role="status" aria-live="polite" hidden><b id="levelup-title">🎉 Lv.2 달성!</b><span id="levelup-sub"></span></div>
 <div class="sc-story" id="v1013-story" role="dialog" aria-modal="true" aria-label="만화 도착 씬 크게 보기" hidden></div>
+<div class="sc-pop" id="v1016-scene-pop" role="dialog" aria-modal="true" aria-label="도착 만화컷" hidden></div>
 <div class="stamp-bang" id="stamp-bang" role="status" aria-live="polite" hidden><b id="stamp-bang-title">📮 도장 쾅!</b><span id="stamp-bang-sub"></span></div>
 <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
 
@@ -5603,7 +5655,7 @@ var V1015 = (function () {
     var id = V1015.resolveId(choice, g, a, seed);
     return { v: 15, spriteId: id, gender: g, age: a, tone: DC.sanitizeTone(tone), choice: { sprite: id } };
   }
-  DC.VERSION = 'v10.15';
+  DC.VERSION = 'v10.16';
   DC.specFromChoice = function (choice, gender, age, seed, deco, tone) { return mkSpec(choice, gender, age, seed, tone); };
   DC.specFor = function (gender, age, seed) { return mkSpec(null, gender, age, seed, ''); };
   DC.choiceFor = function (gender, age, seed) { return { sprite: V1015.resolveId(null, gender, age, seed) }; };
@@ -5801,7 +5853,10 @@ var TripMap = (function () {
 
   /* ---------- 캐릭터(지도 위 주인공) ---------- */
   function heroHtml(mode) {
-    return '<div class="sprite mode-' + mode + '"><div class="bubble" hidden></div><div class="face"><div class="bob">' +
+    /* v10.16: 동행은 별도 마커가 아니라 이 주인공 마커(한 컨테이너) 안에 함께 그려져 같은 좌표·transform으로 이동한다 */
+    var party = '';
+    try { party = (typeof window.__tpHeroPartyHtml === 'function') ? window.__tpHeroPartyHtml(mode) : ''; } catch (eP) { party = ''; }
+    return '<div class="sprite mode-' + mode + (party ? ' has-party' : '') + '"><div class="bubble" hidden></div>' + party + '<div class="face"><div class="bob">' +
       SPRITES[mode]() + '</div></div><div class="shadow"></div></div>';
   }
   function makeHero(L, map, onPos) {
@@ -6545,14 +6600,16 @@ var TripStore = (function () {
     clearTimeout(timers.clear);
     if (overlayOpen) { closeOverlay(); }
     if (tm) { tm.cancel(); }
-    var prevDay = state.day;
+    var prevDay = state.day, prevStep = state.step;
     var from = day === state.day ? pointAt(state.day, state.step) : null;
     var dayChanged = day !== state.day;
+    var v1016Moved = dayChanged || step !== prevStep;
     state = { day: day, step: step };
     store.set(PROGRESS_KEY, { day: day, step: step });
     render();
     if (dayChanged && !navQuiet) { navRecord(); }
-    travel(from, how || 'jump', dayChanged);
+    v1016GoPending = v1016Moved && step >= 0;
+    try { travel(from, how || 'jump', dayChanged); } finally { v1016GoPending = false; }
   }
   function next() {
     if (overlayOpen || navRestoring || !DAYS.length) { return; }
@@ -6578,6 +6635,7 @@ var TripStore = (function () {
     if (gps.on) { drawMap(); if (gps.pos) { positionHeroAtGps(); } return; }
     if (!tm) { scheduleAuto(); return; }
     tm.cancel();
+    if (typeof v1016CloseScenePopup === 'function') { v1016CloseScenePopup(); }
     var d = state.day;
     var to = pointAt(d, state.step);
     var landing = state.step < 0 && !!DAYS[d].hidden_origin;
@@ -6585,9 +6643,11 @@ var TripStore = (function () {
     if (how === 'jump' || dayChanged || landing || !from || !to || same(from, to) || window.TripMap.wraps(from, to)) {
       moving = false;
       drawMap();
-      tm.place(to, landing ? 'plane' : restSprite);
+      tm.place(to, landing ? 'plane' : 'walk');
       tm.frame(state.step < 0 ? 'stage' : 'point', state.step < 0 ? stagePoints(d) : [to]);
       if (!to) { showDestination(); }
+      /* v10.16: 움직임 없이 새 장소로 바로 도착한 경우에도 중앙 만화컷 팝업 (go()로 실제 장소가 바뀐 경우만) */
+      if (v1016GoPending && state.step >= 0 && typeof v1016ArrivalPopup === 'function') { v1016ArrivalPopup(); }
       /* v10.3: '다음' 넘기기만으로는 방문 완료 XP를 주지 않는다 — 일정 카드의 [방문 완료 체크]에서만 */
       scheduleAuto();
       return;
@@ -6606,7 +6666,7 @@ var TripStore = (function () {
     tm.move(from, to, moveSprite, {
       duration: how === 'prev' ? 450 : (how === 'pick' ? 700 : 0),
       path: how === 'prev' ? null : segPath,
-      bubble: how === 'next' ? bubbleText(step) : '', restMode: how === 'prev' ? 'walk' : restSprite, onDone: arrived
+      bubble: how === 'next' ? bubbleText(step) : '', restMode: 'walk', onDone: arrived
     });
   }
   function arrived() {
@@ -8333,8 +8393,8 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.15';
-  var APP_VERSION_DATE = '2026-12-24';
+  var APP_VERSION = 'v10.16';
+  var APP_VERSION_DATE = '2026-12-25';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
   var bgmSettings = { bgm: true, volume: BGM_DEFAULT_VOLUME };
@@ -10986,7 +11046,7 @@ var TripStore = (function () {
       var ends = legEnds(d, j);
       if (ends && routeProfile(mode)) { requestLegRoute(ends[0], ends[1], mode, true); }
       refreshLeg(d, j);
-      if (tm && state.day === d && state.step === j && !moving) { tm.place(pointAt(d, j), legSprite(d, j)); }
+      if (tm && state.day === d && state.step === j && !moving) { tm.place(pointAt(d, j), 'walk'); }
       drawMap();
       if (typeof v1012RenderCurCard === 'function') { v1012RenderCurCard(); }
       var e = legEstimate(d, j);
@@ -13415,6 +13475,8 @@ var TripStore = (function () {
     renderProfileChip();
     if (hubOpen) { try { v10RenderHub(); } catch (eH) { /* 허브 갱신 실패해도 캐릭터는 유지 */ } }
     if (tm && tm.refreshSprite) { tm.refreshSprite(); }
+    var ccNow = byId('cur-card');
+    if (ccNow && !ccNow.hidden && typeof v1012RenderCurCard === 'function') { try { v1012RenderCurCard(); } catch (eRC) { /* 무시 */ } }
     if (live && live.on) { live.lastPush = 0; queueLivePush(); }
     return spec;
   }
@@ -13447,6 +13509,7 @@ var TripStore = (function () {
       charState.choice = { sprite: c.id };
       touched = c.label;
     }
+    if (reroll) { try { v1013SyncOotdToChar(); } catch (eO) { /* 무시 */ } }
     charState.v = 15;
     charState.deco = {};
     charState.decoSet = true;
@@ -13500,50 +13563,10 @@ var TripStore = (function () {
     refreshDecoIfOpen();
     cloudQueuePush();
   }
-  var COMP_DX = [-40, 40, -76, 76, -110, 110];
-  function companionHtml(c, idx) {
-    var sp = DotChar.specFromChoice(c.choice, c.gender, c.age, c.seed, c.deco, c.tone);
-    var nm = c.name || c.rel || '동행';
-    return '<div class="comp-sprite" data-comp-id="' + escAttr(c.id) + '" style="--dx:' + (COMP_DX[idx] || 0) + 'px">' +
-      '<span class="comp-name">' + escHtml(nm) + '</span>' +
-      '<div class="comp-bob">' + DotChar.render(sp, { size: 34, hidden: true }) + '</div>' +
-      '<div class="comp-shadow"></div></div>';
-  }
-  function clearCompMarkers() {
-    Object.keys(compMarkers).forEach(function (id) {
-      try { compMarkers[id].marker.remove(); } catch (e) { /* 무시 */ }
-      delete compMarkers[id];
-    });
-  }
-  function onHeroPos(pt) {
-    heroPos = pt || null;
-    if (!window.L || !tm || !tm.map) { return; }
-    if (!pt) { clearCompMarkers(); return; }
-    var L = window.L, seen = {};
-    companions.forEach(function (c, i) {
-      seen[c.id] = true;
-      var sig = [c.gender, c.age, c.seed, c.name, c.rel, JSON.stringify(c.choice), JSON.stringify(c.deco), i].join('|');
-      var rec = compMarkers[c.id];
-      if (!rec) {
-        var mk = L.marker(pt, { icon: L.divIcon({ className: '', iconSize: [0, 0], html: companionHtml(c, i) }), interactive: false, keyboard: false, zIndexOffset: 1950 });
-        mk.addTo(tm.map);
-        compMarkers[c.id] = { marker: mk, sig: sig };
-      } else {
-        rec.marker.setLatLng(pt);
-        if (rec.sig !== sig) {
-          rec.marker.setIcon(L.divIcon({ className: '', iconSize: [0, 0], html: companionHtml(c, i) }));
-          rec.sig = sig;
-        }
-      }
-    });
-    Object.keys(compMarkers).forEach(function (id) {
-      if (!seen[id]) {
-        try { compMarkers[id].marker.remove(); } catch (e) { /* 무시 */ }
-        delete compMarkers[id];
-      }
-    });
-  }
-  function renderCompanionMarkers() { onHeroPos(heroPos); }
+  /* v10.16: 동행은 지도 위 별도 마커가 아니라 주인공 마커(한 컨테이너) 안에 옹기종기 / 탈 것 위 탑승으로 그려진다 */
+  function clearCompMarkers() { /* v10.16: 별도 동행 마커 없음(주인공 마커 안에 포함) */ }
+  function onHeroPos(pt) { heroPos = pt || null; }
+  function renderCompanionMarkers() { if (tm && tm.refreshSprite) { try { tm.refreshSprite(); } catch (eR) { /* 무시 */ } } }
 
   /* ---------- 프로필 시트(외형·꾸미기·동행·레벨) ---------- */
   function lookEditorHtml(choice, attr) {
@@ -19739,14 +19762,19 @@ var TripStore = (function () {
       '<div class="cur-title-wrap"><b class="cur-title">' + escHtml(name) + '</b><small class="cur-sub">' + escHtml(sub) + '</small>' +
       '<small class="cur-mini-sum" id="cur-mini-sum"></small></div>' +
       '<span class="cur-state" id="cur-state">도착</span></div>';
+    if (s.note) { h += '<p class="cur-note">📝 ' + escHtml(s.note) + '</p>'; }
     h += '<div class="cur-pinfo-slot" id="cur-pinfo-slot"></div>';
     h += '<p class="cur-addr">' + (s.place ? '📍 ' + escHtml(s.place) : '') + '</p>';
     var kakaoHref = geo ? ('https://map.kakao.com/link/to/' + enc(name) + ',' + geo[0] + ',' + geo[1]) : ('https://map.kakao.com/link/search/' + enc(name));
     var naverHref = 'https://map.naver.com/p/search/' + enc(name + (DATA.region ? ' ' + DATA.region : ''));
-    h += '<div class="cur-acts">' +
+    h += '<div class="cur-acts cur-acts-main">' +
       '<a class="cur-act kakao" href="' + escAttr(kakaoHref) + '" target="_blank" rel="noopener noreferrer" data-cur-nav="kakao">🧭 길찾기</a>' +
-      '<span id="cur-fav-slot"></span>' +
+      '<button type="button" class="cur-act" data-cur-detail="1">🔎 상세</button>' +
+      '<button type="button" class="cur-act sc" data-sc-replay="1">🎬 만화컷 다시 보기</button>' +
+      '</div>';
+    h += '<div class="cur-acts cur-acts-sub">' +
       '<a class="cur-act" href="' + escAttr(naverHref) + '" target="_blank" rel="noopener noreferrer" data-cur-nav="naver">N 지도</a>' +
+      '<span id="cur-fav-slot"></span>' +
       '<button type="button" class="cur-act" data-cur-edit="1">✏️ 편집</button>' +
       '<button type="button" class="cur-act" data-cur-stamp="1">📮 도장</button>' +
       '</div>';
@@ -19764,7 +19792,6 @@ var TripStore = (function () {
     }
     box.innerHTML = h;
     box.hidden = false;
-    if (typeof v1013MountCurScene === 'function') { v1013MountCurScene(box, d, j); }
     var slot = byId('cur-pinfo-slot');
     if (slot) { slot.appendChild(v10PlaceInfoNode({ name: name, cat: cat, kcat: (s && s.kakaoCat) || '', large: true })); }
     var favSlot = byId('cur-fav-slot');
@@ -19820,10 +19847,11 @@ var TripStore = (function () {
     cafe: { label: '카페 안', sub: '바다 뷰 창가 · 커피 한 잔', icon: '☕', lines: ['{name} 도착! 바다 보며 커피 한 모금', '{name}에서 잠깐 쉬어가기 · 커피 타임!'] },
     landmark: { label: '야외 명소', sub: '오름 · 해변 풍경', icon: '🌄', lines: ['{name} 도착! 한 장 남겨야지', '{name} 풍경, 생각보다 더 예쁘다!'] },
     market: { label: '시장 거리', sub: '가게 불빛 · 구경거리', icon: '🏮', lines: ['{name} 도착! 구경하다 보면 지갑이…', '{name}에서 기념품 뭐 살까?'] },
-    station: { label: '역 승강장', sub: '기차 · 승강장', icon: '🚉', lines: ['{name} 도착! 다음 목적지로 이동 준비', '{name} 승강장 · 어디로 갈까?'] }
+    station: { label: '역 승강장', sub: '기차 · 승강장', icon: '🚉', lines: ['{name} 도착! 다음 목적지로 이동 준비', '{name} 승강장 · 어디로 갈까?'] },
+    home: { label: '우리 집', sub: '출발 준비 · 설레는 현관', icon: '🏠', lines: ['{name} 출발! 짐 다 챙겼나?', '{name} 출발! 두근두근 여행 시작!'], backLines: ['무사히 집 도착! 오늘 여행 최고였어', '{name} 도착! 무사히 집에 돌아왔어'] }
   };
   function v1013IsReduce() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-  function v1013SceneKey(step, title, kind, kcat) {
+  function v1013SceneKey(step, title, kind, kcat, d, j) {
     var t = String(title || '') + ' ' + String((step && step.place) || '') + ' ' + String(kcat || '');
     var k = kind || (step && step.kind) || 'other';
     function has(re) { return re.test(t); }
@@ -19840,11 +19868,23 @@ var TripStore = (function () {
     if (stationRe.test(String(title || '')) || stationRe.test(String((step && step.place) || ''))) { return 'station'; }
     if (has(/공항|airport|국내선|국제선|탑승장/)) { return 'airport'; }
     if (k === 'shop' || marketRe.test(t) || /마트|쇼핑/.test(String(kcat || ''))) { return 'market'; }
+    /* v10.16: 우리 집(출발·귀가·아파트) — 해안 명소(landmark)로 잘못 나오지 않게 home-room.webp 배경으로 */
+    var homeRe = /아파트|빌라|오피스텔|맨션|타운하우스|단독주택|연립주택|자택|우리\s?집|(^|[\s(·,\/-])집(?=$|[\s)\]·,\/-])|(^|[\s(·,\/-])(?:출발|출발지|귀가)(?=$|[\s)\]·,\/-])/;
+    if (homeRe.test(t) || /주거|거주|아파트|부동산/.test(String(kcat || ''))) { return 'home'; }
+    /* DAY 1 첫 장소(0)가 관광·식당·교통·쇼핑·숙소가 아닌 일반 일정이면 집에서 출발하는 것으로 본다 */
+    if (d === 0 && j === 0 && (k === 'other' || k === 'free')) { return 'home'; }
     return 'landmark';
   }
   function v1013SceneLine(key, d, j, name) {
     var sc = V1013_SCENES[key] || V1013_SCENES.landmark;
-    var raw = sc.lines[(d + j) % sc.lines.length];
+    var list = sc.lines;
+    if (key === 'home' && Array.isArray(sc.backLines)) {
+      var day = DAYS[d];
+      var lastJ = (day && day.steps) ? day.steps.length - 1 : 0;
+      var isBack = /귀가/.test(String(name || '')) || (d === DAYS.length - 1 && j === lastJ && !/(출발|아침|오전)/.test(String(name || '')));
+      if (isBack) { list = sc.backLines; }
+    }
+    var raw = list[(d + j) % list.length];
     return raw.replace(/\{name\}/g, name);
   }
 
@@ -19871,12 +19911,15 @@ var TripStore = (function () {
     });
     return out;
   }
+  var V1016_SCENE_FILE = { home: 'home-room' };
   function v1013SceneArtHtml(key, spec, mates, big) {
     var sc = V1013_SCENES[key] || V1013_SCENES.landmark;
-    var meSize = big ? 116 : 64, mateSize = big ? 74 : 46;
+    var bOb = (big && typeof big === 'object') ? big : null;
+    var meSize = bOb ? (bOb.me || 96) : (big ? 116 : 64), mateSize = bOb ? (bOb.mate || 60) : (big ? 74 : 46);
+    var file = V1016_SCENE_FILE[key] || key;
     var h = '';
     h += '<div class="sc-art" data-sc-art="' + key + '">';
-    h += '<img class="sc-bg" src="assets/pixel/scenes/' + key + '.webp" alt="' + escAttr(sc.label) + ' 내부 장면" draggable="false">';
+    h += '<img class="sc-bg" src="assets/pixel/scenes/' + file + '.webp" alt="' + escAttr(sc.label) + ' 내부 장면" draggable="false">';
     h += '<i class="sc-cloud" aria-hidden="true"></i><i class="sc-glow" aria-hidden="true"></i>';
     h += '<i class="sc-fx sc-fx1" aria-hidden="true"></i><i class="sc-fx sc-fx2" aria-hidden="true"></i><i class="sc-fx sc-fx3" aria-hidden="true"></i>';
     h += '<span class="sc-tag">' + sc.icon + ' ' + escHtml(sc.label) + '</span>';
@@ -19888,61 +19931,21 @@ var TripStore = (function () {
     h += '</div>';
     return h;
   }
-  function v1013MountCurScene(box, d, j) {
-    if (!box || j < 0 || !DAYS[d] || !DAYS[d].steps || !DAYS[d].steps[j]) { return; }
-    var s = DAYS[d].steps[j];
-    var name = stepTitle(d, j);
-    var key = v1013SceneKey(s, name, s.kind, s.kakaoCat || '');
-    var spec = v1013SpecForDay(d);
-    var line = v1013SceneLine(key, d, j, name);
-    var sig = [d, j, key, v1013OotdSig(d), companions.length, name, moving ? 'm' : 'a', line].join('|');
-    if (box.__scSig === sig && box.querySelector('.sc-card')) { return; }
-    box.__scSig = sig;
-    var sc = V1013_SCENES[key] || V1013_SCENES.landmark;
-    var node = doc.createElement('div');
-    node.className = 'sc-card sc-enter';
-    node.setAttribute('data-scene', key);
-    node.setAttribute('data-sc-open', '1');
-    node.setAttribute('role', 'button');
-    node.setAttribute('tabindex', '0');
-    node.setAttribute('aria-label', '만화컷 크게 보기 · ' + sc.label + ' · ' + name);
-    node.innerHTML = v1013SceneArtHtml(key, spec, v1013MatesSpecs(), false) +
-      '<div class="sc-foot"><span><b>' + escHtml(sc.label) + '</b> · ' + escHtml(sc.sub) + '</span><button type="button" class="sc-open-btn" data-sc-open="1">만화컷 보기</button></div>';
-    var bt = node.querySelector('.sc-bubble-t');
-    if (bt) { bt.setAttribute('data-line', line); }
-    var old = box.querySelector('.sc-card');
-    if (old && old.parentNode) { old.parentNode.removeChild(old); }
-    box.insertBefore(node, box.firstChild);
-    v1013TypeBubble(node, !!moving);
-  }
   function v1013AfterRender() {
     if (v1013AppliedDay !== state.day) {
       v1013AppliedDay = state.day;
       try { applyCharacter(); } catch (e1) { /* 무시 */ }
     }
-    var box = byId('cur-card');
-    if (box && !moving) {
-      var card = box.querySelector('.sc-card');
-      if (card && card.getAttribute('data-sc-typed') !== '1') {
-        card.setAttribute('data-sc-typed', '1');
-        v1013TypeBubble(card, false);
-      }
-    }
   }
   function v1013Arrived() {
-    var box = byId('cur-card');
-    if (!box) { return; }
-    var card = box.querySelector('.sc-card');
-    if (!card) { return; }
-    card.classList.remove('sc-enter');
-    void card.offsetWidth;
-    card.classList.add('sc-enter');
-    card.setAttribute('data-sc-typed', '1');
-    v1013TypeBubble(card, false);
+    /* v10.16: 도착 만화컷은 하단 시트 카드가 아니라 화면 정중앙 5초 팝업으로 뜬다 */
+    if (typeof v1016ArrivalPopup === 'function') { v1016ArrivalPopup(); }
   }
   function v1013OnCurClick(ev) {
     var t = ev.target;
     if (!t || !t.closest) { return; }
+    if (t.closest('[data-cur-detail]')) { v1013OpenStory(); return; }
+    if (t.closest('[data-sc-replay]')) { v1016ShowArrivalPopup(); return; }
     if (t.closest('[data-sc-open]')) { v1013OpenStory(); }
   }
   function v1013KindLabel(kindSel) {
@@ -19957,7 +19960,7 @@ var TripStore = (function () {
     var s = (j >= 0 && day && day.steps) ? day.steps[j] : null;
     if (!s) { return; }
     var name = stepTitle(d, j);
-    var key = v1013SceneKey(s, name, s.kind, s.kakaoCat || '');
+    var key = v1013SceneKey(s, name, s.kind, s.kakaoCat || '', d, j);
     var sc = V1013_SCENES[key] || V1013_SCENES.landmark;
     var line = v1013SceneLine(key, d, j, name);
     var spec = v1013SpecForDay(d);
@@ -20417,6 +20420,140 @@ var TripStore = (function () {
     try { applyCharacter(); } catch (e6) { /* 무시 */ }
   }
 
+
+  /* ========================================================================
+     v10.16: 동행 밀착·한몸 이동 · 도착 만화컷 정중앙 5초 팝업 · 프로필↔OOTD 동기화
+     ======================================================================== */
+
+  /* ---------- 지도 위 동행: 주인공과 한 마커(한 컨테이너) 안에서 옹기종기 · 탈 것 위 탑승 연출 ---------- */
+  var V1016_PM_DX = [-13, 13, -26, 26, -39, 39];
+  var V1016_PM_LIFT = [0, 0, 8, 8, 16, 16];
+  var V1016_PM_NB = [0, 16, 16, 32, 32, 48];
+  function v1016HuddleHtml() {
+    if (!companions.length) { return ''; }
+    var h = '<div class="party-mates" aria-hidden="true">';
+    companions.forEach(function (c, i) {
+      var sp = DotChar.specFromChoice(c.choice, c.gender, c.age, c.seed, c.deco, c.tone);
+      var nm = c.name || c.rel || '동행';
+      h += '<span class="pm" data-pm-idx="' + i + '" style="--dx:' + (V1016_PM_DX[i] || 0) + 'px;--lift:' + (V1016_PM_LIFT[i] || 0) + 'px;--nb:' + (V1016_PM_NB[i] || 0) + 'px">' +
+        '<span class="pm-name">' + escHtml(nm) + '</span>' +
+        '<span class="pm-bob">' + DotChar.render(sp, { size: 34, hidden: true }) + '</span>' +
+        '<span class="pm-shadow"></span></span>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function v1016RidePartyHtml() {
+    if (!companions.length) { return ''; }
+    var h = '<div class="party-ride" aria-hidden="true"><span class="pr-chip">👥 ' + (companions.length + 1) + '명</span><span class="pr-minis">';
+    companions.forEach(function (c) {
+      var sp = DotChar.specFromChoice(c.choice, c.gender, c.age, c.seed, c.deco, c.tone);
+      h += '<span class="pr-mini">' + DotChar.render(sp, { size: 22, hidden: true }) + '</span>';
+    });
+    h += '</span></div>';
+    return h;
+  }
+  window.__tpHeroPartyHtml = function (mode) {
+    if (!companions || !companions.length) { return ''; }
+    if (!mode || mode === 'walk') { return v1016HuddleHtml(); }
+    return v1016RidePartyHtml();
+  };
+
+  /* ---------- 성별·나이대 변경 시 DAY OOTD 자동 동기화 ---------- */
+  function v1013SyncOotdToChar() {
+    if (!charState) { return 0; }
+    var sid = (charState.choice && charState.choice.sprite) || '';
+    if (!sid) { return 0; }
+    var n = 0;
+    Object.keys(ootdState.days || {}).forEach(function (k) {
+      var rec = ootdState.days[k];
+      if (!rec) { return; }
+      if (rec.sprite && !V1015.validFor(rec.sprite, charState.gender, charState.age)) {
+        rec.sprite = sid;
+        rec.updatedAt = Date.now();
+        n += 1;
+      }
+    });
+    if (n) { v1013SaveOotd(); }
+    return n;
+  }
+
+  /* ---------- 도착 만화컷 — 화면 정중앙 팝업 (5초 자동 닫기 + 닫기 버튼 + 진행 바) ---------- */
+  var V1016_POP_MS = 5000;
+  var v1016PopTimer = 0;
+  var v1016Boot = false;
+  var v1016GoPending = false;
+  var v1016PopSeq = 0;
+  function v1016PopBox() { return byId('v1016-scene-pop'); }
+  function v1016CloseScenePopup() {
+    clearTimeout(v1016PopTimer); v1016PopTimer = 0;
+    clearInterval(v1013TypeTimer);
+    var box = v1016PopBox();
+    if (!box || box.hidden) { return; }
+    box.hidden = true;
+    box.innerHTML = '';
+    box.setAttribute('data-open', '0');
+  }
+  function v1016SceneCtx(d, j) {
+    var day = DAYS[d];
+    var s = (day && day.steps) ? day.steps[j] : null;
+    if (!s) { return null; }
+    var name = stepTitle(d, j);
+    var key = v1013SceneKey(s, name, s.kind, s.kakaoCat || '', d, j);
+    var sc = V1013_SCENES[key] || V1013_SCENES.landmark;
+    return { day: day, s: s, name: name, key: key, sc: sc, line: v1013SceneLine(key, d, j, name) };
+  }
+  function v1016PopupHtml(d, j) {
+    var x = v1016SceneCtx(d, j);
+    if (!x) { return ''; }
+    var spec = v1013SpecForDay(d);
+    var sub = 'DAY ' + (d + 1) + (x.day.tab ? ' · ' + x.day.tab : '') + (x.s.time ? ' · ' + x.s.time : '') + ' · ' + v1013KindLabel(x.s.kind);
+    return '<div class="sc-pop-panel" role="document" data-scene="' + x.key + '" aria-label="' + escAttr(x.name + ' 도착 만화컷') + '">' +
+      '<div class="sc-pop-bar" aria-hidden="true"><i></i></div>' +
+      '<button type="button" class="sc-pop-x" data-sc-pop-close aria-label="만화컷 닫기">✕</button>' +
+      v1013SceneArtHtml(x.key, spec, v1013MatesSpecs(), { me: 90, mate: 56 }) +
+      '<div class="sc-pop-foot"><span class="sc-pop-meta"><b>' + escHtml(x.sc.label) + '</b> · ' + escHtml(x.name) + '<small>' + escHtml(sub) + '</small></span>' +
+      '<button type="button" class="sc-pop-close" data-sc-pop-close>닫기 ✕</button></div></div>';
+  }
+  function v1016ShowArrivalPopup() {
+    var box = v1016PopBox();
+    if (!box) { return false; }
+    var d = state.day, j = state.step;
+    var x = v1016SceneCtx(d, j);
+    if (!x) { return false; }
+    clearTimeout(v1016PopTimer);
+    clearInterval(v1013TypeTimer);
+    v1016PopSeq += 1;
+    box.innerHTML = v1016PopupHtml(d, j);
+    box.hidden = false;
+    box.setAttribute('data-open', '1');
+    box.setAttribute('data-pop-seq', String(v1016PopSeq));
+    var bt = box.querySelector('.sc-bubble-t');
+    if (bt) { bt.setAttribute('data-line', x.line); }
+    v1013TypeBubble(box, v1013IsReduce());
+    v1016PopTimer = setTimeout(function () { v1016CloseScenePopup(); }, V1016_POP_MS);
+    return true;
+  }
+  function v1016ArrivalPopup() {
+    if (v1016Boot || navRestoring) { return false; }
+    return v1016ShowArrivalPopup();
+  }
+  function initV1016() {
+    var box = v1016PopBox();
+    if (box) {
+      box.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (t === box || (t && t.closest && t.closest('[data-sc-pop-close]'))) { v1016CloseScenePopup(); }
+      });
+    }
+    doc.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        var b = v1016PopBox();
+        if (b && !b.hidden) { v1016CloseScenePopup(); }
+      }
+    });
+  }
+
   function main() {
     doc.documentElement.classList.add('js-app');
     loadStateFromStorage();
@@ -20439,7 +20576,9 @@ var TripStore = (function () {
     initLive();
     initV9();
     render();
+    v1016Boot = true;
     travel(null, 'jump', false);
+    v1016Boot = false;
     initV10();
     initV101();
     initV104();
@@ -20449,6 +20588,7 @@ var TripStore = (function () {
     initV1013();
     initV1014();
     initV1015();
+    initV1016();
   }
   main();
 }());
