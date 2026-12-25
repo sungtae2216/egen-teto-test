@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-Vwpzxoq/zzG15VTa3TBAAz5zfedBexai+d31MZi6CK8='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-MHWJAzeQDr8ubRyKPbvrF9Qe3gFiA/FCfjGtN44q79E='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12941,20 +12941,29 @@ var TripStore = (function () {
       if (entry) { cache[key] = entry; v10PlaceCacheSave(); }
       cbs.forEach(function (fn) { try { fn(entry); } catch (eC) { /* 무시 */ } });
     }
-    var timer = setTimeout(function () { finish(null); }, 9000);
-    try {
-      fetch(url, { method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (res) {
+    var timer = setTimeout(function () { finish(null); }, 12000);
+    function accept(j) {
+      return { at: Date.now(), thumbnail: String(j.thumbnail || ''), imageLink: String(j.imageLink || ''),
+        summary: v1019PlaceSanitize(j.summary || ''), summarySource: String(j.summarySource || ''),
+        kind: String(j.kind || ''), tagline: v1019PlaceSanitize(j.tagline || ''),
+        highlights: Array.isArray(j.highlights) ? j.highlights.map(function (x) { return v1019PlaceSanitize(String(x || '').trim()); }).filter(Boolean).slice(0, 4) : [],
+        highlightsLabel: String(j.highlightsLabel || '') };
+    }
+    function attempt(u, isRetry) {
+      return fetch(u, { method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (res) {
         if (!res.ok) { throw new Error('HTTP ' + res.status); }
         return res.json();
       }).then(function (j) {
-        clearTimeout(timer);
-        if (!j || (!j.thumbnail && !j.summary && !j.tagline) || v1021PlacePlaceholder(j)) { finish(null); return; }
-        finish({ at: Date.now(), thumbnail: String(j.thumbnail || ''), imageLink: String(j.imageLink || ''),
-          summary: v1019PlaceSanitize(j.summary || ''), summarySource: String(j.summarySource || ''),
-          kind: String(j.kind || ''), tagline: v1019PlaceSanitize(j.tagline || ''),
-          highlights: Array.isArray(j.highlights) ? j.highlights.map(function (x) { return v1019PlaceSanitize(String(x || '').trim()); }).filter(Boolean).slice(0, 4) : [],
-          highlightsLabel: String(j.highlightsLabel || '') });
-      }).catch(function () { clearTimeout(timer); finish(null); });
+        if (j && !v1021PlacePlaceholder(j)) { clearTimeout(timer); finish(accept(j)); return true; }
+        if (!isRetry) {
+          /* v10.21: '제주 맛집' 같은 자리표시 응답이면 CDN 캐시를 피해(rt=) 한 번 더 요청 */
+          return new Promise(function (ok) { setTimeout(ok, 450); }).then(function () { return attempt(u + '&rt=' + Date.now(), true); });
+        }
+        clearTimeout(timer); finish(null); return false;
+      });
+    }
+    try {
+      attempt(url, false).catch(function () { if (!settled) { clearTimeout(timer); finish(null); } });
     } catch (eF) { clearTimeout(timer); finish(null); }
   }
   /* v10.11: CSP img-src 가 허용하는 호스트만 이미지로 시도한다(예: tripadvisor 원본 → CSP 차단 오류 방지, thumbnail 로 대체) */
@@ -24810,7 +24819,7 @@ function v1021AIReadFiles(fileList) {
     }).then(function (res) {
       if (seq !== V1021.aiSeq) { return; }
       var t = (res && res.data && res.data.text) || '';
-      t = t.replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      t = v1021CleanOcrText(t.replace(/\r/g, ''));
       if (t) { out.push(t); }
       if (fill) { fill.style.width = Math.round((i + 1) / files.length * 100) + '%'; }
       setTimeout(function () { step(i + 1); }, 40);
@@ -24841,13 +24850,31 @@ function v1021ResetAIExtras() {
 /* ---------- 5) place-info: '제주 명소' 같은 빈 자리표시 응답은 캐시하지 않는다 ---------- */
 function v1021PlacePlaceholder(j) {
   if (!j) { return true; }
-  var hasImg = !!(j.thumbnail || j.imageLink);
-  if (hasImg) { return false; }
   var hls = Array.isArray(j.highlights) ? j.highlights.filter(Boolean) : [];
   if (hls.length) { return false; }
-  var tg = String(j.tagline || j.summary || '').trim();
-  if (tg && !/(명소|숙소|카페|맛집)$/.test(tg)) { return false; }
-  return true;
+  var tg = String(j.tagline || j.summary || '').split('·')[0].trim();
+  if (!tg) { return true; }
+  var parts = tg.split(/\s+/);
+  /* '제주 맛집' · '제주 명소' 처럼 지역 + 일반 단어만 남은 자리표시 응답 (사진이 있어도 내용 없음) */
+  if (parts.length <= 2 && /^(맛집|카페|명소|숙소|일정|기타)$/.test(parts[parts.length - 1])) { return true; }
+  return false;
+}
+function v1021CleanOcrText(raw) {
+  var lines = String(raw || '').split('\n');
+  var out = [];
+  lines.forEach(function (ln) {
+    var s = String(ln).replace(/\s+/g, ' ').trim();
+    if (!s) { return; }
+    var k = (s.match(/[\uAC00-\uD7A3]/g) || []).length;
+    var non = s.replace(/\s/g, '').length || 1;
+    var ratio = k / non;
+    var hasTime = /\d{1,2}:\d{2}/.test(s);
+    var keep = hasTime || /^[•·\-*>]/.test(s) || s.indexOf('|') >= 0
+      || /(일\s*차|추천\s*음식|숙박|교통|합계|순위|장소|추천\s*이유|출발|체크인|체크아웃)/.test(s)
+      || (k >= 3 && ratio >= 0.45);
+    if (keep) { out.push(s); }
+  });
+  return out.join('\n');
 }
 
 /* ---------- 6) ★ 즐겨찾기 국내/해외/전체 + 세계지도 숫자 버블 ---------- */
