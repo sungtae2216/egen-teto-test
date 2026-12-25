@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-HbCNjPb1XFY3ZumYRBbK7qQIUdsm800D3Wo3zJq7VtM='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-QxalYwetyfUgnDLVroar4ixOwZi7SFJm8itr6B4sbeM='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2800,6 +2800,89 @@
   .bus-live { display: none !important; }
 
 </style>
+<style id="v1022-css">
+/* ================= v10.22: AI 캡처 OCR 진행·오류 박스 · 나의 공간 정리 ================= */
+/* --- 1) 캡처 사진 올리기: display:none 대신 라벨 위에 투명 input 을 덮어 iOS Safari 에서도 탭으로 파일 선택창이 열리게 --- */
+.ai-ocr-btn { position: relative; overflow: hidden; }
+.ai-ocr-btn input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; display: block; cursor: pointer; font-size: 0; margin: 0; padding: 0; }
+
+/* --- 2) 진행률 박스(항상 표시) + 빨간 오류 박스 --- */
+.ai-ocr-prog { display: grid; gap: 3px; padding: 8px 10px; border: 1.5px solid #bcd4fb; border-radius: 12px; background: #f6faff; }
+.ai-ocr-prog[hidden] { display: none !important; }
+.ai-ocr-prog #ai-ocr-prog-text { font-size: 0.8rem; font-weight: 900; color: #1d4ed8; line-height: 1.35; word-break: keep-all; }
+.ai-ocr-detail { display: block; font-size: 0.68rem; font-weight: 700; color: #5a6b82; line-height: 1.35; word-break: keep-all; }
+.ai-ocr-detail[hidden] { display: none !important; }
+.ai-ocr-err { margin: 0; padding: 8px 10px; border: 1.5px solid #fca5a5; border-radius: 12px; background: #fef2f2; color: #b91c1c; font-size: 0.74rem; font-weight: 800; line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
+.ai-ocr-err[hidden] { display: none !important; }
+.ai-ocr-err b { font-weight: 900; }
+
+/* --- 3) 🏠 나의 공간: 내 캐릭터 옷장(v22) — 4열 카드, 짧은 라벨, 넘침 0 --- */
+.v22-ed { display: grid; gap: 7px; min-width: 0; max-width: 100%; }
+.v22-me { display: flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1.5px solid #d6e4fb; border-radius: 12px; background: #eef4ff; min-width: 0; }
+.v22-me-ic { flex: none; width: 26px; height: 26px; border-radius: 9px; background: #fff; display: grid; place-items: center; font-size: 0.84rem; }
+.v22-me-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 6px; min-width: 0; font-size: 0.76rem; font-weight: 800; color: #16324f; line-height: 1.35; }
+.v22-me-t b { color: #1d4ed8; font-weight: 900; }
+.v22-me-t small { font-size: 0.66rem; font-weight: 700; color: #5a6b82; }
+.v22-ward { display: grid; gap: 6px; border: 2px solid #7aa7f0; border-radius: 16px; background: linear-gradient(180deg, #ffffff 0%, #f2f7ff 100%); padding: 9px 9px 10px; min-width: 0; }
+.v22-wh { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.v22-badge { display: inline-flex; align-items: center; font-size: 0.62rem; font-weight: 900; color: #fff; background: #2563eb; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+.v22-wh b { font-size: 0.86rem; font-weight: 900; color: #12304f; }
+.v22-wh small { font-size: 0.64rem; font-weight: 700; color: #5a6b82; }
+.v22-lab { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 2px 0 0; font-size: 0.76rem; font-weight: 900; color: #12304f; line-height: 1.3; }
+.v22-lab small { font-size: 0.62rem; font-weight: 700; color: #5a6b82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.v22-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; min-width: 0; max-width: 100%; }
+.v22-chip { display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 0; max-width: 100%; padding: 4px 2px 5px; border: 2px solid #d6e4fb; border-radius: 11px; background: #fff; color: #28466b; }
+.v22-chip.on { border-color: #2563eb; background: #e8f0ff; color: #1d4ed8; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+.v22-chip:active { transform: translateY(1px); }
+.v22-chip-img { display: grid; place-items: center; width: 100%; }
+.v22-chip-img img { display: block; width: 100%; max-width: 46px; height: 50px; object-fit: contain; image-rendering: pixelated; }
+.v22-chip-t { display: block; width: 100%; font-size: 0.6rem; font-weight: 800; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v22-empty { margin: 0; padding: 9px 10px; border: 1.5px dashed #c8d8f0; border-radius: 12px; background: #f8fbff; color: #4a6284; font-size: 0.74rem; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+.v22-link { display: block; width: 100%; min-height: 34px; margin-top: 2px; padding: 6px 8px; border: 1px dashed #c8d8f0; border-radius: 10px; background: #f8fbff; color: #36527a; font-size: 0.68rem; font-weight: 800; text-align: center; line-height: 1.35; word-break: keep-all; }
+.v22-link:active { transform: translateY(1px); background: #eef4ff; }
+
+/* --- 4) 나의 공간: sticky 히어로 아래 여백·글자 크기 간결하게 --- */
+.room-sticky { padding: 8px 12px 6px; gap: 5px; }
+.room-sticky .room-hero-art { aspect-ratio: 16 / 8.1; }
+.room-sec { padding: 10px 10px 11px; gap: 7px; }
+.room-hint { font-size: 0.68rem; line-height: 1.4; }
+
+/* ================= v10.22-2: 키보드 가림 방지 · 여행 스테이지 [간단히 | 자세히] ================= */
+html.v22-kb .modal.open { bottom: var(--v22-kb, 0px); }
+html.v22-kb .modal.open .modal-panel { max-height: calc(var(--v22-vvh, 80dvh) - 12px); padding-bottom: 16px; }
+
+.stage-view-toggle { display: flex; gap: 4px; margin: 2px 0 8px; padding: 3px; border-radius: 12px; background: #e3ecf9; }
+.svt-btn { flex: 1 1 0; min-height: 30px; border: 0; border-radius: 9px; background: none; color: var(--sub); font-weight: 800; font-size: 0.74rem; padding: 3px 6px; white-space: nowrap; }
+.svt-btn.on { background: #fff; color: var(--blue); font-weight: 900; box-shadow: 0 1px 4px rgba(20, 45, 90, 0.16); }
+.svt-btn:active { transform: translateY(1px); }
+.app.sheet-min .stage-view-toggle { display: none !important; }
+.sheet[data-seg="search"] .stage-view-toggle { display: none !important; }
+
+.v22-cat { grid-area: cat; justify-self: end; align-self: center; display: none; font-size: 0.64rem; font-weight: 800; color: #36527a; background: #eef4ff; border: 1px solid #d6e4fb; border-radius: 999px; padding: 1px 7px; white-space: nowrap; line-height: 1.5; }
+
+.sheet[data-stage-view="brief"] #cur-card { display: none !important; }
+.sheet[data-stage-view="brief"] .timeline li:not(.origin):not(.leg) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "time cat" "title title";
+  margin-bottom: 6px; padding: 8px 11px 9px 48px; border-radius: 14px; gap: 1px 6px;
+  box-shadow: 0 2px 8px rgba(20, 45, 90, 0.06);
+}
+.sheet[data-stage-view="brief"] .timeline li .n { top: 10px; left: 11px; width: 28px; height: 28px; border-radius: 9px; font-size: 0.76rem; }
+.sheet[data-stage-view="brief"] .timeline li .time { font-size: 0.72rem; }
+.sheet[data-stage-view="brief"] .timeline li .title { font-size: 0.92rem; line-height: 1.35; grid-area: title; }
+.sheet[data-stage-view="brief"] .timeline li .v22-cat { display: inline-flex; }
+.sheet[data-stage-view="brief"] .timeline li .more,
+.sheet[data-stage-view="brief"] .timeline li .place,
+.sheet[data-stage-view="brief"] .timeline li .local,
+.sheet[data-stage-view="brief"] .timeline li .score,
+.sheet[data-stage-view="brief"] .timeline li .rsv,
+.sheet[data-stage-view="brief"] .timeline li .fav-btn,
+.sheet[data-stage-view="brief"] .timeline li .stn-btn,
+.sheet[data-stage-view="brief"] .timeline li .link-host,
+.sheet[data-stage-view="brief"] .timeline li > a { display: none !important; }
+.sheet[data-stage-view="brief"] .timeline li.leg { display: none !important; }
+
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -3155,7 +3238,7 @@
 <div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
   <div class="modal-panel ai-panel">
     <div class="modal-head">
-      <div><p class="setup-kicker">AI RECOMMEND · V10.18</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <div><p class="setup-kicker">AI RECOMMEND · V10.22</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
       <button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button>
     </div>
     <div id="ai-body">
@@ -3168,10 +3251,11 @@
       <p class="ai-plan-note" id="ai-plan-note"></p>
       <div class="ai-ocr-box">
         <label class="ai-ocr-btn" for="ai-ocr-file">📷 캡처 사진 여러 장 올리기<small>ChatGPT·Gemini 답변 캡처를 고르면 글자를 읽어 아래 [AI 답변 텍스트] 칸에 자동으로 채우고 미리보기까지 실행해요</small>
-          <input type="file" id="ai-ocr-file" accept="image/*" multiple>
+          <input type="file" id="ai-ocr-file" accept="image/*" multiple aria-label="캡처 사진 여러 장 고르기">
         </label>
         <div class="ai-ocr-thumbs" id="ai-ocr-thumbs" hidden></div>
-        <div class="ai-ocr-prog" id="ai-ocr-prog" hidden><span id="ai-ocr-prog-text"></span><div class="ai-ocr-bar"><i id="ai-ocr-bar-fill"></i></div></div>
+        <div class="ai-ocr-prog" id="ai-ocr-prog" hidden><span id="ai-ocr-prog-text"></span><small class="ai-ocr-detail" id="ai-ocr-prog-detail" hidden></small><div class="ai-ocr-bar"><i id="ai-ocr-bar-fill"></i></div></div>
+        <p class="ai-ocr-err" id="ai-ocr-err" role="alert" hidden></p>
       </div>
       <label class="look-lab" for="ai-text">AI 답변 텍스트</label>
       <textarea class="input ai-text" id="ai-text" rows="7" placeholder="예)&#10;1일 차 · 1월 3일 | 제주시 먹거리 여행&#10;• 14:00 숙소 체크인&#10;• 18:00 Dongmun Traditional Market 구경&#10;추천 음식: 고기국수, 딱새우회, 방어회&#10;교통: 202번 버스 중심" aria-label="AI 추천 답변 붙여넣기"></textarea>
@@ -8564,6 +8648,7 @@ var TripStore = (function () {
     if (s.time) { time.appendChild(doc.createTextNode(s.time)); }
     li.appendChild(time);
     li.appendChild(el('span', 'title', stepTitle(d, j)));
+    li.appendChild(el('span', 'v22-cat', kindLabel(s.kind)));
     var sg = stepGeo(d, j);
     li.appendChild(favBtnEl(stepTitle(d, j), s.place || '', sg, favCatOfKind(kind)));
     if (sg) {
@@ -9943,7 +10028,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.21';
+  var APP_VERSION = 'v10.22';
   var APP_VERSION_DATE = '2026-12-25';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -11782,7 +11867,8 @@ var TripStore = (function () {
   function openSetup(mode) {
     stopAuto();
     setup.opener = doc.activeElement;
-    setup.day = clamp(state.day, 0, Math.max(DATA.days.length - 1, 0));
+    setup.day = v1022ActiveDay();
+    state.day = setup.day;
     setup.cat = 'sight';
     byId('s-title').value = DATA.title || '';
     byId('s-depart').value = validYMD(DATA.depart) ? DATA.depart : '';
@@ -11811,6 +11897,7 @@ var TripStore = (function () {
     renderSetupQuick();
     renderSetupCats();
     renderSetupDays();
+    try { v1022ScrollActiveTab(); } catch (eTab) { /* 무시 */ }
     renderSetupNote();
     renderSetupDest();
     renderSetupList();
@@ -11971,8 +12058,7 @@ var TripStore = (function () {
     if (info && info.kakaoCat) { newStep.kakaoCat = String(info.kakaoCat); }
     day.steps.push(newStep);
     setup.day = d;
-    state.day = d;
-    state.step = day.steps.length - 1;
+    if (state.day === d) { state.step = day.steps.length - 1; }
     byId('s-time').value = '';
     byId('s-note').value = '';
     byId('s-place-q').value = '';
@@ -19009,7 +19095,7 @@ var TripStore = (function () {
           if (prevUsed[pi]) { continue; }
           var pb = placeIdentity({ name: prevRows[pi].name, address: prevRows[pi].address || '', geo: prevRows[pi].geo, placeUrl: prevRows[pi].placeUrl || '', kakaoId: prevRows[pi].kakaoId, phone: prevRows[pi].phone });
           for (var vj = 0; vj < variants.length && !prev; vj += 1) {
-            if (placeSame(placeIdentity({ name: variants[vj] }), pb)) { prev = prevRows[pi]; prevUsed[pi] = true; }
+            if (placeSameLoose(placeIdentity({ name: variants[vj] }), pb)) { prev = prevRows[pi]; prevUsed[pi] = true; }
           }
         }
         if (prev) { mr.skippedPrev += 1; focr.rows.push(prev); return; }
@@ -19768,7 +19854,7 @@ var TripStore = (function () {
      전화번호 · 도로명+번호 주소 · 좌표 약 50m 이내.
      이름 정규화: 괄호 내용·기호·공백 제거 + 소문자.
      ======================================================================== */
-  var PLACE_DUP_RADIUS_KM = 0.05;
+  var PLACE_DUP_RADIUS_KM = 0.12;   /* v10.22: 50m → 120m */
   function placeNormName(s) {
     var t = String(s == null ? '' : s).toLowerCase();
     t = t.replace(/\([^)]*\)|\[[^\]]*\]|\{[^}]*\}|（[^）]*）|【[^】]*】/g, ' ');
@@ -19815,13 +19901,20 @@ var TripStore = (function () {
     };
   }
   function placeSame(a, b) {
+    /* v10.22: 이름만 같다고 같은 곳이 아니다 — 동명이인·다른 지점·타 지역 매장은 중복 처리 금지.
+       같은 곳으로 보는 기준: ① 카카오 place id 일치 ② 좌표 거리 120m 이내 ③ (정규화 이름 + 주소) 둘 다 일치 */
     if (!a || !b) { return false; }
     if (a.kid && b.kid && a.kid === b.kid) { return true; }
-    if (a.name && b.name && a.name === b.name) { return true; }
-    if (a.phone && b.phone && a.phone === b.phone) { return true; }
-    if (a.addr && b.addr && a.addr === b.addr) { return true; }
     if (a.geo && b.geo && haversineKm(a.geo, b.geo) <= PLACE_DUP_RADIUS_KM) { return true; }
+    if (a.name && b.name && a.name === b.name && a.addr && b.addr && a.addr === b.addr) { return true; }
     return false;
+  }
+  /* OCR 메모처럼 주소·좌표·카카오 id 가 전혀 없는 글자 후보만 예전처럼 이름으로 비교 */
+  function placeSameLoose(a, b) {
+    if (placeSame(a, b)) { return true; }
+    if (!a || !b || !a.name || !b.name) { return false; }
+    if (a.geo || a.addr || a.kid) { return false; }
+    return a.name === b.name;
   }
   function placeDupLabel(dup) {
     if (!dup) { return ''; }
@@ -19844,7 +19937,7 @@ var TripStore = (function () {
           var stTitle = opt ? opt.title : (s.title || '');
           var stGeo = opt ? opt.geo : s.geo;
           var b = placeIdentity({ name: stTitle, address: s.address || s.place || '', geo: stGeo, placeUrl: s.kakaoUrl || s.placeUrl || '', kakaoId: s.kakaoId, phone: s.phone });
-          if (placeSame(a, b)) { return { where: '일정', day: d, j: j, name: stTitle || String(o.name || '') }; }
+          if (placeSameLoose(a, b)) { return { where: '일정', day: d, j: j, name: stTitle || String(o.name || '') }; }
         }
       }
     }
@@ -19853,7 +19946,7 @@ var TripStore = (function () {
         var f = favs[j];
         if (!f) { continue; }
         var fb = placeIdentity({ name: f.name, address: f.address || f.place || '', geo: f.geo, placeUrl: f.placeUrl || f.kakaoUrl || '', kakaoId: f.kakaoId, phone: f.phone });
-        if (placeSame(a, fb)) { return { where: '즐겨찾기', name: f.name || String(o.name || '') }; }
+        if (placeSameLoose(a, fb)) { return { where: '즐겨찾기', name: f.name || String(o.name || '') }; }
       }
     }
     if (!opts.skipPreview) {
@@ -19862,7 +19955,7 @@ var TripStore = (function () {
         var r = rows[j];
         if (!r || r === opts.excludeRow || !String(r.name || '').trim()) { continue; }
         var rb = placeIdentity({ name: r.name, address: r.address || '', geo: r.geo, placeUrl: r.placeUrl || '', kakaoId: r.kakaoId, phone: r.phone });
-        if (placeSame(a, rb)) { return { where: '미리보기', name: r.name }; }
+        if (placeSameLoose(a, rb)) { return { where: '미리보기', name: r.name }; }
       }
     }
     return null;
@@ -21859,7 +21952,7 @@ var TripStore = (function () {
       '<p class="room-hint">배경 위에 켜고 끌 수 있어요 · 잠긴 소품은 <b>🔒 Lv.N</b> (내 레벨 Lv.' + lvl + ') · 켠 소품은 이 기기에 저장돼요</p></section>';
     h += '<section class="room-sec" id="room-wardrobe-sec"><div class="room-sec-head"><b>👗 옷장 — DAY ' + (d + 1) + ' 코디 입어보기</b><button type="button" class="v13-rand" id="room-random-btn" data-room-random="1">🎲 랜덤 코디</button></div>';
     h += '<div class="v13-room-btns"><button type="button" class="px-btn primary" data-room-look="' + d + '">🎨 지금 내 캐릭터를 이 날 OOTD로</button><button type="button" class="px-btn" data-room-copy="' + d + '">↩ 기본 코디로 되돌리기</button></div>';
-    h += '<p class="room-hint">인물·헤어·패션을 누르면 <b>내 캐릭터 · 지도 핀 · 만화컷 · 나의 공간 · DAY별 OOTD</b>에 바로 적용돼요. 위 <b>[지금 내 캐릭터를 이 날 OOTD로]</b>를 누르면 <b>DAY ' + (d + 1) + '</b> 코디로 고정되고 캐리어에 담겨요.</p>';
+    h += '<p class="room-hint">옷·헤어를 누르면 <b>내 캐릭터 · 지도 핀 · DAY OOTD</b>에 바로 적용돼요. <b>[지금 내 캐릭터를 이 날 OOTD로]</b>는 지금 코디를 <b>DAY ' + (d + 1) + '</b> OOTD로 고정해요.</p>';
     h += '<div class="room-wardrobe" id="room-wardrobe">' + v1013RoomWardrobeHtml(d) + '</div>';
     h += '</section>';
     h += '</div>';
@@ -22238,7 +22331,7 @@ var TripStore = (function () {
     var sh = byId('sheet');
     if (sh) { sh.setAttribute('data-seg', seg); }
     all('[data-sheet-seg]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-sheet-seg') === seg ? 'true' : 'false'); });
-    if (seg === 'search' && byId('app').classList.contains('sheet-min')) { setSheet('mid'); }
+    if (seg === 'search') { try { v1022EnsureSheetForSearch(); } catch (eV22) { /* 무시 */ } }
     if (sh && !quiet) { sh.scrollTop = 0; }
   }
 
@@ -24491,9 +24584,9 @@ function v1020ModalEditorHtml(rec) {
   h += '<div class="v20-grid v20-grid-own" id="v20-char-grid">' + v1020GridHtml('own', info) + '</div>';
   h += '<div class="v20-randrow"><button type="button" class="char-random" data-char-random="1">🎲 랜덤 뽑기 (나이·성별 유지)</button><span>' + info.ageN + '세 ' + escHtml(info.band.chip) + ' ' + (info.gender === 'female' ? '여성' : '남성') + ' 고정 · 5명 안에서</span></div>';
   h += '<p class="v20-note">이 나이·성별에 맞는 <b>완성형 진짜 도트 5명</b> 중에서 골라요. 얼굴·헤어·옷이 한 장에 완성된 그림이라 <b>어색한 파츠 겹침이 없어요.</b></p></section>';
-  h += v1020VariantHtml(info);
-  h += '<div class="v20-goroom"><p class="v20-note">👗 <b>헤어 변신 · 패션 갈아입기 · 성인 공용 코디 · 배경 4종 · 소품 6종 · DAY별 OOTD</b>는 <b>🏠 나의 공간</b>에서 전부 바꿀 수 있어요.</p>' +
-    '<button type="button" class="px-btn primary v20-go-room" data-v20-go-room="1">🏠 나의 공간에서 인물·코디·헤어 바꾸기 →</button></div>';
+  h += '<p class="v20-note" id="v22-modal-note">👕 옷 갈아입기 · 💇 헤어 변신 · 배경 4종 · 소품 6종 · DAY별 OOTD는 <b>🏠 나의 공간 › 내 캐릭터 옷장</b>에서 바꿔요.</p>';
+  h += '<div class="v20-goroom"><p class="v20-note">여기서 고른 인물의 얼굴이 <b>내 캐릭터 · 지도 핀 · 만화컷 · 나의 공간</b>에 그대로 유지돼요. 인물은 이 설정에서만 바뀌어요.</p>' +
+    '<button type="button" class="px-btn primary v20-go-room" data-v20-go-room="1">🏠 나의 공간에서 옷·헤어 바꾸기 →</button></div>';
   h += '</div>';
   return h;
 }
@@ -24597,42 +24690,7 @@ function v1020Refresh() {
    ======================================================================== */
 var V1021 = { aiSeq: 0, aiBusy: false };
 
-/* ---------- 1) 내 캐릭터 얼굴 고정 옷장 ---------- */
-function v1021RoomEditorHtml() {
-  if (!charState) { charState = loadCharacter(); }
-  var info = v1020NowInfo();
-  var v = V1020.variantsOf(info.baseId);
-  var hasFashion = v.fashion.length > 1;
-  var hasHair = v.hair.length > 1;
-  var h = '<div class="v20-ed v21-ed" id="v20-room-ed">';
-  h += v1020NowHtml(info);
-  h += '<section class="v21-locked" id="v21-locked-wardrobe" data-locked-face="1">';
-  h += '<div class="v21-lock-head"><span class="v21-lock-badge">🔒 얼굴 고정</span><b>내 캐릭터 옷장</b><small>내가 고른 이 얼굴 그대로 — 옷·헤어만 바뀌어요. 다른 사람 얼굴은 여기 섞이지 않아요.</small></div>';
-  if (hasFashion) {
-    h += '<p class="look-lab">👕 옷 갈아입기 <small>' + escHtml(info.c.label) + ' · ' + (v.fashion.length - 1) + '벌</small></p>';
-    h += '<div class="v20-chips v21-chips" role="group" aria-label="내 캐릭터 얼굴 고정 옷 갈아입기">' + v.fashion.map(function (x) {
-      return v1020ChipHtml('data-v20-fashion', x, x.label, info.spriteId);
-    }).join('') + '</div>';
-  }
-  if (hasHair) {
-    h += '<p class="look-lab">💇 헤어 변신 <small>' + escHtml(info.c.label) + ' · ' + (v.hair.length - 1) + '종</small></p>';
-    h += '<div class="v20-chips v21-chips" role="group" aria-label="내 캐릭터 얼굴 고정 헤어 변신">' + v.hair.map(function (x) {
-      return v1020ChipHtml('data-v20-hair', x, x.label, info.spriteId);
-    }).join('') + '</div>';
-  }
-  if (!hasFashion && !hasHair) {
-    h += '<div class="v20-soon" id="v20-soon">✨ 이 캐릭터의 <b>추가 옷·헤어는 요청하시면 바로 뽑아 드릴게요.</b><br><small>현재 대표 인물: <b>40대 남 1번</b> · <b>30대 여 1번</b> (옷 10벌 · 헤어 4종) — 아래 <b>[기본 인물 바꾸기]</b>에서 대표 인물을 고르거나 다른 인물을 골라 보세요.</small></div>';
-  } else {
-    h += '<p class="v20-note">누르는 즉시 <b>내 캐릭터 · 지도 핀 · 만화컷 팝업 · 🏠 나의 공간 · DAY별 OOTD</b>에 똑같이 반영돼요. <b>얼굴은 바뀌지 않아요.</b></p>';
-  }
-  h += '</section>';
-  h += '<section class="v21-basepick" id="v21-base-pick">';
-  h += '<div class="v21-base-head"><b>🧍 기본 인물 바꾸기</b><small>※ 여기서 인물을 고르면 얼굴이 바뀌어요</small></div>';
-  h += '<p class="v20-note">🎯 ' + info.ageN + '세 · ' + escHtml(info.band.chip) + ' ' + (info.gender === 'female' ? '여성' : '남성') + ' 전용 완성형 도트 ' + V1020.ownBasePool(info.gender, info.bandKey).length + '명</p>';
-  h += '<div class="v20-grid" id="v20-room-grid">' + v1020GridHtml('own', info) + '</div>';
-  h += '</section></div>';
-  return h;
-}
+/* ---------- 1) 내 캐릭터 얼굴 고정 옷장 (v10.22: v1022RoomEditorHtml — 기본 인물 바꾸기 섹션 제거) ---------- */
 
 /* 모달(내 여행 캐릭터)의 변신 안내도 같은 문구로 */
 function v1020VariantHtml(info) {
@@ -24758,91 +24816,18 @@ function v1021SetAISaveVisible(show) {
     if (n) { n.hidden = !show; }
   });
 }
-function v1021AIReadFiles(fileList) {
-  var files = [];
-  for (var i = 0; i < (fileList ? fileList.length : 0); i += 1) {
-    var f = fileList[i];
-    if (f && /^image\//.test(f.type || '')) { files.push(f); }
-  }
-  var msg = byId('ai-msg');
-  if (!files.length) {
-    if (msg) { msg.textContent = '이미지 파일(PNG·JPG·스크린샷)을 골라 주세요.'; msg.className = 'ai-msg err'; }
-    return;
-  }
-  var th = byId('ai-ocr-thumbs');
-  if (th) {
-    th.hidden = false; th.textContent = '';
-    files.forEach(function (f, i) {
-      var d = el('div', 'ai-ocr-thumb');
-      var im = doc.createElement('img');
-      im.alt = (f.name || ('캡처 ' + (i + 1))) + ' 미리보기';
-      im.src = URL.createObjectURL(f);
-      d.appendChild(im);
-      d.appendChild(el('b', '', String(i + 1)));
-      th.appendChild(d);
-    });
-  }
-  var box = byId('ai-ocr-prog'), txt = byId('ai-ocr-prog-text'), fill = byId('ai-ocr-bar-fill');
-  if (box) { box.hidden = false; }
-  var seq = (V1021.aiSeq += 1);
-  V1021.aiBusy = true;
-  if (msg) { msg.textContent = '📷 캡처 ' + files.length + '장에서 글자를 읽는 중이에요… (처음엔 글자 인식 엔진을 불러와 조금 걸려요)'; msg.className = 'ai-msg'; }
-  var out = [];
-  function done() {
-    V1021.aiBusy = false;
-    if (fill) { fill.style.width = '100%'; }
-    if (txt) { txt.textContent = out.length ? ('✓ 캡처 ' + files.length + '장에서 글자를 읽어 아래 [AI 답변 텍스트] 칸에 채웠어요' + (files.length > 1 ? ' · 사진 순서대로 합쳤어요' : '') + ' — 오탈자는 아래 칸에서 고칠 수 있어요') : ('캡처 ' + files.length + '장에서 글자를 찾지 못했어요. 직접 붙여넣어 주세요.'); }
-    var ta = byId('ai-text');
-    if (ta && out.length) {
-      var prev = String(ta.value || '').trim();
-      ta.value = (prev ? prev + '\n\n' : '') + out.join('\n\n');
-    }
-    if (out.length) {
-      setTimeout(function () {
-        try {
-          var ok = v1018AIParseNow();
-          v1021SetAISaveVisible(!!ok);
-          var pv = byId('ai-preview');
-          if (pv && ok) { try { pv.scrollIntoView({ block: 'nearest' }); } catch (eS) { /* 무시 */ } }
-        } catch (e0) { /* 무시 */ }
-      }, 60);
-    }
-  }
-  function step(i) {
-    if (seq !== V1021.aiSeq) { return; }
-    if (i >= files.length) { done(); return; }
-    if (txt) { txt.textContent = '📷 캡처 ' + (i + 1) + ' / ' + files.length + ' 글자 읽는 중…'; }
-    if (fill) { fill.style.width = Math.round(i / files.length * 100) + '%'; }
-    ocrWorker().then(function (w) {
-      if (seq !== V1021.aiSeq) { return null; }
-      return w.recognize(files[i]);
-    }).then(function (res) {
-      if (seq !== V1021.aiSeq) { return; }
-      var t = (res && res.data && res.data.text) || '';
-      t = v1021CleanOcrText(t.replace(/\r/g, ''));
-      if (t) { out.push(t); }
-      if (fill) { fill.style.width = Math.round((i + 1) / files.length * 100) + '%'; }
-      setTimeout(function () { step(i + 1); }, 40);
-    }).catch(function (err) {
-      if (seq !== V1021.aiSeq) { return; }
-      V1021.aiBusy = false;
-      if (box) { box.hidden = true; }
-      if (msg) {
-        msg.textContent = (err && err.message === 'OCR_ENGINE')
-          ? '글자 인식 엔진을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도하거나 텍스트를 직접 붙여넣어 주세요.'
-          : '캡처에서 글자를 읽지 못했어요. 잠시 후 다시 시도하거나 텍스트를 직접 붙여넣어 주세요.';
-        msg.className = 'ai-msg err';
-      }
-    });
-  }
-  step(0);
-}
+function v1021AIReadFiles(fileList) { return v1022AIReadFiles(fileList); }
+
 function v1021ResetAIExtras() {
   v1021SetAISaveVisible(false);
   var th = byId('ai-ocr-thumbs');
   if (th) { th.hidden = true; th.textContent = ''; }
   var pr = byId('ai-ocr-prog');
   if (pr) { pr.hidden = true; }
+  var det = byId('ai-ocr-prog-detail');
+  if (det) { det.textContent = ''; det.hidden = true; }
+  var er = byId('ai-ocr-err');
+  if (er) { er.innerHTML = ''; er.hidden = true; }
   var f = byId('ai-ocr-file');
   if (f) { try { f.value = ''; } catch (e0) { /* 무시 */ } }
 }
@@ -25104,7 +25089,7 @@ function v1021FarFromTrip() {
 /* ---------- 9) 초기화 ---------- */
 function initV1021() {
   /* 얼굴 고정 옷장 */
-  try { v1013RoomWardrobeHtml = v1021RoomEditorHtml; } catch (e0) { /* 무시 */ }
+  try { v1013RoomWardrobeHtml = v1022RoomEditorHtml; } catch (e0) { /* 무시 */ }
   v1021BuildAddMenu();
   doc.addEventListener('click', function (ev) {
     var t = ev.target;
@@ -25142,18 +25127,530 @@ function initV1021() {
   var f = byId('ai-ocr-file');
   if (f) {
     f.addEventListener('change', function () {
-      if (V1021.aiBusy) { showToast('아직 캡처를 읽는 중이에요. 잠시만 기다려 주세요'); return; }
+      if (V1021.aiBusy || V1022.busy) { showToast('아직 캡처를 읽는 중이에요. 잠시만 기다려 주세요'); return; }
       var list = f.files;
       v1021AIReadFiles(list);
+      try { f.value = ''; } catch (eC) { /* 무시 — 같은 사진을 다시 골라도 change 가 뜨게 */ }
     });
   }
   /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
   v1021SetAISaveVisible(false);
   if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.21'; } } catch (eV) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.22'; } } catch (eV) { /* 무시 */ }
   try {
     window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
   } catch (eX) { /* 무시 */ }
+}
+
+/* ========================================================================
+   v10.22 (2026-12-25):
+   · iPhone Safari 캡처 OCR 긴급 수정
+       - <input type=file> 을 display:none 대신 투명 오버레이로 → iOS Safari 파일 선택창/change 정상 동작
+       - 사진 1장씩 캔버스로 최대 폭 1280px 축소(JPEG 0.86) 후 Tesseract.js 에 전달 → iOS 메모리 초과 방지
+       - 사진 선택 즉시 ⏳ N/M장 읽는 중... (xx%) 진행률 + 단계 안내, 실패 시 빨간 오류 박스에 정확한 원인
+       - 인식 중 시간 초과(150초)·엔진 로드 실패·파일 열기 실패를 각각 구분해 안내
+       - 파일 type 이 비어 오는 iOS(HEIC) 도 확장자로 이미지 판별
+   · 🏠 나의 공간 정리
+       - '기본 인물 바꾸기'(얼굴 변경) 섹션 완전 제거 → 인물 변경은 설정 › 내 여행 캐릭터에서만
+       - 내 캐릭터 옷장(옷 갈아입기 · 헤어 변신)을 4열 카드 + 짧은 라벨로 정리
+       - 팩이 없는 인물은 "이 인물의 옷·헤어 팩 준비 전이에요" 한 줄
+       - 하단 링크 "다른 인물로 바꾸려면 → 설정 › 내 여행 캐릭터에서 변경"
+   ======================================================================== */
+var V1022 = { seq: 0, busy: false, worker: null, workerPromise: null, curIndex: 0, curTotal: 0, aborted: false, engineError: '', workerErr: '' };
+
+function v1022IsImageFile(f) {
+  if (!f) { return false; }
+  var ty = String(f.type || '').toLowerCase();
+  if (/^image\//.test(ty)) { return true; }
+  var nm = String(f.name || '').toLowerCase();
+  if (/\.(jpe?g|png|heic|heif|webp|gif|bmp|tiff?)$/.test(nm)) { return true; }
+  /* iOS Safari: 사진 보관함에서 고른 HEIC 은 type 이 빈 문자열로 올 수 있다 */
+  if (!ty && nm && !/\.(json|txt|pdf|mp4|mov|mp3)$/.test(nm)) { return true; }
+  return false;
+}
+function v1022ErrText(err) {
+  if (!err) { return '알 수 없는 오류'; }
+  if (typeof err === 'string') { return err.slice(0, 140); }
+  if (err.message === 'OCR_TIMEOUT') { return '시간이 너무 오래 걸려 중단했어요'; }
+  var s = err.message || err.name || String(err);
+  return String(s).slice(0, 160);
+}
+function v1022OcrMsg(text, isErr) {
+  var msg = byId('ai-msg');
+  if (!msg) { return; }
+  msg.textContent = text;
+  msg.className = 'ai-msg' + (isErr ? ' err' : '');
+}
+function v1022OcrErr(html) {
+  var box = byId('ai-ocr-err');
+  if (!box) { return; }
+  if (html) { box.innerHTML = html; box.hidden = false; }
+  else { box.innerHTML = ''; box.hidden = true; }
+}
+function v1022Prog(text, detail, pct) {
+  var box = byId('ai-ocr-prog'), txt = byId('ai-ocr-prog-text'), det = byId('ai-ocr-prog-detail'), fill = byId('ai-ocr-bar-fill');
+  if (box) { box.hidden = false; }
+  if (txt) { txt.textContent = text; }
+  if (det) { det.textContent = detail || ''; det.hidden = !detail; }
+  if (fill) { fill.style.width = clamp(Math.round(Number(pct) || 0), 0, 100) + '%'; }
+}
+function v1022OcrStep(m) {
+  if (!m || !V1022.busy) { return; }
+  var i = V1022.curIndex, n = V1022.curTotal || 1;
+  var p = clamp(Number(m.progress) || 0, 0, 1);
+  var fp = Math.round(p * 100);
+  var overall = Math.round(((i + p) / n) * 100);
+  var head = '⏳ ' + (i + 1) + '/' + n + '장 읽는 중... (' + overall + '%)';
+  if (m.status === 'recognizing text') { v1022Prog(head, '글자 읽는 중 ' + fp + '%', overall); }
+  else if (m.status === 'loading language traineddata') { v1022Prog(head, '한국어·영어 글자 데이터 불러오는 중 ' + fp + '%', overall); }
+  else if (m.status === 'loading tesseract core') { v1022Prog(head, '글자 인식 엔진 불러오는 중 ' + fp + '%', overall); }
+  else if (m.status === 'initializing tesseract' || m.status === 'initializing api') { v1022Prog(head, '글자 읽을 준비 중…', overall); }
+  else if (m.status === 'loading language traineddata (from cache)' || m.status === 'loaded language traineddata') { v1022Prog(head, '글자 데이터 준비 완료', overall); }
+}
+function v1022WithTimeout(p, ms, code) {
+  var timer = null;
+  return new Promise(function (resolve, reject) {
+    timer = setTimeout(function () { reject(new Error(code)); }, ms);
+    Promise.resolve(p).then(function (v) { clearTimeout(timer); resolve(v); }, function (e) { clearTimeout(timer); reject(e); });
+  });
+}
+/* 사진 1장을 캔버스로 최대 폭 1280px 로 줄여 JPEG blob 으로 (iOS 메모리 초과·크래시 방지) */
+function v1022Downscale(file) {
+  return new Promise(function (resolve) {
+    var done = false;
+    function fin(r) { if (done) { return; } done = true; resolve(r); }
+    var url = '';
+    try {
+      url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width || 0;
+          var h = img.naturalHeight || img.height || 0;
+          try { URL.revokeObjectURL(url); } catch (eU) { /* 무시 */ }
+          if (!w || !h) { fin({ blob: file, w: 0, h: 0, resized: false }); return; }
+          var MAXW = 1280;
+          var MAXPIX = 2300000;
+          var scale = Math.min(1, MAXW / w, Math.sqrt(MAXPIX / (w * h)));
+          if (scale === 1 && (!file.size || file.size <= 1500000)) {
+            fin({ blob: file, w: w, h: h, resized: false });
+            return;
+          }
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var c = doc.createElement('canvas');
+          c.width = cw; c.height = ch;
+          var ctx = c.getContext('2d');
+          if (!ctx) { fin({ blob: file, w: w, h: h, resized: false }); return; }
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var settled = false;
+          var timer = setTimeout(function () {
+            if (settled) { return; }
+            settled = true;
+            fin({ blob: file, w: w, h: h, resized: false });
+          }, 12000);
+          if (c.toBlob) {
+            c.toBlob(function (blob) {
+              if (settled) { return; }
+              settled = true;
+              clearTimeout(timer);
+              if (blob) { fin({ blob: blob, w: cw, h: ch, resized: scale < 1 }); }
+              else { fin({ blob: file, w: w, h: h, resized: false }); }
+            }, 'image/jpeg', 0.86);
+          } else {
+            settled = true;
+            clearTimeout(timer);
+            fin({ blob: file, w: w, h: h, resized: false });
+          }
+        } catch (e0) {
+          try { URL.revokeObjectURL(url); } catch (e1) { /* 무시 */ }
+          fin({ blob: file, w: 0, h: 0, resized: false });
+        }
+      };
+      img.onerror = function () {
+        try { URL.revokeObjectURL(url); } catch (e2) { /* 무시 */ }
+        fin({ blob: null, w: 0, h: 0, resized: false, failed: true });
+      };
+      img.src = url;
+    } catch (e3) {
+      try { if (url) { URL.revokeObjectURL(url); } } catch (e4) { /* 무시 */ }
+      fin({ blob: file, w: 0, h: 0, resized: false });
+    }
+  });
+}
+function v1022Worker() {
+  if (V1022.worker) { return Promise.resolve(V1022.worker); }
+  if (V1022.workerPromise) { return V1022.workerPromise; }
+  if (!window.Tesseract || typeof window.Tesseract.createWorker !== 'function') {
+    var e0 = new Error('OCR_ENGINE: 글자 인식 라이브러리(Tesseract.js)를 불러오지 못했어요. 인터넷 연결 확인 후 다시 시도해 주세요.');
+    return Promise.reject(e0);
+  }
+  V1022.workerErr = '';
+  V1022.workerPromise = window.Tesseract.createWorker('kor+eng', 1, {
+    logger: function (m) { v1022OcrStep(m); },
+    errorHandler: function (e) { V1022.workerErr = String((e && (e.message || e)) || e).slice(0, 140); }
+  }).then(function (w) {
+    V1022.worker = w;
+    V1022.workerPromise = null;
+    return w;
+  }).catch(function (err) {
+    V1022.worker = null;
+    V1022.workerPromise = null;
+    var detail = v1022ErrText(err) + (V1022.workerErr ? (' / ' + V1022.workerErr) : '');
+    throw new Error('OCR_ENGINE: 글자 인식 엔진을 불러오지 못했어요 (' + detail + ')');
+  });
+  return V1022.workerPromise;
+}
+function v1022DropWorker() {
+  try { if (V1022.worker) { V1022.worker.terminate(); } } catch (e0) { /* 무시 */ }
+  V1022.worker = null;
+  V1022.workerPromise = null;
+}
+function v1022AIReadFiles(fileList) {
+  var files = [];
+  for (var i = 0; i < (fileList ? fileList.length : 0); i += 1) {
+    var f = fileList[i];
+    if (v1022IsImageFile(f)) { files.push(f); }
+  }
+  if (V1022.busy) {
+    v1022OcrMsg('아직 캡처를 읽는 중이에요. 잠시만 기다려 주세요.', true);
+    return;
+  }
+  if (!files.length) {
+    v1022OcrErr('❌ 이미지 파일(PNG·JPG·스크린샷)을 골라 주세요.');
+    v1022OcrMsg('이미지 파일(PNG·JPG·스크린샷)을 골라 주세요.', true);
+    return;
+  }
+  var msg = byId('ai-msg');
+  v1022OcrErr('');
+  var th = byId('ai-ocr-thumbs');
+  if (th) {
+    th.hidden = false;
+    th.textContent = '';
+    files.forEach(function (ff, idx) {
+      var d = el('div', 'ai-ocr-thumb');
+      var im = doc.createElement('img');
+      im.alt = (ff.name || ('캡처 ' + (idx + 1))) + ' 미리보기';
+      try { im.src = URL.createObjectURL(ff); } catch (eT) { /* 무시 */ }
+      d.appendChild(im);
+      d.appendChild(el('b', '', String(idx + 1)));
+      th.appendChild(d);
+    });
+  }
+  var seq = (V1022.seq += 1);
+  V1022.busy = true;
+  V1022.aborted = false;
+  V1022.engineError = '';
+  V1022.curIndex = 0;
+  V1022.curTotal = files.length;
+  var out = [];
+  var failed = [];
+  v1022Prog('⏳ 1/' + files.length + '장 읽는 중... (0%)', '사진을 준비하는 중…', 0);
+  if (msg) { msg.textContent = '📷 캡처 ' + files.length + '장에서 글자를 읽는 중이에요… (처음엔 글자 인식 엔진을 불러와 조금 걸려요)'; msg.className = 'ai-msg'; }
+  var ta = byId('ai-text');
+
+  function finish() {
+    V1022.busy = false;
+    V1022.curIndex = 0;
+    V1022.curTotal = 0;
+    if (V1022.engineError) {
+      v1022OcrErr('❌ ' + escHtml(V1022.engineError.replace(/^OCR_ENGINE:\s*/, '')));
+      v1022Prog('❌ ' + files.length + '장을 읽지 못했어요', '아래 오류를 확인하고 다시 시도해 주세요', 0);
+      v1022OcrMsg(V1022.engineError.replace(/^OCR_ENGINE:\s*/, ''), true);
+      return;
+    }
+    if (!out.length) {
+      var why = failed.length ? ('읽지 못한 사진: ' + failed.slice(0, 2).join(' · ')) : '사진에서 글자를 찾지 못했어요.';
+      var em = failed.length ? ('❌ 캡처 ' + files.length + '장 중 ' + failed.length + '장을 읽지 못했어요. ' + escHtml(why)) : ('❌ 캡처 ' + files.length + '장에서 글자를 찾지 못했어요. 글자가 잘 보이는 캡처인지 확인하거나 텍스트를 직접 붙여넣어 주세요.');
+      v1022OcrErr(em);
+      v1022Prog('❌ ' + files.length + '장에서 글자를 읽지 못했어요', '', 0);
+      v1022OcrMsg('캡처에서 글자를 읽지 못했어요. 아래 빨간 안내를 확인해 주세요.', true);
+      return;
+    }
+    if (ta) {
+      var prev = String(ta.value || '').trim();
+      ta.value = (prev ? prev + '\n\n' : '') + out.join('\n\n');
+    }
+    var okN = files.length - failed.length;
+    v1022Prog('✓ 캡처 ' + files.length + '장 중 ' + okN + '장에서 글자를 읽었어요', '아래 [AI 답변 텍스트] 칸에 채웠어요' + (files.length > 1 ? ' · 사진 순서대로 합쳤어요' : ''), 100);
+    if (failed.length) {
+      v1022OcrErr('⚠️ ' + failed.length + '장은 읽지 못했어요: ' + escHtml(failed.slice(0, 2).join(' · ')));
+    }
+    v1022OcrMsg('✓ 캡처 ' + files.length + '장에서 글자를 읽어 아래 [AI 답변 텍스트] 칸에 채웠어요 — 오탈자는 아래 칸에서 고칠 수 있어요', false);
+    setTimeout(function () {
+      try {
+        var ok = v1018AIParseNow();
+        v1021SetAISaveVisible(!!ok);
+        var pv = byId('ai-preview');
+        if (pv && ok) { try { pv.scrollIntoView({ block: 'nearest' }); } catch (eS) { /* 무시 */ } }
+      } catch (e0) { /* 무시 */ }
+    }, 60);
+  }
+
+  function step(idx) {
+    if (seq !== V1022.seq || V1022.aborted) { return; }
+    if (idx >= files.length) { finish(); return; }
+    V1022.curIndex = idx;
+    var pct0 = Math.round((idx / files.length) * 100);
+    var fn = files[idx].name || ('사진 ' + (idx + 1));
+    function next() { setTimeout(function () { step(idx + 1); }, 40); }
+    v1022Prog('⏳ ' + (idx + 1) + '/' + files.length + '장 읽는 중... (' + pct0 + '%)', '사진을 준비하는 중…', pct0);
+    v1022Downscale(files[idx]).then(function (prep) {
+      if (seq !== V1022.seq || V1022.aborted) { return null; }
+      if (!prep.blob) {
+        failed.push(fn + ' (사진을 열지 못했어요)');
+        next();
+        return null;
+      }
+      return v1022Worker().then(function (w) {
+        if (seq !== V1022.seq || V1022.aborted) { return null; }
+        v1022Prog('⏳ ' + (idx + 1) + '/' + files.length + '장 읽는 중... (' + pct0 + '%)', (prep.resized ? (prep.w + '×' + prep.h + 'px로 줄여서 ') : '') + '글자 읽는 중…', pct0);
+        return v1022WithTimeout(w.recognize(prep.blob), 150000, 'OCR_TIMEOUT');
+      }).then(function (res) {
+        if (seq !== V1022.seq || V1022.aborted) { return; }
+        if (res === null || res === undefined) { return; }
+        var t = (res && res.data && res.data.text) || '';
+        t = v1021CleanOcrText(t.replace(/\r/g, ''));
+        if (t) { out.push(t); } else { failed.push(fn + ' (글자를 찾지 못했어요)'); }
+        v1022Prog('✓ ' + (idx + 1) + '/' + files.length + '장 완료', '', Math.round(((idx + 1) / files.length) * 100));
+        next();
+      }, function (err) {
+        if (seq !== V1022.seq || V1022.aborted) { return; }
+        var em = (err && err.message) || '';
+        if (em === 'OCR_TIMEOUT') {
+          v1022DropWorker();
+          failed.push(fn + ' (시간이 너무 오래 걸려 중단했어요)');
+        } else if (/^OCR_ENGINE/.test(em)) {
+          V1022.engineError = em;
+          V1022.aborted = true;
+          finish();
+          return;
+        } else {
+          failed.push(fn + ' (' + v1022ErrText(err) + ')');
+        }
+        next();
+      });
+    }).catch(function (err) {
+      if (seq !== V1022.seq || V1022.aborted) { return; }
+      failed.push(fn + ' (' + v1022ErrText(err) + ')');
+      next();
+    });
+  }
+  step(0);
+}
+
+/* ---------- 🏠 나의 공간: 내 캐릭터 옷장(얼굴 고정) — 인물 변경 섹션 없음 ---------- */
+function v1022ChipHtml(attr, x, curId) {
+  var on = x.id === curId;
+  return '<button type="button" class="v22-chip' + (on ? ' on' : '') + '" ' + attr + '="' + x.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(x.label) + '" title="' + escAttr(x.label) + '">' +
+    '<span class="v22-chip-img"><img src="' + V1020.url(x.id) + '" alt="" loading="lazy" draggable="false"></span>' +
+    '<span class="v22-chip-t">' + escHtml(x.label) + '</span></button>';
+}
+function v1022RoomEditorHtml() {
+  if (!charState) { charState = loadCharacter(); }
+  var info = v1020NowInfo();
+  var v = V1020.variantsOf(info.baseId);
+  var fashion = v.fashion || [];
+  var hair = v.hair || [];
+  var hasFashion = fashion.length > 1;
+  var hasHair = hair.length > 1;
+  var h = '<div class="v20-ed v22-ed" id="v20-room-ed">';
+  h += '<div class="v22-me" id="v22-me"><span class="v22-me-ic" aria-hidden="true">🧍</span><span class="v22-me-t">지금 <b>' + escHtml(info.c.label) + '</b><small>' + info.ageN + '세 · ' + escHtml(info.band.label) + ' ' + (info.gender === 'female' ? '여성' : '남성') + '</small></span></div>';
+  h += '<section class="v22-ward" id="v22-wardrobe" aria-label="내 캐릭터 옷장">';
+  h += '<div class="v22-wh"><span class="v22-badge">🔒 얼굴 고정</span><b>내 캐릭터 옷장</b><small>옷·헤어만 바뀌어요</small></div>';
+  if (!hasFashion && !hasHair) {
+    h += '<p class="v22-empty" id="v20-soon">이 인물의 옷·헤어 팩 준비 전이에요</p>';
+  }
+  if (hasFashion) {
+    h += '<p class="v22-lab"><span>👕 옷 갈아입기</span><small>' + escHtml(info.c.label) + ' · ' + (fashion.length - 1) + '벌</small></p>';
+    h += '<div class="v22-grid" role="group" aria-label="옷 갈아입기">' + fashion.map(function (x) {
+      return v1022ChipHtml('data-v20-fashion', x, info.spriteId);
+    }).join('') + '</div>';
+  }
+  if (hasHair) {
+    h += '<p class="v22-lab"><span>💇 헤어 변신</span><small>' + escHtml(info.c.label) + ' · ' + (hair.length - 1) + '종</small></p>';
+    h += '<div class="v22-grid" role="group" aria-label="헤어 변신">' + hair.map(function (x) {
+      return v1022ChipHtml('data-v20-hair', x, info.spriteId);
+    }).join('') + '</div>';
+  }
+  h += '<button type="button" class="v22-link" id="v22-go-char" data-v22-go-char="1">다른 인물로 바꾸려면 → 설정 › 내 여행 캐릭터에서 변경</button>';
+  h += '</section></div>';
+  return h;
+}
+
+/* ---------- v10.22: 중복 판정 · DAY 기본값 · 검색·등록 자동 펼침 · 키보드 가림 방지 · 스테이지 간단히/자세히 ---------- */
+/* (1) ✓ 이미 등록됨 = (정규화 이름 + 주소) 일치 OR 좌표 120m 이내 OR 카카오 place id 일치 (placeSame 은 patch 로 교체) */
+/* (2) 모달 DAY 기본 = 지금 보고 있는 활성 DAY 탭 */
+function v1022ActiveDay() {
+  var max = Math.max((DATA && DATA.days ? DATA.days.length : 1) - 1, 0);
+  try {
+    var t = doc.querySelector('#tabs .tab[aria-selected="true"]');
+    if (t) {
+      var i = Number(t.getAttribute('data-day'));
+      if (isFinite(i) && i >= 0) { return clamp(i, 0, max); }
+    }
+  } catch (e0) { /* 무시 */ }
+  return clamp(Number(state && state.day) || 0, 0, max);
+}
+function v1022ScrollActiveTab() {
+  try {
+    var nav = byId('tabs');
+    var t = doc.querySelector('#tabs .tab[aria-selected="true"]');
+    if (!nav || !t || !nav.scrollTo) { return; }
+    var left = t.offsetLeft + t.offsetWidth / 2 - nav.clientWidth / 2;
+    nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  } catch (e0) { /* 무시 */ }
+}
+/* (3) 검색·등록 탭을 누르면 시트를 화면 약 60% 높이로 자동으로 올린다 (손으로 끌 필요 없음) */
+function v1022EnsureSheetForSearch() {
+  var app = byId('app'), sheet = byId('sheet'), wrap = byId('map-wrap');
+  if (!app || !sheet) { return; }
+  var total = app.clientHeight || window.innerHeight || 844;
+  if (app.classList.contains('sheet-max')) { return; }
+  var curH = sheet.getBoundingClientRect().height || 0;
+  var want = Math.round(total * 0.60);
+  if (app.classList.contains('sheet-min') || curH < total * 0.5) {
+    var mapH = wrap ? wrap.getBoundingClientRect().height : 0;
+    var other = Math.max(0, total - mapH - curH);   /* 헤더·탭 등 지도/시트 밖 고정 영역 */
+    var mapPx = Math.max(80, Math.round(total - other - want));
+    SHEET_MEM.midPx = mapPx;
+    setSheet('mid', mapPx);
+  }
+  setTimeout(function () { if (tm) { try { tm.invalidate(); } catch (e0) { /* 무시 */ } } }, 380);
+}
+/* (4) 검색 입력창에 포커스되면(iPhone 키보드) 시트/모달을 키보드 위로 올리고 입력칸을 화면 가운데로 */
+var V1022_KB_TIMER = 0;
+function v1022SyncKb() {
+  var root = doc.documentElement;
+  var vv = window.visualViewport;
+  var innerH = window.innerHeight || root.clientHeight || 0;
+  var vh = vv ? vv.height : innerH;
+  var off = vv ? (vv.offsetTop || 0) : 0;
+  var kb = 0;
+  if (root.classList.contains('v22-kb') && vv) { kb = Math.max(0, Math.round(innerH - (vh + off))); }
+  try {
+    root.style.setProperty('--v22-vvh', Math.round(vh) + 'px');
+    root.style.setProperty('--v22-kb', kb + 'px');
+  } catch (e0) { /* 무시 */ }
+}
+function v1022KbOn(targetEl) {
+  var root = doc.documentElement;
+  root.classList.add('v22-kb');
+  var sheet = byId('sheet'), app = byId('app');
+  if (sheet && targetEl && sheet.contains(targetEl) && app) {
+    var total = app.clientHeight || window.innerHeight || 844;
+    if (!app.classList.contains('sheet-max')) {
+      SHEET_MEM.midPx = Math.max(60, Math.round(total * 0.16));   /* 시트 ≈ 화면 84% */
+      setSheet('mid', SHEET_MEM.midPx);
+    }
+  }
+  try { if (targetEl && targetEl.scrollIntoView) { targetEl.scrollIntoView({ block: 'center', inline: 'nearest' }); } } catch (e1) { /* 무시 */ }
+  v1022SyncKb();
+  clearTimeout(V1022_KB_TIMER);
+  V1022_KB_TIMER = setTimeout(function () {
+    v1022SyncKb();
+    try { if (targetEl && targetEl.scrollIntoView) { targetEl.scrollIntoView({ block: 'center', inline: 'nearest' }); } } catch (e2) { /* 무시 */ }
+  }, 320);
+}
+function v1022KbOff() {
+  clearTimeout(V1022_KB_TIMER);
+  V1022_KB_TIMER = setTimeout(function () {
+    var a = doc.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName || '')) { return; }
+    doc.documentElement.classList.remove('v22-kb');
+    try { doc.documentElement.style.setProperty('--v22-kb', '0px'); } catch (e0) { /* 무시 */ }
+  }, 120);
+}
+/* (5) 여행 스테이지 목록: [📋 간단히 | 🖼 자세히] 보기 전환 (localStorage 유지) */
+var V1022_STAGE_KEY = 'travel-prep:my-trip:stage-view';
+function v1022LoadStageView() {
+  try {
+    var v = store.get(V1022_STAGE_KEY);
+    return v === 'brief' ? 'brief' : 'detail';
+  } catch (e0) { return 'detail'; }
+}
+function v1022ApplyStageView(view, quiet) {
+  view = view === 'brief' ? 'brief' : 'detail';
+  V1022.stageView = view;
+  var sheet = byId('sheet');
+  if (sheet) { sheet.setAttribute('data-stage-view', view); }
+  all('[data-stage-view-pick]').forEach(function (b) {
+    var on = b.getAttribute('data-stage-view-pick') === view;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('on', on);
+  });
+  if (!quiet) { try { store.set(V1022_STAGE_KEY, view); } catch (e1) { /* 무시 */ } }
+}
+function v1022BuildStageToggle() {
+  var sheet = byId('sheet');
+  if (!sheet || byId('stage-view-toggle')) { return; }
+  var anchor = byId('cur-card') || byId('stage-card');
+  if (!anchor) { return; }
+  var tg = doc.createElement('div');
+  tg.className = 'stage-view-toggle';
+  tg.id = 'stage-view-toggle';
+  tg.setAttribute('role', 'group');
+  tg.setAttribute('aria-label', '일정 목록 보기 방식');
+  tg.innerHTML = '<button type="button" class="svt-btn on" data-stage-view-pick="brief" aria-pressed="true">📋 간단히</button>' +
+    '<button type="button" class="svt-btn" data-stage-view-pick="detail" aria-pressed="false">🖼 자세히</button>';
+  sheet.insertBefore(tg, anchor);
+}
+
+/* ---------- 초기화 ---------- */
+function initV1022() {
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) { return; }
+    if (t.closest('[data-v22-go-char]')) {
+      try { openCharModal(); } catch (e0) { /* 무시 */ }
+      return;
+    }
+    var sv = t.closest('[data-stage-view-pick]');
+    if (sv) {
+      var v = sv.getAttribute('data-stage-view-pick');
+      v1022ApplyStageView(v);
+      showToast(v === 'brief' ? '📋 간단히 — 일정표만 한눈에' : '🖼 자세히 — 사진·요약·버튼까지', 1400);
+      return;
+    }
+  });
+  /* 키보드 가림 방지: 모달 패널·하단 시트 안 입력창에 포커스되면 */
+  doc.addEventListener('focusin', function (ev) {
+    var t = ev.target;
+    if (!t || !t.tagName || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) { return; }
+    var ty = String(t.type || '').toLowerCase();
+    if (ty === 'checkbox' || ty === 'radio' || ty === 'range' || ty === 'file' || ty === 'button' || ty === 'submit') { return; }
+    if (t.closest && (t.closest('.modal.open .modal-panel') || t.closest('#sheet'))) { v1022KbOn(t); }
+  });
+  doc.addEventListener('focusout', function () { v1022KbOff(); });
+  try {
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', v1022SyncKb);
+      window.visualViewport.addEventListener('scroll', v1022SyncKb);
+    }
+    window.addEventListener('resize', v1022SyncKb);
+  } catch (eV) { /* 무시 */ }
+  v1022BuildStageToggle();
+  v1022ApplyStageView(v1022LoadStageView(), true);
+  try {
+    window.__tp1022 = {
+      read: v1022AIReadFiles,
+      downscale: v1022Downscale,
+      kbOn: v1022KbOn,
+      kbOff: v1022KbOff,
+      syncKb: v1022SyncKb,
+      activeDay: v1022ActiveDay,
+      ensureSheetForSearch: v1022EnsureSheetForSearch,
+      stageView: function () { return V1022.stageView || 'detail'; },
+      setStageView: v1022ApplyStageView,
+      dropWorker: v1022DropWorker,
+      placeSame: placeSame,
+      placeDupCheck: placeDupCheck,
+      placeIdentity: placeIdentity,
+      state: function () { return { busy: !!V1022.busy, seq: V1022.seq, index: V1022.curIndex, total: V1022.curTotal, engineError: V1022.engineError || '' }; }
+    };
+  } catch (e1) { /* 무시 */ }
 }
 
   function main() {
@@ -25198,6 +25695,7 @@ function initV1021() {
     initV1019Editor();
     initV1020();
     initV1021();
+    initV1022();
   }
   main();
 }());
