@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-GxsLydnga1v9WxxFsMGbrMHgBYKHmdjNmsBOtCCdh3I='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-ULBwQK3WabvzjX1/4EdZJW7WjW4BoG/dC840sHtpS5A='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2664,6 +2664,52 @@
   .v19-skipnote { margin: 8px 2px 0; font-size: 0.7rem; font-weight: 700; color: var(--muted); line-height: 1.45; word-break: keep-all; }
 
 </style>
+<style id="v1020-css">
+  /* ================= v10.20 완성형 도트 캐릭터 (인물·헤어·패션·성인 공용 코디) ================= */
+  .v20-ed { display: grid; gap: 10px; min-width: 0; max-width: 100%; }
+  .v20-sec { display: grid; gap: 6px; min-width: 0; }
+  .v20-now { font-size: 0.78rem; font-weight: 800; color: #16324f; background: #eef4ff; border: 1.5px solid #d6e4fb; border-radius: 12px; padding: 7px 10px; line-height: 1.45; word-break: keep-all; }
+  .v20-now b { color: #1d4ed8; }
+  .v20-now span { color: #5a6b82; font-weight: 700; font-size: 0.72rem; }
+  .v20-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .v20-tab { flex: 1 1 auto; min-height: 36px; padding: 6px 10px; border-radius: 999px; border: 2px solid #d6e4fb; background: #fff; color: #28466b; font-weight: 800; font-size: 0.78rem; white-space: nowrap; }
+  .v20-tab.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .v20-styles { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .v20-style { flex: 0 0 auto; min-height: 30px; padding: 4px 9px; border-radius: 999px; border: 1.5px solid #d6e4fb; background: #f6f9ff; color: #35527a; font-weight: 800; font-size: 0.7rem; white-space: nowrap; }
+  .v20-style.on { background: #12304f; border-color: #12304f; color: #fff; }
+  .v20-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; min-width: 0; max-width: 100%; }
+  .v20-card { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 5px 4px 6px; border: 2px solid #d6e4fb; border-radius: 14px; background: linear-gradient(180deg, #ffffff 0%, #f2f7ff 100%); min-width: 0; }
+  .v20-card.on { border-color: #2563eb; background: #e8f0ff; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+  .v20-card:active { transform: translateY(1px); }
+  .v20-card-img { width: 100%; display: grid; place-items: center; }
+  .v20-card-img img { display: block; width: 86px; max-width: 100%; height: 96px; object-fit: contain; image-rendering: pixelated; }
+  .v20-card-n { font-size: 0.68rem; font-weight: 900; color: #12304f; line-height: 1.2; text-align: center; word-break: keep-all; }
+  .v20-card-tag { font-size: 0.56rem; font-weight: 800; color: #5a6b82; background: #eef4ff; border: 1px solid #d6e4fb; border-radius: 999px; padding: 0 6px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .v20-card.on .v20-card-tag { background: #fff; color: #2563eb; border-color: #bcd4fb; }
+  .v20-empty, .v20-note { margin: 0; font-size: 0.72rem; line-height: 1.45; color: #5a6b82; font-weight: 700; word-break: keep-all; }
+  .v20-note b { color: #16324f; }
+  .v20-variant { display: grid; gap: 5px; min-width: 0; }
+  .v20-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; -webkit-overflow-scrolling: touch; }
+  .v20-chip { flex: 0 0 auto; display: grid; justify-items: center; gap: 1px; width: 70px; padding: 4px 3px 5px; border: 2px solid #d6e4fb; border-radius: 12px; background: #fff; color: #28466b; font-size: 0.64rem; font-weight: 800; }
+  .v20-chip img { width: 54px; height: 58px; object-fit: contain; display: block; image-rendering: pixelated; }
+  .v20-chip span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v20-chip.on { border-color: #2563eb; background: #e8f0ff; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); color: #1d4ed8; }
+  .v20-soon { margin: 0; padding: 9px 10px; border: 1.5px dashed #c8d8f0; border-radius: 12px; background: #f8fbff; color: #4a6284; font-size: 0.74rem; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+  .v20-soon small { display: inline-block; margin-top: 2px; font-weight: 700; color: #6b7c93; }
+  .v20-goroom { display: grid; gap: 6px; }
+  .v20-go-room { width: 100%; min-height: 42px; justify-content: center; }
+  .v20-minor-note { margin: 0; }
+  img.v20-sprite { display: block; object-fit: contain; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
+  /* DAY 코디 말풍선 — 텍스트 넘침·잘림 수정 (2줄 요약 + 말줄임) */
+  .room-bubble { display: flex; flex-direction: column; gap: 1px; max-width: min(50%, 190px); max-height: calc(100% - 46px); overflow: hidden; word-break: keep-all; }
+  .room-bubble .rb-h { font-size: 0.72rem; font-weight: 900; color: #1d4ed8; white-space: nowrap; line-height: 1.2; }
+  .room-bubble .rb-sub { font-size: 0.6rem; font-weight: 800; color: #5a6b82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+  .room-bubble .rb-sum { font-size: 0.66rem; font-weight: 800; color: #16324f; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .v20-randrow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .v20-randrow .char-random { min-height: 38px; }
+  .v20-randrow span { font-size: 0.7rem; font-weight: 700; color: #5a6b82; }
+
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -2738,17 +2784,17 @@
           <button type="button" class="char-random" data-char-random aria-label="랜덤 뽑기 나이와 성별 유지"><svg class="ic" aria-hidden="true"><use href="#ic-dice"/></svg>🎲 랜덤 뽑기 (나이·성별 유지)</button>
         </div>
         <div class="char-ages" role="group" aria-label="나이대">
-          <button type="button" data-char-age="child" aria-pressed="false">유아·어린이</button>
-          <button type="button" data-char-age="10s" aria-pressed="false">10대</button>
+          <button type="button" data-char-age="infant" aria-pressed="false">영유아 0~4</button>
+          <button type="button" data-char-age="kid" aria-pressed="false">초등 저 5~10</button>
+          <button type="button" data-char-age="10s" aria-pressed="false">10대 11~19</button>
           <button type="button" data-char-age="20s" aria-pressed="false">20대</button>
           <button type="button" data-char-age="30s" aria-pressed="true">30대</button>
           <button type="button" data-char-age="40s" aria-pressed="false">40대</button>
           <button type="button" data-char-age="50s" aria-pressed="false">50대</button>
-          <button type="button" data-char-age="60s" aria-pressed="false">60대</button>
-          <button type="button" data-char-age="70s" aria-pressed="false">70대 이상</button>
+          <button type="button" data-char-age="senior" aria-pressed="false">60·70대+</button>
         </div>
         <p class="char-desc" id="cover-char-desc"></p>
-        <button type="button" class="cover-char-make" id="cover-char-make">🎨 내 캐릭터 만들기 — 진짜 도트 캐릭터 44종</button>
+        <button type="button" class="cover-char-make" id="cover-char-make">🎨 내 캐릭터 만들기 — 완성형 도트 80명+</button>
       </div>
     </div>
     <div class="cover-actions">
@@ -3076,7 +3122,7 @@
         <div class="char-stage" id="char-preview" aria-hidden="true"></div>
         <p class="char-desc" id="char-desc"></p>
       </div>
-      <div class="v14-step-head"><span class="v14-n">1</span>기본 정보 <small>이름·성별·나이대</small></div>
+      <div class="v14-step-head"><span class="v14-n">1</span>기본 정보 <small>이름·성별·정확한 나이</small></div>
       <div class="char-name-box" role="group" aria-label="캐릭터 이름 설정">
         <p class="char-name-lab">캐릭터 이름 · 위치 공유 닉네임</p>
         <p class="char-name-now" id="char-name-now">이름 없음</p>
@@ -3095,24 +3141,21 @@
         <button type="button" data-char-gender="female" aria-pressed="false">여성</button>
       </div>
       <div class="v18-age-box" id="v18-age-box" role="group" aria-label="정확한 나이 0세부터 100세">
-        <label class="look-lab" for="v18-age-input">정확한 나이 (0~100세) <small>숫자로 넣으면 키·머리 비율이 달라져요</small></label>
+        <label class="look-lab" for="v18-age-input">정확한 나이 (0~100세) <small>숫자로 넣으면 그 연령대의 완성형 도트로 바뀌어요</small></label>
         <div class="v18-age-row">
           <input class="input v18-age-input" id="v18-age-input" type="number" min="0" max="100" step="1" inputmode="numeric" value="32" aria-label="정확한 나이 0세부터 100세">
           <span class="v18-age-unit">세</span>
-          <span class="v18-age-band" id="v18-age-band">30대 · 키 100%</span>
+          <span class="v18-age-band" id="v18-age-band">30대 30~39세</span>
         </div>
         <div class="v18-age-chips" role="group" aria-label="나이 단계 빠른 선택">
-          <button type="button" class="v18-age-chip" data-v18-ageband="0-4" aria-pressed="false">영아·유아 0~4</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="5-7" aria-pressed="false">유치원 5~7</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="8-10" aria-pressed="false">초등 저 8~10</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="11-13" aria-pressed="false">초등 고 11~13</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="14-19" aria-pressed="false">청소년 14~19</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="20s" aria-pressed="false">20대</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="30s" aria-pressed="false">30대</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="40s" aria-pressed="false">40대</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="50s" aria-pressed="false">50대</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="60s" aria-pressed="false">60대</button>
-          <button type="button" class="v18-age-chip" data-v18-ageband="70s" aria-pressed="false">70대+</button>
+          <button type="button" class="v18-age-chip" data-v20-ageband="infant" aria-pressed="false">영유아 0~4</button>
+          <button type="button" class="v18-age-chip" data-v20-ageband="kid" aria-pressed="false">유치원·초등 저 5~10</button>
+          <button type="button" class="v18-age-chip" data-v20-ageband="10s" aria-pressed="false">초등 고·10대 11~19</button>
+          <button type="button" class="v18-age-chip" data-v20-ageband="20s" aria-pressed="false">20대</button>
+          <button type="button" class="v18-age-chip" data-v20-ageband="30s" aria-pressed="false">30대</button>
+          <button type="button" class="v18-age-chip" data-v20-ageband="40s" aria-pressed="false">40대</button>
+          <button type="button" class="v18-age-chip" data-v20-ageband="50s" aria-pressed="false">50대</button>
+          <button type="button" class="v18-age-chip" data-v20-ageband="senior" aria-pressed="false">60·70대+ 60~100</button>
         </div>
       </div>
       <button type="button" class="px-btn char-reset" id="char-reset">캐릭터 초기화</button>
@@ -6874,6 +6917,218 @@ var V1019_HAT_POLY = {"hat_cap":[0.877,0.904,0.89,0.877,0.822,0.808,0.822,0.836,
   DotChar.VERSION = 'v10.19';
 }());
 
+var V1020_DATA = {"base":"assets/pixel/chars_v1020/","chars":[{"id":"m_infant_1","file":"m_infant_1.webp","gender":"male","band":"infant","base":"m_infant_1","variant":"","variantLabel":"","label":"베이비 바시티","face":"볼터치·활짝 웃음","hair":"흑발 바가지 머리","outfit":"네이비 바시티 재킷·화이트 티·청바지·화이트 스니커즈","style":"casual","unisex":false},{"id":"m_infant_2","file":"m_infant_2.webp","gender":"male","band":"infant","base":"m_infant_2","variant":"","variantLabel":"","label":"옐로 후디 베이비","face":"웃는 눈·볼터치","hair":"브라운 짧은 머리","outfit":"옐로 후디·카키 카고 쇼츠·블루 스니커즈","style":"casual","unisex":false},{"id":"m_infant_3","file":"m_infant_3.webp","gender":"male","band":"infant","base":"m_infant_3","variant":"","variantLabel":"","label":"크림 니트 베스트","face":"단정한 미소","hair":"흑발 앞머리","outfit":"크림 니트 조끼·화이트 셔츠·베이지 팬츠·브라운 슈즈","style":"minimal","unisex":false},{"id":"m_infant_4","file":"m_infant_4.webp","gender":"male","band":"infant","base":"m_infant_4","variant":"","variantLabel":"","label":"올리브 키즈 재킷","face":"활짝 웃음·곱슬머리","hair":"브라운 곱슬 머리","outfit":"올리브 재킷·그레이 팬츠·화이트 스니커즈","style":"camp","unisex":false},{"id":"m_infant_5","file":"m_infant_5.webp","gender":"male","band":"infant","base":"m_infant_5","variant":"","variantLabel":"","label":"블루 파자마 베이비","face":"졸린 눈","hair":"꼬리 잡은 흑발","outfit":"블루 스트라이프 파자마·소프트 부츠","style":"casual","unisex":false},{"id":"f_infant_1","file":"f_infant_1.webp","gender":"female","band":"infant","base":"f_infant_1","variant":"","variantLabel":"","label":"핑크 패딩 베이비","face":"볼터치·방긋 미소","hair":"흑발 단발·핑크 머리핀","outfit":"핑크 패딩 점퍼·네이비 치마·화이트 타이츠·핑크 스니커즈","style":"casual","unisex":false},{"id":"f_infant_2","file":"f_infant_2.webp","gender":"female","band":"infant","base":"f_infant_2","variant":"","variantLabel":"","label":"민트 가디건 베이비","face":"웃는 눈·환한 미소","hair":"브라운 양갈래 머리","outfit":"민트 니트 가디건·화이트 원피스·옐로 레인부츠","style":"resort","unisex":false},{"id":"f_infant_3","file":"f_infant_3.webp","gender":"female","band":"infant","base":"f_infant_3","variant":"","variantLabel":"","label":"레드 후디 베이비","face":"동그란 눈·미소","hair":"꼬리 묶은 포니테일","outfit":"레드 후디·데님 스커트·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_infant_4","file":"f_infant_4.webp","gender":"female","band":"infant","base":"f_infant_4","variant":"","variantLabel":"","label":"옐로 멜빵 원피스","face":"환한 웃음","hair":"브라운 곱슬 머리","outfit":"옐로 멜빵 원피스·화이트 티·브라운 슈즈","style":"casual","unisex":false},{"id":"f_infant_5","file":"f_infant_5.webp","gender":"female","band":"infant","base":"f_infant_5","variant":"","variantLabel":"","label":"라벤더 가디건 베이비","face":"단아한 미소","hair":"앞머리 단발","outfit":"라벤더 가디건·크림 팬츠·핑크 슈즈","style":"minimal","unisex":false},{"id":"m_kid_1","file":"m_kid_1.webp","gender":"male","band":"kid","base":"m_kid_1","variant":"","variantLabel":"","label":"키즈 바시티 재킷","face":"동그란 눈·활짝 웃음","hair":"흑발 바가지 머리","outfit":"네이비 바시티 재킷·화이트 티·청바지·화이트 스니커즈","style":"street","unisex":false},{"id":"m_kid_2","file":"m_kid_2.webp","gender":"male","band":"kid","base":"m_kid_2","variant":"","variantLabel":"","label":"키즈 옐로 후디","face":"브이 사인·환한 미소","hair":"브라운 머리","outfit":"옐로 후디·카키 카고 쇼츠·블루 스니커즈","style":"casual","unisex":false},{"id":"m_kid_3","file":"m_kid_3.webp","gender":"male","band":"kid","base":"m_kid_3","variant":"","variantLabel":"","label":"크림 베스트·백팩","face":"단정한 미소","hair":"가르마 흑발","outfit":"크림 니트 베스트·화이트 셔츠·베이지 팬츠·브라운 슈즈·백팩","style":"minimal","unisex":false},{"id":"m_kid_4","file":"m_kid_4.webp","gender":"male","band":"kid","base":"m_kid_4","variant":"","variantLabel":"","label":"올리브 필드 재킷","face":"주근깨·환한 웃음","hair":"곱슬 갈색 머리","outfit":"올리브 필드 재킷·그레이 팬츠·화이트 스니커즈","style":"camp","unisex":false},{"id":"m_kid_5","file":"m_kid_5.webp","gender":"male","band":"kid","base":"m_kid_5","variant":"","variantLabel":"","label":"블루 7번 유니폼","face":"활짝 웃음","hair":"짧은 흑발","outfit":"블루 축구 유니폼·블랙 쇼츠·축구화·축구공","style":"street","unisex":false},{"id":"f_kid_1","file":"f_kid_1.webp","gender":"female","band":"kid","base":"f_kid_1","variant":"","variantLabel":"","label":"키즈 핑크 패딩","face":"방긋 미소·볼터치","hair":"흑발 단발·핑크 머리핀","outfit":"핑크 패딩 점퍼·네이비 주름치마·화이트 타이츠·핑크 스니커즈","style":"casual","unisex":false},{"id":"f_kid_2","file":"f_kid_2.webp","gender":"female","band":"kid","base":"f_kid_2","variant":"","variantLabel":"","label":"민트 가디건 원피스","face":"환한 웃음","hair":"브라운 양갈래 머리","outfit":"민트 니트 가디건·화이트 원피스·옐로 부츠","style":"resort","unisex":false},{"id":"f_kid_3","file":"f_kid_3.webp","gender":"female","band":"kid","base":"f_kid_3","variant":"","variantLabel":"","label":"네이비 교복 가디건","face":"둥근 안경·단아한 미소","hair":"포니테일·네이비 리본","outfit":"네이비 가디건·화이트 셔츠·체크 주름치마·블랙 메리제인","style":"biz","unisex":false},{"id":"f_kid_4","file":"f_kid_4.webp","gender":"female","band":"kid","base":"f_kid_4","variant":"","variantLabel":"","label":"키즈 레드 후디","face":"활짝 웃음","hair":"곱슬 갈색 머리","outfit":"레드 후디·데님 스커트·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_kid_5","file":"f_kid_5.webp","gender":"female","band":"kid","base":"f_kid_5","variant":"","variantLabel":"","label":"키즈 옐로 멜빵","face":"수줍은 미소","hair":"앞머리 단발","outfit":"옐로 멜빵 원피스·화이트 티·브라운 슈즈","style":"casual","unisex":false},{"id":"m_teen_1","file":"m_teen_1.webp","gender":"male","band":"10s","base":"m_teen_1","variant":"","variantLabel":"","label":"교복 블레이저","face":"단정한 미소","hair":"옆가르마 흑발","outfit":"네이비 교복 블레이저·스트라이프 넥타이·회색 슬랙스·블랙 로퍼","style":"biz","unisex":false},{"id":"m_teen_2","file":"m_teen_2.webp","gender":"male","band":"10s","base":"m_teen_2","variant":"","variantLabel":"","label":"스케이트 후디","face":"환한 웃음","hair":"브라운 웨이브 머리","outfit":"그레이 후디·오렌지 백팩·블랙 조거 팬츠·화이트 스니커즈·스케이트보드","style":"street","unisex":false},{"id":"m_teen_3","file":"m_teen_3.webp","gender":"male","band":"10s","base":"m_teen_3","variant":"","variantLabel":"","label":"크림 바시티 재킷","face":"활짝 웃음","hair":"짧은 흑발","outfit":"크림 바시티 재킷·네이비 소매·청바지·화이트 스니커즈","style":"street","unisex":false},{"id":"m_teen_4","file":"m_teen_4.webp","gender":"male","band":"10s","base":"m_teen_4","variant":"","variantLabel":"","label":"스트릿 티·이어폰","face":"쿨한 표정","hair":"가르마 브라운 머리","outfit":"블랙 티셔츠·올리브 카고 팬츠·블랙 캔버스화·이어폰","style":"street","unisex":false},{"id":"m_teen_5","file":"m_teen_5.webp","gender":"male","band":"10s","base":"m_teen_5","variant":"","variantLabel":"","label":"베이지 가디건 학생","face":"둥근 안경·온화한 미소","hair":"흑발","outfit":"베이지 니트 가디건·화이트 셔츠·다크 슬랙스·브라운 슈즈","style":"minimal","unisex":false},{"id":"f_teen_1","file":"f_teen_1.webp","gender":"female","band":"10s","base":"f_teen_1","variant":"","variantLabel":"","label":"교복 블레이저","face":"단아한 미소","hair":"검정 긴 생머리 앞머리","outfit":"네이비 교복 블레이저·리본 타이·주름치마·검정 니삭스·브라운 로퍼","style":"biz","unisex":false},{"id":"f_teen_2","file":"f_teen_2.webp","gender":"female","band":"10s","base":"f_teen_2","variant":"","variantLabel":"","label":"머스터드 카디건","face":"환한 웃음","hair":"브라운 웨이브 하프업","outfit":"머스터드 니트 카디건·화이트 티·와이드 청바지·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_teen_3","file":"f_teen_3.webp","gender":"female","band":"10s","base":"f_teen_3","variant":"","variantLabel":"","label":"트랙 재킷","face":"상쾌한 미소","hair":"높은 포니테일","outfit":"화이트·네이비 트랙 재킷·블랙 레깅스·러닝화","style":"street","unisex":false},{"id":"f_teen_4","file":"f_teen_4.webp","gender":"female","band":"10s","base":"f_teen_4","variant":"","variantLabel":"","label":"데님 재킷","face":"쿨한 미소","hair":"숄더 단발","outfit":"데님 재킷·화이트 크롭탑·블랙 스커트·화이트 스니커즈·크로스백","style":"casual","unisex":false},{"id":"f_teen_5","file":"f_teen_5.webp","gender":"female","band":"10s","base":"f_teen_5","variant":"","variantLabel":"","label":"라벤더 후디","face":"수줍은 미소","hair":"양갈래 땋은 머리","outfit":"라벤더 후디·그레이 주름치마·화이트 스니커즈","style":"casual","unisex":false},{"id":"m_20s_1","file":"m_20s_1.webp","gender":"male","band":"20s","base":"m_20s_1","variant":"","variantLabel":"","label":"네이비 오버셔츠","face":"계란형 얼굴·잔잔한 미소","hair":"가르마 흑발","outfit":"네이비 오버셔츠 재킷·화이트 티·베이지 와이드 슬랙스·화이트 스니커즈·크림 크로스백","style":"travel","unisex":true},{"id":"m_20s_2","file":"m_20s_2.webp","gender":"male","band":"20s","base":"m_20s_2","variant":"","variantLabel":"","label":"올리브 필드 재킷","face":"부드러운 미소","hair":"브라운 곱슬 펌","outfit":"올리브 필드 재킷·그레이 후디·블랙 카고 팬츠·청키 스니커즈","style":"camp","unisex":true},{"id":"m_20s_3","file":"m_20s_3.webp","gender":"male","band":"20s","base":"m_20s_3","variant":"","variantLabel":"","label":"카멜 울코트","face":"차분한 표정","hair":"검정 콤마 헤어","outfit":"카멜 울 코트·블랙 터틀넥·블랙 슬랙스·블랙 더비","style":"minimal","unisex":true},{"id":"m_20s_4","file":"m_20s_4.webp","gender":"male","band":"20s","base":"m_20s_4","variant":"","variantLabel":"","label":"틸 트로피컬 셔츠","face":"건강한 태닝 피부·활짝 웃음","hair":"탠 브라운 짧은 머리","outfit":"틸 하와이안 셔츠·화이트 린넨 쇼츠·브라운 샌들","style":"resort","unisex":false},{"id":"m_20s_5","file":"m_20s_5.webp","gender":"male","band":"20s","base":"m_20s_5","variant":"","variantLabel":"","label":"블랙 레더 재킷","face":"쿨한 눈매","hair":"애쉬 블리치 머리","outfit":"블랙 레더 재킷·화이트 티·라이트블루 청바지·블랙 부츠","style":"street","unisex":false},{"id":"f_20s_1","file":"f_20s_1.webp","gender":"female","band":"20s","base":"f_20s_1","variant":"","variantLabel":"","label":"크림 카디건·크로스백","face":"큰 눈·다정한 미소","hair":"다크브라운 긴 웨이브","outfit":"크림 니트 카디건·화이트 캐미솔·라이트블루 와이드 청바지·화이트 스니커즈·블랙 크로스백","style":"travel","unisex":true},{"id":"f_20s_2","file":"f_20s_2.webp","gender":"female","band":"20s","base":"f_20s_2","variant":"","variantLabel":"","label":"그레이 후디","face":"동그란 눈·수줍은 미소","hair":"검정 단발 앞머리","outfit":"그레이 오버핏 후디·블랙 와이드 팬츠·화이트 청키 스니커즈","style":"casual","unisex":true},{"id":"f_20s_3","file":"f_20s_3.webp","gender":"female","band":"20s","base":"f_20s_3","variant":"","variantLabel":"","label":"베이지 트렌치","face":"차분한 미소","hair":"검정 긴 생머리","outfit":"베이지 트렌치 코트·화이트 셔츠·블랙 슬랙스·블랙 로퍼","style":"minimal","unisex":true},{"id":"f_20s_4","file":"f_20s_4.webp","gender":"female","band":"20s","base":"f_20s_4","variant":"","variantLabel":"","label":"옐로 블라우스","face":"환한 미소","hair":"브라운 웨이브 업스타일","outfit":"옐로 숏 블라우스·화이트 린넨 와이드 팬츠·브라운 샌들","style":"resort","unisex":false},{"id":"f_20s_5","file":"f_20s_5.webp","gender":"female","band":"20s","base":"f_20s_5","variant":"","variantLabel":"","label":"화이트 바람막이","face":"상쾌한 미소","hair":"하이 포니테일","outfit":"화이트 크롭 바람막이·네이비 레깅스·러닝화","style":"street","unisex":true},{"id":"m_30s_1","file":"m_30s_1.webp","gender":"male","band":"30s","base":"m_30s_1","variant":"","variantLabel":"","label":"네이비 집업·치노","face":"환한 웃음","hair":"옆가르마 흑발","outfit":"네이비 집업 재킷·화이트 티·카키 치노·브라운 스니커즈·크로스백","style":"travel","unisex":true},{"id":"m_30s_2","file":"m_30s_2.webp","gender":"male","band":"30s","base":"m_30s_2","variant":"","variantLabel":"","label":"올리브 쉘·버킷햇","face":"부드러운 인상·미소","hair":"올리브 버킷햇","outfit":"올리브 쉘 재킷·차콜 플리스 조끼·그레이 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_30s_3","file":"m_30s_3.webp","gender":"male","band":"30s","base":"m_30s_3","variant":"","variantLabel":"","label":"네이비 블레이저","face":"사각 안경·단정한 인상","hair":"짧은 흑발","outfit":"네이비 블레이저·하늘색 셔츠·차콜 슬랙스·브라운 더비","style":"biz","unisex":true},{"id":"m_30s_4","file":"m_30s_4.webp","gender":"male","band":"30s","base":"m_30s_4","variant":"","variantLabel":"","label":"차콜 해링턴","face":"온화한 미소","hair":"다크브라운 짧은 웨이브","outfit":"차콜 해링턴 재킷·화이트 티·와이드 청바지·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_30s_5","file":"m_30s_5.webp","gender":"male","band":"30s","base":"m_30s_5","variant":"","variantLabel":"","label":"베이지 오버셔츠","face":"짧은 수염·묵직한 인상","hair":"짧은 흑발","outfit":"베이지 오버셔츠 재킷·블랙 티·올리브 치노·브라운 부츠","style":"casual","unisex":true},{"id":"f_30s_1","file":"f_30s_1.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"","variantLabel":"","label":"베이지 트렌치·단발","face":"부드러운 미소","hair":"치넛 단발","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_2","file":"f_30s_2.webp","gender":"female","band":"30s","base":"f_30s_2","variant":"","variantLabel":"","label":"올리브 플리스·캡","face":"활기찬 눈매","hair":"하이 포니테일·네이비 캡","outfit":"올리브 플리스 조끼·스트라이프 롱슬리브·차콜 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_30s_3","file":"f_30s_3.webp","gender":"female","band":"30s","base":"f_30s_3","variant":"","variantLabel":"","label":"리조트 린넨 원피스","face":"다정한 미소","hair":"긴 다크브라운 웨이브·썬햇","outfit":"크림 린넨 원피스·밀짚 썬햇·샌들","style":"resort","unisex":false},{"id":"f_30s_4","file":"f_30s_4.webp","gender":"female","band":"30s","base":"f_30s_4","variant":"","variantLabel":"","label":"트위드 재킷·안경","face":"둥근 안경·지적인 인상","hair":"로우 번","outfit":"라이트그레이 트위드 재킷·화이트 블라우스·블랙 주름치마·앵클 부츠","style":"biz","unisex":false},{"id":"f_30s_5","file":"f_30s_5.webp","gender":"female","band":"30s","base":"f_30s_5","variant":"","variantLabel":"","label":"데님 재킷·후디","face":"환한 웃음","hair":"어깨길이 레이어드","outfit":"데님 재킷·아이보리 후디·카키 와이드 카고 팬츠·화이트 스니커즈·미니 토트백","style":"casual","unisex":true},{"id":"m_40s_1","file":"m_40s_1.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"","variantLabel":"","label":"카멜 스웨이드 블루종","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_2","file":"m_40s_2.webp","gender":"male","band":"40s","base":"m_40s_2","variant":"","variantLabel":"","label":"올리브 고프코어","face":"둥근 안경·온화한 미소","hair":"곱슬 갈색 머리","outfit":"올리브 고프코어 쉘·차콜 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_40s_3","file":"m_40s_3.webp","gender":"male","band":"40s","base":"m_40s_3","variant":"","variantLabel":"","label":"네이비 바시티","face":"환한 웃음·짙은 눈썹","hair":"스웹백 흑발","outfit":"네이비 바시티 재킷·화이트 티·다크 진·화이트 스니커즈","style":"street","unisex":true},{"id":"m_40s_4","file":"m_40s_4.webp","gender":"male","band":"40s","base":"m_40s_4","variant":"","variantLabel":"","label":"베이지 가디건·볼캡","face":"편안한 미소","hair":"네이비 볼캡","outfit":"베이지 스트라이프 가디건·슬링백·차콜 와이드 슬랙스·그레이 스니커즈","style":"casual","unisex":true},{"id":"m_40s_5","file":"m_40s_5.webp","gender":"male","band":"40s","base":"m_40s_5","variant":"","variantLabel":"","label":"차콜 블레이저","face":"온화한 미소","hair":"짧은 흑발","outfit":"차콜 블레이저·블랙 터틀넥·그레이 슬랙스·브라운 구두","style":"biz","unisex":true},{"id":"f_40s_1","file":"f_40s_1.webp","gender":"female","band":"40s","base":"f_40s_1","variant":"","variantLabel":"","label":"카멜 블루종·크로스백","face":"잔잔한 미소","hair":"어깨까지 다크브라운 웨이브","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼·탠 크로스백","style":"travel","unisex":true},{"id":"f_40s_2","file":"f_40s_2.webp","gender":"female","band":"40s","base":"f_40s_2","variant":"","variantLabel":"","label":"올리브 쉘·버킷햇","face":"활기찬 미소","hair":"올리브 버킷햇·단발","outfit":"올리브 쉘 재킷·크림 플리스·카키 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_40s_3","file":"f_40s_3.webp","gender":"female","band":"40s","base":"f_40s_3","variant":"","variantLabel":"","label":"모카 니트·안경","face":"둥근 안경·온화한 미소","hair":"로우 포니테일","outfit":"모카 니트·화이트 칼라 셔츠·브라운 코듀로이 팬츠·다크브라운 로퍼","style":"casual","unisex":true},{"id":"f_40s_4","file":"f_40s_4.webp","gender":"female","band":"40s","base":"f_40s_4","variant":"","variantLabel":"","label":"차콜 해링턴·토트백","face":"차분한 미소","hair":"긴 흑발 반묶음","outfit":"차콜 해링턴 재킷·화이트 티·와이드 청바지·화이트 스니커즈·캔버스 토트백","style":"minimal","unisex":true},{"id":"f_40s_5","file":"f_40s_5.webp","gender":"female","band":"40s","base":"f_40s_5","variant":"","variantLabel":"","label":"버건디 카디건","face":"포근한 미소","hair":"숏 퍼머","outfit":"버건디 니트 카디건·크림 블라우스·네이비 슬랙스·브라운 플랫","style":"minimal","unisex":true},{"id":"m_50s_1","file":"m_50s_1.webp","gender":"male","band":"50s","base":"m_50s_1","variant":"","variantLabel":"","label":"네이비 카디건·안경","face":"둥근 직사각 안경·너그러운 미소","hair":"흰머리 섞인 옆가르마","outfit":"네이비 니트 카디건·화이트 셔츠·그레이 슬랙스·브라운 로퍼","style":"minimal","unisex":true},{"id":"m_50s_2","file":"m_50s_2.webp","gender":"male","band":"50s","base":"m_50s_2","variant":"","variantLabel":"","label":"올리브 퀼팅 조끼","face":"구릿빛 피부·옅은 수염","hair":"짧은 회색 곱슬머리","outfit":"올리브 퀼팅 조끼·베이지 롱슬리브·차콜 카고 팬츠·다크 하이킹화","style":"camp","unisex":true},{"id":"m_50s_3","file":"m_50s_3.webp","gender":"male","band":"50s","base":"m_50s_3","variant":"","variantLabel":"","label":"베이지 트렌치·니트 베스트","face":"품격 있는 인상","hair":"실버그레이 옆가르마","outfit":"베이지 트렌치 코트·버건디 니트 조끼·화이트 셔츠·다크 트라우저·브라운 구두","style":"travel","unisex":true},{"id":"m_50s_4","file":"m_50s_4.webp","gender":"male","band":"50s","base":"m_50s_4","variant":"","variantLabel":"","label":"네이비 폴로·치노","face":"승부욕 있는 미소","hair":"솔트앤페퍼 크루컷","outfit":"네이비 폴로셔츠·카키 치노·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_50s_5","file":"m_50s_5.webp","gender":"male","band":"50s","base":"m_50s_5","variant":"","variantLabel":"","label":"포레스트 윈드브레이커","face":"안경·회색 수염","hair":"회색 머리","outfit":"포레스트 그린 윈드브레이커·크림 셔츠·다크 진·워킹화","style":"camp","unisex":true},{"id":"f_50s_1","file":"f_50s_1.webp","gender":"female","band":"50s","base":"f_50s_1","variant":"","variantLabel":"","label":"베이지 카디건·스카프","face":"우아한 인상·온화한 미소","hair":"숏 그레이브라운 퍼머·실크 스카프","outfit":"베이지 카디건·크림 블라우스·다크브라운 슬랙스·브라운 플랫","style":"minimal","unisex":true},{"id":"f_50s_2","file":"f_50s_2.webp","gender":"female","band":"50s","base":"f_50s_2","variant":"","variantLabel":"","label":"파스텔 블루 카디건","face":"환한 미소","hair":"어깨길이 실버 웨이브","outfit":"파스텔 블루 카디건·화이트 블라우스·화이트 슬랙스·베이지 샌들","style":"resort","unisex":true},{"id":"f_50s_3","file":"f_50s_3.webp","gender":"female","band":"50s","base":"f_50s_3","variant":"","variantLabel":"","label":"테라코타 카디건·안경","face":"둥근 안경·다정한 미소","hair":"회색 보브","outfit":"테라코타 니트 카디건·화이트 티·네이비 와이드 팬츠·화이트 워킹화","style":"casual","unisex":true},{"id":"f_50s_4","file":"f_50s_4.webp","gender":"female","band":"50s","base":"f_50s_4","variant":"","variantLabel":"","label":"플라워 블라우스","face":"활짝 웃음","hair":"짧은 회색 곱슬머리","outfit":"플라워 블라우스·카키 스커트·블랙 로퍼·가방","style":"casual","unisex":false},{"id":"f_50s_5","file":"f_50s_5.webp","gender":"female","band":"50s","base":"f_50s_5","variant":"","variantLabel":"","label":"베이지 블레이저","face":"차분한 미소","hair":"실버그레이 로우 번","outfit":"베이지 블레이저·스트라이프 탑·다크 슬랙스·브라운 로퍼","style":"biz","unisex":true},{"id":"m_senior_1","file":"m_senior_1.webp","gender":"male","band":"senior","base":"m_senior_1","variant":"","variantLabel":"","label":"브라운 카디건·안경","face":"주름진 온화한 얼굴·둥근 금테 안경","hair":"흰머리·반백","outfit":"브라운 니트 카디건·화이트 셔츠·다크브라운 팬츠·브라운 슬립온","style":"casual","unisex":true},{"id":"m_senior_2","file":"m_senior_2.webp","gender":"male","band":"senior","base":"m_senior_2","variant":"","variantLabel":"","label":"블루 반팔 셔츠·버킷햇","face":"웃는 눈·깊은 주름","hair":"베이지 버킷햇·흰머리","outfit":"라이트블루 반팔 셔츠·카키 팬츠·다크 워킹화","style":"travel","unisex":true},{"id":"m_senior_3","file":"m_senior_3.webp","gender":"male","band":"senior","base":"m_senior_3","variant":"","variantLabel":"","label":"네이비 카디건·안경","face":"실버 안경·너그러운 미소","hair":"실버그레이 백발","outfit":"네이비 카디건·화이트 셔츠·그레이 슬랙스·블랙 로퍼","style":"minimal","unisex":true},{"id":"m_senior_4","file":"m_senior_4.webp","gender":"male","band":"senior","base":"m_senior_4","variant":"","variantLabel":"","label":"베이지 윈드브레이커·헌팅캡","face":"웃는 눈·주름","hair":"화이트 곱슬·베이지 헌팅캡","outfit":"베이지 윈드브레이커·크림 폴로·올리브 팬츠·화이트 워킹화","style":"camp","unisex":true},{"id":"m_senior_5","file":"m_senior_5.webp","gender":"male","band":"senior","base":"m_senior_5","variant":"","variantLabel":"","label":"그레이 집업·콧수염","face":"백발·흰 콧수염","hair":"백발","outfit":"그레이 집업 카디건·체크 셔츠·차콜 팬츠·블랙 컴포트화","style":"casual","unisex":true},{"id":"f_senior_1","file":"f_senior_1.webp","gender":"female","band":"senior","base":"f_senior_1","variant":"","variantLabel":"","label":"핑크 카디건·안경","face":"주름진 온화한 얼굴·둥근 안경","hair":"흰 숏 곱슬 퍼머","outfit":"핑크 카디건·네이비 슬랙스·베이지 워킹화","style":"casual","unisex":true},{"id":"f_senior_2","file":"f_senior_2.webp","gender":"female","band":"senior","base":"f_senior_2","variant":"","variantLabel":"","label":"민트 카디건·플라워 스카프","face":"우아한 미소","hair":"실버 번 헤어·플라워 스카프","outfit":"민트 카디건·크림 팬츠·브라운 플랫","style":"travel","unisex":true},{"id":"f_senior_3","file":"f_senior_3.webp","gender":"female","band":"senior","base":"f_senior_3","variant":"","variantLabel":"","label":"라벤더 블라우스·베스트","face":"웃는 눈·주름","hair":"흰머리","outfit":"베이지 니트 조끼·라벤더 블라우스·다크 팬츠·컴포트화","style":"minimal","unisex":true},{"id":"f_senior_4","file":"f_senior_4.webp","gender":"female","band":"senior","base":"f_senior_4","variant":"","variantLabel":"","label":"플라워 원피스·숄","face":"환한 웃음","hair":"실버그레이 보브","outfit":"플라워 원피스·베이지 니트 숄·화이트 워킹화","style":"casual","unisex":false},{"id":"f_senior_5","file":"f_senior_5.webp","gender":"female","band":"senior","base":"f_senior_5","variant":"","variantLabel":"","label":"라이트블루 카디건·안경","face":"둥근 안경·자애로운 미소","hair":"흰머리","outfit":"라이트블루 카디건·화이트 블라우스·브라운 스커트·브라운 로퍼","style":"casual","unisex":true},{"id":"m_40s_1_h2","file":"m_40s_1_h2.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"크롭컷","label":"40대 남 1번 · 크롭컷","face":"계란형 얼굴·잔잔한 미소","hair":"짧은 질감 크롭컷","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_h3","file":"m_40s_1_h3.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"웨이브 펌","label":"40대 남 1번 · 웨이브 펌","face":"계란형 얼굴·잔잔한 미소","hair":"소프트 웨이브 중분 펌","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_h4","file":"m_40s_1_h4.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"볼캡","label":"40대 남 1번 · 볼캡","face":"계란형 얼굴·잔잔한 미소","hair":"차콜 볼캡","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_f1","file":"m_40s_1_f1.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"캠핑룩","label":"40대 남 1번 · 캠핑룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"올리브 고프코어 쉘·차콜 플리스·다크 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_40s_1_f2","file":"m_40s_1_f2.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"리조트룩","label":"40대 남 1번 · 리조트룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"틸 린넨 셔츠·크림 린넨 쇼츠·브라운 샌들","style":"resort","unisex":true},{"id":"m_40s_1_f3","file":"m_40s_1_f3.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"비즈니스룩","label":"40대 남 1번 · 비즈니스룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"네이비 정장 블레이저·화이트 셔츠·차콜 슬랙스·블랙 구두","style":"biz","unisex":true},{"id":"m_40s_1_f4","file":"m_40s_1_f4.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"캐주얼룩","label":"40대 남 1번 · 캐주얼룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"그레이 후디·화이트 티·블루 청바지·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_40s_1_f5","file":"m_40s_1_f5.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"여행룩","label":"40대 남 1번 · 여행룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"베이지 바람막이·화이트 티·네이비 치노·화이트 스니커즈·크로스백","style":"travel","unisex":true},{"id":"f_30s_1_h2","file":"f_30s_1_h2.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"긴 생머리","label":"30대 여 1번 · 긴 생머리","face":"부드러운 미소","hair":"검정 긴 생머리","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_h3","file":"f_30s_1_h3.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"포니테일","label":"30대 여 1번 · 포니테일","face":"부드러운 미소","hair":"하이 포니테일","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_h4","file":"f_30s_1_h4.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"웨이브 펌","label":"30대 여 1번 · 웨이브 펌","face":"부드러운 미소","hair":"숄더 웨이브 펌","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_f1","file":"f_30s_1_f1.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"캠핑룩","label":"30대 여 1번 · 캠핑룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"올리브 고프코어 쉘·크림 플리스·카키 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_30s_1_f2","file":"f_30s_1_f2.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"리조트룩","label":"30대 여 1번 · 리조트룩","face":"부드러운 미소","hair":"치넛 단발·썬햇","outfit":"크림 린넨 원피스·밀짚 썬햇·샌들","style":"resort","unisex":true},{"id":"f_30s_1_f3","file":"f_30s_1_f3.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"비즈니스룩","label":"30대 여 1번 · 비즈니스룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"라이트그레이 트위드 재킷·화이트 블라우스·블랙 슬랙스·앵클 부츠","style":"biz","unisex":true},{"id":"f_30s_1_f4","file":"f_30s_1_f4.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"캐주얼룩","label":"30대 여 1번 · 캐주얼룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"데님 재킷·아이보리 후디·카키 와이드 카고 팬츠·화이트 스니커즈","style":"casual","unisex":true},{"id":"f_30s_1_f5","file":"f_30s_1_f5.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"여행룩","label":"30대 여 1번 · 여행룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"크림 니트 카디건·화이트 캐미솔·라이트블루 와이드 청바지·화이트 스니커즈·블랙 크로스백","style":"travel","unisex":true}],"bands":[{"key":"infant","a":0,"b":4,"label":"영유아 0~4세","chip":"영유아","rep":3},{"key":"kid","a":5,"b":10,"label":"유치원·초등 저 5~10세","chip":"초등 저","rep":8},{"key":"10s","a":11,"b":19,"label":"초등 고·10대 11~19세","chip":"10대","rep":16},{"key":"20s","a":20,"b":29,"label":"20대 20~29세","chip":"20대","rep":25},{"key":"30s","a":30,"b":39,"label":"30대 30~39세","chip":"30대","rep":32},{"key":"40s","a":40,"b":49,"label":"40대 40~49세","chip":"40대","rep":43},{"key":"50s","a":50,"b":59,"label":"50대 50~59세","chip":"50대","rep":54},{"key":"senior","a":60,"b":100,"label":"60·70대+ 60~100세","chip":"60·70대+","rep":68}],"styles":[["all","전체"],["camp","캠핑·고프코어"],["travel","트렌치·여행"],["casual","데님·니트·후디"],["minimal","미니멀·슬랙스"],["resort","리조트"],["biz","비즈니스"],["street","스트릿·스포티"]]};
+
+/* ========================================================================
+   v10.20 완성형 도트 캐릭터 V1020 — 8단계 연령 × 남/여 × 각 5명 = 80명 + 변신 8종
+   · 100% 완성형 스프라이트 WebP(assets/pixel/chars_v1020/<id>.webp, 192×192 투명)
+     — 레이어 조립(파츠 겹치기) 없음. 얼굴·헤어·옷이 한 장에 완성된 그림만 쓴다.
+   · 연령대: 영유아 0~4 / 유치원·초등 저 5~10 / 초등 고·10대 11~19 / 20대 / 30대 / 40대 / 50대 / 60·70대+ 60~100
+   · 0~19세: 그 나이대·성별 전용 인물만 / 20세 이상(성인): 내 나이 추천 + 성인 공용 코디(unisex) + 전체 보기
+   · 대표 인물 변신: 40대 남 1번 — 헤어 4종(기본·크롭컷·웨이브 펌·볼캡) + 패션 6종(기본·캠핑·리조트·비즈니스·캐주얼·여행)
+   ======================================================================== */
+var V1020 = (function () {
+  'use strict';
+  var D = V1020_DATA || { base: 'assets/pixel/chars_v1020/', chars: [], bands: [], styles: [] };
+  var BASE = D.base;
+  var CHARS = D.chars;
+  var BY_ID = {};
+  CHARS.forEach(function (c) { BY_ID[c.id] = c; });
+  var BANDS = D.bands;
+  var BAND_BY_KEY = {};
+  BANDS.forEach(function (b) { BAND_BY_KEY[b.key] = b; });
+  var STYLES = D.styles;
+  var STYLE_LABEL = {};
+  STYLES.forEach(function (s) { STYLE_LABEL[s[0]] = s[1]; });
+  var ADULT_KEYS = { '20s': 1, '30s': 1, '40s': 1, '50s': 1, 'senior': 1 };
+  var LEGACY_BAND = { child: 'kid', kid: 'kid', infant: 'infant', '10s': '10s', '10대': '10s', '20s': '20s', '30s': '30s', '30s40s': '30s', '40s': '40s', '50s': '50s', '50plus': '50s', '50대+': '50s', '60s': 'senior', '70s': 'senior', senior: 'senior', '60대': 'senior', '70대': 'senior', '70대 이상': 'senior', '유아': 'infant', '어린이': 'kid' };
+
+  function clampAge(n) {
+    n = Math.round(Number(n));
+    if (!isFinite(n)) { return 32; }
+    return Math.max(0, Math.min(100, n));
+  }
+  function bandByKey(key) { return BAND_BY_KEY[key] || BAND_BY_KEY['30s']; }
+  function bandOfAge(ageN) {
+    var a = clampAge(ageN);
+    for (var i = 0; i < BANDS.length; i += 1) { if (a >= BANDS[i].a && a <= BANDS[i].b) { return BANDS[i]; } }
+    return BANDS[BANDS.length - 1];
+  }
+  function normBand(x) {
+    if (typeof x === 'number') { return bandOfAge(x).key; }
+    var s = String(x === undefined || x === null ? '' : x).trim();
+    if (BAND_BY_KEY[s]) { return s; }
+    if (LEGACY_BAND[s]) { return LEGACY_BAND[s]; }
+    var n = Number(s);
+    if (s !== '' && isFinite(n)) { return bandOfAge(n).key; }
+    return '30s';
+  }
+  function bandToAge(band) { return bandByKey(normBand(band)).rep; }
+  function bandLabelOf(band) { return bandByKey(normBand(band)).label; }
+  function bandChipOf(band) { return bandByKey(normBand(band)).chip; }
+  function isAdult(band) { return !!ADULT_KEYS[normBand(band)]; }
+  function byId(id) { return BY_ID[id] || null; }
+  function url(id) { var c = BY_ID[id]; return BASE + (c ? c.file : (id + '.webp')); }
+  function baseOf(id) { var c = BY_ID[id]; return c ? c.base : id; }
+  function ownBasePool(gender, band) {
+    var g = gender === 'female' ? 'female' : 'male', b = normBand(band);
+    return CHARS.filter(function (c) { return c.variant === '' && c.gender === g && c.band === b; });
+  }
+  function allowed(id, gender, band) {
+    var c = BY_ID[id];
+    if (!c) { return false; }
+    if (isAdult(c.band)) { return true; }
+    return c.gender === (gender === 'female' ? 'female' : 'male') && c.band === normBand(band);
+  }
+  function hashSeed(s) {
+    var h = 2166136261;
+    String(s).split('').forEach(function (ch) { h ^= ch.charCodeAt(0); h = (h * 16777619) >>> 0; });
+    return h >>> 0;
+  }
+  function defaultId(gender, band) {
+    var p = ownBasePool(gender, band);
+    return p.length ? p[0].id : CHARS[0].id;
+  }
+  function resolveId(choice, gender, band, seed) {
+    var want = (choice && typeof choice === 'object') ? String(choice.sprite || '') : '';
+    if (want && allowed(want, gender, band)) { return want; }
+    var p = ownBasePool(gender, band);
+    if (!p.length) { return CHARS[0].id; }
+    if (!seed) { return p[0].id; }
+    return p[hashSeed(seed + ':' + gender + ':' + normBand(band)) % p.length].id;
+  }
+  function randomId(gender, band, seed, excludeId) {
+    var p = ownBasePool(gender, band);
+    if (!p.length) { return CHARS[0].id; }
+    var cand = p.filter(function (c) { return c.id !== excludeId; });
+    if (!cand.length) { cand = p; }
+    if (cand.length === 1) { return cand[0].id; }
+    var idx;
+    if (seed) { idx = hashSeed([seed, gender, normBand(band), excludeId || '', Date.now()].join(':')) % cand.length; }
+    else { idx = Math.floor(Math.random() * cand.length); }
+    return cand[idx].id;
+  }
+  /* 변신: 기본(그 인물) + 헤어 변형들 + 패션 변형들 */
+  function variantsOf(baseId) {
+    var base = BY_ID[baseId];
+    if (!base) { return { hair: [], fashion: [] }; }
+    var hair = [{ id: base.id, label: '기본', variant: 'base' }];
+    var fashion = [{ id: base.id, label: '기본', variant: 'base' }];
+    CHARS.forEach(function (c) {
+      if (c.base !== base.id || !c.variant) { return; }
+      if (c.variant === 'hair') { hair.push({ id: c.id, label: c.variantLabel, variant: 'hair' }); }
+      if (c.variant === 'fashion') { fashion.push({ id: c.id, label: c.variantLabel, variant: 'fashion' }); }
+    });
+    return { hair: hair, fashion: fashion };
+  }
+  function hasVariants(baseId) {
+    var v = variantsOf(baseId);
+    return v.hair.length > 1 || v.fashion.length > 1;
+  }
+  function unisexPool(style) {
+    var st = style || 'all';
+    return CHARS.filter(function (c) { return isAdult(c.band) && c.unisex && (st === 'all' || c.style === st); });
+  }
+  function allAdultPool(style) {
+    var st = style || 'all';
+    return CHARS.filter(function (c) { return isAdult(c.band) && (st === 'all' || c.style === st); });
+  }
+  function styleLabel(k) { return STYLE_LABEL[k] || k; }
+  function tagLabel(style) { return STYLE_LABEL[style] || style; }
+  function descForId(id) {
+    var c = BY_ID[id];
+    if (!c) { return ''; }
+    var g = c.gender === 'female' ? '여성' : '남성';
+    var ageTxt = c.band === 'senior' ? '60·70대+' : (c.band === '10s' ? '10대' : (c.band === 'kid' ? '초등 저' : (c.band === 'infant' ? '영유아' : c.band)));
+    var head = c.variant ? (c.variant === 'hair' ? '헤어 변신' : '패션 갈아입기') : '';
+    return ageTxt + ' ' + g + (head ? ' · ' + head + ' ' + c.variantLabel : '') + ' · ' + c.face + ' · ' + c.hair + ' · ' + c.outfit;
+  }
+  function titleOf(id) {
+    var c = BY_ID[id];
+    if (!c) { return ''; }
+    return c.label + ' · ' + tagLabel(c.style);
+  }
+  function labelOf(id) { var c = BY_ID[id]; return c ? c.label : ''; }
+  function sexOf(id) { var c = BY_ID[id]; return c ? (c.gender === 'female' ? '여성' : '남성') : ''; }
+  function baseShortOf(id) {
+    var b = baseOf(id);
+    if (b === 'm_40s_1') { return '40대 남 1번'; }
+    if (b === 'f_30s_1') { return '30대 여 1번'; }
+    return labelOf(b);
+  }
+  function bandShortOf(id) {
+    var c = BY_ID[id];
+    if (!c) { return ''; }
+    return { infant: '영유아', kid: '초등 저', '10s': '10대', '20s': '20대', '30s': '30대', '40s': '40대', '50s': '50대', senior: '60·70대+' }[c.band] || c.band;
+  }
+  function renderHtml(sp, opts) {
+    opts = opts || {};
+    var size = Math.max(8, Math.round(Number(opts.size) || 48));
+    var id = sp && sp.spriteId;
+    var cls = 'dot-char dot-px dot-sprite15 dot-hi15 v20-sprite' + (opts.className ? ' ' + opts.className : '');
+    var a11y = opts.hidden ? ' aria-hidden="true"' : ' role="img" aria-label="' + String(descForId(id)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') + ' 도트 캐릭터"';
+    return '<img class="' + cls + '" src="' + url(id) + '" width="' + size + '" height="' + size + '" alt="" draggable="false" decoding="sync"' + a11y + '>';
+  }
+  var AGES_CHIPS = BANDS.map(function (b) { return [b.key, b.label.replace(/\s*\d.*$/, '') || b.chip]; });
+  return {
+    BASE: BASE, CHARS: CHARS, BY_ID: BY_ID, BANDS: BANDS, STYLES: STYLES, STYLE_LABEL: STYLE_LABEL, AGES_CHIPS: AGES_CHIPS,
+    clampAge: clampAge, bandByKey: bandByKey, bandOfAge: bandOfAge, normBand: normBand, bandToAge: bandToAge,
+    bandLabelOf: bandLabelOf, bandChipOf: bandChipOf, isAdult: isAdult,
+    byId: byId, url: url, baseOf: baseOf, ownBasePool: ownBasePool, allowed: allowed,
+    defaultId: defaultId, resolveId: resolveId, randomId: randomId,
+    variantsOf: variantsOf, hasVariants: hasVariants, unisexPool: unisexPool, allAdultPool: allAdultPool,
+    styleLabel: styleLabel, tagLabel: tagLabel, descForId: descForId, titleOf: titleOf, labelOf: labelOf,
+    sexOf: sexOf, bandShortOf: bandShortOf, baseShortOf: baseShortOf, renderHtml: renderHtml,
+    counts: function () {
+      var base = 0, hair = 0, fashion = 0;
+      CHARS.forEach(function (c) { if (!c.variant) { base += 1; } else if (c.variant === 'hair') { hair += 1; } else if (c.variant === 'fashion') { fashion += 1; } });
+      return { total: CHARS.length, base: base, hair: hair, fashion: fashion, unisex: CHARS.filter(function (c) { return c.unisex; }).length };
+    }
+  };
+}());
+
+/* ---------- DotChar 전면 교체: v20 완성형 스프라이트 스펙만 사용 ---------- */
+(function () {
+  'use strict';
+  if (typeof DotChar === 'undefined' || !DotChar) { return; }
+  var DC = DotChar;
+  var _r = DC.render, _d = DC.descFor, _u = DC.specUrl, _s = DC.specSig;
+  DC.AGES = V1020.AGES_CHIPS;
+  DC.normAge = function (a) { return V1020.normBand(a); };
+  DC.ageLabel = function (a) { return V1020.bandLabelOf(a); };
+  DC.choiceFor = function (gender, age, seed) { return { sprite: V1020.resolveId(null, gender, V1020.normBand(age), seed) }; };
+  DC.sanitizeChoice = function (c, gender, age, seed) { return { sprite: V1020.resolveId(c, gender, V1020.normBand(age), seed) }; };
+  DC.specFromChoice = function (choice, gender, age, seed, deco, tone) {
+    var g = gender === 'female' ? 'female' : 'male';
+    var band = V1020.normBand(typeof age === 'number' ? V1020.bandOfAge(age).key : age);
+    var id = V1020.resolveId(choice, g, band, seed);
+    return { v: 20, spriteId: id, gender: g, age: band, ageN: V1020.bandToAge(band), tone: (DC.sanitizeTone ? DC.sanitizeTone(tone) : ''), choice: { sprite: id } };
+  };
+  DC.specFor = function (gender, age, seed) { return DC.specFromChoice(null, gender, age, seed); };
+  DC.specFromLook = function (look) { return DC.specFromChoice(look && look.choice ? look.choice : null, look && look.gender, look && look.ageN !== undefined ? look.ageN : (look && look.age), look && look.seed); };
+  DC.randomLook = function (gender, age, level, seed, theme, excludeId) {
+    var g = gender === 'female' ? 'female' : 'male';
+    var band = V1020.normBand(age);
+    var sd = seed || DC.randomSeed();
+    var id = V1020.randomId(g, band, sd, excludeId);
+    return { choice: { sprite: id }, deco: {}, tone: '', seed: sd };
+  };
+  DC.descFor = function (sp) { if (sp && sp.v === 20) { return V1020.descForId(sp.spriteId); } return _d(sp); };
+  DC.specUrl = function (sp) { if (sp && sp.v === 20) { return V1020.url(sp.spriteId); } return _u(sp); };
+  DC.specSig = function (sp) { if (sp && sp.v === 20) { return 'v20:' + sp.spriteId; } return _s(sp); };
+  DC.render = function (sp, opts) { if (sp && sp.v === 20) { return V1020.renderHtml(sp, opts || {}); } return _r(sp, opts); };
+  DC.spriteFile = function (gender, age) {
+    var cur = DC.current ? DC.current() : null;
+    var g = gender === 'female' ? 'female' : 'male', b = V1020.normBand(age);
+    if (cur && cur.spriteId && cur.gender === g && cur.age === b) { return cur.spriteId + '.webp'; }
+    return V1020.defaultId(g, b) + '.webp';
+  };
+  DC.ALL_UNLOCKS = (DC.ALL_UNLOCKS || []).filter(function (u) { return u.emoji !== '🧍'; });
+  DC.CHARS_V1020 = V1020.CHARS;
+  DC.VERSION = 'v10.20';
+}());
+
+
 
 var TripMap = (function () {
   'use strict';
@@ -9571,7 +9826,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.19';
+  var APP_VERSION = 'v10.20';
   var APP_VERSION_DATE = '2026-12-25';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -14956,8 +15211,8 @@ var TripStore = (function () {
     }).join('') + '</div></div>';
     h += '<button type="button" class="char-random" id="mate-reroll" style="width:100%;justify-content:center;min-height:42px">🎲 랜덤 뽑기 (나이·성별 유지)</button>';
     var mdlvl = xpLevelInfo(xpState.total).level;
-    var mcur = (d.choice && d.choice.sprite) || V1015.resolveId(d.choice, d.gender, d.age, d.seed);
-    h += '<div class="look-sec"><p class="look-lab">도트 캐릭터 고르기 <small>' + V1015.pool(d.gender, d.age, 'all').length + '종 · 잠긴 캐릭터는 🔒 Lv.N</small></p><div class="v15-grid" id="mate-sprite-grid">' + v1015SpriteCardsHtml(d.gender, d.age, mcur, 'all', 'data-mate-sprite', mdlvl) + '</div></div>';
+    var mcur = (d.choice && d.choice.sprite) || V1020.resolveId(d.choice, d.gender, d.age, d.seed);
+    h += '<div class="look-sec"><p class="look-lab">완성형 도트 캐릭터 고르기 <small>' + V1020.ownBasePool(d.gender, d.age).length + '종 · 그 나이·성별 전용</small></p><div class="v15-grid" id="mate-sprite-grid">' + v1020MateCardsHtml(d.gender, d.age, mcur, 'data-mate-sprite') + '</div></div>';
     h += '<div class="mate-editor-acts"><button type="button" class="px-btn primary" id="mate-save">' + (d.idx >= 0 ? '수정 저장' : '동행 추가') + '</button><button type="button" class="px-btn" id="mate-cancel">취소</button></div>';
     h += '</div>';
     return h;
@@ -15588,10 +15843,10 @@ var TripStore = (function () {
       if (mateDraft) {
         syncMateDraftFromDom();
         var mspId = msp.getAttribute('data-mate-sprite');
-        var mspC = V1015.byId(mspId);
+        var mspC = V1020.byId(mspId);
         var mlvl = xpLevelInfo(xpState.total).level;
         var mcurId = mateDraft.choice && mateDraft.choice.sprite;
-        if (mspC && !V1015.validFor(mspId, mateDraft.gender, mateDraft.age)) { return; }
+        if (mspC && !V1020.allowed(mspId, mateDraft.gender, mateDraft.age)) { return; }
         if (mspC && (mspC.unlockLevel || 1) > mlvl && mcurId !== mspId) { showToast('🔒 ' + mspC.label + '은 Lv.' + mspC.unlockLevel + '에서 해금돼요'); return; }
         mateDraft.choice = { sprite: mspId };
         renderMatesPane();
@@ -15614,16 +15869,16 @@ var TripStore = (function () {
       syncMateDraftFromDom();
       var mcurS = mateDraft.choice && mateDraft.choice.sprite;
       mateDraft.seed = DotChar.randomSeed();
-      mateDraft.choice = { sprite: V1015.randomId(mateDraft.gender, mateDraft.age, xpLevelInfo(xpState.total).level, mateDraft.seed, 'all', mcurS) };
+      mateDraft.choice = { sprite: V1020.randomId(mateDraft.gender, mateDraft.age, mateDraft.seed, mcurS) };
       renderMatesPane();
       return;
     }
     var mrel = t.closest('[data-mate-rel]');
     if (mrel) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.rel = mrel.getAttribute('data-mate-rel'); renderMatesPane(); } return; }
     var mg = t.closest('[data-mate-gender]');
-    if (mg) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.gender = mg.getAttribute('data-mate-gender'); mateDraft.choice = { sprite: V1015.defaultId(mateDraft.gender, mateDraft.age) }; renderMatesPane(); } return; }
+    if (mg) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.gender = mg.getAttribute('data-mate-gender'); mateDraft.choice = { sprite: V1020.defaultId(mateDraft.gender, mateDraft.age) }; renderMatesPane(); } return; }
     var ma = t.closest('[data-mate-age]');
-    if (ma) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.age = DotChar.normAge(ma.getAttribute('data-mate-age')); mateDraft.choice = { sprite: V1015.defaultId(mateDraft.gender, mateDraft.age) }; renderMatesPane(); } return; }
+    if (ma) { if (mateDraft) { syncMateDraftFromDom(); mateDraft.age = DotChar.normAge(ma.getAttribute('data-mate-age')); mateDraft.choice = { sprite: V1020.defaultId(mateDraft.gender, mateDraft.age) }; renderMatesPane(); } return; }
     var mlf = t.closest('[data-mlook-f]');
     if (mlf) { if (mateDraft) { syncMateDraftFromDom(); applyLookFieldTo(mateDraft, mlf.getAttribute('data-mlook-f'), mlf.getAttribute('data-v')); renderMatesPane(); } return; }
     var mdc = t.closest('[data-mdeco-opt]');
@@ -21441,8 +21696,8 @@ var TripStore = (function () {
     h += '<img class="room-bg" src="' + sp0.bg + '" alt="' + escAttr(sp0.desc) + ' 16비트 도트 배경" draggable="false">';
     h += '<div class="room-props" aria-hidden="true">' + v1015RoomPropsHtml() + '</div>';
     h += '<div class="room-hero-top"><b>🏠 나의 공간</b><span class="room-lv">Lv.' + lvl + ' · ' + escHtml(xpTitle(lvl)) + '</span></div>';
-    h += '<div class="room-bubble">DAY ' + (d + 1) + ' 코디<br>' + escHtml(v1013OotdSummary(d)) + '</div>';
-    h += '<div class="room-char"><span class="sc-bob">' + DotChar.render(spec, { size: 112, hidden: true, className: 'room-me-svg' }) + '</span></div>';
+    h += '<div class="room-bubble" title="' + escAttr('DAY ' + (d + 1) + ' 코디 · ' + v1013OotdSummary(d)) + '"><b class="rb-h">DAY ' + (d + 1) + ' 코디</b><span class="rb-sub">' + escHtml((charState ? charState.ageN : '') + '세 · ' + V1020.bandLabelOf(charState ? charState.age : '30s') + ' ' + (charState && charState.gender === 'female' ? '여성' : '남성')) + '</span><span class="rb-sum">' + escHtml(v1013OotdSummary(d)) + '</span></div>';
+    h += '<div class="room-char"><span class="sc-bob">' + DotChar.render(spec, { size: 130, hidden: true, className: 'room-me-svg' }) + '</span></div>';
     h += '</div><div class="room-hero-foot"><span>👗 옷장 · 🧳 열린 캐리어</span><span>챙긴 코디 <b class="room-pack-inline">' + packedN + '/' + total + '일</b></span></div></div>';
     h += v1015SpaceTabsHtml();
     h += '</div>';
@@ -21467,7 +21722,7 @@ var TripStore = (function () {
       '<p class="room-hint">배경 위에 켜고 끌 수 있어요 · 잠긴 소품은 <b>🔒 Lv.N</b> (내 레벨 Lv.' + lvl + ') · 켠 소품은 이 기기에 저장돼요</p></section>';
     h += '<section class="room-sec" id="room-wardrobe-sec"><div class="room-sec-head"><b>👗 옷장 — DAY ' + (d + 1) + ' 코디 입어보기</b><button type="button" class="v13-rand" id="room-random-btn" data-room-random="1">🎲 랜덤 코디</button></div>';
     h += '<div class="v13-room-btns"><button type="button" class="px-btn primary" data-room-look="' + d + '">🎨 지금 내 캐릭터를 이 날 OOTD로</button><button type="button" class="px-btn" data-room-copy="' + d + '">↩ 기본 코디로 되돌리기</button></div>';
-    h += '<p class="room-hint">캐릭터를 누르면 바로 <b>DAY ' + (d + 1) + '</b> 코디로 저장되고 캐리어에 담겨요. 잠긴 캐릭터는 <b>🔒 Lv.N</b>으로 미리 볼 수 있어요. (내 레벨 Lv.' + lvl + ')</p>';
+    h += '<p class="room-hint">인물·헤어·패션을 누르면 <b>내 캐릭터 · 지도 핀 · 만화컷 · 나의 공간 · DAY별 OOTD</b>에 바로 적용돼요. 위 <b>[지금 내 캐릭터를 이 날 OOTD로]</b>를 누르면 <b>DAY ' + (d + 1) + '</b> 코디로 고정되고 캐리어에 담겨요.</p>';
     h += '<div class="room-wardrobe" id="room-wardrobe">' + v1013RoomWardrobeHtml(d) + '</div>';
     h += '</section>';
     h += '</div>';
@@ -22433,88 +22688,7 @@ var TripStore = (function () {
     cloudQueuePush();
   }
 
-  /* ---------- 에디터 UI ---------- */
-  function v1018SyncAgeUi(rec) {
-    if (!rec) { return; }
-    var inp = byId('v18-age-input');
-    if (inp) { inp.value = String(rec.ageN); }
-    var stg = V1018.stageFor(rec.ageN);
-    var bd = byId('v18-age-band');
-    if (bd) { bd.textContent = V1018.bandLabel(rec.ageN) + ' · 키 ' + Math.round(stg.s * 100) + '%'; }
-    all('[data-v18-ageband]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v18-ageband') === stg.key ? 'true' : 'false'); });
-  }
-  function v1018CardHtml(slot, o, cur) {
-    var on = cur === o.id;
-    return '<button type="button" class="v18-card' + (on ? ' on' : '') + '" data-v18-part="' + slot + ':' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(V1018.SLOT_LABEL[slot] + ' ' + o.name + (o.style && o.style !== 'all' ? ' · ' + v1018StyleLabel(o.style) : '')) + '">' +
-      '<span class="v18-thumb"><img src="' + V1018.url(o.id) + '" alt="" loading="lazy" draggable="false"></span>' +
-      '<span class="v18-card-n">' + escHtml(o.name) + '</span></button>';
-  }
-  function v1018SlotBlock(slot, cur) {
-    var allList = V1018.SLOTS[slot];
-    var list = allList.filter(function (o) { return v1018Style === 'all' || o.style === v1018Style || o.style === 'all'; });
-    var h = '<div class="v18-slot" data-v18-slot="' + slot + '"><p class="v18-slot-h"><span>' + escHtml(V1018.SLOT_LABEL[slot]) + '</span><small>' + list.length + '종' + (v1018Style !== 'all' ? ' · ' + v1018StyleLabel(v1018Style) : '') + ' · 전체 ' + allList.length + '종</small></p><div class="v18-grid">';
-    if (V1018.SLOT_NONE[slot]) {
-      h += '<button type="button" class="v18-card none' + (!cur ? ' on' : '') + '" data-v18-part="' + slot + ':" aria-pressed="' + (!cur ? 'true' : 'false') + '" aria-label="' + escAttr(V1018.SLOT_LABEL[slot] + ' 없음') + '"><span class="v18-thumb"></span><span class="v18-card-n">없음</span></button>';
-    }
-    list.forEach(function (o) { h += v1018CardHtml(slot, o, cur); });
-    if (!list.length) { h += '<p class="v18-empty">이 스타일 필터에 맞는 아이템이 없어요. [전체]로 바꿔 보세요.</p>'; }
-    h += '</div></div>';
-    return h;
-  }
-  function v1018BasePanel(rec) {
-    var parts = V1018.sanitizeParts(rec.parts, rec.gender);
-    var stg = V1018.stageFor(rec.ageN);
-    var h = '<div class="v18-slot"><p class="v18-slot-h"><span>모드</span><small>레이어 조립 125종 · 나이 단계 기본 전신 16종</small></p><div class="v18-mode-row">';
-    h += '<button type="button" class="v18-mode' + (rec.mode !== 'base' ? ' on' : '') + '" data-v18-mode="doll" aria-pressed="' + (rec.mode !== 'base' ? 'true' : 'false') + '">👕 레이어 조립<small>파츠를 골라 입히기</small></button>';
-    h += '<button type="button" class="v18-mode' + (rec.mode === 'base' ? ' on' : '') + '" data-v18-mode="base" aria-pressed="' + (rec.mode === 'base' ? 'true' : 'false') + '">🧍 기본 전신<small>나이 단계 전신 8종</small></button>';
-    h += '</div></div>';
-    if (rec.mode === 'base') {
-      var curB = V1018.baseIdFor(rec.gender, rec.ageN);
-      h += '<div class="v18-slot"><p class="v18-slot-h"><span>기본 전신 (나이 단계)</span><small>' + (rec.gender === 'female' ? '여성' : '남성') + ' 8종</small></p><div class="v18-base-grid">';
-      (V1018.LIST[rec.gender === 'female' ? 'base_f' : 'base_m'] || []).forEach(function (o) {
-        var on = o.id === curB;
-        h += '<button type="button" class="v18-base-card' + (on ? ' on' : '') + '" data-v18-base="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(o.name) + '"><img src="' + V1018.url(o.id) + '" alt="" loading="lazy" draggable="false"><b>' + escHtml(o.name.replace(/\s*\(.*\)/, '')) + '</b></button>';
-      });
-      h += '</div><p class="v18-empty">기본 전신을 누르면 그 나이대로 바뀌어요 · 위 나이 칸에 0~100세를 직접 넣어도 돼요.</p></div>';
-    } else {
-      h += v1018SlotBlock('body', parts.body);
-    }
-    h += '<p class="v18-scale-note">지금 <b>' + rec.ageN + '세 · ' + escHtml(V1018.bandLabel(rec.ageN)) + '</b> · 키 비율 ' + Math.round(stg.s * 100) + '% · 머리 비율 ' + Math.round(stg.k * 100) + '% — 어릴수록 머리가 크고 키가 작아요. 모든 헤어·모자·옷·소품은 나이·성별 제한 없이 입힐 수 있어요.</p>';
-    return h;
-  }
-  function v1018LookEditorHtml(rec) {
-    var parts = V1018.sanitizeParts(rec.parts, rec.gender);
-    var h = '<div class="v18-ed" id="v18-ed" data-cat="' + v1018Cat + '">';
-    h += '<div class="look-sec v14-rand-sec v18-top"><button type="button" class="char-random big" data-char-random="1">🎲 랜덤 뽑기 (나이·성별 유지)</button>' +
-      '<p class="v14-rand-note"><b>' + rec.ageN + '세 · ' + escHtml(V1018.bandLabel(rec.ageN)) + ' ' + (rec.gender === 'female' ? '여성' : '남성') + '</b> 고정 · 나이·성별은 그대로 두고 체형·얼굴·헤어·의상·소품만 랜덤 조합해요. (파츠 125종 · 조합 1,000+)</p></div>';
-    h += '<div class="v18-tabs" role="tablist" aria-label="꾸미기 카테고리">' + V1018_CATS.map(function (c) {
-      return '<button type="button" class="v18-tab' + (v1018Cat === c[0] ? ' on' : '') + '" role="tab" data-v18-cat="' + c[0] + '" aria-selected="' + (v1018Cat === c[0] ? 'true' : 'false') + '">' + escHtml(c[1]) + '</button>';
-    }).join('') + '</div>';
-    h += '<div class="v18-filter" role="group" aria-label="스타일 필터">' + V1018.STYLES.map(function (s) {
-      return '<button type="button" class="v18-style' + (v1018Style === s[0] ? ' on' : '') + '" data-v18-style="' + s[0] + '" aria-pressed="' + (v1018Style === s[0] ? 'true' : 'false') + '">' + escHtml(s[1]) + '</button>';
-    }).join('') + '</div>';
-    h += '<div class="v18-panel" id="v18-panel">';
-    if (v1018Cat === 'base') { h += v1018BasePanel(rec); }
-    else if (v1018Cat === 'face') { h += v1018SlotBlock('head', parts.head) + v1018SlotBlock('eyes', parts.eyes) + v1018SlotBlock('mouth', parts.mouth); }
-    else if (v1018Cat === 'hair') { h += v1018SlotBlock('hair', parts.hair); }
-    else if (v1018Cat === 'acc') { h += v1018SlotBlock('hat', parts.hat) + v1018SlotBlock('glasses', parts.glasses) + v1018SlotBlock('headset', parts.headset) + v1018SlotBlock('neck', parts.neck); }
-    else if (v1018Cat === 'top') { h += v1018SlotBlock('top', parts.top); }
-    else if (v1018Cat === 'bottom') { h += v1018SlotBlock('bottom', parts.bottom); }
-    else if (v1018Cat === 'shoes') { h += v1018SlotBlock('shoes', parts.shoes) + v1018SlotBlock('item', parts.item); }
-    h += '</div>';
-    h += '</div>';
-    return h;
-  }
-  function renderLookEditor() {
-    var box = byId('look-editor');
-    if (!box || !charState) { return; }
-    var cm = byId('char-modal');
-    var panel = cm ? cm.querySelector('.modal-panel') : null;
-    var top = panel ? panel.scrollTop : 0;
-    box.innerHTML = v1018LookEditorHtml(charState);
-    if (panel) { panel.scrollTop = top; }
-    v1018SyncAgeUi(charState);
-  }
+  /* v10.20: v10.18 레이어 조립 에디터(모드 토글·파츠 그리드) 제거 — 완성형 도트 편집기(v1020)가 대신한다 */
 
   /* ---------- 📋 여행 일정 전체 보기: 1열 · 2×2 · 2×3 · 2×4 레이아웃 ---------- */
   var V1018_ALL_LIST_KEY = BASE + 'allListLayout';
@@ -23824,192 +23998,442 @@ var TripStore = (function () {
     return '';
   }
 
-  /* ========================================================================
-     v10.19: 프로필(내 여행 캐릭터) = 초기 기본 정보만 · 🏠 나의 공간 = 옷장·패션·헤어·모자·소품
-     + 아이템 나이대(ageBand)·성별 메타 · 기본 '내 나이·성별 추천' 필터 + '전체 보기'
-     ======================================================================== */
-  /* [minAge, maxAge, gender('u'|'m'|'f')] — 표에 없으면 [0,100,'u'] */
-  var V1019_FIT = {
-    mouth_beard: [20, 100, 'm'], mouth_mustache: [20, 100, 'm'],
-    hair_m1: [0, 100, 'm'], hair_m2: [0, 100, 'm'], hair_m3: [0, 100, 'm'], hair_m4: [0, 100, 'm'], hair_w10: [0, 100, 'm'],
-    hair_f1: [0, 100, 'f'], hair_f2: [0, 100, 'f'], hair_f3: [0, 100, 'f'], hair_f4: [0, 100, 'f'],
-    hair_w2: [0, 100, 'f'], hair_w3: [0, 100, 'f'], hair_w4: [0, 100, 'f'], hair_w5: [0, 100, 'f'], hair_w6: [0, 100, 'f'], hair_w8: [0, 100, 'f'], hair_w9: [0, 100, 'f'],
-    hat_beret: [3, 100, 'u'], hat_sunhat: [0, 100, 'f'],
-    glasses_sun: [5, 100, 'u'], glasses_round: [3, 100, 'u'], headset_1: [8, 100, 'u'], headset_2: [8, 100, 'u'],
-    neck_ribbon: [0, 100, 'f'], neck_scarf3: [14, 100, 'u'],
-    top_leather: [10, 100, 'u'], top_varsity: [8, 100, 'u'], top_shirt: [10, 100, 'u'], top_trench: [16, 100, 'u'],
-    top_shell: [5, 100, 'u'], top_utilvest: [16, 100, 'u'], top_anorak: [5, 100, 'u'], top_hawaii: [5, 100, 'u'],
-    top_dress: [0, 100, 'f'], top_track: [5, 100, 'u'], top_blazer: [16, 100, 'u'], top_tweed: [16, 100, 'u'],
-    top_polo: [10, 100, 'u'], top_turtle: [10, 100, 'u'], top_camel: [16, 100, 'u'], top_colorblock: [5, 100, 'u'],
-    top_jersey: [5, 100, 'u'], top_biker: [14, 100, 'u'], top_varsity2: [8, 100, 'u'],
-    btm_cargo: [5, 100, 'u'], btm_skirt: [0, 100, 'f'], btm_dskirt: [0, 100, 'f'], btm_bcargo: [5, 100, 'u'], btm_cargo2: [5, 100, 'u'],
-    shoe_worker: [8, 100, 'u'], shoe_loafer: [10, 100, 'u'], shoe_hiking: [5, 100, 'u'], shoe_dress: [16, 100, 'u'], shoe_combat: [8, 100, 'u'],
-    item_camera: [3, 100, 'u'], item_crossbody: [3, 100, 'u'], item_coffee: [14, 100, 'u'], item_tumbler: [3, 100, 'u'],
-    item_backpack2: [5, 100, 'u'], item_poles: [8, 100, 'u'], item_briefcase: [16, 100, 'u'], item_beltbag: [8, 100, 'u'],
-    item_instax: [5, 100, 'u'], item_guitar: [3, 100, 'u'], item_drone: [8, 100, 'u']
-  };
-  var V1019_CATS = [['face', '얼굴·표정'], ['hair', '헤어'], ['acc', '모자·안경'], ['top', '상의·아우터'], ['bottom', '하의'], ['shoes', '신발·소품']];
-  var v1019Cat = 'top';
-  var v1019Style = 'all';
-  var v1019FitOn = true;
-
-  function v1019FitOf(id) { return V1019_FIT[id] || [0, 100, 'u']; }
-  function v1019Fits(id, ageN, gender) {
-    var f = v1019FitOf(id);
-    var g = gender === 'female' ? 'f' : 'm';
-    return ageN >= f[0] && ageN <= f[1] && (f[2] === 'u' || f[2] === g);
-  }
-  function v1019StyleLabel(k) {
-    for (var i = 0; i < V1018.STYLES.length; i += 1) { if (V1018.STYLES[i][0] === k) { return V1018.STYLES[i][1]; } }
-    return k;
-  }
-  function v1019SlotList(slot) {
-    var allList = V1018.SLOTS[slot] || [];
-    return allList.filter(function (o) {
-      if (v1019Style !== 'all' && !(o.style === v1019Style || o.style === 'all')) { return false; }
-      if (v1019FitOn && !v1019Fits(o.id, charState.ageN, charState.gender)) { return false; }
-      return true;
-    });
-  }
-  function v1019SlotBlock(slot, cur) {
-    var allList = V1018.SLOTS[slot] || [];
-    var list = v1019SlotList(slot);
-    if (!list.length) { return ''; }
-    var h = '<div class="v18-slot" data-v19-slot="' + slot + '"><p class="v18-slot-h"><span>' + escHtml(V1018.SLOT_LABEL[slot]) + '</span><small>' +
-      list.length + '종' + (v1019FitOn ? ' · 추천' : ' · 전체') + ' / 전체 ' + allList.length + '종' + (v1019Style !== 'all' ? ' · ' + v1019StyleLabel(v1019Style) : '') + '</small></p><div class="v18-grid">';
-    if (V1018.SLOT_NONE[slot]) {
-      h += '<button type="button" class="v18-card none' + (!cur ? ' on' : '') + '" data-v19-part="' + slot + ':" aria-pressed="' + (!cur ? 'true' : 'false') + '" aria-label="' + escAttr(V1018.SLOT_LABEL[slot] + ' 없음') + '"><span class="v18-thumb"></span><span class="v18-card-n">없음</span></button>';
-    }
-    list.forEach(function (o) {
-      var on = cur === o.id;
-      var fitTag = '';
-      if (!v1019FitOn) { var ft = v1019FitOf(o.id); if (ft[0] > 0) { fitTag = '<small class="v19-fit-badge">' + ft[0] + '+</small>'; } }
-      h += '<button type="button" class="v18-card' + (on ? ' on' : '') + '" data-v19-part="' + slot + ':' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(V1018.SLOT_LABEL[slot] + ' ' + o.name + (o.style && o.style !== 'all' ? ' · ' + v1019StyleLabel(o.style) : '')) + '">' +
-        '<span class="v18-thumb"><img src="' + V1018.url(o.id) + '" alt="" loading="lazy" draggable="false"></span>' +
-        '<span class="v18-card-n">' + escHtml(o.name) + '</span>' + fitTag + '</button>';
-    });
-    if (!list.length) { h += '<p class="v18-empty">이 조건에 맞는 아이템이 없어요. [전체 보기]나 [전체]를 눌러 보세요.</p>'; }
-    h += '</div></div>';
-    return h;
-  }
-  function v1019FitRowHtml() {
-    if (!charState) { charState = loadCharacter(); }
-    return '<div class="v19-fitrow" role="group" aria-label="나이·성별 추천 필터">' +
-      '<button type="button" class="v19-fit' + (v1019FitOn ? ' on' : '') + '" data-v19-fit="1" aria-pressed="' + (v1019FitOn ? 'true' : 'false') + '">🎯 ' + charState.ageN + '세 ' + (charState.gender === 'female' ? '여성' : '남성') + ' 추천</button>' +
-      '<button type="button" class="v19-fit' + (!v1019FitOn ? ' on' : '') + '" data-v19-fit="0" aria-pressed="' + (!v1019FitOn ? 'true' : 'false') + '">전체 보기</button></div>' +
-      '<p class="v19-fitnote">' + (v1019FitOn ? '내 나이·성별에 맞지 않는 옷·헤어·소품은 숨겨요. [전체 보기]를 누르면 모든 파츠를 입혀 볼 수 있어요.' : '모든 나이·성별 파츠를 보여줘요. [추천]을 누르면 내 나이·성별에 맞는 것만 모아요.') + '</p>';
-  }
-  /* ---------- 설정·프로필 모달: 기본 정보(모드·체형·얼굴형)만 ---------- */
-  function v1019ModalEditorHtml(rec) {
-    var parts = V1018.sanitizeParts(rec.parts, rec.gender);
-    var stg = V1018.stageFor(rec.ageN);
-    var h = '<div class="v19-ed" id="v19-modal-ed">';
-    h += '<div class="v18-slot"><p class="v18-slot-h"><span>보기 방식</span><small>기본 전신 8종 · 레이어 조립 125종</small></p><div class="v18-mode-row">';
-    h += '<button type="button" class="v18-mode' + (rec.mode === 'base' ? ' on' : '') + '" data-v18-mode="base" aria-pressed="' + (rec.mode === 'base' ? 'true' : 'false') + '">🧍 기본 전신<small>추천 · 나이 단계 전신 8종</small></button>';
-    h += '<button type="button" class="v18-mode' + (rec.mode !== 'base' ? ' on' : '') + '" data-v18-mode="doll" aria-pressed="' + (rec.mode !== 'base' ? 'true' : 'false') + '">👕 레이어 조립<small>체형·얼굴형 직접 고르기</small></button>';
-    h += '</div></div>';
-    if (rec.mode === 'base') {
-      var curB = V1018.baseIdFor(rec.gender, rec.ageN);
-      h += '<div class="v18-slot"><p class="v18-slot-h"><span>기본 전신 (나이 단계)</span><small>' + (rec.gender === 'female' ? '여성' : '남성') + ' 8종</small></p><div class="v18-base-grid">';
-      (V1018.LIST[rec.gender === 'female' ? 'base_f' : 'base_m'] || []).forEach(function (o) {
-        var on = o.id === curB;
-        h += '<button type="button" class="v18-base-card' + (on ? ' on' : '') + '" data-v18-base="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(o.name) + '"><img src="' + V1018.url(o.id) + '" alt="" loading="lazy" draggable="false"><b>' + escHtml(o.name.replace(/\s*\(.*\)/, '')) + '</b></button>';
-      });
-      h += '</div><p class="v19-fitnote">기본 전신 스프라이트는 8종(2·5·8·11·16·25·43·68세)이라 <b>30대는 25세</b>, <b>40·50대는 43세</b>, <b>60·70대는 68세</b> 그림을 함께 써요. 레이어 조립을 고르면 나이대별 체형·얼굴형을 직접 바꿀 수 있어요.</p></div>';
-    } else {
-      h += v1019FitRowHtml();
-      h += v1019SlotBlock('body', parts.body);
-      h += v1019SlotBlock('head', parts.head);
-    }
-    h += '<div class="v19-goroom-wrap"><p class="v19-fitnote">👗 <b>옷 · 헤어 · 모자·안경 · 신발 · 여행 소품</b>은 <b>🏠 나의 공간</b>에서 갈아입혀요.</p>' +
-      '<button type="button" class="px-btn primary v19-go-room" data-v19-go-room="1">🏠 나의 공간에서 옷 갈아입기 →</button></div>';
-    h += '<p class="v18-scale-note">지금 <b>' + rec.ageN + '세 · ' + escHtml(V1018.bandLabel(rec.ageN)) + '</b> · 키 비율 ' + Math.round(stg.s * 100) + '% · 머리 비율 ' + Math.round(stg.k * 100) + '% — 어릴수록 머리가 크고 키가 작아요.</p>';
-    h += '</div>';
-    return h;
-  }
-  function renderLookEditor() {
-    var box = byId('look-editor');
-    if (!box || !charState) { return; }
-    var cm = byId('char-modal');
-    var panel = cm ? cm.querySelector('.modal-panel') : null;
-    var top = panel ? panel.scrollTop : 0;
-    box.innerHTML = v1019ModalEditorHtml(charState);
-    if (panel) { panel.scrollTop = top; }
-    try { v1018SyncAgeUi(charState); } catch (eS) { /* 무시 */ }
-  }
-  /* ---------- 🏠 나의 공간: 통합 옷장(패션·헤어·모자·신발·소품) ---------- */
-  function v1019RoomEditorHtml() {
-    if (!charState) { charState = loadCharacter(); }
-    var parts = V1018.sanitizeParts(charState.parts, charState.gender);
-    var CAT_SLOTS = { face: ['head', 'eyes', 'mouth'], hair: ['hair'], acc: ['hat', 'glasses', 'headset', 'neck'], top: ['top'], bottom: ['bottom'], shoes: ['shoes', 'item'] };
-    var skipped = (CAT_SLOTS[v1019Cat] || []).filter(function (sl) { return (V1018.SLOTS[sl] || []).length && !v1019SlotList(sl).length; });
-    var skippedNames = skipped.map(function (sl) { return V1018.SLOT_LABEL[sl]; }).join(' · ');
-    var h = '<div class="v19-ed" id="v19-room-ed">';
-    h += '<div class="room-mode-note">지금 <b>' + charState.ageN + '세 · ' + escHtml(V1018.bandLabel(charState.ageN)) + ' ' + (charState.gender === 'female' ? '여성' : '남성') + '</b>' +
-      (charState.mode === 'base' ? ' · 기본 전신 보기를 쓰는 중이에요. 아래에서 파츠를 하나 고르면 레이어 조립으로 바뀌어요.' : ' · 레이어 조립') + '</div>';
-    h += v1019FitRowHtml();
-    h += '<div class="v18-tabs" role="tablist" aria-label="옷장 카테고리">' + V1019_CATS.map(function (c) {
-      return '<button type="button" class="v18-tab' + (v1019Cat === c[0] ? ' on' : '') + '" role="tab" data-v19-cat="' + c[0] + '" aria-selected="' + (v1019Cat === c[0] ? 'true' : 'false') + '">' + escHtml(c[1]) + '</button>';
-    }).join('') + '</div>';
-    h += '<div class="v18-filter" role="group" aria-label="스타일 필터">' + V1018.STYLES.map(function (s) {
-      return '<button type="button" class="v18-style' + (v1019Style === s[0] ? ' on' : '') + '" data-v19-style="' + s[0] + '" aria-pressed="' + (v1019Style === s[0] ? 'true' : 'false') + '">' + escHtml(s[1]) + '</button>';
-    }).join('') + '</div>';
-    h += '<div class="v18-panel" id="v19-room-panel">';
-    if (v1019Cat === 'face') { h += v1019SlotBlock('head', parts.head) + v1019SlotBlock('eyes', parts.eyes) + v1019SlotBlock('mouth', parts.mouth); }
-    else if (v1019Cat === 'hair') { h += v1019SlotBlock('hair', parts.hair); }
-    else if (v1019Cat === 'acc') { h += v1019SlotBlock('hat', parts.hat) + v1019SlotBlock('glasses', parts.glasses) + v1019SlotBlock('headset', parts.headset) + v1019SlotBlock('neck', parts.neck); }
-    else if (v1019Cat === 'top') { h += v1019SlotBlock('top', parts.top); }
-    else if (v1019Cat === 'bottom') { h += v1019SlotBlock('bottom', parts.bottom); }
-    else if (v1019Cat === 'shoes') { h += v1019SlotBlock('shoes', parts.shoes) + v1019SlotBlock('item', parts.item); }
-    h += '</div>';
-    if (skippedNames) {
-      h += '<p class="v19-skipnote">' + (v1019FitOn ? ('🎯 추천 조건(' + charState.ageN + '세 ' + (charState.gender === 'female' ? '여성' : '남성') + ')에 맞는 아이템이 없어 숨긴 항목: <b>' + escHtml(skippedNames) + '</b> — [전체 보기]를 누르면 볼 수 있어요.') : ('이 스타일 조건에 맞는 아이템이 없어 숨긴 항목: <b>' + escHtml(skippedNames) + '</b> — [전체] 스타일을 눌러 보세요.')) + '</p>';
-    }
-    h += '</div>';
-    return h;
-  }
-  function v1013RoomWardrobeHtml(d) { return v1019RoomEditorHtml(); }
+  /* v10.20: v10.19 레이어 조립 통합 옷장/모달 에디터 제거 — 완성형 도트 편집기(v1020)가 대신한다 */
   function v1019RoomRerender() {
     var sc = byId('hh-scroll');
     var st = sc ? sc.scrollTop : 0;
     try { v1013RenderRoom(); } catch (eR) { /* 무시 */ }
     if (sc) { sc.scrollTop = st; }
   }
-  function initV1019Editor() {
-    doc.addEventListener('click', function (ev) {
-      var t = ev.target;
-      if (!t || !t.closest) { return; }
-      var e1;
-      if ((e1 = t.closest('[data-v19-go-room]'))) {
-        try { closeCharModal(); } catch (e0) { /* 무시 */ }
-        try { closeEditor(); } catch (e2) { /* 무시 */ }
-        try { v10OpenHub(); v10SetHubTab('room'); } catch (e3) { /* 무시 */ }
-        return;
-      }
-      if ((e1 = t.closest('[data-v19-fit]'))) {
-        v1019FitOn = e1.getAttribute('data-v19-fit') === '1';
-        if (charState && charState.mode === 'base') { charState.mode = 'doll'; try { v1018SaveChar(); applyCharacter(); } catch (e4) { /* 무시 */ } }
-        if (byId('char-modal') && byId('char-modal').classList.contains('open')) { renderLookEditor(); }
-        if (byId('room-wardrobe') && !byId('room-wardrobe').closest('[hidden]')) { v1019RoomRerender(); }
-        return;
-      }
-      if ((e1 = t.closest('[data-v19-cat]'))) { v1019Cat = e1.getAttribute('data-v19-cat') || 'top'; if (byId('room-wardrobe')) { v1019RoomRerender(); } return; }
-      if ((e1 = t.closest('[data-v19-style]'))) { v1019Style = e1.getAttribute('data-v19-style') || 'all'; if (byId('room-wardrobe')) { v1019RoomRerender(); } return; }
-      if ((e1 = t.closest('[data-v19-part]'))) {
-        var raw = String(e1.getAttribute('data-v19-part') || '');
-        var i0 = raw.indexOf(':');
-        if (i0 < 0) { return; }
-        var slot = raw.slice(0, i0), id = raw.slice(i0 + 1);
-        var patch = {};
-        patch[slot] = id;
-        if (charState && charState.mode === 'base') { setCharacter({ mode: 'doll' }); }
-        setCharacter({ parts: patch });
-        showToast(id ? (V1018.SLOT_LABEL[slot] + ' · ' + V1018.partName(id)) : (V1018.SLOT_LABEL[slot] + ' 없음'), 1300);
-        if (byId('room-wardrobe') && !byId('room-wardrobe').closest('[hidden]') && !(byId('char-modal') && byId('char-modal').classList.contains('open'))) { v1019RoomRerender(); }
-        return;
-      }
+  function initV1019Editor() { /* v10.20: 레이어 조립 에디터 제거로 등록할 핸들러 없음 */ }
+
+/* ========================================================================
+   v10.20 캐릭터 레코드(v20) · OOTD · 나의 공간 연동 — 완성형 스프라이트만 사용
+   · 레코드: { v:20, gender, ageN(0~100), age(band), seed, choice:{sprite, base}, updatedAt }
+   · 레이어 조립(v18 parts·mode)은 이관 시 버리고, 완성형 스프라이트로 바꾼다.
+   ======================================================================== */
+var V1020_VIEW = 'own';   /* own | unisex | all  (성인 전용) */
+var V1020_STYLE = 'all';
+
+function defaultCharRecord() {
+  return { v: 20, gender: 'male', ageN: 32, age: '30s', seed: 20261221, choice: { sprite: V1020.defaultId('male', '30s'), base: V1020.defaultId('male', '30s') }, updatedAt: 0 };
+}
+function normalizeCharRecord(v) {
+  if (!v || typeof v !== 'object') { return null; }
+  var gender = v.gender === 'female' ? 'female' : 'male';
+  var ageN = v.ageN === undefined ? V1020.bandToAge(v.age) : V1020.clampAge(v.ageN);
+  var band = V1020.bandOfAge(ageN).key;
+  var seed = isFinite(Number(v.seed)) ? ((Number(v.seed) >>> 0) || 20261221) : 20261221;
+  var want = (v.choice && typeof v.choice === 'object') ? String(v.choice.sprite || '') : '';
+  /* 이전 버전(v15·v18) 스프라이트 id 는 v20 카탈로그에 없으므로 그 나이·성별 기본 인물로 이관 */
+  var sprite = V1020.resolveId({ sprite: want }, gender, band, seed);
+  return { v: 20, gender: gender, ageN: ageN, age: band, seed: seed, choice: { sprite: sprite, base: V1020.baseOf(sprite) }, updatedAt: Number(v.updatedAt) || 0 };
+}
+function loadCharacter() {
+  var v = store.get(CHAR_KEY);
+  var rec = normalizeCharRecord(v);
+  if (!rec) {
+    rec = defaultCharRecord();
+    rec.updatedAt = Date.now();
+    store.set(CHAR_KEY, rec);
+    return rec;
+  }
+  var mig = !(v && Number(v.v) === 20 && v.choice && typeof v.choice.sprite === 'string' && V1020.byId(v.choice.sprite));
+  if (mig) { rec.updatedAt = rec.updatedAt || Date.now(); store.set(CHAR_KEY, rec); }
+  return rec;
+}
+function charSpecOf(rec) {
+  rec = rec || charState || loadCharacter();
+  var band = V1020.bandOfAge(rec.ageN);
+  var id = V1020.resolveId(rec.choice, rec.gender, band.key, rec.seed);
+  return { v: 20, spriteId: id, gender: rec.gender, age: band.key, ageN: rec.ageN, tone: '', choice: { sprite: id } };
+}
+function v1020SaveChar() {
+  charState.v = 20;
+  charState.age = V1020.bandOfAge(charState.ageN).key;
+  charState.updatedAt = Date.now();
+  store.set(CHAR_KEY, charState);
+}
+function v1020SyncOotdBands() {
+  if (!charState) { return 0; }
+  var band = V1020.bandOfAge(charState.ageN).key;
+  var cur = (charState.choice && charState.choice.sprite) || '';
+  var n = 0;
+  Object.keys(ootdState.days || {}).forEach(function (k) {
+    var rec = ootdState.days[k];
+    if (!rec) { return; }
+    if (rec.look) { delete rec.look; n += 1; }
+    if (rec.sprite && !V1020.allowed(rec.sprite, charState.gender, band)) { rec.sprite = ''; rec.updatedAt = Date.now(); n += 1; }
+  });
+  if (n) { v1013SaveOotd(); }
+  return n;
+}
+function v1020SyncOotdSprite(prevSprite, nextSprite) {
+  if (!prevSprite || !nextSprite || prevSprite === nextSprite) { return 0; }
+  var n = 0;
+  Object.keys(ootdState.days || {}).forEach(function (k) {
+    var rec = ootdState.days[k];
+    if (rec && rec.sprite && rec.sprite === prevSprite) { rec.sprite = nextSprite; rec.updatedAt = Date.now(); n += 1; }
+  });
+  if (n) { v1013SaveOotd(); }
+  return n;
+}
+function setCharacter(patch) {
+  if (!charState) { charState = loadCharacter(); }
+  patch = patch || {};
+  var msg = '', touched = '';
+  var prevSprite = (charState.choice && charState.choice.sprite) || '';
+  var prevBase = V1020.baseOf(prevSprite);
+  var reroll = false;
+  if (patch.gender === 'male' || patch.gender === 'female') {
+    if (charState.gender !== patch.gender) {
+      charState.gender = patch.gender;
+      reroll = true;
+      msg = (patch.gender === 'female' ? '여성' : '남성') + '으로 바꿨어요';
+    }
+  }
+  if (patch.ageN !== undefined || patch.age !== undefined) {
+    var na = patch.ageN !== undefined ? V1020.clampAge(patch.ageN) : V1020.bandToAge(patch.age);
+    if (charState.ageN !== na) {
+      charState.ageN = na;
+      reroll = true;
+      msg = na + '세 · ' + V1020.bandLabelOf(V1020.bandOfAge(na).key);
+    }
+  }
+  if (reroll) {
+    charState.seed = (DotChar.randomSeed ? DotChar.randomSeed() : Math.floor(Math.random() * 1e9)) || 1;
+    var nid = V1020.resolveId(null, charState.gender, V1020.bandOfAge(charState.ageN).key, charState.seed);
+    charState.choice = { sprite: nid, base: V1020.baseOf(nid) };
+  } else if (patch.random) {
+    charState.seed = (DotChar.randomSeed ? DotChar.randomSeed() : Math.floor(Math.random() * 1e9)) || 1;
+    var rid = V1020.randomId(charState.gender, V1020.bandOfAge(charState.ageN).key, charState.seed, prevBase);
+    charState.choice = { sprite: rid, base: V1020.baseOf(rid) };
+    msg = '🎲 ' + V1020.bandLabelOf(V1020.bandOfAge(charState.ageN).key) + (charState.gender === 'female' ? ' 여성' : ' 남성') + ' 그대로 · 다른 완성형 도트로 바꿨어요';
+  } else if (patch.sprite) {
+    var c = V1020.byId(String(patch.sprite));
+    if (!c) { return; }
+    if (!V1020.allowed(c.id, charState.gender, V1020.bandOfAge(charState.ageN).key)) { return; }
+    charState.choice = { sprite: c.id, base: V1020.baseOf(c.id) };
+    touched = c.variant ? (c.variant === 'hair' ? c.variantLabel + ' 헤어' : c.variantLabel) : c.label;
+    if (c.variant) { msg = '✨ ' + V1020.baseShortOf(c.id) + ' · ' + (c.variant === 'hair' ? '헤어 변신 ' : '패션 갈아입기 ') + c.variantLabel; }
+  }
+  v1020SaveChar();
+  if (reroll) {
+    try { v1020SyncOotdBands(); } catch (e0) { /* 무시 */ }
+  } else if (prevSprite && charState.choice && charState.choice.sprite !== prevSprite) {
+    try { v1020SyncOotdSprite(prevSprite, charState.choice.sprite); } catch (e1) { /* 무시 */ }
+  }
+  applyCharacter();
+  refreshCharModal();
+  var roomVisible = byId('room-wardrobe') && !(byId('hh-view-room') && byId('hh-view-room').hidden);
+  if (roomVisible) { try { v1019RoomRerender(); } catch (e2) { /* 무시 */ } }
+  if (cloudQueuePush) { cloudQueuePush(); }
+  if (msg) { showToast(msg, 2000); }
+  else if (touched) { showToast('👗 ' + touched + ' 선택', 1500); }
+}
+function resetCharacter() {
+  var rec = defaultCharRecord();
+  rec.updatedAt = Date.now();
+  charState = rec;
+  store.set(CHAR_KEY, rec);
+  v1020SyncOotdBands();
+  applyCharacter();
+  refreshCharModal();
+  if (cloudQueuePush) { cloudQueuePush(); }
+  var msg = byId('char-name-msg');
+  if (msg) { msg.textContent = '캐릭터를 기본값으로 되돌렸어요.'; }
+}
+
+/* ---------- DAY별 OOTD (v10.20: 완성형 스프라이트 id) ---------- */
+function v1013NormOotd(v) {
+  var out = { v: 3, days: {}, updatedAt: 0 };
+  if (!v || typeof v !== 'object') { return out; }
+  out.updatedAt = Number(v.updatedAt) || 0;
+  if (v.days && typeof v.days === 'object') {
+    Object.keys(v.days).forEach(function (k) {
+      var r = v.days[k];
+      if (!r || typeof r !== 'object' || !/^\d+$/.test(k)) { return; }
+      var sid = String(r.sprite || '');
+      out.days[k] = { sprite: V1020.byId(sid) ? sid : '', packed: r.packed !== false, updatedAt: Number(r.updatedAt) || 0 };
     });
   }
+  return out;
+}
+function v1013OotdSpriteId(d) {
+  if (!charState) { charState = loadCharacter(); }
+  var r = v1013OotdRec(d);
+  var sid = r && r.sprite;
+  var band = V1020.bandOfAge(charState.ageN).key;
+  if (sid && V1020.allowed(sid, charState.gender, band)) { return sid; }
+  return V1020.resolveId(charState.choice, charState.gender, band, charState.seed);
+}
+function v1013SpecForDay(d) {
+  if (!charState) { charState = loadCharacter(); }
+  return { v: 20, spriteId: v1013OotdSpriteId(d), gender: charState.gender, age: V1020.bandOfAge(charState.ageN).key, ageN: charState.ageN, tone: '', choice: { sprite: v1013OotdSpriteId(d) } };
+}
+function v1013OotdSummary(d) {
+  var c = V1020.byId(v1013OotdSpriteId(d));
+  return c ? (c.label + ' · ' + V1020.tagLabel(c.style)) : '도트 캐릭터';
+}
+function v1013SyncOotdToChar() { return v1020SyncOotdBands(); }
+
+function v1013RoomLook() {
+  if (v1013RoomDay === null || v1013RoomDay === undefined) { v1013RoomDay = state.day || 0; }
+  var d = v1013RoomDay;
+  if (!DAYS[d]) { return; }
+  if (!charState) { charState = loadCharacter(); }
+  var sid = V1020.resolveId(charState.choice, charState.gender, V1020.bandOfAge(charState.ageN).key, charState.seed);
+  var rec = v1013EnsureDayRec(d);
+  rec.sprite = sid;
+  rec.packed = true;
+  rec.updatedAt = Date.now();
+  ootdState.days[String(d)] = rec;
+  if (!v1013SaveOotd()) { showToast('저장 공간이 부족해 OOTD를 저장하지 못했어요'); return; }
+  if (d === state.day) { try { applyCharacter(); } catch (eA) { /* 무시 */ } }
+  v1013RenderRoom();
+  showToast('👗 DAY ' + (d + 1) + ' OOTD · 내 캐릭터 코디로 저장했어요', 1800);
+  if (cloudQueuePush) { cloudQueuePush(); }
+}
+function v1013RoomRandom() {
+  if (v1013RoomDay === null || v1013RoomDay === undefined) { v1013RoomDay = state.day || 0; }
+  var d = v1013RoomDay;
+  if (!DAYS[d]) { return; }
+  if (!charState) { charState = loadCharacter(); }
+  var band = V1020.bandOfAge(charState.ageN).key;
+  var cur = v1013OotdSpriteId(d);
+  var sid = V1020.randomId(charState.gender, band, (DotChar.randomSeed ? DotChar.randomSeed() : 0) || 1, V1020.baseOf(cur));
+  var rec = v1013EnsureDayRec(d);
+  rec.sprite = sid;
+  rec.packed = true;
+  rec.updatedAt = Date.now();
+  ootdState.days[String(d)] = rec;
+  if (!v1013SaveOotd()) { showToast('저장 공간이 부족해 OOTD를 저장하지 못했어요'); return; }
+  if (d === state.day) { try { applyCharacter(); } catch (eB) { /* 무시 */ } }
+  v1013RenderRoom();
+  showToast('🎲 DAY ' + (d + 1) + ' OOTD · ' + v1013OotdSummary(d), 2000);
+  if (cloudQueuePush) { cloudQueuePush(); }
+}
+function v1013RoomSprite(id) {
+  if (v1013RoomDay === null || v1013RoomDay === undefined) { v1013RoomDay = state.day || 0; }
+  var d = v1013RoomDay;
+  if (!DAYS[d]) { return; }
+  if (!charState) { charState = loadCharacter(); }
+  if (!V1020.allowed(id, charState.gender, V1020.bandOfAge(charState.ageN).key)) { return; }
+  var rec = v1013EnsureDayRec(d);
+  rec.sprite = id;
+  rec.packed = true;
+  rec.updatedAt = Date.now();
+  ootdState.days[String(d)] = rec;
+  if (!v1013SaveOotd()) { showToast('저장 공간이 부족해 OOTD를 저장하지 못했어요'); return; }
+  if (d === state.day) { try { applyCharacter(); } catch (e2) { /* 무시 */ } }
+  v1013RenderRoom();
+  showToast('👗 DAY ' + (d + 1) + ' OOTD · ' + v1013OotdSummary(d), 1700);
+  if (cloudQueuePush) { cloudQueuePush(); }
+}
+
+/* ---------- 동행 캐릭터 카드 (v20 풀) ---------- */
+function v1020MateCardsHtml(gender, age, curId, attrName) {
+  var band = V1020.normBand(age);
+  var pool = V1020.ownBasePool(gender, band);
+  var curBase = V1020.baseOf(curId);
+  var h = '';
+  pool.forEach(function (c) {
+    var on = curBase === c.id;
+    h += '<button type="button" class="v15-card' + (on ? ' on' : '') + '" ' + attrName + '="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(c.label + ' · ' + V1020.tagLabel(c.style) + ' · ' + c.outfit) + '">' +
+      '<span class="v15-card-img"><img src="' + V1020.url(c.id) + '" alt="" draggable="false"></span>' +
+      '<span class="v15-card-name">' + escHtml(c.label) + '</span>' +
+      '<span class="v15-card-tag">' + escHtml(V1020.tagLabel(c.style)) + '</span></button>';
+  });
+  return h;
+}
+
+/* ========================================================================
+   v10.20 외형 에디터 — 완성형 도트 캐릭터 88종(기본 80 + 변신 8)
+   · 내 여행 캐릭터 모달: 이름·성별·정확한 나이(0~100세) + 기본 인물 5명 선택
+   · 🏠 나의 공간: 인물 선택 · 헤어 변신 · 패션 갈아입기 · 성인 공용 코디 · 배경·소품 · DAY별 OOTD
+   · 레이어 조립(파츠 겹치기) UI 완전 제거
+   ======================================================================== */
+function v1020NowInfo() {
+  if (!charState) { charState = loadCharacter(); }
+  var band = V1020.bandOfAge(charState.ageN);
+  var id = V1020.resolveId(charState.choice, charState.gender, band.key, charState.seed);
+  var c = V1020.byId(id);
+  return { band: band, bandKey: band.key, ageN: charState.ageN, gender: charState.gender, spriteId: id, baseId: V1020.baseOf(id), c: c };
+}
+function v1020ViewOf(bandKey) {
+  if (!V1020.isAdult(bandKey)) { return 'own'; }
+  return (V1020_VIEW === 'unisex' || V1020_VIEW === 'all') ? V1020_VIEW : 'own';
+}
+function v1020TabHtml(bandKey, view) {
+  if (!V1020.isAdult(bandKey)) {
+    return '<p class="v19-fitnote v20-minor-note">🎯 0~19세는 <b>그 나이·성별 전용 코디</b>만 보여줘요. (성인 공용 코디는 20세부터)</p>';
+  }
+  function tab(k, label) {
+    return '<button type="button" class="v20-tab' + (view === k ? ' on' : '') + '" data-v20-view="' + k + '" aria-pressed="' + (view === k ? 'true' : 'false') + '">' + label + '</button>';
+  }
+  return '<div class="v20-tabs" role="group" aria-label="코디 보기">' + tab('own', '🎯 내 나이 추천') + tab('unisex', '👕 성인 공용 코디') + tab('all', '📋 전체 보기') + '</div>';
+}
+function v1020StyleHtml(view) {
+  if (view === 'own') { return ''; }
+  return '<div class="v20-styles" role="group" aria-label="스타일 필터">' + V1020.STYLES.map(function (s) {
+    return '<button type="button" class="v20-style' + (V1020_STYLE === s[0] ? ' on' : '') + '" data-v20-style="' + s[0] + '" aria-pressed="' + (V1020_STYLE === s[0] ? 'true' : 'false') + '">' + escHtml(s[1]) + '</button>';
+  }).join('') + '</div>';
+}
+function v1020CardHtml(c, on, badge) {
+  return '<button type="button" class="v20-card' + (on ? ' on' : '') + '" data-v20-pick="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(c.label + ' · ' + V1020.tagLabel(c.style) + ' · ' + V1020.descForId(c.id)) + '">' +
+    '<span class="v20-card-img"><img src="' + V1020.url(c.id) + '" alt="" loading="lazy" draggable="false"></span>' +
+    '<span class="v20-card-n">' + escHtml(c.label) + '</span>' +
+    '<span class="v20-card-tag">' + escHtml(V1020.tagLabel(c.style)) + (badge ? ' · 공용' : '') + '</span>' +
+    '</button>';
+}
+function v1020GridHtml(view, info) {
+  var curId = info.spriteId, curBase = info.baseId;
+  var h = '';
+  if (view === 'own') {
+    var pool = V1020.ownBasePool(info.gender, info.bandKey);
+    pool.forEach(function (c) {
+      h += v1020CardHtml(c, curBase === c.id, false);
+    });
+    return h;
+  }
+  var list = view === 'unisex' ? V1020.unisexPool(V1020_STYLE) : V1020.allAdultPool(V1020_STYLE);
+  if (!list.length) { return '<p class="v20-empty">이 스타일에 맞는 공용 코디가 없어요. 다른 스타일을 눌러 보세요.</p>'; }
+  list.forEach(function (c) {
+    h += v1020CardHtml(c, curId === c.id, !!c.unisex);
+  });
+  return h;
+}
+function v1020ChipHtml(attr, v, label, curId) {
+  var on = v.id === curId;
+  return '<button type="button" class="v20-chip' + (on ? ' on' : '') + '" ' + attr + '="' + v.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(label) + '">' +
+    '<img src="' + V1020.url(v.id) + '" alt="" loading="lazy" draggable="false"><span>' + escHtml(label) + '</span></button>';
+}
+function v1020VariantHtml(info) {
+  var v = V1020.variantsOf(info.baseId);
+  if (v.hair.length <= 1 && v.fashion.length <= 1) {
+    return '<div class="v20-soon" id="v20-soon">✨ 이 인물의 <b>헤어 변신 · 패션 갈아입기</b>는 <b>2차 팩</b>에서 추가할 수 있어요.<br><small>지금은 대표 인물 <b>40대 남 1번 · 30대 여 1번</b>에 헤어 4종·패션 6종이 탑재돼 있어요.</small></div>';
+  }
+  var h = '<div class="v20-variant" id="v20-variant">';
+  if (v.hair.length > 1) {
+    h += '<p class="look-lab">💇 헤어 변신 <small>' + escHtml(info.c.label) + ' · ' + (v.hair.length - 1) + '종 추가</small></p>';
+    h += '<div class="v20-chips" role="group" aria-label="헤어 변신">' + v.hair.map(function (x) {
+      return v1020ChipHtml('data-v20-hair', x, x.label, info.spriteId);
+    }).join('') + '</div>';
+  }
+  if (v.fashion.length > 1) {
+    h += '<p class="look-lab">👕 패션 갈아입기 <small>' + escHtml(info.c.label) + ' · ' + (v.fashion.length - 1) + '종 추가</small></p>';
+    h += '<div class="v20-chips" role="group" aria-label="패션 갈아입기">' + v.fashion.map(function (x) {
+      return v1020ChipHtml('data-v20-fashion', x, x.label, info.spriteId);
+    }).join('') + '</div>';
+  }
+  h += '<p class="v20-note">누르는 즉시 <b>내 캐릭터 · 지도 핀 · 만화컷 팝업 · 🏠 나의 공간 · DAY별 OOTD</b>에 똑같이 반영돼요.</p></div>';
+  return h;
+}
+function v1020NowHtml(info) {
+  return '<div class="v20-now" id="v20-now">지금 <b>' + info.ageN + '세 · ' + escHtml(info.band.label) + ' ' + (info.gender === 'female' ? '여성' : '남성') + '</b> · <b>' + escHtml(info.c.label) + '</b> <span>' + escHtml(V1020.tagLabel(info.c.style)) + '</span></div>';
+}
+
+/* ---------- 내 여행 캐릭터 모달: 기본 인물 선택(완성형 5명) + 나의 공간 안내 ---------- */
+function v1020ModalEditorHtml(rec) {
+  var info = v1020NowInfo();
+  var h = '<div class="v20-ed" id="v20-modal-ed">';
+  h += '<section class="v20-sec"><p class="look-lab">기본 인물 고르기 <small>' + info.ageN + '세 · ' + escHtml(info.band.label) + ' ' + (info.gender === 'female' ? '여성' : '남성') + ' · 완성형 도트 5명</small></p>';
+  h += '<div class="v20-grid v20-grid-own" id="v20-char-grid">' + v1020GridHtml('own', info) + '</div>';
+  h += '<div class="v20-randrow"><button type="button" class="char-random" data-char-random="1">🎲 랜덤 뽑기 (나이·성별 유지)</button><span>' + info.ageN + '세 ' + escHtml(info.band.chip) + ' ' + (info.gender === 'female' ? '여성' : '남성') + ' 고정 · 5명 안에서</span></div>';
+  h += '<p class="v20-note">이 나이·성별에 맞는 <b>완성형 진짜 도트 5명</b> 중에서 골라요. 얼굴·헤어·옷이 한 장에 완성된 그림이라 <b>어색한 파츠 겹침이 없어요.</b></p></section>';
+  h += v1020VariantHtml(info);
+  h += '<div class="v20-goroom"><p class="v20-note">👗 <b>헤어 변신 · 패션 갈아입기 · 성인 공용 코디 · 배경 4종 · 소품 6종 · DAY별 OOTD</b>는 <b>🏠 나의 공간</b>에서 전부 바꿀 수 있어요.</p>' +
+    '<button type="button" class="px-btn primary v20-go-room" data-v20-go-room="1">🏠 나의 공간에서 인물·코디·헤어 바꾸기 →</button></div>';
+  h += '</div>';
+  return h;
+}
+function renderLookEditor() {
+  var box = byId('look-editor');
+  if (!box || !charState) { return; }
+  var cm = byId('char-modal');
+  var panel = cm ? cm.querySelector('.modal-panel') : null;
+  var top = panel ? panel.scrollTop : 0;
+  box.innerHTML = v1020ModalEditorHtml(charState);
+  if (panel) { panel.scrollTop = top; }
+  try { v1018SyncAgeUi(charState); } catch (eS) { /* 무시 */ }
+}
+
+/* ---------- 🏠 나의 공간: 통합 옷장 (완성형 인물·헤어·패션·성인 공용 코디) ---------- */
+function v1020RoomEditorHtml() {
+  if (!charState) { charState = loadCharacter(); }
+  var info = v1020NowInfo();
+  var view = v1020ViewOf(info.bandKey);
+  var h = '<div class="v20-ed" id="v20-room-ed">';
+  h += v1020NowHtml(info);
+  h += v1020TabHtml(info.bandKey, view);
+  h += v1020StyleHtml(view);
+  if (view === 'own') {
+    h += '<p class="v20-note">🎯 내 나이(<b>' + info.ageN + '세 · ' + escHtml(info.band.chip) + '</b>)·성별에 맞는 <b>완성형 도트 5명</b>이에요.' + (V1020.isAdult(info.bandKey) ? ' 위 <b>[성인 공용 코디]</b>를 누르면 남녀·연령 구분 없이 캠핑·고프코어·트렌치·데님·니트·플리스·슬랙스 스타일을 더 볼 수 있어요.' : '') + '</p>';
+  } else if (view === 'unisex') {
+    h += '<p class="v20-note">👕 성인이면 남녀·연령 구분 없이 입을 수 있는 <b>성인 공용 코디 ' + V1020.unisexPool('all').length + '종</b>이에요. 스타일 칩으로 골라 보세요.</p>';
+  } else {
+    h += '<p class="v20-note">📋 성인(20세 이상) 전체 <b>' + V1020.allAdultPool('all').length + '종</b>을 나이·성별 구분 없이 보여줘요.</p>';
+  }
+  h += '<div class="v20-grid" id="v20-room-grid">' + v1020GridHtml(view, info) + '</div>';
+  h += v1020VariantHtml(info);
+  h += '</div>';
+  return h;
+}
+function v1013RoomWardrobeHtml(d) { return v1020RoomEditorHtml(); }
+
+/* ---------- 나이 UI 동기화 (새 8단계 칩) ---------- */
+function v1018SyncAgeUi(rec) {
+  if (!rec) { return; }
+  var inp = byId('v18-age-input');
+  if (inp) { inp.value = String(rec.ageN); }
+  var band = V1020.bandOfAge(rec.ageN);
+  var bd = byId('v18-age-band');
+  if (bd) { bd.textContent = band.label; }
+  all('[data-v18-ageband]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  all('[data-v20-ageband]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v20-ageband') === band.key ? 'true' : 'false'); });
+}
+
+/* ---------- v10.20 초기화 ---------- */
+function initV1020() {
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) { return; }
+    var e;
+    if ((e = t.closest('[data-v20-go-room]'))) {
+      try { closeCharModal(); } catch (e0) { /* 무시 */ }
+      try { closeEditor(); } catch (e2) { /* 무시 */ }
+      try { v10OpenHub(); v10SetHubTab('room'); } catch (e3) { /* 무시 */ }
+      return;
+    }
+    if ((e = t.closest('[data-v20-ageband]'))) {
+      var key = e.getAttribute('data-v20-ageband');
+      setCharacter({ ageN: V1020.bandToAge(key) });
+      return;
+    }
+    if ((e = t.closest('[data-v20-view]'))) {
+      V1020_VIEW = e.getAttribute('data-v20-view') || 'own';
+      V1020_STYLE = 'all';
+      v1020Refresh();
+      return;
+    }
+    if ((e = t.closest('[data-v20-style]'))) {
+      V1020_STYLE = e.getAttribute('data-v20-style') || 'all';
+      v1020Refresh();
+      return;
+    }
+    if ((e = t.closest('[data-v20-pick]')) || (e = t.closest('[data-v20-hair]')) || (e = t.closest('[data-v20-fashion]'))) {
+      var id = e.getAttribute('data-v20-pick') || e.getAttribute('data-v20-hair') || e.getAttribute('data-v20-fashion');
+      setCharacter({ sprite: id });
+      return;
+    }
+  });
+  if (charState) { v1018SyncAgeUi(charState); }
+}
+function v1020Refresh() {
+  var cm = byId('char-modal');
+  if (cm && cm.classList.contains('open') && charTabNow === 'look') { try { renderLookEditor(); } catch (e1) { /* 무시 */ } }
+  if (byId('room-wardrobe') && !(byId('hh-view-room') && byId('hh-view-room').hidden)) { try { v1019RoomRerender(); } catch (e2) { /* 무시 */ } }
+}
 
   function main() {
     doc.documentElement.classList.add('js-app');
@@ -24051,6 +24475,7 @@ var TripStore = (function () {
     initV1018AI();
     initV1019Fav();
     initV1019Editor();
+    initV1020();
   }
   main();
 }());
