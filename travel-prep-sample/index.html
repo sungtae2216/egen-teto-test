@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-kuppzRzFro/quNprZSR0nmbmrSa2qNoB9F6MRqT//Ek='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-jEztoPTjvZXDFUuwhU/k/2Ogg8THK2ExvhjMD0qONNY='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2530,6 +2530,140 @@
   }
 
 </style>
+<style id="v1019-css">
+  /* ================= v10.19: ★ 즐겨찾기 전용 지도·필터·카드 시트 + 캐릭터 모달 안전 + 여행 리스트 지도 ================= */
+  .screen.fv19-screen { padding: 0; overflow: hidden; display: flex; }
+  .screen.fv19-screen[hidden] { display: none; }
+  .fv19 { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #eef3fa; overflow: hidden; }
+  .fv19-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px 2px; min-width: 0; }
+  .fv19-head h2 { margin: 0; font-size: 1.04rem; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
+  .fv19-count { font-size: 0.72rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .fv19-photo-btn { margin-left: auto; flex: none; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 10px; min-height: 34px; font-size: 0.74rem; font-weight: 800; color: var(--sub); white-space: nowrap; }
+  .fv19-photo-btn:active { transform: translateY(1px); }
+  .fv19-chips { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 6px 12px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .fv19-chips::-webkit-scrollbar { display: none; }
+  .fv19-chip { flex: none; display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #d5dfef; background: #fff; border-radius: 999px; padding: 6px 11px; min-height: 36px; font-size: 0.78rem; font-weight: 800; color: var(--ink); white-space: nowrap; box-shadow: 0 2px 6px rgba(20, 45, 90, 0.06); }
+  .fv19-chip b { font-weight: 900; color: var(--blue); }
+  .fv19-chip.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .fv19-chip i { font-style: normal; min-width: 17px; height: 17px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 0.64rem; font-weight: 900; display: inline-grid; place-items: center; padding: 0 4px; }
+  .fv19-chip:active { transform: translateY(1px); }
+
+  /* 지도 + 권역 버블 + 개별 핀 */
+  .fv19-mapwrap { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .fv19-map { position: absolute; inset: 0; }
+  .fv19-map .leaflet-container { background: #e7ebf2; font-family: var(--sans); }
+  .fv19-map .leaflet-tile-pane { filter: saturate(0.72) sepia(0.16) contrast(0.94) brightness(1.04); }
+  .fv19-map-empty { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); margin: 0; width: max-content; max-width: 86%; background: rgba(255, 255, 255, 0.94); border-radius: 14px; padding: 10px 14px; font-size: 0.78rem; font-weight: 800; color: var(--sub); text-align: center; box-shadow: 0 6px 18px rgba(20, 45, 90, 0.12); }
+  .fv19-cl-wrap, .fv19-pin-wrap { background: none; border: 0; }
+  .fv19-cl { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: baseline; gap: 2px; border: 3px solid #fff; background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; border-radius: 999px; padding: 6px 12px; box-shadow: 0 8px 18px rgba(21, 73, 190, 0.38); font-weight: 900; white-space: nowrap; cursor: pointer; }
+  .fv19-cl b { font-size: 1.02rem; font-weight: 900; line-height: 1.1; }
+  .fv19-cl span { font-size: 0.68rem; font-weight: 800; }
+  .fv19-cl:active { transform: translate(-50%, -50%) scale(0.96); }
+  .fv19-pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #fff; background: var(--fav, #2563eb); color: #fff; font-size: 0.86rem; font-weight: 900; box-shadow: 0 4px 10px rgba(20, 45, 90, 0.35); cursor: pointer; padding: 0; }
+  .fv19-pin:active { transform: translate(-50%, -50%) scale(0.94); }
+
+  /* 아래에서 끌어올리는 카드 바텀시트 */
+  .fv19-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 500; background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 28px rgba(15, 28, 52, 0.22); height: 128px; transition: height 0.24s ease; display: flex; flex-direction: column; overflow: hidden; }
+  .fv19[data-sheet="full"] .fv19-sheet { height: calc(100% - 96px); }
+  .fv19-grab { flex: none; display: grid; place-items: center; height: 28px; border: 0; background: none; padding: 0; touch-action: none; cursor: grab; }
+  .fv19-handle { width: 42px; height: 5px; border-radius: 999px; background: #cfd9e8; }
+  .fv19-peek { flex: none; display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; text-align: left; padding: 0 14px 8px; min-width: 0; }
+  .fv19-peek-t { display: grid; gap: 1px; min-width: 0; }
+  .fv19-peek-t b { font-size: 0.96rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
+  .fv19-peek-t small { font-size: 0.68rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .fv19-thumbs { margin-left: auto; display: flex; gap: 3px; flex: none; }
+  .fv19-thumb { width: 32px; height: 32px; border-radius: 9px; overflow: hidden; background: linear-gradient(135deg, #eef4ff, #f7f2e7); display: grid; place-items: center; font-size: 0.86rem; flex: none; border: 1.5px solid var(--line); color: var(--fav, var(--sub)); }
+  .fv19-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fv19-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 2px 12px 108px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .fv19[data-sheet="peek"] .fv19-list { visibility: hidden; pointer-events: none; }
+  .fv19-empty { margin: 14px 4px; text-align: center; display: grid; gap: 6px; justify-items: center; }
+  .fv19-empty b { font-size: 0.94rem; font-weight: 800; color: var(--ink); }
+  .fv19-empty p { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--sub); line-height: 1.5; }
+
+  .fv19-card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 14px rgba(20, 45, 90, 0.08); margin: 0 0 12px; border: 1px solid #e6eefb; }
+  .fv19-photo { position: relative; width: 100%; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #eaf2ff, #f7f2e8); display: grid; place-items: center; overflow: hidden; }
+  .fv19-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fv19-ph-fb { font-size: 2.3rem; opacity: 0.5; }
+  .fv19-inflag { position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 0.66rem; font-weight: 900; color: #fff; background: rgba(22, 50, 79, 0.82); border-radius: 999px; padding: 3px 9px; }
+  .fv19-body { padding: 10px 13px 12px; display: grid; gap: 6px; }
+  .fv19-cat { margin: 0; display: flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 800; color: var(--sub); }
+  .fv19-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fav, var(--blue)); flex: none; }
+  .fv19-name { margin: 0; font-size: 1.02rem; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); overflow-wrap: anywhere; line-height: 1.3; }
+  .fv19-tag { margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--sub); line-height: 1.45; overflow-wrap: anywhere; }
+  .fv19-tag[hidden] { display: none; }
+  .fv19-ai { margin: 0; }
+  .fv19-hl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .fv19-hl[hidden] { display: none; }
+  .fv19-hl-lab { font-size: 0.64rem; font-weight: 800; color: var(--muted); margin-right: 2px; }
+  .fv19-hl-chip { font-size: 0.68rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 2px 8px; }
+  .fv19-acts { display: grid; grid-template-columns: 1.5fr 1fr 0.8fr; gap: 6px; margin-top: 2px; }
+  .fv19-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 8px; min-height: 40px; font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
+  .fv19-btn.primary { border-color: var(--blue); background: var(--blue); color: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); }
+  .fv19-btn.danger { color: var(--danger); border-color: #f3d3d3; }
+  .fv19-btn.small { min-height: 34px; padding: 5px 10px; font-size: 0.74rem; }
+  .fv19-btn:active { transform: translateY(1px); }
+  .fv19-memo { display: flex; gap: 6px; align-items: flex-start; }
+  .fv19-memo[hidden] { display: none; }
+  .fv19-memo-in { flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 11px; padding: 8px 10px; font: inherit; font-size: 16px; line-height: 1.4; background: #fbfdff; resize: vertical; color: var(--ink); }
+  .fv19-mini { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .fv19-mini-btn { border: 1px solid var(--line); background: #f8fbff; color: var(--sub); border-radius: 999px; padding: 4px 9px; font-size: 0.68rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .fv19-maplook { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 520; display: none; align-items: center; gap: 5px; border: 0; border-radius: 999px; background: #16324f; color: #fff; font-weight: 900; font-size: 0.86rem; padding: 12px 20px; box-shadow: 0 10px 22px rgba(15, 28, 52, 0.35); white-space: nowrap; }
+  .fv19[data-sheet="full"] .fv19-maplook { display: inline-flex; }
+  .fv19-maplook:active { transform: translateX(-50%) translateY(1px); }
+
+  /* 필터 · 정렬 바텀시트 */
+  .fv19-modal { position: fixed; inset: 0; z-index: 1300; display: flex; flex-direction: column; justify-content: flex-end; }
+  .fv19-modal[hidden] { display: none; }
+  .fv19-modal-back { position: absolute; inset: 0; background: rgba(9, 18, 36, 0.5); }
+  .fv19-mpanel { position: relative; background: #fff; border-radius: 22px 22px 0 0; max-height: 84vh; display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(15, 28, 52, 0.25); padding-bottom: env(safe-area-inset-bottom); }
+  .fv19-mhead { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px 4px; }
+  .fv19-mhead h2 { margin: 0; font-size: 1.05rem; font-weight: 900; letter-spacing: -0.02em; }
+  .fv19-mclose { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #f1f5fb; color: var(--sub); font-size: 1.2rem; font-weight: 800; }
+  .fv19-mbody { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 16px 10px; display: grid; gap: 12px; }
+  .fv19-msub h3 { margin: 0 0 6px; font-size: 0.82rem; font-weight: 900; color: var(--ink); }
+  .fv19-mchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fv19-mchip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; min-height: 38px; font-size: 0.8rem; font-weight: 800; color: var(--sub); }
+  .fv19-mchip.on { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .fv19-mfoot { flex: none; display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--line); background: #fff; }
+  .fv19-mfoot .fv19-btn { min-height: 48px; font-size: 0.92rem; }
+  .fv19-opt { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 14px; min-height: 50px; font-size: 0.9rem; font-weight: 800; color: var(--ink); text-align: left; }
+  .fv19-opt.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .fv19-opt.on::after { content: '✓'; font-weight: 900; }
+
+  /* 일정에 추가: 플랜 1~5 선택 */
+  .fdp-plans { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
+  .fdp-plans::-webkit-scrollbar { display: none; }
+  .fdp-plan { flex: none; border: 1.5px solid var(--line); background: #fff; border-radius: 13px; padding: 6px 10px; min-height: 46px; display: grid; gap: 1px; text-align: left; }
+  .fdp-plan b { font-size: 0.78rem; font-weight: 800; color: var(--ink); }
+  .fdp-plan span { font-size: 0.64rem; font-weight: 700; color: var(--sub); }
+  .fdp-plan.on { border-color: var(--blue); background: var(--blue-soft); }
+  .fdp-plan.on b { color: var(--blue); }
+
+  /* 여행 리스트 지도: 따뜻한 톤 · 도로선 클러터 완화 */
+  .tl-map .leaflet-tile-pane { filter: saturate(0.6) sepia(0.2) contrast(0.92) brightness(1.05); }
+  .tl-map .leaflet-container { background: #efe7d8; }
+
+  /* v10.19: 캐릭터 모달 가로 오버플로·iOS 입력 확대 방지 */
+  #char-modal .modal-panel { width: 100%; max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
+  #char-modal .modal-head, #char-modal .char-pane, #char-modal .char-big, #char-modal #look-editor,
+  #char-modal .v18-ed, #char-modal .v18-top, #char-modal .v18-slot, #char-modal .v18-grid, #char-modal .v18-base-grid,
+  #char-modal .v18-panel, #char-modal .v18-age-box, #char-modal .char-name-box, #char-modal .acct-card,
+  #char-modal .char-tabs, #char-modal .v14-rand-sec, #char-modal .v18-mode-row { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  #char-modal .char-desc, #char-modal .v14-rand-note, #char-modal .v18-scale-note, #char-modal .v18-slot-h { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; }
+  #char-modal .v14-rand-sec .char-random.big { max-width: 100%; box-sizing: border-box; white-space: normal; }
+  #char-modal .v18-tabs { max-width: 100%; box-sizing: border-box; }
+  #char-modal .char-tab { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #char-modal input, #char-modal select, #char-modal textarea { font-size: 16px; }
+  #char-modal .v18-age-input { font-size: 16px; }
+
+  /* v10.19: 나의 공간 옷장 그리드 폭 고정(가로 오버플로 0) · 프로필 모달의 공간·소품 탭 숨김(역할 분리) */
+  .room-sec, .room-wardrobe { grid-template-columns: minmax(0, 1fr); }
+  .v19-ed { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden; }
+  .v19-ed .v18-tabs { min-width: 0; }
+  #char-modal .char-tabs [data-char-tab="deco"], #char-modal .char-pane[data-char-pane="deco"] { display: none !important; }
+  .v19-skipnote { margin: 8px 2px 0; font-size: 0.7rem; font-weight: 700; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -2856,6 +2990,7 @@
       <button type="button" class="modal-close" id="fdp-close" aria-label="닫기">×</button>
     </div>
     <p class="fdp-place" id="fdp-place"></p>
+    <div class="fdp-plans" id="fdp-plans" role="group" aria-label="플랜 1~5 선택"></div>
     <div class="fdp-days" id="fdp-days" role="group" aria-label="DAY 선택"></div>
     <p class="fdp-note">DAY를 누르면 그날 일정 끝에 바로 추가돼요. 즐겨찾기에는 그대로 남아 있어요.</p>
   </div>
@@ -2982,7 +3117,7 @@
       </div>
       <button type="button" class="px-btn char-reset" id="char-reset">캐릭터 초기화</button>
       <div id="look-editor"></div>
-      <p class="hint">한 번 정한 캐릭터는 [랜덤 뽑기]나 캐릭터 선택을 직접 바꾸기 전까지 새로고침·일정 변경에도 그대로 유지돼요. 이름을 비우거나 지우면 표시명이 ‘이름 없음’으로 유지되고, 위치 공유에는 안전하게 ‘익명’으로 보내요.</p>
+      <p class="hint">한 번 정한 캐릭터는 직접 바꾸기 전까지 새로고침·일정 변경에도 그대로 유지돼요. (옷·헤어·소품은 🏠 나의 공간에서) 이름을 비우거나 지우면 표시명이 ‘이름 없음’으로 유지되고, 위치 공유에는 안전하게 ‘익명’으로 보내요.</p>
     </section>
     <section class="char-pane" data-char-pane="deco" role="tabpanel" aria-label="공간·소품" hidden>
       <div class="deco-preview-wrap">
@@ -6476,6 +6611,257 @@ var V1018 = (function () {
   };
 }());
 
+/* v10.19 자동 생성 — 스프라이트 알파 실측 (gen_trim_meta.py) */
+var V1019_TRIM = {"m_age_2":[0,0,132,248],"m_age_5":[0,0,142,306],"m_age_8":[0,0,136,352],"m_age_11":[0,0,140,405],"m_age_16":[0,0,156,451],"m_age_25":[0,0,161,479],"m_age_43":[6,0,179,488],"m_age_68":[0,0,154,465],"f_age_2":[0,0,160,279],"f_age_5":[0,0,138,336],"f_age_8":[5,0,160,399],"f_age_11":[6,0,191,426],"f_age_16":[7,0,163,469],"f_age_25":[0,0,165,497],"f_age_43":[0,0,151,497],"f_age_68":[0,0,144,479],"head_oval":[0,0,131,142],"head_round":[0,0,123,152],"head_square":[0,2,123,154],"head_soft":[0,0,117,153],"head_chubby":[0,0,120,161],"head_long":[0,19,114,150],"eyes_round":[3,0,111,57],"eyes_cat":[0,0,123,46],"eyes_happy":[0,0,116,43],"eyes_sleepy":[0,0,109,51],"eyes_wink":[0,0,121,51],"eyes_angry":[0,0,116,44],"eyes_glasses":[0,0,127,60],"eyes_sparkle":[2,0,121,71],"mouth_smile":[0,0,55,29],"mouth_smirk":[0,0,49,21],"mouth_laugh":[0,0,63,44],"mouth_grin":[0,0,57,28],"mouth_lips":[0,0,36,26],"mouth_surprise":[0,0,30,42],"mouth_beard":[0,0,94,48],"mouth_mustache":[0,0,65,34],"body_slim":[0,0,129,160],"body_std":[0,0,135,172],"body_muscle":[0,0,120,180],"body_chubby":[0,0,147,173],"body_wide":[0,0,116,185],"hair_m1":[0,0,105,105],"hair_m2":[0,4,124,137],"hair_m3":[0,0,105,91],"hair_f1":[0,0,132,136],"hair_f2":[0,4,119,148],"hair_f3":[0,0,128,117],"hair_m4":[0,11,100,105],"hair_f4":[0,0,134,120],"hair_w1":[0,0,96,74],"hair_w2":[0,25,102,119],"hair_w3":[0,19,102,125],"hair_w4":[2,0,102,108],"hair_w5":[0,25,97,97],"hair_w6":[0,15,83,121],"hair_w7":[0,20,105,115],"hair_w8":[0,15,89,129],"hair_w9":[0,26,83,115],"hair_w10":[0,26,82,155],"hat_cap":[0,0,98,73],"hat_bucket":[0,0,100,70],"hat_beanie":[0,0,81,79],"hat_beret":[0,0,94,63],"hat_straw":[0,0,109,67],"glasses_sun":[0,0,106,47],"glasses_round":[0,0,105,46],"headset_1":[0,2,88,88],"neck_ribbon":[0,0,79,73],"neck_scarf1":[0,3,71,108],"top_leather":[0,2,112,111],"top_fleece":[0,0,112,108],"top_quilt":[0,0,110,115],"top_denim":[0,0,114,108],"top_hoodie":[0,0,108,115],"top_stripe":[0,0,108,103],"top_varsity":[0,0,112,109],"top_shirt":[0,0,103,112],"top_vest":[0,0,77,111],"top_trench":[0,0,99,123],"btm_jeans":[0,0,76,120],"btm_cargo":[0,0,76,120],"btm_corduroy":[0,0,63,120],"btm_skirt":[0,0,91,79],"btm_jogger":[0,0,69,121],"btm_shorts":[0,0,88,82],"btm_dskirt":[0,0,82,118],"btm_bcargo":[0,0,71,121],"shoe_sneakers":[0,0,108,75],"shoe_worker":[0,0,104,80],"shoe_loafer":[0,0,105,72],"shoe_sandal":[0,0,106,79],"item_backpack":[0,0,88,102],"item_carrier":[0,0,65,113],"item_camera":[0,0,91,89],"item_crossbody":[0,0,89,102],"item_coffee":[0,0,60,89],"item_tumbler":[0,0,51,100],"top_shell":[0,8,124,139],"top_utilvest":[0,17,99,134],"top_puffer":[0,10,124,130],"top_anorak":[0,25,123,148],"neck_scarf2":[3,33,92,148],"item_backpack2":[2,10,101,136],"shoe_hiking":[2,48,125,140],"item_poles":[0,15,121,140],"top_hawaii":[3,0,128,117],"top_dress":[0,1,85,121],"top_cardigan":[0,7,123,120],"top_track":[0,4,113,112],"btm_swim":[2,10,110,100],"item_strawbag":[0,0,110,110],"shoe_flipflop":[0,0,96,107],"hat_sunhat":[0,15,130,89],"top_blazer":[2,5,117,123],"top_tweed":[3,10,129,113],"top_polo":[2,12,115,126],"top_turtle":[1,3,111,118],"top_camel":[2,0,114,126],"item_briefcase":[2,19,109,116],"shoe_dress":[2,23,128,105],"neck_scarf3":[2,0,79,114],"top_colorblock":[0,0,126,114],"top_jersey":[1,1,125,117],"top_biker":[0,7,118,128],"top_varsity2":[0,11,124,122],"btm_cargo2":[0,2,83,122],"shoe_combat":[1,0,120,107],"hat_cap2":[3,27,114,95],"item_beltbag":[0,0,114,97],"item_instax":[3,0,106,83],"item_guitar":[3,9,115,124],"item_lantern":[0,13,56,120],"item_thermos":[0,0,50,101],"item_drone":[0,26,130,99],"item_passport":[3,1,76,100],"item_umbrella":[3,11,102,108],"item_keyring":[0,0,55,105],"item_tote":[1,0,75,109],"headset_2":[0,12,87,107]};
+var V1019_CHIN = {"head_oval":0.845,"head_round":0.803,"head_square":0.803,"head_soft":0.784,"head_chubby":0.783,"head_long":0.84};
+var V1019_EYELINE = {"eyes_round":0.474,"eyes_cat":0.478,"eyes_happy":0.453,"eyes_sleepy":0.451,"eyes_wink":0.412,"eyes_angry":0.511,"eyes_glasses":0.492,"eyes_sparkle":0.401};
+var V1019_HAIR_BANG = {"hair_m1":0.495,"hair_m2":0.549,"hair_m3":0.549,"hair_f1":0.412,"hair_f2":0.306,"hair_f3":0.308,"hair_m4":0.404,"hair_f4":0.3,"hair_w1":0.149,"hair_w2":0.287,"hair_w3":0.5,"hair_w4":0.352,"hair_w5":0.444,"hair_w6":0.462,"hair_w7":0.516,"hair_w8":0.412,"hair_w9":0.506,"hair_w10":0.333};
+var V1019_HAIR_HOLE = {"hair_w8":0.746};
+var V1019_HAT_POLY = {"hat_cap":[0.877,0.904,0.89,0.877,0.822,0.808,0.822,0.836,0.863,0.89,0.918,0.959,0.973,0.986,0.986,0.973,0.959,0.918,0.877,0.836,0.781,0.753,0.753,0.753,0.699],"hat_bucket":[0.771,0.829,0.857,0.9,0.914,0.929,0.957,0.943,0.986,0.986,0.986,0.986,0.986,0.986,0.986,0.986,0.971,0.943,0.943,0.929,0.914,0.886,0.857,0.843,0.786],"hat_beanie":[0.772,0.823,0.861,0.886,0.899,0.911,0.937,0.937,0.949,0.949,0.962,0.975,0.987,0.987,0.987,0.987,0.987,0.987,0.987,0.975,0.962,0.949,0.949,0.899,0.722],"hat_beret":[0.46,0.571,0.746,0.794,0.825,0.857,0.873,0.889,0.921,0.937,0.937,0.952,0.968,0.968,0.984,0.984,0.984,0.984,0.984,0.968,0.952,0.905,0.889,0.841,0.778],"hat_straw":[0.701,0.776,0.821,0.866,0.896,0.896,0.925,0.94,0.955,0.97,0.955,0.97,0.97,0.97,0.955,0.955,0.955,0.94,0.91,0.91,0.896,0.866,0.821,0.776,0.716],"hat_sunhat":[0.649,0.73,0.784,0.811,0.838,0.878,0.878,0.878,0.878,0.878,0.878,0.865,0.851,0.851,0.878,0.905,0.919,0.959,0.959,0.973,0.986,0.986,0.959,0.932,0.878],"hat_cap2":[0.809,0.882,0.926,0.926,0.956,0.971,0.956,0.985,0.985,0.985,0.971,0.985,0.971,0.941,0.941,0.941,0.897,0.897,0.853,0.824,0.809,0.809,0.779,0.765,0.662]};
+
+/* ========================================================================
+   v10.19 레이어 정렬 재보정 — 스프라이트 투명 여백 제거(실측 트림 bbox) 기준
+   · V1019_TRIM / V1019_CHIN / V1019_EYELINE / V1019_HAIR_BANG / V1019_HAT_POLY (v1019_char_meta.js)
+   · 눈·입 = 머리 실제 턱선·얼굴 폭 기준, 헤어 = 앞머리선(head_top + 24.5%) 기준 + 두상 폭 보장,
+     모자 = 앞머리선 위로 내려 앉고, 헤어는 모자 하단 실루엣 아래만 남긴다(clip-path).
+   · 상의/하의/신발 = 몸(body) 실제 비율 기준으로 높이·폭 정규화(하의는 발목선에서 클립).
+   ======================================================================== */
+(function () {
+  'use strict';
+  if (!window.V1018) { return; }
+  var V = window.V1018;
+  var DW = 100, DH = 132, FOOT = 128, BODY_W = 54, HEAD_K = 0.60;
+  var V1019_HAIR_BACK = ['hair_m2', 'hair_f2', 'hair_w3', 'hair_w8', 'hair_f4', 'hair_w4'];
+  var HAT_CFG2 = {
+    hat_cap: { w: 0.88, bot: 0.200 }, hat_bucket: { w: 0.90, bot: 0.210 }, hat_beanie: { w: 0.84, bot: 0.235 },
+    hat_beret: { w: 0.84, bot: 0.190 }, hat_straw: { w: 0.98, bot: 0.195 }, hat_sunhat: { w: 1.06, bot: 0.205 },
+    hat_cap2: { w: 0.88, bot: 0.205 }
+  };
+
+  function trimOf(id) {
+    var t = window.V1019_TRIM && window.V1019_TRIM[id];
+    if (t && t[2] > t[0] && t[3] > t[1]) { return t; }
+    var o = V.BY[id];
+    return o ? [0, 0, o.w, o.h] : [0, 0, 1, 1];
+  }
+  function clampP(v) { return Math.max(-40, Math.min(140, Math.round(v * 10) / 10)); }
+  function pctX(v) { return (Math.round(v / DW * 10000) / 100) + '%'; }
+  function pctY(v) { return (Math.round(v / DH * 10000) / 100) + '%'; }
+  function pctW(v) { return (Math.round(v / DW * 10000) / 100) + '%'; }
+  function pctH(v) { return (Math.round(v / DH * 10000) / 100) + '%'; }
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function layout(parts, ageN) {
+    var p = V.sanitizeParts(parts, 'male');
+    var st = V.stageFor(ageN);
+    var L = [];
+    /* add: 콘텐츠(content) 박스 좌상단(cx, cy)·폭(cw) 기준으로 이미지 레이어 배치 */
+    function add(z, id, cx, cy, cw, extra) {
+      var o = V.BY[id];
+      if (!o || !(cw > 0)) { return null; }
+      var t = trimOf(id), tcw = t[2] - t[0], tch = t[3] - t[1];
+      var sc = cw / tcw;
+      var w = o.w * sc, h = o.h * sc;
+      var x = cx - t[0] * sc, y = cy - t[1] * sc;
+      var layer = { z: z, id: id, x: x, y: y, w: w, h: h };
+      if (extra && extra.clip) { layer.clip = extra.clip; }
+      if (extra && extra.inset) { layer.inset = extra.inset; }
+      L.push(layer);
+      return { sc: sc, cx: cx, cy: cy, w: cw, h: tch * sc, imgX: x, imgY: y, imgW: w, imgH: h };
+    }
+
+    /* 1 body */
+    var tb = trimOf(p.body), bCW = tb[2] - tb[0], bCH = tb[3] - tb[1];
+    var sb = BODY_W / bCW;
+    var bH = bCH * sb, bTop = FOOT - bH;
+    var boxBody = add(1, p.body, 50 - BODY_W / 2, bTop, BODY_W);
+
+    /* 2 bottom — 허리선에서 발목선까지, 넘치면 발목선에서 클립 */
+    if (p.bottom) {
+      var bw = BODY_W * 0.47;
+      var by = bTop + bH * 0.545;
+      var boxB = add(2, p.bottom, 50 - bw / 2, by, bw);
+      var cut = bTop + bH * 0.895;
+      if (boxB && boxB.imgY + boxB.imgH > cut) {
+        var cp = (1 - (cut - boxB.imgY) / boxB.imgH) * 100;
+        L[L.length - 1].inset = 'inset(0% 0% ' + Math.round(Math.max(0, cp) * 10) / 10 + '% 0%)';
+      }
+    }
+    /* 3 shoes */
+    if (p.shoes) {
+      var sw = BODY_W * 0.44;
+      var ts = trimOf(p.shoes), sh = sw * (ts[3] - ts[1]) / (ts[2] - ts[0]);
+      add(3, p.shoes, 50 - sw / 2, FOOT + bH * 0.006 - sh, sw);
+    }
+    /* 4 top — 목 아래(0.055) 시작, 높이 0.61 bH 기준 + 몸통 폭 보정 */
+    if (p.top) {
+      var tt = trimOf(p.top), tcw = tt[2] - tt[0], tch = tt[3] - tt[1];
+      var wh = bH * 0.61 * tcw / tch;
+      var ww = BODY_W * 0.87;
+      var tw = Math.min(Math.max(wh, ww), wh * 1.18);
+      add(4, p.top, 50 - tw / 2, bTop + bH * 0.045, tw);
+    }
+
+    /* 4b body 클립 — 상의를 입으면 몸 스프라이트의 벌린 팔·티셔츠 소매를 잘라내고(상의 소매가 팔 역할),
+       신발을 신기면 몸의 기본 신발을 잘라낸다 */
+    if (boxBody && (p.top || p.shoes)) {
+      var u0 = 0.262, u1 = 0.738, vSplit = 0.60, vAnkle = 0.905;
+      var bxF = function (u) { return clampP((boxBody.cx + u * boxBody.w - boxBody.imgX) / boxBody.imgW * 100) + '%'; };
+      var byF = function (v) { return clampP((boxBody.cy + v * boxBody.h - boxBody.imgY) / boxBody.imgH * 100) + '%'; };
+      var vBot = p.shoes ? vAnkle : 1.4;
+      if (p.top) {
+        L[0].clip = 'polygon(' + bxF(u0) + ' ' + byF(-0.4) + ', ' + bxF(u1) + ' ' + byF(-0.4) + ', ' + bxF(u1) + ' ' + byF(vSplit) + ', ' + bxF(1.4) + ' ' + byF(vSplit) + ', ' + bxF(1.4) + ' ' + byF(vBot) + ', ' + bxF(-0.4) + ' ' + byF(vBot) + ', ' + bxF(-0.4) + ' ' + byF(vSplit) + ', ' + bxF(u0) + ' ' + byF(vSplit) + ')';
+      } else {
+        L[0].clip = 'polygon(' + bxF(-0.4) + ' ' + byF(-0.4) + ', ' + bxF(1.4) + ' ' + byF(-0.4) + ', ' + bxF(1.4) + ' ' + byF(vBot) + ', ' + bxF(-0.4) + ' ' + byF(vBot) + ')';
+      }
+    }
+
+    /* 5 head */
+    var thd = trimOf(p.head), hcw = thd[2] - thd[0], hch = thd[3] - thd[1];
+    var hs = sb * HEAD_K * st.k;
+    var w_h = hcw * hs, h_h = hch * hs;
+    var neckBottom = bTop + 0.052 * bH;
+    var hy = neckBottom - h_h;
+    add(5, p.head, 50 - w_h / 2, hy, w_h);
+    var chinF = (window.V1019_CHIN && V1019_CHIN[p.head]) || 0.82;
+    var chinY = hy + h_h * chinF;
+
+    /* 6 eyes — 눈동자 중심선 = 머리 위에서 37.2% */
+    var eyeLineY = hy + h_h * 0.445;
+    var eyeBottom = eyeLineY;
+    if (p.eyes) {
+      var te = trimOf(p.eyes), ecw = te[2] - te[0], ech = te[3] - te[1];
+      var ew = w_h * 0.84, eh = ew * ech / ecw;
+      var elf = (window.V1019_EYELINE && V1019_EYELINE[p.eyes] !== undefined) ? V1019_EYELINE[p.eyes] : 0.60;
+      add(6, p.eyes, 50 - ew / 2, eyeLineY - elf * eh, ew);
+      eyeBottom = eyeLineY - elf * eh + eh;
+    }
+    /* 7 mouth — 눈 아래·턱 위 */
+    if (p.mouth) {
+      var tm = trimOf(p.mouth), mcw = tm[2] - tm[0], mch = tm[3] - tm[1];
+      var isb = (p.mouth === 'mouth_beard' || p.mouth === 'mouth_mustache');
+      var mw = w_h * (isb ? 0.60 : 0.36), mh = mw * mch / mcw;
+      var mcy = Math.max(hy + h_h * 0.600, eyeBottom + mh * 0.50);
+      mcy = Math.min(mcy, chinY - mh * 0.55);
+      add(7, p.mouth, 50 - mw / 2, mcy - mh / 2, mw);
+    }
+
+    /* 10 hat (헤어 클립 계산을 위해 먼저) */
+    var hatBox = null;
+    if (p.hat) {
+      var tht = trimOf(p.hat), acw = tht[2] - tht[0], ach = tht[3] - tht[1];
+      var cfg = HAT_CFG2[p.hat] || { w: 0.88, bot: 0.26 };
+      var aw = w_h * cfg.w, ah = aw * ach / acw;
+      var abot = hy + h_h * cfg.bot;
+      hatBox = { x: 50 - aw / 2, y: abot - ah, w: aw, h: ah };
+      add(10, p.hat, 50 - aw / 2, abot - ah, aw);
+    }
+    /* 8 hair — 앞머리 끝선 = 머리 위에서 23.8% */
+    if (p.hair) {
+      var th1 = trimOf(p.hair), hcw1 = th1[2] - th1[0], hch1 = th1[3] - th1[1];
+      var hsc = hs;
+      if (hcw1 * hsc < w_h * 0.78) { hsc = (w_h * 0.78) / hcw1; }
+      var bangF = (window.V1019_HAIR_BANG && V1019_HAIR_BANG[p.hair] !== undefined) ? V1019_HAIR_BANG[p.hair] : 0.5;
+      var holeF = (window.V1019_HAIR_HOLE && V1019_HAIR_HOLE[p.hair] !== undefined) ? V1019_HAIR_HOLE[p.hair] : 0;
+      if (holeF > bangF && holeF - bangF > 0.15) { hsc = Math.max(hsc, (h_h * 0.44) / ((holeF - bangF) * hch1)); }
+      var bangY = hy + h_h * (p.hat ? 0.290 : 0.238);
+      var hcy = bangY - bangF * hch1 * hsc;
+      var topLim = hy - h_h * 0.14;
+      if (hcy > topLim) { hcy = topLim; }
+      var hx = 50 - hcw1 * hsc / 2;
+      var oH = V.BY[p.hair];
+      var himgX = hx - th1[0] * hsc, himgY = hcy - th1[1] * hsc, himgW = oH.w * hsc, himgH = oH.h * hsc;
+      var outer = '';
+      if (p.hat && hatBox && window.V1019_HAT_POLY && V1019_HAT_POLY[p.hat]) {
+        var poly = V1019_HAT_POLY[p.hat];
+        var pts = [];
+        var fxL = (hatBox.x - himgX) / himgW * 100;
+        var fxR = (hatBox.x + hatBox.w - himgX) / himgW * 100;
+        pts.push(clampP(fxL) + '% -20%');
+        for (var i = 0; i < poly.length; i += 1) {
+          var X = hatBox.x + (i / (poly.length - 1)) * hatBox.w;
+          var Y = hatBox.y + poly[i] * hatBox.h - hatBox.h * 0.02;
+          pts.push(clampP((X - himgX) / himgW * 100) + '% ' + clampP((Y - himgY) / himgH * 100) + '%');
+        }
+        pts.push(clampP(fxR) + '% -20%');
+        outer = '-40% -40%, ' + pts.join(', ') + ', 140% -40%, 140% 140%, -40% 140%';
+      }
+      var clip = '';
+      if (V1019_HAIR_BACK.indexOf(p.hair) >= 0) {
+        /* 앞머리가 눈까지 내려오는 스타일: 얼굴 창(눈썹 위~턱)을 비워 머리는 위·옆·뒤로만 보이게 (even-odd 대신 반대 감김 내부 링) */
+        var fw0 = 50 - w_h * 0.37, fw1 = 50 + w_h * 0.37;
+        var fy0 = hy + h_h * 0.238, fy1 = chinY + h_h * 0.015;
+        var fx0p = Math.max(-39, Math.min(139, Math.round((fw0 - himgX) / himgW * 1000) / 10)), fx1p = Math.max(-39, Math.min(139, Math.round((fw1 - himgX) / himgW * 1000) / 10));
+        var fy0p = Math.max(-39, Math.min(139, Math.round((fy0 - himgY) / himgH * 1000) / 10)), fy1p = Math.max(-39, Math.min(139, Math.round((fy1 - himgY) / himgH * 1000) / 10));
+        var WN = [[0.10, 0], [0.02, 0.08], [0, 0.26], [0.05, 0.58], [0.20, 0.86], [0.33, 0.97], [0.5, 1], [0.67, 0.97], [0.80, 0.86], [0.95, 0.58], [1, 0.26], [0.98, 0.08], [0.90, 0], [0.10, 0]];
+        var innerPts = WN.map(function (q) { return Math.round((fx0p + (fx1p - fx0p) * q[0]) * 10) / 10 + '% ' + Math.round((fy0p + (fy1p - fy0p) * q[1]) * 10) / 10 + '%'; });
+        var inner = innerPts.join(', ');
+        clip = 'polygon(' + (outer || '-40% -40%, 140% -40%, 140% 140%, -40% 140%') + ', ' + inner + ')';
+      } else if (outer) { clip = 'polygon(' + outer + ')'; }
+      add(8, p.hair, hx, hcy, hcw1 * hsc, clip ? { clip: clip } : null);
+    }
+    /* 9 neck */
+    if (p.neck) {
+      var tn = trimOf(p.neck), ncw = tn[2] - tn[0], nch = tn[3] - tn[1];
+      var nw = w_h * 0.46, nh = nw * nch / ncw;
+      add(9, p.neck, 50 - nw / 2, chinY - h_h * 0.03, nw);
+    }
+    /* 11 glasses / headset */
+    if (p.glasses) {
+      var tg = trimOf(p.glasses), gcw = tg[2] - tg[0], gch = tg[3] - tg[1];
+      var gw = w_h * 0.84, gh = gw * gch / gcw;
+      add(11, p.glasses, 50 - gw / 2, eyeLineY - gh * 0.46, gw);
+    }
+    if (p.headset && !p.hat) {
+      var ts2 = trimOf(p.headset), scw = ts2[2] - ts2[0], sch = ts2[3] - ts2[1];
+      var sw2 = w_h * 1.04, sh2 = sw2 * sch / scw;
+      add(11, p.headset, 50 - sw2 / 2, hy - h_h * 0.07, sw2);
+    }
+    /* 12 item */
+    if (p.item) {
+      var ti = trimOf(p.item), icw = ti[2] - ti[0], ich = ti[3] - ti[1];
+      var iw = BODY_W * 0.40, ih = iw * ich / icw;
+      add(12, p.item, 50 + BODY_W * 0.44, FOOT + bH * 0.01 - ih, iw);
+    }
+
+    L.sort(function (a, c) { return a.z - c.z; });
+    return { layers: L, st: st, bodyTop: bTop, bodyH: bH, headTop: hy, headH: h_h };
+  }
+
+  function styleOf(l) {
+    var st = 'left:' + pctX(l.x) + ';top:' + pctY(l.y) + ';width:' + pctW(l.w) + ';height:' + pctH(l.h) + ';';
+    if (l.clip) { st += '-webkit-clip-path:' + l.clip + ';clip-path:' + l.clip + ';'; }
+    if (l.inset) { st += '-webkit-clip-path:' + l.inset + ';clip-path:' + l.inset + ';'; }
+    return st;
+  }
+
+  function renderHtml(sp, opts) {
+    opts = opts || {};
+    var size = Math.max(8, Math.round(Number(opts.size) || 48));
+    var cls = 'dot-char dot-doll v18-doll' + (sp.tone ? ' tone-' + sp.tone : '') + (opts.className ? ' ' + opts.className : '');
+    var a11y = opts.hidden ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(V.descFor(sp)) + ' 도트 캐릭터"';
+    var body;
+    if (sp.base) {
+      var bid = V.baseIdFor(sp.gender, sp.ageN);
+      var bo = V.BY[bid] || { w: 100, h: 100 };
+      var bd = [bo.w, bo.h];
+      var hU = 100 * bd[1] / 484, wU = hU * bd[0] / bd[1];
+      body = '<img class="v18-l" src="' + V.url(bid) + '" alt="" draggable="false" decoding="sync" style="left:' + pctX(50 - wU / 2) + ';top:' + pctY(FOOT - hU) + ';width:' + pctW(wU) + ';height:' + pctH(hU) + '">';
+    } else {
+      var lay = layout(sp.parts, sp.ageN);
+      var fig = '';
+      lay.layers.forEach(function (l) {
+        fig += '<img class="v18-l" src="' + V.url(l.id) + '" alt="" draggable="false" decoding="sync" style="' + styleOf(l) + '">';
+      });
+      body = '<span class="v18-fig" style="transform:scale(' + lay.st.s + ');-webkit-transform:scale(' + lay.st.s + ');transform-origin:50% 96.97%;-webkit-transform-origin:50% 96.97%">' + fig + '</span>';
+    }
+    return '<span class="' + cls + '" style="width:' + size + 'px;height:' + size + 'px"' + a11y + '>' + body + '</span>';
+  }
+
+  V.layout = layout;
+  V.renderHtml = renderHtml;
+}());
+
 /* v10.18: DotChar 렌더 훅 — v18 스펙은 레이어 조립으로, 기존 v15 스펙은 그대로 */
 (function () {
   'use strict';
@@ -6485,7 +6871,7 @@ var V1018 = (function () {
   DotChar.descFor = function (sp) { if (sp && sp.v === 18) { return V1018.descFor(sp); } return _d(sp); };
   DotChar.specUrl = function (sp) { if (sp && sp.v === 18) { return sp.base ? V1018.url(V1018.baseIdFor(sp.gender, sp.ageN)) : V1018.BASE + 'body/body_std.webp'; } return _u(sp); };
   DotChar.specSig = function (sp) { if (sp && sp.v === 18) { return 'v18:' + sp.gender + ':' + sp.ageN + ':' + (sp.base ? 'base' : JSON.stringify(sp.parts || {})); } return _s(sp); };
-  DotChar.VERSION = 'v10.18';
+  DotChar.VERSION = 'v10.19';
 }());
 
 
@@ -9185,7 +9571,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.18';
+  var APP_VERSION = 'v10.19';
   var APP_VERSION_DATE = '2026-12-25';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -12089,7 +12475,7 @@ var TripStore = (function () {
      — 캐시: 메모리(v10PlaceMem) + localStorage('travel-prep:v10:placeInfoCache', TTL 7일, 최대 200건)
      — 사용자가 직접 올린 사진(사진첩 캡션·도장 인증 사진)이 있으면 그 사진을 먼저 보여 준다.
      ======================================================================== */
-  var V10_PLACE_INFO_KEY = 'travel-prep:v10.17:placeInfoCache';
+  var V10_PLACE_INFO_KEY = 'travel-prep:v10.19:placeInfoCache';
   var V10_PLACE_INFO_TTL = 7 * 24 * 60 * 60 * 1000;
   var V10_PLACE_INFO_MAX = 200;
   var V10_PLACE_INFO_API = 'https://travel-naver-proxy.vercel.app/api/place-info';
@@ -12171,7 +12557,7 @@ var TripStore = (function () {
     v10PlacePending[key] = [cb];
     var region = v10PlaceRegion();
     var q = (region ? region + ' ' : '') + name;
-    var url = V10_PLACE_INFO_API + '?q=' + encodeURIComponent(q) + '&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(v10PlaceType(cat)) + (kcat ? '&cat=' + encodeURIComponent(kcat) : '') + (addr ? '&address=' + encodeURIComponent(addr) : '');
+    var url = V10_PLACE_INFO_API + '?q=' + encodeURIComponent(q) + '&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(v10PlaceType(cat)) + (kcat ? '&cat=' + encodeURIComponent(kcat) : '') + (addr ? '&address=' + encodeURIComponent(addr) : '') + '&r=1019';
     var settled = false;
     function finish(entry) {
       if (settled) { return; }
@@ -12190,9 +12576,9 @@ var TripStore = (function () {
         clearTimeout(timer);
         if (!j || (!j.thumbnail && !j.summary && !j.tagline)) { finish(null); return; }
         finish({ at: Date.now(), thumbnail: String(j.thumbnail || ''), imageLink: String(j.imageLink || ''),
-          summary: String(j.summary || ''), summarySource: String(j.summarySource || ''),
-          kind: String(j.kind || ''), tagline: String(j.tagline || ''),
-          highlights: Array.isArray(j.highlights) ? j.highlights.map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, 4) : [],
+          summary: v1019PlaceSanitize(j.summary || ''), summarySource: String(j.summarySource || ''),
+          kind: String(j.kind || ''), tagline: v1019PlaceSanitize(j.tagline || ''),
+          highlights: Array.isArray(j.highlights) ? j.highlights.map(function (x) { return v1019PlaceSanitize(String(x || '').trim()); }).filter(Boolean).slice(0, 4) : [],
           highlightsLabel: String(j.highlightsLabel || '') });
       }).catch(function () { clearTimeout(timer); finish(null); });
     } catch (eF) { clearTimeout(timer); finish(null); }
@@ -13969,7 +14355,7 @@ var TripStore = (function () {
       return { id: String(x.id), name: String(x.name || ''), place: String(x.place || ''), geo: favNormalizeGeo(x.geo), cat: favCatInfo(x.cat)[0],
         address: String(x.address || ''), phone: String(x.phone || ''), hours: String(x.hours || ''), src: String(x.src || ''),
         placeUrl: String(x.placeUrl || ''), kakaoId: String(x.kakaoId || ''), kakaoName: String(x.kakaoName || ''), kakaoCat: String(x.kakaoCat || ''),
-        recReason: String(x.recReason || ''), aiRank: Number(x.aiRank) || 0, fromAI: !!x.fromAI };
+        recReason: String(x.recReason || ''), aiRank: Number(x.aiRank) || 0, fromAI: !!x.fromAI, memo: String(x.memo || '') };
     }) : [];
     var p = store.get(KEY_PREP);
     if (p && typeof p === 'object' && Array.isArray(p.items)) {
@@ -16318,7 +16704,7 @@ var TripStore = (function () {
     var map = window.L.map(elMap, { zoomControl: false, attributionControl: false, scrollWheelZoom: false });
     window.L.control.zoom({ position: 'bottomright' }).addTo(map);
     v10TripsMap = map;
-    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'tl-tiles' }).addTo(map);
     var today = todayYMD();
     var shown = v10SortedTrips().filter(function (r) {
       var k = v10StatusOf(r, today).kind;
@@ -16338,9 +16724,10 @@ var TripStore = (function () {
       var mk = window.L.marker(ll, { icon: ic, keyboard: false, zIndexOffset: st.kind === 'past' ? 100 : 300 }).addTo(map);
       v10TripMarkers[r.id] = mk;
     });
-    if (pts.length === 1) { map.setView(pts[0], 10); }
-    else if (pts.length > 1) { map.fitBounds(window.L.latLngBounds(pts), { padding: [42, 42], maxZoom: 9 }); }
-    else { map.setView([36.2, 127.8], 6); }
+    if (!pts.length) { map.setView([36.1, 127.7], 6); }
+    else if (pts.every(v1019InKorea)) { map.fitBounds(V1019_KR_BOUNDS, { padding: [8, 8] }); }
+    else if (pts.length === 1) { map.setView(pts[0], 9); }
+    else { map.fitBounds(window.L.latLngBounds(pts), { padding: [42, 42], maxZoom: 9 }); }
     if (emp) { emp.hidden = pts.length > 0; }
     setTimeout(function () { if (v10TripsMap === map) { try { map.invalidateSize(); } catch (e) { /* 무시 */ } } }, 80);
   }
@@ -21872,7 +22259,7 @@ var TripStore = (function () {
   }
   /* ---------- 레코드 ---------- */
   function defaultCharRecord() {
-    return { v: 18, gender: 'male', ageN: 32, age: '30s', mode: 'doll', parts: V1018.defaultParts('male', 32), seed: 20261221, updatedAt: 0 };
+    return { v: 18, gender: 'male', ageN: 32, age: '30s', mode: 'base', parts: V1018.defaultParts('male', 32), seed: 20261221, updatedAt: 0 };
   }
   function v1018LookFromRec(rec) {
     var gender = rec.gender === 'female' ? 'female' : 'male';
@@ -22742,6 +23129,887 @@ var TripStore = (function () {
     });
   }
 
+  /* ========================================================================
+     v10.19: ★ 즐겨찾기 전용 화면 — 지도 + 권역 숫자 버블 · 정렬/필터 칩 · 끌어올리는 카드 시트
+     ======================================================================== */
+  var FV19_AREAS = [
+    ['성산/구좌', /(성산|구좌|우도|표선|세화|종달|김녕|월정|평대|하도|성읍|시흥|토산)/],
+    ['애월/한림', /(애월|한림|한경|곽지|한담|금능|협재|옹포|하귀|고내|귀덕)/],
+    ['중문', /(중문|대포|색달|천제연|주상절리|영어교육도시|예래)/],
+    ['안덕/대정', /(안덕|대정|사계|화순|덕수|모슬포|하모|산방|송악)/],
+    ['서귀포', /(서귀포|새연|천지연|정방|이중섭|매일올레|서호|보목|하원|하효|논짓물)/],
+    ['제주시', /(제주시|노형|연동|이도|용담|건입|일도|삼도|화북|봉개|아라|오라|외도|도두|용강|동문|제주)/]
+  ];
+  var FV19_AREA_C = { '제주시': [33.4996, 126.5312], '애월/한림': [33.44, 126.33], '서귀포': [33.2541, 126.5601], '성산/구좌': [33.45, 126.85], '중문': [33.25, 126.41], '안덕/대정': [33.25, 126.25], '우도': [33.50, 126.95] };
+  var FV19_SORTS = [['recent', '최신순'], ['name', '이름순'], ['near', '가까운순'], ['recommend', '추천순']];
+  var FV19_STATUS = [['in', '일정 포함'], ['out', '미등록'], ['ai', 'AI 추천 이유'], ['memo', '메모 있음']];
+  var fv19 = { sort: 'recent', cats: [], regions: [], status: [], sheet: 'peek', modal: '', pend: null, focus: '', map: null, layer: null };
+  var fv19FdpPlan = 0;
+  var fv19TouchAt = 0;
+
+  function fv19SortLabel(k) { for (var i = 0; i < FV19_SORTS.length; i += 1) { if (FV19_SORTS[i][0] === k) { return FV19_SORTS[i][1]; } } return '최신순'; }
+  function fv19StatusLabel(k) { for (var i = 0; i < FV19_STATUS.length; i += 1) { if (FV19_STATUS[i][0] === k) { return FV19_STATUS[i][1]; } } return k; }
+  function fv19EscSel(s) { return String(s === undefined || s === null ? '' : s).replace(/\\/g, '\\\\').replace(/"/g, '\\"'); }
+  function fv19AreaOf(f) {
+    var txt = String(f.address || '') + ' ' + String(f.place || '') + ' ' + String(f.name || '');
+    if (/(제주|서귀포|애월|한림|성산|구좌|우도|중문|안덕|대정|표선|조천)/.test(txt)) {
+      for (var i = 0; i < FV19_AREAS.length; i += 1) { if (FV19_AREAS[i][1].test(txt)) { return FV19_AREAS[i][0]; } }
+      return '제주 기타';
+    }
+    var a = String(f.address || f.place || '').trim().split(/\s+/).filter(Boolean);
+    if (a.length >= 2) { return a[0].replace(/(특별자치도|특별시|광역시|도)$/, '') + ' ' + a[1]; }
+    if (a.length === 1) { return a[0]; }
+    return '지역 미상';
+  }
+  function fv19GeoRef() {
+    if (typeof heroPos !== 'undefined' && heroPos && heroPos.length >= 2 && isFinite(heroPos[0])) { return [Number(heroPos[0]), Number(heroPos[1])]; }
+    return favFallbackGeo() || [33.4996, 126.5312];
+  }
+  function fv19SortList(list, sort) {
+    var arr = list.slice();
+    if (sort === 'name') { arr.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ko'); }); }
+    else if (sort === 'near') {
+      var ref = fv19GeoRef();
+      arr.sort(function (a, b) {
+        var da = a.geo ? haversineKm(ref, a.geo) : 99999, db = b.geo ? haversineKm(ref, b.geo) : 99999;
+        return da - db;
+      });
+    } else if (sort === 'recommend') {
+      arr.sort(function (a, b) {
+        var ra = a.aiRank || 999, rb = b.aiRank || 999;
+        if (ra !== rb) { return ra - rb; }
+        return (b.recReason ? 1 : 0) - (a.recReason ? 1 : 0);
+      });
+    } else {
+      arr.sort(function (a, b) { return favs.indexOf(b) - favs.indexOf(a); });
+    }
+    return arr;
+  }
+  function fv19Filtered(opt) {
+    var o = opt || {};
+    var cats = o.cats || fv19.cats, regs = o.regions || fv19.regions, sts = o.status || fv19.status;
+    var out = favs.filter(function (f) {
+      if (cats.length && cats.indexOf(favCatInfo(f.cat)[0]) < 0) { return false; }
+      if (regs.length && regs.indexOf(fv19AreaOf(f)) < 0) { return false; }
+      if (sts.length) {
+        var hit = favFindInItinerary(f);
+        var ok = false;
+        for (var i = 0; i < sts.length; i += 1) {
+          var k = sts[i];
+          if (k === 'in' && hit) { ok = true; }
+          if (k === 'out' && !hit) { ok = true; }
+          if (k === 'ai' && f.recReason) { ok = true; }
+          if (k === 'memo' && String(f.memo || '').trim()) { ok = true; }
+        }
+        if (!ok) { return false; }
+      }
+      return true;
+    });
+    return fv19SortList(out, o.sort || fv19.sort);
+  }
+  function fv19RegionList() {
+    var seen = {}, out = [];
+    favs.forEach(function (f) { var a = fv19AreaOf(f); if (!seen[a]) { seen[a] = 0; out.push(a); } seen[a] += 1; });
+    out.sort(function (a, b) { return seen[b] - seen[a]; });
+    return out.map(function (a) { return [a, seen[a]]; });
+  }
+
+  /* ---------- 셸 ---------- */
+  function fv19Shell() {
+    var box = byId('screen-favs');
+    if (!box) { return; }
+    box.classList.add('fv19-screen');
+    if (byId('fv19')) { return; }
+    box.innerHTML = '<div class="fv19" id="fv19" data-sheet="peek">' +
+      '<div class="fv19-head"><h2>★ 즐겨찾기</h2><span class="fv19-count" id="fv19-count">0곳</span>' +
+      '<button type="button" class="fv19-photo-btn" data-fav-photo-add>📷 사진 추가</button></div>' +
+      '<div class="fv19-chips" id="fv19-chips" role="group" aria-label="즐겨찾기 정렬과 필터"></div>' +
+      '<div class="fv19-mapwrap"><div id="fv19-map" class="fv19-map" aria-label="즐겨찾기 지도"></div>' +
+      '<p class="fv19-map-empty" id="fv19-map-empty" hidden>지도에 표시할 좌표가 있는 즐겨찾기가 없어요</p></div>' +
+      '<div class="fv19-sheet" id="fv19-sheet">' +
+      '<button type="button" class="fv19-grab" data-fv19-toggle aria-label="목록 펼치기 · 접기"><span class="fv19-handle"></span></button>' +
+      '<button type="button" class="fv19-peek" id="fv19-peek" data-fv19-toggle aria-label="즐겨찾기 목록 펼치기 · 접기"></button>' +
+      '<div class="fv19-list" id="fv19-list"></div>' +
+      '</div>' +
+      '<button type="button" class="fv19-maplook" data-fv19-toggle aria-label="지도로 보기">📍 지도로 보기</button>' +
+      '<div class="fv19-modal" id="fv19-modal" hidden></div>' +
+      '</div>';
+    fv19BindDrag();
+  }
+
+  /* ---------- 지도 ---------- */
+  function fv19EnsureMap() {
+    var elMap = byId('fv19-map');
+    if (!elMap || !window.L) { return null; }
+    if (fv19.map && fv19.map.getContainer() === elMap) { try { fv19.map.invalidateSize(); } catch (e0) { /* 무시 */ } return fv19.map; }
+    if (fv19.map) { try { fv19.map.remove(); } catch (e1) { /* 무시 */ } fv19.map = null; }
+    fv19.layer = null;
+    var map = window.L.map(elMap, { zoomControl: false, attributionControl: false, scrollWheelZoom: false });
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
+    map.setView([33.45, 126.55], 10);
+    map.on('zoomend', function () { fv19DrawMarkers(); });
+    fv19.map = map;
+    fv19.layer = window.L.layerGroup().addTo(map);
+    setTimeout(function () { try { map.invalidateSize(); fv19FitMap(); fv19DrawMarkers(); } catch (e2) { /* 무시 */ } }, 60);
+    return map;
+  }
+  function fv19FitMap() {
+    var map = fv19.map;
+    if (!map) { return; }
+    var pts = fv19Filtered().filter(function (f) { return !!f.geo; }).map(function (f) { return f.geo; });
+    if (!pts.length) { try { map.setView([33.45, 126.55], 10); } catch (e0) { /* 무시 */ } return; }
+    if (pts.length === 1) { try { map.setView(pts[0], 11); } catch (e1) { /* 무시 */ } return; }
+    try { map.fitBounds(window.L.latLngBounds(pts), { padding: [36, 36], maxZoom: 10 }); } catch (e2) { try { map.setView(pts[0], 10); } catch (e3) { /* 무시 */ } }
+  }
+  function fv19AddPin(map, f) {
+    var ci = favCatInfo(f.cat);
+    var ic = window.L.divIcon({ className: 'fv19-pin-wrap', iconSize: [0, 0], iconAnchor: [0, 0], html: '<button type="button" class="fv19-pin" style="--fav:' + ci[2] + '" data-fv19-pin="' + escAttr(f.id) + '" aria-label="' + escAttr('★ ' + f.name) + '">★</button>' });
+    var mk = window.L.marker(f.geo, { icon: ic, keyboard: false, zIndexOffset: 500 });
+    mk.on('click', function () { openFavPopup(f); });
+    mk.addTo(fv19.layer);
+  }
+  function fv19DrawMarkers() {
+    var map = fv19.map;
+    var emp = byId('fv19-map-empty');
+    if (!map || !window.L) { return; }
+    if (!fv19.layer) { fv19.layer = window.L.layerGroup().addTo(map); }
+    fv19.layer.clearLayers();
+    var list = fv19Filtered();
+    var withGeo = list.filter(function (f) { return !!f.geo; });
+    if (emp) { emp.hidden = withGeo.length > 0; }
+    var clustered = map.getZoom() <= 11;
+    if (clustered) {
+      var groups = {};
+      withGeo.forEach(function (f) { var a = fv19AreaOf(f); (groups[a] = groups[a] || []).push(f); });
+      Object.keys(groups).forEach(function (area) {
+        var g = groups[area];
+        var lat = 0, lng = 0;
+        g.forEach(function (f) { lat += f.geo[0]; lng += f.geo[1]; });
+        var c = [lat / g.length, lng / g.length];
+        var ic = window.L.divIcon({ className: 'fv19-cl-wrap', iconSize: [0, 0], iconAnchor: [0, 0], html: '<button type="button" class="fv19-cl" data-fv19-cluster="' + escAttr(area) + '" aria-label="' + escAttr(area + ' ' + g.length + '곳 펼쳐 보기') + '"><b>' + g.length + '</b><span>곳</span></button>' });
+        window.L.marker(c, { icon: ic, keyboard: false, zIndexOffset: 400 }).addTo(fv19.layer);
+      });
+    } else {
+      withGeo.forEach(function (f) { fv19AddPin(map, f); });
+    }
+  }
+
+  /* ---------- 칩 · 요약 · 카드 ---------- */
+  function fv19RenderChips() {
+    var box = byId('fv19-chips');
+    if (!box) { return; }
+    var fcnt = fv19.cats.length + fv19.regions.length + fv19.status.length;
+    var catTxt = fv19.cats.length ? fv19.cats.map(function (c) { return favCatInfo(c)[1]; }).join('·') : '전체';
+    var regTxt = fv19.regions.length ? fv19.regions.join('·') : '전체';
+    var stTxt = fv19.status.length ? fv19.status.map(fv19StatusLabel).join('·') : '전체';
+    var h = '';
+    h += '<button type="button" class="fv19-chip" data-fv19-sort aria-label="정렬 바꾸기">⇅ 정렬 <b>' + escHtml(fv19SortLabel(fv19.sort)) + '</b></button>';
+    h += '<button type="button" class="fv19-chip' + (fcnt ? ' on' : '') + '" data-fv19-open-filter aria-label="전체 필터 열기">☰ 필터' + (fcnt ? ' <i>' + fcnt + '</i>' : '') + '</button>';
+    h += '<button type="button" class="fv19-chip' + (fv19.cats.length ? ' on' : '') + '" data-fv19-open="cats">유형 <b>' + escHtml(catTxt) + '</b> ›</button>';
+    h += '<button type="button" class="fv19-chip' + (fv19.regions.length ? ' on' : '') + '" data-fv19-open="regions">지역 <b>' + escHtml(regTxt) + '</b> ›</button>';
+    h += '<button type="button" class="fv19-chip' + (fv19.status.length ? ' on' : '') + '" data-fv19-open="status">상태 <b>' + escHtml(stTxt) + '</b> ›</button>';
+    box.innerHTML = h;
+  }
+  function fv19RenderPeek(list) {
+    var pk = byId('fv19-peek');
+    if (!pk) { return; }
+    var h = '<span class="fv19-peek-t"><b>즐겨찾기 ' + list.length + '곳</b><small>' + (fv19.sheet === 'full' ? '아래로 내려 지도 보기' : '위로 올려 전체 목록 보기') + '</small></span>';
+    if (list.length) {
+      h += '<span class="fv19-thumbs">';
+      list.slice(0, 5).forEach(function (f) {
+        var ci = favCatInfo(f.cat);
+        h += '<span class="fv19-thumb" data-fv19-thumb="' + escAttr(f.id) + '" style="--fav:' + ci[2] + '">' + (V10_PLACE_FB[f.cat] || '📍') + '</span>';
+      });
+      h += '</span>';
+    }
+    pk.innerHTML = h;
+    list.slice(0, 5).forEach(function (f) {
+      var node = doc.querySelector('[data-fv19-thumb="' + fv19EscSel(f.id) + '"]');
+      if (!node) { return; }
+      function put(entry) {
+        var urls = v10PlaceImgList(entry || {});
+        if (!urls.length || node.querySelector('img')) { return; }
+        var im = doc.createElement('img');
+        im.alt = '';
+        im.referrerPolicy = 'no-referrer';
+        im.onerror = function () { this.onerror = null; try { this.remove(); } catch (eR) { /* 무시 */ } };
+        im.src = urls[0];
+        node.appendChild(im);
+      }
+      var cache = v10PlaceCacheLoad();
+      var e = cache[v10PlaceKey(f.name)];
+      if (e) { put(e); return; }
+      v10PlaceFetch(f.name, f.cat, function (entry) { if (entry && node.isConnected) { put(entry); } }, f.kakaoCat || '', f.address || f.place || '');
+    });
+  }
+  function fv19ApplyCardInfo(f, entry) {
+    var tl = doc.querySelector('[data-fv19-tagln="' + fv19EscSel(f.id) + '"]');
+    var hl = doc.querySelector('[data-fv19-hl="' + fv19EscSel(f.id) + '"]');
+    var tag = String((entry && entry.tagline) || '').trim();
+    var hls = (entry && Array.isArray(entry.highlights)) ? entry.highlights.filter(Boolean).slice(0, 4) : [];
+    if (tl) { if (tag) { tl.textContent = tag; tl.hidden = false; } else { tl.hidden = true; } }
+    if (hl) {
+      if (hls.length) {
+        hl.innerHTML = '<span class="fv19-hl-lab">' + escHtml((entry && entry.highlightsLabel) || '특징') + '</span>' + hls.map(function (x) { return '<span class="fv19-hl-chip">' + escHtml(x) + '</span>'; }).join('');
+        hl.hidden = false;
+      } else { hl.hidden = true; }
+    }
+  }
+  function fv19LoadCardPhoto(f) {
+    var node = doc.querySelector('[data-fv19-photo="' + fv19EscSel(f.id) + '"]');
+    if (!node) { return; }
+    function apply(entry) {
+      var urls = v10PlaceImgList(entry || {});
+      if (urls.length && !node.querySelector('img')) {
+        var img = doc.createElement('img');
+        img.alt = f.name + ' 대표 사진';
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.onerror = function () { this.onerror = null; try { this.remove(); } catch (eI) { /* 무시 */ } };
+        img.src = urls[0];
+        node.appendChild(img);
+      }
+      fv19ApplyCardInfo(f, entry);
+    }
+    var cache = v10PlaceCacheLoad();
+    var e = cache[v10PlaceKey(f.name)];
+    if (e) { apply(e); return; }
+    v10PlaceFetch(f.name, f.cat, function (entry) { if (entry) { apply(entry); } }, f.kakaoCat || '', f.address || f.place || '');
+  }
+  function fv19RenderList(list) {
+    var box = byId('fv19-list');
+    if (!box) { return; }
+    if (!list.length) {
+      box.innerHTML = '<div class="fv19-empty"><b>' + (favs.length ? '이 필터에 맞는 즐겨찾기가 없어요' : '아직 즐겨찾기가 없어요') + '</b>' +
+        '<p>' + (favs.length ? '위 필터 칩에서 다른 조건을 고르거나 초기화해 보세요.' : '장소 검색 결과·일정 카드의 ☆ 별표나 [📷 사진 추가]로 맛집·명소를 모아 보세요.') + '</p>' +
+        (favs.length ? '<button type="button" class="fv19-btn small" data-fv19-reset-all>필터 초기화</button>' : '') + '</div>';
+      return;
+    }
+    var h = '';
+    list.forEach(function (f) {
+      var ci = favCatInfo(f.cat);
+      var hit = favFindInItinerary(f);
+      var area = fv19AreaOf(f);
+      h += '<article class="fv19-card" data-fav-card="' + escAttr(f.id) + '" data-fav-status="' + (hit ? 'in' : 'out') + '" style="--fav:' + ci[2] + '">';
+      h += '<div class="fv19-photo" data-fv19-photo="' + escAttr(f.id) + '"><span class="fv19-ph-fb">' + (V10_PLACE_FB[f.cat] || '📍') + '</span>' + (hit ? '<span class="fv19-inflag">✓ DAY ' + (hit.day + 1) + ' 포함</span>' : '') + '</div>';
+      h += '<div class="fv19-body">';
+      h += '<p class="fv19-cat"><span class="fv19-dot"></span>' + escHtml(ci[1]) + ' · ' + escHtml(area) + '</p>';
+      h += '<h3 class="fv19-name">' + (f.aiRank ? '<span class="fav-rank">#' + f.aiRank + '</span>' : '') + escHtml(f.name) + '</h3>';
+      h += '<p class="fv19-tag" data-fv19-tagln="' + escAttr(f.id) + '" hidden></p>';
+      if (f.recReason) { h += '<p class="fv19-ai fav-reason" data-fav-reason>💡 AI 추천 이유 · ' + escHtml(f.recReason) + '</p>'; }
+      h += '<div class="fv19-hl" data-fv19-hl="' + escAttr(f.id) + '" hidden></div>';
+      h += '<div class="fv19-acts">' +
+        '<button type="button" class="fv19-btn primary" data-fav-add="' + escAttr(f.id) + '">＋ 일정에 추가</button>' +
+        '<button type="button" class="fv19-btn" data-fv19-memo-toggle="' + escAttr(f.id) + '">📝 메모</button>' +
+        '<button type="button" class="fv19-btn danger" data-fav-remove="' + escAttr(f.id) + '" aria-label="' + escAttr(f.name + ' 삭제') + '">삭제</button></div>';
+      h += '<div class="fv19-memo" data-fv19-memo-row="' + escAttr(f.id) + '"' + (String(f.memo || '').trim() ? '' : ' hidden') + '><textarea class="fv19-memo-in" data-fv19-memo-in="' + escAttr(f.id) + '" rows="2" placeholder="이 장소 메모 (예: 예약 18시, 주차 가능)">' + escHtml(f.memo || '') + '</textarea><button type="button" class="fv19-btn small primary" data-fv19-memo-save="' + escAttr(f.id) + '">저장</button></div>';
+      var q = f.name + (v10PlaceRegion() ? ' ' + v10PlaceRegion() : '');
+      h += '<div class="fv19-mini">';
+      if (hit) { h += '<button type="button" class="fv19-mini-btn" data-fav-remove-day="' + escAttr(f.id) + '">− 일정에서 빼기</button>'; }
+      h += '<a class="fv19-mini-btn" href="https://search.naver.com/search.naver?query=' + enc(q) + '" target="_blank" rel="noopener noreferrer">네이버 정보</a>';
+      h += '<a class="fv19-mini-btn" href="' + escAttr(f.placeUrl || ('https://map.kakao.com/link/search/' + enc(q))) + '" target="_blank" rel="noopener noreferrer">카카오맵</a>';
+      if (f.geo) {
+        h += '<button type="button" class="fv19-mini-btn" data-fav-stn="' + escAttr(f.id) + '">🚌 정류장</button>';
+        h += '<button type="button" class="fv19-mini-btn" data-fav-stamp="' + escAttr(f.id) + '">📮 도장</button>';
+      }
+      h += '</div></div></article>';
+    });
+    box.innerHTML = h;
+    list.forEach(function (f) { fv19LoadCardPhoto(f); });
+  }
+
+  /* ---------- 필터 · 정렬 바텀시트 ---------- */
+  function fv19OpenFilter(section) {
+    fv19.pend = { cats: fv19.cats.slice(), regions: fv19.regions.slice(), status: fv19.status.slice() };
+    fv19.modal = 'filter';
+    fv19.focus = section || '';
+    fv19RenderModal();
+  }
+  function fv19OpenSort() {
+    fv19.modal = 'sort';
+    fv19RenderModal();
+  }
+  function fv19CloseModal() {
+    fv19.modal = '';
+    var m = byId('fv19-modal');
+    if (m) { m.hidden = true; m.innerHTML = ''; }
+  }
+  function fv19RenderModal() {
+    var m = byId('fv19-modal');
+    if (!m) { return; }
+    if (!fv19.modal) { m.hidden = true; m.innerHTML = ''; return; }
+    if (fv19.modal === 'sort') {
+      var sh = '<div class="fv19-modal-back" data-fv19-modal-close></div><div class="fv19-mpanel" role="dialog" aria-modal="true" aria-labelledby="fv19-mh">' +
+        '<div class="fv19-mhead"><h2 id="fv19-mh">정렬</h2><button type="button" class="fv19-mclose" data-fv19-modal-close aria-label="닫기">×</button></div>' +
+        '<div class="fv19-mbody" style="gap:6px">';
+      FV19_SORTS.forEach(function (s) {
+        sh += '<button type="button" class="fv19-opt' + (fv19.sort === s[0] ? ' on' : '') + '" data-fv19-sort-pick="' + s[0] + '" aria-pressed="' + (fv19.sort === s[0] ? 'true' : 'false') + '">' + escHtml(s[1]) + '</button>';
+      });
+      sh += '</div></div>';
+      m.innerHTML = sh;
+      m.hidden = false;
+      return;
+    }
+    var p = fv19.pend || { cats: [], regions: [], status: [] };
+    var regs = fv19RegionList();
+    var cnt = fv19Filtered({ cats: p.cats, regions: p.regions, status: p.status }).length;
+    var h = '<div class="fv19-modal-back" data-fv19-modal-close></div><div class="fv19-mpanel" role="dialog" aria-modal="true" aria-labelledby="fv19-mh">' +
+      '<div class="fv19-mhead"><h2 id="fv19-mh">필터</h2><button type="button" class="fv19-mclose" data-fv19-modal-close aria-label="닫기">×</button></div>' +
+      '<div class="fv19-mbody" id="fv19-mbody">';
+    function sec(key, title, items) {
+      var s = '<section class="fv19-msub" data-fv19-sec="' + key + '"><h3>' + title + '</h3><div class="fv19-mchips" role="group" aria-label="' + title + '">';
+      items.forEach(function (it) {
+        var on = p[key].indexOf(it[0]) >= 0;
+        s += '<button type="button" class="fv19-mchip' + (on ? ' on' : '') + '" data-fv19-mchip="' + key + ':' + escAttr(it[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + escHtml(it[1]) + '</button>';
+      });
+      s += '</div></section>';
+      return s;
+    }
+    h += sec('cats', '유형', FAV_CATS.map(function (c) { return [c[0], c[1]]; }));
+    h += sec('regions', '지역', regs.length ? regs.map(function (r) { return [r[0], r[0] + ' ' + r[1]]; }) : [['none', '지역 없음']]);
+    h += sec('status', '상태', FV19_STATUS);
+    h += '</div><div class="fv19-mfoot"><button type="button" class="fv19-btn" id="fv19-filter-reset">초기화</button>' +
+      '<button type="button" class="fv19-btn primary" id="fv19-filter-apply">적용 (' + cnt + '곳 보기)</button></div></div>';
+    m.innerHTML = h;
+    m.hidden = false;
+    if (fv19.focus) {
+      var se = m.querySelector('[data-fv19-sec="' + fv19.focus + '"]');
+      if (se && se.scrollIntoView) { try { se.scrollIntoView({ block: 'nearest' }); } catch (eS) { /* 무시 */ } }
+    }
+  }
+
+  /* ---------- 시트 접기/펼치기 + 드래그 ---------- */
+  function fv19SetSheet(state) {
+    fv19.sheet = (state === 'full') ? 'full' : 'peek';
+    var root = byId('fv19');
+    if (root) { root.setAttribute('data-sheet', fv19.sheet); }
+    var sm = doc.querySelector('#fv19-peek small');
+    if (sm) { sm.textContent = fv19.sheet === 'full' ? '아래로 내려 지도 보기' : '위로 올려 전체 목록 보기'; }
+    if (fv19.map) { setTimeout(function () { try { fv19.map.invalidateSize(); } catch (eI) { /* 무시 */ } }, 260); }
+  }
+  function fv19ToggleSheet() { fv19SetSheet(fv19.sheet === 'full' ? 'peek' : 'full'); }
+  function fv19BindDrag() {
+    var sh = byId('fv19-sheet');
+    if (!sh) { return; }
+    var sy = 0, moved = 0, active = false;
+    sh.addEventListener('touchstart', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.fv19-list, textarea, .fv19-memo')) { return; }
+      if (ev.touches && ev.touches[0]) { sy = ev.touches[0].clientY; moved = 0; active = true; }
+    }, { passive: true });
+    sh.addEventListener('touchmove', function (ev) {
+      if (active && ev.touches && ev.touches[0]) { moved = ev.touches[0].clientY - sy; }
+    }, { passive: true });
+    sh.addEventListener('touchend', function () {
+      if (!active) { return; }
+      active = false;
+      if (Math.abs(moved) > 26) { fv19TouchAt = Date.now(); fv19SetSheet(moved < 0 ? 'full' : 'peek'); }
+    });
+    sh.addEventListener('touchcancel', function () { active = false; });
+    sh.addEventListener('click', function (ev) {
+      if (Date.now() - fv19TouchAt < 600) { return; }
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-fv19-toggle]') : null;
+      if (t) { fv19ToggleSheet(); }
+    });
+  }
+
+  /* ---------- 화면 렌더 (기존 renderFavsScreen 덮어쓰기) ---------- */
+  function renderFavsScreen() {
+    var box = byId('screen-favs');
+    if (!box) { return; }
+    fv19Shell();
+    if (!byId('fv19')) { return; }
+    var root = byId('fv19');
+    root.setAttribute('data-sheet', fv19.sheet);
+    var list = fv19Filtered();
+    var cnt = byId('fv19-count');
+    if (cnt) { cnt.textContent = list.length === favs.length ? (list.length + '곳') : (list.length + ' / ' + favs.length + '곳'); }
+    fv19RenderChips();
+    fv19RenderPeek(list);
+    fv19RenderList(list);
+    if (fv19.modal) { fv19RenderModal(); }
+    if (curTab === 'favs') {
+      setTimeout(function () { if (curTab === 'favs') { fv19EnsureMap(); fv19DrawMarkers(); } }, 30);
+    }
+  }
+
+  /* ---------- 클릭 처리 (기존 onFavsClick 덮어쓰기) ---------- */
+  function onFavsClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) { return; }
+    var e1;
+    if ((e1 = t.closest('[data-fv19-sort]'))) { fv19OpenSort(); return; }
+    if ((e1 = t.closest('[data-fv19-open-filter]'))) { fv19OpenFilter(''); return; }
+    if ((e1 = t.closest('[data-fv19-open]'))) { fv19OpenFilter(e1.getAttribute('data-fv19-open') || ''); return; }
+    if ((e1 = t.closest('[data-fv19-modal-close]'))) { fv19CloseModal(); return; }
+    if ((e1 = t.closest('[data-fv19-sort-pick]'))) {
+      fv19.sort = e1.getAttribute('data-fv19-sort-pick') || 'recent';
+      fv19CloseModal();
+      renderFavsScreen();
+      showToast('정렬 · ' + fv19SortLabel(fv19.sort));
+      return;
+    }
+    if ((e1 = t.closest('[data-fv19-mchip]'))) {
+      var raw = String(e1.getAttribute('data-fv19-mchip') || '');
+      var i0 = raw.indexOf(':');
+      var k = raw.slice(0, i0), v = raw.slice(i0 + 1);
+      if (fv19.pend && fv19.pend[k]) {
+        var arr = fv19.pend[k];
+        var ix = arr.indexOf(v);
+        if (ix >= 0) { arr.splice(ix, 1); } else { arr.push(v); }
+      }
+      fv19RenderModal();
+      return;
+    }
+    if (t.closest('#fv19-filter-reset')) {
+      fv19.pend = { cats: [], regions: [], status: [] };
+      fv19RenderModal();
+      return;
+    }
+    if (t.closest('#fv19-filter-apply')) {
+      if (fv19.pend) { fv19.cats = fv19.pend.cats.slice(); fv19.regions = fv19.pend.regions.slice(); fv19.status = fv19.pend.status.slice(); }
+      var stay = fv19.focus;
+      fv19CloseModal();
+      renderFavsScreen();
+      var n0 = fv19Filtered().length;
+      showToast('필터 적용 · ' + n0 + '곳 보기');
+      if (fv19.map) { fv19FitMap(); fv19DrawMarkers(); }
+      return;
+    }
+    if (t.closest('[data-fv19-reset-all]')) { fv19.cats = []; fv19.regions = []; fv19.status = []; renderFavsScreen(); return; }
+    if ((e1 = t.closest('[data-fv19-cluster]'))) {
+      var area = e1.getAttribute('data-fv19-cluster');
+      var g = fv19Filtered().filter(function (f) { return f.geo && fv19AreaOf(f) === area; });
+      if (fv19.map && g.length) {
+        var lat = 0, lng = 0;
+        g.forEach(function (f) { lat += f.geo[0]; lng += f.geo[1]; });
+        try { fv19.map.setView([lat / g.length, lng / g.length], 13); } catch (eC) { /* 무시 */ }
+      }
+      return;
+    }
+    if ((e1 = t.closest('[data-fv19-pin]'))) {
+      var pf = findFav(e1.getAttribute('data-fv19-pin'));
+      if (pf) { openFavPopup(pf); }
+      return;
+    }
+    if (t.closest('.fv19-maplook')) { fv19SetSheet('peek'); return; }
+    if ((e1 = t.closest('[data-fv19-memo-toggle]'))) {
+      var mid = e1.getAttribute('data-fv19-memo-toggle');
+      var row = doc.querySelector('[data-fv19-memo-row="' + fv19EscSel(mid) + '"]');
+      if (row) {
+        row.hidden = !row.hidden;
+        if (!row.hidden) { var ta = row.querySelector('textarea'); if (ta) { try { ta.focus(); } catch (eT) { /* 무시 */ } } }
+      }
+      return;
+    }
+    if ((e1 = t.closest('[data-fv19-memo-save]'))) {
+      var sid = e1.getAttribute('data-fv19-memo-save');
+      var f2 = findFav(sid);
+      var ta2 = doc.querySelector('[data-fv19-memo-in="' + fv19EscSel(sid) + '"]');
+      if (f2 && ta2) {
+        f2.memo = String(ta2.value || '').trim().slice(0, 200);
+        store.set(KEY_FAV, favs);
+        showToast(f2.memo ? '📝 메모를 저장했어요' : '📝 메모를 지웠어요');
+        renderFavsScreen();
+      }
+      return;
+    }
+    if (t.closest('[data-fav-photo-add]')) { openFavPhotoImport(); return; }
+    if ((e1 = t.closest('[data-fav-remove]'))) { removeFavById(e1.getAttribute('data-fav-remove')); showToast('☆ 즐겨찾기에서 뺐어요'); return; }
+    if ((e1 = t.closest('[data-fav-remove-day]'))) { favRemoveFromItinerary(e1.getAttribute('data-fav-remove-day')); return; }
+    if ((e1 = t.closest('[data-fav-add]'))) { openFavDayPick(e1.getAttribute('data-fav-add')); return; }
+    if ((e1 = t.closest('[data-fav-stn]'))) {
+      var f3 = findFav(e1.getAttribute('data-fav-stn'));
+      if (f3 && f3.geo) { openStationsFor(f3.name, f3.geo); }
+      return;
+    }
+    if ((e1 = t.closest('[data-fav-stamp]'))) {
+      var f4 = findFav(e1.getAttribute('data-fav-stamp'));
+      if (f4) { openStampSheetForFav(f4); }
+      return;
+    }
+    if ((e1 = t.closest('[data-fav-recat]'))) {
+      var f5 = findFav(e1.getAttribute('data-fav-recat'));
+      if (!f5) { return; }
+      f5.cat = favCatInfo(e1.getAttribute('data-fav-cat'))[0];
+      store.set(KEY_FAV, favs);
+      refreshFavButtons(); renderFavsScreen(); renderFavMarkers(); renderCalendarScreen();
+      showToast('별 색깔을 ' + favCatInfo(f5.cat)[1] + ' 색으로 바꿨어요');
+      return;
+    }
+  }
+
+  /* ---------- 일정에 추가: 플랜 1~5 + DAY 선택 ---------- */
+  function fv19PlanDays(idx) {
+    v1017PlansNormalize();
+    var p = DATA.plans;
+    if (idx === p.active) { return { days: DAYS, active: true, saved: true }; }
+    var s = p.slots[idx];
+    if (s && Array.isArray(s.days)) { return { days: s.days, saved: true }; }
+    return { days: DAYS, saved: false, empty: true };
+  }
+  function fv19RenderFdp(fid) {
+    var f = findFav(fid);
+    if (!f) { return; }
+    v1017PlansNormalize();
+    var pc = byId('fdp-plans');
+    if (pc) {
+      var ph = '';
+      for (var i = 0; i < V1017_PLAN_SLOTS; i += 1) {
+        var saved = v1017PlanSaved(i), act = i === DATA.plans.active;
+        ph += '<button type="button" class="fdp-plan' + (i === fv19FdpPlan ? ' on' : '') + '" data-fdp-plan="' + i + '" aria-pressed="' + (i === fv19FdpPlan ? 'true' : 'false') + '">' +
+          '<b>플랜 ' + (i + 1) + '</b><span>' + escHtml(v1017PlanName(i)) + (act ? ' · 사용 중' : (saved ? '' : ' · 빈 슬롯')) + '</span></button>';
+      }
+      pc.innerHTML = ph;
+    }
+    var wrap = byId('fdp-days');
+    if (!wrap) { return; }
+    var pd = fv19PlanDays(fv19FdpPlan);
+    wrap.innerHTML = '';
+    (pd.days || []).forEach(function (day, d) {
+      var cur = d === state.day && fv19FdpPlan === DATA.plans.active;
+      var b = el('button', 'fdp-day' + (cur ? ' current' : ''));
+      b.type = 'button';
+      b.setAttribute('data-fdp-day', String(d));
+      b.setAttribute('aria-pressed', 'false');
+      b.appendChild(el('b', '', 'DAY ' + (d + 1)));
+      var sub = (day && day.tab) || '';
+      if (sub) { b.appendChild(el('span', '', sub)); }
+      if (cur) { b.appendChild(el('em', '', '지금 보는 날')); }
+      wrap.appendChild(b);
+    });
+    var note = doc.querySelector('#fav-day-pick .fdp-note');
+    if (note) {
+      note.textContent = '플랜 ' + (fv19FdpPlan + 1) + (pd.empty ? ' (빈 슬롯 — 새로 만들어 추가돼요)' : '') + '의 DAY를 누르면 그날 일정 끝에 바로 추가돼요. 지금 보는 플랜은 그대로 유지돼요.';
+    }
+  }
+  function openFavDayPick(fid) {
+    var f = findFav(fid);
+    if (!f) { return; }
+    focr.dayFavId = fid;
+    v1017PlansNormalize();
+    fv19FdpPlan = DATA.plans.active;
+    var ph = byId('fdp-place');
+    if (ph) { ph.textContent = '「' + f.name + '」을(를) 어느 플랜의 어느 날 일정에 넣을까요?'; }
+    fv19RenderFdp(fid);
+    var box = byId('fav-day-pick');
+    box.classList.add('open');
+    syncInert();
+    navRecord();
+    holdFocus(box.querySelector('.modal-panel'));
+  }
+  function favAddWithLookup(id, dayIdx) {
+    var f = findFav(id);
+    if (!f) { return; }
+    var planIdx = fv19FdpPlan || 0;
+    function go() {
+      v1017PlansNormalize();
+      var cur = DATA.plans.active;
+      if (planIdx !== cur) {
+        if (v1017PlanSaved(planIdx)) { if (!v1017SwitchPlan(planIdx)) { return; } }
+        else { v1017CreatePlan(planIdx, false); }
+      }
+      favAddToDay(id, dayIdx);
+      if (DATA.plans.active !== cur) { try { v1017SwitchPlan(cur); } catch (eS) { /* 무시 */ } }
+      try { refreshFavButtons(); renderFavsScreen(); renderFavMarkers(); } catch (eR) { /* 무시 */ }
+    }
+    if (f.geo) { go(); return; }
+    favLookupFill(f).then(function () {
+      if (f.geo) { f.place = f.place || f.address || ''; store.set(KEY_FAV, favs); }
+      go();
+    }).catch(function () { go(); });
+  }
+
+  function initV1019Fav() {
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) { return; }
+      var pb = t.closest('[data-fdp-plan]');
+      if (pb) {
+        fv19FdpPlan = clamp(Number(pb.getAttribute('data-fdp-plan')) || 0, 0, V1017_PLAN_SLOTS - 1);
+        fv19RenderFdp(focr.dayFavId);
+      }
+    });
+  }
+
+  /* ========================================================================
+     v10.19: 여행 리스트 목적지 좌표·라벨 · 지역/숙소 오염 차단(place-info) · 한반도 지도 톤
+     ======================================================================== */
+  var V1019_KR_BOUNDS = [[33.0, 125.3], [38.8, 129.9]];
+  function v1019InKorea(ll) { return !!ll && ll[0] >= 33.0 && ll[0] <= 38.8 && ll[1] >= 124.6 && ll[1] <= 131.0; }
+  function v1019RegionFromText(text) {
+    var s = String(text || '');
+    if (!s) { return ''; }
+    if (/제주/.test(s)) { return '제주'; }
+    if (/서귀포/.test(s)) { return '서귀포'; }
+    var keys = Object.keys(V10_REGION_COORDS).sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < keys.length; i += 1) {
+      if (s.indexOf(keys[i]) >= 0) {
+        var k = keys[i];
+        if (k === '제주도' || k === '제주시') { return '제주'; }
+        return k;
+      }
+    }
+    for (var j = 0; j < V10_KR_CITIES.length; j += 1) { if (s.indexOf(V10_KR_CITIES[j][0]) >= 0) { return V10_KR_CITIES[j][0]; } }
+    return '';
+  }
+  /* 여행 리스트 핀에 보여 줄 '목적지 이름' — 숙소·가게 이름이 아니라 지역/여행 이름(제주) */
+  function v1019TripDestName(rec) {
+    if (!rec) { return '여행'; }
+    var r1 = v1019RegionFromText(rec.title) || v1019RegionFromText(rec.region);
+    if (r1) { return r1; }
+    var s = String(rec.title || rec.region || '여행').replace(/\d+\s*박\s*\d+\s*일|\d+\s*박|\d+\s*일/g, '').trim();
+    return (String(s).split(/[\s,·/]/)[0]) || '여행';
+  }
+  function v1019TripIsHomeStep(s) {
+    var t = String((s && s.title) || '') + ' ' + String((s && s.place) || '');
+    return /(티오피|아파트|자택|우리\s?집|출발지|출발|공항|터미널|기차역|주차장)/.test(t);
+  }
+  function v10RegionShort(rec) { return v1019TripDestName(rec); }
+  function v10TripLatLng(rec) {
+    var destName = v1019TripDestName(rec);
+    var destCoord = v10RegionCoord(destName) || v10RegionCoord(rec.title || '') || v10RegionCoord(rec.region || '');
+    function inDest(g) { return !destCoord || haversineKm(g, destCoord) < 140; }
+    var trip = rec.trip;
+    var best = null;
+    if (trip && Array.isArray(trip.days)) {
+      for (var d = 0; d < trip.days.length; d += 1) {
+        var steps = (trip.days[d] && trip.days[d].steps) || [];
+        for (var j = 0; j < steps.length; j += 1) {
+          var s = steps[j];
+          var g = v10Geo(s && s.geo);
+          if (!g || v1019TripIsHomeStep(s) || !inDest(g)) { continue; }
+          if (s.kind === 'stay') { return g; }
+          if (!best) { best = g; }
+        }
+      }
+    }
+    if (best) { return best; }
+    var c = v10Geo(rec.center);
+    if (c && inDest(c)) { return c; }
+    return destCoord || c || null;
+  }
+  /* place-info: 여행 제목/지역에 숙소·가게 이름이 들어 있어도(예: 삼우요트빌리지) 지역으로 쓰지 않는다 */
+  function v1019PlaceLodgingNames() {
+    var out = [];
+    [String((DATA && DATA.region) || '').trim(), String((DATA && DATA.title) || '').trim()].forEach(function (n) {
+      if (!n || n.length < 2) { return; }
+      if (v1019RegionFromText(n)) { return; }
+      if (out.indexOf(n) < 0) { out.push(n); }
+    });
+    return out;
+  }
+  function v1019PlaceSanitize(text) {
+    var out = String(text === undefined || text === null ? '' : text);
+    v1019PlaceLodgingNames().forEach(function (n) {
+      if (n.length >= 2 && out.indexOf(n) >= 0) {
+        out = out.split(n).join(' ').replace(/\s{2,}/g, ' ').replace(/^[\s·,\-]+/, '').replace(/[\s·,\-]+$/, '').trim();
+      }
+    });
+    return out;
+  }
+  function v10PlaceRegion() {
+    var r = v1019RegionFromText(DATA && DATA.title) || v1019RegionFromText(DATA && DATA.region);
+    if (r) { return r; }
+    /* 여행 제목·지역이 숙소 이름뿐이면 일정의 주소(예: '제주 서귀포시 …')에서 지역을 찾는다 */
+    try {
+      for (var d = 0; d < DAYS.length; d += 1) {
+        var steps = (DAYS[d] && DAYS[d].steps) || [];
+        for (var j = 0; j < steps.length; j += 1) {
+          var rr = v1019RegionFromText((steps[j] && steps[j].place) || '');
+          if (rr) { return rr; }
+        }
+      }
+    } catch (eR) { /* 무시 */ }
+    return '';
+  }
+
+  /* ========================================================================
+     v10.19: 프로필(내 여행 캐릭터) = 초기 기본 정보만 · 🏠 나의 공간 = 옷장·패션·헤어·모자·소품
+     + 아이템 나이대(ageBand)·성별 메타 · 기본 '내 나이·성별 추천' 필터 + '전체 보기'
+     ======================================================================== */
+  /* [minAge, maxAge, gender('u'|'m'|'f')] — 표에 없으면 [0,100,'u'] */
+  var V1019_FIT = {
+    mouth_beard: [20, 100, 'm'], mouth_mustache: [20, 100, 'm'],
+    hair_m1: [0, 100, 'm'], hair_m2: [0, 100, 'm'], hair_m3: [0, 100, 'm'], hair_m4: [0, 100, 'm'], hair_w10: [0, 100, 'm'],
+    hair_f1: [0, 100, 'f'], hair_f2: [0, 100, 'f'], hair_f3: [0, 100, 'f'], hair_f4: [0, 100, 'f'],
+    hair_w2: [0, 100, 'f'], hair_w3: [0, 100, 'f'], hair_w4: [0, 100, 'f'], hair_w5: [0, 100, 'f'], hair_w6: [0, 100, 'f'], hair_w8: [0, 100, 'f'], hair_w9: [0, 100, 'f'],
+    hat_beret: [3, 100, 'u'], hat_sunhat: [0, 100, 'f'],
+    glasses_sun: [5, 100, 'u'], glasses_round: [3, 100, 'u'], headset_1: [8, 100, 'u'], headset_2: [8, 100, 'u'],
+    neck_ribbon: [0, 100, 'f'], neck_scarf3: [14, 100, 'u'],
+    top_leather: [10, 100, 'u'], top_varsity: [8, 100, 'u'], top_shirt: [10, 100, 'u'], top_trench: [16, 100, 'u'],
+    top_shell: [5, 100, 'u'], top_utilvest: [16, 100, 'u'], top_anorak: [5, 100, 'u'], top_hawaii: [5, 100, 'u'],
+    top_dress: [0, 100, 'f'], top_track: [5, 100, 'u'], top_blazer: [16, 100, 'u'], top_tweed: [16, 100, 'u'],
+    top_polo: [10, 100, 'u'], top_turtle: [10, 100, 'u'], top_camel: [16, 100, 'u'], top_colorblock: [5, 100, 'u'],
+    top_jersey: [5, 100, 'u'], top_biker: [14, 100, 'u'], top_varsity2: [8, 100, 'u'],
+    btm_cargo: [5, 100, 'u'], btm_skirt: [0, 100, 'f'], btm_dskirt: [0, 100, 'f'], btm_bcargo: [5, 100, 'u'], btm_cargo2: [5, 100, 'u'],
+    shoe_worker: [8, 100, 'u'], shoe_loafer: [10, 100, 'u'], shoe_hiking: [5, 100, 'u'], shoe_dress: [16, 100, 'u'], shoe_combat: [8, 100, 'u'],
+    item_camera: [3, 100, 'u'], item_crossbody: [3, 100, 'u'], item_coffee: [14, 100, 'u'], item_tumbler: [3, 100, 'u'],
+    item_backpack2: [5, 100, 'u'], item_poles: [8, 100, 'u'], item_briefcase: [16, 100, 'u'], item_beltbag: [8, 100, 'u'],
+    item_instax: [5, 100, 'u'], item_guitar: [3, 100, 'u'], item_drone: [8, 100, 'u']
+  };
+  var V1019_CATS = [['face', '얼굴·표정'], ['hair', '헤어'], ['acc', '모자·안경'], ['top', '상의·아우터'], ['bottom', '하의'], ['shoes', '신발·소품']];
+  var v1019Cat = 'top';
+  var v1019Style = 'all';
+  var v1019FitOn = true;
+
+  function v1019FitOf(id) { return V1019_FIT[id] || [0, 100, 'u']; }
+  function v1019Fits(id, ageN, gender) {
+    var f = v1019FitOf(id);
+    var g = gender === 'female' ? 'f' : 'm';
+    return ageN >= f[0] && ageN <= f[1] && (f[2] === 'u' || f[2] === g);
+  }
+  function v1019StyleLabel(k) {
+    for (var i = 0; i < V1018.STYLES.length; i += 1) { if (V1018.STYLES[i][0] === k) { return V1018.STYLES[i][1]; } }
+    return k;
+  }
+  function v1019SlotList(slot) {
+    var allList = V1018.SLOTS[slot] || [];
+    return allList.filter(function (o) {
+      if (v1019Style !== 'all' && !(o.style === v1019Style || o.style === 'all')) { return false; }
+      if (v1019FitOn && !v1019Fits(o.id, charState.ageN, charState.gender)) { return false; }
+      return true;
+    });
+  }
+  function v1019SlotBlock(slot, cur) {
+    var allList = V1018.SLOTS[slot] || [];
+    var list = v1019SlotList(slot);
+    if (!list.length) { return ''; }
+    var h = '<div class="v18-slot" data-v19-slot="' + slot + '"><p class="v18-slot-h"><span>' + escHtml(V1018.SLOT_LABEL[slot]) + '</span><small>' +
+      list.length + '종' + (v1019FitOn ? ' · 추천' : ' · 전체') + ' / 전체 ' + allList.length + '종' + (v1019Style !== 'all' ? ' · ' + v1019StyleLabel(v1019Style) : '') + '</small></p><div class="v18-grid">';
+    if (V1018.SLOT_NONE[slot]) {
+      h += '<button type="button" class="v18-card none' + (!cur ? ' on' : '') + '" data-v19-part="' + slot + ':" aria-pressed="' + (!cur ? 'true' : 'false') + '" aria-label="' + escAttr(V1018.SLOT_LABEL[slot] + ' 없음') + '"><span class="v18-thumb"></span><span class="v18-card-n">없음</span></button>';
+    }
+    list.forEach(function (o) {
+      var on = cur === o.id;
+      var fitTag = '';
+      if (!v1019FitOn) { var ft = v1019FitOf(o.id); if (ft[0] > 0) { fitTag = '<small class="v19-fit-badge">' + ft[0] + '+</small>'; } }
+      h += '<button type="button" class="v18-card' + (on ? ' on' : '') + '" data-v19-part="' + slot + ':' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(V1018.SLOT_LABEL[slot] + ' ' + o.name + (o.style && o.style !== 'all' ? ' · ' + v1019StyleLabel(o.style) : '')) + '">' +
+        '<span class="v18-thumb"><img src="' + V1018.url(o.id) + '" alt="" loading="lazy" draggable="false"></span>' +
+        '<span class="v18-card-n">' + escHtml(o.name) + '</span>' + fitTag + '</button>';
+    });
+    if (!list.length) { h += '<p class="v18-empty">이 조건에 맞는 아이템이 없어요. [전체 보기]나 [전체]를 눌러 보세요.</p>'; }
+    h += '</div></div>';
+    return h;
+  }
+  function v1019FitRowHtml() {
+    if (!charState) { charState = loadCharacter(); }
+    return '<div class="v19-fitrow" role="group" aria-label="나이·성별 추천 필터">' +
+      '<button type="button" class="v19-fit' + (v1019FitOn ? ' on' : '') + '" data-v19-fit="1" aria-pressed="' + (v1019FitOn ? 'true' : 'false') + '">🎯 ' + charState.ageN + '세 ' + (charState.gender === 'female' ? '여성' : '남성') + ' 추천</button>' +
+      '<button type="button" class="v19-fit' + (!v1019FitOn ? ' on' : '') + '" data-v19-fit="0" aria-pressed="' + (!v1019FitOn ? 'true' : 'false') + '">전체 보기</button></div>' +
+      '<p class="v19-fitnote">' + (v1019FitOn ? '내 나이·성별에 맞지 않는 옷·헤어·소품은 숨겨요. [전체 보기]를 누르면 모든 파츠를 입혀 볼 수 있어요.' : '모든 나이·성별 파츠를 보여줘요. [추천]을 누르면 내 나이·성별에 맞는 것만 모아요.') + '</p>';
+  }
+  /* ---------- 설정·프로필 모달: 기본 정보(모드·체형·얼굴형)만 ---------- */
+  function v1019ModalEditorHtml(rec) {
+    var parts = V1018.sanitizeParts(rec.parts, rec.gender);
+    var stg = V1018.stageFor(rec.ageN);
+    var h = '<div class="v19-ed" id="v19-modal-ed">';
+    h += '<div class="v18-slot"><p class="v18-slot-h"><span>보기 방식</span><small>기본 전신 8종 · 레이어 조립 125종</small></p><div class="v18-mode-row">';
+    h += '<button type="button" class="v18-mode' + (rec.mode === 'base' ? ' on' : '') + '" data-v18-mode="base" aria-pressed="' + (rec.mode === 'base' ? 'true' : 'false') + '">🧍 기본 전신<small>추천 · 나이 단계 전신 8종</small></button>';
+    h += '<button type="button" class="v18-mode' + (rec.mode !== 'base' ? ' on' : '') + '" data-v18-mode="doll" aria-pressed="' + (rec.mode !== 'base' ? 'true' : 'false') + '">👕 레이어 조립<small>체형·얼굴형 직접 고르기</small></button>';
+    h += '</div></div>';
+    if (rec.mode === 'base') {
+      var curB = V1018.baseIdFor(rec.gender, rec.ageN);
+      h += '<div class="v18-slot"><p class="v18-slot-h"><span>기본 전신 (나이 단계)</span><small>' + (rec.gender === 'female' ? '여성' : '남성') + ' 8종</small></p><div class="v18-base-grid">';
+      (V1018.LIST[rec.gender === 'female' ? 'base_f' : 'base_m'] || []).forEach(function (o) {
+        var on = o.id === curB;
+        h += '<button type="button" class="v18-base-card' + (on ? ' on' : '') + '" data-v18-base="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(o.name) + '"><img src="' + V1018.url(o.id) + '" alt="" loading="lazy" draggable="false"><b>' + escHtml(o.name.replace(/\s*\(.*\)/, '')) + '</b></button>';
+      });
+      h += '</div><p class="v19-fitnote">기본 전신 스프라이트는 8종(2·5·8·11·16·25·43·68세)이라 <b>30대는 25세</b>, <b>40·50대는 43세</b>, <b>60·70대는 68세</b> 그림을 함께 써요. 레이어 조립을 고르면 나이대별 체형·얼굴형을 직접 바꿀 수 있어요.</p></div>';
+    } else {
+      h += v1019FitRowHtml();
+      h += v1019SlotBlock('body', parts.body);
+      h += v1019SlotBlock('head', parts.head);
+    }
+    h += '<div class="v19-goroom-wrap"><p class="v19-fitnote">👗 <b>옷 · 헤어 · 모자·안경 · 신발 · 여행 소품</b>은 <b>🏠 나의 공간</b>에서 갈아입혀요.</p>' +
+      '<button type="button" class="px-btn primary v19-go-room" data-v19-go-room="1">🏠 나의 공간에서 옷 갈아입기 →</button></div>';
+    h += '<p class="v18-scale-note">지금 <b>' + rec.ageN + '세 · ' + escHtml(V1018.bandLabel(rec.ageN)) + '</b> · 키 비율 ' + Math.round(stg.s * 100) + '% · 머리 비율 ' + Math.round(stg.k * 100) + '% — 어릴수록 머리가 크고 키가 작아요.</p>';
+    h += '</div>';
+    return h;
+  }
+  function renderLookEditor() {
+    var box = byId('look-editor');
+    if (!box || !charState) { return; }
+    var cm = byId('char-modal');
+    var panel = cm ? cm.querySelector('.modal-panel') : null;
+    var top = panel ? panel.scrollTop : 0;
+    box.innerHTML = v1019ModalEditorHtml(charState);
+    if (panel) { panel.scrollTop = top; }
+    try { v1018SyncAgeUi(charState); } catch (eS) { /* 무시 */ }
+  }
+  /* ---------- 🏠 나의 공간: 통합 옷장(패션·헤어·모자·신발·소품) ---------- */
+  function v1019RoomEditorHtml() {
+    if (!charState) { charState = loadCharacter(); }
+    var parts = V1018.sanitizeParts(charState.parts, charState.gender);
+    var CAT_SLOTS = { face: ['head', 'eyes', 'mouth'], hair: ['hair'], acc: ['hat', 'glasses', 'headset', 'neck'], top: ['top'], bottom: ['bottom'], shoes: ['shoes', 'item'] };
+    var skipped = (CAT_SLOTS[v1019Cat] || []).filter(function (sl) { return (V1018.SLOTS[sl] || []).length && !v1019SlotList(sl).length; });
+    var skippedNames = skipped.map(function (sl) { return V1018.SLOT_LABEL[sl]; }).join(' · ');
+    var h = '<div class="v19-ed" id="v19-room-ed">';
+    h += '<div class="room-mode-note">지금 <b>' + charState.ageN + '세 · ' + escHtml(V1018.bandLabel(charState.ageN)) + ' ' + (charState.gender === 'female' ? '여성' : '남성') + '</b>' +
+      (charState.mode === 'base' ? ' · 기본 전신 보기를 쓰는 중이에요. 아래에서 파츠를 하나 고르면 레이어 조립으로 바뀌어요.' : ' · 레이어 조립') + '</div>';
+    h += v1019FitRowHtml();
+    h += '<div class="v18-tabs" role="tablist" aria-label="옷장 카테고리">' + V1019_CATS.map(function (c) {
+      return '<button type="button" class="v18-tab' + (v1019Cat === c[0] ? ' on' : '') + '" role="tab" data-v19-cat="' + c[0] + '" aria-selected="' + (v1019Cat === c[0] ? 'true' : 'false') + '">' + escHtml(c[1]) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="v18-filter" role="group" aria-label="스타일 필터">' + V1018.STYLES.map(function (s) {
+      return '<button type="button" class="v18-style' + (v1019Style === s[0] ? ' on' : '') + '" data-v19-style="' + s[0] + '" aria-pressed="' + (v1019Style === s[0] ? 'true' : 'false') + '">' + escHtml(s[1]) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="v18-panel" id="v19-room-panel">';
+    if (v1019Cat === 'face') { h += v1019SlotBlock('head', parts.head) + v1019SlotBlock('eyes', parts.eyes) + v1019SlotBlock('mouth', parts.mouth); }
+    else if (v1019Cat === 'hair') { h += v1019SlotBlock('hair', parts.hair); }
+    else if (v1019Cat === 'acc') { h += v1019SlotBlock('hat', parts.hat) + v1019SlotBlock('glasses', parts.glasses) + v1019SlotBlock('headset', parts.headset) + v1019SlotBlock('neck', parts.neck); }
+    else if (v1019Cat === 'top') { h += v1019SlotBlock('top', parts.top); }
+    else if (v1019Cat === 'bottom') { h += v1019SlotBlock('bottom', parts.bottom); }
+    else if (v1019Cat === 'shoes') { h += v1019SlotBlock('shoes', parts.shoes) + v1019SlotBlock('item', parts.item); }
+    h += '</div>';
+    if (skippedNames) {
+      h += '<p class="v19-skipnote">' + (v1019FitOn ? ('🎯 추천 조건(' + charState.ageN + '세 ' + (charState.gender === 'female' ? '여성' : '남성') + ')에 맞는 아이템이 없어 숨긴 항목: <b>' + escHtml(skippedNames) + '</b> — [전체 보기]를 누르면 볼 수 있어요.') : ('이 스타일 조건에 맞는 아이템이 없어 숨긴 항목: <b>' + escHtml(skippedNames) + '</b> — [전체] 스타일을 눌러 보세요.')) + '</p>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function v1013RoomWardrobeHtml(d) { return v1019RoomEditorHtml(); }
+  function v1019RoomRerender() {
+    var sc = byId('hh-scroll');
+    var st = sc ? sc.scrollTop : 0;
+    try { v1013RenderRoom(); } catch (eR) { /* 무시 */ }
+    if (sc) { sc.scrollTop = st; }
+  }
+  function initV1019Editor() {
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) { return; }
+      var e1;
+      if ((e1 = t.closest('[data-v19-go-room]'))) {
+        try { closeCharModal(); } catch (e0) { /* 무시 */ }
+        try { closeEditor(); } catch (e2) { /* 무시 */ }
+        try { v10OpenHub(); v10SetHubTab('room'); } catch (e3) { /* 무시 */ }
+        return;
+      }
+      if ((e1 = t.closest('[data-v19-fit]'))) {
+        v1019FitOn = e1.getAttribute('data-v19-fit') === '1';
+        if (charState && charState.mode === 'base') { charState.mode = 'doll'; try { v1018SaveChar(); applyCharacter(); } catch (e4) { /* 무시 */ } }
+        if (byId('char-modal') && byId('char-modal').classList.contains('open')) { renderLookEditor(); }
+        if (byId('room-wardrobe') && !byId('room-wardrobe').closest('[hidden]')) { v1019RoomRerender(); }
+        return;
+      }
+      if ((e1 = t.closest('[data-v19-cat]'))) { v1019Cat = e1.getAttribute('data-v19-cat') || 'top'; if (byId('room-wardrobe')) { v1019RoomRerender(); } return; }
+      if ((e1 = t.closest('[data-v19-style]'))) { v1019Style = e1.getAttribute('data-v19-style') || 'all'; if (byId('room-wardrobe')) { v1019RoomRerender(); } return; }
+      if ((e1 = t.closest('[data-v19-part]'))) {
+        var raw = String(e1.getAttribute('data-v19-part') || '');
+        var i0 = raw.indexOf(':');
+        if (i0 < 0) { return; }
+        var slot = raw.slice(0, i0), id = raw.slice(i0 + 1);
+        var patch = {};
+        patch[slot] = id;
+        if (charState && charState.mode === 'base') { setCharacter({ mode: 'doll' }); }
+        setCharacter({ parts: patch });
+        showToast(id ? (V1018.SLOT_LABEL[slot] + ' · ' + V1018.partName(id)) : (V1018.SLOT_LABEL[slot] + ' 없음'), 1300);
+        if (byId('room-wardrobe') && !byId('room-wardrobe').closest('[hidden]') && !(byId('char-modal') && byId('char-modal').classList.contains('open'))) { v1019RoomRerender(); }
+        return;
+      }
+    });
+  }
+
   function main() {
     doc.documentElement.classList.add('js-app');
     loadStateFromStorage();
@@ -22780,6 +24048,8 @@ var TripStore = (function () {
     initV1017();
     initV1018();
     initV1018AI();
+    initV1019Fav();
+    initV1019Editor();
   }
   main();
 }());
