@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-ULBwQK3WabvzjX1/4EdZJW7WjW4BoG/dC840sHtpS5A='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-Vwpzxoq/zzG15VTa3TBAAz5zfedBexai+d31MZi6CK8='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2710,6 +2710,96 @@
   .v20-randrow span { font-size: 0.7rem; font-weight: 700; color: #5a6b82; }
 
 </style>
+<style id="v1021-css">
+  /* ================= v10.21: 얼굴 고정 옷장 · 헤더 3줄 · 시트 접기 · 즐겨찾기 국내/해외 ================= */
+  /* --- 1. 상단 헤더 3줄 압축: 일정 등록/예약 줄과 AI 줄을 숨기고 플랜 줄의 [+ 등록 ▾] 메뉴로 --- */
+  .tb-row2, .ai-bar { display: none !important; }
+  .plan-add { flex: none; min-height: 30px; padding: 0 8px; border-radius: 10px; border: 1.5px solid var(--blue); background: var(--blue); color: #fff; font-size: 0.7rem; font-weight: 900; white-space: nowrap; box-shadow: 0 3px 8px rgba(37, 99, 235, 0.22); }
+  .plan-add:active { transform: translateY(1px); }
+  .plan-add[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); }
+  @media (max-width: 380px) {
+    .plan-bar { gap: 3px; padding: 0 8px 6px; }
+    .plan-bar-lab { display: none; }
+    .plan-chips { gap: 3px; }
+    .plan-chip { width: 27px; height: 28px; border-radius: 9px; font-size: 0.72rem; }
+    .plan-edit { width: 28px; height: 28px; }
+    .plan-cur-name { font-size: 0.68rem; }
+    .plan-add { padding: 0 6px; font-size: 0.66rem; }
+  }
+  .v21-add-back { position: fixed; inset: 0; z-index: 1010; background: transparent; }
+  .v21-add-pop { position: fixed; z-index: 1011; right: max(10px, calc(50% - 280px + 10px)); width: min(280px, calc(100% - 20px));
+    background: #fff; border: 1.5px solid #bcd2f2; border-radius: 16px; box-shadow: 0 12px 30px rgba(15, 28, 52, 0.24); padding: 7px; display: grid; gap: 5px; }
+  .v21-add-pop[hidden], .v21-add-back[hidden] { display: none !important; }
+  .v21-add-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; border-radius: 12px; background: #f6f9ff; padding: 10px 11px; min-height: 46px; color: #16324f; font-weight: 800; font-size: 0.84rem; }
+  .v21-add-item small { display: block; margin-top: 1px; font-size: 0.66rem; font-weight: 700; color: #5a6b82; }
+  .v21-add-item:active { transform: translateY(1px); background: #e8f0ff; }
+  .v21-add-item .v21-add-ic { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #fff; border: 1px solid #d6e4fb; font-size: 0.95rem; }
+
+  /* --- 2. 플랜 수정 패널: 삭제 경고 --- */
+  .plan-panel .pp-del { width: 100%; justify-content: center; min-height: 40px; font-size: 0.8rem; }
+  .plan-panel .pp-danger { border: 1.5px solid #f3b7ae; background: #fff5f3; border-radius: 12px; padding: 9px 10px; display: grid; gap: 6px; }
+  .plan-panel .pp-danger p { margin: 0; font-size: 0.74rem; font-weight: 800; color: #b42318; line-height: 1.45; word-break: keep-all; }
+  .plan-panel .pp-danger .pp-row .px-btn { flex: 1 1 0; justify-content: center; }
+
+  /* --- 3. 뒤로가기 토스트: 터치 통과 + 허브에선 탭바 위로 --- */
+  .app-toast { pointer-events: none; }
+  .app-toast.on-hub { bottom: calc(104px + env(safe-area-inset-bottom)); }
+
+  /* --- 4. 하단 시트: 완전 접기(손잡이 막대기만) + 위로 자유 드래그 --- */
+  .app.sheet-min .sheet { flex: 0 0 auto; min-height: 0; margin-top: 0; border-radius: 18px 18px 0 0; padding: 0 0 2px; overflow: hidden; }
+  .app.sheet-min .sheet > :not(#sheet-toggle) { display: none !important; }
+  .app.sheet-min .sheet-toggle.sheet-bar { margin: 0; padding: 8px 12px 9px; border-radius: 18px 18px 0 0; }
+  .app.sheet-min .sheet-modes, .app.sheet-min .sheet-seg { display: none !important; }
+  .app.sheet-min .sheet-grip { width: 48px; height: 5px; margin: 1px auto 2px; background: #93a8c4; }
+  .app.sheet-min .map-wrap:not(.full) { flex: 1 1 auto; margin-bottom: 4px; }
+  .sheet-grip { height: 5px; width: 44px; }
+  .sheet-toggle.sheet-bar { padding-bottom: 4px; }
+
+  /* --- 5. AI 추천 붙여넣기: 캡처 여러 장 OCR + 키보드 대응 저장 버튼 --- */
+  .ai-ocr-box { display: grid; gap: 6px; margin-top: 8px; }
+  .ai-ocr-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 46px; padding: 8px 10px; border-radius: 14px; border: 1.5px dashed #7aa7f0; background: #f2f7ff; color: #1d4ed8; font-weight: 900; font-size: 0.86rem; cursor: pointer; text-align: center; }
+  .ai-ocr-btn small { font-size: 0.66rem; font-weight: 700; color: #5a6b82; }
+  .ai-ocr-btn input[type="file"] { display: none; }
+  .ai-ocr-thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .ai-ocr-thumb { position: relative; flex: 0 0 auto; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; border: 1.5px solid #cfe0fb; background: #eef4ff; }
+  .ai-ocr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ai-ocr-thumb b { position: absolute; left: 2px; top: 2px; min-width: 16px; height: 16px; border-radius: 999px; background: rgba(18, 48, 79, 0.82); color: #fff; font-size: 0.56rem; font-weight: 900; display: grid; place-items: center; padding: 0 3px; }
+  .ai-ocr-prog { display: grid; gap: 4px; }
+  .ai-ocr-prog[hidden] { display: none !important; }
+  .ai-ocr-prog span { font-size: 0.72rem; font-weight: 800; color: #1d4ed8; }
+  .ai-ocr-bar { height: 8px; border-radius: 999px; background: #dce9fb; overflow: hidden; }
+  .ai-ocr-bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #7fc0ff); transition: width 0.2s ease; }
+  .ai-plan-save { flex: none; min-height: 40px; padding: 0 10px; font-size: 0.78rem; white-space: nowrap; }
+  .ai-plan-save[hidden] { display: none !important; }
+  .ai-panel { padding-bottom: calc(120px + env(safe-area-inset-bottom)) !important; }
+  .ai-panel .modal-head { position: sticky; top: -16px; z-index: 5; background: var(--bg); padding: 2px 0 6px; }
+  .ai-sticky-save { position: sticky; bottom: -16px; z-index: 6; background: linear-gradient(180deg, rgba(238, 245, 253, 0), var(--bg) 32%); padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); margin-top: 6px; }
+  .ai-sticky-save .px-btn { width: 100%; justify-content: center; min-height: 46px; font-size: 0.9rem; }
+  .ai-sticky-save[hidden] { display: none !important; }
+
+  /* --- 6. 내 캐릭터 얼굴 고정 옷장 --- */
+  .v21-locked { display: grid; gap: 5px; border: 2px solid #7aa7f0; border-radius: 16px; background: linear-gradient(180deg, #ffffff 0%, #f2f7ff 100%); padding: 9px 9px 10px; min-width: 0; }
+  .v21-lock-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .v21-lock-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 0.64rem; font-weight: 900; color: #fff; background: #2563eb; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+  .v21-lock-head b { font-size: 0.86rem; font-weight: 900; color: #12304f; }
+  .v21-lock-head small { flex: 1 1 100%; font-size: 0.68rem; font-weight: 700; color: #5a6b82; line-height: 1.35; word-break: keep-all; }
+  .v21-chips .v20-chip { width: 76px; }
+  .v21-basepick { display: grid; gap: 5px; border: 1.5px dashed #c8d8f0; border-radius: 16px; background: #f8fbff; padding: 9px 9px 10px; min-width: 0; }
+  .v21-base-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; }
+  .v21-base-head b { font-size: 0.84rem; font-weight: 900; color: #16324f; }
+  .v21-base-head small { font-size: 0.66rem; font-weight: 800; color: #b45309; }
+
+  /* --- 7. 즐겨찾기 국내/해외/전체 --- */
+  .fv21-scope { display: inline-flex; flex: none; gap: 3px; padding: 3px; border-radius: 999px; background: #dfeaf9; border: 1px solid #c6d9f3; }
+  .fv21-scope-btn { flex: none; border: 0; border-radius: 999px; background: none; color: #36527a; font-size: 0.72rem; font-weight: 900; padding: 5px 9px; min-height: 30px; white-space: nowrap; }
+  .fv21-scope-btn.on { background: #2563eb; color: #fff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3); }
+  .fv19-cl.fv21-country { background: linear-gradient(180deg, #f59e0b, #d97706); border-color: #fff; }
+  .fv19-chips .fv21-scope { margin-right: 2px; }
+
+  /* --- 8. 구간 연결: 위쪽 중복 실시간 버스 박스 제거 --- */
+  .bus-live { display: none !important; }
+
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -3073,8 +3163,16 @@
       <div class="ai-plan-row">
         <label for="ai-plan-select">저장할 플랜</label>
         <select class="input" id="ai-plan-select" aria-label="저장할 플랜 1~5 선택"></select>
+        <button type="button" class="px-btn primary ai-plan-save" id="ai-apply-top-btn" hidden>💾 플랜 2에 저장</button>
       </div>
       <p class="ai-plan-note" id="ai-plan-note"></p>
+      <div class="ai-ocr-box">
+        <label class="ai-ocr-btn" for="ai-ocr-file">📷 캡처 사진 여러 장 올리기<small>ChatGPT·Gemini 답변 캡처를 고르면 글자를 읽어 아래 [AI 답변 텍스트] 칸에 자동으로 채우고 미리보기까지 실행해요</small>
+          <input type="file" id="ai-ocr-file" accept="image/*" multiple>
+        </label>
+        <div class="ai-ocr-thumbs" id="ai-ocr-thumbs" hidden></div>
+        <div class="ai-ocr-prog" id="ai-ocr-prog" hidden><span id="ai-ocr-prog-text"></span><div class="ai-ocr-bar"><i id="ai-ocr-bar-fill"></i></div></div>
+      </div>
       <label class="look-lab" for="ai-text">AI 답변 텍스트</label>
       <textarea class="input ai-text" id="ai-text" rows="7" placeholder="예)&#10;1일 차 · 1월 3일 | 제주시 먹거리 여행&#10;• 14:00 숙소 체크인&#10;• 18:00 Dongmun Traditional Market 구경&#10;추천 음식: 고기국수, 딱새우회, 방어회&#10;교통: 202번 버스 중심" aria-label="AI 추천 답변 붙여넣기"></textarea>
       <div class="ai-actions">
@@ -3085,6 +3183,9 @@
       <div class="ai-preview" id="ai-preview" hidden></div>
       <div class="ai-actions" id="ai-apply-row" hidden>
         <button type="button" class="px-btn primary" id="ai-apply-btn">플랜 2에 저장</button>
+      </div>
+      <div class="ai-sticky-save" id="ai-apply-sticky" hidden>
+        <button type="button" class="px-btn primary" id="ai-apply-btn2">💾 플랜 2에 저장</button>
       </div>
     </div>
   </div>
@@ -6917,7 +7018,7 @@ var V1019_HAT_POLY = {"hat_cap":[0.877,0.904,0.89,0.877,0.822,0.808,0.822,0.836,
   DotChar.VERSION = 'v10.19';
 }());
 
-var V1020_DATA = {"base":"assets/pixel/chars_v1020/","chars":[{"id":"m_infant_1","file":"m_infant_1.webp","gender":"male","band":"infant","base":"m_infant_1","variant":"","variantLabel":"","label":"베이비 바시티","face":"볼터치·활짝 웃음","hair":"흑발 바가지 머리","outfit":"네이비 바시티 재킷·화이트 티·청바지·화이트 스니커즈","style":"casual","unisex":false},{"id":"m_infant_2","file":"m_infant_2.webp","gender":"male","band":"infant","base":"m_infant_2","variant":"","variantLabel":"","label":"옐로 후디 베이비","face":"웃는 눈·볼터치","hair":"브라운 짧은 머리","outfit":"옐로 후디·카키 카고 쇼츠·블루 스니커즈","style":"casual","unisex":false},{"id":"m_infant_3","file":"m_infant_3.webp","gender":"male","band":"infant","base":"m_infant_3","variant":"","variantLabel":"","label":"크림 니트 베스트","face":"단정한 미소","hair":"흑발 앞머리","outfit":"크림 니트 조끼·화이트 셔츠·베이지 팬츠·브라운 슈즈","style":"minimal","unisex":false},{"id":"m_infant_4","file":"m_infant_4.webp","gender":"male","band":"infant","base":"m_infant_4","variant":"","variantLabel":"","label":"올리브 키즈 재킷","face":"활짝 웃음·곱슬머리","hair":"브라운 곱슬 머리","outfit":"올리브 재킷·그레이 팬츠·화이트 스니커즈","style":"camp","unisex":false},{"id":"m_infant_5","file":"m_infant_5.webp","gender":"male","band":"infant","base":"m_infant_5","variant":"","variantLabel":"","label":"블루 파자마 베이비","face":"졸린 눈","hair":"꼬리 잡은 흑발","outfit":"블루 스트라이프 파자마·소프트 부츠","style":"casual","unisex":false},{"id":"f_infant_1","file":"f_infant_1.webp","gender":"female","band":"infant","base":"f_infant_1","variant":"","variantLabel":"","label":"핑크 패딩 베이비","face":"볼터치·방긋 미소","hair":"흑발 단발·핑크 머리핀","outfit":"핑크 패딩 점퍼·네이비 치마·화이트 타이츠·핑크 스니커즈","style":"casual","unisex":false},{"id":"f_infant_2","file":"f_infant_2.webp","gender":"female","band":"infant","base":"f_infant_2","variant":"","variantLabel":"","label":"민트 가디건 베이비","face":"웃는 눈·환한 미소","hair":"브라운 양갈래 머리","outfit":"민트 니트 가디건·화이트 원피스·옐로 레인부츠","style":"resort","unisex":false},{"id":"f_infant_3","file":"f_infant_3.webp","gender":"female","band":"infant","base":"f_infant_3","variant":"","variantLabel":"","label":"레드 후디 베이비","face":"동그란 눈·미소","hair":"꼬리 묶은 포니테일","outfit":"레드 후디·데님 스커트·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_infant_4","file":"f_infant_4.webp","gender":"female","band":"infant","base":"f_infant_4","variant":"","variantLabel":"","label":"옐로 멜빵 원피스","face":"환한 웃음","hair":"브라운 곱슬 머리","outfit":"옐로 멜빵 원피스·화이트 티·브라운 슈즈","style":"casual","unisex":false},{"id":"f_infant_5","file":"f_infant_5.webp","gender":"female","band":"infant","base":"f_infant_5","variant":"","variantLabel":"","label":"라벤더 가디건 베이비","face":"단아한 미소","hair":"앞머리 단발","outfit":"라벤더 가디건·크림 팬츠·핑크 슈즈","style":"minimal","unisex":false},{"id":"m_kid_1","file":"m_kid_1.webp","gender":"male","band":"kid","base":"m_kid_1","variant":"","variantLabel":"","label":"키즈 바시티 재킷","face":"동그란 눈·활짝 웃음","hair":"흑발 바가지 머리","outfit":"네이비 바시티 재킷·화이트 티·청바지·화이트 스니커즈","style":"street","unisex":false},{"id":"m_kid_2","file":"m_kid_2.webp","gender":"male","band":"kid","base":"m_kid_2","variant":"","variantLabel":"","label":"키즈 옐로 후디","face":"브이 사인·환한 미소","hair":"브라운 머리","outfit":"옐로 후디·카키 카고 쇼츠·블루 스니커즈","style":"casual","unisex":false},{"id":"m_kid_3","file":"m_kid_3.webp","gender":"male","band":"kid","base":"m_kid_3","variant":"","variantLabel":"","label":"크림 베스트·백팩","face":"단정한 미소","hair":"가르마 흑발","outfit":"크림 니트 베스트·화이트 셔츠·베이지 팬츠·브라운 슈즈·백팩","style":"minimal","unisex":false},{"id":"m_kid_4","file":"m_kid_4.webp","gender":"male","band":"kid","base":"m_kid_4","variant":"","variantLabel":"","label":"올리브 필드 재킷","face":"주근깨·환한 웃음","hair":"곱슬 갈색 머리","outfit":"올리브 필드 재킷·그레이 팬츠·화이트 스니커즈","style":"camp","unisex":false},{"id":"m_kid_5","file":"m_kid_5.webp","gender":"male","band":"kid","base":"m_kid_5","variant":"","variantLabel":"","label":"블루 7번 유니폼","face":"활짝 웃음","hair":"짧은 흑발","outfit":"블루 축구 유니폼·블랙 쇼츠·축구화·축구공","style":"street","unisex":false},{"id":"f_kid_1","file":"f_kid_1.webp","gender":"female","band":"kid","base":"f_kid_1","variant":"","variantLabel":"","label":"키즈 핑크 패딩","face":"방긋 미소·볼터치","hair":"흑발 단발·핑크 머리핀","outfit":"핑크 패딩 점퍼·네이비 주름치마·화이트 타이츠·핑크 스니커즈","style":"casual","unisex":false},{"id":"f_kid_2","file":"f_kid_2.webp","gender":"female","band":"kid","base":"f_kid_2","variant":"","variantLabel":"","label":"민트 가디건 원피스","face":"환한 웃음","hair":"브라운 양갈래 머리","outfit":"민트 니트 가디건·화이트 원피스·옐로 부츠","style":"resort","unisex":false},{"id":"f_kid_3","file":"f_kid_3.webp","gender":"female","band":"kid","base":"f_kid_3","variant":"","variantLabel":"","label":"네이비 교복 가디건","face":"둥근 안경·단아한 미소","hair":"포니테일·네이비 리본","outfit":"네이비 가디건·화이트 셔츠·체크 주름치마·블랙 메리제인","style":"biz","unisex":false},{"id":"f_kid_4","file":"f_kid_4.webp","gender":"female","band":"kid","base":"f_kid_4","variant":"","variantLabel":"","label":"키즈 레드 후디","face":"활짝 웃음","hair":"곱슬 갈색 머리","outfit":"레드 후디·데님 스커트·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_kid_5","file":"f_kid_5.webp","gender":"female","band":"kid","base":"f_kid_5","variant":"","variantLabel":"","label":"키즈 옐로 멜빵","face":"수줍은 미소","hair":"앞머리 단발","outfit":"옐로 멜빵 원피스·화이트 티·브라운 슈즈","style":"casual","unisex":false},{"id":"m_teen_1","file":"m_teen_1.webp","gender":"male","band":"10s","base":"m_teen_1","variant":"","variantLabel":"","label":"교복 블레이저","face":"단정한 미소","hair":"옆가르마 흑발","outfit":"네이비 교복 블레이저·스트라이프 넥타이·회색 슬랙스·블랙 로퍼","style":"biz","unisex":false},{"id":"m_teen_2","file":"m_teen_2.webp","gender":"male","band":"10s","base":"m_teen_2","variant":"","variantLabel":"","label":"스케이트 후디","face":"환한 웃음","hair":"브라운 웨이브 머리","outfit":"그레이 후디·오렌지 백팩·블랙 조거 팬츠·화이트 스니커즈·스케이트보드","style":"street","unisex":false},{"id":"m_teen_3","file":"m_teen_3.webp","gender":"male","band":"10s","base":"m_teen_3","variant":"","variantLabel":"","label":"크림 바시티 재킷","face":"활짝 웃음","hair":"짧은 흑발","outfit":"크림 바시티 재킷·네이비 소매·청바지·화이트 스니커즈","style":"street","unisex":false},{"id":"m_teen_4","file":"m_teen_4.webp","gender":"male","band":"10s","base":"m_teen_4","variant":"","variantLabel":"","label":"스트릿 티·이어폰","face":"쿨한 표정","hair":"가르마 브라운 머리","outfit":"블랙 티셔츠·올리브 카고 팬츠·블랙 캔버스화·이어폰","style":"street","unisex":false},{"id":"m_teen_5","file":"m_teen_5.webp","gender":"male","band":"10s","base":"m_teen_5","variant":"","variantLabel":"","label":"베이지 가디건 학생","face":"둥근 안경·온화한 미소","hair":"흑발","outfit":"베이지 니트 가디건·화이트 셔츠·다크 슬랙스·브라운 슈즈","style":"minimal","unisex":false},{"id":"f_teen_1","file":"f_teen_1.webp","gender":"female","band":"10s","base":"f_teen_1","variant":"","variantLabel":"","label":"교복 블레이저","face":"단아한 미소","hair":"검정 긴 생머리 앞머리","outfit":"네이비 교복 블레이저·리본 타이·주름치마·검정 니삭스·브라운 로퍼","style":"biz","unisex":false},{"id":"f_teen_2","file":"f_teen_2.webp","gender":"female","band":"10s","base":"f_teen_2","variant":"","variantLabel":"","label":"머스터드 카디건","face":"환한 웃음","hair":"브라운 웨이브 하프업","outfit":"머스터드 니트 카디건·화이트 티·와이드 청바지·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_teen_3","file":"f_teen_3.webp","gender":"female","band":"10s","base":"f_teen_3","variant":"","variantLabel":"","label":"트랙 재킷","face":"상쾌한 미소","hair":"높은 포니테일","outfit":"화이트·네이비 트랙 재킷·블랙 레깅스·러닝화","style":"street","unisex":false},{"id":"f_teen_4","file":"f_teen_4.webp","gender":"female","band":"10s","base":"f_teen_4","variant":"","variantLabel":"","label":"데님 재킷","face":"쿨한 미소","hair":"숄더 단발","outfit":"데님 재킷·화이트 크롭탑·블랙 스커트·화이트 스니커즈·크로스백","style":"casual","unisex":false},{"id":"f_teen_5","file":"f_teen_5.webp","gender":"female","band":"10s","base":"f_teen_5","variant":"","variantLabel":"","label":"라벤더 후디","face":"수줍은 미소","hair":"양갈래 땋은 머리","outfit":"라벤더 후디·그레이 주름치마·화이트 스니커즈","style":"casual","unisex":false},{"id":"m_20s_1","file":"m_20s_1.webp","gender":"male","band":"20s","base":"m_20s_1","variant":"","variantLabel":"","label":"네이비 오버셔츠","face":"계란형 얼굴·잔잔한 미소","hair":"가르마 흑발","outfit":"네이비 오버셔츠 재킷·화이트 티·베이지 와이드 슬랙스·화이트 스니커즈·크림 크로스백","style":"travel","unisex":true},{"id":"m_20s_2","file":"m_20s_2.webp","gender":"male","band":"20s","base":"m_20s_2","variant":"","variantLabel":"","label":"올리브 필드 재킷","face":"부드러운 미소","hair":"브라운 곱슬 펌","outfit":"올리브 필드 재킷·그레이 후디·블랙 카고 팬츠·청키 스니커즈","style":"camp","unisex":true},{"id":"m_20s_3","file":"m_20s_3.webp","gender":"male","band":"20s","base":"m_20s_3","variant":"","variantLabel":"","label":"카멜 울코트","face":"차분한 표정","hair":"검정 콤마 헤어","outfit":"카멜 울 코트·블랙 터틀넥·블랙 슬랙스·블랙 더비","style":"minimal","unisex":true},{"id":"m_20s_4","file":"m_20s_4.webp","gender":"male","band":"20s","base":"m_20s_4","variant":"","variantLabel":"","label":"틸 트로피컬 셔츠","face":"건강한 태닝 피부·활짝 웃음","hair":"탠 브라운 짧은 머리","outfit":"틸 하와이안 셔츠·화이트 린넨 쇼츠·브라운 샌들","style":"resort","unisex":false},{"id":"m_20s_5","file":"m_20s_5.webp","gender":"male","band":"20s","base":"m_20s_5","variant":"","variantLabel":"","label":"블랙 레더 재킷","face":"쿨한 눈매","hair":"애쉬 블리치 머리","outfit":"블랙 레더 재킷·화이트 티·라이트블루 청바지·블랙 부츠","style":"street","unisex":false},{"id":"f_20s_1","file":"f_20s_1.webp","gender":"female","band":"20s","base":"f_20s_1","variant":"","variantLabel":"","label":"크림 카디건·크로스백","face":"큰 눈·다정한 미소","hair":"다크브라운 긴 웨이브","outfit":"크림 니트 카디건·화이트 캐미솔·라이트블루 와이드 청바지·화이트 스니커즈·블랙 크로스백","style":"travel","unisex":true},{"id":"f_20s_2","file":"f_20s_2.webp","gender":"female","band":"20s","base":"f_20s_2","variant":"","variantLabel":"","label":"그레이 후디","face":"동그란 눈·수줍은 미소","hair":"검정 단발 앞머리","outfit":"그레이 오버핏 후디·블랙 와이드 팬츠·화이트 청키 스니커즈","style":"casual","unisex":true},{"id":"f_20s_3","file":"f_20s_3.webp","gender":"female","band":"20s","base":"f_20s_3","variant":"","variantLabel":"","label":"베이지 트렌치","face":"차분한 미소","hair":"검정 긴 생머리","outfit":"베이지 트렌치 코트·화이트 셔츠·블랙 슬랙스·블랙 로퍼","style":"minimal","unisex":true},{"id":"f_20s_4","file":"f_20s_4.webp","gender":"female","band":"20s","base":"f_20s_4","variant":"","variantLabel":"","label":"옐로 블라우스","face":"환한 미소","hair":"브라운 웨이브 업스타일","outfit":"옐로 숏 블라우스·화이트 린넨 와이드 팬츠·브라운 샌들","style":"resort","unisex":false},{"id":"f_20s_5","file":"f_20s_5.webp","gender":"female","band":"20s","base":"f_20s_5","variant":"","variantLabel":"","label":"화이트 바람막이","face":"상쾌한 미소","hair":"하이 포니테일","outfit":"화이트 크롭 바람막이·네이비 레깅스·러닝화","style":"street","unisex":true},{"id":"m_30s_1","file":"m_30s_1.webp","gender":"male","band":"30s","base":"m_30s_1","variant":"","variantLabel":"","label":"네이비 집업·치노","face":"환한 웃음","hair":"옆가르마 흑발","outfit":"네이비 집업 재킷·화이트 티·카키 치노·브라운 스니커즈·크로스백","style":"travel","unisex":true},{"id":"m_30s_2","file":"m_30s_2.webp","gender":"male","band":"30s","base":"m_30s_2","variant":"","variantLabel":"","label":"올리브 쉘·버킷햇","face":"부드러운 인상·미소","hair":"올리브 버킷햇","outfit":"올리브 쉘 재킷·차콜 플리스 조끼·그레이 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_30s_3","file":"m_30s_3.webp","gender":"male","band":"30s","base":"m_30s_3","variant":"","variantLabel":"","label":"네이비 블레이저","face":"사각 안경·단정한 인상","hair":"짧은 흑발","outfit":"네이비 블레이저·하늘색 셔츠·차콜 슬랙스·브라운 더비","style":"biz","unisex":true},{"id":"m_30s_4","file":"m_30s_4.webp","gender":"male","band":"30s","base":"m_30s_4","variant":"","variantLabel":"","label":"차콜 해링턴","face":"온화한 미소","hair":"다크브라운 짧은 웨이브","outfit":"차콜 해링턴 재킷·화이트 티·와이드 청바지·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_30s_5","file":"m_30s_5.webp","gender":"male","band":"30s","base":"m_30s_5","variant":"","variantLabel":"","label":"베이지 오버셔츠","face":"짧은 수염·묵직한 인상","hair":"짧은 흑발","outfit":"베이지 오버셔츠 재킷·블랙 티·올리브 치노·브라운 부츠","style":"casual","unisex":true},{"id":"f_30s_1","file":"f_30s_1.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"","variantLabel":"","label":"베이지 트렌치·단발","face":"부드러운 미소","hair":"치넛 단발","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_2","file":"f_30s_2.webp","gender":"female","band":"30s","base":"f_30s_2","variant":"","variantLabel":"","label":"올리브 플리스·캡","face":"활기찬 눈매","hair":"하이 포니테일·네이비 캡","outfit":"올리브 플리스 조끼·스트라이프 롱슬리브·차콜 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_30s_3","file":"f_30s_3.webp","gender":"female","band":"30s","base":"f_30s_3","variant":"","variantLabel":"","label":"리조트 린넨 원피스","face":"다정한 미소","hair":"긴 다크브라운 웨이브·썬햇","outfit":"크림 린넨 원피스·밀짚 썬햇·샌들","style":"resort","unisex":false},{"id":"f_30s_4","file":"f_30s_4.webp","gender":"female","band":"30s","base":"f_30s_4","variant":"","variantLabel":"","label":"트위드 재킷·안경","face":"둥근 안경·지적인 인상","hair":"로우 번","outfit":"라이트그레이 트위드 재킷·화이트 블라우스·블랙 주름치마·앵클 부츠","style":"biz","unisex":false},{"id":"f_30s_5","file":"f_30s_5.webp","gender":"female","band":"30s","base":"f_30s_5","variant":"","variantLabel":"","label":"데님 재킷·후디","face":"환한 웃음","hair":"어깨길이 레이어드","outfit":"데님 재킷·아이보리 후디·카키 와이드 카고 팬츠·화이트 스니커즈·미니 토트백","style":"casual","unisex":true},{"id":"m_40s_1","file":"m_40s_1.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"","variantLabel":"","label":"카멜 스웨이드 블루종","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_2","file":"m_40s_2.webp","gender":"male","band":"40s","base":"m_40s_2","variant":"","variantLabel":"","label":"올리브 고프코어","face":"둥근 안경·온화한 미소","hair":"곱슬 갈색 머리","outfit":"올리브 고프코어 쉘·차콜 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_40s_3","file":"m_40s_3.webp","gender":"male","band":"40s","base":"m_40s_3","variant":"","variantLabel":"","label":"네이비 바시티","face":"환한 웃음·짙은 눈썹","hair":"스웹백 흑발","outfit":"네이비 바시티 재킷·화이트 티·다크 진·화이트 스니커즈","style":"street","unisex":true},{"id":"m_40s_4","file":"m_40s_4.webp","gender":"male","band":"40s","base":"m_40s_4","variant":"","variantLabel":"","label":"베이지 가디건·볼캡","face":"편안한 미소","hair":"네이비 볼캡","outfit":"베이지 스트라이프 가디건·슬링백·차콜 와이드 슬랙스·그레이 스니커즈","style":"casual","unisex":true},{"id":"m_40s_5","file":"m_40s_5.webp","gender":"male","band":"40s","base":"m_40s_5","variant":"","variantLabel":"","label":"차콜 블레이저","face":"온화한 미소","hair":"짧은 흑발","outfit":"차콜 블레이저·블랙 터틀넥·그레이 슬랙스·브라운 구두","style":"biz","unisex":true},{"id":"f_40s_1","file":"f_40s_1.webp","gender":"female","band":"40s","base":"f_40s_1","variant":"","variantLabel":"","label":"카멜 블루종·크로스백","face":"잔잔한 미소","hair":"어깨까지 다크브라운 웨이브","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼·탠 크로스백","style":"travel","unisex":true},{"id":"f_40s_2","file":"f_40s_2.webp","gender":"female","band":"40s","base":"f_40s_2","variant":"","variantLabel":"","label":"올리브 쉘·버킷햇","face":"활기찬 미소","hair":"올리브 버킷햇·단발","outfit":"올리브 쉘 재킷·크림 플리스·카키 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_40s_3","file":"f_40s_3.webp","gender":"female","band":"40s","base":"f_40s_3","variant":"","variantLabel":"","label":"모카 니트·안경","face":"둥근 안경·온화한 미소","hair":"로우 포니테일","outfit":"모카 니트·화이트 칼라 셔츠·브라운 코듀로이 팬츠·다크브라운 로퍼","style":"casual","unisex":true},{"id":"f_40s_4","file":"f_40s_4.webp","gender":"female","band":"40s","base":"f_40s_4","variant":"","variantLabel":"","label":"차콜 해링턴·토트백","face":"차분한 미소","hair":"긴 흑발 반묶음","outfit":"차콜 해링턴 재킷·화이트 티·와이드 청바지·화이트 스니커즈·캔버스 토트백","style":"minimal","unisex":true},{"id":"f_40s_5","file":"f_40s_5.webp","gender":"female","band":"40s","base":"f_40s_5","variant":"","variantLabel":"","label":"버건디 카디건","face":"포근한 미소","hair":"숏 퍼머","outfit":"버건디 니트 카디건·크림 블라우스·네이비 슬랙스·브라운 플랫","style":"minimal","unisex":true},{"id":"m_50s_1","file":"m_50s_1.webp","gender":"male","band":"50s","base":"m_50s_1","variant":"","variantLabel":"","label":"네이비 카디건·안경","face":"둥근 직사각 안경·너그러운 미소","hair":"흰머리 섞인 옆가르마","outfit":"네이비 니트 카디건·화이트 셔츠·그레이 슬랙스·브라운 로퍼","style":"minimal","unisex":true},{"id":"m_50s_2","file":"m_50s_2.webp","gender":"male","band":"50s","base":"m_50s_2","variant":"","variantLabel":"","label":"올리브 퀼팅 조끼","face":"구릿빛 피부·옅은 수염","hair":"짧은 회색 곱슬머리","outfit":"올리브 퀼팅 조끼·베이지 롱슬리브·차콜 카고 팬츠·다크 하이킹화","style":"camp","unisex":true},{"id":"m_50s_3","file":"m_50s_3.webp","gender":"male","band":"50s","base":"m_50s_3","variant":"","variantLabel":"","label":"베이지 트렌치·니트 베스트","face":"품격 있는 인상","hair":"실버그레이 옆가르마","outfit":"베이지 트렌치 코트·버건디 니트 조끼·화이트 셔츠·다크 트라우저·브라운 구두","style":"travel","unisex":true},{"id":"m_50s_4","file":"m_50s_4.webp","gender":"male","band":"50s","base":"m_50s_4","variant":"","variantLabel":"","label":"네이비 폴로·치노","face":"승부욕 있는 미소","hair":"솔트앤페퍼 크루컷","outfit":"네이비 폴로셔츠·카키 치노·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_50s_5","file":"m_50s_5.webp","gender":"male","band":"50s","base":"m_50s_5","variant":"","variantLabel":"","label":"포레스트 윈드브레이커","face":"안경·회색 수염","hair":"회색 머리","outfit":"포레스트 그린 윈드브레이커·크림 셔츠·다크 진·워킹화","style":"camp","unisex":true},{"id":"f_50s_1","file":"f_50s_1.webp","gender":"female","band":"50s","base":"f_50s_1","variant":"","variantLabel":"","label":"베이지 카디건·스카프","face":"우아한 인상·온화한 미소","hair":"숏 그레이브라운 퍼머·실크 스카프","outfit":"베이지 카디건·크림 블라우스·다크브라운 슬랙스·브라운 플랫","style":"minimal","unisex":true},{"id":"f_50s_2","file":"f_50s_2.webp","gender":"female","band":"50s","base":"f_50s_2","variant":"","variantLabel":"","label":"파스텔 블루 카디건","face":"환한 미소","hair":"어깨길이 실버 웨이브","outfit":"파스텔 블루 카디건·화이트 블라우스·화이트 슬랙스·베이지 샌들","style":"resort","unisex":true},{"id":"f_50s_3","file":"f_50s_3.webp","gender":"female","band":"50s","base":"f_50s_3","variant":"","variantLabel":"","label":"테라코타 카디건·안경","face":"둥근 안경·다정한 미소","hair":"회색 보브","outfit":"테라코타 니트 카디건·화이트 티·네이비 와이드 팬츠·화이트 워킹화","style":"casual","unisex":true},{"id":"f_50s_4","file":"f_50s_4.webp","gender":"female","band":"50s","base":"f_50s_4","variant":"","variantLabel":"","label":"플라워 블라우스","face":"활짝 웃음","hair":"짧은 회색 곱슬머리","outfit":"플라워 블라우스·카키 스커트·블랙 로퍼·가방","style":"casual","unisex":false},{"id":"f_50s_5","file":"f_50s_5.webp","gender":"female","band":"50s","base":"f_50s_5","variant":"","variantLabel":"","label":"베이지 블레이저","face":"차분한 미소","hair":"실버그레이 로우 번","outfit":"베이지 블레이저·스트라이프 탑·다크 슬랙스·브라운 로퍼","style":"biz","unisex":true},{"id":"m_senior_1","file":"m_senior_1.webp","gender":"male","band":"senior","base":"m_senior_1","variant":"","variantLabel":"","label":"브라운 카디건·안경","face":"주름진 온화한 얼굴·둥근 금테 안경","hair":"흰머리·반백","outfit":"브라운 니트 카디건·화이트 셔츠·다크브라운 팬츠·브라운 슬립온","style":"casual","unisex":true},{"id":"m_senior_2","file":"m_senior_2.webp","gender":"male","band":"senior","base":"m_senior_2","variant":"","variantLabel":"","label":"블루 반팔 셔츠·버킷햇","face":"웃는 눈·깊은 주름","hair":"베이지 버킷햇·흰머리","outfit":"라이트블루 반팔 셔츠·카키 팬츠·다크 워킹화","style":"travel","unisex":true},{"id":"m_senior_3","file":"m_senior_3.webp","gender":"male","band":"senior","base":"m_senior_3","variant":"","variantLabel":"","label":"네이비 카디건·안경","face":"실버 안경·너그러운 미소","hair":"실버그레이 백발","outfit":"네이비 카디건·화이트 셔츠·그레이 슬랙스·블랙 로퍼","style":"minimal","unisex":true},{"id":"m_senior_4","file":"m_senior_4.webp","gender":"male","band":"senior","base":"m_senior_4","variant":"","variantLabel":"","label":"베이지 윈드브레이커·헌팅캡","face":"웃는 눈·주름","hair":"화이트 곱슬·베이지 헌팅캡","outfit":"베이지 윈드브레이커·크림 폴로·올리브 팬츠·화이트 워킹화","style":"camp","unisex":true},{"id":"m_senior_5","file":"m_senior_5.webp","gender":"male","band":"senior","base":"m_senior_5","variant":"","variantLabel":"","label":"그레이 집업·콧수염","face":"백발·흰 콧수염","hair":"백발","outfit":"그레이 집업 카디건·체크 셔츠·차콜 팬츠·블랙 컴포트화","style":"casual","unisex":true},{"id":"f_senior_1","file":"f_senior_1.webp","gender":"female","band":"senior","base":"f_senior_1","variant":"","variantLabel":"","label":"핑크 카디건·안경","face":"주름진 온화한 얼굴·둥근 안경","hair":"흰 숏 곱슬 퍼머","outfit":"핑크 카디건·네이비 슬랙스·베이지 워킹화","style":"casual","unisex":true},{"id":"f_senior_2","file":"f_senior_2.webp","gender":"female","band":"senior","base":"f_senior_2","variant":"","variantLabel":"","label":"민트 카디건·플라워 스카프","face":"우아한 미소","hair":"실버 번 헤어·플라워 스카프","outfit":"민트 카디건·크림 팬츠·브라운 플랫","style":"travel","unisex":true},{"id":"f_senior_3","file":"f_senior_3.webp","gender":"female","band":"senior","base":"f_senior_3","variant":"","variantLabel":"","label":"라벤더 블라우스·베스트","face":"웃는 눈·주름","hair":"흰머리","outfit":"베이지 니트 조끼·라벤더 블라우스·다크 팬츠·컴포트화","style":"minimal","unisex":true},{"id":"f_senior_4","file":"f_senior_4.webp","gender":"female","band":"senior","base":"f_senior_4","variant":"","variantLabel":"","label":"플라워 원피스·숄","face":"환한 웃음","hair":"실버그레이 보브","outfit":"플라워 원피스·베이지 니트 숄·화이트 워킹화","style":"casual","unisex":false},{"id":"f_senior_5","file":"f_senior_5.webp","gender":"female","band":"senior","base":"f_senior_5","variant":"","variantLabel":"","label":"라이트블루 카디건·안경","face":"둥근 안경·자애로운 미소","hair":"흰머리","outfit":"라이트블루 카디건·화이트 블라우스·브라운 스커트·브라운 로퍼","style":"casual","unisex":true},{"id":"m_40s_1_h2","file":"m_40s_1_h2.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"크롭컷","label":"40대 남 1번 · 크롭컷","face":"계란형 얼굴·잔잔한 미소","hair":"짧은 질감 크롭컷","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_h3","file":"m_40s_1_h3.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"웨이브 펌","label":"40대 남 1번 · 웨이브 펌","face":"계란형 얼굴·잔잔한 미소","hair":"소프트 웨이브 중분 펌","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_h4","file":"m_40s_1_h4.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"볼캡","label":"40대 남 1번 · 볼캡","face":"계란형 얼굴·잔잔한 미소","hair":"차콜 볼캡","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_f1","file":"m_40s_1_f1.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"캠핑룩","label":"40대 남 1번 · 캠핑룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"올리브 고프코어 쉘·차콜 플리스·다크 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_40s_1_f2","file":"m_40s_1_f2.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"리조트룩","label":"40대 남 1번 · 리조트룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"틸 린넨 셔츠·크림 린넨 쇼츠·브라운 샌들","style":"resort","unisex":true},{"id":"m_40s_1_f3","file":"m_40s_1_f3.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"비즈니스룩","label":"40대 남 1번 · 비즈니스룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"네이비 정장 블레이저·화이트 셔츠·차콜 슬랙스·블랙 구두","style":"biz","unisex":true},{"id":"m_40s_1_f4","file":"m_40s_1_f4.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"캐주얼룩","label":"40대 남 1번 · 캐주얼룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"그레이 후디·화이트 티·블루 청바지·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_40s_1_f5","file":"m_40s_1_f5.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"여행룩","label":"40대 남 1번 · 여행룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"베이지 바람막이·화이트 티·네이비 치노·화이트 스니커즈·크로스백","style":"travel","unisex":true},{"id":"f_30s_1_h2","file":"f_30s_1_h2.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"긴 생머리","label":"30대 여 1번 · 긴 생머리","face":"부드러운 미소","hair":"검정 긴 생머리","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_h3","file":"f_30s_1_h3.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"포니테일","label":"30대 여 1번 · 포니테일","face":"부드러운 미소","hair":"하이 포니테일","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_h4","file":"f_30s_1_h4.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"웨이브 펌","label":"30대 여 1번 · 웨이브 펌","face":"부드러운 미소","hair":"숄더 웨이브 펌","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_f1","file":"f_30s_1_f1.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"캠핑룩","label":"30대 여 1번 · 캠핑룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"올리브 고프코어 쉘·크림 플리스·카키 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_30s_1_f2","file":"f_30s_1_f2.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"리조트룩","label":"30대 여 1번 · 리조트룩","face":"부드러운 미소","hair":"치넛 단발·썬햇","outfit":"크림 린넨 원피스·밀짚 썬햇·샌들","style":"resort","unisex":true},{"id":"f_30s_1_f3","file":"f_30s_1_f3.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"비즈니스룩","label":"30대 여 1번 · 비즈니스룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"라이트그레이 트위드 재킷·화이트 블라우스·블랙 슬랙스·앵클 부츠","style":"biz","unisex":true},{"id":"f_30s_1_f4","file":"f_30s_1_f4.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"캐주얼룩","label":"30대 여 1번 · 캐주얼룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"데님 재킷·아이보리 후디·카키 와이드 카고 팬츠·화이트 스니커즈","style":"casual","unisex":true},{"id":"f_30s_1_f5","file":"f_30s_1_f5.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"여행룩","label":"30대 여 1번 · 여행룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"크림 니트 카디건·화이트 캐미솔·라이트블루 와이드 청바지·화이트 스니커즈·블랙 크로스백","style":"travel","unisex":true}],"bands":[{"key":"infant","a":0,"b":4,"label":"영유아 0~4세","chip":"영유아","rep":3},{"key":"kid","a":5,"b":10,"label":"유치원·초등 저 5~10세","chip":"초등 저","rep":8},{"key":"10s","a":11,"b":19,"label":"초등 고·10대 11~19세","chip":"10대","rep":16},{"key":"20s","a":20,"b":29,"label":"20대 20~29세","chip":"20대","rep":25},{"key":"30s","a":30,"b":39,"label":"30대 30~39세","chip":"30대","rep":32},{"key":"40s","a":40,"b":49,"label":"40대 40~49세","chip":"40대","rep":43},{"key":"50s","a":50,"b":59,"label":"50대 50~59세","chip":"50대","rep":54},{"key":"senior","a":60,"b":100,"label":"60·70대+ 60~100세","chip":"60·70대+","rep":68}],"styles":[["all","전체"],["camp","캠핑·고프코어"],["travel","트렌치·여행"],["casual","데님·니트·후디"],["minimal","미니멀·슬랙스"],["resort","리조트"],["biz","비즈니스"],["street","스트릿·스포티"]]};
+var V1020_DATA = {"base":"assets/pixel/chars_v1020/","chars":[{"id":"m_infant_1","file":"m_infant_1.webp","gender":"male","band":"infant","base":"m_infant_1","variant":"","variantLabel":"","label":"베이비 바시티","face":"볼터치·활짝 웃음","hair":"흑발 바가지 머리","outfit":"네이비 바시티 재킷·화이트 티·청바지·화이트 스니커즈","style":"casual","unisex":false},{"id":"m_infant_2","file":"m_infant_2.webp","gender":"male","band":"infant","base":"m_infant_2","variant":"","variantLabel":"","label":"옐로 후디 베이비","face":"웃는 눈·볼터치","hair":"브라운 짧은 머리","outfit":"옐로 후디·카키 카고 쇼츠·블루 스니커즈","style":"casual","unisex":false},{"id":"m_infant_3","file":"m_infant_3.webp","gender":"male","band":"infant","base":"m_infant_3","variant":"","variantLabel":"","label":"크림 니트 베스트","face":"단정한 미소","hair":"흑발 앞머리","outfit":"크림 니트 조끼·화이트 셔츠·베이지 팬츠·브라운 슈즈","style":"minimal","unisex":false},{"id":"m_infant_4","file":"m_infant_4.webp","gender":"male","band":"infant","base":"m_infant_4","variant":"","variantLabel":"","label":"올리브 키즈 재킷","face":"활짝 웃음·곱슬머리","hair":"브라운 곱슬 머리","outfit":"올리브 재킷·그레이 팬츠·화이트 스니커즈","style":"camp","unisex":false},{"id":"m_infant_5","file":"m_infant_5.webp","gender":"male","band":"infant","base":"m_infant_5","variant":"","variantLabel":"","label":"블루 파자마 베이비","face":"졸린 눈","hair":"꼬리 잡은 흑발","outfit":"블루 스트라이프 파자마·소프트 부츠","style":"casual","unisex":false},{"id":"f_infant_1","file":"f_infant_1.webp","gender":"female","band":"infant","base":"f_infant_1","variant":"","variantLabel":"","label":"핑크 패딩 베이비","face":"볼터치·방긋 미소","hair":"흑발 단발·핑크 머리핀","outfit":"핑크 패딩 점퍼·네이비 치마·화이트 타이츠·핑크 스니커즈","style":"casual","unisex":false},{"id":"f_infant_2","file":"f_infant_2.webp","gender":"female","band":"infant","base":"f_infant_2","variant":"","variantLabel":"","label":"민트 가디건 베이비","face":"웃는 눈·환한 미소","hair":"브라운 양갈래 머리","outfit":"민트 니트 가디건·화이트 원피스·옐로 레인부츠","style":"resort","unisex":false},{"id":"f_infant_3","file":"f_infant_3.webp","gender":"female","band":"infant","base":"f_infant_3","variant":"","variantLabel":"","label":"레드 후디 베이비","face":"동그란 눈·미소","hair":"꼬리 묶은 포니테일","outfit":"레드 후디·데님 스커트·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_infant_4","file":"f_infant_4.webp","gender":"female","band":"infant","base":"f_infant_4","variant":"","variantLabel":"","label":"옐로 멜빵 원피스","face":"환한 웃음","hair":"브라운 곱슬 머리","outfit":"옐로 멜빵 원피스·화이트 티·브라운 슈즈","style":"casual","unisex":false},{"id":"f_infant_5","file":"f_infant_5.webp","gender":"female","band":"infant","base":"f_infant_5","variant":"","variantLabel":"","label":"라벤더 가디건 베이비","face":"단아한 미소","hair":"앞머리 단발","outfit":"라벤더 가디건·크림 팬츠·핑크 슈즈","style":"minimal","unisex":false},{"id":"m_kid_1","file":"m_kid_1.webp","gender":"male","band":"kid","base":"m_kid_1","variant":"","variantLabel":"","label":"키즈 바시티 재킷","face":"동그란 눈·활짝 웃음","hair":"흑발 바가지 머리","outfit":"네이비 바시티 재킷·화이트 티·청바지·화이트 스니커즈","style":"street","unisex":false},{"id":"m_kid_2","file":"m_kid_2.webp","gender":"male","band":"kid","base":"m_kid_2","variant":"","variantLabel":"","label":"키즈 옐로 후디","face":"브이 사인·환한 미소","hair":"브라운 머리","outfit":"옐로 후디·카키 카고 쇼츠·블루 스니커즈","style":"casual","unisex":false},{"id":"m_kid_3","file":"m_kid_3.webp","gender":"male","band":"kid","base":"m_kid_3","variant":"","variantLabel":"","label":"크림 베스트·백팩","face":"단정한 미소","hair":"가르마 흑발","outfit":"크림 니트 베스트·화이트 셔츠·베이지 팬츠·브라운 슈즈·백팩","style":"minimal","unisex":false},{"id":"m_kid_4","file":"m_kid_4.webp","gender":"male","band":"kid","base":"m_kid_4","variant":"","variantLabel":"","label":"올리브 필드 재킷","face":"주근깨·환한 웃음","hair":"곱슬 갈색 머리","outfit":"올리브 필드 재킷·그레이 팬츠·화이트 스니커즈","style":"camp","unisex":false},{"id":"m_kid_5","file":"m_kid_5.webp","gender":"male","band":"kid","base":"m_kid_5","variant":"","variantLabel":"","label":"블루 7번 유니폼","face":"활짝 웃음","hair":"짧은 흑발","outfit":"블루 축구 유니폼·블랙 쇼츠·축구화·축구공","style":"street","unisex":false},{"id":"f_kid_1","file":"f_kid_1.webp","gender":"female","band":"kid","base":"f_kid_1","variant":"","variantLabel":"","label":"키즈 핑크 패딩","face":"방긋 미소·볼터치","hair":"흑발 단발·핑크 머리핀","outfit":"핑크 패딩 점퍼·네이비 주름치마·화이트 타이츠·핑크 스니커즈","style":"casual","unisex":false},{"id":"f_kid_2","file":"f_kid_2.webp","gender":"female","band":"kid","base":"f_kid_2","variant":"","variantLabel":"","label":"민트 가디건 원피스","face":"환한 웃음","hair":"브라운 양갈래 머리","outfit":"민트 니트 가디건·화이트 원피스·옐로 부츠","style":"resort","unisex":false},{"id":"f_kid_3","file":"f_kid_3.webp","gender":"female","band":"kid","base":"f_kid_3","variant":"","variantLabel":"","label":"네이비 교복 가디건","face":"둥근 안경·단아한 미소","hair":"포니테일·네이비 리본","outfit":"네이비 가디건·화이트 셔츠·체크 주름치마·블랙 메리제인","style":"biz","unisex":false},{"id":"f_kid_4","file":"f_kid_4.webp","gender":"female","band":"kid","base":"f_kid_4","variant":"","variantLabel":"","label":"키즈 레드 후디","face":"활짝 웃음","hair":"곱슬 갈색 머리","outfit":"레드 후디·데님 스커트·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_kid_5","file":"f_kid_5.webp","gender":"female","band":"kid","base":"f_kid_5","variant":"","variantLabel":"","label":"키즈 옐로 멜빵","face":"수줍은 미소","hair":"앞머리 단발","outfit":"옐로 멜빵 원피스·화이트 티·브라운 슈즈","style":"casual","unisex":false},{"id":"m_teen_1","file":"m_teen_1.webp","gender":"male","band":"10s","base":"m_teen_1","variant":"","variantLabel":"","label":"교복 블레이저","face":"단정한 미소","hair":"옆가르마 흑발","outfit":"네이비 교복 블레이저·스트라이프 넥타이·회색 슬랙스·블랙 로퍼","style":"biz","unisex":false},{"id":"m_teen_2","file":"m_teen_2.webp","gender":"male","band":"10s","base":"m_teen_2","variant":"","variantLabel":"","label":"스케이트 후디","face":"환한 웃음","hair":"브라운 웨이브 머리","outfit":"그레이 후디·오렌지 백팩·블랙 조거 팬츠·화이트 스니커즈·스케이트보드","style":"street","unisex":false},{"id":"m_teen_3","file":"m_teen_3.webp","gender":"male","band":"10s","base":"m_teen_3","variant":"","variantLabel":"","label":"크림 바시티 재킷","face":"활짝 웃음","hair":"짧은 흑발","outfit":"크림 바시티 재킷·네이비 소매·청바지·화이트 스니커즈","style":"street","unisex":false},{"id":"m_teen_4","file":"m_teen_4.webp","gender":"male","band":"10s","base":"m_teen_4","variant":"","variantLabel":"","label":"스트릿 티·이어폰","face":"쿨한 표정","hair":"가르마 브라운 머리","outfit":"블랙 티셔츠·올리브 카고 팬츠·블랙 캔버스화·이어폰","style":"street","unisex":false},{"id":"m_teen_5","file":"m_teen_5.webp","gender":"male","band":"10s","base":"m_teen_5","variant":"","variantLabel":"","label":"베이지 가디건 학생","face":"둥근 안경·온화한 미소","hair":"흑발","outfit":"베이지 니트 가디건·화이트 셔츠·다크 슬랙스·브라운 슈즈","style":"minimal","unisex":false},{"id":"f_teen_1","file":"f_teen_1.webp","gender":"female","band":"10s","base":"f_teen_1","variant":"","variantLabel":"","label":"교복 블레이저","face":"단아한 미소","hair":"검정 긴 생머리 앞머리","outfit":"네이비 교복 블레이저·리본 타이·주름치마·검정 니삭스·브라운 로퍼","style":"biz","unisex":false},{"id":"f_teen_2","file":"f_teen_2.webp","gender":"female","band":"10s","base":"f_teen_2","variant":"","variantLabel":"","label":"머스터드 카디건","face":"환한 웃음","hair":"브라운 웨이브 하프업","outfit":"머스터드 니트 카디건·화이트 티·와이드 청바지·화이트 스니커즈","style":"casual","unisex":false},{"id":"f_teen_3","file":"f_teen_3.webp","gender":"female","band":"10s","base":"f_teen_3","variant":"","variantLabel":"","label":"트랙 재킷","face":"상쾌한 미소","hair":"높은 포니테일","outfit":"화이트·네이비 트랙 재킷·블랙 레깅스·러닝화","style":"street","unisex":false},{"id":"f_teen_4","file":"f_teen_4.webp","gender":"female","band":"10s","base":"f_teen_4","variant":"","variantLabel":"","label":"데님 재킷","face":"쿨한 미소","hair":"숄더 단발","outfit":"데님 재킷·화이트 크롭탑·블랙 스커트·화이트 스니커즈·크로스백","style":"casual","unisex":false},{"id":"f_teen_5","file":"f_teen_5.webp","gender":"female","band":"10s","base":"f_teen_5","variant":"","variantLabel":"","label":"라벤더 후디","face":"수줍은 미소","hair":"양갈래 땋은 머리","outfit":"라벤더 후디·그레이 주름치마·화이트 스니커즈","style":"casual","unisex":false},{"id":"m_20s_1","file":"m_20s_1.webp","gender":"male","band":"20s","base":"m_20s_1","variant":"","variantLabel":"","label":"네이비 오버셔츠","face":"계란형 얼굴·잔잔한 미소","hair":"가르마 흑발","outfit":"네이비 오버셔츠 재킷·화이트 티·베이지 와이드 슬랙스·화이트 스니커즈·크림 크로스백","style":"travel","unisex":true},{"id":"m_20s_2","file":"m_20s_2.webp","gender":"male","band":"20s","base":"m_20s_2","variant":"","variantLabel":"","label":"올리브 필드 재킷","face":"부드러운 미소","hair":"브라운 곱슬 펌","outfit":"올리브 필드 재킷·그레이 후디·블랙 카고 팬츠·청키 스니커즈","style":"camp","unisex":true},{"id":"m_20s_3","file":"m_20s_3.webp","gender":"male","band":"20s","base":"m_20s_3","variant":"","variantLabel":"","label":"카멜 울코트","face":"차분한 표정","hair":"검정 콤마 헤어","outfit":"카멜 울 코트·블랙 터틀넥·블랙 슬랙스·블랙 더비","style":"minimal","unisex":true},{"id":"m_20s_4","file":"m_20s_4.webp","gender":"male","band":"20s","base":"m_20s_4","variant":"","variantLabel":"","label":"틸 트로피컬 셔츠","face":"건강한 태닝 피부·활짝 웃음","hair":"탠 브라운 짧은 머리","outfit":"틸 하와이안 셔츠·화이트 린넨 쇼츠·브라운 샌들","style":"resort","unisex":false},{"id":"m_20s_5","file":"m_20s_5.webp","gender":"male","band":"20s","base":"m_20s_5","variant":"","variantLabel":"","label":"블랙 레더 재킷","face":"쿨한 눈매","hair":"애쉬 블리치 머리","outfit":"블랙 레더 재킷·화이트 티·라이트블루 청바지·블랙 부츠","style":"street","unisex":false},{"id":"f_20s_1","file":"f_20s_1.webp","gender":"female","band":"20s","base":"f_20s_1","variant":"","variantLabel":"","label":"크림 카디건·크로스백","face":"큰 눈·다정한 미소","hair":"다크브라운 긴 웨이브","outfit":"크림 니트 카디건·화이트 캐미솔·라이트블루 와이드 청바지·화이트 스니커즈·블랙 크로스백","style":"travel","unisex":true},{"id":"f_20s_2","file":"f_20s_2.webp","gender":"female","band":"20s","base":"f_20s_2","variant":"","variantLabel":"","label":"그레이 후디","face":"동그란 눈·수줍은 미소","hair":"검정 단발 앞머리","outfit":"그레이 오버핏 후디·블랙 와이드 팬츠·화이트 청키 스니커즈","style":"casual","unisex":true},{"id":"f_20s_3","file":"f_20s_3.webp","gender":"female","band":"20s","base":"f_20s_3","variant":"","variantLabel":"","label":"베이지 트렌치","face":"차분한 미소","hair":"검정 긴 생머리","outfit":"베이지 트렌치 코트·화이트 셔츠·블랙 슬랙스·블랙 로퍼","style":"minimal","unisex":true},{"id":"f_20s_4","file":"f_20s_4.webp","gender":"female","band":"20s","base":"f_20s_4","variant":"","variantLabel":"","label":"옐로 블라우스","face":"환한 미소","hair":"브라운 웨이브 업스타일","outfit":"옐로 숏 블라우스·화이트 린넨 와이드 팬츠·브라운 샌들","style":"resort","unisex":false},{"id":"f_20s_5","file":"f_20s_5.webp","gender":"female","band":"20s","base":"f_20s_5","variant":"","variantLabel":"","label":"화이트 바람막이","face":"상쾌한 미소","hair":"하이 포니테일","outfit":"화이트 크롭 바람막이·네이비 레깅스·러닝화","style":"street","unisex":true},{"id":"m_30s_1","file":"m_30s_1.webp","gender":"male","band":"30s","base":"m_30s_1","variant":"","variantLabel":"","label":"네이비 집업·치노","face":"환한 웃음","hair":"옆가르마 흑발","outfit":"네이비 집업 재킷·화이트 티·카키 치노·브라운 스니커즈·크로스백","style":"travel","unisex":true},{"id":"m_30s_2","file":"m_30s_2.webp","gender":"male","band":"30s","base":"m_30s_2","variant":"","variantLabel":"","label":"올리브 쉘·버킷햇","face":"부드러운 인상·미소","hair":"올리브 버킷햇","outfit":"올리브 쉘 재킷·차콜 플리스 조끼·그레이 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_30s_3","file":"m_30s_3.webp","gender":"male","band":"30s","base":"m_30s_3","variant":"","variantLabel":"","label":"네이비 블레이저","face":"사각 안경·단정한 인상","hair":"짧은 흑발","outfit":"네이비 블레이저·하늘색 셔츠·차콜 슬랙스·브라운 더비","style":"biz","unisex":true},{"id":"m_30s_4","file":"m_30s_4.webp","gender":"male","band":"30s","base":"m_30s_4","variant":"","variantLabel":"","label":"차콜 해링턴","face":"온화한 미소","hair":"다크브라운 짧은 웨이브","outfit":"차콜 해링턴 재킷·화이트 티·와이드 청바지·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_30s_5","file":"m_30s_5.webp","gender":"male","band":"30s","base":"m_30s_5","variant":"","variantLabel":"","label":"베이지 오버셔츠","face":"짧은 수염·묵직한 인상","hair":"짧은 흑발","outfit":"베이지 오버셔츠 재킷·블랙 티·올리브 치노·브라운 부츠","style":"casual","unisex":true},{"id":"f_30s_1","file":"f_30s_1.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"","variantLabel":"","label":"베이지 트렌치·단발","face":"부드러운 미소","hair":"치넛 단발","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_2","file":"f_30s_2.webp","gender":"female","band":"30s","base":"f_30s_2","variant":"","variantLabel":"","label":"올리브 플리스·캡","face":"활기찬 눈매","hair":"하이 포니테일·네이비 캡","outfit":"올리브 플리스 조끼·스트라이프 롱슬리브·차콜 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_30s_3","file":"f_30s_3.webp","gender":"female","band":"30s","base":"f_30s_3","variant":"","variantLabel":"","label":"리조트 린넨 원피스","face":"다정한 미소","hair":"긴 다크브라운 웨이브·썬햇","outfit":"크림 린넨 원피스·밀짚 썬햇·샌들","style":"resort","unisex":false},{"id":"f_30s_4","file":"f_30s_4.webp","gender":"female","band":"30s","base":"f_30s_4","variant":"","variantLabel":"","label":"트위드 재킷·안경","face":"둥근 안경·지적인 인상","hair":"로우 번","outfit":"라이트그레이 트위드 재킷·화이트 블라우스·블랙 주름치마·앵클 부츠","style":"biz","unisex":false},{"id":"f_30s_5","file":"f_30s_5.webp","gender":"female","band":"30s","base":"f_30s_5","variant":"","variantLabel":"","label":"데님 재킷·후디","face":"환한 웃음","hair":"어깨길이 레이어드","outfit":"데님 재킷·아이보리 후디·카키 와이드 카고 팬츠·화이트 스니커즈·미니 토트백","style":"casual","unisex":true},{"id":"m_40s_1","file":"m_40s_1.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"","variantLabel":"","label":"카멜 스웨이드 블루종","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_2","file":"m_40s_2.webp","gender":"male","band":"40s","base":"m_40s_2","variant":"","variantLabel":"","label":"올리브 고프코어","face":"둥근 안경·온화한 미소","hair":"곱슬 갈색 머리","outfit":"올리브 고프코어 쉘·차콜 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_40s_3","file":"m_40s_3.webp","gender":"male","band":"40s","base":"m_40s_3","variant":"","variantLabel":"","label":"네이비 바시티","face":"환한 웃음·짙은 눈썹","hair":"스웹백 흑발","outfit":"네이비 바시티 재킷·화이트 티·다크 진·화이트 스니커즈","style":"street","unisex":true},{"id":"m_40s_4","file":"m_40s_4.webp","gender":"male","band":"40s","base":"m_40s_4","variant":"","variantLabel":"","label":"베이지 가디건·볼캡","face":"편안한 미소","hair":"네이비 볼캡","outfit":"베이지 스트라이프 가디건·슬링백·차콜 와이드 슬랙스·그레이 스니커즈","style":"casual","unisex":true},{"id":"m_40s_5","file":"m_40s_5.webp","gender":"male","band":"40s","base":"m_40s_5","variant":"","variantLabel":"","label":"차콜 블레이저","face":"젊고 깔끔한 얼굴·온화한 미소","hair":"짧은 흑발(새치 없음)","outfit":"차콜 블레이저·블랙 터틀넥·그레이 슬랙스·브라운 구두","style":"biz","unisex":true},{"id":"f_40s_1","file":"f_40s_1.webp","gender":"female","band":"40s","base":"f_40s_1","variant":"","variantLabel":"","label":"카멜 블루종·크로스백","face":"잔잔한 미소","hair":"어깨까지 다크브라운 웨이브","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼·탠 크로스백","style":"travel","unisex":true},{"id":"f_40s_2","file":"f_40s_2.webp","gender":"female","band":"40s","base":"f_40s_2","variant":"","variantLabel":"","label":"올리브 쉘·버킷햇","face":"활기찬 미소","hair":"올리브 버킷햇·단발","outfit":"올리브 쉘 재킷·크림 플리스·카키 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_40s_3","file":"f_40s_3.webp","gender":"female","band":"40s","base":"f_40s_3","variant":"","variantLabel":"","label":"모카 니트·안경","face":"둥근 안경·온화한 미소","hair":"로우 포니테일","outfit":"모카 니트·화이트 칼라 셔츠·브라운 코듀로이 팬츠·다크브라운 로퍼","style":"casual","unisex":true},{"id":"f_40s_4","file":"f_40s_4.webp","gender":"female","band":"40s","base":"f_40s_4","variant":"","variantLabel":"","label":"차콜 해링턴·토트백","face":"차분한 미소","hair":"긴 흑발 반묶음","outfit":"차콜 해링턴 재킷·화이트 티·와이드 청바지·화이트 스니커즈·캔버스 토트백","style":"minimal","unisex":true},{"id":"f_40s_5","file":"f_40s_5.webp","gender":"female","band":"40s","base":"f_40s_5","variant":"","variantLabel":"","label":"버건디 카디건","face":"포근한 미소","hair":"숏 퍼머","outfit":"버건디 니트 카디건·크림 블라우스·네이비 슬랙스·브라운 플랫","style":"minimal","unisex":true},{"id":"m_50s_1","file":"m_50s_1.webp","gender":"male","band":"50s","base":"m_50s_1","variant":"","variantLabel":"","label":"네이비 카디건·안경","face":"둥근 직사각 안경·너그러운 미소","hair":"흑발 옆가르마(살짝 새치)","outfit":"네이비 니트 카디건·화이트 셔츠·그레이 슬랙스·브라운 로퍼","style":"minimal","unisex":true},{"id":"m_50s_2","file":"m_50s_2.webp","gender":"male","band":"50s","base":"m_50s_2","variant":"","variantLabel":"","label":"올리브 퀼팅 조끼","face":"구릿빛 피부·옅은 수염","hair":"짧은 회색 곱슬머리","outfit":"올리브 퀼팅 조끼·베이지 롱슬리브·차콜 카고 팬츠·다크 하이킹화","style":"camp","unisex":true},{"id":"m_50s_3","file":"m_50s_3.webp","gender":"male","band":"50s","base":"m_50s_3","variant":"","variantLabel":"","label":"베이지 트렌치·니트 베스트","face":"중년의 품격 있는 인상","hair":"짙은 흑발 옆가르마(살짝 새치)","outfit":"베이지 트렌치 코트·버건디 니트 조끼·화이트 셔츠·다크 트라우저·브라운 구두","style":"travel","unisex":true},{"id":"m_50s_4","file":"m_50s_4.webp","gender":"male","band":"50s","base":"m_50s_4","variant":"","variantLabel":"","label":"네이비 폴로·치노","face":"승부욕 있는 미소","hair":"솔트앤페퍼 크루컷","outfit":"네이비 폴로셔츠·카키 치노·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_50s_5","file":"m_50s_5.webp","gender":"male","band":"50s","base":"m_50s_5","variant":"","variantLabel":"","label":"포레스트 윈드브레이커","face":"안경·옅은 수염","hair":"짧은 흑발(살짝 새치)","outfit":"포레스트 그린 윈드브레이커·크림 셔츠·다크 진·워킹화","style":"camp","unisex":true},{"id":"f_50s_1","file":"f_50s_1.webp","gender":"female","band":"50s","base":"f_50s_1","variant":"","variantLabel":"","label":"베이지 카디건·스카프","face":"우아한 인상·온화한 미소","hair":"숏 그레이브라운 퍼머·실크 스카프","outfit":"베이지 카디건·크림 블라우스·다크브라운 슬랙스·브라운 플랫","style":"minimal","unisex":true},{"id":"f_50s_2","file":"f_50s_2.webp","gender":"female","band":"50s","base":"f_50s_2","variant":"","variantLabel":"","label":"파스텔 블루 카디건","face":"환한 미소","hair":"어깨길이 실버 웨이브","outfit":"파스텔 블루 카디건·화이트 블라우스·화이트 슬랙스·베이지 샌들","style":"resort","unisex":true},{"id":"f_50s_3","file":"f_50s_3.webp","gender":"female","band":"50s","base":"f_50s_3","variant":"","variantLabel":"","label":"테라코타 카디건·안경","face":"둥근 안경·다정한 미소","hair":"회색 보브","outfit":"테라코타 니트 카디건·화이트 티·네이비 와이드 팬츠·화이트 워킹화","style":"casual","unisex":true},{"id":"f_50s_4","file":"f_50s_4.webp","gender":"female","band":"50s","base":"f_50s_4","variant":"","variantLabel":"","label":"플라워 블라우스","face":"활짝 웃음","hair":"짧은 회색 곱슬머리","outfit":"플라워 블라우스·카키 스커트·블랙 로퍼·가방","style":"casual","unisex":false},{"id":"f_50s_5","file":"f_50s_5.webp","gender":"female","band":"50s","base":"f_50s_5","variant":"","variantLabel":"","label":"라이트블루 카디건","face":"온화한 미소","hair":"다크브라운 숏 번 헤어","outfit":"라이트블루 카디건·화이트 블라우스·브라운 스커트·브라운 로퍼","style":"casual","unisex":true},{"id":"m_senior_1","file":"m_senior_1.webp","gender":"male","band":"senior","base":"m_senior_1","variant":"","variantLabel":"","label":"브라운 카디건·안경","face":"주름진 온화한 얼굴·둥근 금테 안경","hair":"흰머리·반백","outfit":"브라운 니트 카디건·화이트 셔츠·다크브라운 팬츠·브라운 슬립온","style":"casual","unisex":true},{"id":"m_senior_2","file":"m_senior_2.webp","gender":"male","band":"senior","base":"m_senior_2","variant":"","variantLabel":"","label":"블루 반팔 셔츠·버킷햇","face":"웃는 눈·깊은 주름","hair":"베이지 버킷햇·흰머리","outfit":"라이트블루 반팔 셔츠·카키 팬츠·다크 워킹화","style":"travel","unisex":true},{"id":"m_senior_3","file":"m_senior_3.webp","gender":"male","band":"senior","base":"m_senior_3","variant":"","variantLabel":"","label":"네이비 카디건·안경","face":"실버 안경·너그러운 미소","hair":"실버그레이 백발","outfit":"네이비 카디건·화이트 셔츠·그레이 슬랙스·블랙 로퍼","style":"minimal","unisex":true},{"id":"m_senior_4","file":"m_senior_4.webp","gender":"male","band":"senior","base":"m_senior_4","variant":"","variantLabel":"","label":"베이지 윈드브레이커·헌팅캡","face":"웃는 눈·주름","hair":"화이트 곱슬·베이지 헌팅캡","outfit":"베이지 윈드브레이커·크림 폴로·올리브 팬츠·화이트 워킹화","style":"camp","unisex":true},{"id":"m_senior_5","file":"m_senior_5.webp","gender":"male","band":"senior","base":"m_senior_5","variant":"","variantLabel":"","label":"그레이 집업·콧수염","face":"백발·흰 콧수염","hair":"백발","outfit":"그레이 집업 카디건·체크 셔츠·차콜 팬츠·블랙 컴포트화","style":"casual","unisex":true},{"id":"f_senior_1","file":"f_senior_1.webp","gender":"female","band":"senior","base":"f_senior_1","variant":"","variantLabel":"","label":"핑크 카디건·안경","face":"주름진 온화한 얼굴·둥근 안경","hair":"흰 숏 곱슬 퍼머","outfit":"핑크 카디건·네이비 슬랙스·베이지 워킹화","style":"casual","unisex":true},{"id":"f_senior_2","file":"f_senior_2.webp","gender":"female","band":"senior","base":"f_senior_2","variant":"","variantLabel":"","label":"민트 카디건·플라워 스카프","face":"우아한 미소","hair":"실버 번 헤어·플라워 스카프","outfit":"민트 카디건·크림 팬츠·브라운 플랫","style":"travel","unisex":true},{"id":"f_senior_3","file":"f_senior_3.webp","gender":"female","band":"senior","base":"f_senior_3","variant":"","variantLabel":"","label":"라벤더 블라우스·베스트","face":"웃는 눈·주름","hair":"흰머리","outfit":"베이지 니트 조끼·라벤더 블라우스·다크 팬츠·컴포트화","style":"minimal","unisex":true},{"id":"f_senior_4","file":"f_senior_4.webp","gender":"female","band":"senior","base":"f_senior_4","variant":"","variantLabel":"","label":"플라워 원피스·숄","face":"환한 웃음","hair":"실버그레이 보브","outfit":"플라워 원피스·베이지 니트 숄·화이트 워킹화","style":"casual","unisex":false},{"id":"f_senior_5","file":"f_senior_5.webp","gender":"female","band":"senior","base":"f_senior_5","variant":"","variantLabel":"","label":"라이트블루 카디건·안경","face":"둥근 안경·자애로운 미소","hair":"흰머리","outfit":"라이트블루 카디건·화이트 블라우스·브라운 스커트·브라운 로퍼","style":"casual","unisex":true},{"id":"m_40s_1_h2","file":"m_40s_1_h2.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"크롭컷","label":"40대 남 1번 · 크롭컷","face":"계란형 얼굴·잔잔한 미소","hair":"짧은 질감 크롭컷","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_h3","file":"m_40s_1_h3.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"웨이브 펌","label":"40대 남 1번 · 웨이브 펌","face":"계란형 얼굴·잔잔한 미소","hair":"소프트 웨이브 중분 펌","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_h4","file":"m_40s_1_h4.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"hair","variantLabel":"볼캡","label":"40대 남 1번 · 볼캡","face":"계란형 얼굴·잔잔한 미소","hair":"차콜 볼캡","outfit":"카멜 스웨이드 블루종·크림 니트·베이지 슬랙스·브라운 로퍼","style":"travel","unisex":true},{"id":"m_40s_1_f1","file":"m_40s_1_f1.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"캠핑룩","label":"40대 남 1번 · 캠핑룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"올리브 고프코어 쉘·차콜 플리스·다크 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"m_40s_1_f2","file":"m_40s_1_f2.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"리조트룩","label":"40대 남 1번 · 리조트룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"틸 린넨 셔츠·크림 린넨 쇼츠·브라운 샌들","style":"resort","unisex":true},{"id":"m_40s_1_f3","file":"m_40s_1_f3.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"비즈니스룩","label":"40대 남 1번 · 비즈니스룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"네이비 정장 블레이저·화이트 셔츠·차콜 슬랙스·블랙 구두","style":"biz","unisex":true},{"id":"m_40s_1_f4","file":"m_40s_1_f4.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"캐주얼룩","label":"40대 남 1번 · 캐주얼룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"그레이 후디·화이트 티·블루 청바지·화이트 스니커즈","style":"casual","unisex":true},{"id":"m_40s_1_f5","file":"m_40s_1_f5.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"여행룩","label":"40대 남 1번 · 여행룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"베이지 바람막이·화이트 티·네이비 치노·화이트 스니커즈·크로스백","style":"travel","unisex":true},{"id":"f_30s_1_h2","file":"f_30s_1_h2.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"긴 생머리","label":"30대 여 1번 · 긴 생머리","face":"부드러운 미소","hair":"검정 긴 생머리","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_h3","file":"f_30s_1_h3.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"포니테일","label":"30대 여 1번 · 포니테일","face":"부드러운 미소","hair":"하이 포니테일","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_h4","file":"f_30s_1_h4.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"hair","variantLabel":"웨이브 펌","label":"30대 여 1번 · 웨이브 펌","face":"부드러운 미소","hair":"숄더 웨이브 펌","outfit":"베이지 트렌치 코트·크림 니트·스트레이트 청바지·브라운 로퍼","style":"travel","unisex":true},{"id":"f_30s_1_f1","file":"f_30s_1_f1.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"캠핑룩","label":"30대 여 1번 · 캠핑룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"올리브 고프코어 쉘·크림 플리스·카키 카고 팬츠·트레일화","style":"camp","unisex":true},{"id":"f_30s_1_f2","file":"f_30s_1_f2.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"리조트룩","label":"30대 여 1번 · 리조트룩","face":"부드러운 미소","hair":"치넛 단발·썬햇","outfit":"크림 린넨 원피스·밀짚 썬햇·샌들","style":"resort","unisex":true},{"id":"f_30s_1_f3","file":"f_30s_1_f3.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"비즈니스룩","label":"30대 여 1번 · 비즈니스룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"라이트그레이 트위드 재킷·화이트 블라우스·블랙 슬랙스·앵클 부츠","style":"biz","unisex":true},{"id":"f_30s_1_f4","file":"f_30s_1_f4.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"캐주얼룩","label":"30대 여 1번 · 캐주얼룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"데님 재킷·아이보리 후디·카키 와이드 카고 팬츠·화이트 스니커즈","style":"casual","unisex":true},{"id":"f_30s_1_f5","file":"f_30s_1_f5.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"여행룩","label":"30대 여 1번 · 여행룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"크림 니트 카디건·화이트 캐미솔·라이트블루 와이드 청바지·화이트 스니커즈·블랙 크로스백","style":"travel","unisex":true},{"id":"m_40s_1_f6","file":"m_40s_1_f6.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"스마트캐주얼","label":"40대 남 1번 · 스마트캐주얼","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"네이비 니트 폴로·베이지 슬랙스·브라운 로퍼","style":"minimal","unisex":true},{"id":"m_40s_1_f7","file":"m_40s_1_f7.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"골프룩","label":"40대 남 1번 · 골프룩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발·화이트 볼캡","outfit":"화이트 폴로·네이비 윈드 베스트·라이트그레이 슬랙스·화이트 골프화","style":"street","unisex":true},{"id":"m_40s_1_f8","file":"m_40s_1_f8.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"가을 니트","label":"40대 남 1번 · 가을 니트","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"버건디 케이블 니트·다크 진·브라운 부츠","style":"casual","unisex":true},{"id":"m_40s_1_f9","file":"m_40s_1_f9.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"겨울 패딩","label":"40대 남 1번 · 겨울 패딩","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"블랙 패딩 점퍼·그레이 후디·블랙 팬츠·화이트 스니커즈","style":"camp","unisex":true},{"id":"m_40s_1_f10","file":"m_40s_1_f10.webp","gender":"male","band":"40s","base":"m_40s_1","variant":"fashion","variantLabel":"봄 데님","label":"40대 남 1번 · 봄 데님","face":"계란형 얼굴·잔잔한 미소","hair":"옆가르마 흑발","outfit":"블루 데님 재킷·화이트 티·카키 치노·화이트 스니커즈","style":"casual","unisex":true},{"id":"f_30s_1_f6","file":"f_30s_1_f6.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"오피스룩","label":"30대 여 1번 · 오피스룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"네이비 블레이저·화이트 블라우스·블랙 슬랙스·블랙 로퍼","style":"biz","unisex":true},{"id":"f_30s_1_f7","file":"f_30s_1_f7.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"데이트룩","label":"30대 여 1번 · 데이트룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"버건디 니트 원피스·블랙 앵클부츠·베이지 크로스백","style":"casual","unisex":true},{"id":"f_30s_1_f8","file":"f_30s_1_f8.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"가을 코트","label":"30대 여 1번 · 가을 코트","face":"부드러운 미소","hair":"치넛 단발","outfit":"카멜 롱코트·화이트 터틀넥·블랙 스커트·브라운 부츠","style":"minimal","unisex":true},{"id":"f_30s_1_f9","file":"f_30s_1_f9.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"홈웨어","label":"30대 여 1번 · 홈웨어","face":"부드러운 미소","hair":"치넛 단발","outfit":"라벤더 후디·그레이 조거 팬츠·화이트 스니커즈","style":"casual","unisex":true},{"id":"f_30s_1_f10","file":"f_30s_1_f10.webp","gender":"female","band":"30s","base":"f_30s_1","variant":"fashion","variantLabel":"스포티룩","label":"30대 여 1번 · 스포티룩","face":"부드러운 미소","hair":"치넛 단발","outfit":"화이트 바람막이·블랙 레깅스·러닝화","style":"street","unisex":true}],"bands":[{"key":"infant","a":0,"b":4,"label":"영유아 0~4세","chip":"영유아","rep":3},{"key":"kid","a":5,"b":10,"label":"유치원·초등 저 5~10세","chip":"초등 저","rep":8},{"key":"10s","a":11,"b":19,"label":"초등 고·10대 11~19세","chip":"10대","rep":16},{"key":"20s","a":20,"b":29,"label":"20대 20~29세","chip":"20대","rep":25},{"key":"30s","a":30,"b":39,"label":"30대 30~39세","chip":"30대","rep":32},{"key":"40s","a":40,"b":49,"label":"40대 40~49세","chip":"40대","rep":43},{"key":"50s","a":50,"b":59,"label":"50대 50~59세","chip":"50대","rep":54},{"key":"senior","a":60,"b":100,"label":"60·70대+ 60~100세","chip":"60·70대+","rep":68}],"styles":[["all","전체"],["camp","캠핑·고프코어"],["travel","트렌치·여행"],["casual","데님·니트·후디"],["minimal","미니멀·슬랙스"],["resort","리조트"],["biz","비즈니스"],["street","스트릿·스포티"]]};
 
 /* ========================================================================
    v10.20 완성형 도트 캐릭터 V1020 — 8단계 연령 × 남/여 × 각 5명 = 80명 + 변신 8종
@@ -8024,7 +8125,11 @@ var TripStore = (function () {
     var pts = positions(d).filter(Boolean);
     if (!DAYS[d].hidden_origin && originOf(d)) { pts.push(originOf(d)); }
     if (DATA.stay) { pts.push(DATA.stay.geo); }
-    return pts.length ? pts : [firstGeo(d)];
+    if (pts.length) { return pts; }
+    var fg = firstGeo(d);
+    if (fg) { return [fg]; }
+    var tc = v1021TripCenter();
+    return tc ? [tc] : [];
   }
 
   /* ---------- 진행 ---------- */
@@ -8078,6 +8183,12 @@ var TripStore = (function () {
       tm.place(to, landing ? 'plane' : 'walk');
       tm.frame(state.step < 0 ? 'stage' : 'point', state.step < 0 ? stagePoints(d) : [to]);
       if (!to) { showDestination(); }
+      /* v10.21: 지도가 여행지에서 450km 넘게 벗어났으면(빈 좌표 fit 실패 등) 등록 핀·여행지 중심으로 다시 맞춘다 */
+      if (v1021FarFromTrip()) {
+        var v21sp = stagePoints(d).filter(function (p) { return Array.isArray(p) && p.length >= 2 && isFinite(Number(p[0])) && isFinite(Number(p[1])); });
+        if (v21sp.length) { tm.frame(state.step < 0 ? 'stage' : 'point', state.step < 0 ? v21sp : [to]); }
+        if (v1021FarFromTrip()) { showDestination(); }
+      }
       /* v10.16: 움직임 없이 새 장소로 바로 도착한 경우에도 중앙 만화컷 팝업 (go()로 실제 장소가 바뀐 경우만) */
       if (v1016GoPending && state.step >= 0 && typeof v1016ArrivalPopup === 'function' && !v1017QuietJump) { v1016ArrivalPopup(); }
       /* v10.3: '다음' 넘기기만으로는 방문 완료 XP를 주지 않는다 — 일정 카드의 [방문 완료 체크]에서만 */
@@ -8112,9 +8223,10 @@ var TripStore = (function () {
   }
   /* 아직 핀이 없을 때: 등록한 여행지의 중심 좌표로 지도를 옮기고 도트 캐릭터를 세워 둔다 */
   function showDestination() {
-    if (!tm || !DATA.center) { return false; }
-    tm.map.setView(DATA.center, 11, { animate: false });
-    tm.place(DATA.center, 'walk');
+    var dc = v1021TripCenter();
+    if (!tm || !dc) { return false; }
+    tm.map.setView(dc, 11, { animate: false });
+    tm.place(dc, 'walk');
     return true;
   }
 
@@ -9316,6 +9428,11 @@ var TripStore = (function () {
     grip.addEventListener('lostpointercapture', function (ev) { if (drag) { endDrag({ pointerId: drag.id }); } });
     grip.addEventListener('click', function (ev) {
       if (Date.now() < suppressUntil) { suppressUntil = 0; return; }
+      if (sheetNow(app) === 'min' && ev.target.closest && !ev.target.closest('button')) {
+        setSheet('mid');
+        showToast('일정 목록 펼치기', 1400);
+        return;
+      }
       var mb = ev.target.closest ? ev.target.closest('[data-sheet-toggle]') : null;
       if (mb) {
         var cur = sheetNow(app);
@@ -9826,7 +9943,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.20';
+  var APP_VERSION = 'v10.21';
   var APP_VERSION_DATE = '2026-12-25';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -9939,6 +10056,8 @@ var TripStore = (function () {
     if (!t) { return; }
     clearTimeout(toastTimer);
     t.textContent = text;
+    var hubEl = byId('home-hub');
+    t.classList.toggle('on-hub', !!(hubEl && !hubEl.hidden));
     t.hidden = false;
     toastTimer = setTimeout(function () { t.hidden = true; }, ms || 3200);
   }
@@ -12730,7 +12849,7 @@ var TripStore = (function () {
      — 캐시: 메모리(v10PlaceMem) + localStorage('travel-prep:v10:placeInfoCache', TTL 7일, 최대 200건)
      — 사용자가 직접 올린 사진(사진첩 캡션·도장 인증 사진)이 있으면 그 사진을 먼저 보여 준다.
      ======================================================================== */
-  var V10_PLACE_INFO_KEY = 'travel-prep:v10.19:placeInfoCache';
+  var V10_PLACE_INFO_KEY = 'travel-prep:v10.21:placeInfoCache';
   var V10_PLACE_INFO_TTL = 7 * 24 * 60 * 60 * 1000;
   var V10_PLACE_INFO_MAX = 200;
   var V10_PLACE_INFO_API = 'https://travel-naver-proxy.vercel.app/api/place-info';
@@ -12807,12 +12926,12 @@ var TripStore = (function () {
     if (!key) { cb(null); return; }
     var cache = v10PlaceCacheLoad();
     var hit = cache[key];
-    if (hit && (Date.now() - Number(hit.at || 0)) < V10_PLACE_INFO_TTL) { cb(hit); return; }
+    if (hit && (Date.now() - Number(hit.at || 0)) < V10_PLACE_INFO_TTL && !v1021PlacePlaceholder(hit)) { cb(hit); return; }
     if (v10PlacePending[key]) { v10PlacePending[key].push(cb); return; }
     v10PlacePending[key] = [cb];
     var region = v10PlaceRegion();
     var q = (region ? region + ' ' : '') + name;
-    var url = V10_PLACE_INFO_API + '?q=' + encodeURIComponent(q) + '&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(v10PlaceType(cat)) + (kcat ? '&cat=' + encodeURIComponent(kcat) : '') + (addr ? '&address=' + encodeURIComponent(addr) : '') + '&r=1019';
+    var url = V10_PLACE_INFO_API + '?q=' + encodeURIComponent(q) + '&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(v10PlaceType(cat)) + (kcat ? '&cat=' + encodeURIComponent(kcat) : '') + (addr ? '&address=' + encodeURIComponent(addr) : '') + '&r=1021';
     var settled = false;
     function finish(entry) {
       if (settled) { return; }
@@ -12829,7 +12948,7 @@ var TripStore = (function () {
         return res.json();
       }).then(function (j) {
         clearTimeout(timer);
-        if (!j || (!j.thumbnail && !j.summary && !j.tagline)) { finish(null); return; }
+        if (!j || (!j.thumbnail && !j.summary && !j.tagline) || v1021PlacePlaceholder(j)) { finish(null); return; }
         finish({ at: Date.now(), thumbnail: String(j.thumbnail || ''), imageLink: String(j.imageLink || ''),
           summary: v1019PlaceSanitize(j.summary || ''), summarySource: String(j.summarySource || ''),
           kind: String(j.kind || ''), tagline: v1019PlaceSanitize(j.tagline || ''),
@@ -14450,8 +14569,8 @@ var TripStore = (function () {
     if (byId('quest').classList.contains('open')) { return 'quest'; }
     return null;
   }
-  function navSnap() { return { tab: curTab, day: state.day, modal: currentModalId() }; }
-  function navSame(a, b) { return !!a && !!b && a.tab === b.tab && a.day === b.day && a.modal === b.modal; }
+  function navSnap() { return { tab: curTab, day: state.day, modal: currentModalId(), hub: (hubOpen ? hhTab : '') }; }
+  function navSame(a, b) { return !!a && !!b && a.tab === b.tab && a.day === b.day && a.modal === b.modal && (a.hub || '') === (b.hub || ''); }
   function navRecord() {
     if (navQuiet) { return; }
     var cur = navSnap();
@@ -14494,6 +14613,14 @@ var TripStore = (function () {
     navQuiet = true;
     navRestoring = true;
     try {
+      /* v10.21: 홈 허브(홈·나의 공간·달력·사진첩·여행 리스트)도 뒤로/앞으로 대상 */
+      if (entry.hub) {
+        if (!hubOpen) { v10OpenHub(); }
+        if (hhTab !== entry.hub) { v10SetHubTab(entry.hub); }
+      } else if (hubOpen) {
+        v10CloseHub();
+        syncInert();
+      }
       if (entry.tab !== curTab) { showTab(entry.tab, true); }
       if (entry.tab === 'schedule' && entry.day !== state.day) { go(entry.day, -1, 'jump'); }
       if (entry.tab === 'schedule') { renderFavMarkers(); }
@@ -14527,7 +14654,7 @@ var TripStore = (function () {
         j -= 1;
         var cand = nav.list[j];
         if (!cand || cand.modal) { continue; }
-        if (cand.tab === curTab && cand.day === state.day) { continue; }
+        if (cand.tab === curTab && cand.day === state.day && (cand.hub || '') === (hubOpen ? hhTab : '')) { continue; }
         e = cand;
         break;
       }
@@ -16666,6 +16793,7 @@ var TripStore = (function () {
     var sc = byId('hh-scroll');
     if (sc) { sc.scrollTop = 0; }
     v10RenderHub();
+    navRecord();
   }
   function v10OpenHub() {
     if (overlayOpen) { closeOverlay(); }
@@ -22343,6 +22471,7 @@ var TripStore = (function () {
     ed.setAttribute('aria-label', '현재 플랜 이름 바꾸기');
     ed.onclick = function () { v1017OpenPlanRename(); };
     bar.appendChild(ed);
+    v1021AppendPlanAdd(bar);
     return bar;
   }
   function v1017SyncLegsToSlot(i) {
@@ -22470,6 +22599,10 @@ var TripStore = (function () {
     });
     row.appendChild(inp); row.appendChild(sv); row.appendChild(cc);
     pnl.appendChild(row);
+    var delBtn = el('button', 'px-btn danger pp-del', '🗑 이 플랜 내용 전체 삭제(비우기)');
+    delBtn.type = 'button'; delBtn.id = 'plan-clear-btn';
+    delBtn.setAttribute('aria-label', '플랜 ' + (a + 1) + ' 내용 전체 삭제');
+    pnl.appendChild(delBtn);
     pnl.hidden = false;
     try { inp.focus(); inp.select(); } catch (eF) { /* 무시 */ }
   }
@@ -23219,12 +23352,15 @@ var TripStore = (function () {
     else { note.textContent = '빈 슬롯 플랜 ' + (i + 1) + '에 새로 저장해요. 지금 보는 플랜 ' + (plans.active + 1) + '은 그대로 남아요.'; }
     var btn = byId('ai-apply-btn');
     if (btn) { btn.textContent = '플랜 ' + (i + 1) + '에 저장'; }
+    var b2 = byId('ai-apply-top-btn'); if (b2) { b2.textContent = '💾 플랜 ' + (i + 1) + '에 저장'; }
+    var b3 = byId('ai-apply-btn2'); if (b3) { b3.textContent = '💾 플랜 ' + (i + 1) + '에 저장'; }
   }
   function openAIPaste() {
     var box = byId('ai-modal');
     if (!box) { return; }
     v1018AI.parsed = null;
     v1018AIRenderPlanOptions();
+    try { v1021ResetAIExtras(); } catch (eRX) { /* 무시 */ }
     var pv = byId('ai-preview');
     if (pv) { pv.hidden = true; pv.innerHTML = ''; }
     var ar = byId('ai-apply-row');
@@ -23257,6 +23393,7 @@ var TripStore = (function () {
     if (!p.days.length && !p.places.length && !p.hotels.length) {
       v1018AI.parsed = null;
       pv.hidden = true; pv.innerHTML = ''; ar.hidden = true;
+      v1021SetAISaveVisible(false);
       if (msg) { msg.textContent = '파싱할 내용을 찾지 못했어요. 「1일 차 · 1월 3일 | 테마」와 「• 14:00 장소명」 형식이 들어 있는지 확인해 주세요.'; msg.className = 'ai-msg err'; }
       return false;
     }
@@ -23265,6 +23402,7 @@ var TripStore = (function () {
     pv.innerHTML = v1018AIPreviewHtml(p, slot);
     pv.hidden = false;
     ar.hidden = false;
+    v1021SetAISaveVisible(true);
     if (msg) { msg.textContent = '✓ 미리보기 완료 · DAY ' + c.days + '개 · 일정 ' + c.steps + '개 · 추천 장소 ' + c.places + '곳 · 숙소 ' + c.hotels + '건'; msg.className = 'ai-msg'; }
     return true;
   }
@@ -23285,6 +23423,7 @@ var TripStore = (function () {
       v1018AI.parsed = null;
       var pv = byId('ai-preview'); if (pv) { pv.hidden = true; pv.innerHTML = ''; }
       var ar = byId('ai-apply-row'); if (ar) { ar.hidden = true; }
+      v1021SetAISaveVisible(false);
       var msg = byId('ai-msg'); if (msg) { msg.textContent = ''; }
     });
     byId('ai-apply-btn').addEventListener('click', function () {
@@ -23318,7 +23457,7 @@ var TripStore = (function () {
   var FV19_AREA_C = { '제주시': [33.4996, 126.5312], '애월/한림': [33.44, 126.33], '서귀포': [33.2541, 126.5601], '성산/구좌': [33.45, 126.85], '중문': [33.25, 126.41], '안덕/대정': [33.25, 126.25], '우도': [33.50, 126.95] };
   var FV19_SORTS = [['recent', '최신순'], ['name', '이름순'], ['near', '가까운순'], ['recommend', '추천순']];
   var FV19_STATUS = [['in', '일정 포함'], ['out', '미등록'], ['ai', 'AI 추천 이유'], ['memo', '메모 있음']];
-  var fv19 = { sort: 'recent', cats: [], regions: [], status: [], sheet: 'peek', modal: '', pend: null, focus: '', map: null, layer: null };
+  var fv19 = { sort: 'recent', cats: [], regions: [], status: [], scope: '', sheet: 'peek', modal: '', pend: null, focus: '', map: null, layer: null };
   var fv19FdpPlan = 0;
   var fv19TouchAt = 0;
 
@@ -23695,6 +23834,7 @@ var TripStore = (function () {
     if (!byId('fv19')) { return; }
     var root = byId('fv19');
     root.setAttribute('data-sheet', fv19.sheet);
+    if (!fv19.scope) { fv19.scope = v1021DefaultFavScope(); }
     var list = fv19Filtered();
     var cnt = byId('fv19-count');
     if (cnt) { cnt.textContent = list.length === favs.length ? (list.length + '곳') : (list.length + ' / ' + favs.length + '곳'); }
@@ -23757,7 +23897,8 @@ var TripStore = (function () {
       if (fv19.map && g.length) {
         var lat = 0, lng = 0;
         g.forEach(function (f) { lat += f.geo[0]; lng += f.geo[1]; });
-        try { fv19.map.setView([lat / g.length, lng / g.length], 13); } catch (eC) { /* 무시 */ }
+        var isOvs = g.some(v1021FavIsOverseas);
+        try { fv19.map.setView([lat / g.length, lng / g.length], isOvs ? 8 : 13); } catch (eC) { /* 무시 */ }
       }
       return;
     }
@@ -24435,6 +24576,557 @@ function v1020Refresh() {
   if (byId('room-wardrobe') && !(byId('hh-view-room') && byId('hh-view-room').hidden)) { try { v1019RoomRerender(); } catch (e2) { /* 무시 */ } }
 }
 
+/* ========================================================================
+   v10.21:
+   · 내 캐릭터 얼굴 고정 옷장(내 캐릭터 옷장 · 기본 인물 바꾸기 분리)
+   · 상단 헤더 3줄 압축 + [+ 등록 ▾] 메뉴(일정 등록 · AI 추천 · 예약 관리)
+   · 플랜 수정 패널: 이름 + 이 플랜 내용 전체 비우기
+   · 뒤로가기(허브·나의 공간 포함) · 하단 시트 완전 접기(손잡이) · 지도 가드
+   · ✨ AI 추천 붙여넣기: 캡처 여러 장 OCR · 키보드 대응 저장 버튼
+   · ★ 즐겨찾기 국내/해외/전체 + 세계지도 숫자 버블 · place-info 캐시 갱신
+   · 구간 길찾기: 출발지+도착지 이름·좌표(카카오맵·네이버 지도)
+   ======================================================================== */
+var V1021 = { aiSeq: 0, aiBusy: false };
+
+/* ---------- 1) 내 캐릭터 얼굴 고정 옷장 ---------- */
+function v1021RoomEditorHtml() {
+  if (!charState) { charState = loadCharacter(); }
+  var info = v1020NowInfo();
+  var v = V1020.variantsOf(info.baseId);
+  var hasFashion = v.fashion.length > 1;
+  var hasHair = v.hair.length > 1;
+  var h = '<div class="v20-ed v21-ed" id="v20-room-ed">';
+  h += v1020NowHtml(info);
+  h += '<section class="v21-locked" id="v21-locked-wardrobe" data-locked-face="1">';
+  h += '<div class="v21-lock-head"><span class="v21-lock-badge">🔒 얼굴 고정</span><b>내 캐릭터 옷장</b><small>내가 고른 이 얼굴 그대로 — 옷·헤어만 바뀌어요. 다른 사람 얼굴은 여기 섞이지 않아요.</small></div>';
+  if (hasFashion) {
+    h += '<p class="look-lab">👕 옷 갈아입기 <small>' + escHtml(info.c.label) + ' · ' + (v.fashion.length - 1) + '벌</small></p>';
+    h += '<div class="v20-chips v21-chips" role="group" aria-label="내 캐릭터 얼굴 고정 옷 갈아입기">' + v.fashion.map(function (x) {
+      return v1020ChipHtml('data-v20-fashion', x, x.label, info.spriteId);
+    }).join('') + '</div>';
+  }
+  if (hasHair) {
+    h += '<p class="look-lab">💇 헤어 변신 <small>' + escHtml(info.c.label) + ' · ' + (v.hair.length - 1) + '종</small></p>';
+    h += '<div class="v20-chips v21-chips" role="group" aria-label="내 캐릭터 얼굴 고정 헤어 변신">' + v.hair.map(function (x) {
+      return v1020ChipHtml('data-v20-hair', x, x.label, info.spriteId);
+    }).join('') + '</div>';
+  }
+  if (!hasFashion && !hasHair) {
+    h += '<div class="v20-soon" id="v20-soon">✨ 이 캐릭터의 <b>추가 옷·헤어는 요청하시면 바로 뽑아 드릴게요.</b><br><small>현재 대표 인물: <b>40대 남 1번</b> · <b>30대 여 1번</b> (옷 10벌 · 헤어 4종) — 아래 <b>[기본 인물 바꾸기]</b>에서 대표 인물을 고르거나 다른 인물을 골라 보세요.</small></div>';
+  } else {
+    h += '<p class="v20-note">누르는 즉시 <b>내 캐릭터 · 지도 핀 · 만화컷 팝업 · 🏠 나의 공간 · DAY별 OOTD</b>에 똑같이 반영돼요. <b>얼굴은 바뀌지 않아요.</b></p>';
+  }
+  h += '</section>';
+  h += '<section class="v21-basepick" id="v21-base-pick">';
+  h += '<div class="v21-base-head"><b>🧍 기본 인물 바꾸기</b><small>※ 여기서 인물을 고르면 얼굴이 바뀌어요</small></div>';
+  h += '<p class="v20-note">🎯 ' + info.ageN + '세 · ' + escHtml(info.band.chip) + ' ' + (info.gender === 'female' ? '여성' : '남성') + ' 전용 완성형 도트 ' + V1020.ownBasePool(info.gender, info.bandKey).length + '명</p>';
+  h += '<div class="v20-grid" id="v20-room-grid">' + v1020GridHtml('own', info) + '</div>';
+  h += '</section></div>';
+  return h;
+}
+
+/* 모달(내 여행 캐릭터)의 변신 안내도 같은 문구로 */
+function v1020VariantHtml(info) {
+  var v = V1020.variantsOf(info.baseId);
+  if (v.hair.length <= 1 && v.fashion.length <= 1) {
+    return '<div class="v20-soon" id="v20-soon">✨ 이 캐릭터의 <b>추가 옷·헤어는 요청하시면 바로 뽑아 드릴게요.</b><br><small>현재 대표 인물 <b>40대 남 1번 · 30대 여 1번</b>에 헤어 4종 · 옷 10벌이 탑재돼 있어요. 🏠 나의 공간의 <b>[기본 인물 바꾸기]</b>에서 대표 인물을 고를 수 있어요.</small></div>';
+  }
+  var h = '<div class="v20-variant" id="v20-variant">';
+  if (v.hair.length > 1) {
+    h += '<p class="look-lab">💇 헤어 변신 (얼굴 고정) <small>' + escHtml(info.c.label) + ' · ' + (v.hair.length - 1) + '종 추가</small></p>';
+    h += '<div class="v20-chips" role="group" aria-label="헤어 변신">' + v.hair.map(function (x) {
+      return v1020ChipHtml('data-v20-hair', x, x.label, info.spriteId);
+    }).join('') + '</div>';
+  }
+  if (v.fashion.length > 1) {
+    h += '<p class="look-lab">👕 옷 갈아입기 (얼굴 고정) <small>' + escHtml(info.c.label) + ' · ' + (v.fashion.length - 1) + '벌 추가</small></p>';
+    h += '<div class="v20-chips" role="group" aria-label="옷 갈아입기">' + v.fashion.map(function (x) {
+      return v1020ChipHtml('data-v20-fashion', x, x.label, info.spriteId);
+    }).join('') + '</div>';
+  }
+  h += '<p class="v20-note">누르는 즉시 <b>내 캐릭터 · 지도 핀 · 만화컷 팝업 · 🏠 나의 공간 · DAY별 OOTD</b>에 똑같이 반영돼요. <b>얼굴은 바뀌지 않아요.</b></p></div>';
+  return h;
+}
+
+/* ---------- 2) [+ 등록 ▾] 메뉴 (일정 직접 등록 · AI 추천 붙여넣기 · 예약 관리) ---------- */
+function v1021CloseAddMenu() {
+  var pop = byId('v21-add-pop'), back = byId('v21-add-back'), btn = byId('plan-add-btn');
+  if (pop) { pop.hidden = true; }
+  if (back) { back.hidden = true; }
+  if (btn) { btn.setAttribute('aria-expanded', 'false'); }
+}
+function v1021OpenAddMenu() {
+  var pop = byId('v21-add-pop'), back = byId('v21-add-back'), btn = byId('plan-add-btn');
+  if (!pop) { return; }
+  var r = btn ? btn.getBoundingClientRect() : null;
+  if (r) {
+    pop.style.top = Math.round(r.bottom + 6) + 'px';
+    pop.style.right = Math.max(10, Math.round(window.innerWidth - r.right)) + 'px';
+    pop.style.left = 'auto';
+  }
+  pop.hidden = false;
+  if (back) { back.hidden = false; }
+  if (btn) { btn.setAttribute('aria-expanded', 'true'); }
+}
+function v1021ToggleAddMenu() {
+  var pop = byId('v21-add-pop');
+  if (pop && !pop.hidden) { v1021CloseAddMenu(); } else { v1021OpenAddMenu(); }
+}
+function v1021BuildAddMenu() {
+  var app = byId('app');
+  if (!app || byId('v21-add-pop')) { return; }
+  var back = doc.createElement('div'); back.className = 'v21-add-back'; back.id = 'v21-add-back'; back.hidden = true;
+  var pop = doc.createElement('div'); pop.className = 'v21-add-pop'; pop.id = 'v21-add-pop'; pop.hidden = true; pop.setAttribute('role', 'menu'); pop.setAttribute('aria-label', '등록 · AI 추천 · 예약 관리');
+  pop.innerHTML =
+    '<button type="button" class="v21-add-item" role="menuitem" data-v21-add="setup"><span class="v21-add-ic">＋</span><span><b>일정 직접 등록</b><small>여행지·숙소·맛집·명소 검색 등록</small></span></button>' +
+    '<button type="button" class="v21-add-item" role="menuitem" data-v21-add="ai"><span class="v21-add-ic">✨</span><span><b>AI 추천 붙여넣기</b><small>글 붙여넣기 · 캡처 여러 장 OCR</small></span></button>' +
+    '<button type="button" class="v21-add-item" role="menuitem" data-v21-add="quest"><span class="v21-add-ic">📋</span><span><b>예약 관리 <span class="quest-count">0/0</span></b><small>항공·숙소·예약 체크리스트</small></span></button>';
+  app.appendChild(back);
+  app.appendChild(pop);
+  back.addEventListener('click', v1021CloseAddMenu);
+}
+function v1021AppendPlanAdd(bar) {
+  if (!bar || byId('plan-add-btn')) { return; }
+  var add = el('button', 'plan-add', '+ 등록 ▾');
+  add.type = 'button'; add.id = 'plan-add-btn';
+  add.setAttribute('aria-haspopup', 'menu'); add.setAttribute('aria-expanded', 'false');
+  add.setAttribute('aria-label', '일정 등록 · AI 추천 붙여넣기 · 예약 관리 열기');
+  bar.appendChild(add);
+}
+
+/* ---------- 3) 플랜 내용 전체 비우기 ---------- */
+function v1021OpenPlanClearPrompt(idx) {
+  var pnl = byId('plan-panel');
+  if (!pnl) { return; }
+  var old = byId('plan-danger');
+  if (old) { old.remove(); }
+  var steps = 0;
+  (DAYS || []).forEach(function (d) { if (d && Array.isArray(d.steps)) { steps += d.steps.length; } });
+  var box = el('div', 'pp-danger'); box.id = 'plan-danger';
+  var p = el('p', '', '⚠️ 플랜 ' + (idx + 1) + ' 「' + v1017PlanName(idx) + '」의 일정 ' + steps + '개를 모두 비울까요?');
+  var p2 = el('p', '', '다른 플랜 1~5와 여행 날짜(DAY)는 그대로 남아요. 되돌리기는 없어요.');
+  box.appendChild(p); box.appendChild(p2);
+  var row = el('div', 'pp-row');
+  var ok = el('button', 'px-btn danger', '🗑 정말 비우기');
+  ok.type = 'button'; ok.id = 'plan-clear-ok';
+  ok.onclick = function () { v1021ClearActivePlan(idx); };
+  var cc = el('button', 'px-btn', '취소'); cc.type = 'button'; cc.id = 'plan-clear-cancel';
+  cc.onclick = function () { box.remove(); };
+  row.appendChild(ok); row.appendChild(cc); box.appendChild(row);
+  pnl.appendChild(box);
+  try { box.scrollIntoView({ block: 'nearest' }); } catch (e0) { /* 무시 */ }
+}
+function v1021ClearActivePlan(idx) {
+  v1017PlansNormalize();
+  if (idx !== DATA.plans.active) { showToast('지금 사용 중인 플랜만 비울 수 있어요'); return; }
+  if (!Array.isArray(DATA.days)) { return; }
+  DATA.days.forEach(function (d) {
+    if (!d) { return; }
+    d.steps = [];
+    d.title = '';
+    delete d.info; delete d.hotels; delete d.hotelTotal;
+  });
+  try { if (typeof legModes === 'object' && legModes) { legModes.legs = {}; store.set(KEY_LEG, legModes); } } catch (eL) { /* 무시 */ }
+  var p = DATA.plans;
+  if (p && p.slots && p.slots[p.active]) { p.slots[p.active].legs = {}; if (p.slots[p.active].days) { delete p.slots[p.active].days; } p.slots[p.active].at = Date.now(); }
+  state = { day: 0, step: -1 };
+  v1013AppliedDay = -1;
+  closePlanPanel();
+  v1017RenderPlanBar();
+  commit();
+  renderDays();
+  dayEls = all('.days .day');
+  try { render(); } catch (eR) { /* 무시 */ }
+  try { travel(null, 'jump', false); } catch (eT) { /* 무시 */ }
+  try { renderHeader(); renderCover(); } catch (eH) { /* 무시 */ }
+  showToast('🗑 플랜 ' + (idx + 1) + ' 내용을 모두 비웠어요 · 다른 플랜은 그대로', 2200);
+}
+
+/* ---------- 4) AI 추천 붙여넣기: 캡처 여러 장 OCR ---------- */
+function v1021SetAISaveVisible(show) {
+  ['ai-apply-top-btn', 'ai-apply-sticky'].forEach(function (id) {
+    var n = byId(id);
+    if (n) { n.hidden = !show; }
+  });
+}
+function v1021AIReadFiles(fileList) {
+  var files = [];
+  for (var i = 0; i < (fileList ? fileList.length : 0); i += 1) {
+    var f = fileList[i];
+    if (f && /^image\//.test(f.type || '')) { files.push(f); }
+  }
+  var msg = byId('ai-msg');
+  if (!files.length) {
+    if (msg) { msg.textContent = '이미지 파일(PNG·JPG·스크린샷)을 골라 주세요.'; msg.className = 'ai-msg err'; }
+    return;
+  }
+  var th = byId('ai-ocr-thumbs');
+  if (th) {
+    th.hidden = false; th.textContent = '';
+    files.forEach(function (f, i) {
+      var d = el('div', 'ai-ocr-thumb');
+      var im = doc.createElement('img');
+      im.alt = (f.name || ('캡처 ' + (i + 1))) + ' 미리보기';
+      im.src = URL.createObjectURL(f);
+      d.appendChild(im);
+      d.appendChild(el('b', '', String(i + 1)));
+      th.appendChild(d);
+    });
+  }
+  var box = byId('ai-ocr-prog'), txt = byId('ai-ocr-prog-text'), fill = byId('ai-ocr-bar-fill');
+  if (box) { box.hidden = false; }
+  var seq = (V1021.aiSeq += 1);
+  V1021.aiBusy = true;
+  if (msg) { msg.textContent = '📷 캡처 ' + files.length + '장에서 글자를 읽는 중이에요… (처음엔 글자 인식 엔진을 불러와 조금 걸려요)'; msg.className = 'ai-msg'; }
+  var out = [];
+  function done() {
+    V1021.aiBusy = false;
+    if (fill) { fill.style.width = '100%'; }
+    if (txt) { txt.textContent = out.length ? ('✓ 캡처 ' + files.length + '장에서 글자를 읽어 아래 [AI 답변 텍스트] 칸에 채웠어요' + (files.length > 1 ? ' · 사진 순서대로 합쳤어요' : '') + ' — 오탈자는 아래 칸에서 고칠 수 있어요') : ('캡처 ' + files.length + '장에서 글자를 찾지 못했어요. 직접 붙여넣어 주세요.'); }
+    var ta = byId('ai-text');
+    if (ta && out.length) {
+      var prev = String(ta.value || '').trim();
+      ta.value = (prev ? prev + '\n\n' : '') + out.join('\n\n');
+    }
+    if (out.length) {
+      setTimeout(function () {
+        try {
+          var ok = v1018AIParseNow();
+          v1021SetAISaveVisible(!!ok);
+          var pv = byId('ai-preview');
+          if (pv && ok) { try { pv.scrollIntoView({ block: 'nearest' }); } catch (eS) { /* 무시 */ } }
+        } catch (e0) { /* 무시 */ }
+      }, 60);
+    }
+  }
+  function step(i) {
+    if (seq !== V1021.aiSeq) { return; }
+    if (i >= files.length) { done(); return; }
+    if (txt) { txt.textContent = '📷 캡처 ' + (i + 1) + ' / ' + files.length + ' 글자 읽는 중…'; }
+    if (fill) { fill.style.width = Math.round(i / files.length * 100) + '%'; }
+    ocrWorker().then(function (w) {
+      if (seq !== V1021.aiSeq) { return null; }
+      return w.recognize(files[i]);
+    }).then(function (res) {
+      if (seq !== V1021.aiSeq) { return; }
+      var t = (res && res.data && res.data.text) || '';
+      t = t.replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (t) { out.push(t); }
+      if (fill) { fill.style.width = Math.round((i + 1) / files.length * 100) + '%'; }
+      setTimeout(function () { step(i + 1); }, 40);
+    }).catch(function (err) {
+      if (seq !== V1021.aiSeq) { return; }
+      V1021.aiBusy = false;
+      if (box) { box.hidden = true; }
+      if (msg) {
+        msg.textContent = (err && err.message === 'OCR_ENGINE')
+          ? '글자 인식 엔진을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도하거나 텍스트를 직접 붙여넣어 주세요.'
+          : '캡처에서 글자를 읽지 못했어요. 잠시 후 다시 시도하거나 텍스트를 직접 붙여넣어 주세요.';
+        msg.className = 'ai-msg err';
+      }
+    });
+  }
+  step(0);
+}
+function v1021ResetAIExtras() {
+  v1021SetAISaveVisible(false);
+  var th = byId('ai-ocr-thumbs');
+  if (th) { th.hidden = true; th.textContent = ''; }
+  var pr = byId('ai-ocr-prog');
+  if (pr) { pr.hidden = true; }
+  var f = byId('ai-ocr-file');
+  if (f) { try { f.value = ''; } catch (e0) { /* 무시 */ } }
+}
+
+/* ---------- 5) place-info: '제주 명소' 같은 빈 자리표시 응답은 캐시하지 않는다 ---------- */
+function v1021PlacePlaceholder(j) {
+  if (!j) { return true; }
+  var hasImg = !!(j.thumbnail || j.imageLink);
+  if (hasImg) { return false; }
+  var hls = Array.isArray(j.highlights) ? j.highlights.filter(Boolean) : [];
+  if (hls.length) { return false; }
+  var tg = String(j.tagline || j.summary || '').trim();
+  if (tg && !/(명소|숙소|카페|맛집)$/.test(tg)) { return false; }
+  return true;
+}
+
+/* ---------- 6) ★ 즐겨찾기 국내/해외/전체 + 세계지도 숫자 버블 ---------- */
+var V1021_COUNTRY_RULES = [
+  [/일본|도쿄|오사카|교토|후쿠오카|삿포로|오키나와|나하|나고야|요코하마|하카타|오키나와/, '일본'],
+  [/다낭|하노이|호치민|나트랑|푸꾸옥|베트남/, '베트남'],
+  [/방콕|푸켓|치앙마이|태국/, '태국'],
+  [/타이베이|까오슝|대만/, '대만'],
+  [/파리|프랑스/, '프랑스'],
+  [/괌/, '괌'], [/사이판/, '사이판'], [/발리|인도네시아/, '발리'],
+  [/세부|보라카이|필리핀|마닐라/, '필리핀'],
+  [/싱가포르/, '싱가포르'], [/홍콩/, '홍콩'], [/런던|영국/, '영국'], [/뉴욕|미국/, '미국'],
+  [/중국|상하이|베이징|칭다오|장가계|청도/, '중국'],
+  [/스페인|바르셀로나/, '스페인'], [/이탈리아|로마|밀라노/, '이탈리아'], [/스위스/, '스위스'], [/체코|프라하/, '체코']
+];
+function v1021FavIsOverseas(f) {
+  if (!f) { return false; }
+  var g = f.geo;
+  if (Array.isArray(g) && g.length >= 2 && isFinite(Number(g[0])) && isFinite(Number(g[1]))) {
+    var lat = Number(g[0]), lng = Number(g[1]);
+    if (lat >= 33.0 && lat <= 38.8 && lng >= 124.6 && lng <= 131.0) { return false; }
+    if (lat >= 32.5 && lat <= 39.0 && lng >= 124.0 && lng <= 132.0) { return false; }
+    return true;
+  }
+  var txt = String(f.address || '') + ' ' + String(f.place || '') + ' ' + String(f.name || '');
+  for (var i = 0; i < V1021_COUNTRY_RULES.length; i += 1) {
+    if (V1021_COUNTRY_RULES[i][0].test(txt)) { return true; }
+  }
+  if (/(제주|서귀포|서울|부산|대구|인천|대전|광주|울산|세종|경주|강릉|전주|여수|속초|춘천|청주|포항|통영|거제|한국|대한민국|경기|강원|충북|충남|전북|전남|경북|경남)/.test(txt)) { return false; }
+  return false;
+}
+function fv21CountryOf(f) {
+  var txt = String(f.address || '') + ' ' + String(f.place || '') + ' ' + String(f.name || '');
+  for (var i = 0; i < V1021_COUNTRY_RULES.length; i += 1) {
+    if (V1021_COUNTRY_RULES[i][0].test(txt)) { return V1021_COUNTRY_RULES[i][1]; }
+  }
+  var g = f.geo;
+  if (Array.isArray(g) && g.length >= 2) {
+    var lat = Number(g[0]), lng = Number(g[1]);
+    if (lat >= 24 && lat <= 46 && lng >= 122 && lng <= 146) { return '일본'; }
+    if (lat >= 8 && lat <= 23 && lng >= 95 && lng <= 110) { return '동남아'; }
+    if (lat >= 43 && lat <= 52 && lng >= -5 && lng <= 10) { return '서유럽'; }
+  }
+  return '해외 기타';
+}
+function v1021DefaultFavScope() {
+  try {
+    var c = (typeof DATA !== 'undefined' && DATA) ? DATA.center : null;
+    if (Array.isArray(c) && c.length >= 2 && isFinite(Number(c[0])) && isFinite(Number(c[1]))) {
+      return v1021FavIsOverseas({ geo: [Number(c[0]), Number(c[1])] }) ? 'all' : 'domestic';
+    }
+  } catch (e0) { /* 무시 */ }
+  return 'domestic';
+}
+function fv19AreaOf(f) {
+  if (v1021FavIsOverseas(f)) { return fv21CountryOf(f); }
+  var txt = String(f.address || '') + ' ' + String(f.place || '') + ' ' + String(f.name || '');
+  if (/(제주|서귀포|애월|한림|성산|구좌|우도|중문|안덕|대정|표선|조천)/.test(txt)) {
+    for (var i = 0; i < FV19_AREAS.length; i += 1) { if (FV19_AREAS[i][1].test(txt)) { return FV19_AREAS[i][0]; } }
+    return '제주 기타';
+  }
+  var a = String(f.address || f.place || '').trim().split(/\s+/).filter(Boolean);
+  if (a.length >= 2) { return a[0].replace(/(특별자치도|특별시|광역시|도)$/, '') + ' ' + a[1]; }
+  if (a.length === 1) { return a[0]; }
+  return '국내 기타';
+}
+function fv19Filtered(opt) {
+  var o = opt || {};
+  var cats = o.cats || fv19.cats, regs = o.regions || fv19.regions, sts = o.status || fv19.status;
+  var scope = o.scope !== undefined ? o.scope : (fv19.scope || 'all');
+  var out = favs.filter(function (f) {
+    if (scope === 'domestic' && v1021FavIsOverseas(f)) { return false; }
+    if (scope === 'overseas' && !v1021FavIsOverseas(f)) { return false; }
+    if (cats.length && cats.indexOf(favCatInfo(f.cat)[0]) < 0) { return false; }
+    if (regs.length && regs.indexOf(fv19AreaOf(f)) < 0) { return false; }
+    if (sts.length) {
+      var hit = favFindInItinerary(f);
+      var ok = false;
+      for (var i = 0; i < sts.length; i += 1) {
+        var k = sts[i];
+        if (k === 'in' && hit) { ok = true; }
+        if (k === 'out' && !hit) { ok = true; }
+        if (k === 'ai' && f.recReason) { ok = true; }
+        if (k === 'memo' && String(f.memo || '').trim()) { ok = true; }
+      }
+      if (!ok) { return false; }
+    }
+    return true;
+  });
+  return fv19SortList(out, o.sort || fv19.sort);
+}
+function fv19RegionList() {
+  var seen = {}, out = [];
+  var scope = fv19.scope || 'all';
+  favs.forEach(function (f) {
+    if (scope === 'domestic' && v1021FavIsOverseas(f)) { return; }
+    if (scope === 'overseas' && !v1021FavIsOverseas(f)) { return; }
+    var a = fv19AreaOf(f);
+    if (!seen[a]) { seen[a] = 0; out.push(a); }
+    seen[a] += 1;
+  });
+  out.sort(function (a, b) { return seen[b] - seen[a]; });
+  return out.map(function (a) { return [a, seen[a]]; });
+}
+function fv19RenderChips() {
+  var box = byId('fv19-chips');
+  if (!box) { return; }
+  var dom = 0, ovs = 0;
+  favs.forEach(function (f) { if (v1021FavIsOverseas(f)) { ovs += 1; } else { dom += 1; } });
+  var sc = fv19.scope || 'all';
+  function sb(k, t) {
+    return '<button type="button" class="fv21-scope-btn' + (sc === k ? ' on' : '') + '" data-fv21-scope="' + k + '" aria-pressed="' + (sc === k ? 'true' : 'false') + '">' + t + '</button>';
+  }
+  var fcnt = fv19.cats.length + fv19.regions.length + fv19.status.length;
+  var catTxt = fv19.cats.length ? fv19.cats.map(function (c) { return favCatInfo(c)[1]; }).join('·') : '전체';
+  var regTxt = fv19.regions.length ? fv19.regions.join('·') : '전체';
+  var stTxt = fv19.status.length ? fv19.status.map(fv19StatusLabel).join('·') : '전체';
+  var h = '';
+  h += '<span class="fv21-scope" role="group" aria-label="즐겨찾기 국내 해외 구분">' + sb('domestic', '국내 (' + dom + ')') + sb('overseas', '해외 (' + ovs + ')') + sb('all', '전체 (' + (dom + ovs) + ')') + '</span>';
+  h += '<button type="button" class="fv19-chip" data-fv19-sort aria-label="정렬 바꾸기">⇅ 정렬 <b>' + escHtml(fv19SortLabel(fv19.sort)) + '</b></button>';
+  h += '<button type="button" class="fv19-chip' + (fcnt ? ' on' : '') + '" data-fv19-open-filter aria-label="전체 필터 열기">☰ 필터' + (fcnt ? ' <i>' + fcnt + '</i>' : '') + '</button>';
+  h += '<button type="button" class="fv19-chip' + (fv19.cats.length ? ' on' : '') + '" data-fv19-open="cats">유형 <b>' + escHtml(catTxt) + '</b> ›</button>';
+  h += '<button type="button" class="fv19-chip' + (fv19.regions.length ? ' on' : '') + '" data-fv19-open="regions">지역 <b>' + escHtml(regTxt) + '</b> ›</button>';
+  h += '<button type="button" class="fv19-chip' + (fv19.status.length ? ' on' : '') + '" data-fv19-open="status">상태 <b>' + escHtml(stTxt) + '</b> ›</button>';
+  box.innerHTML = h;
+}
+function fv19EnsureMap() {
+  var elMap = byId('fv19-map');
+  if (!elMap || !window.L) { return null; }
+  if (fv19.map && fv19.map.getContainer() === elMap) { try { fv19.map.invalidateSize(); } catch (e0) { /* 무시 */ } return fv19.map; }
+  if (fv19.map) { try { fv19.map.remove(); } catch (e1) { /* 무시 */ } fv19.map = null; }
+  fv19.layer = null;
+  var map = window.L.map(elMap, { zoomControl: false, attributionControl: false, scrollWheelZoom: false, minZoom: 2, preferCanvas: true, updateWhenIdle: true, keepBuffer: 1, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false });
+  window.L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', { maxZoom: 18, minZoom: 2, updateWhenZooming: false, updateWhenIdle: true, keepBuffer: 1 }).addTo(map);
+  map.setView([33.45, 126.55], 10);
+  map.on('zoomend', function () { fv19DrawMarkers(); });
+  fv19.map = map;
+  fv19.layer = window.L.layerGroup().addTo(map);
+  setTimeout(function () { try { map.invalidateSize(); fv19FitMap(); fv19DrawMarkers(); } catch (e2) { /* 무시 */ } }, 60);
+  return map;
+}
+function fv19FitMap() {
+  var map = fv19.map;
+  if (!map) { return; }
+  var sc = fv19.scope || 'all';
+  var list = fv19Filtered();
+  var pts = list.filter(function (f) { return !!f.geo; }).map(function (f) { return f.geo; });
+  if (!pts.length) { try { map.setView([33.45, 126.55], 10); } catch (e0) { /* 무시 */ } return; }
+  if (sc === 'domestic' && pts.every(v1019InKorea)) {
+    try { map.fitBounds(window.L.latLngBounds(pts), { padding: [24, 24], maxZoom: 10 }); } catch (e1) { /* 무시 */ }
+    return;
+  }
+  if (pts.length === 1) { try { map.setView(pts[0], sc === 'domestic' ? 11 : 8); } catch (e2) { /* 무시 */ } return; }
+  try { map.fitBounds(window.L.latLngBounds(pts), { padding: [30, 30], maxZoom: sc === 'domestic' ? 10 : 6 }); }
+  catch (e3) { try { map.setView(pts[0], 8); } catch (e4) { /* 무시 */ } }
+}
+function fv19DrawMarkers() {
+  var map = fv19.map;
+  var emp = byId('fv19-map-empty');
+  if (!map || !window.L) { return; }
+  if (!fv19.layer) { fv19.layer = window.L.layerGroup().addTo(map); }
+  fv19.layer.clearLayers();
+  var list = fv19Filtered();
+  var withGeo = list.filter(function (f) { return !!f.geo; });
+  if (emp) { emp.hidden = withGeo.length > 0; }
+  var z = map.getZoom();
+  var hasOverseas = withGeo.some(v1021FavIsOverseas);
+  var clustered = hasOverseas ? (z <= 8) : (z <= 11);
+  if (clustered) {
+    var groups = {};
+    withGeo.forEach(function (f) { var a = fv19AreaOf(f); (groups[a] = groups[a] || []).push(f); });
+    Object.keys(groups).forEach(function (area) {
+      var g = groups[area];
+      var lat = 0, lng = 0;
+      g.forEach(function (f) { lat += f.geo[0]; lng += f.geo[1]; });
+      var c = [lat / g.length, lng / g.length];
+      var ovs = g.some(v1021FavIsOverseas);
+      var ic = window.L.divIcon({ className: 'fv19-cl-wrap', iconSize: [0, 0], iconAnchor: [0, 0], html: '<button type="button" class="fv19-cl' + (ovs ? ' fv21-country' : '') + '" data-fv19-cluster="' + escAttr(area) + '" aria-label="' + escAttr(area + ' ' + g.length + '곳 펼쳐 보기') + '"><b>' + g.length + '</b><span>곳</span></button>' });
+      window.L.marker(c, { icon: ic, keyboard: false, zIndexOffset: 400 }).addTo(fv19.layer);
+    });
+  } else {
+    withGeo.forEach(function (f) { fv19AddPin(map, f); });
+  }
+}
+
+/* ---------- 7) 길찾기 링크: 출발지 + 도착지 이름·좌표 ---------- */
+function kakaoNaviMode(mode) {
+  if (mode === 'walk') { return 'walk'; }
+  if (mode === 'bike') { return 'bicycle'; }
+  if (mode === 'bus' || mode === 'train' || mode === 'plane' || mode === 'ferry') { return 'traffic'; }
+  return 'car';
+}
+function legNaviLinks(d, j, e) {
+  var toGeo = stepGeo(d, j);
+  var fromGeo = stepGeo(d, j - 1);
+  var toTitle = stepTitle(d, j);
+  var fromTitle = stepTitle(d, j - 1);
+  var fromCC = enc(fromTitle) + ',' + Number(fromGeo[0]).toFixed(6) + ',' + Number(fromGeo[1]).toFixed(6);
+  var toCC = enc(toTitle) + ',' + Number(toGeo[0]).toFixed(6) + ',' + Number(toGeo[1]).toFixed(6);
+  return {
+    kakao: 'https://map.kakao.com/link/by/' + kakaoNaviMode(e.mode) + '/' + fromCC + '/' + toCC,
+    naver: 'https://map.naver.com/p/directions/' + Number(fromGeo[1]).toFixed(6) + ',' + Number(fromGeo[0]).toFixed(6) + ',' + enc(fromTitle) + '/' + Number(toGeo[1]).toFixed(6) + ',' + Number(toGeo[0]).toFixed(6) + ',' + enc(toTitle) + '/-/' + transNaviMode(e.mode)
+  };
+}
+
+/* ---------- 8) 지도 가드: 출발 전(빈 좌표) 지도가 여행지 밖으로 튀지 않게 ---------- */
+function v1021TripCenter() {
+  try {
+    var c = (typeof DATA !== 'undefined' && DATA) ? DATA.center : null;
+    if (Array.isArray(c) && c.length >= 2 && isFinite(Number(c[0])) && isFinite(Number(c[1]))) { return [Number(c[0]), Number(c[1])]; }
+    var t = String((DATA && DATA.title) || ''), r = String((DATA && DATA.region) || '');
+    return v10RegionCoord(t) || v10RegionCoord(r) || null;
+  } catch (e0) { return null; }
+}
+function v1021FarFromTrip() {
+  try {
+    if (!tm || !tm.map || !tm.map.getCenter) { return false; }
+    var c = v1021TripCenter();
+    if (!c) { return false; }
+    var m = tm.map.getCenter();
+    return window.TripMap.km([m.lat, m.lng], c) > 450;
+  } catch (e1) { return false; }
+}
+
+/* ---------- 9) 초기화 ---------- */
+function initV1021() {
+  /* 얼굴 고정 옷장 */
+  try { v1013RoomWardrobeHtml = v1021RoomEditorHtml; } catch (e0) { /* 무시 */ }
+  v1021BuildAddMenu();
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) { return; }
+    if (t.closest('#plan-add-btn')) { v1021ToggleAddMenu(); return; }
+    var add = t.closest('[data-v21-add]');
+    if (add) {
+      var k = add.getAttribute('data-v21-add');
+      v1021CloseAddMenu();
+      if (k === 'setup') { var b1 = byId('trip-setup-btn'); if (b1) { b1.click(); } }
+      else if (k === 'ai') { openAIPaste(); }
+      else if (k === 'quest') { openQuest(); }
+      return;
+    }
+    if (t.closest('#plan-clear-btn')) {
+      var idx = DATA.plans ? DATA.plans.active : 0;
+      v1021OpenPlanClearPrompt(idx);
+      return;
+    }
+    if (t.closest('#ai-apply-top-btn') || t.closest('#ai-apply-btn2')) {
+      var ab = byId('ai-apply-btn');
+      if (ab) { ab.click(); }
+      return;
+    }
+    if (t.closest('[data-fv21-scope]')) {
+      var sb = t.closest('[data-fv21-scope]');
+      fv19.scope = sb.getAttribute('data-fv21-scope') || 'domestic';
+      fv19.regions = [];
+      renderFavsScreen();
+      if (fv19.map) { fv19FitMap(); fv19DrawMarkers(); }
+      showToast('★ 즐겨찾기 · ' + (fv19.scope === 'domestic' ? '국내만' : (fv19.scope === 'overseas' ? '해외만' : '전체')) + ' 보기', 1400);
+      return;
+    }
+  });
+  var f = byId('ai-ocr-file');
+  if (f) {
+    f.addEventListener('change', function () {
+      if (V1021.aiBusy) { showToast('아직 캡처를 읽는 중이에요. 잠시만 기다려 주세요'); return; }
+      var list = f.files;
+      v1021AIReadFiles(list);
+    });
+  }
+  /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
+  v1021SetAISaveVisible(false);
+  if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.21'; } } catch (eV) { /* 무시 */ }
+  try {
+    window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
+  } catch (eX) { /* 무시 */ }
+}
+
   function main() {
     doc.documentElement.classList.add('js-app');
     loadStateFromStorage();
@@ -24476,6 +25168,7 @@ function v1020Refresh() {
     initV1019Fav();
     initV1019Editor();
     initV1020();
+    initV1021();
   }
   main();
 }());
