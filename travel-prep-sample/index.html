@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-LybnRHrsSq2UB1hNL6J9iqYvW3y3yLKE3GpWNFxNU2Q='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-kuppzRzFro/quNprZSR0nmbmrSa2qNoB9F6MRqT//Ek='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2379,6 +2379,157 @@
   .cover-actions, .cover-art { display: none; }
   .app, .modal, .overlay, .home-hub { display: none !important; }
 </style></noscript>
+<style id="v1018-css">
+  /* ================= v10.18: 레이어 조립 도트 페이퍼돌 · 정확한 나이 · AI 추천 붙여넣기 · 전체 일정 레이아웃 ================= */
+  .dot-char.v18-doll { position: relative; display: block; max-width: none; overflow: visible; }
+  .dot-char.v18-doll .v18-fig { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .dot-char.v18-doll .v18-l { position: absolute; display: block; max-width: none; object-fit: contain; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
+  .cover-char .dot-char.v18-doll, .room-char .dot-char.v18-doll, .sc-char .dot-char.v18-doll { filter: drop-shadow(0 4px 0 rgba(18, 32, 59, 0.14)); }
+  .pm-bob .dot-char.v18-doll, .pr-mini .dot-char.v18-doll { filter: drop-shadow(0 1px 0 rgba(10, 24, 48, 0.28)); }
+  .profile-avatar .dot-char.v18-doll { display: block; }
+  .mate-avatar .dot-char.v18-doll, .mate-stage .dot-char.v18-doll { display: block; }
+
+  /* --- 나이 입력 --- */
+  .v18-age-box { margin-top: 8px; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 9px 10px 10px; }
+  .v18-age-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .v18-age-input { width: 86px; text-align: center; font-weight: 800; font-size: 1.05rem; padding: 7px 6px; }
+  .v18-age-unit { font-weight: 800; color: var(--sub); font-size: 0.85rem; }
+  .v18-age-band { margin-left: auto; font-size: 0.74rem; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
+  .v18-age-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .v18-age-chip { border: 1.5px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 5px 8px; min-height: 31px; font-size: 0.7rem; font-weight: 800; }
+  .v18-age-chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .v18-age-chip:active { transform: translateY(1px); }
+  .v18-scale-note { margin: 7px 0 0; font-size: 0.68rem; font-weight: 700; color: var(--muted); line-height: 1.45; }
+
+  /* --- 에디터 --- */
+  #char-modal .char-panel { grid-template-columns: minmax(0, 1fr); }
+  .v18-ed { margin-top: 4px; min-width: 0; max-width: 100%; }
+  .v18-tabs { width: 100%; max-width: 100%; }
+  .v18-top { display: flex; flex-direction: column; gap: 6px; }
+  .v18-sum { margin: 0; font-size: 0.72rem; font-weight: 700; color: var(--sub); line-height: 1.45; }
+  .v18-tabs { display: flex; gap: 5px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 4px 1px 6px; margin: 8px -2px 0; scrollbar-width: none; }
+  .v18-tabs::-webkit-scrollbar { display: none; }
+  .v18-tab { flex: none; border: 1.5px solid var(--line); background: #fff; color: var(--sub); border-radius: 12px; padding: 7px 10px; min-height: 36px; font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
+  .v18-tab.on { border-color: var(--blue); background: var(--blue); color: #fff; box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25); }
+  .v18-tab:active { transform: translateY(1px); }
+  .v18-filter { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .v18-style { border: 1.5px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 5px 10px; min-height: 31px; font-size: 0.7rem; font-weight: 800; }
+  .v18-style.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .v18-panel { margin-top: 6px; }
+  .v18-slot { margin-top: 10px; }
+  .v18-slot-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 0 0 5px; font-size: 0.78rem; font-weight: 800; color: var(--ink); }
+  .v18-slot-h small { font-size: 0.66rem; font-weight: 700; color: var(--muted); }
+  .v18-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .v18-grid.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v18-card { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; border: 2px solid var(--line); background: linear-gradient(180deg, #ffffff 0%, #f0f6ff 100%); border-radius: 13px; padding: 5px 3px 5px; min-width: 0; }
+  .v18-card.on { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+  .v18-card.none { border-style: dashed; background: #fff; }
+  .v18-thumb { width: 100%; height: 54px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .v18-thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; pointer-events: none; }
+  .v18-grid.wide .v18-thumb { height: 96px; }
+  .v18-card-n { font-size: 0.64rem; font-weight: 800; color: var(--sub); line-height: 1.2; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+  .v18-card.on .v18-card-n { color: var(--blue); }
+  .v18-card.none .v18-card-n { color: var(--muted); }
+  .v18-mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .v18-mode { border: 2px solid var(--line); background: #fff; border-radius: 13px; padding: 8px 6px; font-size: 0.76rem; font-weight: 800; color: var(--sub); text-align: center; line-height: 1.3; }
+  .v18-mode small { display: block; font-size: 0.62rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+  .v18-mode.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .v18-base-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+  .v18-base-card { display: grid; justify-items: center; gap: 2px; border: 2px solid var(--line); background: linear-gradient(180deg, #ffffff 0%, #f0f6ff 100%); border-radius: 13px; padding: 5px 3px; min-width: 0; }
+  .v18-base-card.on { border-color: var(--blue); background: var(--blue-soft); }
+  .v18-base-card img { height: 76px; width: auto; max-width: 100%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+  .v18-base-card b { font-size: 0.64rem; font-weight: 800; color: var(--sub); }
+  .v18-base-card.on b { color: var(--blue); }
+  .v18-empty { margin: 6px 0 0; font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+
+  /* --- AI 추천 붙여넣기 --- */
+  .quick-ai { border-color: #c7b6ff; background: linear-gradient(180deg, #f7f4ff 0%, #fff 100%); }
+  .ai-bar { display: flex; justify-content: flex-end; padding: 4px 10px 0; }
+  .ai-bar-btn { border: 1.5px solid #c7b6ff; background: #f7f4ff; color: #5b3fd6; border-radius: 999px; padding: 5px 11px; min-height: 32px; font-size: 0.72rem; font-weight: 800; }
+  .ai-bar-btn:active { transform: translateY(1px); }
+  .ai-panel .as-sub { margin: 0 0 8px; font-size: 0.76rem; line-height: 1.5; color: var(--sub); }
+  .ai-plan-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .ai-plan-row label { flex: none; font-size: 0.76rem; font-weight: 800; color: var(--sub); }
+  .ai-plan-row select { flex: 1; min-height: 40px; font-weight: 800; }
+  .ai-plan-note { margin: 5px 0 0; font-size: 0.7rem; font-weight: 700; color: var(--muted); line-height: 1.45; }
+  .ai-text { width: 100%; min-height: 132px; margin-top: 4px; font-size: 0.8rem; line-height: 1.5; resize: vertical; white-space: pre-wrap; }
+  .ai-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .ai-actions .px-btn { flex: 1; justify-content: center; }
+  .ai-msg { margin: 6px 0 0; font-size: 0.74rem; font-weight: 800; color: var(--blue); min-height: 1em; }
+  .ai-msg.err { color: var(--danger); }
+  .ai-preview { margin-top: 8px; }
+  .ai-sum { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; }
+  .ai-sum span { background: var(--blue-soft); color: var(--blue); border-radius: 999px; padding: 4px 9px; font-size: 0.7rem; font-weight: 800; }
+  .ai-day { border: 1.5px solid var(--line); border-radius: 14px; background: #fff; padding: 8px 9px; margin-top: 6px; }
+  .ai-day-h { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin: 0 0 4px; font-size: 0.8rem; font-weight: 800; color: var(--blue); }
+  .ai-day-h small { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+  .ai-day-h b { margin-left: auto; font-size: 0.7rem; color: var(--sub); font-weight: 700; }
+  .ai-st { display: flex; gap: 6px; align-items: baseline; padding: 3px 0; border-top: 1px dashed var(--line); font-size: 0.74rem; }
+  .ai-st:first-of-type { border-top: 0; }
+  .ai-st-time { flex: none; min-width: 40px; font-weight: 800; color: var(--blue); }
+  .ai-st-name { flex: 1; font-weight: 800; color: var(--ink); word-break: break-word; }
+  .ai-st-kind { flex: none; font-size: 0.64rem; font-weight: 800; color: var(--sub); background: var(--todo-bg); border-radius: 999px; padding: 2px 6px; }
+  .ai-st-alias { display: block; font-size: 0.62rem; font-weight: 700; color: var(--muted); }
+  .ai-inf { margin: 3px 0 0; font-size: 0.72rem; font-weight: 700; color: var(--sub); line-height: 1.45; word-break: break-word; }
+  .ai-inf b { color: var(--ink); }
+  .ai-tbl { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.72rem; }
+  .ai-tbl th, .ai-tbl td { border-top: 1px solid var(--line); padding: 4px 3px; text-align: left; vertical-align: top; word-break: break-word; }
+  .ai-tbl th { color: var(--muted); font-weight: 800; font-size: 0.66rem; border-top: 0; }
+  .ai-tbl td.n { white-space: nowrap; font-weight: 800; color: var(--blue); }
+  .ai-sec-h { margin: 10px 0 2px; font-size: 0.78rem; font-weight: 800; color: var(--ink); }
+
+  /* --- DAY 안내 카드 · 숙소 추천 체크리스트 (타임라인) --- */
+  .day-info { margin: 6px 12px 8px; border: 1.5px solid #cfd8ff; background: linear-gradient(180deg, #f7f9ff 0%, #fff 100%); border-radius: 14px; padding: 8px 10px; }
+  .day-info-line { display: flex; gap: 6px; align-items: baseline; margin: 3px 0 0; font-size: 0.76rem; line-height: 1.45; color: var(--sub); }
+  .day-info-line b { flex: none; color: var(--ink); font-weight: 800; }
+  .day-info-line span { word-break: break-word; }
+  .day-info-note { margin: 4px 0 0; font-size: 0.74rem; line-height: 1.45; font-weight: 700; color: var(--sub); }
+  .day-info-h { margin: 0 0 4px; font-size: 0.8rem; font-weight: 800; color: var(--blue); }
+  .hotel-row { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-top: 1px dashed var(--line); font-size: 0.72rem; }
+  .hotel-row:first-of-type { border-top: 0; }
+  .hotel-row input { flex: none; width: 18px; height: 18px; }
+  .hotel-row .hr-range { flex: none; min-width: 62px; font-weight: 800; color: var(--blue); }
+  .hotel-row .hr-where { flex: 1; font-weight: 800; color: var(--ink); word-break: break-word; }
+  .hotel-row .hr-budget { flex: none; font-weight: 800; color: var(--sub); }
+  .hotel-row.checked .hr-where { text-decoration: line-through; color: var(--muted); }
+  .hotel-total { margin: 4px 0 0; font-size: 0.72rem; font-weight: 800; color: var(--ink); }
+
+  /* --- 즐겨찾기 추천 이유 --- */
+  .fav-reason { margin: 4px 0 0; font-size: 0.72rem; font-weight: 800; color: #5b3fd6; background: #f4f0ff; border-radius: 10px; padding: 4px 8px; line-height: 1.4; }
+  .fav-rank { display: inline-block; margin-right: 4px; font-size: 0.64rem; font-weight: 800; color: #fff; background: #7c5cff; border-radius: 999px; padding: 1px 6px; vertical-align: 1px; }
+
+  /* --- 📋 여행 일정 전체 보기: 레이아웃 선택 (1열 · 2×2 · 2×3 · 2×4) --- */
+  .all-layout-bar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin: 6px 0 4px; }
+  .all-layout-lab { font-size: 0.72rem; font-weight: 800; color: var(--sub); margin-right: 2px; }
+  .all-layout-chip { border: 1.5px solid var(--line); background: #fff; color: var(--sub); border-radius: 999px; padding: 5px 10px; min-height: 32px; font-size: 0.72rem; font-weight: 800; }
+  .all-layout-chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .all-layout-chip:active { transform: translateY(1px); }
+  .all-layout-note { margin: 0 0 4px; font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+  .all-list.all-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow: auto; padding-bottom: 2px; }
+  .all-list.all-grid.g-2x2 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .all-list.all-grid.g-2x3 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .all-list.all-grid.g-2x4 { grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  .all-list.all-grid .all-day { margin: 0; padding: 6px 6px 5px; border-radius: 12px; min-height: 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .all-list.all-grid .all-day-head { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; margin-bottom: 3px; line-height: 1.2; }
+  .all-list.all-grid .all-day-head b { font-size: 0.78rem; }
+  .all-list.all-grid .all-day-head span { font-size: 0.66rem; }
+  .all-list.all-grid .all-day-head small { font-size: 0.62rem; display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .all-list.all-grid .all-items { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0; gap: 2px; }
+  .all-list.all-grid .all-items li { min-width: 0; }
+  .all-list.all-grid .all-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; padding: 3px 5px; border-radius: 8px; min-height: 0; width: 100%; text-align: left; }
+  .all-list.all-grid .all-time { font-size: 0.64rem; min-width: 0; padding: 0; margin: 0; }
+  .all-list.all-grid .all-name { font-size: 0.68rem; line-height: 1.25; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .all-list.all-grid .all-cat { font-size: 0.6rem; flex: none; margin: 0; }
+  .all-list.all-grid .all-empty { font-size: 0.66rem; margin: 2px 0 0; padding: 0; line-height: 1.3; }
+  .all-list.all-grid .all-empty-slim { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin: 2px 0 0; }
+
+  @media (max-width: 370px) {
+    .v18-grid { gap: 5px; }
+    .v18-thumb { height: 48px; }
+    .ai-bar { padding: 4px 8px 0; }
+  }
+
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -2493,6 +2644,7 @@
   </header>
   <div class="plan-bar" id="plan-bar" role="group" aria-label="여행 플랜 1~5 선택"></div>
   <div class="plan-panel" id="plan-panel" role="region" aria-label="플랜 만들기·이름" hidden></div>
+  <div class="ai-bar" id="ai-bar"><button type="button" class="ai-bar-btn" id="plan-ai-btn">✨ AI 추천 붙여넣기</button></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="날짜별 스테이지"></nav>
   <section class="map-wrap" id="map-wrap" aria-label="지도">
     <div id="map" class="map"></div>
@@ -2562,6 +2714,7 @@
       </div>
       <button type="button" class="quick-ocr" id="quick-ocr-btn">📷 계획표 사진으로 자동 입력<span>계획표·일정표 사진을 읽어 날짜별로 등록</span></button>
       <button type="button" class="quick-ocr quick-place-ocr" id="quick-place-ocr-btn">📷 장소 사진에서 불러오기<span>맛집·명소 사진에서 이름·주소·전화를 읽어 즐겨찾기로</span></button>
+      <button type="button" class="quick-ocr quick-ai" id="quick-ai-btn">✨ AI 추천 붙여넣기<span>ChatGPT·Gemini 추천 답변을 붙여넣어 플랜 1~5에 자동 등록</span></button>
     </section>
   </main>
   <section class="screen" id="screen-calendar" aria-label="여행 달력과 메모" hidden></section>
@@ -2728,6 +2881,34 @@
   </div>
 </div>
 
+<div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
+  <div class="modal-panel ai-panel">
+    <div class="modal-head">
+      <div><p class="setup-kicker">AI RECOMMEND · V10.18</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button>
+    </div>
+    <div id="ai-body">
+      <p class="as-sub">ChatGPT·Gemini 답변을 <b>그대로 복사해 붙여넣으면</b> DAY별 일정 · 추천 음식/교통/숙박 메모 · 추천 장소 이유(즐겨찾기) · 숙소 최종 추천(체크리스트)까지 자동으로 나눠 담아요.</p>
+      <div class="ai-plan-row">
+        <label for="ai-plan-select">저장할 플랜</label>
+        <select class="input" id="ai-plan-select" aria-label="저장할 플랜 1~5 선택"></select>
+      </div>
+      <p class="ai-plan-note" id="ai-plan-note"></p>
+      <label class="look-lab" for="ai-text">AI 답변 텍스트</label>
+      <textarea class="input ai-text" id="ai-text" rows="7" placeholder="예)&#10;1일 차 · 1월 3일 | 제주시 먹거리 여행&#10;• 14:00 숙소 체크인&#10;• 18:00 Dongmun Traditional Market 구경&#10;추천 음식: 고기국수, 딱새우회, 방어회&#10;교통: 202번 버스 중심" aria-label="AI 추천 답변 붙여넣기"></textarea>
+      <div class="ai-actions">
+        <button type="button" class="px-btn primary" id="ai-parse-btn">🔍 미리보기</button>
+        <button type="button" class="px-btn" id="ai-clear-btn">지우기</button>
+      </div>
+      <p class="ai-msg" id="ai-msg" role="status" aria-live="polite"></p>
+      <div class="ai-preview" id="ai-preview" hidden></div>
+      <div class="ai-actions" id="ai-apply-row" hidden>
+        <button type="button" class="px-btn primary" id="ai-apply-btn">플랜 2에 저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="char-modal" role="dialog" aria-modal="true" aria-labelledby="char-h">
   <div class="modal-panel char-panel">
     <div class="modal-head">
@@ -2778,15 +2959,26 @@
         <button type="button" data-char-gender="male" aria-pressed="true">남성</button>
         <button type="button" data-char-gender="female" aria-pressed="false">여성</button>
       </div>
-      <div class="char-ages" role="group" aria-label="나이대">
-        <button type="button" data-char-age="child" aria-pressed="false">유아·어린이</button>
-        <button type="button" data-char-age="10s" aria-pressed="false">10대</button>
-        <button type="button" data-char-age="20s" aria-pressed="false">20대</button>
-        <button type="button" data-char-age="30s" aria-pressed="true">30대</button>
-        <button type="button" data-char-age="40s" aria-pressed="false">40대</button>
-        <button type="button" data-char-age="50s" aria-pressed="false">50대</button>
-        <button type="button" data-char-age="60s" aria-pressed="false">60대</button>
-        <button type="button" data-char-age="70s" aria-pressed="false">70대 이상</button>
+      <div class="v18-age-box" id="v18-age-box" role="group" aria-label="정확한 나이 0세부터 100세">
+        <label class="look-lab" for="v18-age-input">정확한 나이 (0~100세) <small>숫자로 넣으면 키·머리 비율이 달라져요</small></label>
+        <div class="v18-age-row">
+          <input class="input v18-age-input" id="v18-age-input" type="number" min="0" max="100" step="1" inputmode="numeric" value="32" aria-label="정확한 나이 0세부터 100세">
+          <span class="v18-age-unit">세</span>
+          <span class="v18-age-band" id="v18-age-band">30대 · 키 100%</span>
+        </div>
+        <div class="v18-age-chips" role="group" aria-label="나이 단계 빠른 선택">
+          <button type="button" class="v18-age-chip" data-v18-ageband="0-4" aria-pressed="false">영아·유아 0~4</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="5-7" aria-pressed="false">유치원 5~7</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="8-10" aria-pressed="false">초등 저 8~10</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="11-13" aria-pressed="false">초등 고 11~13</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="14-19" aria-pressed="false">청소년 14~19</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="20s" aria-pressed="false">20대</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="30s" aria-pressed="false">30대</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="40s" aria-pressed="false">40대</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="50s" aria-pressed="false">50대</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="60s" aria-pressed="false">60대</button>
+          <button type="button" class="v18-age-chip" data-v18-ageband="70s" aria-pressed="false">70대+</button>
+        </div>
       </div>
       <button type="button" class="px-btn char-reset" id="char-reset">캐릭터 초기화</button>
       <div id="look-editor"></div>
@@ -2872,6 +3064,7 @@
       <h3 id="setup-3"><span class="setup-n">3</span>여행 스케줄 등록</h3>
       <button type="button" class="ocr-entry" id="s-ocr-btn">📷 계획표 사진으로 자동 입력</button>
       <button type="button" class="ocr-entry" id="s-photo-import-btn">📷 장소 사진에서 불러오기</button>
+      <button type="button" class="ocr-entry" id="s-ai-btn">✨ AI 추천 붙여넣기 (ChatGPT·Gemini 답변 → 일정)</button>
       <div class="field"><label for="s-day">DAY</label><select class="input" id="s-day"></select></div>
       <div class="cat-chips" id="s-cat-chips" role="group" aria-label="스케줄 카테고리"></div>
       <div class="row-2">
@@ -5813,6 +6006,488 @@ var V1015 = (function () {
   DC.CHARS_V1015 = V1015.CHARS;
 }());
 
+var V1018_RAW = {
+  "base_m": [
+    ["m_age_2","영아·유아 남아 (2~3세)","all",132,248],
+    ["m_age_5","유치원 남아 (5~6세)","all",142,306],
+    ["m_age_8","초등 저학년 남아 (8~9세)","all",136,352],
+    ["m_age_11","초등 고학년 남아 (11~12세)","all",140,405],
+    ["m_age_16","청소년 남자 (16세)","all",156,451],
+    ["m_age_25","청년 남자 (25세)","all",167,479],
+    ["m_age_43","중년 남자 (43세)","all",179,488],
+    ["m_age_68","시니어 남자 (68세)","all",154,465],
+  ],
+  "base_f": [
+    ["f_age_2","영아·유아 여아 (2~3세)","all",160,279],
+    ["f_age_5","유치원 여아 (5~6세)","all",144,339],
+    ["f_age_8","초등 저학년 여아 (8~9세)","all",166,399],
+    ["f_age_11","초등 고학년 여아 (11~12세)","all",191,428],
+    ["f_age_16","청소년 여자 (16세)","all",163,469],
+    ["f_age_25","청년 여자 (25세)","all",165,497],
+    ["f_age_43","중년 여자 (43세)","all",151,497],
+    ["f_age_68","시니어 여자 (68세)","all",144,479],
+  ],
+  "head": [
+    ["head_oval","계란형 얼굴","all",131,142],
+    ["head_round","둥근 얼굴","all",123,152],
+    ["head_square","각진 얼굴","all",123,165],
+    ["head_soft","부드러운 얼굴","all",117,153],
+    ["head_chubby","풍성한 볼 얼굴","all",120,161],
+    ["head_long","갸름한 얼굴","all",114,150],
+  ],
+  "eyes": [
+    ["eyes_round","또렷한 큰 눈","all",111,57],
+    ["eyes_cat","고양이 눈","all",123,46],
+    ["eyes_happy","웃는 눈","all",116,43],
+    ["eyes_sleepy","졸린 눈","all",109,51],
+    ["eyes_wink","윙크 미소 눈","all",121,51],
+    ["eyes_angry","화난 눈","all",116,44],
+    ["eyes_glasses","안경 쓴 눈","all",127,60],
+    ["eyes_sparkle","반짝이는 눈","all",121,71],
+  ],
+  "mouth": [
+    ["mouth_smile","활짝 웃음","all",55,29],
+    ["mouth_smirk","방긋 미소","all",49,21],
+    ["mouth_laugh","크게 웃음","all",63,44],
+    ["mouth_grin","씨익 웃음","all",57,28],
+    ["mouth_lips","립 입술","all",36,26],
+    ["mouth_surprise","놀란 입","all",30,42],
+    ["mouth_beard","수염","all",94,48],
+    ["mouth_mustache","콧수염","all",65,34],
+  ],
+  "body": [
+    ["body_slim","슬림 체형","all",129,160],
+    ["body_std","스탠다드 체형","all",135,172],
+    ["body_muscle","머슬 체형","all",120,180],
+    ["body_chubby","볼륨 체형","all",147,173],
+    ["body_wide","넓은 어깨 체형","all",116,185],
+  ],
+  "hair": [
+    ["hair_m1","남성 짧은 가르마","all",105,105],
+    ["hair_m2","헝클어진 짧은 머리","all",124,137],
+    ["hair_m3","가운데 가르마 짧은 머리","all",105,91],
+    ["hair_f1","땋은 양갈래","all",132,136],
+    ["hair_f2","긴 웨이브","all",119,148],
+    ["hair_f3","곱슬 긴 머리","all",128,117],
+    ["hair_m4","스포츠 짧은 머리","all",100,127],
+    ["hair_f4","긴 곱슬 웨이브","all",134,120],
+    ["hair_w1","가르마 짧은 머리","all",96,112],
+    ["hair_w2","긴 웨이브 갈색","all",102,119],
+    ["hair_w3","검정 장발","trend",102,136],
+    ["hair_w4","높은 포니테일","street",102,108],
+    ["hair_w5","어깨 길이 갈색","all",97,136],
+    ["hair_w6","탑번","trend",83,136],
+    ["hair_w7","곱슬 아프로","street",106,135],
+    ["hair_w8","히메컷 생머리","trend",89,136],
+    ["hair_w9","뱅 헤어","trend",84,136],
+    ["hair_w10","남성 숏컷","all",82,155],
+  ],
+  "hat": [
+    ["hat_cap","볼캡","street",98,102],
+    ["hat_bucket","버킷햇","camp",100,101],
+    ["hat_beanie","비니","camp",81,79],
+    ["hat_beret","베레모","trend",94,98],
+    ["hat_straw","밀짚모자","resort",109,99],
+    ["glasses_sun","선글라스","all",106,88],
+    ["glasses_round","원형 안경","all",105,46],
+    ["headset_1","헤드폰","street",88,111],
+    ["hat_sunhat","썬 햇","resort",131,119],
+    ["hat_cap2","네이비 볼캡","street",116,131],
+    ["headset_2","헤드폰 2","street",87,107],
+  ],
+  "neck": [
+    ["neck_ribbon","리본","trend",79,100],
+    ["neck_scarf1","머플러","camp",71,116],
+    ["neck_scarf2","패딩 머플러","camp",95,151],
+    ["neck_scarf3","실크 스카프","biz",82,131],
+  ],
+  "top": [
+    ["top_leather","가죽 재킷","street",112,126],
+    ["top_fleece","올리브 플리스","camp",112,123],
+    ["top_quilt","퀼팅 재킷","camp",110,127],
+    ["top_denim","데님 재킷","trend",114,108],
+    ["top_hoodie","회색 후디","street",108,128],
+    ["top_stripe","스트라이프 니트","trend",108,103],
+    ["top_varsity","바시티 재킷","street",112,124],
+    ["top_shirt","크림 셔츠","biz",103,125],
+    ["top_vest","패딩 조끼","camp",77,128],
+    ["top_trench","트렌치 코트","biz",99,123],
+    ["top_shell","고프코어 쉘 재킷","camp",125,139],
+    ["top_utilvest","유틸리티 베스트","camp",102,145],
+    ["top_puffer","패딩 점퍼","camp",125,145],
+    ["top_anorak","틸 아노락","camp",125,157],
+    ["top_hawaii","하와이안 셔츠","resort",130,122],
+    ["top_dress","린넨 원피스","resort",85,121],
+    ["top_cardigan","니트 가디건","trend",126,142],
+    ["top_track","트랙 재킷","street",113,130],
+    ["top_blazer","그레이 블레이저","biz",119,134],
+    ["top_tweed","트위드 재킷","biz",129,131],
+    ["top_polo","크림 폴로","biz",115,138],
+    ["top_turtle","블랙 터틀넥","biz",112,139],
+    ["top_camel","카멜 재킷","biz",116,135],
+    ["top_colorblock","컬러블록 트랙 재킷","street",129,118],
+    ["top_jersey","축구 유니폼","street",125,129],
+    ["top_biker","라이더 재킷","street",121,135],
+    ["top_varsity2","네이비 바시티","street",124,128],
+  ],
+  "bottom": [
+    ["btm_jeans","청바지","all",79,120],
+    ["btm_cargo","올리브 카고","camp",76,120],
+    ["btm_corduroy","코듀로이 팬츠","trend",63,129],
+    ["btm_skirt","주름치마","trend",91,110],
+    ["btm_jogger","조거 팬츠","street",69,130],
+    ["btm_shorts","베이지 쇼츠","resort",88,112],
+    ["btm_dskirt","데님 스커트","trend",82,118],
+    ["btm_bcargo","블랙 카고","street",71,130],
+    ["btm_swim","보드 쇼츠","resort",112,129],
+    ["btm_cargo2","올리브 카고 팬츠","camp",86,122],
+  ],
+  "shoes": [
+    ["shoe_sneakers","화이트 스니커즈","all",108,95],
+    ["shoe_worker","워커","camp",104,99],
+    ["shoe_loafer","로퍼","biz",105,72],
+    ["shoe_sandal","샌들","resort",106,79],
+    ["shoe_hiking","등산화","camp",127,166],
+    ["shoe_flipflop","플립플롭","resort",96,121],
+    ["shoe_dress","구두","biz",131,132],
+    ["shoe_combat","컴뱃 부츠","street",123,108],
+  ],
+  "item": [
+    ["item_backpack","백팩","all",88,112],
+    ["item_carrier","캐리어","all",65,118],
+    ["item_camera","카메라","all",91,105],
+    ["item_crossbody","크로스백","all",89,110],
+    ["item_coffee","커피컵","all",60,106],
+    ["item_tumbler","텀블러","all",51,111],
+    ["item_backpack2","등산 백팩","camp",104,136],
+    ["item_poles","등산 스틱","camp",121,140],
+    ["item_strawbag","라탄 백","resort",110,135],
+    ["item_briefcase","브리프케이스","biz",110,138],
+    ["item_beltbag","벨트백","street",114,117],
+    ["item_instax","인스턴트 카메라","all",109,119],
+    ["item_guitar","기타","all",117,131],
+    ["item_lantern","랜턴","camp",58,120],
+    ["item_thermos","보온병","camp",50,125],
+    ["item_drone","드론","all",131,106],
+    ["item_passport","여권","all",76,126],
+    ["item_umbrella","우산","all",102,134],
+    ["item_keyring","곰 키링","trend",55,105],
+    ["item_tote","토트백","all",77,134],
+  ],
+};
+var V1018_HAIR_HT = {"hair_m1": 53.9, "hair_m2": 66, "hair_m3": 40, "hair_f1": 56, "hair_f2": 49, "hair_f3": 37, "hair_m4": 50, "hair_f4": 37, "hair_w1": 51.8, "hair_w2": 53, "hair_w3": 70, "hair_w4": 39, "hair_w5": 58, "hair_w6": 65, "hair_w7": 64, "hair_w8": 52, "hair_w9": 73, "hair_w10": 66};
+var V1018_HAT_CLIP = {"hat_cap": [[0.0, 0.647], [0.042, 0.657], [0.083, 0.657], [0.125, 0.637], [0.167, 0.608], [0.208, 0.588], [0.25, 0.598], [0.292, 0.618], [0.333, 0.637], [0.375, 0.657], [0.417, 0.676], [0.458, 0.696], [0.5, 0.716], [0.542, 0.716], [0.583, 0.716], [0.625, 0.716], [0.667, 0.696], [0.708, 0.676], [0.75, 0.647], [0.792, 0.608], [0.833, 0.569], [0.875, 0.549], [0.917, 0.549], [0.958, 0.549], [1.0, 0.529]], "hat_bucket": [[0.0, 0.564], [0.042, 0.594], [0.083, 0.614], [0.125, 0.634], [0.167, 0.644], [0.208, 0.653], [0.25, 0.673], [0.292, 0.673], [0.333, 0.693], [0.375, 0.693], [0.417, 0.693], [0.458, 0.693], [0.5, 0.693], [0.542, 0.693], [0.583, 0.693], [0.625, 0.693], [0.667, 0.693], [0.708, 0.663], [0.75, 0.663], [0.792, 0.653], [0.833, 0.644], [0.875, 0.634], [0.917, 0.614], [0.958, 0.594], [1.0, 0.554]], "hat_beanie": [[0.0, 0.81], [0.042, 0.835], [0.083, 0.873], [0.125, 0.899], [0.167, 0.911], [0.208, 0.924], [0.25, 0.949], [0.292, 0.962], [0.333, 0.962], [0.375, 0.962], [0.417, 0.975], [0.458, 1.0], [0.5, 1.0], [0.542, 1.0], [0.583, 1.0], [0.625, 1.0], [0.667, 1.0], [0.708, 1.0], [0.75, 1.0], [0.792, 0.987], [0.833, 0.975], [0.875, 0.975], [0.917, 0.962], [0.958, 0.924], [1.0, 0.873]], "hat_beret": [[0.0, 0.337], [0.042, 0.378], [0.083, 0.49], [0.125, 0.52], [0.167, 0.541], [0.208, 0.561], [0.25, 0.571], [0.292, 0.582], [0.333, 0.602], [0.375, 0.612], [0.417, 0.622], [0.458, 0.622], [0.5, 0.633], [0.542, 0.633], [0.583, 0.643], [0.625, 0.643], [0.667, 0.643], [0.708, 0.643], [0.75, 0.643], [0.792, 0.633], [0.833, 0.622], [0.875, 0.592], [0.917, 0.582], [0.958, 0.551], [1.0, 0.52]], "hat_straw": [[0.0, 0.505], [0.042, 0.545], [0.083, 0.586], [0.125, 0.596], [0.167, 0.616], [0.208, 0.626], [0.25, 0.646], [0.292, 0.646], [0.333, 0.667], [0.375, 0.667], [0.417, 0.667], [0.458, 0.667], [0.5, 0.677], [0.542, 0.667], [0.583, 0.657], [0.625, 0.657], [0.667, 0.657], [0.708, 0.646], [0.75, 0.636], [0.792, 0.626], [0.833, 0.616], [0.875, 0.596], [0.917, 0.586], [0.958, 0.545], [1.0, 0.495]], "hat_sunhat": [[0.0, 0.555], [0.042, 0.588], [0.083, 0.622], [0.125, 0.639], [0.167, 0.664], [0.208, 0.681], [0.25, 0.681], [0.292, 0.681], [0.333, 0.681], [0.375, 0.681], [0.417, 0.681], [0.458, 0.672], [0.5, 0.664], [0.542, 0.664], [0.583, 0.689], [0.625, 0.706], [0.667, 0.723], [0.708, 0.731], [0.75, 0.739], [0.792, 0.748], [0.833, 0.748], [0.875, 0.748], [0.917, 0.739], [0.958, 0.714], [1.0, 0.681]], "hat_cap2": [[0.0, 0.0], [0.042, 0.649], [0.083, 0.672], [0.125, 0.695], [0.167, 0.702], [0.208, 0.71], [0.25, 0.718], [0.292, 0.725], [0.333, 0.725], [0.375, 0.725], [0.417, 0.718], [0.458, 0.725], [0.5, 0.718], [0.542, 0.71], [0.583, 0.71], [0.625, 0.702], [0.667, 0.679], [0.708, 0.679], [0.75, 0.656], [0.792, 0.641], [0.833, 0.634], [0.875, 0.626], [0.917, 0.611], [0.958, 0.603], [1.0, 0.0]]};
+
+/* ========================================================================
+   v10.18 정확한 숫자 나이(0~100세) · 도트 레이어 조립 페이퍼돌 엔진
+   - 시안 5장에서 추출한 투명 WebP 141종 (전신 16 + 파츠 125) → assets/pixel/v1018/
+   - 나이 단계(0~4 / 5~7 / 8~10 / 11~13 / 14~19 / 20대 / 30대 / 40대 / 50대 / 60대 / 70대+)
+     마다 키·등신 비율·머리 크기가 달라진다.
+   - 성별·나이 제한 0: 모든 파츠를 모든 나이·성별에 자유롭게 입힌다.
+   - 모자 착용 시 모자 아래 실루엣(HAT_CLIP)으로 헤어를 잘라 모자 위로 머리카락이
+     삐져나오지 않는다.
+   ======================================================================== */
+var V1018 = (function () {
+  'use strict';
+  var BASE = 'assets/pixel/v1018/';
+  var DW = 100, DH = 132, FOOT = 128, BODY_W = 54, HEAD_K = 0.60, NECK_OVERLAP = 0.052;
+  var BY = {}, LIST = {};
+  var SLOT_ORDER = ['body', 'head', 'eyes', 'mouth', 'hair', 'hat', 'glasses', 'headset', 'neck', 'top', 'bottom', 'shoes', 'item'];
+  var SLOT_LABEL = {
+    body: '체형', head: '얼굴형', eyes: '눈·눈썹', mouth: '입·수염', hair: '헤어', hat: '모자', glasses: '안경',
+    headset: '헤드폰', neck: '머플러·리본', top: '상의·아우터', bottom: '하의', shoes: '신발', item: '여행 소품'
+  };
+  var SLOT_NONE = { hat: 1, glasses: 1, headset: 1, neck: 1, top: 1, bottom: 1, shoes: 1, item: 1, hair: 1 };
+  function slotOf(folder, id) {
+    if (folder === 'hat') {
+      if (id.indexOf('glasses_') === 0) { return 'glasses'; }
+      if (id.indexOf('headset_') === 0) { return 'headset'; }
+      return 'hat';
+    }
+    return folder;
+  }
+  Object.keys(V1018_RAW).forEach(function (folder) {
+    LIST[folder] = V1018_RAW[folder].map(function (r) {
+      var o = { id: r[0], cat: folder, name: r[1], style: r[2], w: r[3], h: r[4], slot: slotOf(folder, r[0]) };
+      BY[o.id] = o;
+      return o;
+    });
+  });
+  function bySlot(slot) {
+    var out = [];
+    Object.keys(LIST).forEach(function (f) { LIST[f].forEach(function (o) { if (o.slot === slot) { out.push(o); } }); });
+    return out;
+  }
+  var SLOTS = {};
+  SLOT_ORDER.forEach(function (s) { SLOTS[s] = bySlot(s); });
+
+  var STYLES = [['all', '전체'], ['trend', '트렌드'], ['camp', '캠핑·고프코어'], ['resort', '휴양지'], ['biz', '비즈니스'], ['street', '스트릿·스포츠']];
+  var STAGE = [
+    { a: 0, b: 4, s: 0.50, k: 1.46, key: '0-4', chip: '영아·유아 0~4', band: 'child', rep: 2 },
+    { a: 5, b: 7, s: 0.62, k: 1.32, key: '5-7', chip: '유치원 5~7', band: 'child', rep: 6 },
+    { a: 8, b: 10, s: 0.74, k: 1.19, key: '8-10', chip: '초등 저 8~10', band: 'child', rep: 9 },
+    { a: 11, b: 13, s: 0.85, k: 1.09, key: '11-13', chip: '초등 고 11~13', band: '10s', rep: 12 },
+    { a: 14, b: 19, s: 0.94, k: 1.03, key: '14-19', chip: '청소년 14~19', band: '10s', rep: 16 },
+    { a: 20, b: 29, s: 0.98, k: 1.0, key: '20s', chip: '20대', band: '20s', rep: 25 },
+    { a: 30, b: 39, s: 1.0, k: 1.0, key: '30s', chip: '30대', band: '30s', rep: 32 },
+    { a: 40, b: 49, s: 1.0, k: 1.0, key: '40s', chip: '40대', band: '40s', rep: 43 },
+    { a: 50, b: 59, s: 0.985, k: 1.0, key: '50s', chip: '50대', band: '50s', rep: 54 },
+    { a: 60, b: 69, s: 0.97, k: 1.0, key: '60s', chip: '60대', band: '60s', rep: 66 },
+    { a: 70, b: 100, s: 0.93, k: 0.98, key: '70s', chip: '70대+', band: '70s', rep: 74 }
+  ];
+  var BAND_AGE = { child: 7, '10s': 16, '20s': 25, '30s': 32, '40s': 43, '50s': 54, '60s': 66, '70s': 72 };
+  var CHIN_F = { head_oval: 0.81, head_round: 0.75, head_square: 0.735, head_soft: 0.745, head_chubby: 0.86, head_long: 0.825 };
+  var HAT_CFG = {
+    hat_cap: [0.94, 'bot', 0.40], hat_bucket: [0.96, 'bot', 0.42], hat_beanie: [0.88, 'bot', 0.34],
+    hat_beret: [0.92, 'bot', 0.36], hat_straw: [0.98, 'bot', 0.40], hat_sunhat: [1.18, 'bot', 0.40], hat_cap2: [0.98, 'bot', 0.42],
+    glasses_sun: [0.88, 'mid', 0.52], glasses_round: [0.86, 'mid', 0.52],
+    headset_1: [1.06, 'top', -0.06], headset_2: [1.06, 'top', -0.06]
+  };
+  var NECK_CFG = { neck_ribbon: [0.40, 1.02], neck_scarf1: [0.46, 1.04], neck_scarf2: [0.54, 1.06], neck_scarf3: [0.44, 1.04] };
+  var TOP_W = { body_slim: 50, body_std: 52, body_muscle: 61, body_chubby: 54, body_wide: 56 };
+
+  function clampAge(n) {
+    n = Math.round(Number(n));
+    if (!isFinite(n)) { return 30; }
+    return Math.max(0, Math.min(100, n));
+  }
+  function stageFor(ageN) {
+    var a = clampAge(ageN);
+    for (var i = 0; i < STAGE.length; i += 1) { if (a >= STAGE[i].a && a <= STAGE[i].b) { return STAGE[i]; } }
+    return STAGE[STAGE.length - 1];
+  }
+  function bandKey(ageN) { return stageFor(ageN).band; }
+  function bandLabel(ageN) { return stageFor(ageN).chip; }
+  function stageByKey(key) {
+    for (var i = 0; i < STAGE.length; i += 1) { if (STAGE[i].key === key) { return STAGE[i]; } }
+    return null;
+  }
+  function bandToAge(band) { return BAND_AGE[String(band)] || 30; }
+  function baseIdFor(gender, ageN) {
+    var a = clampAge(ageN), g = gender === 'female' ? 'f' : 'm', n;
+    if (a <= 4) { n = 2; } else if (a <= 7) { n = 5; } else if (a <= 10) { n = 8; } else if (a <= 13) { n = 11; }
+    else if (a <= 19) { n = 16; } else if (a <= 34) { n = 25; } else if (a <= 59) { n = 43; } else { n = 68; }
+    return g + '_age_' + n;
+  }
+  function baseSpriteUrl(gender, ageN) { return url(baseIdFor(gender, ageN)); }
+  function url(id) {
+    var o = BY[id];
+    return BASE + (o ? o.cat : 'body') + '/' + (o ? o.id : id) + '.webp';
+  }
+  function validInSlot(slot, id) {
+    if (!id) { return false; }
+    var o = BY[id];
+    return !!(o && o.slot === slot);
+  }
+  function defaultParts(gender, ageN) {
+    var fem = gender === 'female';
+    return {
+      body: 'body_std', head: 'head_oval', eyes: 'eyes_round', mouth: 'mouth_smile',
+      hair: fem ? 'hair_f2' : 'hair_m1', hat: '', glasses: '', headset: '', neck: '',
+      top: fem ? 'top_cardigan' : 'top_denim', bottom: fem ? 'btm_skirt' : 'btm_jeans',
+      shoes: 'shoe_sneakers', item: fem ? 'item_tote' : 'item_backpack'
+    };
+  }
+  /* 30대 남성 기본 룩은 v10.18 시안 그대로: 스탠다드 체형 · 계란형 · 또렷한 눈 · 활짝 웃음 · 가르마 머리 · 데님 재킷 · 청바지 · 스니커즈 · 백팩 */
+  function sanitizeParts(parts, gender) {
+    var def = defaultParts(gender || 'male', 30);
+    var out = {};
+    var p = (parts && typeof parts === 'object') ? parts : {};
+    SLOT_ORDER.forEach(function (slot) {
+      var v = typeof p[slot] === 'string' ? p[slot] : '';
+      if (v && !validInSlot(slot, v)) { v = ''; }
+      if (!v && !SLOT_NONE[slot]) { v = def[slot]; }
+      out[slot] = v;
+    });
+    return out;
+  }
+  function pickRand(arr, excludeId) {
+    if (!arr.length) { return ''; }
+    var cand = arr.filter(function (o) { return o.id !== excludeId; });
+    if (!cand.length) { cand = arr; }
+    return cand[Math.floor(Math.random() * cand.length)].id;
+  }
+  function chance(p) { return Math.random() < p; }
+  function randomParts(gender, ageN, cur) {
+    cur = cur || {};
+    var out = {};
+    ['body', 'head', 'eyes', 'mouth', 'hair', 'top', 'bottom', 'shoes'].forEach(function (s) { out[s] = pickRand(SLOTS[s], cur[s]); });
+    out.hat = chance(0.42) ? pickRand(SLOTS.hat, cur.hat) : '';
+    out.glasses = chance(0.18) ? pickRand(SLOTS.glasses, cur.glasses) : '';
+    out.headset = !out.hat && chance(0.07) ? pickRand(SLOTS.headset, cur.headset) : '';
+    out.neck = chance(0.16) ? pickRand(SLOTS.neck, cur.neck) : '';
+    out.item = chance(0.34) ? pickRand(SLOTS.item, cur.item) : '';
+    return out;
+  }
+  function dims(id) { var o = BY[id]; return o ? [o.w, o.h] : [100, 100]; }
+  function pctX(v) { return (Math.round(v / DW * 10000) / 100) + '%'; }
+  function pctY(v) { return (Math.round(v / DH * 10000) / 100) + '%'; }
+  function pctW(v) { return (Math.round(v / DW * 10000) / 100) + '%'; }
+  function pctH(v) { return (Math.round(v / DH * 10000) / 100) + '%'; }
+
+  /* ---------- 레이아웃: 파츠 → 레이어 목록(설계 단위 100×132) ---------- */
+  function layout(parts, ageN) {
+    var p = sanitizeParts(parts, 'male');
+    var st = stageFor(ageN);
+    var L = [];
+    function add(z, id, x, y, w, extra) {
+      if (!id || !BY[id]) { return null; }
+      var d = dims(id);
+      var h = w * d[1] / d[0];
+      var layer = { z: z, id: id, x: x, y: y, w: w, h: h };
+      if (extra) { layer.clip = extra.clip || ''; }
+      L.push(layer);
+      return layer;
+    }
+    var b = BY[p.body] || BY.body_std;
+    var sb = BODY_W / b.w;
+    var bH = b.h * sb, bT = FOOT - bH;
+    add(1, p.body, 50 - BODY_W / 2, bT, BODY_W);
+    var hd = BY[p.head] || BY.head_oval;
+    var hs = sb * HEAD_K * st.k;
+    var w_h = hd.w * hs, h_h = hd.h * hs;
+    var hy = bT + NECK_OVERLAP * bH - h_h;
+    add(5, p.head, 50 - w_h / 2, hy, w_h);
+    var chinF = CHIN_F[p.head] || 0.78;
+    var eyesY = hy + h_h * (chinF - 0.46);
+    if (p.hair) { eyesY = Math.max(eyesY, hy + h_h * 0.375); }
+    if (p.eyes) { add(6, p.eyes, 50 - w_h * 0.84 / 2, eyesY, w_h * 0.84); }
+    var mouthY = Math.max(hy + h_h * (chinF - 0.13), eyesY + h_h * 0.30);
+    if (p.mouth) {
+      var isb = (p.mouth === 'mouth_beard' || p.mouth === 'mouth_mustache');
+      var wm = w_h * (isb ? 0.64 : 0.42);
+      add(7, p.mouth, 50 - wm / 2, mouthY - (p.mouth === 'mouth_mustache' ? h_h * 0.03 : 0), wm);
+    }
+    if (p.top) { var wt = TOP_W[p.body] || 51; add(4, p.top, 50 - wt / 2, bT + bH * 0.04, wt); }
+    if (p.bottom) { var wb = BODY_W * 0.46; add(2, p.bottom, 50 - wb / 2, bT + bH * 0.45, wb); }
+    if (p.shoes) { var ws = BODY_W * 0.54; var dsh = dims(p.shoes); add(3, p.shoes, 50 - ws / 2, FOOT + bH * 0.012 - ws * dsh[1] / dsh[0], ws); }
+    var hatBox = null;
+    if (p.hat) {
+      var dh = dims(p.hat);
+      var cfg = HAT_CFG[p.hat] || [0.94, 'bot', 0.40];
+      var wa = w_h * cfg[0], ha = wa * dh[1] / dh[0], ya;
+      if (cfg[1] === 'bot') { ya = hy + h_h * cfg[2] - ha; }
+      else if (cfg[1] === 'mid') { ya = hy + h_h * cfg[2] - ha / 2; }
+      else { ya = hy + h_h * cfg[2]; }
+      hatBox = { x: 50 - wa / 2, y: ya, w: wa, h: ha };
+      add(10, p.hat, hatBox.x, hatBox.y, wa);
+    }
+    if (p.hair) {
+      var dhair = dims(p.hair);
+      var w_r = dhair[0] * hs;
+      var ht01 = V1018_HAIR_HT[p.hair] || dhair[1] * 0.4;
+      var ry = hy + h_h * 0.36 - ht01 * hs;
+      var rx = 50 - w_r / 2;
+      var h_r = w_r * dhair[1] / dhair[0];
+      var clip = '';
+      if (p.hat && hatBox && V1018_HAT_CLIP[p.hat]) {
+        var poly = V1018_HAT_CLIP[p.hat];
+        var pts = [];
+        for (var i = 0; i < poly.length; i += 1) {
+          var X = hatBox.x + poly[i][0] * hatBox.w;
+          var Y = hatBox.y + poly[i][1] * hatBox.h - hatBox.h * 0.02;
+          var fx = (X - rx) / w_r * 100, fy = (Y - ry) / h_r * 100;
+          pts.push(Math.max(-20, Math.min(120, Math.round(fx * 10) / 10)) + '% ' + Math.max(-20, Math.min(120, Math.round(fy * 10) / 10)) + '%');
+        }
+        clip = 'polygon(0% 0%, ' + pts.join(', ') + ', 100% 0%, 100% 100%, 0% 100%)';
+      }
+      add(8, p.hair, rx, ry, w_r, clip ? { clip: clip } : null);
+    }
+    if (p.neck) {
+      var dn = dims(p.neck);
+      var nc = NECK_CFG[p.neck] || [0.5, 1.04];
+      var wn = w_h * nc[0];
+      add(9, p.neck, 50 - wn / 2, hy + h_h * (chinF + nc[1] - 1.0), wn);
+    }
+    if (p.glasses) {
+      var dg = dims(p.glasses);
+      var cg = HAT_CFG[p.glasses] || [0.86, 'mid', 0.52];
+      var wg = w_h * cg[0];
+      add(11, p.glasses, 50 - wg / 2, eyesY + h_h * 0.21 - wg * dg[1] / dg[0] / 2, wg);
+    }
+    if (p.headset && !p.hat) {
+      var ds = dims(p.headset);
+      var cs = HAT_CFG[p.headset] || [1.06, 'top', -0.06];
+      var wsd = w_h * cs[0];
+      add(11, p.headset, 50 - wsd / 2, hy + h_h * cs[2], wsd);
+    }
+    if (p.item) {
+      var di = dims(p.item);
+      var wi = BODY_W * 0.30;
+      add(12, p.item, 50 + BODY_W * 0.52 - wi * 0.35, FOOT + bH * 0.01 - wi * di[1] / di[0], wi);
+    }
+    L.sort(function (a, c) { return a.z - c.z; });
+    return { layers: L, st: st, bodyTop: bT, bodyH: bH, headTop: hy, headH: h_h };
+  }
+
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- HTML 렌더 (모든 캐릭터 표시처 공용) ---------- */
+  function renderHtml(sp, opts) {
+    opts = opts || {};
+    var size = Math.max(8, Math.round(Number(opts.size) || 48));
+    var cls = 'dot-char dot-doll v18-doll' + (sp.tone ? ' tone-' + sp.tone : '') + (opts.className ? ' ' + opts.className : '');
+    var a11y = opts.hidden ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(descFor(sp)) + ' 도트 캐릭터"';
+    var body;
+    if (sp.base) {
+      var bid = baseIdFor(sp.gender, sp.ageN);
+      var bd = dims(bid);
+      var hU = 100 * bd[1] / 484, wU = hU * bd[0] / bd[1];
+      body = '<img class="v18-l" src="' + url(bid) + '" alt="" draggable="false" decoding="sync" style="left:' + pctX(50 - wU / 2) + ';top:' + pctY(FOOT - hU) + ';width:' + pctW(wU) + ';height:' + pctH(hU) + '">';
+    } else {
+      var lay = layout(sp.parts, sp.ageN);
+      var fig = '';
+      lay.layers.forEach(function (l) {
+        var st = 'left:' + pctX(l.x) + ';top:' + pctY(l.y) + ';width:' + pctW(l.w) + ';height:' + pctH(l.h) + ';';
+        if (l.clip) { st += '-webkit-clip-path:' + l.clip + ';clip-path:' + l.clip + ';'; }
+        fig += '<img class="v18-l" src="' + url(l.id) + '" alt="" draggable="false" decoding="sync" style="' + st + '">';
+      });
+      body = '<span class="v18-fig" style="transform:scale(' + lay.st.s + ');-webkit-transform:scale(' + lay.st.s + ');transform-origin:50% 96.97%;-webkit-transform-origin:50% 96.97%">' + fig + '</span>';
+    }
+    return '<span class="' + cls + '" style="width:' + size + 'px;height:' + size + 'px"' + a11y + '>' + body + '</span>';
+  }
+  function partName(id) { return BY[id] ? BY[id].name : ''; }
+  function descFor(sp) {
+    if (!sp) { return '도트 캐릭터'; }
+    var g = sp.gender === 'female' ? '여성' : '남성';
+    var ageTxt = clampAge(sp.ageN) + '세 ' + bandLabel(sp.ageN);
+    if (sp.base) { return ageTxt + ' ' + g + ' · 기본 전신 · ' + partName(baseIdFor(sp.gender, sp.ageN)); }
+    var p = sanitizeParts(sp.parts, sp.gender);
+    var bits = [];
+    [p.head, p.eyes, p.mouth, p.hair, p.hat, p.glasses, p.headset, p.neck, p.top, p.bottom, p.shoes, p.item].forEach(function (id) { if (id) { bits.push(partName(id)); } });
+    return ageTxt + ' ' + g + ' · ' + bits.join(' · ');
+  }
+  function specFromLook(look) {
+    var gender = look && look.gender === 'female' ? 'female' : 'male';
+    var ageN = clampAge(look && look.ageN);
+    return {
+      v: 18, gender: gender, ageN: ageN, age: bandKey(ageN), seed: Number(look && look.seed) || 20261221, tone: '',
+      base: !!(look && look.base), baseId: (look && look.base) ? baseIdFor(gender, ageN) : '', spriteId: (look && look.base) ? baseIdFor(gender, ageN) : '',
+      parts: sanitizeParts(look && look.parts, gender)
+    };
+  }
+  return {
+    BASE: BASE, BY: BY, LIST: LIST, SLOTS: SLOTS, SLOT_ORDER: SLOT_ORDER, SLOT_LABEL: SLOT_LABEL, SLOT_NONE: SLOT_NONE,
+    STYLES: STYLES, STAGE: STAGE, STAGE_KEYS: STAGE, DW: DW, DH: DH,
+    clampAge: clampAge, stageFor: stageFor, bandKey: bandKey, bandLabel: bandLabel, stageByKey: stageByKey, bandToAge: bandToAge,
+    baseIdFor: baseIdFor, baseSpriteUrl: baseSpriteUrl, url: url, validInSlot: validInSlot, bySlot: bySlot,
+    defaultParts: defaultParts, sanitizeParts: sanitizeParts, randomParts: randomParts, pickRand: pickRand,
+    layout: layout, renderHtml: renderHtml, descFor: descFor, partName: partName, specFromLook: specFromLook
+  };
+}());
+
+/* v10.18: DotChar 렌더 훅 — v18 스펙은 레이어 조립으로, 기존 v15 스펙은 그대로 */
+(function () {
+  'use strict';
+  if (typeof DotChar === 'undefined' || !DotChar) { return; }
+  var _r = DotChar.render, _d = DotChar.descFor, _u = DotChar.specUrl, _s = DotChar.specSig;
+  DotChar.render = function (sp, opts) { if (sp && sp.v === 18) { return V1018.renderHtml(sp, opts || {}); } return _r(sp, opts); };
+  DotChar.descFor = function (sp) { if (sp && sp.v === 18) { return V1018.descFor(sp); } return _d(sp); };
+  DotChar.specUrl = function (sp) { if (sp && sp.v === 18) { return sp.base ? V1018.url(V1018.baseIdFor(sp.gender, sp.ageN)) : V1018.BASE + 'body/body_std.webp'; } return _u(sp); };
+  DotChar.specSig = function (sp) { if (sp && sp.v === 18) { return 'v18:' + sp.gender + ':' + sp.ageN + ':' + (sp.base ? 'base' : JSON.stringify(sp.parts || {})); } return _s(sp); };
+  DotChar.VERSION = 'v10.18';
+}());
+
 
 var TripMap = (function () {
   'use strict';
@@ -7270,6 +7945,7 @@ var TripStore = (function () {
       ol.appendChild(stepLi(d, j, s));
     });
     sec.appendChild(ol);
+    try { var v18info = v1018DayInfoHtml(day, d); if (v18info) { sec.appendChild(v18info); } } catch (eInfo) { /* 무시 */ }
     var tools = el('div', 'day-tools');
     tools.appendChild(actBtn('add-step', null, '일정 추가', 'primary', 'ic-plus'));
     tools.appendChild(actBtn('toggle-edit', null, editMode ? '편집 끝' : '편집', editMode ? 'active' : '', 'ic-edit'));
@@ -8509,7 +9185,7 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.17';
+  var APP_VERSION = 'v10.18';
   var APP_VERSION_DATE = '2026-12-25';
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -13129,6 +13805,7 @@ var TripStore = (function () {
     if (byId('editor').classList.contains('open')) { return 'editor'; }
     if (byId('trip-setup').classList.contains('open')) { return 'trip-setup'; }
     if (byId('char-modal').classList.contains('open')) { return 'char-modal'; }
+    if (byId('ai-modal') && byId('ai-modal').classList.contains('open')) { return 'ai-modal'; }
     if (byId('quest').classList.contains('open')) { return 'quest'; }
     return null;
   }
@@ -13192,6 +13869,7 @@ var TripStore = (function () {
     else if (m === 'editor') { closeEditor(); }
     else if (m === 'trip-setup') { closeSetup(false); }
     else if (m === 'char-modal') { closeCharModal(); }
+    else if (m === 'ai-modal') { closeAIPaste(); }
     else if (m === 'quest') { closeQuest(); }
     else if (m === 'v10-trip-new') { v10CloseNewTrip(); }
     return true;
@@ -13290,7 +13968,8 @@ var TripStore = (function () {
     favs = Array.isArray(f) ? f.filter(function (x) { return x && typeof x === 'object' && x.id; }).map(function (x) {
       return { id: String(x.id), name: String(x.name || ''), place: String(x.place || ''), geo: favNormalizeGeo(x.geo), cat: favCatInfo(x.cat)[0],
         address: String(x.address || ''), phone: String(x.phone || ''), hours: String(x.hours || ''), src: String(x.src || ''),
-        placeUrl: String(x.placeUrl || ''), kakaoId: String(x.kakaoId || ''), kakaoName: String(x.kakaoName || ''), kakaoCat: String(x.kakaoCat || '') };
+        placeUrl: String(x.placeUrl || ''), kakaoId: String(x.kakaoId || ''), kakaoName: String(x.kakaoName || ''), kakaoCat: String(x.kakaoCat || ''),
+        recReason: String(x.recReason || ''), aiRank: Number(x.aiRank) || 0, fromAI: !!x.fromAI };
     }) : [];
     var p = store.get(KEY_PREP);
     if (p && typeof p === 'object' && Array.isArray(p.items)) {
@@ -18729,7 +19408,10 @@ var TripStore = (function () {
       var top = el('div', 'fav-card-top');
       top.appendChild(el('span', 'fav-star-big', '★'));
       var nm = el('div', 'fav-name');
-      nm.appendChild(el('b', '', f.name));
+      var nmB = el('b');
+      if (f.aiRank) { nmB.appendChild(el('span', 'fav-rank', '#' + f.aiRank)); }
+      nmB.appendChild(doc.createTextNode(f.name));
+      nm.appendChild(nmB);
       var addr = f.address || '';
       nm.appendChild(el('span', '', ci[1] + (addr ? ' · ' + addr : (f.place ? ' · ' + f.place : '')) + (f.geo ? '' : ' · 좌표 없음')));
       top.appendChild(nm);
@@ -18742,6 +19424,7 @@ var TripStore = (function () {
       x.setAttribute('aria-label', f.name + ' 즐겨찾기 삭제');
       top.appendChild(x);
       card.appendChild(top);
+      if (f.recReason) { var frsn = el('p', 'fav-reason', '💡 추천 이유 · ' + f.recReason); frsn.setAttribute('data-fav-reason', ''); card.appendChild(frsn); }
       card.appendChild(v10PlaceInfoNode({ name: f.name, cat: f.cat, kcat: f.kakaoCat || '', addr: f.address || f.place || '' }));
       if (f.address || f.phone || f.hours) {
         var info = el('div', 'fav-info');
@@ -19750,6 +20433,7 @@ var TripStore = (function () {
     if (byId('editor').classList.contains('open')) { return 'editor'; }
     if (byId('trip-setup').classList.contains('open')) { return 'trip-setup'; }
     if (byId('char-modal').classList.contains('open')) { return 'char-modal'; }
+    if (byId('ai-modal') && byId('ai-modal').classList.contains('open')) { return 'ai-modal'; }
     if (byId('quest').classList.contains('open')) { return 'quest'; }
     if (overlayOpen) { return 'overlay'; }
     if (v10IsHubOpen()) { return 'home-hub'; }
@@ -19757,7 +20441,7 @@ var TripStore = (function () {
   }
   function syncInert() {
     var top = topLayer();
-    ['cover', 'app', 'home-hub', 'quest', 'char-modal', 'editor', 'trip-setup', 'ocr-modal', 'overlay', 'station-modal', 'v10-trip-new', 'fav-ocr-modal', 'fav-day-pick', 'stamp-modal'].forEach(function (id) {
+    ['cover', 'app', 'home-hub', 'quest', 'char-modal', 'ai-modal', 'editor', 'trip-setup', 'ocr-modal', 'overlay', 'station-modal', 'v10-trip-new', 'fav-ocr-modal', 'fav-day-pick', 'stamp-modal'].forEach(function (id) {
       var node = byId(id);
       if (node) { node.inert = id !== top; }
     });
@@ -19773,7 +20457,7 @@ var TripStore = (function () {
   }
   function trapTab(ev) {
     var top = topLayer();
-    if (top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal' && top !== 'trip-setup' && top !== 'ocr-modal' && top !== 'station-modal' && top !== 'v10-trip-new' && top !== 'fav-ocr-modal' && top !== 'fav-day-pick' && top !== 'stamp-modal') { return; }
+    if (top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal' && top !== 'ai-modal' && top !== 'trip-setup' && top !== 'ocr-modal' && top !== 'station-modal' && top !== 'v10-trip-new' && top !== 'fav-ocr-modal' && top !== 'fav-day-pick' && top !== 'stamp-modal') { return; }
     var box = byId(top);
     var list = focusables(box);
     if (!list.length) { ev.preventDefault(); holdFocus(box); return; }
@@ -19795,6 +20479,7 @@ var TripStore = (function () {
     if (byId('editor').classList.contains('open')) { closeEditor(); return; }
     if (byId('trip-setup').classList.contains('open')) { closeSetup(false); return; }
     if (byId('char-modal').classList.contains('open')) { closeCharModal(); return; }
+    if (byId('ai-modal') && byId('ai-modal').classList.contains('open')) { closeAIPaste(); return; }
     if (byId('quest').classList.contains('open')) { closeQuest(); return; }
     if (byId('v10-trip-new').classList.contains('open')) { v10CloseNewTrip(); return; }
     if (byId('pinfo-lightbox') && !byId('pinfo-lightbox').hidden) { v10ClosePlaceLightbox(); return; }
@@ -20393,7 +21078,7 @@ var TripStore = (function () {
     h += '<section class="room-sec" id="room-props-sec"><div class="room-sec-head"><b>🧸 소품 꾸미기</b><span class="room-pack-cnt" id="room-prop-cnt">' + v1015PropCount() + '개 배치</span></div>' + v1015PropChipsHtml(lvl) +
       '<p class="room-hint">배경 위에 켜고 끌 수 있어요 · 잠긴 소품은 <b>🔒 Lv.N</b> (내 레벨 Lv.' + lvl + ') · 켠 소품은 이 기기에 저장돼요</p></section>';
     h += '<section class="room-sec" id="room-wardrobe-sec"><div class="room-sec-head"><b>👗 옷장 — DAY ' + (d + 1) + ' 코디 입어보기</b><button type="button" class="v13-rand" id="room-random-btn" data-room-random="1">🎲 랜덤 코디</button></div>';
-    h += '<div class="v13-room-btns"><button type="button" class="px-btn" data-room-copy="' + d + '">↩ 기본 코디로 되돌리기</button></div>';
+    h += '<div class="v13-room-btns"><button type="button" class="px-btn primary" data-room-look="' + d + '">🎨 지금 내 캐릭터를 이 날 OOTD로</button><button type="button" class="px-btn" data-room-copy="' + d + '">↩ 기본 코디로 되돌리기</button></div>';
     h += '<p class="room-hint">캐릭터를 누르면 바로 <b>DAY ' + (d + 1) + '</b> 코디로 저장되고 캐리어에 담겨요. 잠긴 캐릭터는 <b>🔒 Lv.N</b>으로 미리 볼 수 있어요. (내 레벨 Lv.' + lvl + ')</p>';
     h += '<div class="room-wardrobe" id="room-wardrobe">' + v1013RoomWardrobeHtml(d) + '</div>';
     h += '</section>';
@@ -20419,6 +21104,7 @@ var TripStore = (function () {
     var rec = v1013EnsureDayRec(d);
     if ((c.unlockLevel || 1) > lvl && rec.sprite !== id) { showToast('🔒 ' + c.label + '은 Lv.' + c.unlockLevel + '에서 해금돼요'); return; }
     rec.sprite = id;
+    delete rec.look;
     rec.packed = true;
     rec.updatedAt = Date.now();
     ootdState.days[String(d)] = rec;
@@ -21173,6 +21859,889 @@ var TripStore = (function () {
     all('[data-sheet-seg]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-sheet-seg') === 'stage' ? 'true' : 'false'); });
   }
 
+  /* ========================================================================
+     v10.18: 캐릭터 레코드(v18) · 레이어 조립 에디터 · OOTD 연동 · 전체 일정 레이아웃
+     ======================================================================== */
+  var v1018Cat = 'base';
+  var v1018Style = 'all';
+  var V1018_CATS = [['base', '기본'], ['face', '얼굴·표정'], ['hair', '헤어'], ['acc', '모자·안경'], ['top', '상의·아우터'], ['bottom', '하의'], ['shoes', '신발·소품']];
+
+  function v1018StyleLabel(k) {
+    for (var i = 0; i < V1018.STYLES.length; i += 1) { if (V1018.STYLES[i][0] === k) { return V1018.STYLES[i][1]; } }
+    return k;
+  }
+  /* ---------- 레코드 ---------- */
+  function defaultCharRecord() {
+    return { v: 18, gender: 'male', ageN: 32, age: '30s', mode: 'doll', parts: V1018.defaultParts('male', 32), seed: 20261221, updatedAt: 0 };
+  }
+  function v1018LookFromRec(rec) {
+    var gender = rec.gender === 'female' ? 'female' : 'male';
+    var ageN = V1018.clampAge(rec.ageN);
+    return { gender: gender, ageN: ageN, base: rec.mode === 'base', parts: V1018.sanitizeParts(rec.parts, gender) };
+  }
+  function normalizeCharRecord(v) {
+    if (!v || typeof v !== 'object') { return null; }
+    var gender = v.gender === 'female' ? 'female' : 'male';
+    var seed = isFinite(Number(v.seed)) ? ((Number(v.seed) >>> 0) || 20261221) : 20261221;
+    if (Number(v.v) === 18) {
+      var ageN = V1018.clampAge(v.ageN === undefined ? V1018.bandToAge(v.age) : v.ageN);
+      return {
+        v: 18, gender: gender, ageN: ageN, age: V1018.bandKey(ageN), mode: v.mode === 'base' ? 'base' : 'doll',
+        parts: V1018.sanitizeParts(v.parts, gender), seed: seed, updatedAt: Number(v.updatedAt) || 0
+      };
+    }
+    /* v10.15~17 레코드: 나이대 → 정확한 나이 대푯값, 성별 유지, 기본 전신 모드로 이관 */
+    var a2 = V1018.bandToAge(v.age);
+    return { v: 18, gender: gender, ageN: a2, age: V1018.bandKey(a2), mode: 'base', parts: V1018.sanitizeParts(null, gender), seed: seed, updatedAt: Number(v.updatedAt) || 0 };
+  }
+  function loadCharacter() {
+    var v = store.get(CHAR_KEY);
+    var rec = normalizeCharRecord(v);
+    if (!rec) { rec = defaultCharRecord(); rec.updatedAt = Date.now(); store.set(CHAR_KEY, rec); return rec; }
+    if (!(v && Number(v.v) === 18)) { rec.updatedAt = rec.updatedAt || Date.now(); store.set(CHAR_KEY, rec); }
+    return rec;
+  }
+  function charSpecOf(rec) { return V1018.specFromLook(v1018LookFromRec(rec)); }
+  function v1018SaveChar() {
+    charState.v = 18;
+    charState.age = V1018.bandKey(charState.ageN);
+    charState.updatedAt = Date.now();
+    store.set(CHAR_KEY, charState);
+  }
+  function setCharacter(patch) {
+    if (!charState) { charState = loadCharacter(); }
+    patch = patch || {};
+    var msg = '';
+    if (patch.gender === 'male' || patch.gender === 'female') {
+      if (charState.gender !== patch.gender) {
+        charState.gender = patch.gender;
+        charState.parts = V1018.sanitizeParts(charState.parts, charState.gender);
+        msg = (patch.gender === 'female' ? '여성' : '남성') + '으로 바꿨어요';
+      }
+    }
+    if (patch.ageN !== undefined || patch.age !== undefined) {
+      var na = patch.ageN !== undefined ? V1018.clampAge(patch.ageN) : V1018.bandToAge(patch.age);
+      if (charState.ageN !== na) { charState.ageN = na; msg = na + '세 · ' + V1018.bandLabel(na); }
+    }
+    charState.age = V1018.bandKey(charState.ageN);
+    if (patch.mode === 'base' || patch.mode === 'doll') {
+      if (charState.mode !== patch.mode) { charState.mode = patch.mode; msg = patch.mode === 'base' ? '🧍 기본 전신 모드' : '👕 레이어 조립 모드'; }
+    }
+    if (patch.parts && typeof patch.parts === 'object') {
+      var merged = {};
+      var cur = charState.parts || {};
+      V1018.SLOT_ORDER.forEach(function (s) { merged[s] = (patch.parts[s] !== undefined) ? patch.parts[s] : cur[s]; });
+      charState.parts = V1018.sanitizeParts(merged, charState.gender);
+    }
+    if (patch.random) {
+      charState.parts = V1018.randomParts(charState.gender, charState.ageN, charState.parts || {});
+      charState.mode = 'doll';
+      msg = '🎲 ' + charState.ageN + '세 ' + (charState.gender === 'female' ? '여성' : '남성') + ' 그대로 · 파츠만 랜덤 조합';
+    }
+    charState.v = 18;
+    v1018SaveChar();
+    applyCharacter();
+    refreshCharModal();
+    cloudQueuePush();
+    if (msg) { showToast(msg, 2000); }
+  }
+
+  /* ---------- DAY OOTD를 v18 레이어 룩과 호환 ---------- */
+  function v1013NormOotd(v) {
+    var out = { v: 3, days: {}, updatedAt: 0 };
+    if (!v || typeof v !== 'object') { return out; }
+    out.updatedAt = Number(v.updatedAt) || 0;
+    if (v.days && typeof v.days === 'object') {
+      Object.keys(v.days).forEach(function (k) {
+        var r = v.days[k];
+        if (!r || typeof r !== 'object' || !/^\d+$/.test(k)) { return; }
+        var sid = String(r.sprite || '');
+        var rec = { sprite: V1015.byId(sid) ? sid : '', packed: r.packed !== false, updatedAt: Number(r.updatedAt) || 0 };
+        if (r.look && typeof r.look === 'object' && r.look.parts) {
+          var lg = r.look.gender === 'female' ? 'female' : 'male';
+          rec.look = { gender: lg, ageN: V1018.clampAge(r.look.ageN), base: !!r.look.base, parts: V1018.sanitizeParts(r.look.parts, lg) };
+        }
+        out.days[k] = rec;
+      });
+    }
+    return out;
+  }
+  function v1013OotdSpriteId(d) {
+    if (!charState) { charState = loadCharacter(); }
+    var r = v1013OotdRec(d);
+    var sid = r && r.sprite;
+    if (sid && V1015.validFor(sid, charState.gender, V1018.bandKey(charState.ageN))) { return sid; }
+    return '';
+  }
+  function v1013SpecForDay(d) {
+    if (!charState) { charState = loadCharacter(); }
+    var r = v1013OotdRec(d);
+    if (r && r.look && r.look.parts) {
+      return V1018.specFromLook({ gender: r.look.gender, ageN: r.look.ageN, base: !!r.look.base, parts: r.look.parts });
+    }
+    if (r && r.sprite && V1015.validFor(r.sprite, charState.gender, V1018.bandKey(charState.ageN))) {
+      return DotChar.specFromChoice({ sprite: r.sprite }, charState.gender, V1018.bandKey(charState.ageN), charState.seed, null, '');
+    }
+    return charSpecOf(charState);
+  }
+  function v1013OotdSummary(d) {
+    var r = v1013OotdRec(d);
+    if (r && r.look && r.look.parts) { return V1018.descFor(V1018.specFromLook(r.look)); }
+    var c = V1015.byId(v1013OotdSpriteId(d));
+    if (c) { return c.label + ' · ' + V1015.tagLabel(c.styleTag); }
+    return charState ? (charState.ageN + '세 · ' + V1018.bandLabel(charState.ageN)) : '내 캐릭터 코디';
+  }
+  function v1013SyncOotdToChar() {
+    if (!charState) { return 0; }
+    var band = V1018.bandKey(charState.ageN);
+    var n = 0;
+    Object.keys(ootdState.days || {}).forEach(function (k) {
+      var rec = ootdState.days[k];
+      if (!rec) { return; }
+      if (rec.look) {
+        if (rec.look.gender !== charState.gender || rec.look.ageN !== charState.ageN) {
+          rec.look.gender = charState.gender; rec.look.ageN = charState.ageN; rec.updatedAt = Date.now(); n += 1;
+        }
+      }
+      if (rec.sprite && !V1015.validFor(rec.sprite, charState.gender, band)) { rec.sprite = ''; rec.updatedAt = Date.now(); n += 1; }
+    });
+    if (n) { v1013SaveOotd(); }
+    return n;
+  }
+  /* 🏠 나의 공간: 지금 내 캐릭터(레이어 룩)를 이 날 OOTD로 저장 / 랜덤 코디도 레이어 룩으로 */
+  function v1013RoomLook() {
+    if (v1013RoomDay === null || v1013RoomDay === undefined) { v1013RoomDay = state.day || 0; }
+    var d = v1013RoomDay;
+    if (!DAYS[d]) { return; }
+    if (!charState) { charState = loadCharacter(); }
+    var rec = v1013EnsureDayRec(d);
+    rec.sprite = '';
+    rec.look = { gender: charState.gender, ageN: charState.ageN, base: charState.mode === 'base', parts: V1018.sanitizeParts(charState.parts, charState.gender) };
+    rec.packed = true;
+    rec.updatedAt = Date.now();
+    ootdState.days[String(d)] = rec;
+    if (!v1013SaveOotd()) { showToast('저장 공간이 부족해 OOTD를 저장하지 못했어요'); return; }
+    if (d === state.day) { try { applyCharacter(); } catch (eA) { /* 무시 */ } }
+    v1013RenderRoom();
+    showToast('👗 DAY ' + (d + 1) + ' OOTD · 내 캐릭터 코디로 저장했어요', 1800);
+    cloudQueuePush();
+  }
+  function v1013RoomRandom() {
+    if (v1013RoomDay === null || v1013RoomDay === undefined) { v1013RoomDay = state.day || 0; }
+    var d = v1013RoomDay;
+    if (!DAYS[d]) { return; }
+    if (!charState) { charState = loadCharacter(); }
+    var rec = v1013EnsureDayRec(d);
+    var baseParts = (rec.look && rec.look.parts) ? rec.look.parts : (charState.parts || {});
+    rec.sprite = '';
+    rec.look = { gender: charState.gender, ageN: charState.ageN, base: false, parts: V1018.randomParts(charState.gender, charState.ageN, baseParts) };
+    rec.packed = true;
+    rec.updatedAt = Date.now();
+    ootdState.days[String(d)] = rec;
+    if (!v1013SaveOotd()) { showToast('저장 공간이 부족해 OOTD를 저장하지 못했어요'); return; }
+    if (d === state.day) { try { applyCharacter(); } catch (eB) { /* 무시 */ } }
+    v1013RenderRoom();
+    showToast('🎲 DAY ' + (d + 1) + ' OOTD · ' + v1013OotdSummary(d), 2000);
+    cloudQueuePush();
+  }
+
+  /* ---------- 에디터 UI ---------- */
+  function v1018SyncAgeUi(rec) {
+    if (!rec) { return; }
+    var inp = byId('v18-age-input');
+    if (inp) { inp.value = String(rec.ageN); }
+    var stg = V1018.stageFor(rec.ageN);
+    var bd = byId('v18-age-band');
+    if (bd) { bd.textContent = V1018.bandLabel(rec.ageN) + ' · 키 ' + Math.round(stg.s * 100) + '%'; }
+    all('[data-v18-ageband]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v18-ageband') === stg.key ? 'true' : 'false'); });
+  }
+  function v1018CardHtml(slot, o, cur) {
+    var on = cur === o.id;
+    return '<button type="button" class="v18-card' + (on ? ' on' : '') + '" data-v18-part="' + slot + ':' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(V1018.SLOT_LABEL[slot] + ' ' + o.name + (o.style && o.style !== 'all' ? ' · ' + v1018StyleLabel(o.style) : '')) + '">' +
+      '<span class="v18-thumb"><img src="' + V1018.url(o.id) + '" alt="" loading="lazy" draggable="false"></span>' +
+      '<span class="v18-card-n">' + escHtml(o.name) + '</span></button>';
+  }
+  function v1018SlotBlock(slot, cur) {
+    var allList = V1018.SLOTS[slot];
+    var list = allList.filter(function (o) { return v1018Style === 'all' || o.style === v1018Style || o.style === 'all'; });
+    var h = '<div class="v18-slot" data-v18-slot="' + slot + '"><p class="v18-slot-h"><span>' + escHtml(V1018.SLOT_LABEL[slot]) + '</span><small>' + list.length + '종' + (v1018Style !== 'all' ? ' · ' + v1018StyleLabel(v1018Style) : '') + ' · 전체 ' + allList.length + '종</small></p><div class="v18-grid">';
+    if (V1018.SLOT_NONE[slot]) {
+      h += '<button type="button" class="v18-card none' + (!cur ? ' on' : '') + '" data-v18-part="' + slot + ':" aria-pressed="' + (!cur ? 'true' : 'false') + '" aria-label="' + escAttr(V1018.SLOT_LABEL[slot] + ' 없음') + '"><span class="v18-thumb"></span><span class="v18-card-n">없음</span></button>';
+    }
+    list.forEach(function (o) { h += v1018CardHtml(slot, o, cur); });
+    if (!list.length) { h += '<p class="v18-empty">이 스타일 필터에 맞는 아이템이 없어요. [전체]로 바꿔 보세요.</p>'; }
+    h += '</div></div>';
+    return h;
+  }
+  function v1018BasePanel(rec) {
+    var parts = V1018.sanitizeParts(rec.parts, rec.gender);
+    var stg = V1018.stageFor(rec.ageN);
+    var h = '<div class="v18-slot"><p class="v18-slot-h"><span>모드</span><small>레이어 조립 125종 · 나이 단계 기본 전신 16종</small></p><div class="v18-mode-row">';
+    h += '<button type="button" class="v18-mode' + (rec.mode !== 'base' ? ' on' : '') + '" data-v18-mode="doll" aria-pressed="' + (rec.mode !== 'base' ? 'true' : 'false') + '">👕 레이어 조립<small>파츠를 골라 입히기</small></button>';
+    h += '<button type="button" class="v18-mode' + (rec.mode === 'base' ? ' on' : '') + '" data-v18-mode="base" aria-pressed="' + (rec.mode === 'base' ? 'true' : 'false') + '">🧍 기본 전신<small>나이 단계 전신 8종</small></button>';
+    h += '</div></div>';
+    if (rec.mode === 'base') {
+      var curB = V1018.baseIdFor(rec.gender, rec.ageN);
+      h += '<div class="v18-slot"><p class="v18-slot-h"><span>기본 전신 (나이 단계)</span><small>' + (rec.gender === 'female' ? '여성' : '남성') + ' 8종</small></p><div class="v18-base-grid">';
+      (V1018.LIST[rec.gender === 'female' ? 'base_f' : 'base_m'] || []).forEach(function (o) {
+        var on = o.id === curB;
+        h += '<button type="button" class="v18-base-card' + (on ? ' on' : '') + '" data-v18-base="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + escAttr(o.name) + '"><img src="' + V1018.url(o.id) + '" alt="" loading="lazy" draggable="false"><b>' + escHtml(o.name.replace(/\s*\(.*\)/, '')) + '</b></button>';
+      });
+      h += '</div><p class="v18-empty">기본 전신을 누르면 그 나이대로 바뀌어요 · 위 나이 칸에 0~100세를 직접 넣어도 돼요.</p></div>';
+    } else {
+      h += v1018SlotBlock('body', parts.body);
+    }
+    h += '<p class="v18-scale-note">지금 <b>' + rec.ageN + '세 · ' + escHtml(V1018.bandLabel(rec.ageN)) + '</b> · 키 비율 ' + Math.round(stg.s * 100) + '% · 머리 비율 ' + Math.round(stg.k * 100) + '% — 어릴수록 머리가 크고 키가 작아요. 모든 헤어·모자·옷·소품은 나이·성별 제한 없이 입힐 수 있어요.</p>';
+    return h;
+  }
+  function v1018LookEditorHtml(rec) {
+    var parts = V1018.sanitizeParts(rec.parts, rec.gender);
+    var h = '<div class="v18-ed" id="v18-ed" data-cat="' + v1018Cat + '">';
+    h += '<div class="look-sec v14-rand-sec v18-top"><button type="button" class="char-random big" data-char-random="1">🎲 랜덤 뽑기 (나이·성별 유지)</button>' +
+      '<p class="v14-rand-note"><b>' + rec.ageN + '세 · ' + escHtml(V1018.bandLabel(rec.ageN)) + ' ' + (rec.gender === 'female' ? '여성' : '남성') + '</b> 고정 · 나이·성별은 그대로 두고 체형·얼굴·헤어·의상·소품만 랜덤 조합해요. (파츠 125종 · 조합 1,000+)</p></div>';
+    h += '<div class="v18-tabs" role="tablist" aria-label="꾸미기 카테고리">' + V1018_CATS.map(function (c) {
+      return '<button type="button" class="v18-tab' + (v1018Cat === c[0] ? ' on' : '') + '" role="tab" data-v18-cat="' + c[0] + '" aria-selected="' + (v1018Cat === c[0] ? 'true' : 'false') + '">' + escHtml(c[1]) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="v18-filter" role="group" aria-label="스타일 필터">' + V1018.STYLES.map(function (s) {
+      return '<button type="button" class="v18-style' + (v1018Style === s[0] ? ' on' : '') + '" data-v18-style="' + s[0] + '" aria-pressed="' + (v1018Style === s[0] ? 'true' : 'false') + '">' + escHtml(s[1]) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="v18-panel" id="v18-panel">';
+    if (v1018Cat === 'base') { h += v1018BasePanel(rec); }
+    else if (v1018Cat === 'face') { h += v1018SlotBlock('head', parts.head) + v1018SlotBlock('eyes', parts.eyes) + v1018SlotBlock('mouth', parts.mouth); }
+    else if (v1018Cat === 'hair') { h += v1018SlotBlock('hair', parts.hair); }
+    else if (v1018Cat === 'acc') { h += v1018SlotBlock('hat', parts.hat) + v1018SlotBlock('glasses', parts.glasses) + v1018SlotBlock('headset', parts.headset) + v1018SlotBlock('neck', parts.neck); }
+    else if (v1018Cat === 'top') { h += v1018SlotBlock('top', parts.top); }
+    else if (v1018Cat === 'bottom') { h += v1018SlotBlock('bottom', parts.bottom); }
+    else if (v1018Cat === 'shoes') { h += v1018SlotBlock('shoes', parts.shoes) + v1018SlotBlock('item', parts.item); }
+    h += '</div>';
+    h += '</div>';
+    return h;
+  }
+  function renderLookEditor() {
+    var box = byId('look-editor');
+    if (!box || !charState) { return; }
+    var cm = byId('char-modal');
+    var panel = cm ? cm.querySelector('.modal-panel') : null;
+    var top = panel ? panel.scrollTop : 0;
+    box.innerHTML = v1018LookEditorHtml(charState);
+    if (panel) { panel.scrollTop = top; }
+    v1018SyncAgeUi(charState);
+  }
+
+  /* ---------- 📋 여행 일정 전체 보기: 1열 · 2×2 · 2×3 · 2×4 레이아웃 ---------- */
+  var V1018_ALL_LIST_KEY = BASE + 'allListLayout';
+  function v1018AllLayoutGet() {
+    var v = null;
+    try { v = store.get(V1018_ALL_LIST_KEY); } catch (e1) { v = null; }
+    if (v === '1' || v === '2x2' || v === '2x3' || v === '2x4') { return v; }
+    return '1';
+  }
+  function v1018AllLayoutSet(m) {
+    if (['1', '2x2', '2x3', '2x4'].indexOf(m) < 0) { m = '1'; }
+    try { store.set(V1018_ALL_LIST_KEY, m); } catch (e2) { /* 무시 */ }
+  }
+  function openTripAllList() {
+    stopAuto();
+    byId('editor-h').textContent = '📋 여행 일정 전체 보기';
+    byId('editor-panel').scrollTop = 0;
+    var body = byId('editor-body');
+    body.textContent = '';
+    var total = 0;
+    DAYS.forEach(function (dy) { total += (dy.steps || []).length; });
+    var planTag = '';
+    if (DATA.plans && DATA.plans.slots) {
+      var pa = DATA.plans.active; var pnn = v1017PlanName(pa);
+      planTag = ' · 플랜 ' + (pa + 1) + (pnn && pnn !== ('플랜 ' + (pa + 1)) ? ' · ' + pnn : '');
+    }
+    body.appendChild(el('p', 'setup-kicker', 'ALL ITINERARY · ' + APP_VERSION + planTag));
+    body.appendChild(el('p', 'as-sub', 'DAY 1 ~ DAY ' + DAYS.length + ' · 일정 ' + total + '개 · 항목을 누르면 그 날짜·장소로 바로 이동해요.'));
+    var lay = v1018AllLayoutGet();
+    var bar = el('div', 'all-layout-bar');
+    bar.id = 'all-layout-bar';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', '전체 일정 레이아웃 선택');
+    bar.appendChild(el('span', 'all-layout-lab', '레이아웃'));
+    [['1', '1열'], ['2x2', '2×2 · 4일'], ['2x3', '2×3 · 6일'], ['2x4', '2×4 · 8일']].forEach(function (o) {
+      var cb = el('button', 'all-layout-chip', o[1]);
+      cb.type = 'button';
+      cb.setAttribute('data-all-layout', o[0]);
+      cb.setAttribute('aria-pressed', lay === o[0] ? 'true' : 'false');
+      cb.onclick = function () { v1018AllLayoutSet(o[0]); openTripAllList(); };
+      bar.appendChild(cb);
+    });
+    body.appendChild(bar);
+    var gridMode = lay !== '1';
+    if (gridMode) {
+      body.appendChild(el('p', 'all-layout-note', '한 화면에 ' + (lay === '2x2' ? 4 : lay === '2x3' ? 6 : 8) + '일을 좌우 2열로 비교해요 · 카드를 누르면 그 날짜·장소로 이동 · 넘치면 카드 안에서 스크롤'));
+    }
+    var list = el('div', 'all-list' + (gridMode ? (' all-grid g-' + lay) : ''));
+    list.id = 'trip-all-list';
+    if (gridMode) {
+      try {
+        var avail = Math.max(280, Math.min(620, (window.innerHeight || 844) - 300));
+        list.style.height = avail + 'px';
+      } catch (e3) { /* 무시 */ }
+    }
+    DAYS.forEach(function (day, d) {
+      var card = el('section', 'all-day');
+      card.setAttribute('data-all-day', String(d));
+      var head = el('div', 'all-day-head');
+      head.appendChild(el('b', '', 'DAY ' + (d + 1)));
+      var tabT = v1017DayTabText(d);
+      if (tabT) { head.appendChild(el('span', '', '· ' + tabT)); }
+      if (day.title) { head.appendChild(el('small', '', day.title)); }
+      card.appendChild(head);
+      var steps = day.steps || [];
+      if (!steps.length) {
+        card.appendChild(el('p', gridMode ? 'all-empty-slim' : 'all-empty', gridMode ? '일정 없음' : '이 날은 등록된 일정이 없어요. [일정 등록]에서 추가해 보세요.'));
+      } else {
+        var ul = el('ul', 'all-items');
+        steps.forEach(function (s, j) {
+          var cat = v1017StepCatLabel(d, j, s);
+          var nm = stepTitle(d, j);
+          var b = el('button', 'all-item');
+          b.type = 'button';
+          b.setAttribute('data-all-go', d + ':' + j);
+          if (s.time) { b.appendChild(el('span', 'all-time', s.time)); }
+          b.appendChild(el('span', 'all-name', nm));
+          b.appendChild(el('span', 'all-cat', '(' + cat + ')'));
+          b.setAttribute('aria-label', 'DAY ' + (d + 1) + ' ' + (s.time ? s.time + ' ' : '') + nm + ' (' + cat + ') — 이 일정으로 이동');
+          b.onclick = function () { v1017GoFromAllList(d, j); };
+          var li = doc.createElement('li');
+          li.appendChild(b);
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+      list.appendChild(card);
+    });
+    body.appendChild(list);
+    var actions = el('div', 'form-actions');
+    var closeB = el('button', 'px-btn', '닫기');
+    closeB.type = 'button';
+    closeB.id = 'all-list-close';
+    closeB.onclick = closeEditor;
+    actions.appendChild(closeB);
+    body.appendChild(actions);
+    openEditor();
+  }
+
+  function initV1018() {
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) { return; }
+      var cat = t.closest('[data-v18-cat]');
+      if (cat) { v1018Cat = cat.getAttribute('data-v18-cat') || 'base'; renderLookEditor(); return; }
+      var sty = t.closest('[data-v18-style]');
+      if (sty) { v1018Style = sty.getAttribute('data-v18-style') || 'all'; renderLookEditor(); return; }
+      var pt = t.closest('[data-v18-part]');
+      if (pt) {
+        var raw = String(pt.getAttribute('data-v18-part') || '');
+        var i = raw.indexOf(':');
+        if (i < 0) { return; }
+        var slot = raw.slice(0, i), id = raw.slice(i + 1);
+        var patch = {};
+        patch[slot] = id;
+        setCharacter({ parts: patch });
+        showToast(id ? (V1018.SLOT_LABEL[slot] + ' · ' + V1018.partName(id)) : (V1018.SLOT_LABEL[slot] + ' 없음'), 1300);
+        return;
+      }
+      var md = t.closest('[data-v18-mode]');
+      if (md) { setCharacter({ mode: md.getAttribute('data-v18-mode') }); return; }
+      var bs = t.closest('[data-v18-base]');
+      if (bs) {
+        var id2 = bs.getAttribute('data-v18-base');
+        var n = Number(String(id2).split('_').pop()) || 30;
+        var ageN = n === 2 ? 2 : n === 5 ? 6 : n === 8 ? 9 : n === 11 ? 12 : n === 16 ? 16 : n === 25 ? 25 : n === 43 ? 43 : 68;
+        setCharacter({ ageN: ageN, mode: 'base' });
+        return;
+      }
+      var ab = t.closest('[data-v18-ageband]');
+      if (ab) { var sg = V1018.stageByKey(ab.getAttribute('data-v18-ageband')); if (sg) { setCharacter({ ageN: sg.rep }); } return; }
+      var rl = t.closest('[data-room-look]');
+      if (rl) { v1013RoomLook(); return; }
+    });
+    doc.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (!t || !t.id) { if (t && t.getAttribute) { var hk0 = t.getAttribute('data-v18-hotel-check'); if (hk0) { v1018ToggleHotel(hk0, !!t.checked); } } return; }
+      if (t.id === 'v18-age-input') {
+        var n2 = Number(t.value);
+        if (isFinite(n2)) { setCharacter({ ageN: n2 }); }
+        v1018SyncAgeUi(charState);
+        return;
+      }
+      var hk = t.getAttribute ? t.getAttribute('data-v18-hotel-check') : '';
+      if (hk) { v1018ToggleHotel(hk, !!t.checked); }
+    });
+    doc.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && ev.target && ev.target.id === 'v18-age-input') {
+        ev.preventDefault();
+        var n3 = Number(ev.target.value);
+        if (isFinite(n3)) { setCharacter({ ageN: n3 }); }
+        v1018SyncAgeUi(charState);
+      }
+    });
+    if (charState) { v1018SyncAgeUi(charState); }
+  }
+
+  /* ========================================================================
+     v10.18: ✨ AI 추천 붙여넣기 (ChatGPT·Gemini 답변 → 플랜 1~5 슬롯으로 파싱·저장)
+     + DAY 안내 카드(추천 음식/교통/숙박) + 숙소 최종 추천 체크리스트
+     ======================================================================== */
+  var V1018_AI_ALIAS = [
+    ['Dongmun Traditional Market', '동문재래시장'], ['Seogwipo Maeil Olle Market', '서귀포매일올레시장'],
+    ['Seongsan Ilchulbong', '성산일출봉'], ['Saeyeongyo Bridge', '새연교'],
+    ['Jeju International Airport', '제주국제공항'], ['Gimpo International Airport', '김포국제공항'],
+    ['Jeju Airport', '제주국제공항'], ['Hyeopjae Beach', '협재해수욕장'], ['Hamdeok Beach', '함덕해수욕장'],
+    ['Woljeongri Beach', '월정리해수욕장'], ['Gwangchigi Beach', '광치기해변'], ['Jeongbang Waterfall', '정방폭포'],
+    ['Cheonjiyeon Waterfall', '천지연폭포'], ['Manjanggul Cave', '만장굴'], ['Camellia Hill', '카멜리아힐'],
+    ['O\'sulloc Tea Museum', '오설록 티뮤지엄'], ['O’sulloc', '오설록'], ['Arte Museum', '아르떼뮤지엄'],
+    ['Yongduam Rock', '용두암'], ['Dongmun Market', '동문시장'], ['Olle Market', '올레시장'],
+    ['Jusangjeolli', '주상절리대'], ['Hallasan', '한라산'], ['Seopjikoji', '섭지코지'], ['Udo', '우도']
+  ];
+  var V1018_AI_KINDS = { stay: '숙소', food: '맛집·식사', sight: '명소·관광', shop: '쇼핑·시장', move: '이동·교통', flight: '항공', other: '일정', free: '자유' };
+
+  function v1018AIAlias(line) {
+    var out = line;
+    var hit = null;
+    for (var i = 0; i < V1018_AI_ALIAS.length; i += 1) {
+      var en = V1018_AI_ALIAS[i][0], ko = V1018_AI_ALIAS[i][1];
+      var esc = en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var re = new RegExp(esc, 'i');
+      if (re.test(out)) {
+        out = out.replace(re, ko);
+        if (!hit) { hit = { en: en, ko: ko }; }
+      }
+    }
+    return { text: out.replace(/\s+/g, ' ').trim(), alias: hit };
+  }
+  function v1018AIGuessKind(name) {
+    var n = String(name || '');
+    if (/(체크인|체크아웃|숙소|호텔|리조트|펜션|게스트하우스|민박|콘도)/.test(n) && !/(출발|복귀|이동)/.test(n)) { return 'stay'; }
+    if (/(공항|항공|비행기|출국|입국|귀국)/.test(n)) { return 'flight'; }
+    if (/(점심|저녁|아침|야식|야시장|음식|먹거리|맛집|카페|커피|국수|흑돼지|딱새우|방어회|해산물|식사|브런치|막걸리|디저트|베이커리|갈치|해물|전복|성게)/.test(n)) { return 'food'; }
+    if (/(출발|복귀|이동|도착|버스|택시|렌트|기차|터미널|정류장|페리|출국)/.test(n)) { return 'move'; }
+    if (/(시장|쇼핑|기념품|면세|아울렛|마트)/.test(n)) { return 'shop'; }
+    if (/(해수욕장|폭포|공원|오름|일출봉|산책|전망|일몰|야경|거리|박물관|미술관|해변|해안|동굴|숲|정원|광장|구경|도착|카페거리|산책로|해안도로)/.test(n)) { return 'sight'; }
+    return 'other';
+  }
+  function v1018AISplitCells(line) {
+    var cells = [];
+    if (line.indexOf('|') >= 0) {
+      cells = line.split('|').map(function (c) { return c.trim(); });
+    } else if (line.indexOf('\t') >= 0) {
+      cells = line.split('\t').map(function (c) { return c.trim(); });
+    } else {
+      cells = line.split(/\s{2,}/).map(function (c) { return c.trim(); });
+    }
+    return cells.filter(function (c) { return c !== ''; });
+  }
+  function v1018AIParse(text) {
+    var res = { days: [], places: [], hotels: [], hotelTotal: null, freeNotes: [], raw: String(text || '') };
+    var lines = String(text || '').replace(/\r/g, '').split('\n');
+    var cur = null;      /* 현재 DAY */
+    var state = 'day';   /* day | places | hotels */
+    var NOISE = /^(메시지 보내기|메시지 공유|지도|법적 정보|복사|공유|새 채팅|ChatGPT|Gemini|좋아요|싫어요|ㅇㅇ+|[-=~_*]{3,}|\d{1,2}[:：]\d{2}(?:\s*)$)$/i;
+    for (var li = 0; li < lines.length; li += 1) {
+      var raw = lines[li].replace(/[\u200b\ufeff]/g, '').trim();
+      if (!raw) { continue; }
+      if (NOISE.test(raw)) { continue; }
+      /* 구분선 (마크다운 표 ---) */
+      if (/^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(raw)) { continue; }
+      /* DAY 헤더: 1일 차 · 1월 3일 | 제주시 먹거리 여행 / DAY 1 | 테마 */
+      var md = raw.match(/^(?:DAY\s*)?(\d{1,2})\s*일\s*차?\s*(?:[·ㆍ∙•|,.\-–—]\s*)?(?:(\d{1,2})\s*월\s*(\d{1,2})\s*일)?\s*(?:\|\s*(.*))?$/i);
+      if (!md && /^DAY\s*\d+/i.test(raw)) { md = raw.match(/^DAY\s*(\d{1,2})\s*(?:[·ㆍ∙•|,.\-–—]\s*)?(?:(\d{1,2})\s*월\s*(\d{1,2})\s*일)?\s*(?:\|\s*(.*))?$/i); }
+      if (md && (/(일\s*차)|^DAY/i.test(raw))) {
+        var theme = (md[4] || '').trim().replace(/^[\|\-–—\s]+/, '');
+        cur = { n: Number(md[1]), m: md[2] ? Number(md[2]) : 0, d: md[3] ? Number(md[3]) : 0, theme: theme, steps: [], info: { food: '', traffic: '', stay: '', notes: [] } };
+        res.days.push(cur);
+        state = 'day';
+        continue;
+      }
+      /* 섹션 헤더 */
+      if (/^(혼자\s*여행할\s*때.*|꼭\s*가볼\s*만한\s*곳.*|추천\s*장소.*|가볼\s*만한\s*곳.*|꼭\s*가 볼.*)$/.test(raw)) { state = 'places'; continue; }
+      if (/^(숙소\s*최종\s*추천.*|최종\s*숙소\s*추천.*|숙소\s*추천.*)$/.test(raw)) { state = 'hotels'; continue; }
+      /* 추천 음식 / 교통 / 숙박 안내 줄 */
+      var mi = raw.replace(/^[\s•·●▪◦\-*]+/, '').match(/^(추천\s*음식|추천\s*메뉴|숙박|숙소|교통|이동|팁|주의)\s*[:：]\s*(.+)$/);
+      if (mi) {
+        var key = mi[1].replace(/\s+/g, ''), val = mi[2].trim();
+        if (cur) {
+          if (/^추천(음식|메뉴)$/.test(key)) { cur.info.food = val; }
+          else if (/^(숙박|숙소)$/.test(key)) { cur.info.stay = val; }
+          else if (/^(교통|이동)$/.test(key)) { cur.info.traffic = val; }
+          else { cur.info.notes.push(key + ': ' + val); }
+        } else { res.freeNotes.push(raw); }
+        continue;
+      }
+      if (state === 'places' || state === 'hotels') {
+        var cells = v1018AISplitCells(raw);
+        if (cells.length >= 2) {
+          var joined = cells.join(' ');
+          if (/^(순위|장소|추천\s*이유)/.test(cells[0]) || /^날짜$/.test(cells[0]) || /숙소\s*위치/.test(joined)) { continue; }
+          if (cells.length >= 3) {
+            if (state === 'places') {
+              var rank = /^\d+$/.test(cells[0]) ? Number(cells[0]) : (res.places.length + 1);
+              var nm0 = cells[1].replace(/^\d+[.)]\s*/, '').trim();
+              res.places.push({ rank: rank, name: nm0, reason: cells[2].trim() });
+            } else {
+              var row = { range: cells[0].trim(), where: cells[1].trim(), budget: cells[2].trim(), checked: false };
+              if (/^(합계|총계|총|계|total)$/i.test(row.range)) { res.hotelTotal = { range: row.range, where: row.where, budget: row.budget }; }
+              else { res.hotels.push(row); }
+            }
+            continue;
+          }
+          /* 2칸이면 장소·이유만 있는 표 */
+          if (state === 'places') { res.places.push({ rank: res.places.length + 1, name: cells[0], reason: cells[1] }); continue; }
+        }
+        /* 표가 아닌 줄은 아래 일반 문단 처리로 */
+      }
+      /* 일정 줄: • 14:00 장소명 ... / 8시 장소 */
+      var bl = raw.replace(/^[\s•·●▪◦\-*]+/, '').trim();
+      var mt = bl.match(/^(\d{1,2})\s*[:：]\s*(\d{2})\s+(.+)$/) || bl.match(/^(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?\s+(.+)$/);
+      if (mt && cur) {
+        var hh = Number(mt[1]), mm2 = mt[2] !== undefined && !isNaN(Number(mt[2])) && mt.length > 3 ? Number(mt[2]) : 0;
+        var tstr = (hh < 10 ? '0' : '') + hh + ':' + (mm2 < 10 ? '0' : '') + mm2;
+        if (/시$/.test(mt[1])) { tstr = (hh < 10 ? '0' : '') + hh + ':00'; }
+        var al = v1018AIAlias(mt[3].trim());
+        var kind = v1018AIGuessKind(al.text);
+        cur.steps.push({ time: tstr, name: al.text, raw: bl, kind: kind, aliasFrom: al.alias ? al.alias.en : '', aliasTo: al.alias ? al.alias.ko : '' });
+        continue;
+      }
+      /* 남는 문단은 DAY 안내 메모로 */
+      if (cur) {
+        if (raw.length >= 4) { cur.info.notes.push(raw); }
+      } else if (raw.length >= 4) {
+        res.freeNotes.push(raw);
+      }
+    }
+    /* 빈 DAY 정보 정리 */
+    res.days.forEach(function (d) {
+      if (!d.info.food && !d.info.traffic && !d.info.stay && !d.info.notes.length) { d.info = null; }
+    });
+    return res;
+  }
+  function v1018AICounts(p) {
+    if (!p) { return { days: 0, steps: 0, places: 0, hotels: 0, notes: 0 }; }
+    var steps = 0, notes = 0;
+    p.days.forEach(function (d) { steps += d.steps.length; if (d.info) { notes += d.info.notes.length + (d.info.food ? 1 : 0) + (d.info.traffic ? 1 : 0) + (d.info.stay ? 1 : 0); } });
+    return { days: p.days.length, steps: steps, places: p.places.length, hotels: p.hotels.length, notes: notes + p.freeNotes.length };
+  }
+
+  /* ---------- 미리보기 HTML ---------- */
+  function v1018AIPreviewHtml(p, slotIdx) {
+    var c = v1018AICounts(p);
+    var h = '<div class="ai-sum">';
+    h += '<span>DAY ' + c.days + '개</span><span>일정 ' + c.steps + '개</span><span>안내 메모 ' + c.notes + '개</span><span>추천 장소 ' + c.places + '곳 → 즐겨찾기</span><span>숙소 추천 ' + c.hotels + '건</span>';
+    h += '<span>저장 대상 · 플랜 ' + (slotIdx + 1) + '</span></div>';
+    p.days.forEach(function (d) {
+      h += '<section class="ai-day" data-ai-day="' + d.n + '">';
+      h += '<p class="ai-day-h">DAY ' + d.n + (d.m && d.d ? ' · ' + d.m + '월 ' + d.d + '일' : '') + (d.theme ? ' | ' + escHtml(d.theme) : '') + '<b>일정 ' + d.steps.length + '개</b></p>';
+      d.steps.forEach(function (s) {
+        h += '<div class="ai-st"><span class="ai-st-time">' + escHtml(s.time) + '</span><span class="ai-st-name">' + escHtml(s.name) + (s.aliasFrom ? '<span class="ai-st-alias">' + escHtml(s.aliasFrom) + ' → ' + escHtml(s.aliasTo) + '</span>' : '') + '</span><span class="ai-st-kind">' + escHtml(V1018_AI_KINDS[s.kind] || '일정') + '</span></div>';
+      });
+      if (d.info) {
+        if (d.info.food) { h += '<p class="ai-inf"><b>🍽 추천 음식</b> · ' + escHtml(d.info.food) + '</p>'; }
+        if (d.info.traffic) { h += '<p class="ai-inf"><b>🚌 교통</b> · ' + escHtml(d.info.traffic) + '</p>'; }
+        if (d.info.stay) { h += '<p class="ai-inf"><b>🏨 숙박</b> · ' + escHtml(d.info.stay) + '</p>'; }
+        d.info.notes.forEach(function (n) { h += '<p class="ai-inf"><b>📝 안내</b> · ' + escHtml(n) + '</p>'; });
+      }
+      h += '</section>';
+    });
+    if (p.places.length) {
+      h += '<h4 class="ai-sec-h">★ 추천 장소 → 즐겨찾기 + 추천 이유</h4><table class="ai-tbl" data-ai-places="1"><thead><tr><th>순위</th><th>장소</th><th>추천 이유</th></tr></thead><tbody>';
+      p.places.forEach(function (pl) {
+        h += '<tr><td class="n">' + pl.rank + '</td><td>' + escHtml(pl.name) + '</td><td>' + escHtml(pl.reason) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    if (p.hotels.length || p.hotelTotal) {
+      h += '<h4 class="ai-sec-h">🏨 숙소 최종 추천 → 숙소 메모/체크리스트</h4><table class="ai-tbl" data-ai-hotels="1"><thead><tr><th>날짜</th><th>숙소 위치</th><th>예산</th></tr></thead><tbody>';
+      p.hotels.forEach(function (hr) { h += '<tr><td class="n">' + escHtml(hr.range) + '</td><td>' + escHtml(hr.where) + '</td><td>' + escHtml(hr.budget) + '</td></tr>'; });
+      if (p.hotelTotal) { h += '<tr><td class="n">' + escHtml(p.hotelTotal.range) + '</td><td>' + escHtml(p.hotelTotal.where) + '</td><td>' + escHtml(p.hotelTotal.budget) + '</td></tr>'; }
+      h += '</tbody></table>';
+    }
+    if (p.freeNotes.length) {
+      h += '<h4 class="ai-sec-h">📝 마무리 안내</h4>';
+      p.freeNotes.forEach(function (n) { h += '<p class="ai-inf">' + escHtml(n) + '</p>'; });
+    }
+    return h;
+  }
+
+  /* ---------- 저장 ---------- */
+  function v1018AIUpsertFav(pl) {
+    if (!pl || !pl.name) { return false; }
+    var ex = null;
+    for (var i = 0; i < favs.length; i += 1) { if (favs[i] && favs[i].name === pl.name) { ex = favs[i]; break; } }
+    if (ex) { ex.recReason = pl.reason; ex.aiRank = pl.rank; ex.fromAI = true; return false; }
+    favs.push({ id: 'ai|' + pl.name, name: pl.name, place: 'AI 추천', geo: null, cat: 'sight', recReason: pl.reason, aiRank: pl.rank, fromAI: true });
+    return true;
+  }
+  function v1018AIDaysFromParsed(p) {
+    var depart = (!LIVE_DEPART()) ? null : ymdToDate(DATA.depart);
+    var yNow = new Date().getFullYear();
+    var days = p.days.map(function (pd, i) {
+      var tab = '';
+      if (pd.m && pd.d) {
+        var dt;
+        if (depart) {
+          var best = null;
+          [depart.getFullYear() - 1, depart.getFullYear(), depart.getFullYear() + 1].forEach(function (yy) {
+            var cand = new Date(yy, pd.m - 1, pd.d);
+            var diff = Math.abs(cand.getTime() - depart.getTime());
+            if (!best || diff < best.diff) { best = { dt: cand, diff: diff }; }
+          });
+          dt = best.dt;
+        } else { dt = new Date(yNow, pd.m - 1, pd.d); }
+        tab = pd.m + '/' + pd.d + '(' + WK[dt.getDay()] + ')';
+      } else { tab = 'DAY ' + (i + 1); }
+      var steps = pd.steps.map(function (s) {
+        return { title: s.name, kind: s.kind, meal: null, geo: null, mode: 'walk', move: null, time: s.time, place: '', note: '', gmap: null, fromSearch: true, fromAI: true, aiAlias: s.aliasFrom || '' };
+      });
+      var day = { tab: tab, title: pd.theme || '', origin: '출발 지점', hidden_origin: null, steps: steps };
+      var info = null;
+      if (pd.info) {
+        info = {};
+        if (pd.info.food) { info.food = pd.info.food; }
+        if (pd.info.traffic) { info.traffic = pd.info.traffic; }
+        if (pd.info.stay) { info.stay = pd.info.stay; }
+        if (pd.info.notes.length) { info.notes = pd.info.notes.slice(); }
+      }
+      if (day.steps.length && i === p.days.length - 1) {
+        if (p.hotels.length || p.hotelTotal) {
+          day.hotels = p.hotels.map(function (hr) { return { range: hr.range, where: hr.where, budget: hr.budget, checked: false }; });
+          if (p.hotelTotal) { day.hotelTotal = { range: p.hotelTotal.range, where: p.hotelTotal.where, budget: p.hotelTotal.budget }; }
+        }
+      }
+      if (p.freeNotes.length && (i === p.days.length - 1)) {
+        info = info || {};
+        info.notes = (info.notes || []).concat(p.freeNotes);
+      }
+      if (info) { day.info = info; }
+      return day;
+    });
+    /* 마지막 DAY에 일정이 없으면 그 전 DAY에 숙소/마무리 메모를 붙인다 */
+    if (days.length && (p.hotels.length || p.hotelTotal || p.freeNotes.length)) {
+      var last = days[days.length - 1];
+      if (!last.hotels && (p.hotels.length || p.hotelTotal)) {
+        last.hotels = p.hotels.map(function (hr) { return { range: hr.range, where: hr.where, budget: hr.budget, checked: false }; });
+        if (p.hotelTotal) { last.hotelTotal = { range: p.hotelTotal.range, where: p.hotelTotal.where, budget: p.hotelTotal.budget }; }
+      }
+    }
+    return days;
+  }
+  function LIVE_DEPART() { return !!(DATA && validYMD(DATA.depart)); }
+
+  function v1018ApplyAI(p, slotIdx) {
+    if (!p || !p.days.length) { return { ok: false, msg: 'DAY 헤더(1일 차 · 1월 3일 | 테마)를 찾지 못했어요.' }; }
+    v1017PlansNormalize();
+    var plans = DATA.plans;
+    slotIdx = clamp(Math.round(Number(slotIdx)) || 0, 0, V1017_PLAN_SLOTS - 1);
+    var days = v1018AIDaysFromParsed(p);
+    var addedFav = 0, updFav = 0;
+    p.places.forEach(function (pl) { if (v1018AIUpsertFav(pl)) { addedFav += 1; } else { updFav += 1; } });
+    if (p.places.length) {
+      store.set(KEY_FAV, favs);
+      try { refreshFavButtons(); renderFavsScreen(); renderFavMarkers(); renderCalendarScreen(); } catch (eF) { /* 무시 */ }
+    }
+    var wasActive = plans.active;
+    v1017SyncLegsToSlot(plans.active);
+    plans.slots[plans.active].days = clone(DATA.days || []);
+    plans.slots[plans.active].at = Date.now();
+    var replaced = false;
+    if (slotIdx === plans.active) {
+      replaced = !!(plans.slots[plans.active] && plans.slots[plans.active].days);
+      delete plans.slots[plans.active].days;
+      if (!plans.slots[plans.active].name) { plans.slots[plans.active].name = v1017PlanDefaultName(plans.active); }
+      DATA.days = days;
+    } else {
+      var old = plans.slots[slotIdx];
+      replaced = !!(old && Array.isArray(old.days));
+      var nm = (old && old.name) ? old.name : v1017PlanDefaultName(slotIdx);
+      plans.slots[slotIdx] = { name: nm, legs: {}, at: Date.now() };
+      plans.active = slotIdx;
+      DATA.days = days;
+      legModes.legs = {};
+      store.set(KEY_LEG, legModes);
+    }
+    DAYS = DATA.days;
+    state = { day: 0, step: -1 };
+    v1013AppliedDay = -1;
+    if (!DATA.registered) { DATA.registered = true; }
+    if (!String(DATA.title || '').trim() && p.days[0] && p.days[0].theme) { DATA.title = '제주 여행'; }
+    closePlanPanel();
+    v1017RenderPlanBar();
+    commit();
+    v1017SetSheetSeg('stage', true);
+    renderDays();
+    dayEls = all('.days .day');
+    try { travel(null, 'jump', false); } catch (eT) { /* 무시 */ }
+    try { renderHeader(); renderCover(); } catch (eR) { /* 무시 */ }
+    return { ok: true, slot: slotIdx, days: days.length, steps: days.reduce(function (a, d) { return a + d.steps.length; }, 0), addedFav: addedFav, updFav: updFav, replaced: replaced, wasActive: wasActive };
+  }
+
+  /* ---------- DAY 안내 카드(추천 음식/교통/숙박/안내) + 숙소 추천 체크리스트 ---------- */
+  function v1018DayInfoHtml(day, d) {
+    if (!day) { return null; }
+    var info = day.info || null;
+    var hotels = Array.isArray(day.hotels) ? day.hotels : [];
+    var tot = day.hotelTotal || null;
+    if (!info && !hotels.length && !tot) { return null; }
+    var box = el('div', 'day-info');
+    box.setAttribute('data-day-info', String(d));
+    if (info) {
+      if (info.food) { var l1 = el('p', 'day-info-line'); l1.appendChild(el('b', '', '🍽 추천 음식')); l1.appendChild(el('span', '', info.food)); box.appendChild(l1); }
+      if (info.traffic) { var l2 = el('p', 'day-info-line'); l2.appendChild(el('b', '', '🚌 교통')); l2.appendChild(el('span', '', info.traffic)); box.appendChild(l2); }
+      if (info.stay) { var l3 = el('p', 'day-info-line'); l3.appendChild(el('b', '', '🏨 숙박')); l3.appendChild(el('span', '', info.stay)); box.appendChild(l3); }
+      (info.notes || []).forEach(function (n) { box.appendChild(el('p', 'day-info-note', '📝 ' + n)); });
+    }
+    if (hotels.length || tot) {
+      box.appendChild(el('p', 'day-info-h', '🏨 숙소 최종 추천 · 체크리스트'));
+      hotels.forEach(function (hr, i) {
+        var row = el('label', 'hotel-row' + (hr.checked ? ' checked' : ''));
+        var cb = doc.createElement('input');
+        cb.type = 'checkbox';
+        cb.setAttribute('data-v18-hotel-check', d + ':' + i);
+        cb.checked = !!hr.checked;
+        cb.setAttribute('aria-label', hr.range + ' ' + hr.where + ' 숙소 확정 체크');
+        row.appendChild(cb);
+        row.appendChild(el('span', 'hr-range', hr.range));
+        row.appendChild(el('span', 'hr-where', hr.where));
+        row.appendChild(el('span', 'hr-budget', hr.budget));
+        box.appendChild(row);
+      });
+      if (tot) { box.appendChild(el('p', 'hotel-total', '합계 · ' + tot.where + ' · ' + tot.budget)); }
+    }
+    return box;
+  }
+  function v1018ToggleHotel(key, checked) {
+    var sp = String(key || '').split(':');
+    var d = Number(sp[0]), i = Number(sp[1]);
+    var day = DAYS[d];
+    if (!day || !Array.isArray(day.hotels) || !day.hotels[i]) { return; }
+    day.hotels[i].checked = !!checked;
+    commit();
+    showToast(checked ? ('✓ 숙소 확정 · ' + day.hotels[i].range + ' ' + day.hotels[i].where) : ('숙소 체크 해제 · ' + day.hotels[i].range), 1700);
+  }
+
+  /* ---------- 모달 ---------- */
+  var v1018AI = { parsed: null, slot: 1 };
+  function v1018AIRenderPlanOptions() {
+    var sel = byId('ai-plan-select');
+    if (!sel) { return; }
+    v1017PlansNormalize();
+    var plans = DATA.plans;
+    sel.textContent = '';
+    for (var i = 0; i < V1017_PLAN_SLOTS; i += 1) {
+      var on = i === plans.active;
+      var saved = v1017PlanSaved(i);
+      var nm = v1017PlanName(i);
+      var o = doc.createElement('option');
+      o.value = String(i);
+      o.textContent = '플랜 ' + (i + 1) + ' · ' + nm + (on ? ' (사용 중)' : (saved ? ' (저장됨 · 덮어쓰기)' : ' (빈 슬롯)'));
+      sel.appendChild(o);
+    }
+    var pick = v1018AI.slot;
+    if (pick === plans.active) { pick = (plans.active + 1) % V1017_PLAN_SLOTS; }
+    if (pick < 0 || pick >= V1017_PLAN_SLOTS) { pick = 0; }
+    sel.value = String(pick);
+    v1018AIPlanNote();
+  }
+  function v1018AIPlanNote() {
+    var sel = byId('ai-plan-select'); var note = byId('ai-plan-note');
+    if (!sel || !note) { return; }
+    v1017PlansNormalize();
+    var i = Number(sel.value) || 0;
+    var plans = DATA.plans;
+    if (i === plans.active) { note.textContent = '지금 사용 중인 플랜 ' + (i + 1) + '의 일정을 이 AI 추천으로 바꿔요. 다른 플랜을 고르면 기존 플랜 ' + (plans.active + 1) + '은 그대로 보존돼요.'; }
+    else if (v1017PlanSaved(i)) { note.textContent = '저장된 플랜 ' + (i + 1) + ' 「' + v1017PlanName(i) + '」의 일정을 이 AI 추천으로 바꿔요. (플랜 ' + (plans.active + 1) + '은 그대로)' }
+    else { note.textContent = '빈 슬롯 플랜 ' + (i + 1) + '에 새로 저장해요. 지금 보는 플랜 ' + (plans.active + 1) + '은 그대로 남아요.'; }
+    var btn = byId('ai-apply-btn');
+    if (btn) { btn.textContent = '플랜 ' + (i + 1) + '에 저장'; }
+  }
+  function openAIPaste() {
+    var box = byId('ai-modal');
+    if (!box) { return; }
+    v1018AI.parsed = null;
+    v1018AIRenderPlanOptions();
+    var pv = byId('ai-preview');
+    if (pv) { pv.hidden = true; pv.innerHTML = ''; }
+    var ar = byId('ai-apply-row');
+    if (ar) { ar.hidden = true; }
+    var msg = byId('ai-msg');
+    if (msg) { msg.textContent = ''; msg.className = 'ai-msg'; }
+    box.classList.add('open');
+    var panel = box.querySelector('.modal-panel');
+    if (panel) { panel.scrollTop = 0; }
+    syncInert();
+    navRecord();
+    var ta = byId('ai-text');
+    if (ta) { try { ta.focus({ preventScroll: true }); } catch (e1) { /* 무시 */ } }
+  }
+  function closeAIPaste() {
+    var box = byId('ai-modal');
+    if (!box || !box.classList.contains('open')) { return; }
+    box.classList.remove('open');
+    syncInert();
+    navRecord();
+  }
+  function v1018AIParseNow() {
+    var ta = byId('ai-text');
+    var msg = byId('ai-msg');
+    var text = ta ? String(ta.value || '') : '';
+    var p = v1018AIParse(text);
+    var c = v1018AICounts(p);
+    var pv = byId('ai-preview');
+    var ar = byId('ai-apply-row');
+    if (!p.days.length && !p.places.length && !p.hotels.length) {
+      v1018AI.parsed = null;
+      pv.hidden = true; pv.innerHTML = ''; ar.hidden = true;
+      if (msg) { msg.textContent = '파싱할 내용을 찾지 못했어요. 「1일 차 · 1월 3일 | 테마」와 「• 14:00 장소명」 형식이 들어 있는지 확인해 주세요.'; msg.className = 'ai-msg err'; }
+      return false;
+    }
+    v1018AI.parsed = p;
+    var slot = Number((byId('ai-plan-select') || {}).value) || 0;
+    pv.innerHTML = v1018AIPreviewHtml(p, slot);
+    pv.hidden = false;
+    ar.hidden = false;
+    if (msg) { msg.textContent = '✓ 미리보기 완료 · DAY ' + c.days + '개 · 일정 ' + c.steps + '개 · 추천 장소 ' + c.places + '곳 · 숙소 ' + c.hotels + '건'; msg.className = 'ai-msg'; }
+    return true;
+  }
+  function initV1018AI() {
+    var box = byId('ai-modal');
+    if (box) {
+      box.addEventListener('click', function (ev) {
+        if (ev.target === box) { closeAIPaste(); }
+        var t = ev.target;
+        if (t && t.closest && t.closest('#ai-close')) { closeAIPaste(); }
+      });
+    }
+    var sel = byId('ai-plan-select');
+    if (sel) { sel.addEventListener('change', function () { if (v1018AI.parsed) { var pv = byId('ai-preview'); if (pv) { pv.innerHTML = v1018AIPreviewHtml(v1018AI.parsed, Number(sel.value) || 0); } } v1018AIPlanNote(); }); }
+    byId('ai-parse-btn').addEventListener('click', function () { v1018AIParseNow(); });
+    byId('ai-clear-btn').addEventListener('click', function () {
+      var ta = byId('ai-text'); if (ta) { ta.value = ''; }
+      v1018AI.parsed = null;
+      var pv = byId('ai-preview'); if (pv) { pv.hidden = true; pv.innerHTML = ''; }
+      var ar = byId('ai-apply-row'); if (ar) { ar.hidden = true; }
+      var msg = byId('ai-msg'); if (msg) { msg.textContent = ''; }
+    });
+    byId('ai-apply-btn').addEventListener('click', function () {
+      if (!v1018AI.parsed) { v1018AIParseNow(); }
+      if (!v1018AI.parsed) { return; }
+      var slot = Number((byId('ai-plan-select') || {}).value) || 0;
+      var r = v1018ApplyAI(v1018AI.parsed, slot);
+      var msg = byId('ai-msg');
+      if (!r.ok) { if (msg) { msg.textContent = r.msg; msg.className = 'ai-msg err'; } return; }
+      closeAIPaste();
+      showToast('✨ 플랜 ' + (r.slot + 1) + '에 저장 · DAY ' + r.days + '개 · 일정 ' + r.steps + '개 · 즐겨찾기 +' + r.addedFav + (r.updFav ? ' / 추천 이유 갱신 ' + r.updFav : ''), 3200);
+    });
+    try { window.__tp1018Parse = v1018AIParse; window.__tp1018Counts = v1018AICounts; } catch (eX) { /* 무시 */ }
+    ['quick-ai-btn', 'plan-ai-btn', 's-ai-btn'].forEach(function (id) {
+      var b = byId(id);
+      if (b) { b.addEventListener('click', function () { openAIPaste(); }); }
+    });
+  }
+
   function main() {
     doc.documentElement.classList.add('js-app');
     loadStateFromStorage();
@@ -21209,6 +22778,8 @@ var TripStore = (function () {
     initV1015();
     initV1016();
     initV1017();
+    initV1018();
+    initV1018AI();
   }
   main();
 }());
