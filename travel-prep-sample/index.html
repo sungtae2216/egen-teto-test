@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-GMe2H6MMqmD8X+Hjc0XU4mSdGVbo4H82PWaF7iH9leo='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-q/JBv3zp0dz4dihxxYKOxhDYmcnmofxwKX/36xImMQw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4120,7 +4120,7 @@ html.v27-dark #sheet .bud-pp { background: var(--v27-blue-soft) !important; colo
 <div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
   <div class="modal-panel ai-panel">
     <div class="modal-head">
-      <div><p class="setup-kicker">AI RECOMMEND · V10.27</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <div><p class="setup-kicker">AI RECOMMEND · V10.27.1</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
       <button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button>
     </div>
     <div id="ai-body">
@@ -8971,6 +8971,7 @@ var TripStore = (function () {
       display_name: [name, addr].filter(Boolean).join(', ') + (phone ? ' · ' + phone : ''),
       addrText: addr, phone: phone, placeUrl: String(d.place_url || '').trim(),
       categoryName: String(d.category_name || ''), addressName: String(d.address_name || '').trim(),
+      groupCode: String(d.category_group_code || '').trim(),
       source: 'kakao'
     };
   }
@@ -10943,9 +10944,9 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.27';
+  var APP_VERSION = 'v10.27.1';
   var APP_VERSION_DATE = '2026-12-26';
-  var APP_VERSION_TIME = '23:18';
+  var APP_VERSION_TIME = '23:53';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -13855,7 +13856,7 @@ var TripStore = (function () {
      — 캐시: 메모리(v10PlaceMem) + localStorage('travel-prep:v10:placeInfoCache', TTL 7일, 최대 200건)
      — 사용자가 직접 올린 사진(사진첩 캡션·도장 인증 사진)이 있으면 그 사진을 먼저 보여 준다.
      ======================================================================== */
-  var V10_PLACE_INFO_KEY = 'travel-prep:v10.21:placeInfoCache';
+  var V10_PLACE_INFO_KEY = 'travel-prep:v10.27.1:placeInfoCache';
   var V10_PLACE_INFO_TTL = 7 * 24 * 60 * 60 * 1000;
   var V10_PLACE_INFO_MAX = 200;
   var V10_PLACE_INFO_API = 'https://travel-naver-proxy.vercel.app/api/place-info';
@@ -13939,7 +13940,7 @@ var TripStore = (function () {
     v10PlacePending[key] = [cb];
     var region = v10PlaceRegion();
     var q = (region ? region + ' ' : '') + name;
-    var url = V10_PLACE_INFO_API + '?q=' + encodeURIComponent(q) + '&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(v10PlaceType(cat)) + (kcat ? '&cat=' + encodeURIComponent(kcat) : '') + (addr ? '&address=' + encodeURIComponent(addr) : '') + '&r=1021';
+    var url = V10_PLACE_INFO_API + '?q=' + encodeURIComponent(q) + '&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(v10PlaceType(cat)) + (kcat ? '&cat=' + encodeURIComponent(kcat) : '') + (addr ? '&address=' + encodeURIComponent(addr) : '') + '&r=10271';
     var settled = false;
     function finish(entry) {
       if (settled) { return; }
@@ -14124,7 +14125,7 @@ var TripStore = (function () {
         wrap.setAttribute('data-pinfo-state', (userSrc ? 'ready' : 'empty'));
         return;
       }
-      var tagline = String(entry.tagline || '').trim();
+      var tagline = String((typeof v1027FixTaglineRegion === 'function' ? v1027FixTaglineRegion(entry.tagline, addr) : entry.tagline) || '').trim();
       var summary = String(entry.summary || '').trim();
       var hls = Array.isArray(entry.highlights) ? entry.highlights.map(function (x) { return String(x || '').trim(); }).filter(Boolean) : [];
       var hlabel = String(entry.highlightsLabel || '').trim() || ((entry.kind === 'spot' || cat === 'sight') ? '특징' : '대표 메뉴');
@@ -26123,7 +26124,7 @@ function initV1021() {
   /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
   v1021SetAISaveVisible(false);
   if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27'; } } catch (eV) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27.1'; } } catch (eV) { /* 무시 */ }
   try {
     window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
   } catch (eX) { /* 무시 */ }
@@ -27489,7 +27490,7 @@ function v1024DiyBuildModal() {
   DIY_PALETTE.forEach(function (c) { pal += '<button type="button" class="diy-sw" data-diy-color="' + c + '" style="background:' + c + '" aria-label="색 ' + c + '"></button>'; });
   m.innerHTML =
     '<div class="modal-panel diy-panel">' +
-      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.27</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
+      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.27.1</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
       '<button type="button" class="modal-close" id="diy-close" aria-label="닫기">×</button></div>' +
       '<div id="diy-body">' +
         '<div class="diy-row">' +
@@ -29672,7 +29673,8 @@ function v1026PlaceSearchRow(o) {
   top.appendChild(el('b', '', o.name));
   if (o.dup) { top.appendChild(placeDupBadgeNode(o.dup)); }
   info.appendChild(top);
-  if (o.full) { info.appendChild(el('span', 'v26-sr-addr', o.full)); }
+  var addrLine = (typeof v1027StripDupPlaceName === 'function') ? v1027StripDupPlaceName(o.full, o.name) : o.full;
+  if (addrLine) { info.appendChild(el('span', 'v26-sr-addr', addrLine)); }
   if (o.coordText) { info.appendChild(el('small', '', o.coordText)); }
   li.appendChild(info);
   var btns = el('div', 'v26-sr-btns');
@@ -29716,7 +29718,7 @@ function initV1026() {
   try { v1026LoadFavLists(); } catch (e0) { /* 무시 */ }
   try { v1026SanitizeFavLists(); } catch (e1) { /* 무시 */ }
   try { v1026EnsureListSheetDom(); } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27.1'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1026 = {
       decorateHome: v1026DecorateHome,
@@ -30131,6 +30133,68 @@ function v1027AddSearchResult(name, addr, geo, r, kind) {
     return false;
   }
 }
+/* ---------- v10.27.1: 검색 결과 지역·카테고리 핫픽스 ---------- */
+/* 결과 자체의 카카오 카테고리(음식점 > 한식 · 카페 · 숙박 · 관광,명소 …)로 배지·즐겨찾기 색·일정 종류를 정한다.
+   현재 여행지 카테고리 칩(setup.cat)으로 덮지 않는다 — 제주 여행 중 검색한 서울 식당이 '명소' 배지로 뜨던 문제. */
+function v1027ResultMeta(r, fallbackKind) {
+  var ck = '';
+  try { ck = kakaoCatToKey((r && r.categoryName) || '', (r && (r.groupCode || r.categoryGroupCode)) || ''); } catch (e0) { ck = ''; }
+  if (ck === 'food') { return { fav: 'food', kind: 'food', label: '식당' }; }
+  if (ck === 'cafe') { return { fav: 'cafe', kind: 'food', label: '카페' }; }
+  if (ck === 'sight') { return { fav: 'sight', kind: 'sight', label: '명소' }; }
+  if (ck === 'stay') { return { fav: 'stay', kind: 'stay', label: '숙소' }; }
+  if (ck === 'shop') { return { fav: 'shop', kind: 'shop', label: '쇼핑' }; }
+  var fk = fallbackKind || 'sight';
+  return { fav: favCatOfKind(fk), kind: fk, label: catInfo(fk)[1] };
+}
+/* 주소(도로명·지번)에서 한국 시·도(+시·군·구)만 뽑는다 — '서울 양천구', '제주 서귀포시', '경기' … (해외·주소 없음 = '') */
+var V10271_SIDO = {
+  '서울특별시': '서울', '서울': '서울', '부산광역시': '부산', '부산': '부산', '대구광역시': '대구', '대구': '대구',
+  '인천광역시': '인천', '인천': '인천', '광주광역시': '광주', '광주': '광주', '대전광역시': '대전', '대전': '대전',
+  '울산광역시': '울산', '울산': '울산', '세종특별자치시': '세종', '세종': '세종', '경기도': '경기', '경기': '경기',
+  '강원특별자치도': '강원', '강원도': '강원', '강원': '강원', '충청북도': '충북', '충북': '충북',
+  '충청남도': '충남', '충남': '충남', '전북특별자치도': '전북', '전라북도': '전북', '전북': '전북',
+  '전라남도': '전남', '전남': '전남', '경상북도': '경북', '경북': '경북', '경상남도': '경남', '경남': '경남',
+  '제주특별자치도': '제주', '제주도': '제주', '제주': '제주'
+};
+function v1027AddrRegion(addr) {
+  var parts = String(addr || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) { return ''; }
+  var i = parts[0] === '대한민국' ? 1 : 0;
+  var sido = V10271_SIDO[parts[i] || ''] || '';
+  if (!sido) { return ''; }
+  var gungu = '';
+  for (var k = i + 1; k < parts.length && k <= i + 3; k += 1) {
+    var p = parts[k] || '';
+    if (/(특별시|광역시)$/.test(p)) { continue; }
+    if (/(시|군|구)$/.test(p)) { gungu = p; break; }
+    if (/(읍|면|동|로|길)$/.test(p)) { break; }
+  }
+  return (sido + (gungu ? ' ' + gungu : '')).trim();
+}
+/* 요약 첫머리에 현재 여행지 이름('제주 …')이 남아 있는데 장소 주소가 다른 지역이면 주소 지역으로 바꾼다
+   — '제주 한식당' → '서울 양천구 한식당' (프록시 수정 전 응답·이전 캐시 방어) */
+function v1027FixTaglineRegion(tag, addr) {
+  var t = String(tag || '').trim();
+  var reg = v1027AddrRegion(addr);
+  if (!t || !reg) { return t; }
+  var m = t.match(/^(\S+)\s+(.+)$/);
+  if (!m) { return t; }
+  var head = V10271_SIDO[m[1]] || '';
+  if (!head) { return t; }
+  if (head === reg.split(' ')[0]) { return t; }
+  return reg + ' ' + m[2];
+}
+/* 주소 줄 앞에 장소명이 이미 붙어 있으면 뗀다 — '목담 염창역점, 서울 양천구 목동중앙북로 85' → '서울 양천구 목동중앙북로 85' */
+function v1027StripDupPlaceName(full, name) {
+  var f = String(full || '').trim();
+  var n = String(name || '').trim();
+  if (!f || !n || f.indexOf(n) !== 0) { return f; }
+  var rest = f.slice(n.length);
+  if (!/^\s*[,·]\s*/.test(rest)) { return f; }
+  rest = rest.replace(/^\s*[,·]\s*/, '').trim();
+  return rest || f;
+}
 function v1027RunSearch(q) {
   q = String(q || '').trim();
   if (!q) { return; }
@@ -30160,26 +30224,30 @@ function v1027RunSearch(q) {
       if (!isFinite(lat) || !isFinite(lon)) { return; }
       if (n >= 12) { return; }
       n += 1;
-      var full = String(r.display_name || r.name || '');
-      var parts = full.split(/\s*,\s*/);
-      var name = r.name || parts[0] || q;
+      var name = r.name || String(r.display_name || '').split(/\s*,\s*/)[0] || q;
       var addr = placeTextFromResult(r);
+      /* v10.27.1: 주소 줄에 장소명을 겹쳐 쓰지 않는다 — '목담 염창역점, 서울 양천구 …' → '서울 양천구 … · 0507-…' */
+      var full = [addr, String(r.phone || '').trim()].filter(Boolean).join(' · ');
+      if (!full) { full = String(r.display_name || ''); }
+      full = v1027StripDupPlaceName(full, name);
+      /* v10.27.1: 배지·즐겨찾기 색·일정 종류는 결과 자체의 카카오 카테고리 기준 (setup.cat 덮어쓰기 제거) */
+      var meta = v1027ResultMeta(r, kind);
       var geo = [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6];
       var dup = placeDupCheck({ name: name, address: addr, geo: geo, placeUrl: r.placeUrl || '', kakaoId: r.id || '', phone: r.phone || '' });
       pts.push(geo);
       var li = placeSearchRow({
-        v26: true, name: name, full: full, coordText: lat.toFixed(5) + ', ' + lon.toFixed(5), catLabel: catInfo(kind)[1], dup: dup,
-        onAdd: function () { v1027ViaAddRow(li, name, addr, geo, r, kind); },
-        favData: { name: name, place: addr, geo: geo, cat: favCatOfKind(kind), phone: r.phone || '', placeUrl: r.placeUrl || '', kakaoId: r.id || '', kakaoCat: r.categoryName || '' },
+        v26: true, name: name, full: full, coordText: lat.toFixed(5) + ', ' + lon.toFixed(5), catLabel: meta.label, dup: dup,
+        onAdd: function () { v1027ViaAddRow(li, name, addr, geo, r, meta.kind); },
+        favData: { name: name, place: addr, geo: geo, cat: meta.fav, phone: r.phone || '', placeUrl: r.placeUrl || '', kakaoId: r.id || '', kakaoCat: r.categoryName || '' },
         fav: null
       });
       var ph = doc.createElement('span');
       ph.className = 'v27s-photo'; ph.setAttribute('aria-hidden', 'true');
-      ph.textContent = V10_PLACE_FB[favCatOfKind(kind)] || '📍';
+      ph.textContent = V10_PLACE_FB[meta.fav] || '📍';
       li.insertBefore(ph, li.firstChild);
       list.appendChild(li);
       try {
-        v10PlaceFetch(name, favCatOfKind(kind), function (entry) {
+        v10PlaceFetch(name, meta.fav, function (entry) {
           if (!entry || !li.isConnected) { return; }
           var urls = v10PlaceImgList(entry);
           if (urls && urls.length) {
@@ -30187,7 +30255,7 @@ function v1027RunSearch(q) {
             im.onerror = function () { this.onerror = null; try { this.remove(); } catch (eR) { /* 무시 */ } };
             ph.textContent = ''; ph.appendChild(im);
           }
-          var tag = String(entry.tagline || '').trim();
+          var tag = v1027FixTaglineRegion(entry.tagline, addr);
           if (tag) {
             var info = li.querySelector('.v26-sr-info');
             if (info && !info.querySelector('.v27s-tag')) { var s = doc.createElement('span'); s.className = 'v27s-tag'; s.textContent = tag; info.appendChild(s); }
@@ -30653,10 +30721,10 @@ function initV1027() {
   setTimeout(v1027SyncSheet, 160);
   setTimeout(function () { v1027SyncSheet(); try { if (curTab === 'favs') { v1027FavsRefit(); } } catch (e11) { /* 무시 */ } }, 520);
   try { v1027FullObserver(); } catch (e12) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27'; } } catch (e13) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27.1'; } } catch (e13) { /* 무시 */ }
   try {
     window.__tp1027 = {
-      version: 'v10.27',
+      version: 'v10.27.1',
       theme: function () { return V1027.theme; },
       setTheme: function (t) { return v1027SetTheme(t, true); },
       sheet: function () { var m = v1027SheetMetrics(); return { mode: m.mode, h: V1027.sheetH, minH: m.minH, midH: m.midH, maxH: m.maxH, navH: m.navH }; },
@@ -30671,7 +30739,11 @@ function initV1027() {
       favFiltered: function () { return v1027FavFiltered().map(function (f) { return { id: f.id, name: f.name }; }); },
       coast: function () { return { fixed: V1027.coastFixed, dict: V1024_JEJU_PLACES['자구리공원'] }; },
       fixCoast: v1027FixCoastGeo,
-      planLabel: function () { return V1027.planLabel; }
+      planLabel: function () { return V1027.planLabel; },
+      resultMeta: v1027ResultMeta,
+      addrRegion: v1027AddrRegion,
+      fixTagline: v1027FixTaglineRegion,
+      stripDupPlaceName: v1027StripDupPlaceName
     };
   } catch (e14) { /* 무시 */ }
 }
