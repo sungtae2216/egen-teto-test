@@ -448,3 +448,15 @@
 - **스크린샷**(`attachments/2026-12-27/`): `tp-v10321-hair-outfit-proof.png` (2남+2여 × 기본머리+헤어 2종 × 패션 f1·겨울 w1·겨울 여행룩 t1·t5 = 48칸 합성 증거 시트) · `tp-v10321-hat-rule-proof.png` (모자 규칙 시트) · `tp-v10321-live-m-hair-combo.png` · `tp-v10321-live-f-hair-combo.png`.
 - **한계(정직하게)**: 여성 캐릭터의 턱 아래로 내려오는 긴 머리는 턱선 아래를 옷 스프라이트에서 가져오므로 — 겨울·겨울 여행룩은 기존 v10.30·v10.32 겨울 옷처럼 턱선에서 끝나고(합성된 상단만 선택 헤어), 패션 옷은 옷 스프라이트에 구워진 기본 머리 길이를 따라간다(머리카락 색·앞머리·정수리·포니테일 위치는 선택 헤어대로 바뀜). 턱 아래 머리카락까지 자동 분리·재합성은 색 분류 오차로 옷 침범이 생겨 이번 판에서는 넣지 않았다.
 - **패치/소스**: `work/travel-prep-build/patch_v10321.py` · `v10321/{v10321.css,v10321.js}` · `v10321/template_v1032.html.bak`(백업) · `make_proof_v10321.py` · `test_v10321.py`.
+
+## v10.33.1 (2026-12-27) — 🧸 앱 아이콘 교체 (16-bit 픽셀 곰 + 노란 캐리어 + 네이비 백팩 + 코랄 핀)
+
+- **아이콘 교체**: 사용자 승인 `pixel3` 원본(`/workspace/downloads/tp-app-icon-bear-suitcase-pixel3.png`, 1024×1024 RGB · 128×128 아트 그리드 @8px)으로 PWA 아이콘 전부 교체 — 민트-크림 배경 풀블리드(라운드·테두리 없음).
+  - **스마트 센터크롭 960×960**(64,40)–(1024,1000): 콘텐츠 바운딩박스 x231..903·y102..940 → 중심 52.4%·50.4%, 여백 위 6.5%·아래 6.3%·왼쪽 17.4%·오른쪽 12.6% (비니 폼폼·카메라·백팩·코랄 핀 모두 잘림 0).
+  - 리사이즈: BOX(영역 평균) 512/192/180/64 — 16-bit 픽셀 블록 유지 · 32 파비콘만 LANCZOS.
+- **파일·크기**: `apple-touch-icon.png` 180×180 · `icon-192.png` 192×192 (신규) · `icon-512.png` 512×512 · `favicon-64.png` 64×64 (신규) · `favicon-32.png` 32×32 (신규). 전부 RGB PNG.
+- **캐시버스팅 `?v=10.33.1`**: `<link rel="manifest">` · `<link rel="apple-touch-icon" sizes="180x180">` · `<link rel="icon" sizes="32x32|64x64">`(기존 apple-touch-icon 링크를 파비콘으로 교체) · `manifest.webmanifest` icons(180 any · 192 any · 512 any · 512 maskable). `template.html` 도 같은 내용으로 패치(다음 빌드도 유지).
+- **버전·검증**: `APP_VERSION='v10.33.1'` · `DotChar.VERSION='v10.33.1'` · `version.json` `{"version":"v10.33.1","date":"2026-12-27","updatedAt":"2026-12-27 21:16"}`. `work/travel-prep-build/test_v10331_icon.py` — **로컬 16/16 PASS · 라이브 16/16 PASS** (version.json · manifest icons · head links · APP_VERSION/훅 · 5개 아이콘 HTTP 200 + PNG 크기 · 콘솔/페이지 오류 0 · HTTP ≥400/실패 0).
+- **스크린샷**(`attachments/2026-12-27/`): `tp-v10331-icon-preview.png` (다크 iOS 폴더 스쿼클 마스크 + `여행플래너` 라벨, 라이브 `apple-touch-icon.png?v=10.33.1` 로드).
+- **패치/소스**: `work/travel-prep-build/patch_v10331_icon.py` · `v10331/template_v1033.html.bak`(백업) · `make_proof_v10331.py` · `test_v10331_icon.py` · 로그 `v10331/test_v10331_{local,live}.log`.
+- **참고**: manifest 의 `maskable` 512 는 기존과 같이 같은 `icon-512.png` 를 쓴다(안드로이드 원형 마스크에서는 비니 꼭대기·핀 끝이 살짝 잘릴 수 있음 · iOS 스쿼클은 영향 없음). 앱 기능·OCR·스프라이트·합성 로직 변경 0.
