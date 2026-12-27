@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-hUilfE45U3WZr3sqZUC//dBW7lJAcJlZH58dmjk4o40='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-T7xB8UvHF9iDXNch4d0BhWtKtV4Az6hlr45KFHU3Sow='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="여행 플래너">
-<meta name="application-name" content="여행 플래너">
+<meta name="apple-mobile-web-app-title" content="트립온">
+<meta name="application-name" content="트립온">
 <meta name="mobile-web-app-capable" content="yes">
-<title>여행 플래너</title>
-<link rel="manifest" href="manifest.webmanifest?v=10.33.1">
+<title>트립온</title>
+<link rel="manifest" href="manifest.webmanifest?v=10.34">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=10.33.1">
@@ -4601,6 +4601,47 @@ html.v27-dark .focr-rej-item[data-frej-fixed="1"] .focr-rej-edit { background: #
 .v22-chip.v321-chip-hat, .v30-chip.v321-chip-hat, .v32-chip.v321-chip-hat { position: relative; }
 .v22-chip.v321-chip-hat::after, .v30-chip.v321-chip-hat::after, .v32-chip.v321-chip-hat::after { content: '🧢'; position: absolute; top: 1px; right: 2px; font-size: 0.62rem; line-height: 1; pointer-events: none; }
 </style>
+<style id="v1034-css">
+/* ========================================================================
+   v10.34: 즐겨찾기 필터 결과 막대 · 전화번호·공식명 채우기 버튼 · 필터 모달
+   · 필터 모달은 body에 붙는 fixed 오버레이(z 1600) — 하단 탭바(z 60)보다 위
+   ======================================================================== */
+.v1034-fbar { display: flex; align-items: center; gap: 6px; margin: 2px 0 2px; padding: 7px 9px; border-radius: 12px; background: var(--v27-blue-soft); border: 1px solid var(--v27-blue); }
+.v1034-fcount { flex: none; font-size: 0.8rem; font-weight: 900; color: var(--v27-blue); }
+.v1034-fsum { flex: 1 1 auto; min-width: 0; font-size: 0.68rem; font-weight: 700; color: var(--v27-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v1034-freset { flex: none; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--v27-blue); background: var(--v27-blue); color: #fff; font-size: 0.68rem; font-weight: 800; }
+.v1034-freset:active { transform: translateY(1px); }
+.v1034-bfrow { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 2px; }
+.v1034-bfrow span { font-size: 0.68rem; font-weight: 700; color: var(--v27-sub); }
+.v1034-bfbtn { flex: none; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px dashed var(--v27-blue); background: var(--v27-card); color: var(--v27-blue); font-size: 0.68rem; font-weight: 800; white-space: nowrap; }
+.v1034-bfbtn:active { transform: translateY(1px); }
+.v34fm { position: fixed; inset: 0; z-index: 1600; display: flex; flex-direction: column; justify-content: flex-end; }
+.v34fm[hidden] { display: none !important; }
+.v34fm-back { position: absolute; inset: 0; background: rgba(9, 18, 36, 0.5); }
+.v34fm-panel { position: relative; background: #fff; color: #101827; border-radius: 22px 22px 0 0; max-height: 86vh; display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(15, 28, 52, 0.28); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+.v34fm-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 14px 16px 4px; }
+.v34fm-head h2 { margin: 0; font-size: 1.05rem; font-weight: 900; letter-spacing: -0.02em; }
+.v34fm-live { margin-left: auto; font-size: 0.72rem; font-weight: 900; color: #2563eb; background: rgba(37, 99, 235, 0.11); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.v34fm-x { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #f1f5fb; color: #5b6b83; font-size: 14px; font-weight: 900; }
+.v34fm-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 6px 16px 10px; display: grid; gap: 14px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.v34fm-sub h3 { margin: 0 0 7px; font-size: 0.84rem; font-weight: 900; color: #101827; }
+.v34fm-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.v34fm-chip { border: 1.5px solid #d5dfef; background: #fff; border-radius: 999px; padding: 8px 13px; min-height: 40px; font-size: 0.82rem; font-weight: 800; color: #5b6b83; }
+.v34fm-chip.on { border-color: #ff3b6b; background: #ff3b6b; color: #fff; }
+.v34fm-chip:active { transform: translateY(1px); }
+.v34fm-foot { flex: none; display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 8px; padding: 10px 16px 12px; border-top: 1px solid rgba(15, 30, 60, 0.10); background: #fff; }
+.v34fm-btn { min-height: 48px; border-radius: 14px; border: 1.5px solid #d5dfef; background: #fff; color: #101827; font-size: 0.92rem; font-weight: 800; }
+.v34fm-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+.v34fm-btn:active { transform: translateY(1px); }
+html.v27-dark .v34fm-panel { background: #1c1f26; color: #f1f4f8; }
+html.v27-dark .v34fm-head h2, html.v27-dark .v34fm-sub h3 { color: #f1f4f8; }
+html.v27-dark .v34fm-x { background: #2e3442; color: #9aa5b7; }
+html.v27-dark .v34fm-chip { background: #262a34; border-color: #2e3542; color: #9aa5b7; }
+html.v27-dark .v34fm-chip.on { border-color: #ff3b6b; background: #ff3b6b; color: #fff; }
+html.v27-dark .v34fm-foot { background: #1c1f26; border-top-color: rgba(255, 255, 255, 0.10); }
+html.v27-dark .v34fm-btn { background: #262a34; border-color: #2e3542; color: #f1f4f8; }
+html.v27-dark .v34fm-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -4635,7 +4676,7 @@ html.v27-dark .focr-rej-item[data-frej-fixed="1"] .focr-rej-edit { background: #
 <div class="cover" id="cover">
   <div class="cover-inner">
     <div class="cover-top">
-      <span class="brand"><span class="brand-mark"><svg class="ic" style="width:18px;height:18px"><use href="#ic-flight"/></svg></span>여행 플래너</span>
+      <span class="brand"><span class="brand-mark"><svg class="ic" style="width:18px;height:18px"><use href="#ic-flight"/></svg></span>트립온</span>
       <span class="cover-tags"><span class="cover-party" id="cover-party" hidden></span><span class="cover-badge" id="cover-badge">NEW TRIP</span></span>
     </div>
     <header class="cover-head">
@@ -4791,7 +4832,7 @@ html.v27-dark .focr-rej-item[data-frej-fixed="1"] .focr-rej-edit { background: #
   </nav>
 </div>
 
-<div class="home-hub" id="home-hub" hidden aria-label="여행 플래너 홈">
+<div class="home-hub" id="home-hub" hidden aria-label="트립온 홈">
   <div class="hh-bg" id="hh-bg" aria-hidden="true"></div>
   <div class="hh-scroll" id="hh-scroll">
     <div class="hh-view" id="hh-view-home"></div>
@@ -4955,7 +4996,7 @@ html.v27-dark .focr-rej-item[data-frej-fixed="1"] .focr-rej-edit { background: #
 <div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
   <div class="modal-panel ai-panel">
     <div class="modal-head">
-      <div><p class="setup-kicker">AI RECOMMEND · V10.33.1</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <div><p class="setup-kicker">AI RECOMMEND · V10.34</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
       <div class="v28-mtools"><button type="button" class="v28-help-btn" id="ai-help-btn" data-v28-help="ai-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="ai-help">!</button><button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button></div>
     </div>
     <div class="v28-help" id="ai-help" hidden>
@@ -5276,7 +5317,7 @@ html.v27-dark .focr-rej-item[data-frej-fixed="1"] .focr-rej-edit { background: #
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" integrity="sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F" crossorigin="anonymous"></script>
 <script type="application/json" id="trip-data">{"id":"my-trip","registered":false,"title":"","subtitle":"","people":"","partyType":"","partyCount":0,"region":"","center":null,"depart":"","ret":"","summary":"","stay":null,"sampleInfo":false,"days":[{"tab":"DAY 1","title":"","origin":"출발 지점","hidden_origin":null,"steps":[]}],"quest":[]}</script>
-<script id="app-js">/* 여행 플래너: Leaflet 지도, 새로 만든 20×20 도트 사람 캐릭터(DotChar), 핀·이동 선·거리 라벨, 검색 등록, 네이버·카카오 지도 링크. */
+<script id="app-js">/* 트립온(TripOn): Leaflet 지도, 새로 만든 20×20 도트 사람 캐릭터(DotChar), 핀·이동 선·거리 라벨, 검색 등록, 네이버·카카오 지도 링크. */
 /* 100% 자체 제작 도트(픽셀) 사람 캐릭터 생성기 v9: 20×20 격자, shape-rendering="crispEdges".
    연령대 10대·20대·30대·40대·50대·60대·70대 이상, 헤어 스타일/색·피부 톤·눈/입 표정·안경·수염·볼터치·
    상의/하의/신발/소지품 선택, 꾸미기 아이템(모자·선글라스·목도리·배낭/카메라·배지·배경 오라)을 그린다.
@@ -9559,7 +9600,7 @@ var TripStore = (function () {
   return { create: create, pickIndex: pickIndex, withKey: withKey, without: without };
 }());
 
-/* 여행 플래너 본체: 표지 → DAY 탭 → 지도 → 스테이지 진행 → 일정 편집·장소 검색 → 예약 체크리스트 */
+/* 트립온 본체: 표지 → DAY 탭 → 지도 → 스테이지 진행 → 일정 편집·장소 검색 → 예약 체크리스트 */
 (function () {
   'use strict';
 
@@ -10246,7 +10287,7 @@ var TripStore = (function () {
       pill.hidden = true;
       dday.hidden = true;
       byId('cover-dates').textContent = '';
-      byId('cover-title').textContent = '나만의 여행 플래너';
+      byId('cover-title').textContent = '나만의 트립온';
       byId('cover-sub').textContent = '어디로 떠나시나요?';
     }
     var food = 0, total = 0;
@@ -10271,7 +10312,7 @@ var TripStore = (function () {
   }
   function renderHeader() {
     var reg = isRegistered();
-    byId('bar-title').textContent = (reg && DATA.title) ? DATA.title : '나만의 여행 플래너';
+    byId('bar-title').textContent = (reg && DATA.title) ? DATA.title : '나만의 트립온';
     var bits = [];
     if (DATA.region) { bits.push(DATA.region); }
     var party = partyLabel() || (DATA.partyType ? '' : DATA.people);
@@ -11816,9 +11857,9 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.33.1';
+  var APP_VERSION = 'v10.34';
   var APP_VERSION_DATE = '2026-12-27';
-  var APP_VERSION_TIME = '21:16';
+  var APP_VERSION_TIME = '22:47';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -12002,7 +12043,7 @@ var TripStore = (function () {
   function validateBackupPayload(obj) {
     var bad = function (msg) { return { ok: false, error: msg }; };
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
-      return bad('여행 플래너 백업 JSON 파일이 아니에요. 이 앱의 [백업 저장]으로 만든 파일을 골라 주세요.');
+      return bad('트립온 백업 JSON 파일이 아니에요. 이 앱의 [백업 저장]으로 만든 파일을 골라 주세요.');
     }
     var data = obj.data;
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
@@ -12013,7 +12054,7 @@ var TripStore = (function () {
     var i;
     for (i = 0; i < keys.length; i += 1) {
       if (keys[i].indexOf(BASE) !== 0 && keys[i].indexOf('travel-prep:v10:') !== 0) {
-        return bad('다른 앱이나 다른 사이트의 데이터예요. 여행 플래너 백업 파일만 불러올 수 있어요.');
+        return bad('다른 앱이나 다른 사이트의 데이터예요. 트립온 백업 파일만 불러올 수 있어요.');
       }
     }
     var trip = data[TRIP_KEY];
@@ -12060,7 +12101,7 @@ var TripStore = (function () {
     reader.onload = function () {
       var parsed;
       try { parsed = JSON.parse(String(reader.result || '')); } catch (err) {
-        if (msg) { msg.textContent = '백업 파일을 읽지 못했어요. 여행 플래너에서 저장한 .json 파일인지 확인해 주세요.'; }
+        if (msg) { msg.textContent = '백업 파일을 읽지 못했어요. 트립온에서 저장한 .json 파일인지 확인해 주세요.'; }
         return;
       }
       var check = validateBackupPayload(parsed);
@@ -12245,7 +12286,7 @@ var TripStore = (function () {
     var ver = el('span', 'as-ver', APP_VERSION_STAMP);
     ver.id = 'as-version';
     verRow.appendChild(ver);
-    var verNote = el('span', 'as-note', '여행 플래너 현재 버전');
+    var verNote = el('span', 'as-note', '트립온 현재 버전');
     verNote.style.margin = '0';
     verRow.appendChild(verNote);
     verCard.appendChild(verRow);
@@ -12416,7 +12457,7 @@ var TripStore = (function () {
     var rBox = el('div', 'as-confirm');
     rBox.id = 'as-reset-confirm';
     rBox.hidden = true;
-    rBox.appendChild(el('p', '', '이 브라우저의 여행 플래너 데이터(일정·예약·캐릭터·이름·설정)가 모두 지워지고 처음 상태로 돌아가요. 되돌릴 수 없어요.'));
+    rBox.appendChild(el('p', '', '이 브라우저의 트립온 데이터(일정·예약·캐릭터·이름·설정)가 모두 지워지고 처음 상태로 돌아가요. 되돌릴 수 없어요.'));
     var rRow = el('div', 'row');
     var rNo = el('button', 'px-btn', '취소');
     rNo.type = 'button';
@@ -16430,7 +16471,7 @@ var TripStore = (function () {
       h += '</p>';
     }
     h += '</div></div></section>';
-    h += '<p class="ps-foot">여행 플래너 ' + APP_VERSION_STAMP + ' · 예약번호와 결제 정보는 넣지 않았어요.</p>';
+    h += '<p class="ps-foot">트립온 ' + APP_VERSION_STAMP + ' · 예약번호와 결제 정보는 넣지 않았어요.</p>';
     box.innerHTML = h;
   }
   function printTripSheet() {
@@ -16725,6 +16766,7 @@ var TripStore = (function () {
         address: String(x.address || ''), phone: String(x.phone || ''), hours: String(x.hours || ''), src: String(x.src || ''),
         placeUrl: String(x.placeUrl || ''), kakaoId: String(x.kakaoId || ''), kakaoName: String(x.kakaoName || ''), kakaoCat: String(x.kakaoCat || ''),
         recReason: String(x.recReason || ''), aiRank: Number(x.aiRank) || 0, fromAI: !!x.fromAI, memo: String(x.memo || ''), geoPolluted: x.geoPolluted ? 1 : 0, geoFixed: x.geoFixed ? 1 : 0, regeoDone: x.regeoDone ? 1 : 0,
+        ocrRaw: String(x.ocrRaw || ''), ocrAddress: String(x.ocrAddress || ''), createdAt: Number(x.createdAt) || 0, updatedAt: Number(x.updatedAt) || 0,
         listIds: Array.isArray(x.listIds) ? x.listIds.map(String) : ['default'] };
     }) : [];
     var p = store.get(KEY_PREP);
@@ -18771,7 +18813,7 @@ var TripStore = (function () {
       var sel = t === (hhTab === 'trips' ? 'home' : hhTab);
       b.setAttribute('aria-selected', sel ? 'true' : 'false');
     });
-    var hubAria = hhTab === 'home' ? '여행 플래너 홈' : (hhTab === 'room' ? '나의 공간 · 옷장과 캐리어' : (hhTab === 'cal' ? '달력·메모' : (hhTab === 'album' ? '추억 사진첩' : '여행 리스트')));
+    var hubAria = hhTab === 'home' ? '트립온 홈' : (hhTab === 'room' ? '나의 공간 · 옷장과 캐리어' : (hhTab === 'cal' ? '달력·메모' : (hhTab === 'album' ? '추억 사진첩' : '여행 리스트')));
     hub.setAttribute('data-hh-view', hhTab);
     hub.setAttribute('data-hh-theme', v10Theme);
     hub.setAttribute('aria-label', hubAria);
@@ -20303,9 +20345,18 @@ var TripStore = (function () {
     if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
       r.geo = [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6];
     }
+    /* v10.34: 카카오 공식 도로명 주소·전화를 우선 저장 — OCR이 읽은 값은 ocrAddress에 보존 */
     var addr = String(d.road_address_name || d.address_name || '').trim();
-    if (!r.address && addr) { r.address = addr.slice(0, 80); }
-    if (!r.phone && d.phone) { r.phone = String(d.phone).replace(/[^0-9+\-(). ]/g, '').trim(); }
+    if (addr) {
+      var a80 = addr.slice(0, 80);
+      if (r.address && r.address !== a80 && !r.ocrAddress) { r.ocrAddress = r.address; }
+      r.address = a80;
+    }
+    if (d.phone) {
+      var kp = String(d.phone).replace(/[^0-9+\-(). ]/g, '').trim();
+      if (kp && !r.phone) { r.phone = kp; }
+      else if (kp && !r.userTouched && focrDigits(r.phone) !== focrDigits(kp)) { r.phone = kp; }
+    }
     if (d.place_url && !r.placeUrl) { r.placeUrl = String(d.place_url).trim(); }
     if (d.id && !r.kakaoId) { r.kakaoId = String(d.id).trim(); }
     if (d.place_name && !r.kakaoName) { r.kakaoName = String(d.place_name).trim(); }
@@ -20712,10 +20763,11 @@ var TripStore = (function () {
       if (pick) {
         focrApplyKakao(r, pick.doc);
         if (pick.doc.place_name) {
+          /* v10.34: 주소 역검색으로 연결돼도 공식 place_name 사용 */
           var curName = String(r.name || '').trim();
-          if (!curName || focrNameSim(curName, pick.doc.place_name) < 0.97) {
-            r.name = String(pick.doc.place_name).trim(); r.alt = ''; r.rawName = ''; r.renameDom = true;
-          }
+          var offN = String(pick.doc.place_name).trim();
+          if (curName && focrNormName(curName) !== focrNormName(offN) && !r.ocrRaw) { r.ocrRaw = curName; }
+          if (r.name !== offN) { r.name = offN; r.alt = ''; r.rawName = ''; r.renameDom = true; }
         }
         r.matchVia = 'addr'; r.lookup = 'done'; r.unverified = false;
         if (!r.userTouched) { r.checked = true; }
@@ -20759,15 +20811,20 @@ var TripStore = (function () {
         r.aliasFrom = origName;
         r.matchVia = 'alias';
         var an = String(kdoc.place_name || '').trim();
-        if (an) { r.name = an; r.alt = ''; r.rawName = ''; r.renameDom = true; }
+        if (an) {
+          if (origName && focrNormName(origName) !== focrNormName(an) && !r.ocrRaw) { r.ocrRaw = origName; }
+          if (r.name !== an) { r.name = an; r.alt = ''; r.rawName = ''; r.renameDom = true; }
+        }
         r.lookup = 'done'; r.unverified = false; r.cands = [];
         if (!r.userTouched) { r.checked = true; }
         return;
       }
       r.matchVia = viaAddr ? 'addr' : 'name';
-      if (pk && pk.sim < 0.97 && (viaAddr || ((pk.pm || pk.am) && pk.sim < 0.62))) {
-        var pn = String(kdoc.place_name || '').trim();
-        if (pn) { r.name = pn; r.alt = ''; r.rawName = ''; r.renameDom = true; }
+      /* v10.34: 카카오로 연결된 곳은 항상 카카오 공식 place_name을 표시 이름으로 — OCR 원문은 ocrRaw에만 */
+      var pn = String(kdoc.place_name || '').trim();
+      if (pn) {
+        if (origName && focrNormName(origName) !== focrNormName(pn) && !r.ocrRaw) { r.ocrRaw = origName; }
+        if (r.name !== pn) { r.name = pn; r.alt = ''; r.rawName = ''; r.renameDom = true; }
       }
       r.lookup = 'done';
       r.unverified = false;
@@ -21699,6 +21756,9 @@ var TripStore = (function () {
   var FOCR_MONO_T_LIGHT = 20;        /* 1패스: opening보다 이만큼 밝으면 글씨 */
   var FOCR_MONO_T_DARK = 18;         /* 2패스: closing보다 이만큼 어두우면 글씨 */
   var FOCR_MONO_DARK_MAXLUM = 140;   /* 2패스: 어두운 글씨만(밝은 글씨 테두리 제외) */
+  /* v10.34: 3패스(작은 흰 글씨 강조) — 커널을 줄여 파란 배경 위 작은 흰 글씨('카페 모알보알')를 살린다 */
+  var FOCR_MONO_K2 = 15;
+  var FOCR_MONO_T_LIGHT2 = 16;
   function focrSlideExtrema(src, w, h, rad, isMax, out) {
     /* 가로 → 세로 슬라이딩 윈도 최대/최소 (단조 deque, O(N)) */
     var n = w * h, tmp = new Uint8Array(n);
@@ -21742,7 +21802,7 @@ var TripStore = (function () {
     }
     return out;
   }
-  function focrMonoCv(baseCv, mode) {
+  function focrMonoCv(baseCv, mode, kOpt, tOpt) {
     var w = baseCv.width, h = baseCv.height;
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     var x = c.getContext('2d');
@@ -21751,7 +21811,9 @@ var TripStore = (function () {
     try { id = x.getImageData(0, 0, w, h); d = id.data; } catch (eG) { return null; }
     var n = w * h, lum = new Uint8Array(n), i, j = 0;
     for (i = 0; i < d.length; i += 4, j += 1) { lum[j] = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) | 0; }
-    var rad = (FOCR_MONO_K - 1) >> 1;
+    var kUse = Number(kOpt) > 2 ? Number(kOpt) : FOCR_MONO_K;
+    var tLightUse = Number(tOpt) > 0 ? Number(tOpt) : FOCR_MONO_T_LIGHT;
+    var rad = (kUse - 1) >> 1;
     var a = new Uint8Array(n), b = new Uint8Array(n);
     if (mode === 'light') {
       focrSlideExtrema(lum, w, h, rad, false, a);   /* erode */
@@ -21761,7 +21823,7 @@ var TripStore = (function () {
       focrSlideExtrema(a, w, h, rad, false, b);     /* erode → closing */
     }
     for (i = 0, j = 0; j < n; i += 4, j += 1) {
-      var black = (mode === 'light') ? ((lum[j] - b[j]) > FOCR_MONO_T_LIGHT)
+      var black = (mode === 'light') ? ((lum[j] - b[j]) > tLightUse)
         : ((b[j] - lum[j]) > FOCR_MONO_T_DARK && lum[j] < FOCR_MONO_DARK_MAXLUM);
       d[i] = d[i + 1] = d[i + 2] = black ? 0 : 255;
       d[i + 3] = 255;
@@ -21773,7 +21835,7 @@ var TripStore = (function () {
       var pc = document.createElement('canvas'); pc.width = pw; pc.height = ph;
       var px = pc.getContext('2d'); px.imageSmoothingEnabled = true; px.imageSmoothingQuality = 'high';
       px.drawImage(c, 0, 0, pw, ph);
-      if (typeof V1031 !== 'undefined' && V1031.previews) { V1031.previews[mode] = pc.toDataURL('image/png'); }
+      if (typeof V1031 !== 'undefined' && V1031.previews && !kOpt) { V1031.previews[mode] = pc.toDataURL('image/png'); }
     } catch (ePv) { /* 무시 */ }
     return c;
   }
@@ -21801,6 +21863,7 @@ var TripStore = (function () {
     var pvr = byId('focr-preview');
     if (pvr) { pvr.setAttribute('data-ocr-extra', '0'); pvr.setAttribute('data-ocr-extra-lines', ''); }
     try { if (typeof V1031 !== 'undefined' && V1031.previews) { V1031.previews.light = ''; V1031.previews.dark = ''; } } catch (eCl) { /* 무시 */ }
+    try { if (typeof V1031 !== 'undefined') { V1031.rawExtra = []; } } catch (eCl2) { /* 무시 */ }
     return w.recognize((prep && prep.blob) || file).then(function (res1) {
       var baseText = (res1 && res1.data && res1.data.text) || '';
       var baseLayout = focrLayoutFromData(res1 && res1.data, 0);
@@ -21811,7 +21874,7 @@ var TripStore = (function () {
       var TC = window.Tesseract || {};
       var psmSparse = (TC.PSM && TC.PSM.SPARSE_TEXT) || '11';
       var psmBlock = (TC.PSM && TC.PSM.SINGLE_BLOCK) || '6';
-      var passes = [['light', '1패스 · 흰 글씨 흑백 변환 중...'], ['dark', '2패스 · 어두운 글씨 흑백 변환 중...']];
+      var passes = [['light', '1패스 · 흰 글씨 흑백 변환 중...'], ['dark', '2패스 · 어두운 글씨 흑백 변환 중...'], ['light2', '3패스 · 작은 흰 글씨 강조 중...']];
       var seen = {};
       var pool = [];
       baseLayout.forEach(function (L) {
@@ -21829,19 +21892,26 @@ var TripStore = (function () {
         chain = chain.then(function () {
           if (seq !== focr.seq) { return null; }
           if (typeof onStage === 'function') { onStage(ps[1]); }
-          var cv = focrMonoCv(big, ps[0]);
+          var cv = (ps[0] === 'light2') ? focrMonoCv(big, 'light', FOCR_MONO_K2, FOCR_MONO_T_LIGHT2) : focrMonoCv(big, ps[0]);
           if (!cv) { return null; }
           return focrCanvasToBlob(cv).then(function (blob) {
             if (!blob || seq !== focr.seq) { return null; }
             return w.recognize(blob).then(function (res) {
               if (seq !== focr.seq) { return null; }
               focrLayoutFromData(res && res.data, 1).forEach(function (L) {
+                try { if (typeof V1031 !== 'undefined') { if (!V1031.rawExtra) { V1031.rawExtra = []; } V1031.rawExtra.push({ mode: ps[0], t: String(L.text || ''), c: Math.round(Number(L.conf) || 0), ok: focrExtraLineOk(L.text, L.conf) }); } } catch (eDbg) { /* 무시 */ }
                 if (!L.norm) { return; }
                 var nm = focrCleanName(L.text || '');
                 var k = focrNormName(nm);
                 if (!k || seen[k]) { return; }
                 if (!focrExtraLineOk(L.text, L.conf)) { return; }
-                /* v10.31: 보조 패스끼리 비슷하게 읽힌 오독 변형은 하나만 남긴다 — 더 또렷한(신뢰도 높은) 쪽 유지.
+                /* v10.34: 3패스는 이미 읽힌 1패스(원본) 줄과 비슷한 오독 변형('펴대바져' vs '평대반점')을 새 후보로 넣지 않는다 */
+                if (ps[0] === 'light2') {
+                  for (var bj = 0; bj < pool.length; bj += 1) {
+                    if (focrNameSim(nm, pool[bj].name) >= FOCR_REJ_DUP_SIM || focrJamoSim(nm, pool[bj].name) >= FOCR_REJ_DUP_SIM) { return; }
+                  }
+                }
+                /* v10.31: 보조 패스끼리 비슷하게 읽힌 오동 변형은 하나만 남긴다 — 더 또렷한(신뢰도 높은) 쪽 유지.
                    1패스(원본)와 비슷한 줄은 함께 넘겨 focrMergeCandidates가 신뢰도로 고르게 둔다. */
                 var dup = null;
                 for (var pi = 0; pi < pool.length; pi += 1) {
@@ -21959,7 +22029,9 @@ var TripStore = (function () {
       var phone = String(r.phone || '').trim();
       var hours = String(r.hours || '').trim();
       var geo = favNormalizeGeo(r.geo);
-      var existing = favFindByNormName(name);
+      var existing = null;
+      try { existing = v1034FindSameFav({ name: (r.kakaoName || name), address: address, geo: geo, kakaoId: r.kakaoId || '', placeUrl: r.placeUrl || '', phone: phone }); } catch (e34) { existing = null; }
+      if (!existing) { existing = favFindByNormName(name); }
       if (existing) {
         var changed = false;
         if (address && !existing.address) { existing.address = address; existing.place = existing.place || address; changed = true; }
@@ -21967,6 +22039,11 @@ var TripStore = (function () {
         if (hours && !existing.hours) { existing.hours = hours; changed = true; }
         if (geo && !existing.geo) { existing.geo = geo; changed = true; }
         if (r.placeUrl && !existing.placeUrl) { existing.placeUrl = r.placeUrl; changed = true; }
+        if (r.kakaoId && !existing.kakaoId) { existing.kakaoId = r.kakaoId; changed = true; }
+        if (r.kakaoName && existing.kakaoName !== r.kakaoName) { existing.kakaoName = r.kakaoName; changed = true; }
+        if (r.kakaoCat && !existing.kakaoCat) { existing.kakaoCat = r.kakaoCat; changed = true; }
+        if (r.ocrRaw && !existing.ocrRaw) { existing.ocrRaw = r.ocrRaw; changed = true; }
+        if (r.kakaoName && existing.name !== r.kakaoName) { existing.ocrRaw = existing.ocrRaw || existing.name; existing.name = r.kakaoName; changed = true; }
         if (changed) { updated += 1; } else { skipped += 1; }
         return;
       }
@@ -21984,6 +22061,8 @@ var TripStore = (function () {
       if (r.kakaoId) { newFav.kakaoId = r.kakaoId; }
       if (r.kakaoName) { newFav.kakaoName = r.kakaoName; }
       if (r.kakaoCat) { newFav.kakaoCat = r.kakaoCat; }
+      if (r.ocrRaw) { newFav.ocrRaw = r.ocrRaw; }
+      if (r.ocrAddress) { newFav.ocrAddress = r.ocrAddress; }
       favs.push(newFav);
       addedIds.push(id);
       added += 1;
@@ -22256,14 +22335,17 @@ var TripStore = (function () {
       addr: placeAddrKey(o.address || o.place || ''),
       geo: geo,
       kid: placeKakaoId(o),
-      phone: phone.length >= 9 ? phone : ''
+      phone: phone.length >= 8 ? phone : ''
     };
   }
   function placeSame(a, b) {
     /* v10.22: 이름만 같다고 같은 곳이 아니다 — 동명이인·다른 지점·타 지역 매장은 중복 처리 금지.
        같은 곳으로 보는 기준: ① 카카오 place id 일치 ② 좌표 거리 120m 이내 ③ (정규화 이름 + 주소) 둘 다 일치 */
+    /* v10.34: 전화번호(8자리↑) 일치 · 같은 도로명 주소+150m · 같은 이름+250m 도 '같은 곳'으로 본다 */
+    if (typeof v1034SamePlace === 'function') { return v1034SamePlace(a, b); }
     if (!a || !b) { return false; }
     if (a.kid && b.kid && a.kid === b.kid) { return true; }
+    if (a.phone && b.phone && a.phone === b.phone) { return true; }
     if (a.geo && b.geo && haversineKm(a.geo, b.geo) <= PLACE_DUP_RADIUS_KM) { return true; }
     if (a.name && b.name && a.name === b.name && a.addr && b.addr && a.addr === b.addr) { return true; }
     return false;
@@ -27606,7 +27688,7 @@ function initV1021() {
   /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
   v1021SetAISaveVisible(false);
   if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.33.1'; } } catch (eV) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (eV) { /* 무시 */ }
   try {
     window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
   } catch (eX) { /* 무시 */ }
@@ -28978,7 +29060,7 @@ function v1024DiyBuildModal() {
   DIY_PALETTE.forEach(function (c) { pal += '<button type="button" class="diy-sw" data-diy-color="' + c + '" style="background:' + c + '" aria-label="색 ' + c + '"></button>'; });
   m.innerHTML =
     '<div class="modal-panel diy-panel">' +
-      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.33.1</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
+      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.34</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
       '<button type="button" class="modal-close" id="diy-close" aria-label="닫기">×</button></div>' +
       '<div id="diy-body">' +
         '<div class="diy-row">' +
@@ -31206,7 +31288,7 @@ function initV1026() {
   try { v1026LoadFavLists(); } catch (e0) { /* 무시 */ }
   try { v1026SanitizeFavLists(); } catch (e1) { /* 무시 */ }
   try { v1026EnsureListSheetDom(); } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.33.1'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1026 = {
       decorateHome: v1026DecorateHome,
@@ -31607,9 +31689,11 @@ function v1027RenderPlaceDetail() {
   var favCat = fav ? favCatInfo(fav.cat)[0] : (p.cat || favCatOfKind(p.kind || 'other'));
   var emoji = V10_PLACE_FB[favCat] || '📍';
   var area = v1027AddrRegion(p.addr);
-  var q = [p.name, area].filter(Boolean).join(' ');
+  /* v10.34: 지도 검색어 = 카카오 공식 place_name + 짧은 지역명 (OCR 오타·부제 금지) */
+  var officialName = (fav && fav.kakaoName) ? fav.kakaoName : p.name;
+  var q = v1034MapQuery(officialName, p.addr);
   var geo = favNormalizeGeo(p.geo);
-  var dirHref = geo ? ('https://map.kakao.com/link/to/' + enc(p.name) + ',' + geo[0] + ',' + geo[1]) : ('https://map.naver.com/p/search/' + enc(q));
+  var dirHref = geo ? ('https://map.kakao.com/link/to/' + enc(officialName) + ',' + geo[0] + ',' + geo[1]) : ('https://map.naver.com/p/search/' + enc(q));
   var nvHref = 'https://map.naver.com/p/search/' + enc(q);
   var kkHref = 'https://map.kakao.com/link/search/' + enc(q);
   var stTxt = isItin ? v1027StepStateText(p) : '';
@@ -31621,7 +31705,7 @@ function v1027RenderPlaceDetail() {
     '<button type="button" class="v27pd-ic fav" data-v27pd-fav="1" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + v1027EscAttr(fav ? p.name + ' 즐겨찾기 폴더 변경' : p.name + ' 즐겨찾기에 저장') + '">' + (fav ? '★' : '☆') + '</button>' +
     '<button type="button" class="v27pd-ic" data-v27pd-close="1" aria-label="상세 닫기">✕</button>' +
     '</span></div>';
-  h += '<h2 class="v27pd-name" id="v27pd-name">' + escHtml(p.name) + '</h2>';
+  h += '<h2 class="v27pd-name" id="v27pd-name">' + escHtml(officialName) + '</h2>';
   h += '<p class="v27pd-meta" id="v27pd-meta">' + escHtml([ci.detail, area].filter(Boolean).join(' · ')) + '</p>';
   if (p.addr) { h += '<p class="v27pd-addr" id="v27pd-addr">📍 ' + escHtml(p.addr) + '</p>'; }
   if (p.phone) { h += '<p class="v27pd-addr v27pd-tel" id="v27pd-tel">📞 ' + escHtml(p.phone) + '</p>'; }
@@ -32273,7 +32357,7 @@ function v1027RenderFavs() {
   var list = v1027FavFiltered();
   var fcnt = ((fv19 && fv19.cats) ? fv19.cats.length : 0) + ((fv19 && fv19.regions) ? fv19.regions.length : 0) + ((fv19 && fv19.status) ? fv19.status.length : 0);
   var h = '<div class="v27f">';
-  h += '<div class="v27f-head"><h2>★ 즐겨찾기</h2><span class="v27f-count">' + all.length + '곳</span>' +
+  h += '<div class="v27f-head"><h2>★ 즐겨찾기</h2><span class="v27f-count">' + (list.length === all.length ? (all.length + '곳') : (list.length + ' / ' + all.length + '곳')) + '</span>' +
     '<div class="v27f-tools">' +
       '<button type="button" class="v27f-tool" data-v27-favs-sort aria-label="정렬 바꾸기">⇅ ' + escHtml(fv19SortLabel(fv19.sort)) + '</button>' +
       '<button type="button" class="v27f-tool" data-v27-favs-filter aria-label="유형·지역·상태 필터">☰ 필터' + (fcnt ? ' ' + fcnt : '') + '</button>' +
@@ -32285,7 +32369,21 @@ function v1027RenderFavs() {
     '<button type="button" class="v27f-seg' + (seg === 'overseas' && !folder ? ' on' : '') + '" data-v27-fseg="overseas" aria-pressed="' + (seg === 'overseas' && !folder ? 'true' : 'false') + '">해외 <b>' + ovsN + '</b></button>' +
   '</div>';
 
-  var showFolders = !folder && (seg === 'all' || seg === 'mylists');
+  /* v10.34: 활성 필터 결과 막대(N곳 · 초기화) + 전화번호·공식명 채우기 버튼 */
+  var fltActive = fcnt > 0;
+  if (fltActive) {
+    h += '<div class="v1034-fbar" id="v1034-fbar"><span class="v1034-fcount" id="v1034-fcount">필터 결과 ' + list.length + '곳</span>' +
+      '<span class="v1034-fsum">' + escHtml(v1034FilterSummary()) + '</span>' +
+      '<button type="button" class="v1034-freset" data-v1034-fav-reset="1" aria-label="필터 초기화">초기화</button></div>';
+  }
+  var missN = 0;
+  try { missN = v1034MissingInfoCount(); } catch (e34m) { missN = 0; }
+  if (missN > 0) {
+    h += '<div class="v1034-bfrow"><span>전화번호·주소가 빈 곳 ' + missN + '곳</span>' +
+      '<button type="button" class="v1034-bfbtn" data-v1034-backfill="1" aria-label="전화번호·공식명 채우기">📞 전화번호·공식명 채우기</button></div>';
+  }
+
+  var showFolders = !folder && (seg === 'all' || seg === 'mylists') && !fltActive;
   if (showFolders) {
     h += '<div class="v27f-folders" role="group" aria-label="즐겨찾기 폴더">';
     lists.forEach(function (l) {
@@ -32301,13 +32399,15 @@ function v1027RenderFavs() {
     h += '<button type="button" class="v27f-addlist" data-v27-newlist="1">＋ 새 리스트 만들기</button>';
     h += '<p class="v27f-note">폴더를 누르면 그 리스트의 장소만 지도 핀과 함께 걸러 볼 수 있어요.</p>';
   } else {
-    var title = folderObj ? ('★ ' + folderObj.name) : (seg === 'domestic' ? '🇰🇷 국내' : (seg === 'overseas' ? '✈️ 해외' : '전체'));
+    var title = folderObj ? ('★ ' + folderObj.name) : (seg === 'domestic' ? '🇰🇷 국내' : (seg === 'overseas' ? '✈️ 해외' : (fltActive ? '필터 결과' : '전체')));
     h += '<div class="v27f-backrow">' +
       '<button type="button" class="v27f-back" data-v27-fback="1">‹ 폴더</button>' +
       '<span class="v27f-listh">' + escHtml(title) + ' · ' + list.length + '곳</span>' +
     '</div>';
     if (!list.length) {
-      h += '<p class="v27f-empty">이 리스트에 장소가 없어요.<br>검색 결과의 [★ 즐겨찾기]로 이 리스트에 저장해 보세요.</p>';
+      h += fltActive
+        ? '<p class="v27f-empty">이 필터에 맞는 장소가 없어요.<br>[초기화]를 눌러 필터를 풀어 보세요.</p>'
+        : '<p class="v27f-empty">이 리스트에 장소가 없어요.<br>검색 결과의 [★ 즐겨찾기]로 이 리스트에 저장해 보세요.</p>';
     } else {
       h += '<div class="v27f-places" role="list">';
       list.forEach(function (f) { h += v1027FavPlaceRow(f); });
@@ -32327,6 +32427,7 @@ v1026AfterFavChange = function () {
 };
 var _v27OrigRenderFavs = renderFavsScreen;
 renderFavsScreen = function () {
+  try { v1034DedupeFavs(true); } catch (e34d) { /* 무시 */ }
   try { v1027RenderFavs(); } catch (e0) { /* 무시 */ }
   if (curTab === 'favs') { try { v1027DrawFavMarkers(); } catch (e1) { /* 무시 */ } }
 };
@@ -32648,10 +32749,10 @@ function initV1027() {
     var at0 = byId('app-toast');
     if (at0) { at0.addEventListener('click', function () { at0.hidden = true; }); }
   } catch (eTm) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.33.1'; } } catch (e13) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (e13) { /* 무시 */ }
   try {
     window.__tp1027 = {
-      version: 'v10.33.1',
+      version: 'v10.34',
       theme: function () { return V1027.theme; },
       setTheme: function (t) { return v1027SetTheme(t, true); },
       sheet: function () { var m = v1027SheetMetrics(); return { mode: m.mode, h: V1027.sheetH, minH: m.minH, midH: m.midH, maxH: m.maxH, navH: m.navH }; },
@@ -33016,7 +33117,7 @@ function v1028ShareText(payload) {
     });
   });
   lines.push('');
-  lines.push('✈ 여행 플래너 일정 공유');
+  lines.push('✈ 트립온 일정 공유');
   return lines.join('\n');
 }
 function v1028B64UrlEncode(str) {
@@ -33221,7 +33322,7 @@ function v1028ShareCopy() {
   }
   if (typeof navigator.share === 'function' && V1028.noNativeShare !== true) {
     try {
-      navigator.share({ title: (p.title || '여행 일정') + ' · 여행 플래너', text: text }).then(function () { done(true, 'share'); }, function (err) {
+      navigator.share({ title: (p.title || '여행 일정') + ' · 트립온', text: text }).then(function () { done(true, 'share'); }, function (err) {
         if (err && err.name === 'AbortError') { return; }
         v1023CopyText(text).then(function (ok) { done(ok, 'copy'); });
       });
@@ -33494,10 +33595,10 @@ function initV1028() {
   try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } }); } } catch (e6) { /* 무시 */ }
   window.addEventListener('hashchange', function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } });
   setTimeout(function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } }, 80);
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.33.1'; } } catch (e7) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (e7) { /* 무시 */ }
   try {
     window.__tp1028 = {
-      version: 'v10.33.1',
+      version: 'v10.34',
       style: function () { return V1028.style; },
       setStyle: function (k) { return v1028SetStyle(k, true); },
       styles: V1028_STYLES.map(function (x) { return x[0]; }),
@@ -33715,7 +33816,7 @@ function v1030Refresh() {
 /* 테스트 훅 */
 try {
   window.__tp1030 = {
-    version: 'v10.33.1',
+    version: 'v10.34',
     outfits: V1030_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: V1030_GROUPS,
     groupOf: v1030GroupOf,
@@ -33735,9 +33836,10 @@ var V1031 = { version: 'v10.31', previews: { light: '', dark: '' }, lastBase: []
 
 try {
   window.__tp1031 = {
-    version: 'v10.33.1',
+    version: 'v10.34',
     lastPreviews: function () { return { pass1: (V1031.previews && V1031.previews.light) || '', pass2: (V1031.previews && V1031.previews.dark) || '' }; },
     lastBase: function () { return V1031.lastBase || []; },
+    lastRawExtra: function () { return V1031.rawExtra || []; },
     spaceVariants: focrSpaceVariants,
     cleanName: focrCleanName,
     validName: focrValidName,
@@ -33753,7 +33855,7 @@ try {
 /* v10.33: 실서버 OCR 조회 수정 검증용 훅 */
 try {
   window.__tp1033 = {
-    version: 'v10.33.1',
+    version: 'v10.34',
     synNorm: focrSynNorm,
     synVariants: focrSynVariants,
     jamo: focrJamo,
@@ -33777,7 +33879,7 @@ try {
      · 12/30 제주 겨울 여행용 — 공항·바닷바람·카페·야시장·미술관·오름·비·호캉스·드라이브·일몰
      · 모자·비니·고글 없음(머리카락 100% 보존) · 기존 1,000 스프라이트는 그대로 보존
    ======================================================================== */
-var V1032 = { version: 'v10.33.1' };
+var V1032 = { version: 'v10.34' };
 
 /* 겨울 여행룩 10벌 (v10.30 겨울 공용 옷장 w1~w10 과 겹치지 않는 신규 디자인) */
 var V1032_OUTFITS = [
@@ -33877,7 +33979,7 @@ function initV1032() {
 /* 테스트 훅 */
 try {
   window.__tp1032 = {
-    version: 'v10.33.1',
+    version: 'v10.34',
     outfits: V1032_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: (typeof V1030_GROUPS !== 'undefined') ? V1030_GROUPS : {},
     groupOf: v1032GroupOf,
@@ -34158,7 +34260,7 @@ var V10321 = (function () {
   /* 테스트 훅 */
   try {
     window.__tp10321 = {
-      version: 'v10.33.1',
+      version: 'v10.34',
       chin: CHIN,
       isHatOutfit: isHatOutfit,
       state: state,
@@ -34179,7 +34281,7 @@ var V10321 = (function () {
   } catch (eT) { /* 무시 */ }
 
   return {
-    version: 'v10.33.1', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
+    version: 'v10.34', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
     ensureComposite: ensureComposite, onChange: onChange, onRoomRender: onRoomRender, nowHtml: nowHtml,
     refreshViews: refreshViews, init: initV10321
   };
@@ -34187,6 +34289,534 @@ var V10321 = (function () {
 
 function initV10321() { try { V10321.init(); } catch (e21i) { /* 무시 */ } }
 
+
+/* ========================================================================
+   v10.34: 즐겨찾기 필터 수정 · 카카오 공식 place_name · 중복 자동 병합 · 전화번호·공식명 채우기
+     1) 필터 칩을 누르면 목록(v27) + 지도 별 핀에 즉시 반영, '필터 결과 N곳 · 초기화' 막대
+     2) 지역 분류는 좌표 우선 — 오염된 해외 주소(안후이성 황산시)를 제주 권역으로 되돌림
+     3) 같은 곳 판별: 카카오 id · 전화번호(8자리↑) · 도로명 주소+150m · 이름+250m · 120m
+     4) 부팅 시 기존 즐겨찾기 안전 병합(원본은 localStorage backup-v1034에 보관)
+     5) OCR·검색 등 카카오로 연결된 곳은 카카오 공식 place_name · 도로명 주소 · 전화 저장
+     6) 지도 링크 검색어 = 공식 place_name + 짧은 지역명 (OCR 오타·부제 금지)
+     7) [📞 전화번호·공식명 채우기] 버튼 — 즐겨찾기·일정 중 빈 정보를 배치로 채우고 캐시
+   ======================================================================== */
+var V1034 = { fmOpen: false, backfillBusy: false, backfillDone: 0, lastBackfill: '', merged: 0, migrated: false };
+
+/* ---------- 1) 지역 분류: 좌표 우선 ---------- */
+var V1034_JEJU = { latMin: 33.05, latMax: 33.62, lngMin: 126.10, lngMax: 127.00 };
+var V1034_AREA_C = {
+  '제주시': [33.4996, 126.5312], '애월/한림': [33.42, 126.32], '서귀포': [33.2541, 126.5601],
+  '성산/구좌': [33.48, 126.83], '중문': [33.25, 126.41], '안덕/대정': [33.25, 126.25]
+};
+var V1034_FOREIGN_RE = /(안후이|황산|安徽|黄山|중국|中国|china|대만|타이베이|일본|도쿄|오사카|교토|후쿠오카|베트남|다낭|하노이|태국|방콕|치앙마이|필리핀|세부|홍콩|마카오|미국|뉴욕|로스앤젤레스|유럽|프랑스|파리|이탈리아|로마|스페인|바르셀로나|영국|런던|독일|체코|프라하|싱가포르|발리|인도네시아|괌|사이판)/i;
+var V1034_JEJU_TOKENS = /(제주|서귀포|제주시|애월|한림|한경|성산|구좌|우도|표선|세화|종달|김녕|월정|평대|하도|성읍|시흥|토산|조천|함덕|중문|대포|색달|안덕|대정|사계|화순|모슬포|한라산|곽지|금능|협재|한담|하귀|고내|귀덕|새연|천지연|정방|보목|하원|하효|논짓물|노형|연동|이도|용담|화북|봉개|아라|외도|도두|동문)/;
+function v1034GeoOf(g) {
+  if (!Array.isArray(g) || g.length < 2) { return null; }
+  var a = Number(g[0]), b = Number(g[1]);
+  if (!isFinite(a) || !isFinite(b) || Math.abs(a) > 90 || Math.abs(b) > 180) { return null; }
+  return [a, b];
+}
+function v1034InJeju(geo) {
+  var g = v1034GeoOf(geo);
+  return !!g && g[0] >= V1034_JEJU.latMin && g[0] <= V1034_JEJU.latMax && g[1] >= V1034_JEJU.lngMin && g[1] <= V1034_JEJU.lngMax;
+}
+function v1034InKorea(geo) {
+  var g = v1034GeoOf(geo);
+  return !!g && g[0] >= 32.9 && g[0] <= 39.6 && g[1] >= 124.0 && g[1] <= 132.4;
+}
+function v1034JejuAreaNear(geo) {
+  var g = v1034GeoOf(geo);
+  if (!g) { return '제주 기타'; }
+  var best = '제주 기타', bd = 1e9;
+  Object.keys(V1034_AREA_C).forEach(function (k) {
+    var d = haversineKm(g, V1034_AREA_C[k]);
+    if (d < bd) { bd = d; best = k; }
+  });
+  return bd <= 28 ? best : '제주 기타';
+}
+function v1034AreaByText(txt) {
+  for (var i = 0; i < FV19_AREAS.length; i += 1) {
+    if (FV19_AREAS[i][1].test(txt)) { return FV19_AREAS[i][0]; }
+  }
+  return '';
+}
+var _v1034AreaOrig = fv19AreaOf;
+function v1034AreaOf(f) {
+  if (!f) { return '지역 미상'; }
+  var txt = String(f.address || '') + ' ' + String(f.place || '') + ' ' + String(f.name || '');
+  var geo = v1034GeoOf(f.geo);
+  var foreign = V1034_FOREIGN_RE.test(txt);
+  if (geo && v1034InJeju(geo)) {
+    /* 제주 좌표면 해외 주소가 섞여 있어도 제주 권역으로 분류 — '안후이성 황산시' 같은 오염 태그 차단 */
+    if (!foreign && V1034_JEJU_TOKENS.test(txt)) {
+      var byT = v1034AreaByText(txt);
+      if (byT) { return byT; }
+    }
+    return v1034JejuAreaNear(geo);
+  }
+  if (geo && v1034InKorea(geo)) {
+    if (foreign) { return '국내'; }
+    var byT2 = v1034AreaByText(txt);
+    if (byT2) { return byT2; }
+    try {
+      var r = v1027AddrRegion(String(f.address || f.place || '').trim());
+      if (r) { return r; }
+    } catch (e0) { /* 무시 */ }
+  }
+  if (foreign) { return '해외'; }
+  try { return _v1034AreaOrig(f); } catch (e1) { return '지역 미상'; }
+}
+fv19AreaOf = v1034AreaOf;
+
+/* 좌표는 국내인데 주소·장소 글이 해외 지역으로 오염된 경우 그 토막을 덜어 낸다 */
+function v1034CleanFavText(f) {
+  if (!f) { return false; }
+  var changed = false;
+  ['address', 'place'].forEach(function (k) {
+    var s = String(f[k] || '');
+    if (!s || !V1034_FOREIGN_RE.test(s)) { return; }
+    if (!v1034InKorea(f.geo)) { return; }
+    var t = s.replace(/(안후이성?|安徽省?|황산시?|黄山市?|중국|中国)\s*/g, '').replace(/\s{2,}/g, ' ').trim();
+    if (t !== s) { f[k] = t; changed = true; }
+  });
+  return changed;
+}
+
+/* ---------- 2) 같은 곳 판별 · 병합 ---------- */
+function v1034SamePlace(a, b) {
+  if (!a || !b) { return false; }
+  if (a.kid && b.kid && a.kid === b.kid) { return true; }
+  /* 전화번호 일치 (숫자 8자리 이상) */
+  var pa = String(a.phone || '').replace(/\D/g, ''), pb = String(b.phone || '').replace(/\D/g, '');
+  if (pa.length >= 8 && pa === pb) { return true; }
+  if (a.geo && b.geo) {
+    var d = haversineKm(a.geo, b.geo);
+    if (d <= 0.12) { return true; }
+    /* 같은 도로명·지번 주소 + 150m 이내 */
+    if (a.addr && b.addr && a.addr === b.addr && d <= 0.15) { return true; }
+    /* 같은 이름 + 250m 이내 */
+    if (a.name && b.name && a.name === b.name && d <= 0.25) { return true; }
+  }
+  if (a.name && b.name && a.name === b.name && a.addr && b.addr && a.addr === b.addr) { return true; }
+  return false;
+}
+function v1034FavIdentity(f) {
+  if (!f) { return null; }
+  return placeIdentity({
+    name: f.kakaoName || f.name, address: f.address || f.place || '', geo: f.geo,
+    placeUrl: f.placeUrl || f.kakaoUrl || '', kakaoId: f.kakaoId, phone: f.phone
+  });
+}
+function v1034FindSameFav(o) {
+  if (!o || !Array.isArray(favs) || !favs.length) { return null; }
+  var a = placeIdentity({ name: o.name || '', address: o.address || o.place || '', geo: o.geo, placeUrl: o.placeUrl || o.kakaoUrl || '', kakaoId: o.kakaoId, phone: o.phone });
+  var a2 = o.kakaoName ? placeIdentity({ name: o.kakaoName, address: o.address || o.place || '', geo: o.geo, placeUrl: o.placeUrl || '', kakaoId: o.kakaoId, phone: o.phone }) : null;
+  for (var i = 0; i < favs.length; i += 1) {
+    var b = v1034FavIdentity(favs[i]);
+    if (!b) { continue; }
+    if (v1034SamePlace(a, b)) { return favs[i]; }
+    if (a2 && v1034SamePlace(a2, b)) { return favs[i]; }
+  }
+  return null;
+}
+function v1034RichScore(f) {
+  if (!f) { return -1; }
+  var s = 0;
+  if (f.phone) { s += 3; }
+  if (f.address) { s += 2; }
+  if (f.geo) { s += 2; }
+  if (f.kakaoId) { s += 3; }
+  if (f.placeUrl) { s += 1; }
+  if (f.kakaoCat) { s += 1; }
+  if (f.hours) { s += 1; }
+  if (String(f.memo || '').trim()) { s += 1; }
+  if (f.recReason) { s += 1; }
+  if (f.kakaoName && placeNormName(f.kakaoName) === placeNormName(f.name)) { s += 2; }
+  try {
+    var c = v10PlaceCacheLoad();
+    if (c[v10PlaceKey(f.name)] || c[(typeof v1025PlaceKey === 'function' ? v1025PlaceKey(f.name) : v10PlaceKey(f.name))]) { s += 3; }
+  } catch (e0) { /* 무시 */ }
+  return s;
+}
+function v1034MergeInto(keep, drop) {
+  if (!keep || !drop || keep === drop) { return false; }
+  var changed = false;
+  ['phone', 'address', 'place', 'placeUrl', 'kakaoUrl', 'kakaoId', 'kakaoName', 'kakaoCat', 'hours', 'recReason', 'ocrRaw', 'ocrAddress'].forEach(function (k) {
+    if (!String(keep[k] || '').trim() && String(drop[k] || '').trim()) { keep[k] = drop[k]; changed = true; }
+  });
+  if (String(drop.memo || '').trim().length > String(keep.memo || '').trim().length) { keep.memo = drop.memo; changed = true; }
+  if (!keep.geo && drop.geo) { keep.geo = drop.geo; changed = true; }
+  if (drop.aiRank && !keep.aiRank) { keep.aiRank = drop.aiRank; changed = true; }
+  if (drop.fromAI && !keep.fromAI) { keep.fromAI = true; changed = true; }
+  if (drop.createdAt && (!keep.createdAt || drop.createdAt < keep.createdAt)) { keep.createdAt = drop.createdAt; changed = true; }
+  var ids = [];
+  try { ids = v1026FavListIds(keep).slice(); } catch (e0) { ids = ['default']; }
+  try {
+    v1026FavListIds(drop).forEach(function (x) { if (ids.indexOf(x) < 0) { ids.push(x); changed = true; } });
+  } catch (e1) { /* 무시 */ }
+  keep.listIds = ids;
+  if (drop.name && placeNormName(drop.name) !== placeNormName(keep.name) && !String(keep.ocrRaw || '').trim()) { keep.ocrRaw = drop.name; changed = true; }
+  if (keep.cat === 'other' && drop.cat && drop.cat !== 'other') { keep.cat = drop.cat; changed = true; }
+  /* 버려지는 쪽 id를 가리키던 일정 단계는 유지되는 레코드 id로 다시 연결 */
+  try {
+    var stepChanged = false;
+    (DAYS || []).forEach(function (day) {
+      (day && day.steps ? day.steps : []).forEach(function (s) {
+        if (!s) { return; }
+        if (s.favId && s.favId === drop.id) { s.favId = keep.id; stepChanged = true; }
+        if (s.title && placeNormName(s.title) === placeNormName(drop.name) && placeNormName(drop.name) !== placeNormName(keep.name)) { s.title = keep.name; stepChanged = true; }
+      });
+    });
+    if (stepChanged && DATA && typeof DATA === 'object') {
+      try { store.set(TRIP_KEY, DATA); } catch (e2) { /* 무시 */ }
+      try { if (typeof v10SyncActiveTrip === 'function') { v10SyncActiveTrip(); } } catch (e3) { /* 무시 */ }
+    }
+  } catch (e4) { /* 무시 */ }
+  return changed;
+}
+/* 부팅·저장 때마다: 공식 이름 반영 + 같은 곳 중복 병합 (원본은 backup-v1034에 보관) */
+function v1034DedupeFavs(silent) {
+  if (!Array.isArray(favs) || !favs.length) { return 0; }
+  var changedAny = false, removed = 0;
+  var before = JSON.stringify(favs);
+  favs.forEach(function (f) {
+    if (!f) { return; }
+    var kn = String(f.kakaoName || '').trim();
+    if (kn && placeNormName(kn) !== placeNormName(f.name)) {
+      if (!String(f.ocrRaw || '').trim()) { f.ocrRaw = f.name; }
+      f.name = kn;
+      changedAny = true;
+    }
+    try { if (v1034CleanFavText(f)) { changedAny = true; } } catch (e0) { /* 무시 */ }
+  });
+  var out = [];
+  favs.forEach(function (f) {
+    if (!f) { return; }
+    var hit = null;
+    var fi = v1034FavIdentity(f);
+    for (var k = 0; k < out.length; k += 1) {
+      if (v1034SamePlace(fi, v1034FavIdentity(out[k]))) { hit = out[k]; break; }
+    }
+    if (!hit) { out.push(f); return; }
+    var keep = hit, drop = f;
+    if (v1034RichScore(f) > v1034RichScore(hit)) { keep = f; drop = hit; out[out.indexOf(hit)] = f; }
+    v1034MergeInto(keep, drop);
+    removed += 1;
+    changedAny = true;
+  });
+  if (removed) {
+    favs.length = 0;
+    out.forEach(function (x) { favs.push(x); });
+  }
+  V1034.merged += removed;
+  if (changedAny) {
+    try {
+      var bkKey = KEY_FAV + ':backup-v1034';
+      if (!localStorage.getItem(bkKey)) { localStorage.setItem(bkKey, before); }
+    } catch (e1) { /* 무시 */ }
+    try { store.set(KEY_FAV, favs); } catch (e2) { /* 무시 */ }
+  }
+  if (removed && !silent) { showToast('🔗 같은 장소 ' + removed + '곳을 하나로 합쳤어요', 2000); }
+  return removed;
+}
+
+/* ---------- 3) 지도 검색어: 공식 이름 + 짧은 지역명 ---------- */
+function v1034ShortRegion(addr) {
+  var reg = '';
+  try { reg = v1025SearchRegion(); } catch (e0) { reg = ''; }
+  if (reg) { return reg; }
+  try {
+    var ar = v1027AddrRegion(String(addr || ''));
+    if (ar) { return String(ar).split(' ')[0]; }
+  } catch (e1) { /* 무시 */ }
+  return '';
+}
+function v1034MapQuery(name, addr) {
+  var n = String(name || '').trim();
+  try { var qb = v1029QueryBase(n); if (qb) { n = qb; } } catch (e0) { /* 무시 */ }
+  var reg = v1034ShortRegion(addr);
+  if (reg && n && n.indexOf(reg) < 0) { n += ' ' + reg; }
+  return n.replace(/\s{2,}/g, ' ').trim();
+}
+
+/* ---------- 4) 즐겨찾기 필터 모달 (칩 탭 → 즉시 목록·지도 핀 반영) ---------- */
+function v1034FilterCount() {
+  return ((fv19 && Array.isArray(fv19.cats)) ? fv19.cats.length : 0)
+    + ((fv19 && Array.isArray(fv19.regions)) ? fv19.regions.length : 0)
+    + ((fv19 && Array.isArray(fv19.status)) ? fv19.status.length : 0);
+}
+function v1034FilterSummary() {
+  var parts = [];
+  var cats = (fv19 && fv19.cats) || [], regs = (fv19 && fv19.regions) || [], sts = (fv19 && fv19.status) || [];
+  if (cats.length) { parts.push(cats.map(function (c) { return favCatInfo(c)[1]; }).join('·')); }
+  if (regs.length) { parts.push(regs.join('·')); }
+  if (sts.length) { parts.push(sts.map(function (s) { try { return fv19StatusLabel(s); } catch (e0) { return s; } }).join('·')); }
+  return parts.join(' / ');
+}
+function v1034EnsureFilterModal() {
+  var m = byId('v34-fav-filter');
+  if (m) { return m; }
+  m = doc.createElement('div');
+  m.id = 'v34-fav-filter';
+  m.className = 'v34fm';
+  m.hidden = true;
+  m.innerHTML = '<div class="v34fm-back" data-v34-fm-close="1"></div>' +
+    '<div class="v34fm-panel" role="dialog" aria-modal="true" aria-labelledby="v34fm-h">' +
+      '<div class="v34fm-head"><h2 id="v34fm-h">즐겨찾기 필터</h2><span class="v34fm-live" id="v34fm-live"></span><button type="button" class="v34fm-x" data-v34-fm-close="1" aria-label="닫기">✕</button></div>' +
+      '<div class="v34fm-body" id="v34fm-body"></div>' +
+      '<div class="v34fm-foot"><button type="button" class="v34fm-btn ghost" data-v34-fm-reset="1">초기화</button>' +
+      '<button type="button" class="v34fm-btn primary" data-v34-fm-close="1" id="v34fm-done">결과 보기</button></div>' +
+    '</div>';
+  doc.body.appendChild(m);
+  return m;
+}
+function v1034RenderFilterModal() {
+  v1034EnsureFilterModal();
+  var body = byId('v34fm-body');
+  if (!body) { return; }
+  var n = 0;
+  try { n = v1027FavFiltered().length; } catch (e0) { n = 0; }
+  var live = byId('v34fm-live'); if (live) { live.textContent = '필터 결과 ' + n + '곳'; }
+  var done = byId('v34fm-done'); if (done) { done.textContent = '결과 보기 (' + n + '곳)'; }
+  var p = { cats: fv19.cats || [], regions: fv19.regions || [], status: fv19.status || [] };
+  function sec(key, title, items) {
+    var s = '<section class="v34fm-sub" data-v34-sec="' + key + '"><h3>' + title + '</h3><div class="v34fm-chips" role="group" aria-label="' + title + '">';
+    items.forEach(function (it) {
+      var on = p[key].indexOf(it[0]) >= 0;
+      s += '<button type="button" class="v34fm-chip' + (on ? ' on' : '') + '" data-v34-chip="' + key + ':' + v1027EscAttr(it[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + escHtml(it[1]) + '</button>';
+    });
+    return s + '</div></section>';
+  }
+  var regs = [];
+  try { regs = fv19RegionList(); } catch (e1) { regs = []; }
+  var h = '';
+  h += sec('cats', '유형', FAV_CATS.map(function (c) { return [c[0], c[1]]; }));
+  h += sec('regions', '지역', regs.length ? regs.map(function (r) { return [r[0], r[0] + ' ' + r[1]]; }) : [['none', '지역 없음']]);
+  h += sec('status', '상태', FV19_STATUS);
+  body.innerHTML = h;
+}
+function v1034OpenFilter(section) {
+  v1034EnsureFilterModal();
+  var m = byId('v34-fav-filter');
+  if (!m) { return; }
+  V1034.fmOpen = true;
+  m.hidden = false;
+  v1034RenderFilterModal();
+  if (section) {
+    var se = m.querySelector('[data-v34-sec="' + section + '"]');
+    if (se && se.scrollIntoView) { try { se.scrollIntoView({ block: 'nearest' }); } catch (e1) { /* 무시 */ } }
+  }
+}
+function v1034CloseFilter() {
+  var m = byId('v34-fav-filter');
+  m && (m.hidden = true);
+  V1034.fmOpen = false;
+}
+function v1034ApplyFilterLive(fit) {
+  try { v1027RenderFavs(); } catch (e0) { /* 무시 */ }
+  if (curTab === 'favs') {
+    try { v1027DrawFavMarkers(); } catch (e1) { /* 무시 */ }
+    if (fit) {
+      var pts = v1027FavPts(v1027FavFiltered());
+      if (pts.length) { try { v1027FitPoints(pts, 'favs'); } catch (e2) { /* 무시 */ } }
+    }
+  }
+  if (V1034.fmOpen) { v1034RenderFilterModal(); }
+}
+function v1034ResetFilter() {
+  fv19.cats = []; fv19.regions = []; fv19.status = [];
+  v1034ApplyFilterLive(true);
+}
+
+/* ---------- 5) 전화번호·공식명 채우기 (사용자 버튼 · 배치 · 캐시) ---------- */
+var V1034_BF_KEY = 'travel-prep:v10.34:backfillCache';
+var V1034_BF_TTL = 30 * 24 * 3600 * 1000;
+function v1034BfCacheLoad() {
+  try { var v = JSON.parse(localStorage.getItem(V1034_BF_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; } catch (e0) { return {}; }
+}
+function v1034BfCacheSave(c) { try { localStorage.setItem(V1034_BF_KEY, JSON.stringify(c)); } catch (e0) { /* 무시 */ } }
+function v1034BfTried(key, cache) {
+  var c = cache && cache[key];
+  return !!(c && c.at && (Date.now() - c.at) < V1034_BF_TTL);
+}
+function v1034FavNeedsInfo(f, cache) {
+  if (!f || !String(f.name || '').trim()) { return false; }
+  try { if (v1024FavIsGarbage(f)) { return false; } } catch (e0) { /* 무시 */ }
+  var miss = !String(f.phone || '').trim() || !String(f.address || f.place || '').trim() || !f.kakaoId || !f.kakaoCat;
+  if (!miss) { return false; }
+  if (cache && v1034BfTried(v10PlaceKey(f.name), cache)) { return false; }
+  return true;
+}
+function v1034MissingInfoCount() {
+  var cache = v1034BfCacheLoad(), n = 0;
+  (favs || []).forEach(function (f) { if (v1034FavNeedsInfo(f, cache)) { n += 1; } });
+  return n;
+}
+function v1034BackfillRun() {
+  if (V1034.backfillBusy) { showToast('지금 전화번호·공식명을 채우는 중이에요', 1800); return; }
+  var cache = v1034BfCacheLoad();
+  var q = [];
+  (favs || []).forEach(function (f) { if (v1034FavNeedsInfo(f, cache)) { q.push({ type: 'fav', ref: f, name: (f.kakaoName || f.name) }); } });
+  try {
+    DAYS.forEach(function (day) {
+      (day && day.steps ? day.steps : []).forEach(function (s) {
+        if (!s || !String(s.title || '').trim()) { return; }
+        if (s.kind === 'other' || s.kind === 'move' || s.kind === 'flight') { return; }
+        try { if (v1025IsNoisePlace(String(s.title || ''))) { return; } } catch (eP) { /* 무시 */ }
+        if (String(s.phone || '').trim() && String(s.place || '').trim() && String(s.kakaoUrl || s.placeUrl || '').trim()) { return; }
+        var skey = 'step:' + v10PlaceKey(String(s.title || ''));
+        if (v1034BfTried(skey, cache)) { return; }
+        q.push({ type: 'step', ref: s, name: String(s.title || '') });
+      });
+    });
+  } catch (e0) { /* 무시 */ }
+  if (!q.length) { showToast('채울 전화번호·주소가 없어요', 1800); return; }
+  var batch = q.slice(0, 10);   /* 한 번에 최대 10곳 — 카카오 API 한도 보호 */
+  V1034.backfillBusy = true;
+  var filledPhone = 0, filledAddr = 0, renamed = 0, doneN = 0, changedFav = false, changedStep = false;
+  var reg = '';
+  try { reg = v1025SearchRegion(); } catch (e1) { reg = ''; }
+  var i = 0;
+  function next() {
+    if (i >= batch.length) { return Promise.resolve(); }
+    var it = batch[i]; i += 1;
+    var nm = String(it.name || '').trim();
+    var qq = (reg && nm.indexOf(reg) < 0) ? (reg + ' ' + nm) : nm;
+    var ckey = it.type === 'fav' ? v10PlaceKey(it.ref.name) : ('step:' + v10PlaceKey(nm));
+    return kakaoSearchPlaces(qq).then(function (list) {
+      var hit = null, bestS = 0;
+      (list || []).forEach(function (r) {
+        if (!r || !r.name) { return; }
+        var sim = focrNameSim(nm, r.name);
+        if (sim > bestS) { bestS = sim; hit = r; }
+      });
+      if (!hit || bestS < 0.66) { cache[ckey] = { at: Date.now(), miss: 1 }; return; }
+      var addr = String(hit.addrText || hit.addressName || '').trim();
+      var phone = String(hit.phone || '').trim();
+      cache[ckey] = { at: Date.now(), name: hit.name, phone: phone, address: addr, kakaoId: hit.id || '', placeUrl: hit.placeUrl || '', kcat: hit.categoryName || '' };
+      if (it.type === 'fav') {
+        var f = it.ref;
+        if (phone && !String(f.phone || '').trim()) { f.phone = phone; filledPhone += 1; changedFav = true; }
+        if (addr && !String(f.address || '').trim()) { f.address = addr; f.place = f.place || addr; filledAddr += 1; changedFav = true; }
+        if (hit.id && !f.kakaoId) { f.kakaoId = String(hit.id); changedFav = true; }
+        if (hit.placeUrl && !f.placeUrl) { f.placeUrl = hit.placeUrl; changedFav = true; }
+        if (hit.categoryName && !f.kakaoCat) { f.kakaoCat = hit.categoryName; changedFav = true; }
+        if (hit.name) {
+          if (f.kakaoName !== hit.name) { f.kakaoName = hit.name; changedFav = true; }
+          if (placeNormName(f.name) !== placeNormName(hit.name)) {
+            if (!String(f.ocrRaw || '').trim()) { f.ocrRaw = f.name; }
+            f.name = hit.name; renamed += 1; changedFav = true;
+          }
+        }
+      } else {
+        var s = it.ref;
+        if (phone && !String(s.phone || '').trim()) { s.phone = phone; filledPhone += 1; changedStep = true; }
+        if (addr && !String(s.place || '').trim()) { s.place = addr; filledAddr += 1; changedStep = true; }
+        if (hit.placeUrl && !s.kakaoUrl) { s.kakaoUrl = String(hit.placeUrl); changedStep = true; }
+        if (hit.categoryName && !s.kakaoCat) { s.kakaoCat = hit.categoryName; changedStep = true; }
+      }
+    }).catch(function () { cache[ckey] = { at: Date.now(), miss: 1 }; }).then(function () {
+      doneN += 1;
+      return next();
+    });
+  }
+  next().then(function () {
+    v1034BfCacheSave(cache);
+    if (changedFav) { try { store.set(KEY_FAV, favs); } catch (e2) { /* 무시 */ } }
+    if (changedStep) {
+      try { store.set(TRIP_KEY, DATA); } catch (e3) { /* 무시 */ }
+      try { if (typeof v10SyncActiveTrip === 'function') { v10SyncActiveTrip(); } } catch (e4) { /* 무시 */ }
+    }
+    V1034.backfillBusy = false;
+    V1034.backfillDone += doneN;
+    V1034.lastBackfill = '📞 ' + doneN + '곳 확인 · 전화 ' + filledPhone + ' · 주소 ' + filledAddr + (renamed ? ' · 공식명 ' + renamed : '');
+    try { if (changedFav) { refreshFavButtons(); v1034DedupeFavs(true); renderFavsScreen(); renderFavMarkers(); } } catch (e5) { /* 무시 */ }
+    try { if (changedStep) { renderDays(); renderCalendarScreen(); } } catch (e6) { /* 무시 */ }
+    showToast(V1034.lastBackfill, 2600);
+  });
+}
+
+/* ---------- 6) 클릭 처리 (문서 캡처 단계 — 다른 핸들러보다 먼저) ---------- */
+function v1034DocClick(ev) {
+  var t = ev.target;
+  if (!t || !t.closest) { return; }
+  var e1;
+  if ((e1 = t.closest('[data-v27-favs-filter]'))) {
+    if (ev.preventDefault) { ev.preventDefault(); }
+    if (ev.stopPropagation) { ev.stopPropagation(); }
+    v1034OpenFilter('');
+    return;
+  }
+  if ((e1 = t.closest('[data-v34-chip]'))) {
+    var raw = String(e1.getAttribute('data-v34-chip') || '');
+    var i0 = raw.indexOf(':');
+    var k = raw.slice(0, i0), v = raw.slice(i0 + 1);
+    var arr = fv19[k];
+    if (!Array.isArray(arr)) { arr = fv19[k] = []; }
+    var ix = arr.indexOf(v);
+    if (ix >= 0) { arr.splice(ix, 1); } else { arr.push(v); }
+    if (ev.preventDefault) { ev.preventDefault(); }
+    if (ev.stopPropagation) { ev.stopPropagation(); }
+    v1034ApplyFilterLive(true);
+    return;
+  }
+  if (t.closest('[data-v34-fm-reset]')) {
+    if (ev.preventDefault) { ev.preventDefault(); }
+    if (ev.stopPropagation) { ev.stopPropagation(); }
+    v1034ResetFilter();
+    return;
+  }
+  if (t.closest('[data-v34-fm-close]')) {
+    if (ev.stopPropagation) { ev.stopPropagation(); }
+    v1034CloseFilter();
+    return;
+  }
+  if (t.closest('[data-v1034-fav-reset]')) {
+    if (ev.preventDefault) { ev.preventDefault(); }
+    v1034ResetFilter();
+    showToast('필터를 초기화했어요', 1600);
+    return;
+  }
+  if (t.closest('[data-v1034-backfill]')) {
+    if (ev.preventDefault) { ev.preventDefault(); }
+    if (ev.stopPropagation) { ev.stopPropagation(); }
+    v1034BackfillRun();
+    return;
+  }
+}
+
+/* ---------- 7) 초기화 · 테스트 훅 ---------- */
+function initV1034() {
+  try { v1034DedupeFavs(true); } catch (e0) { /* 무시 */ }
+  try { doc.addEventListener('click', v1034DocClick, true); } catch (e1) { /* 무시 */ }
+  try { fv19OpenFilter = function (section) { v1034OpenFilter(section || ''); }; } catch (e2) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (e3) { /* 무시 */ }
+  try {
+    window.__tp1034 = {
+      version: 'v10.34',
+      areaOf: v1034AreaOf,
+      samePlace: v1034SamePlace,
+      dedupe: function (silent) { return v1034DedupeFavs(silent !== false); },
+      favs: function () {
+        return (favs || []).map(function (f) {
+          return { id: f.id, name: f.name, ocrRaw: f.ocrRaw || '', phone: f.phone || '', address: f.address || '', place: f.place || '',
+            geo: f.geo || null, kakaoId: f.kakaoId || '', kakaoName: f.kakaoName || '', listIds: v1026FavListIds(f), memo: f.memo || '' };
+        });
+      },
+      mapQuery: v1034MapQuery,
+      filter: function () { return { cats: (fv19.cats || []).slice(), regions: (fv19.regions || []).slice(), status: (fv19.status || []).slice() }; },
+      openFilter: v1034OpenFilter,
+      closeFilter: v1034CloseFilter,
+      resetFilter: v1034ResetFilter,
+      filterSummary: v1034FilterSummary,
+      missingInfo: v1034MissingInfoCount,
+      backfill: v1034BackfillRun,
+      backfillState: function () { return { busy: V1034.backfillBusy, done: V1034.backfillDone, last: V1034.lastBackfill }; },
+      merged: function () { return V1034.merged; },
+      regionList: function () { try { return fv19RegionList(); } catch (e9) { return []; } }
+    };
+  } catch (e4) { /* 무시 */ }
+}
 
   function main() {
     doc.documentElement.classList.add('js-app');
@@ -34240,6 +34870,7 @@ function initV10321() { try { V10321.init(); } catch (e21i) { /* 무시 */ } }
     initV1030();
     initV1032();
     initV10321();
+    initV1034();
   }
   main();
 }());
