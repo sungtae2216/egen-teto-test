@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-DHFZzhNlqrqUXdf4RJTB2i+tJETxc6ot/DEnKK7uJn8='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-G58IS3VPkUXXOHF4J9X6gr9hip2dTiRoqKkS5K74aT4='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="application-name" content="트립온">
 <meta name="mobile-web-app-capable" content="yes">
 <title>트립온</title>
-<link rel="manifest" href="manifest.webmanifest?v=10.37">
+<link rel="manifest" href="manifest.webmanifest?v=10.37.1">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=10.33.1">
@@ -6040,6 +6040,126 @@ html.v27-dark[data-v28-style="game"] #sheet .wx-card {
   background: var(--tp-surface) !important; border: 2px solid var(--g-line) !important; color: var(--tp-text) !important;
 }
 </style>
+<style id="v10371-css">
+/* ========================================================================
+   v10.37.1: 설정 › 내 정보 › 계정 통합 카드 · 🛠️ 관리자 도구 · 헤더 관리자 배지 · 카카오/네이버 준비 중 시트
+   — 설정 모달은 항상 밝게 유지(앱 정책) → 고정 밝은 팔레트 + 글자 대비 ≥ 4.5:1
+   ======================================================================== */
+.v371-acct { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.v371-av {
+  flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center; background: #e3f0ff; color: #1d4ed8;
+  border: 1.5px solid #b9d4fb; font-size: 1.05rem; font-weight: 900; line-height: 1;
+}
+.v371-av img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.v371-acct-tx { min-width: 0; flex: 1 1 auto; display: grid; gap: 2px; }
+.v371-badges { margin: 0 0 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.v371-badge {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px;
+  font-size: 0.68rem; font-weight: 900; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap;
+}
+.v371-badge-on { background: #e3f0ff; color: #16388f; border: 1px solid #93b8f0; }
+.v371-badge-admin { background: #fff3c4; color: #5b3a06; border: 1px solid #c99a22; }
+.v371-badge-prev { background: #eef6df; color: #2e5a12; border: 1px solid #93c06a; }
+.v371-acct-name { margin: 0; font-size: 0.92rem; font-weight: 900; letter-spacing: -0.02em; color: #12203b; line-height: 1.25; overflow-wrap: anywhere; }
+.v371-acct-mail { margin: 0; font-size: 0.76rem; font-weight: 700; color: #3a4b66; line-height: 1.35; overflow-wrap: anywhere; }
+.v371-acct-meta { margin: 0; font-size: 0.7rem; font-weight: 700; color: #3a4b66; line-height: 1.4; }
+.v371-acct-meta b { color: #12203b; font-weight: 900; }
+.v371-sync { margin: 6px 0 0; font-size: 0.7rem; font-weight: 800; color: #16388f; line-height: 1.4; }
+.v371-prev-note { margin: 8px 0 0; padding: 7px 9px; border-radius: 10px; background: #eef6df; border: 1px solid #93c06a; color: #2e5a12; font-size: 0.7rem; font-weight: 800; line-height: 1.45; }
+.v371-prev-note b { font-weight: 900; }
+
+/* 간편 로그인 (Google · 카카오 준비 중 · 네이버 준비 중) */
+.v371-sso-lab { margin: 11px 0 5px; font-size: 0.68rem; font-weight: 900; color: #3a4b66; letter-spacing: 0.01em; }
+.v371-sso { display: grid; gap: 6px; }
+.v371-sso-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 11px;
+  border-radius: 12px; border: 1.5px solid #c9d8ea; background: #ffffff; color: #12203b;
+  font-family: inherit; font-size: 0.8rem; font-weight: 800; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.v371-sso-btn:active { transform: translateY(1px); }
+.v371-sso-ic {
+  flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
+  font-size: 0.8rem; font-weight: 900; line-height: 1;
+}
+.v371-google .v371-sso-ic { background: #ffffff; border: 1px solid #c9d8ea; color: #1a5fd0; }
+.v371-google { border-color: #b9d4fb; }
+.v371-kakao .v371-sso-ic { background: #FEE500; color: #191919; }
+.v371-naver .v371-sso-ic { background: #03C75A; color: #ffffff; }
+.v371-sso-btn.is-soon { border-style: dashed; border-color: #b9c6d8; background: #f5f8fc; color: #2b3a52; }
+.v371-sso-tx { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v371-soon {
+  flex: none; padding: 2px 7px; border-radius: 999px; border: 1px solid #a9b8cc;
+  background: #e9eef5; color: #2b3a52; font-size: 0.62rem; font-weight: 900; line-height: 1.3; white-space: nowrap;
+}
+.v371-sso-note { margin: 6px 0 0; font-size: 0.66rem; font-weight: 700; color: #3a4b66; line-height: 1.4; }
+
+/* 🛠️ 관리자 도구 카드 */
+.v371-admin-card { background: #fffbef; border: 1px solid #ecd9a4; }
+.v371-diag { display: grid; gap: 5px; margin: 8px 0 0; }
+.v371-diag-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 0.72rem; line-height: 1.4; }
+.v371-diag-row span { flex: none; font-weight: 700; color: #3a4b66; }
+.v371-diag-row b { min-width: 0; text-align: right; font-weight: 900; color: #12203b; overflow-wrap: anywhere; }
+.v371-admin-btns { margin-top: 9px; }
+
+/* 상단 헤더 관리자 배지 (허브 헤더 · 앱 탑바 프로필 칩) */
+.v371-hdr-badge {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  padding: 1px 6px; border-radius: 999px; border: 1px solid #b98a1e;
+  background: #fff3c4; color: #5b3a06; font-size: 0.62rem; font-weight: 900; line-height: 1.3; white-space: nowrap;
+}
+
+/* 카카오 · 네이버 준비 중 안내 시트 */
+.v371-sheet { position: fixed; inset: 0; z-index: 2050; display: flex; align-items: flex-end; justify-content: center; background: rgba(8, 12, 22, 0.56); }
+.v371-sheet[hidden] { display: none !important; }
+html.v371-sheet-open, html.v371-sheet-open body { overflow: hidden !important; }
+.v371-sheet-panel {
+  width: 100%; max-width: 480px; max-height: 84vh; overflow-y: auto;
+  display: grid; gap: 10px; padding: 14px 16px calc(env(safe-area-inset-bottom) + 16px);
+  background: #ffffff; color: #12203b; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+}
+.v371-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v371-sheet-head h3 { margin: 0; font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; color: #12203b; }
+.v371-sheet-x { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #c9d8ea; background: #ffffff; color: #12203b; font-size: 1.2rem; font-weight: 900; line-height: 1; cursor: pointer; }
+.v371-sheet-body { display: grid; gap: 8px; }
+.v371-sheet-lead { margin: 0; font-size: 0.82rem; font-weight: 800; color: #12203b; line-height: 1.45; }
+.v371-sheet-steps { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.v371-sheet-steps li { font-size: 0.78rem; font-weight: 700; color: #26354d; line-height: 1.5; }
+.v371-sheet-steps b { color: #12203b; font-weight: 900; }
+.v371-sheet-note { margin: 0; font-size: 0.7rem; font-weight: 700; color: #3a4b66; line-height: 1.4; }
+.v371-sheet-alt {
+  width: 100%; min-height: 44px; border-radius: 12px; border: 1.5px solid #b9d4fb; background: #ffffff; color: #12203b;
+  font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+}
+.v371-sheet-foot { display: flex; justify-content: flex-end; }
+.v371-sheet-foot .v36-set-btn { min-width: 96px; }
+
+/* 🎮 게임형 (설정 모달도 게임형 테두리 톤으로 맞춤) */
+html[data-v28-style="game"] .v371-acct-name,
+html[data-v28-style="game"] .v371-acct-mail,
+html[data-v28-style="game"] .v371-acct-meta,
+html[data-v28-style="game"] .v371-sso-lab,
+html[data-v28-style="game"] .v371-sso-note,
+html[data-v28-style="game"] .v371-diag-row span { color: #4A3525; }
+html[data-v28-style="game"] .v371-acct-name,
+html[data-v28-style="game"] .v371-acct-meta b,
+html[data-v28-style="game"] .v371-diag-row b { color: #2A1D12; }
+html[data-v28-style="game"] .v371-sso-btn {
+  border: 2px solid #4A3525; border-radius: 12px; background: #FFFDF7; color: #2A1D12; box-shadow: 0 2px 0 #3E2A1C;
+}
+html[data-v28-style="game"] .v371-sso-btn.is-soon { border-style: dashed; background: #F3EAD8; color: #3B2C1E; }
+html[data-v28-style="game"] .v371-soon { background: #E8DCC4; color: #3B2C1E; border-color: #8A6844; }
+html[data-v28-style="game"] .v371-admin-card { background: #FFF6D6; }
+html[data-v28-style="game"] .v371-badge-on { border: 1.5px solid #4A3525; }
+html[data-v28-style="game"] .v371-badge-admin { border: 1.5px solid #4A3525; }
+html[data-v28-style="game"] .v371-sheet-panel { background: #FFF8EC; border-top: 3px solid #4A3525; color: #2A1D12; }
+html[data-v28-style="game"] .v371-sheet-head h3, html[data-v28-style="game"] .v371-sheet-lead { color: #2A1D12; }
+html[data-v28-style="game"] .v371-sheet-steps li, html[data-v28-style="game"] .v371-sheet-note { color: #4A3525; }
+html[data-v28-style="game"] .v371-sheet-x, html[data-v28-style="game"] .v371-sheet-alt {
+  border: 2px solid #4A3525; background: #FFFDF7; color: #2A1D12; box-shadow: 0 2px 0 #3E2A1C;
+}
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -6394,7 +6514,7 @@ html.v27-dark[data-v28-style="game"] #sheet .wx-card {
 <div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
   <div class="modal-panel ai-panel">
     <div class="modal-head">
-      <div><p class="setup-kicker">AI RECOMMEND · V10.37</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <div><p class="setup-kicker">AI RECOMMEND · V10.37.1</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
       <div class="v28-mtools"><button type="button" class="v28-help-btn" id="ai-help-btn" data-v28-help="ai-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="ai-help">!</button><button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button></div>
     </div>
     <div class="v28-help" id="ai-help" hidden>
@@ -13281,9 +13401,9 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.37';
+  var APP_VERSION = 'v10.37.1';
   var APP_VERSION_DATE = '2026-12-28';
-  var APP_VERSION_TIME = '01:56';
+  var APP_VERSION_TIME = '07:37';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -29115,7 +29235,7 @@ function initV1021() {
   /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
   v1021SetAISaveVisible(false);
   if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37'; } } catch (eV) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (eV) { /* 무시 */ }
   try {
     window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
   } catch (eX) { /* 무시 */ }
@@ -30488,7 +30608,7 @@ function v1024DiyBuildModal() {
   DIY_PALETTE.forEach(function (c) { pal += '<button type="button" class="diy-sw" data-diy-color="' + c + '" style="background:' + c + '" aria-label="색 ' + c + '"></button>'; });
   m.innerHTML =
     '<div class="modal-panel diy-panel">' +
-      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.37</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
+      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.37.1</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
       '<button type="button" class="modal-close" id="diy-close" aria-label="닫기">×</button></div>' +
       '<div id="diy-body">' +
         '<div class="diy-row">' +
@@ -32716,7 +32836,7 @@ function initV1026() {
   try { v1026LoadFavLists(); } catch (e0) { /* 무시 */ }
   try { v1026SanitizeFavLists(); } catch (e1) { /* 무시 */ }
   try { v1026EnsureListSheetDom(); } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1026 = {
       decorateHome: v1026DecorateHome,
@@ -34177,10 +34297,10 @@ function initV1027() {
     var at0 = byId('app-toast');
     if (at0) { at0.addEventListener('click', function () { at0.hidden = true; }); }
   } catch (eTm) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37'; } } catch (e13) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (e13) { /* 무시 */ }
   try {
     window.__tp1027 = {
-      version: 'v10.37',
+      version: 'v10.37.1',
       theme: function () { return V1027.theme; },
       setTheme: function (t) { return v1027SetTheme(t, true); },
       sheet: function () { var m = v1027SheetMetrics(); return { mode: m.mode, h: V1027.sheetH, minH: m.minH, midH: m.midH, maxH: m.maxH, navH: m.navH }; },
@@ -35024,10 +35144,10 @@ function initV1028() {
   try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } }); } } catch (e6) { /* 무시 */ }
   window.addEventListener('hashchange', function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } });
   setTimeout(function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } }, 80);
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37'; } } catch (e7) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (e7) { /* 무시 */ }
   try {
     window.__tp1028 = {
-      version: 'v10.37',
+      version: 'v10.37.1',
       style: function () { return V1028.style; },
       setStyle: function (k) { return v1028SetStyle(k, true); },
       styles: V1028_STYLES.map(function (x) { return x[0]; }),
@@ -35245,7 +35365,7 @@ function v1030Refresh() {
 /* 테스트 훅 */
 try {
   window.__tp1030 = {
-    version: 'v10.37',
+    version: 'v10.37.1',
     outfits: V1030_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: V1030_GROUPS,
     groupOf: v1030GroupOf,
@@ -35265,7 +35385,7 @@ var V1031 = { version: 'v10.31', previews: { light: '', dark: '' }, lastBase: []
 
 try {
   window.__tp1031 = {
-    version: 'v10.37',
+    version: 'v10.37.1',
     lastPreviews: function () { return { pass1: (V1031.previews && V1031.previews.light) || '', pass2: (V1031.previews && V1031.previews.dark) || '' }; },
     lastBase: function () { return V1031.lastBase || []; },
     lastRawExtra: function () { return V1031.rawExtra || []; },
@@ -35284,7 +35404,7 @@ try {
 /* v10.33: 실서버 OCR 조회 수정 검증용 훅 */
 try {
   window.__tp1033 = {
-    version: 'v10.37',
+    version: 'v10.37.1',
     synNorm: focrSynNorm,
     synVariants: focrSynVariants,
     jamo: focrJamo,
@@ -35308,7 +35428,7 @@ try {
      · 12/30 제주 겨울 여행용 — 공항·바닷바람·카페·야시장·미술관·오름·비·호캉스·드라이브·일몰
      · 모자·비니·고글 없음(머리카락 100% 보존) · 기존 1,000 스프라이트는 그대로 보존
    ======================================================================== */
-var V1032 = { version: 'v10.37' };
+var V1032 = { version: 'v10.37.1' };
 
 /* 겨울 여행룩 10벌 (v10.30 겨울 공용 옷장 w1~w10 과 겹치지 않는 신규 디자인) */
 var V1032_OUTFITS = [
@@ -35408,7 +35528,7 @@ function initV1032() {
 /* 테스트 훅 */
 try {
   window.__tp1032 = {
-    version: 'v10.37',
+    version: 'v10.37.1',
     outfits: V1032_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: (typeof V1030_GROUPS !== 'undefined') ? V1030_GROUPS : {},
     groupOf: v1032GroupOf,
@@ -35689,7 +35809,7 @@ var V10321 = (function () {
   /* 테스트 훅 */
   try {
     window.__tp10321 = {
-      version: 'v10.37',
+      version: 'v10.37.1',
       chin: CHIN,
       isHatOutfit: isHatOutfit,
       state: state,
@@ -35710,7 +35830,7 @@ var V10321 = (function () {
   } catch (eT) { /* 무시 */ }
 
   return {
-    version: 'v10.37', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
+    version: 'v10.37.1', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
     ensureComposite: ensureComposite, onChange: onChange, onRoomRender: onRoomRender, nowHtml: nowHtml,
     refreshViews: refreshViews, init: initV10321
   };
@@ -36219,10 +36339,10 @@ function initV1034() {
   try { v1034DedupeFavs(true); } catch (e0) { /* 무시 */ }
   try { doc.addEventListener('click', v1034DocClick, true); } catch (e1) { /* 무시 */ }
   try { fv19OpenFilter = function (section) { v1034OpenFilter(section || ''); }; } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1034 = {
-      version: 'v10.37',
+      version: 'v10.37.1',
       areaOf: v1034AreaOf,
       samePlace: v1034SamePlace,
       dedupe: function (silent) { return v1034DedupeFavs(silent !== false); },
@@ -36251,7 +36371,7 @@ function initV1034() {
    v10.35: 🧥 모듈러 분리 파츠 100종 자유 조합 옷장 · 추억 사진첩 개선 · 장소 상세 사진 갤러리
            · [+ 일정에 등록/추가] 다중 DAY 선택 시트 · 테마 대비(--tp-*) · 홈 배경 휘도 가드
    ======================================================================== */
-var V1035 = { version: 'v10.37' };
+var V1035 = { version: 'v10.37.1' };
 
 /* ======================= 0) 홈 배경 휘도 가드 (luminance-aware) ======================= */
 var V1035_LUM = { theme: '', val: null, cache: {}, pending: {}, hub: null };
@@ -36727,7 +36847,7 @@ var V35M = (function () {
     return true;
   }
   return {
-    version: 'v10.37', SLOTS: SLOTS, GROUPS: GROUPS, CHIN_C: CHIN_C, DEFAULTS: DEFAULTS,
+    version: 'v10.37.1', SLOTS: SLOTS, GROUPS: GROUPS, CHIN_C: CHIN_C, DEFAULTS: DEFAULTS,
     init: init, sectionHtml: sectionHtml, previewUrl: previewUrl, compose: compose, skinCheck: skinCheck, urlForSprite: urlForSprite,
     setPart: setPart, afterChange: afterChange, ensureHead: ensureHead, onToggle: onToggle, onRandom: onRandom, onSelectPart: onSelectPart,
     state: function () {
@@ -37313,12 +37433,12 @@ function initV1035() {
       mo.observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] });
     }
   } catch (e4) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37'; } } catch (e5) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (e5) { /* 무시 */ }
   try {
     window.__tp1035 = {
-      version: 'v10.37',
+      version: 'v10.37.1',
       mod: {
-        version: 'v10.37', init: function () { return V35M.init(); },
+        version: 'v10.37.1', init: function () { return V35M.init(); },
         state: function () { return V35M.state(); },
         previewUrl: function (info) {
           try {
@@ -37871,10 +37991,10 @@ function initV10351() {
   try { doc.addEventListener('touchmove', v351OnTouchMove, { passive: false }); } catch (e7) { /* 무시 */ }
   try { doc.addEventListener('contextmenu', v351OnContextMenu, true); } catch (e8) { /* 무시 */ }
   try { v351InitTabOrders(); } catch (e9) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37'; } } catch (e10) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (e10) { /* 무시 */ }
   try {
     window.__tp10351 = {
-      version: 'v10.37',
+      version: 'v10.37.1',
       sched: function () {
         var s = V10351.S;
         if (!s) { return null; }
@@ -37935,7 +38055,7 @@ function initV10351() {
    · 게스트 모드: 일정·지도·즐겨찾기만 허용, 사진 OCR·AI 추천·코디 꾸미기·추억 사진첩·위치 공유·백업·동행은 로그인 전용 모달
    ======================================================================== */
 var V1036 = {
-  version: 'v10.37',
+  version: 'v10.37.1',
   K_DONE: 'travel-prep:v1036:onboardingDone',
   K_MODE: 'travel-prep:v1036:onboardingMode',
   K_PROFILE: 'travel-prep:v1036:profile',
@@ -38969,10 +39089,10 @@ function initV1036() {
       }
     }
   } catch (e8) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37'; } } catch (e9) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (e9) { /* 무시 */ }
   try {
     window.__tp1036 = {
-      version: 'v10.37',
+      version: 'v10.37.1',
       isOpen: function () { return !!V1036.open; },
       step: function () { return V1036.step; },
       replay: function () { return !!V1036.replay; },
@@ -39058,7 +39178,7 @@ function v1037StyleInfo(key) {
 function initV1037() {
   try {
     window.__tp1037 = {
-      version: 'v10.37',
+      version: 'v10.37.1',
       styleCount: function () { return (typeof V1028_STYLES !== 'undefined') ? V1028_STYLES.length : 0; },
       styles: function () {
         return (typeof V1028_STYLES !== 'undefined') ? V1028_STYLES.map(function (x) { return { key: x[0], label: x[1], sub: x[2] }; }) : [];
@@ -39068,6 +39188,682 @@ function initV1037() {
     };
   } catch (e0) { /* 무시 */ }
 }
+
+/* ========================================================================
+   v10.37.1: 초기화면 영구 1회 건너뛰기 · 소유자 Google 로그인 자동 관리자 모드 · 설정 › 계정 UI 정리
+   — 초기화면: 기존 앱 키(tp_ui_style · travel-prep:* 저장값)가 하나라도 있으면 legacy 로 우회하고
+               onboardingDone='1' 을 localStorage + 쿠키(tp_v1036_onb)에 즉시 기록한다.
+               게스트/로그인/관리자/닫기 어느 경로로 들어와도 onboardingDone='1' 이 남아 다시는 안 뜬다.
+   — 관리자: 소유자 이메일의 SHA-256 해시(OWNER_EMAIL_HASHES)만 공개 코드에 둔다(원문 이메일 없음).
+             소유자 Google 로그인(onFbUser) → adminMode=1 · onboardingMode='admin' · onboardingDone='1'
+             게스트 게이트 완전 우회 + 🛠️ 관리자 배지(설정 계정·상단 헤더·탑승권 ● 관리자 모드)
+   — 설정 › 내 정보 › 계정: 로그인 중(● 로그인 중 · 🛠️ 관리자 · 최근 접속 · 로그아웃) / 비로그인
+             (로그인 · 가입하기 + Google · 카카오 준비 중 · 네이버 준비 중) 카드 하나로 통합.
+             중복이던 🔐 로그인 · 클라우드 백업 카드는 숨김.
+   ======================================================================== */
+var V10371 = {
+  version: 'v10.37.1',
+  /* sha256(lowercase(trim(email))) — n***@gmail.com (소유자 Google 계정, 볼트 google.com 항목 기준) */
+  OWNER_EMAIL_HASHES: ['b65981fb35c5e12c0efc66240c45f3c2601a1fb0d9a835ff787a5cb53151c1fe'],
+  K_ADMIN: 'travel-prep:v10371:adminMode',
+  K_PREVIEW: 'travel-prep:v10371:adminPreview',
+  K_LAST: 'travel-prep:v10371:lastAccess',
+  CK_DONE: 'tp_v1036_onb',
+  CK_MODE: 'tp_v1036_mode',
+  booted: false
+};
+
+/* ---------- SHA-256 (순수 JS · UTF-8) — 소유자 이메일 해시 비교용 ---------- */
+function v10371Sha256Hex(str) {
+  var bytes = [], s = String(str), i, c;
+  for (i = 0; i < s.length; i += 1) {
+    c = s.charCodeAt(i);
+    if (c < 0x80) { bytes.push(c); }
+    else if (c < 0x800) { bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+    else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+      var c2 = s.charCodeAt(i + 1); i += 1;
+      var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+      bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    } else { bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+  }
+  var l = bytes.length;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) { bytes.push(0); }
+  var bitLen = l * 8, hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+  bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  var K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  var w = new Array(64), j, a, b, cc, d, e, f, g, h, t1, t2, s0, s1, S0, S1, ch, maj;
+  for (i = 0; i < bytes.length; i += 64) {
+    for (j = 0; j < 16; j += 1) {
+      w[j] = (bytes[i + j * 4] << 24) | (bytes[i + j * 4 + 1] << 16) | (bytes[i + j * 4 + 2] << 8) | bytes[i + j * 4 + 3];
+    }
+    for (j = 16; j < 64; j += 1) {
+      s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+      s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+      w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+    }
+    a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+    for (j = 0; j < 64; j += 1) {
+      S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      ch = (e & f) ^ ((~e) & g);
+      t1 = (h + S1 + ch + K[j] + w[j]) | 0;
+      S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      maj = (a & b) ^ (a & cc) ^ (b & cc);
+      t2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  var out = '';
+  for (i = 0; i < 8; i += 1) { out += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8); }
+  return out;
+}
+function v10371HashEmail(email) { return v10371Sha256Hex(String(email || '').replace(/^\s+|\s+$/g, '').toLowerCase()); }
+function v10371IsOwnerEmail(email) {
+  if (!email) { return false; }
+  var h = v10371HashEmail(email);
+  for (var i = 0; i < V10371.OWNER_EMAIL_HASHES.length; i += 1) { if (V10371.OWNER_EMAIL_HASHES[i] === h) { return true; } }
+  return false;
+}
+function v10371IsAdmin() { return v1036LS(V10371.K_ADMIN) === '1'; }
+function v10371Preview() { return v1036LS(V10371.K_PREVIEW) === 'guest'; }
+
+/* ---------- 쿠키 백업 (iOS Safari 저장소 정리 대비) ---------- */
+function v10371CookieGet(name) {
+  try {
+    var parts = String(doc.cookie || '').split(';');
+    for (var i = 0; i < parts.length; i += 1) {
+      var kv = parts[i].replace(/^\s+/, '').split('=');
+      if (kv[0] === name) { return decodeURIComponent(kv.slice(1).join('=') || ''); }
+    }
+  } catch (e0) { /* 무시 */ }
+  return '';
+}
+function v10371CookieSet(name, val) {
+  try { doc.cookie = name + '=' + encodeURIComponent(String(val)) + '; max-age=63072000; path=/; SameSite=Lax'; } catch (e0) { /* 무시 */ }
+}
+function v10371MarkDone(mode) {
+  try {
+    v1036LSSet(V1036.K_DONE, '1');
+    var m = mode || v1036Mode();
+    if (mode) { v1036LSSet(V1036.K_MODE, mode); m = mode; }
+    v10371CookieSet(V10371.CK_DONE, '1');
+    if (m) { v10371CookieSet(V10371.CK_MODE, m); }
+  } catch (e0) { /* 무시 */ }
+}
+
+/* ---------- 최근 접속 시각 (travel-prep:v10371:lastAccess) ---------- */
+function v10371Pad2(n) { return (n < 10 ? '0' : '') + n; }
+function v10371FmtTs(ms) {
+  if (!ms) { return ''; }
+  var d = new Date(Number(ms));
+  if (!isFinite(d.getTime())) { return ''; }
+  return d.getFullYear() + '-' + v10371Pad2(d.getMonth() + 1) + '-' + v10371Pad2(d.getDate()) + ' ' + v10371Pad2(d.getHours()) + ':' + v10371Pad2(d.getMinutes());
+}
+function v10371GetLastAccess() { var o = v1036LSJson(V10371.K_LAST); return (o && typeof o === 'object') ? o : null; }
+function v10371RecordLastAccess(u) {
+  if (!u || !u.email) { return null; }
+  var prev = v10371GetLastAccess();
+  var rec = {
+    at: Date.now(), email: String(u.email || ''), name: String(u.name || ''),
+    provider: 'Google', uid: String(u.uid || ''),
+    photo: String(u.photo || ((prev && prev.email === u.email) ? prev.photo : '') || '')
+  };
+  try { v1036LSSet(V10371.K_LAST, JSON.stringify(rec)); } catch (e0) { /* 무시 */ }
+  return rec;
+}
+
+/* ---------- 기존 사용자 데이터 판별 (v10.36 은 travel-prep:v10:* 만 봤다) ---------- */
+function v10371HasLegacyData() {
+  try {
+    var own = {};
+    own[V1036.K_DONE] = 1; own[V1036.K_MODE] = 1; own[V1036.K_PROFILE] = 1;
+    own[V10371.K_ADMIN] = 1; own[V10371.K_PREVIEW] = 1; own[V10371.K_LAST] = 1;
+    var i, k, v;
+    for (i = 0; i < localStorage.length; i += 1) {
+      k = localStorage.key(i); if (!k || own[k]) { continue; }
+      v = localStorage.getItem(k); if (v === null) { continue; }
+      v = String(v).replace(/^\s+|\s+$/g, '');
+      if (!v || v === 'null' || v === '[]' || v === '{}' || v === '""' || v === "''") { continue; }
+      if (k.indexOf('travel-prep:') === 0 || k.indexOf('tp_') === 0) { return true; }
+    }
+  } catch (e0) { /* 무시 */ }
+  return false;
+}
+function v10371SavedAuth() {
+  try {
+    var a = v1036LSJson('travel-prep:my-trip:auth');
+    if (a && typeof a === 'object' && a.email) { return a; }
+  } catch (e0) { /* 무시 */ }
+  return null;
+}
+function v10371DetectBrandNew() {
+  try {
+    if (v1036LS(V1036.K_DONE) === '1') { return false; }
+    if (v10371CookieGet(V10371.CK_DONE) === '1') { return false; }
+    if (v1036LS(V1036.K_MODE) || v1036LS(V1036.K_PROFILE)) { return false; }
+    if (v10371HasLegacyData()) { return false; }
+    return true;
+  } catch (e0) { return false; }
+}
+/* 스크립트 평가 시점(main() 전) — v1036 initV1036 이 읽는 V1036.bootNew 를 여기서 다시 계산한다 */
+function v10371BootFlags() {
+  try {
+    var cDone = v10371CookieGet(V10371.CK_DONE) === '1';
+    var cMode = v10371CookieGet(V10371.CK_MODE) || '';
+    var lsDone = v1036LS(V1036.K_DONE) === '1';
+    if (cDone && !lsDone) {
+      v1036LSSet(V1036.K_DONE, '1');
+      if (!v1036LS(V1036.K_MODE) && (cMode === 'guest' || cMode === 'login' || cMode === 'legacy' || cMode === 'admin')) { v1036LSSet(V1036.K_MODE, cMode); }
+    } else if (lsDone && !cDone) {
+      v10371CookieSet(V10371.CK_DONE, '1');
+      var m0 = v1036LS(V1036.K_MODE);
+      if (m0) { v10371CookieSet(V10371.CK_MODE, m0); }
+    }
+    if (v1036LS(V1036.K_DONE) !== '1' && v10371HasLegacyData()) {
+      var sa = v10371SavedAuth();
+      if (sa && v10371IsOwnerEmail(sa.email)) {
+        v1036LSSet(V10371.K_ADMIN, '1');
+        v1036LSSet(V10371.K_PREVIEW, '');
+        v10371MarkDone('admin');
+      } else {
+        v10371MarkDone('legacy');
+      }
+    }
+    V1036.bootNew = v10371DetectBrandNew();
+  } catch (e0) {
+    try { V1036.bootNew = v10371DetectBrandNew(); } catch (e1) { /* 무시 */ }
+  }
+}
+
+/* ---------- 관리자 활성/해제 · 인증 처리 ---------- */
+function v10371SyncAll() {
+  try { v10371RenderAccountCard(); } catch (e0) { /* 무시 */ }
+  try { v10371SyncAdminTools(); } catch (e1) { /* 무시 */ }
+  try { v10371SyncBadges(); } catch (e2) { /* 무시 */ }
+  try { v10371SyncPassBadge(); } catch (e3) { /* 무시 */ }
+}
+function v10371ActivateAdmin(reason) {
+  v1036LSSet(V10371.K_ADMIN, '1');
+  v1036LSSet(V10371.K_PREVIEW, '');
+  v10371MarkDone('admin');
+  try { var g = byId('v36-gate'); if (g && !g.hidden) { v1036CloseGate(); } } catch (e0) { /* 무시 */ }
+  try {
+    if (V1036.open && !V1036.replay) {
+      v1036CloseOnboarding();
+      if (typeof v10OpenHub === 'function' && !hubOpen) { v10OpenHub(); }
+    } else if (V1036.open && V1036.replay) {
+      v1036RenderStep3();
+    }
+  } catch (e1) { /* 무시 */ }
+  v10371SyncAll();
+}
+function v10371HandleAuthUser(u) {
+  var signed = !!(u && (u.email || u.uid));
+  if (signed) {
+    var email = String(u.email || '');
+    var nm = String(u.displayName || u.name || '');
+    var photo = String(u.photoURL || u.photo || '');
+    v10371RecordLastAccess({ uid: u.uid || '', email: email, name: nm, photo: photo });
+    if (v10371IsOwnerEmail(email)) {
+      var wasAdmin = v10371IsAdmin();
+      v10371ActivateAdmin('login');
+      if (!wasAdmin) {
+        try { showToast('🛠️ 관리자 모드가 활성화됐어요 · 모든 기능이 열려 있어요', 2400); } catch (e0) { /* 무시 */ }
+      }
+    } else {
+      if (v10371IsAdmin()) { v1036LSSet(V10371.K_ADMIN, '0'); v1036LSSet(V10371.K_PREVIEW, ''); }
+      if (v1036Mode() === 'admin') { v1036LSSet(V1036.K_MODE, 'login'); }
+      var cur = v1036Mode();
+      if (!cur) { v1036LSSet(V1036.K_MODE, 'login'); cur = 'login'; }
+      v10371MarkDone(cur);
+      v10371SyncAll();
+    }
+  } else {
+    if (v10371IsAdmin()) { v1036LSSet(V10371.K_ADMIN, '0'); v1036LSSet(V10371.K_PREVIEW, ''); }
+    if (v1036Mode() === 'admin') { v1036LSSet(V1036.K_MODE, 'legacy'); v10371MarkDone('legacy'); }
+    v10371SyncAll();
+  }
+}
+function v10371VerifyAdminOnBoot() {
+  try {
+    var u = (typeof authState !== 'undefined' && authState) ? authState.user : null;
+    if (u) {
+      if (v10371IsOwnerEmail(u.email)) {
+        v1036LSSet(V10371.K_ADMIN, '1');
+        if (v1036Mode() !== 'admin') { v1036LSSet(V1036.K_MODE, 'admin'); }
+        v10371MarkDone('admin');
+      } else {
+        if (v10371IsAdmin()) { v1036LSSet(V10371.K_ADMIN, '0'); v1036LSSet(V10371.K_PREVIEW, ''); }
+        if (v1036Mode() === 'admin') { v1036LSSet(V1036.K_MODE, 'login'); }
+        if (v1036LS(V1036.K_DONE) !== '1') { v10371MarkDone(v1036Mode() || 'login'); }
+      }
+      v10371RecordLastAccess({ uid: u.uid, email: u.email, name: u.name, photo: '' });
+    } else {
+      if (v10371IsAdmin()) { v1036LSSet(V10371.K_ADMIN, '0'); v1036LSSet(V10371.K_PREVIEW, ''); }
+      if (v1036Mode() === 'admin') { v1036LSSet(V1036.K_MODE, 'legacy'); }
+    }
+  } catch (e0) { /* 무시 */ }
+}
+
+/* ---------- 설정 › 내 정보 › 계정 카드 (로그인 중 / 비로그인 통합) ---------- */
+function v10371MaskEmail(email) {
+  var s = String(email || '');
+  var at = s.indexOf('@');
+  if (at <= 0) { return s; }
+  var id = s.slice(0, at);
+  var keep = id.length <= 2 ? id.slice(0, 1) : id.slice(0, 1);
+  return keep + '***' + s.slice(at);
+}
+function v10371SsoButtonsHtml() {
+  return '<p class="v371-sso-lab">간편 로그인</p>' +
+    '<div class="v371-sso" role="group" aria-label="간편 로그인">' +
+      '<button type="button" class="v371-sso-btn v371-google" id="v371-google-login" data-v371-sso="google"><span class="v371-sso-ic" aria-hidden="true">G</span><span class="v371-sso-tx">Google로 계속하기</span></button>' +
+      '<button type="button" class="v371-sso-btn v371-kakao is-soon" id="v371-kakao-login" data-v371-sso="kakao" aria-disabled="true"><span class="v371-sso-ic" aria-hidden="true">💬</span><span class="v371-sso-tx">카카오로 계속하기</span><small class="v371-soon">준비 중</small></button>' +
+      '<button type="button" class="v371-sso-btn v371-naver is-soon" id="v371-naver-login" data-v371-sso="naver" aria-disabled="true"><span class="v371-sso-ic" aria-hidden="true">N</span><span class="v371-sso-tx">네이버로 계속하기</span><small class="v371-soon">준비 중</small></button>' +
+    '</div>' +
+    '<p class="v371-sso-note" id="v371-sso-note">카카오 · 네이버 로그인은 연동 준비 중 (앱 키 등록 후 활성화)</p>';
+}
+function v10371RenderAccountCard() {
+  var card = byId('as-sec-account-mode');
+  if (!card) { return; }
+  var u = (typeof authState !== 'undefined' && authState) ? authState.user : null;
+  var admin = v10371IsAdmin();
+  var preview = v10371Preview();
+  var mode = v1036Mode();
+  var h = '';
+  if (u) {
+    var email = String(u.email || '');
+    var nm = String((u.name && u.name !== email) ? u.name : '');
+    var la = v10371GetLastAccess();
+    if (!la || la.email !== email) { la = v10371RecordLastAccess({ uid: u.uid, email: email, name: nm, photo: '' }); }
+    var lastStr = la ? v10371FmtTs(la.at) : '';
+    var photo = (la && la.photo) ? String(la.photo) : '';
+    var initial = (nm || email || 'G').slice(0, 1).toUpperCase();
+    var syncTxt = '';
+    try { syncTxt = (authState && authState.sync) ? String(authState.sync) : ''; } catch (e0) { syncTxt = ''; }
+    h += '<h3>👤 계정 · 로그인 / 가입</h3>';
+    h += '<div class="v371-acct">' +
+      '<span class="v371-av" aria-hidden="true">' + (photo && /^https?:\/\//.test(photo) ? '<img src="' + v1036Esc(photo) + '" alt="">' : v1036Esc(initial)) + '</span>' +
+      '<div class="v371-acct-tx">' +
+        '<p class="v371-badges" id="v36-acct-mode"><span class="v371-badge v371-badge-on" id="v371-login-badge">● 로그인 중</span>' +
+          (admin ? ' <span class="v371-badge v371-badge-admin" id="v371-acct-badge">🛠️ 관리자</span>' : '') +
+          (admin && preview ? ' <span class="v371-badge v371-badge-prev" id="v371-preview-badge">👀 게스트 미리보기</span>' : '') +
+        '</p>' +
+        (nm ? '<p class="v371-acct-name" id="v371-acct-name">' + v1036Esc(nm) + '</p>' : '') +
+        '<p class="v371-acct-mail" id="v371-acct-email">' + v1036Esc(email) + '</p>' +
+        '<p class="v371-acct-meta" id="v371-acct-provider">로그인 방법 <b>Google</b></p>' +
+        '<p class="v371-acct-meta" id="v371-acct-last">최근 접속 ' + v1036Esc(lastStr) + '</p>' +
+      '</div>' +
+    '</div>';
+    h += '<div class="v36-set-row"><button type="button" class="v36-set-btn" id="v36-login-btn" data-v36-auth="logout">로그아웃</button></div>';
+    if (admin && preview) {
+      h += '<p class="v371-prev-note" id="v371-prev-note">👀 게스트 모드로 미리보기 중이에요. 아래 <b>🛠️ 관리자 도구</b>의 [🛠️ 관리자 모드로 복귀]를 누르면 바로 돌아와요.</p>';
+    }
+    h += '<p class="v36-set-sub" id="v36-acct-sub">로그인 중이에요. 사진 OCR · AI 추천 · 코디 꾸미기 · 추억 사진첩 · 클라우드 자동 백업 · 기기 동기화 · 위치 공유 · 동행 초대까지 모든 기능이 열려 있어요.</p>';
+    if (syncTxt) { h += '<p class="v371-sync" id="v371-acct-sync">' + v1036Esc(syncTxt) + '</p>'; }
+    card.innerHTML = h;
+    return;
+  }
+  /* 비로그인: 게스트 / 기존 사용자 / 로그인 대기 */
+  var label = '게스트 모드';
+  var sub = '게스트 모드는 일정 · 지도 · 즐겨찾기만 열려 있어요. 로그인하면 사진 OCR · AI 추천 · 코디 꾸미기 · 추억 사진첩 · 클라우드 자동 백업 · 기기 동기화 · 위치 공유 · 동행 초대가 모두 열려요.';
+  if (mode === 'legacy') {
+    label = '기존 사용자 모드 · 모든 기능 사용 가능';
+    sub = '로그인하면 클라우드 자동 백업 · 기기 동기화 · 위치 공유 · 동행 초대를 쓸 수 있어요. 기존 사용자는 로그인 없이도 모든 기능을 그대로 써요.';
+  } else if (mode === 'login') {
+    label = 'Google 로그인 대기 · 로그인 · 가입하기를 눌러 주세요';
+  }
+  h += '<h3>👤 계정 · 로그인 / 가입</h3>';
+  h += '<p class="v36-set-mode" id="v36-acct-mode">' + v1036Esc(label) + '</p>';
+  h += '<div class="v36-set-row"><button type="button" class="v36-set-btn primary" id="v36-login-btn" data-v36-auth="login">로그인 · 가입하기</button></div>';
+  h += v10371SsoButtonsHtml();
+  h += '<p class="v36-set-sub" id="v36-acct-sub">' + v1036Esc(sub) + '</p>';
+  card.innerHTML = h;
+}
+
+/* ---------- 🛠️ 관리자 도구 카드 (adminMode === true 일 때만) ---------- */
+function v10371Diag() {
+  var keys = 0, bytes = 0;
+  try {
+    for (var i = 0; i < localStorage.length; i += 1) {
+      var k = localStorage.key(i); var v = localStorage.getItem(k) || '';
+      keys += 1; bytes += String(k).length + String(v).length;
+    }
+  } catch (e0) { /* 무시 */ }
+  var styleKey = (typeof V1028 !== 'undefined' && V1028 && V1028.style) ? V1028.style : 'toss';
+  var styleLabel = styleKey;
+  try {
+    if (typeof V1028_STYLES !== 'undefined') {
+      for (var j = 0; j < V1028_STYLES.length; j += 1) { if (V1028_STYLES[j][0] === styleKey) { styleLabel = V1028_STYLES[j][1]; } }
+    }
+  } catch (e1) { /* 무시 */ }
+  var dark = !!(doc.documentElement && doc.documentElement.classList.contains('v27-dark'));
+  var u = (typeof authState !== 'undefined' && authState) ? authState.user : null;
+  var la = v10371GetLastAccess();
+  return {
+    keys: keys, kb: Math.round(bytes / 102.4) / 10,
+    style: styleKey, styleLabel: styleLabel, dark: dark, theme: dark ? '다크' : '라이트',
+    email: u ? String(u.email || '') : '', admin: v10371IsAdmin(), preview: v10371Preview(),
+    version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v10.37.1'),
+    last: la ? v10371FmtTs(la.at) : ''
+  };
+}
+function v10371SyncAdminTools() {
+  var me = byId('as-group-me');
+  if (!me) { return; }
+  var card = byId('as-sec-admin');
+  if (!v10371IsAdmin()) {
+    if (card && card.parentNode) { card.parentNode.removeChild(card); }
+    return;
+  }
+  if (!card) {
+    card = doc.createElement('div');
+    card.className = 'v36-set-card v371-admin-card';
+    card.id = 'as-sec-admin';
+    var anchorOnb = byId('as-sec-onboard');
+    var anchorMode = byId('as-sec-account-mode');
+    if (anchorOnb && anchorOnb.parentNode === me) { me.insertBefore(card, anchorOnb); }
+    else if (anchorMode && anchorMode.parentNode === me) { me.insertBefore(card, anchorMode.nextSibling); }
+    else { me.appendChild(card); }
+  }
+  var d = v10371Diag();
+  card.innerHTML = '<h3>🛠️ 관리자 도구</h3>' +
+    '<p class="v36-set-sub">소유자 Google 계정으로 로그인하면 자동으로 열려요. 일반 사용자에게는 보이지 않아요.</p>' +
+    '<div class="v371-diag" role="list" aria-label="관리자 진단">' +
+      '<div class="v371-diag-row"><span>앱 버전</span><b id="v371-diag-ver">' + v1036Esc(d.version) + '</b></div>' +
+      '<div class="v371-diag-row"><span>모드</span><b id="v371-diag-mode">' + (d.preview ? '👀 게스트 미리보기' : '🛠️ 관리자 모드') + '</b></div>' +
+      '<div class="v371-diag-row"><span>계정</span><b id="v371-diag-acct">' + v1036Esc(d.email) + '</b></div>' +
+      '<div class="v371-diag-row"><span>화면 스타일</span><b id="v371-diag-style">' + v1036Esc(d.styleLabel) + ' · ' + v1036Esc(d.theme) + '</b></div>' +
+      '<div class="v371-diag-row"><span>저장소</span><b id="v371-diag-store">' + d.keys + '개 키 · ' + d.kb + ' KB</b></div>' +
+      '<div class="v371-diag-row"><span>최근 접속</span><b id="v371-diag-last">' + v1036Esc(d.last || '-') + '</b></div>' +
+    '</div>' +
+    '<div class="v36-set-row v371-admin-btns">' +
+      '<button type="button" class="v36-set-btn" id="v371-admin-refresh" data-v371-admin="refresh">🔄 진단 새로고침</button>' +
+      '<button type="button" class="v36-set-btn" id="v371-admin-replay" data-v371-admin="replay">🚀 초기 화면 다시 보기</button>' +
+      (d.preview
+        ? '<button type="button" class="v36-set-btn primary" id="v371-admin-return" data-v371-admin="admin">🛠️ 관리자 모드로 복귀</button>'
+        : '<button type="button" class="v36-set-btn" id="v371-admin-preview" data-v371-admin="preview">👀 게스트 모드로 미리보기</button>') +
+    '</div>';
+}
+
+/* ---------- 상단 헤더 · 탑승권 배지 ---------- */
+function v10371SyncBadges() {
+  var admin = v10371IsAdmin();
+  var btn = byId('profile-btn');
+  if (btn) {
+    var ex = btn.querySelector('.v371-hdr-badge');
+    if (admin) {
+      if (!ex) {
+        ex = doc.createElement('span'); ex.className = 'v371-hdr-badge'; ex.id = 'v371-hdr-badge';
+        ex.textContent = '🛠️'; ex.setAttribute('aria-label', '관리자 모드'); ex.title = '관리자 모드';
+        btn.appendChild(ex);
+      }
+    } else if (ex && ex.parentNode) { ex.parentNode.removeChild(ex); }
+  }
+  var me = doc.querySelector('#hh-view-home .v26-hh-me') || doc.querySelector('.home-hub .v26-hh-me');
+  if (me) {
+    var hx = me.querySelector('.v371-hdr-badge');
+    if (admin) {
+      if (!hx) {
+        hx = doc.createElement('span'); hx.className = 'v371-hdr-badge'; hx.id = 'v371-hub-badge';
+        hx.textContent = '🛠️ 관리자'; hx.setAttribute('aria-label', '관리자 모드');
+        me.appendChild(hx);
+      }
+    } else if (hx && hx.parentNode) { hx.parentNode.removeChild(hx); }
+  }
+}
+function v10371SyncPassBadge() {
+  var b = byId('v36-pass-badge');
+  if (!b) { return; }
+  if (!v10371IsAdmin()) { return; }
+  b.textContent = v10371Preview() ? '● 게스트 모드' : '● 관리자 모드';
+}
+
+/* ---------- 카카오 · 네이버 준비 중 안내 시트 ---------- */
+function v10371EnsureSsoSheet() {
+  if (byId('v371-sso-sheet')) { return; }
+  var el = doc.createElement('div');
+  el.id = 'v371-sso-sheet'; el.className = 'v371-sheet'; el.hidden = true;
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'v371-sso-h');
+  el.innerHTML = '<div class="v371-sheet-panel">' +
+    '<div class="v371-sheet-head"><h3 id="v371-sso-h">로그인 연동 안내</h3><button type="button" class="v371-sheet-x" id="v371-sso-close" aria-label="닫기">×</button></div>' +
+    '<div class="v371-sheet-body" id="v371-sso-body"></div>' +
+    '<div class="v371-sheet-foot"><button type="button" class="v36-set-btn primary" id="v371-sso-ok">확인</button></div>' +
+  '</div>';
+  doc.body.appendChild(el);
+}
+function v10371OpenSsoSheet(kind) {
+  try { v10371EnsureSsoSheet(); } catch (e0) { return; }
+  var sheet = byId('v371-sso-sheet'); if (!sheet) { return; }
+  var h = byId('v371-sso-h'), body = byId('v371-sso-body');
+  if (kind === 'naver') {
+    if (h) { h.textContent = 'N 네이버 로그인은 준비 중이에요'; }
+    if (body) {
+      body.innerHTML = '<p class="v371-sheet-lead">아직 네이버 로그인은 연동 전이에요. 지금은 <b>Google 로그인</b>만 실제로 동작해요.</p>' +
+        '<ol class="v371-sheet-steps">' +
+          '<li>Naver Developers에서 애플리케이션을 등록하고 <b>네이버 로그인</b> 사용 API를 신청해요.</li>' +
+          '<li>Client ID를 발급받고 Callback URL에 이 사이트 주소를 등록해요.</li>' +
+          '<li>Client Secret은 서버(프록시)에서만 사용하고 앱에는 넣지 않아요. 설정이 끝나면 이 버튼이 켜져요.</li>' +
+        '</ol>' +
+        '<p class="v371-sheet-note">앱 키가 등록되기 전에는 이 버튼으로 로그인되지 않아요.</p>' +
+        '<button type="button" class="v371-sheet-alt" data-v371-sso="google">G Google로 계속하기</button>';
+    }
+  } else {
+    if (h) { h.textContent = '💬 카카오 로그인은 준비 중이에요'; }
+    if (body) {
+      body.innerHTML = '<p class="v371-sheet-lead">아직 카카오 로그인은 연동 전이에요. 지금은 <b>Google 로그인</b>만 실제로 동작해요.</p>' +
+        '<ol class="v371-sheet-steps">' +
+          '<li>Kakao Developers에서 애플리케이션을 만들고 <b>카카오 로그인</b>을 활성화해요.</li>' +
+          '<li>JavaScript 키를 발급받아 앱에 연결하고, 승인된 도메인에 이 사이트 주소를 추가해요.</li>' +
+          '<li>동의 항목(닉네임·이메일)을 설정하면 이 버튼이 켜져요.</li>' +
+        '</ol>' +
+        '<p class="v371-sheet-note">앱 키가 등록되기 전에는 이 버튼으로 로그인되지 않아요.</p>' +
+        '<button type="button" class="v371-sheet-alt" data-v371-sso="google">G Google로 계속하기</button>';
+    }
+  }
+  sheet.hidden = false;
+  try { doc.documentElement.classList.add('v371-sheet-open'); } catch (e1) { /* 무시 */ }
+}
+function v10371CloseSsoSheet() {
+  var sheet = byId('v371-sso-sheet');
+  if (sheet) { sheet.hidden = true; }
+  try { doc.documentElement.classList.remove('v371-sheet-open'); } catch (e0) { /* 무시 */ }
+}
+
+/* ---------- 설정 보강 (중복 계정 카드 숨김 · 관리자 카드 · 계정 카드) ---------- */
+function v10371AugmentSettings() {
+  var old = byId('as-sec-account');
+  if (old) {
+    old.hidden = true; old.style.display = 'none';
+    old.setAttribute('data-v371-merged', '1'); old.setAttribute('aria-hidden', 'true');
+  }
+  v10371SyncAdminTools();
+  v10371RenderAccountCard();
+  v10371SyncBadges();
+  v10371SyncPassBadge();
+}
+
+/* ---------- 클릭 · 키 위임 ---------- */
+function v10371OnDocClick(ev) {
+  var t = ev.target;
+  if (!t || !t.closest) { return; }
+  /* 초기화면 [게스트로 먼저 둘러보기] — 새 방문자 흐름에서도 즉시 onboardingDone=1 */
+  if (t.closest('#v36-guest-start') && V1036.open && !V1036.replay) {
+    v10371MarkDone('guest');
+  }
+  var sso = t.closest('[data-v371-sso]');
+  if (sso) {
+    var kind = sso.getAttribute('data-v371-sso');
+    if (kind === 'google') {
+      v10371CloseSsoSheet();
+      try { googleSignIn(); } catch (e0) { /* 무시 */ }
+    } else if (kind === 'kakao' || kind === 'naver') {
+      v10371OpenSsoSheet(kind);
+    }
+    return;
+  }
+  if (t.closest('#v371-sso-close') || t.closest('#v371-sso-ok')) { v10371CloseSsoSheet(); return; }
+  var sheet = byId('v371-sso-sheet');
+  if (sheet && !sheet.hidden && t === sheet) { v10371CloseSsoSheet(); return; }
+  var ab = t.closest('[data-v371-admin]');
+  if (ab) {
+    var act = ab.getAttribute('data-v371-admin');
+    if (act === 'refresh') {
+      v10371SyncAll();
+      try { showToast('🔄 관리자 진단을 새로고침했어요', 1300); } catch (e1) { /* 무시 */ }
+    } else if (act === 'replay') {
+      try { closeEditor(); } catch (e2) { /* 무시 */ }
+      v1036OpenOnboarding('replay');
+    } else if (act === 'preview') {
+      v1036LSSet(V10371.K_PREVIEW, 'guest');
+      v10371SyncAll();
+      try { showToast('👀 게스트 모드로 미리보기 중 · [🛠️ 관리자 모드로 복귀]로 바로 돌아와요', 2400); } catch (e3) { /* 무시 */ }
+    } else if (act === 'admin') {
+      v1036LSSet(V10371.K_PREVIEW, '');
+      v10371SyncAll();
+      try { showToast('🛠️ 관리자 모드로 복귀했어요', 1600); } catch (e4) { /* 무시 */ }
+    }
+    return;
+  }
+}
+function v10371OnKeyDown(ev) {
+  if (!ev || ev.key !== 'Escape') { return; }
+  var sheet = byId('v371-sso-sheet');
+  if (sheet && !sheet.hidden) { v10371CloseSsoSheet(); }
+}
+
+/* ---------- 기존 v10.36 동작 덮어쓰기 (같은 스크립트 범위) ---------- */
+function v10371PatchLegacy() {
+  /* 초기화면 판별 */
+  v1036DetectBrandNew = v10371DetectBrandNew;
+  /* 게스트 게이트: 관리자는 완전 우회, 미리보기 중에는 게스트처럼 막힘 */
+  v1036IsGuestGated = function () {
+    if (v10371IsAdmin()) { return v10371Preview(); }
+    return v1036Mode() === 'guest' && !v1036SignedIn();
+  };
+  /* 게스트 시작 클릭(새 방문자)은 initV1036 등록 이후에도 done 기록 */
+  /* 완료(finish): 관리자면 onboardingMode=admin 유지 + done 쿠키 */
+  var origFinish = v1036Finish;
+  v1036Finish = function () {
+    var wasAdmin = v10371IsAdmin();
+    var r = origFinish.apply(this, arguments);
+    try {
+      if (wasAdmin) {
+        v1036LSSet(V1036.K_MODE, 'admin');
+        v10371MarkDone('admin');
+      } else {
+        v10371MarkDone(v1036Mode());
+      }
+      v10371SyncAll();
+    } catch (e0) { /* 무시 */ }
+    return r;
+  };
+  /* 닫기: 재생(replay)이 아닌 닫기 경로는 모두 done=1 */
+  var origClose = v1036CloseOnboarding;
+  v1036CloseOnboarding = function () {
+    var r = origClose.apply(this, arguments);
+    try { if (!V1036.replay) { v10371MarkDone(); } } catch (e0) { /* 무시 */ }
+    return r;
+  };
+  /* 탑승권 배지: 관리자 모드 / 미리보기 */
+  var origStep3 = v1036RenderStep3;
+  v1036RenderStep3 = function () {
+    var r = origStep3.apply(this, arguments);
+    try { v10371SyncPassBadge(); } catch (e0) { /* 무시 */ }
+    return r;
+  };
+  /* 로그인 상태 변화(onFbUser) 가로채기 */
+  var origOnFbUser = onFbUser;
+  onFbUser = function (u) {
+    var r = origOnFbUser.apply(this, arguments);
+    try { v10371HandleAuthUser(u); } catch (e0) { /* 무시 */ }
+    return r;
+  };
+  /* 계정 카드 렌더 교체 */
+  v1036SyncAccountCard = function () { try { v10371RenderAccountCard(); } catch (e0) { /* 무시 */ } };
+  /* 설정 열기 */
+  var origOpen = openAppSettings;
+  openAppSettings = function () {
+    var r = origOpen.apply(this, arguments);
+    try { v10371AugmentSettings(); } catch (e0) { /* 무시 */ }
+    return r;
+  };
+  /* 홈 헤더 · 프로필 칩 배지 */
+  var origDecorate = v1026DecorateHome;
+  v1026DecorateHome = function () {
+    var r = origDecorate.apply(this, arguments);
+    try { v10371SyncBadges(); } catch (e0) { /* 무시 */ }
+    return r;
+  };
+  var origChip = renderProfileChip;
+  renderProfileChip = function () {
+    var r = origChip.apply(this, arguments);
+    try { v10371SyncBadges(); } catch (e0) { /* 무시 */ }
+    return r;
+  };
+}
+
+/* ---------- 초기화 (main() 안 initV1037 다음에 호출) ---------- */
+function initV10371() {
+  try { v10371PatchLegacy(); } catch (e0) { /* 무시 */ }
+  try { v10371EnsureSsoSheet(); } catch (e1) { /* 무시 */ }
+  try { doc.addEventListener('click', v10371OnDocClick, false); } catch (e2) { /* 무시 */ }
+  try { doc.addEventListener('keydown', v10371OnKeyDown, false); } catch (e3) { /* 무시 */ }
+  try { v10371VerifyAdminOnBoot(); } catch (e4) { /* 무시 */ }
+  try { v10371SyncAll(); } catch (e5) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.37.1'; } } catch (e6) { /* 무시 */ }
+  try {
+    window.__tp10371 = {
+      version: 'v10.37.1',
+      ownerHashes: V10371.OWNER_EMAIL_HASHES.slice(),
+      hashEmail: v10371HashEmail,
+      isOwnerEmail: function (e) { return v10371IsOwnerEmail(e); },
+      isAdmin: function () { return v10371IsAdmin(); },
+      preview: function () { return v10371Preview(); },
+      mode: function () { return v1036Mode(); },
+      gated: function () { return v1036IsGuestGated(); },
+      done: function () { return v1036LS(V1036.K_DONE) === '1'; },
+      doneCookie: function () { return v10371CookieGet(V10371.CK_DONE); },
+      lastAccess: function () { return v10371GetLastAccess(); },
+      lastAccessText: function () { var o = v10371GetLastAccess(); return o ? v10371FmtTs(o.at) : ''; },
+      diag: v10371Diag,
+      ssoSheetOpen: function () { var s = byId('v371-sso-sheet'); return !!(s && !s.hidden); },
+      ssoSheetTitle: function () { return (byId('v371-sso-h') || {}).textContent || ''; },
+      account: function () {
+        var card = byId('as-sec-account-mode');
+        if (!card) { return null; }
+        function tx(id) { var e = byId(id); return e ? String(e.textContent || '').replace(/\s+/g, ' ').trim() : null; }
+        function vis(id) { var e = byId(id); return !!(e && e.offsetParent !== null); }
+        return {
+          mode: tx('v36-acct-mode'), btn: tx('v36-login-btn'), sub: tx('v36-acct-sub'),
+          loginBadge: tx('v371-login-badge'), adminBadge: tx('v371-acct-badge'), previewBadge: tx('v371-preview-badge'),
+          name: tx('v371-acct-name'), email: tx('v371-acct-email'), provider: tx('v371-acct-provider'), last: tx('v371-acct-last'),
+          ssoGoogle: tx('v371-google-login'), ssoKakao: tx('v371-kakao-login'), ssoNaver: tx('v371-naver-login'), ssoNote: tx('v371-sso-note'),
+          loginBtnVisible: vis('v36-login-btn'), loginBtnText: tx('v36-login-btn'),
+          oldAccountHidden: (function () { var o = byId('as-sec-account'); return !!(o && (o.hidden || o.style.display === 'none')); })(),
+          adminCard: !!byId('as-sec-admin'), adminCardVisible: vis('as-sec-admin'),
+          adminToolsTitle: tx('v371-diag-ver') ? ('ver=' + tx('v371-diag-ver') + '; mode=' + tx('v371-diag-mode') + '; store=' + tx('v371-diag-store')) : null
+        };
+      },
+      refresh: v10371SyncAll
+    };
+  } catch (e7) { /* 무시 */ }
+}
+
+/* 평가 시점(main() 전) 부트 플래그 계산 */
+try { v10371BootFlags(); } catch (eBoot371) { /* 무시 */ }
 
   function main() {
     doc.documentElement.classList.add('js-app');
@@ -39126,6 +39922,7 @@ function initV1037() {
     initV10351();
     initV1036();
     initV1037();
+    initV10371();
   }
   main();
 }());
