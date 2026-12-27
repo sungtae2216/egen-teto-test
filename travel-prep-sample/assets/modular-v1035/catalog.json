@@ -1,0 +1,3348 @@
+{
+ "version": "v10.35",
+ "title": "여행 플래너 v10.35 모듈러 파츠 100종 (남 50 + 여 50)",
+ "createdAt": "2026-12-27",
+ "trendSource": "2026년 12월 무신사 · 29CM · 에이블리 겨울 아이템 트렌드",
+ "canvas": {
+  "w": 192,
+  "h": 192,
+  "format": "webp lossless RGBA (transparent background)"
+ },
+ "generation": {
+  "sheets": 10,
+  "imagesCalls": 10,
+  "layout": "5×2 per sheet (10 items/sheet)",
+  "chromaKey": "#FF00FF",
+  "styleRef": "v10.32 refs adult_m_std_ref.png / adult_f_slim_ref.png (read-only)"
+ },
+ "zOrder": {
+  "accBack": 10,
+  "base": 20,
+  "shoes": 30,
+  "bottom": 40,
+  "boots": 45,
+  "top": 50,
+  "outer": 60,
+  "head": 65,
+  "acc": 70
+ },
+ "layerOrder": [
+  "accBack(10: 배낭·몸 뒤)",
+  "base(20: 바디 마네킹)",
+  "shoes(30)",
+  "bottom(40)",
+  "boots(45)",
+  "top(50)",
+  "outer(60)",
+  "head(65)",
+  "acc(70: 모자·머플러·안경·헤드폰·가방·장갑·바라클라바)"
+ ],
+ "counts": {
+  "total": 100,
+  "adult_m_std": 50,
+  "adult_f_slim": 50
+ },
+ "bodyGroups": {
+  "adult_m_std": {
+   "label": "성인 남성 기본 체형",
+   "refTemplate": "work/travel-prep-build/v1032/templates/adult_m_std_t1.png (읽기 전용 참조)",
+   "anchors": {
+    "canonicalChinY": 66,
+    "centerX": 96,
+    "crownY": 4,
+    "headBox": [
+     67,
+     4,
+     125,
+     60
+    ],
+    "chinY": 66,
+    "neckY": [
+     66,
+     72
+    ],
+    "shoulderTopY": 68,
+    "shoulderLineY": 78,
+    "shoulderX": [
+     70,
+     121
+    ],
+    "widestX": [
+     62,
+     129
+    ],
+    "widestY": [
+     110,
+     116
+    ],
+    "hemY": 134,
+    "waistY": 120,
+    "hipY": 146,
+    "kneeY": 158,
+    "ankleY": 171,
+    "footY": 187,
+    "handBoxes": [
+     [
+      64,
+      124,
+      74,
+      135
+     ],
+     [
+      118,
+      124,
+      128,
+      135
+     ]
+    ],
+    "legBox": [
+     76,
+     146,
+     116,
+     171
+    ],
+    "slotBoxes": {
+     "top": [
+      62,
+      68,
+      130,
+      134
+     ],
+     "bottom": [
+      73,
+      120,
+      119,
+      171
+     ],
+     "shoes": [
+      69,
+      166,
+      123,
+      187
+     ]
+    }
+   },
+   "itemCount": 50,
+   "slots": {
+    "outer": [
+     "m_outer_01",
+     "m_outer_02",
+     "m_outer_03",
+     "m_outer_04",
+     "m_outer_05",
+     "m_outer_06",
+     "m_outer_07",
+     "m_outer_08",
+     "m_outer_09",
+     "m_outer_10"
+    ],
+    "top": [
+     "m_top_01",
+     "m_top_02",
+     "m_top_03",
+     "m_top_04",
+     "m_top_05",
+     "m_top_06",
+     "m_top_07",
+     "m_top_08",
+     "m_top_09",
+     "m_top_10"
+    ],
+    "bottom": [
+     "m_bottom_01",
+     "m_bottom_02",
+     "m_bottom_03",
+     "m_bottom_04",
+     "m_bottom_05",
+     "m_bottom_06",
+     "m_bottom_07",
+     "m_bottom_08",
+     "m_bottom_09",
+     "m_bottom_10"
+    ],
+    "shoes": [
+     "m_shoes_01",
+     "m_shoes_02",
+     "m_shoes_03",
+     "m_shoes_04",
+     "m_shoes_05",
+     "m_shoes_06",
+     "m_shoes_07",
+     "m_shoes_08",
+     "m_shoes_09",
+     "m_shoes_10"
+    ],
+    "acc": [
+     "m_acc_01",
+     "m_acc_02",
+     "m_acc_03",
+     "m_acc_04",
+     "m_acc_05",
+     "m_acc_06",
+     "m_acc_07",
+     "m_acc_08",
+     "m_acc_09",
+     "m_acc_10"
+    ]
+   }
+  },
+  "adult_f_slim": {
+   "label": "성인 여성 기본 체형",
+   "refTemplate": "work/travel-prep-build/v1032/templates/adult_f_slim_t1.png (읽기 전용 참조)",
+   "anchors": {
+    "canonicalChinY": 59,
+    "centerX": 96,
+    "crownY": 4,
+    "headBox": [
+     64,
+     4,
+     126,
+     59
+    ],
+    "chinY": 59,
+    "neckY": [
+     59,
+     64
+    ],
+    "shoulderTopY": 61,
+    "shoulderLineY": 72,
+    "shoulderX": [
+     70,
+     120
+    ],
+    "widestX": [
+     62,
+     128
+    ],
+    "widestY": [
+     104,
+     108
+    ],
+    "hemY": 128,
+    "waistY": 114,
+    "hipY": 135,
+    "kneeY": 150,
+    "ankleY": 171,
+    "footY": 187,
+    "handBoxes": [
+     [
+      64,
+      118,
+      73,
+      128
+     ],
+     [
+      117,
+      118,
+      126,
+      128
+     ]
+    ],
+    "legBox": [
+     75,
+     135,
+     114,
+     171
+    ],
+    "slotBoxes": {
+     "top": [
+      62,
+      61,
+      130,
+      128
+     ],
+     "bottom": [
+      73,
+      114,
+      119,
+      171
+     ],
+     "shoes": [
+      70,
+      166,
+      122,
+      187
+     ]
+    }
+   },
+   "itemCount": 50,
+   "slots": {
+    "outer": [
+     "f_outer_01",
+     "f_outer_02",
+     "f_outer_03",
+     "f_outer_04",
+     "f_outer_05",
+     "f_outer_06",
+     "f_outer_07",
+     "f_outer_08",
+     "f_outer_09",
+     "f_outer_10"
+    ],
+    "top": [
+     "f_top_01",
+     "f_top_02",
+     "f_top_03",
+     "f_top_04",
+     "f_top_05",
+     "f_top_06",
+     "f_top_07",
+     "f_top_08",
+     "f_top_09",
+     "f_top_10"
+    ],
+    "bottom": [
+     "f_bottom_01",
+     "f_bottom_02",
+     "f_bottom_03",
+     "f_bottom_04",
+     "f_bottom_05",
+     "f_bottom_06",
+     "f_bottom_07",
+     "f_bottom_08",
+     "f_bottom_09",
+     "f_bottom_10"
+    ],
+    "shoes": [
+     "f_shoes_01",
+     "f_shoes_02",
+     "f_shoes_03",
+     "f_shoes_04",
+     "f_shoes_05",
+     "f_shoes_06",
+     "f_shoes_07",
+     "f_shoes_08",
+     "f_shoes_09",
+     "f_shoes_10"
+    ],
+    "acc": [
+     "f_acc_01",
+     "f_acc_02",
+     "f_acc_03",
+     "f_acc_04",
+     "f_acc_05",
+     "f_acc_06",
+     "f_acc_07",
+     "f_acc_08",
+     "f_acc_09",
+     "f_acc_10"
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "m_outer_01",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 1,
+   "nameKo": "블랙 눕시 크롭 다운 푸퍼",
+   "brandTrend": "무신사/29CM · 눕시 숏 패딩 트렌드",
+   "zIndex": 60,
+   "layer": "crop-down",
+   "file": "parts/m_outer_01.webp",
+   "box": [
+    59,
+    62,
+    133,
+    132
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    0,
+    0
+   ],
+   "openFront": false
+  },
+  {
+   "id": "m_outer_02",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 2,
+   "nameKo": "코코아 브라운 미드웨이트 패딩",
+   "brandTrend": "디미트리블랙 · 시즌 인기 패딩",
+   "zIndex": 60,
+   "layer": "hip-padding",
+   "file": "parts/m_outer_02.webp",
+   "box": [
+    59,
+    62,
+    133,
+    136
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    0,
+    1
+   ],
+   "openFront": false
+  },
+  {
+   "id": "m_outer_03",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 3,
+   "nameKo": "차콜 벨티드 발마칸 롱 코트",
+   "brandTrend": "던스트/드로우핏 · 발마칸 롱코트",
+   "zIndex": 60,
+   "layer": "long-coat",
+   "file": "parts/m_outer_03.webp",
+   "box": [
+    57,
+    60,
+    135,
+    166
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    0,
+    2
+   ],
+   "openFront": true
+  },
+  {
+   "id": "m_outer_04",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 4,
+   "nameKo": "블랙 스웨이드 시어링 퍼 봄버",
+   "brandTrend": "노이즈 · 스웨이드 시어링 봄버",
+   "zIndex": 60,
+   "layer": "bomber",
+   "file": "parts/m_outer_04.webp",
+   "box": [
+    59,
+    62,
+    133,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    0,
+    3
+   ],
+   "openFront": false
+  },
+  {
+   "id": "m_outer_05",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 5,
+   "nameKo": "카멜 하프 스웨이드 무스탕",
+   "brandTrend": "카멜 무스탕 · 하프 기장",
+   "zIndex": 60,
+   "layer": "half-mustang",
+   "file": "parts/m_outer_05.webp",
+   "box": [
+    58,
+    60,
+    134,
+    140
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    0,
+    4
+   ],
+   "openFront": true
+  },
+  {
+   "id": "m_outer_06",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 6,
+   "nameKo": "다크네이비 캐시미어 싱글 코트",
+   "brandTrend": "무신사 스탠다드 · 캐시미어 싱글코트",
+   "zIndex": 60,
+   "layer": "hip-coat",
+   "file": "parts/m_outer_06.webp",
+   "box": [
+    59,
+    62,
+    133,
+    142
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    1,
+    0
+   ],
+   "openFront": true
+  },
+  {
+   "id": "m_outer_07",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 7,
+   "nameKo": "올리브 퀼팅 라이트 시어쉘 점퍼",
+   "brandTrend": "수아레 · 경량 퀼팅 점퍼",
+   "zIndex": 60,
+   "layer": "light-quilting",
+   "file": "parts/m_outer_07.webp",
+   "box": [
+    59,
+    62,
+    133,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    1,
+    1
+   ],
+   "openFront": false
+  },
+  {
+   "id": "m_outer_08",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 8,
+   "nameKo": "베이지 뽀글이 테디 플리스 자켓",
+   "brandTrend": "노스페이스 · 테디 플리스",
+   "zIndex": 60,
+   "layer": "fleece-jacket",
+   "file": "parts/m_outer_08.webp",
+   "box": [
+    59,
+    62,
+    133,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    1,
+    2
+   ],
+   "openFront": false
+  },
+  {
+   "id": "m_outer_09",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 9,
+   "nameKo": "블랙 후드 고어텍스 윈드스토퍼 파카",
+   "brandTrend": "아크테릭스/야외 · 고어텍스 파카",
+   "zIndex": 60,
+   "layer": "parka",
+   "file": "parts/m_outer_09.webp",
+   "box": [
+    59,
+    62,
+    133,
+    136
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    1,
+    3
+   ],
+   "openFront": false
+  },
+  {
+   "id": "m_outer_10",
+   "bodyGroupId": "adult_m_std",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 10,
+   "nameKo": "그레이 헤링본 더블 오버 코트",
+   "brandTrend": "헤링본 더블 오버코트",
+   "zIndex": 60,
+   "layer": "long-overcoat",
+   "file": "parts/m_outer_10.webp",
+   "box": [
+    57,
+    60,
+    135,
+    166
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_outer.png",
+   "sheetCell": [
+    1,
+    4
+   ],
+   "openFront": true
+  },
+  {
+   "id": "m_top_01",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 1,
+   "nameKo": "다크 퍼플(가지색) 울 크루넥 니트",
+   "brandTrend": "2026 트렌드 · 가지색 니트",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_01.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_top_02",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 2,
+   "nameKo": "그레이/브라운 빅체크 플란넬 셔츠",
+   "brandTrend": "빅체크 플란넬 셔츠",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_02.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "m_top_03",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 3,
+   "nameKo": "차콜 헨리넥 골지 니트",
+   "brandTrend": "수아레 · 헨리넥 골지 니트",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_03.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "m_top_04",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 4,
+   "nameKo": "블랙/아이보리 스트라이프 헤어리 스웨터",
+   "brandTrend": "던스트 · 스트라이프 헤어리 스웨터",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_04.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "m_top_05",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 5,
+   "nameKo": "멜란지 그레이 오버핏 후디",
+   "brandTrend": "오버핏 멜란지 후디",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_05.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "m_top_06",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 6,
+   "nameKo": "크림 케이블 니트 풀오버",
+   "brandTrend": "케이블 니트",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_06.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "m_top_07",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 7,
+   "nameKo": "네이비 아가일 패턴 니트",
+   "brandTrend": "아가일 다이아 패턴 니트",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_07.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "m_top_08",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 8,
+   "nameKo": "블랙 터틀넥 리브 니트",
+   "brandTrend": "블랙 터틀넥",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_08.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "m_top_09",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 9,
+   "nameKo": "오트밀 하프집업 플리스 맨투맨",
+   "brandTrend": "하프집업 플리스",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_09.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "m_top_10",
+   "bodyGroupId": "adult_m_std",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 10,
+   "nameKo": "올리브 코듀로이 오버셔츠",
+   "brandTrend": "코듀로이 오버셔츠",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/m_top_10.webp",
+   "box": [
+    62,
+    68,
+    130,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_top.png",
+   "sheetCell": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "m_bottom_01",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 1,
+   "nameKo": "브라운 와이드 코듀로이 팬츠",
+   "brandTrend": "와이드 코듀로이 팬츠",
+   "zIndex": 40,
+   "layer": "wide-pants",
+   "file": "parts/m_bottom_01.webp",
+   "box": [
+    72,
+    120,
+    120,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_bottom_02",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 2,
+   "nameKo": "워시드 중청 와이드 스트레이트 데님",
+   "brandTrend": "중청 와이드 데님",
+   "zIndex": 40,
+   "layer": "wide-pants",
+   "file": "parts/m_bottom_02.webp",
+   "box": [
+    73,
+    120,
+    120,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "m_bottom_03",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 3,
+   "nameKo": "차콜 슬림 스트레이트 슬랙스",
+   "brandTrend": "차콜 슬림 슬랙스",
+   "zIndex": 40,
+   "layer": "slim-pants",
+   "file": "parts/m_bottom_03.webp",
+   "box": [
+    75,
+    120,
+    117,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "m_bottom_04",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 4,
+   "nameKo": "멜란지 그레이 기모 스웻 와이드 팬츠",
+   "brandTrend": "기모 스웻 와이드 팬츠",
+   "zIndex": 40,
+   "layer": "jogger-wide",
+   "file": "parts/m_bottom_04.webp",
+   "box": [
+    74,
+    120,
+    119,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "m_bottom_05",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 5,
+   "nameKo": "블랙 카고 와이드 패딩/방한 팬츠",
+   "brandTrend": "카고 방한 패딩 팬츠",
+   "zIndex": 40,
+   "layer": "cargo-padded",
+   "file": "parts/m_bottom_05.webp",
+   "box": [
+    72,
+    120,
+    120,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "m_bottom_06",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 6,
+   "nameKo": "크림 아이보리 코튼 일자 팬츠",
+   "brandTrend": "크림 코튼 일자 팬츠",
+   "zIndex": 40,
+   "layer": "straight-pants",
+   "file": "parts/m_bottom_06.webp",
+   "box": [
+    74,
+    120,
+    117,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "m_bottom_07",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 7,
+   "nameKo": "흑청 생지 스트레이트 데님",
+   "brandTrend": "흑청 생지 데님",
+   "zIndex": 40,
+   "layer": "straight-pants",
+   "file": "parts/m_bottom_07.webp",
+   "box": [
+    75,
+    120,
+    117,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "m_bottom_08",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 8,
+   "nameKo": "카키 올리브 치노 팬츠",
+   "brandTrend": "카키 치노 팬츠",
+   "zIndex": 40,
+   "layer": "straight-pants",
+   "file": "parts/m_bottom_08.webp",
+   "box": [
+    75,
+    120,
+    117,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "m_bottom_09",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 9,
+   "nameKo": "다크네이비 핀턱 울 슬랙스",
+   "brandTrend": "핀턱 울 슬랙스",
+   "zIndex": 40,
+   "layer": "wide-slacks",
+   "file": "parts/m_bottom_09.webp",
+   "box": [
+    74,
+    120,
+    119,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "m_bottom_10",
+   "bodyGroupId": "adult_m_std",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 10,
+   "nameKo": "블랙 조거 스웻팬츠",
+   "brandTrend": "블랙 조거 팬츠",
+   "zIndex": 40,
+   "layer": "jogger",
+   "file": "parts/m_bottom_10.webp",
+   "box": [
+    74,
+    120,
+    117,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_bottom.png",
+   "sheetCell": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "m_shoes_01",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 1,
+   "nameKo": "체스넛 어그 타즈먼 II 슬립온",
+   "brandTrend": "무신사 킥스 1위 · 어그 타즈먼 II",
+   "zIndex": 45,
+   "layer": "slip-on",
+   "file": "parts/m_shoes_01.webp",
+   "box": [
+    69,
+    166,
+    123,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    0,
+    0
+   ],
+   "boots": true
+  },
+  {
+   "id": "m_shoes_02",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 2,
+   "nameKo": "블랙 노스페이스 눕시 패딩 뮬",
+   "brandTrend": "노스페이스 눕시 뮬",
+   "zIndex": 30,
+   "layer": "mule",
+   "file": "parts/m_shoes_02.webp",
+   "box": [
+    69,
+    170,
+    123,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    0,
+    1
+   ],
+   "boots": false
+  },
+  {
+   "id": "m_shoes_03",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 3,
+   "nameKo": "위트브라운 팀버랜드 6인치 부츠",
+   "brandTrend": "팀버랜드 6인치 워크부츠",
+   "zIndex": 45,
+   "layer": "mid-boot",
+   "file": "parts/m_shoes_03.webp",
+   "box": [
+    69,
+    154,
+    123,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    0,
+    2
+   ],
+   "boots": true
+  },
+  {
+   "id": "m_shoes_04",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 4,
+   "nameKo": "블랙 스웨이드 스케이트 로퍼",
+   "brandTrend": "반스 · 스웨이드 스케이트 로퍼",
+   "zIndex": 30,
+   "layer": "low-top",
+   "file": "parts/m_shoes_04.webp",
+   "box": [
+    69,
+    170,
+    123,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    0,
+    3
+   ],
+   "boots": false
+  },
+  {
+   "id": "m_shoes_05",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 5,
+   "nameKo": "더스티드 코코아 어그 클래식 미니",
+   "brandTrend": "어그 클래식 미니",
+   "zIndex": 45,
+   "layer": "ankle-boot",
+   "file": "parts/m_shoes_05.webp",
+   "box": [
+    70,
+    159,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    0,
+    4
+   ],
+   "boots": true
+  },
+  {
+   "id": "m_shoes_06",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 6,
+   "nameKo": "블랙 청키 볼드 더비 슈즈",
+   "brandTrend": "청키 볼드 더비",
+   "zIndex": 30,
+   "layer": "low-shoe",
+   "file": "parts/m_shoes_06.webp",
+   "box": [
+    70,
+    170,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    1,
+    0
+   ],
+   "boots": false
+  },
+  {
+   "id": "m_shoes_07",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 7,
+   "nameKo": "화이트/그레이 레트로 러닝 스니커즈",
+   "brandTrend": "레트로 러닝 스니커즈",
+   "zIndex": 30,
+   "layer": "sneaker",
+   "file": "parts/m_shoes_07.webp",
+   "box": [
+    70,
+    170,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    1,
+    1
+   ],
+   "boots": false
+  },
+  {
+   "id": "m_shoes_08",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 8,
+   "nameKo": "차콜 고어텍스 트레킹 로우 슈즈",
+   "brandTrend": "GORE-TEX 트레킹 로우",
+   "zIndex": 30,
+   "layer": "low-trekking",
+   "file": "parts/m_shoes_08.webp",
+   "box": [
+    69,
+    169,
+    123,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    1,
+    2
+   ],
+   "boots": false
+  },
+  {
+   "id": "m_shoes_09",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 9,
+   "nameKo": "브라운 가죽 첼시 부츠",
+   "brandTrend": "브라운 가죽 첼시부츠",
+   "zIndex": 45,
+   "layer": "ankle-boot",
+   "file": "parts/m_shoes_09.webp",
+   "box": [
+    70,
+    161,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    1,
+    3
+   ],
+   "boots": true
+  },
+  {
+   "id": "m_shoes_10",
+   "bodyGroupId": "adult_m_std",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 10,
+   "nameKo": "크림 라이트 셰르파 뮬",
+   "brandTrend": "셰르파 뮬",
+   "zIndex": 30,
+   "layer": "mule",
+   "file": "parts/m_shoes_10.webp",
+   "box": [
+    70,
+    171,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_shoes.png",
+   "sheetCell": [
+    1,
+    4
+   ],
+   "boots": false
+  },
+  {
+   "id": "m_acc_01",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 1,
+   "nameKo": "블랙 잔스포츠 스타일 백팩",
+   "brandTrend": "잔스포츠 스타일 백팩",
+   "zIndex": 10,
+   "layer": "backpack",
+   "file": "parts/m_acc_01.webp",
+   "box": [
+    52,
+    64,
+    140,
+    152
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    0,
+    0
+   ],
+   "anchor": "back"
+  },
+  {
+   "id": "m_acc_02",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 2,
+   "nameKo": "캐시미어 체크 머플러 (그레이/레드)",
+   "brandTrend": "그레이/레드 체크 캐시미어 머플러",
+   "zIndex": 70,
+   "layer": "scarf-loop",
+   "file": "parts/m_acc_02.webp",
+   "box": [
+    70,
+    66,
+    122,
+    126
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    0,
+    1
+   ],
+   "anchor": "neck"
+  },
+  {
+   "id": "m_acc_03",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 3,
+   "nameKo": "코코아 솔리드 캐시미어 머플러",
+   "brandTrend": "코코아 솔리드 캐시미어 머플러",
+   "zIndex": 70,
+   "layer": "scarf-loop",
+   "file": "parts/m_acc_03.webp",
+   "box": [
+    70,
+    66,
+    122,
+    126
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    0,
+    2
+   ],
+   "anchor": "neck"
+  },
+  {
+   "id": "m_acc_04",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 4,
+   "nameKo": "차콜 니트 비니",
+   "brandTrend": "차콜 니트 비니",
+   "zIndex": 70,
+   "layer": "beanie",
+   "file": "parts/m_acc_04.webp",
+   "box": [
+    64,
+    1,
+    128,
+    39
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    0,
+    3
+   ],
+   "anchor": "head"
+  },
+  {
+   "id": "m_acc_05",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 5,
+   "nameKo": "블랙 레더 크로스 메신저백",
+   "brandTrend": "블랙 레더 크로스 메신저백",
+   "zIndex": 70,
+   "layer": "crossbody",
+   "file": "parts/m_acc_05.webp",
+   "box": [
+    64,
+    70,
+    128,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    0,
+    4
+   ],
+   "anchor": "chest"
+  },
+  {
+   "id": "m_acc_06",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 6,
+   "nameKo": "올리브 나일론 숄더백",
+   "brandTrend": "올리브 나일론 숄더백",
+   "zIndex": 70,
+   "layer": "shoulder-bag",
+   "file": "parts/m_acc_06.webp",
+   "box": [
+    86,
+    74,
+    150,
+    134
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    1,
+    0
+   ],
+   "anchor": "shoulder"
+  },
+  {
+   "id": "m_acc_07",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 7,
+   "nameKo": "브라운 가죽 장갑",
+   "brandTrend": "브라운 가죽 장갑",
+   "zIndex": 70,
+   "layer": "gloves",
+   "file": "parts/m_acc_07.webp",
+   "box": [
+    [
+     62,
+     118,
+     80,
+     144
+    ],
+    [
+     112,
+     118,
+     130,
+     144
+    ]
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    1,
+    1
+   ],
+   "anchor": "hands"
+  },
+  {
+   "id": "m_acc_08",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 8,
+   "nameKo": "블랙 뿔테 선글라스",
+   "brandTrend": "블랙 뿔테 선글라스",
+   "zIndex": 70,
+   "layer": "sunglasses",
+   "file": "parts/m_acc_08.webp",
+   "box": [
+    72,
+    43,
+    120,
+    59
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    1,
+    2
+   ],
+   "anchor": "face"
+  },
+  {
+   "id": "m_acc_09",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 9,
+   "nameKo": "그레이 헤드폰 (목에 건/착용)",
+   "brandTrend": "그레이 오버이어 헤드폰",
+   "zIndex": 70,
+   "layer": "headphones",
+   "file": "parts/m_acc_09.webp",
+   "box": [
+    62,
+    0,
+    130,
+    58
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    1,
+    3
+   ],
+   "anchor": "head"
+  },
+  {
+   "id": "m_acc_10",
+   "bodyGroupId": "adult_m_std",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 10,
+   "nameKo": "미니 카메라 크로스 스트랩",
+   "brandTrend": "미니 카메라 크로스 스트랩",
+   "zIndex": 70,
+   "layer": "strap-camera",
+   "file": "parts/m_acc_10.webp",
+   "box": [
+    66,
+    68,
+    132,
+    124
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/m_acc.png",
+   "sheetCell": [
+    1,
+    4
+   ],
+   "anchor": "chest"
+  },
+  {
+   "id": "f_outer_01",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 1,
+   "nameKo": "아이보리 리버시블 숏 퍼 자켓",
+   "brandTrend": "29CM/에이블리 · 숏 퍼 자켓",
+   "zIndex": 60,
+   "layer": "crop-fur",
+   "file": "parts/f_outer_01.webp",
+   "box": [
+    60,
+    59,
+    132,
+    124
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    0,
+    0
+   ],
+   "openFront": false
+  },
+  {
+   "id": "f_outer_02",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 2,
+   "nameKo": "다크모카 스웨이드 퍼 무스탕",
+   "brandTrend": "온유어리 · 무스탕",
+   "zIndex": 60,
+   "layer": "mustang",
+   "file": "parts/f_outer_02.webp",
+   "box": [
+    60,
+    58,
+    132,
+    132
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    0,
+    1
+   ],
+   "openFront": true
+  },
+  {
+   "id": "f_outer_03",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 3,
+   "nameKo": "그레이시 블루 노벨티 눕시 크롭 다운",
+   "brandTrend": "29CM · 크롭 다운",
+   "zIndex": 60,
+   "layer": "crop-down",
+   "file": "parts/f_outer_03.webp",
+   "box": [
+    60,
+    59,
+    132,
+    124
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    0,
+    2
+   ],
+   "openFront": false
+  },
+  {
+   "id": "f_outer_04",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 4,
+   "nameKo": "다크그레이 벨티드 발마칸 롱 코트",
+   "brandTrend": "던스트 · 벨티드 발마칸",
+   "zIndex": 60,
+   "layer": "long-coat",
+   "file": "parts/f_outer_04.webp",
+   "box": [
+    58,
+    58,
+    134,
+    166
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    0,
+    3
+   ],
+   "openFront": true
+  },
+  {
+   "id": "f_outer_05",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 5,
+   "nameKo": "블랙 퍼트리밍 후드 패딩 점퍼",
+   "brandTrend": "블랙업 · 퍼트리밍 패딩",
+   "zIndex": 60,
+   "layer": "fur-hood-padding",
+   "file": "parts/f_outer_05.webp",
+   "box": [
+    60,
+    58,
+    132,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    0,
+    4
+   ],
+   "openFront": false
+  },
+  {
+   "id": "f_outer_06",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 6,
+   "nameKo": "머스타드 큰체크 알파카 쇼트 더플 코트",
+   "brandTrend": "2026 트렌드 · 알파카 더플",
+   "zIndex": 60,
+   "layer": "short-duffle",
+   "file": "parts/f_outer_06.webp",
+   "box": [
+    60,
+    59,
+    132,
+    138
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    1,
+    0
+   ],
+   "openFront": true
+  },
+  {
+   "id": "f_outer_07",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 7,
+   "nameKo": "크림 베이지 하프 퍼 코트",
+   "brandTrend": "던스트 · 하프 퍼 코트",
+   "zIndex": 60,
+   "layer": "half-fur-coat",
+   "file": "parts/f_outer_07.webp",
+   "box": [
+    60,
+    59,
+    132,
+    138
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    1,
+    1
+   ],
+   "openFront": false
+  },
+  {
+   "id": "f_outer_08",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 8,
+   "nameKo": "플럼 느와르 울 롱 코트",
+   "brandTrend": "엘무드 우먼 · 플럼 롱코트",
+   "zIndex": 60,
+   "layer": "long-coat",
+   "file": "parts/f_outer_08.webp",
+   "box": [
+    58,
+    58,
+    134,
+    164
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    1,
+    2
+   ],
+   "openFront": false
+  },
+  {
+   "id": "f_outer_09",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 9,
+   "nameKo": "아이보리 벨트 경량 패딩 점퍼",
+   "brandTrend": "벨트 경량 패딩",
+   "zIndex": 60,
+   "layer": "belt-padding",
+   "file": "parts/f_outer_09.webp",
+   "box": [
+    60,
+    59,
+    132,
+    132
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    1,
+    3
+   ],
+   "openFront": false
+  },
+  {
+   "id": "f_outer_10",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "outer",
+   "slotKo": "아우터",
+   "index": 10,
+   "nameKo": "브라운 빈티지 시어링 봄버",
+   "brandTrend": "빈티지 시어링 봄버",
+   "zIndex": 60,
+   "layer": "shearling-bomber",
+   "file": "parts/f_outer_10.webp",
+   "box": [
+    60,
+    59,
+    132,
+    130
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_outer.png",
+   "sheetCell": [
+    1,
+    4
+   ],
+   "openFront": true
+  },
+  {
+   "id": "f_top_01",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 1,
+   "nameKo": "다크 퍼플(가지색) 울 V넥 니트",
+   "brandTrend": "2026 트렌드 · 가지색 V넥 니트",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/f_top_01.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "f_top_02",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 2,
+   "nameKo": "차콜 캡슬리브/보트넥 니트",
+   "brandTrend": "29CM · 보트넥 캡슬리브",
+   "zIndex": 50,
+   "layer": "cap-sleeve",
+   "file": "parts/f_top_02.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "f_top_03",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 3,
+   "nameKo": "레드 체크 포인트 가디건",
+   "brandTrend": "레드 체크 가디건",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/f_top_03.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "f_top_04",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 4,
+   "nameKo": "아이보리 스카프 타이 롱슬리브 티",
+   "brandTrend": "스카프 타이 롱슬리브",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/f_top_04.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "f_top_05",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 5,
+   "nameKo": "블랙 레이스 러플 블라우스",
+   "brandTrend": "블랙 레이스 러플 블라우스",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/f_top_05.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "f_top_06",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 6,
+   "nameKo": "소프트 핑크 볼륨 V넥 스웨터",
+   "brandTrend": "던스트 · 핑크 볼륨 스웨터",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/f_top_06.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "f_top_07",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 7,
+   "nameKo": "오트밀 앙고라 라운드 니트",
+   "brandTrend": "앙고라 라운드 니트",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/f_top_07.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "f_top_08",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 8,
+   "nameKo": "네이비/그레이 스트라이프 헤어리 니트",
+   "brandTrend": "스트라이프 헤어리 니트",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/f_top_08.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "f_top_09",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 9,
+   "nameKo": "크림 도트 레이어드 반팔+긴팔 니트",
+   "brandTrend": "도트 레이어드 니트",
+   "zIndex": 50,
+   "layer": "layered-sleeve",
+   "file": "parts/f_top_09.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "f_top_10",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "top",
+   "slotKo": "상의",
+   "index": 10,
+   "nameKo": "초코 브라운 퍼플리스 집업",
+   "brandTrend": "초코 퍼플리스 집업",
+   "zIndex": 50,
+   "layer": "long-sleeve",
+   "file": "parts/f_top_10.webp",
+   "box": [
+    62,
+    61,
+    130,
+    128
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_top.png",
+   "sheetCell": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "f_bottom_01",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 1,
+   "nameKo": "중청 슬림 일자 데님",
+   "brandTrend": "2026 트렌드 · 슬림 일자 데님",
+   "zIndex": 40,
+   "layer": "slim-pants",
+   "file": "parts/f_bottom_01.webp",
+   "box": [
+    76,
+    114,
+    116,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "f_bottom_02",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 2,
+   "nameKo": "브라운 모직 롱 플리츠 스커트",
+   "brandTrend": "롱 플리츠 스커트",
+   "zIndex": 40,
+   "layer": "long-skirt",
+   "file": "parts/f_bottom_02.webp",
+   "box": [
+    70,
+    114,
+    122,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "f_bottom_03",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 3,
+   "nameKo": "블랙 슬림 스트레이트 슬랙스",
+   "brandTrend": "블랙 슬림 슬랙스",
+   "zIndex": 40,
+   "layer": "slim-pants",
+   "file": "parts/f_bottom_03.webp",
+   "box": [
+    76,
+    114,
+    116,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "f_bottom_04",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 4,
+   "nameKo": "아이보리 스웨이드 A라인 미니스커트 (+기모 타이즈)",
+   "brandTrend": "A라인 미니스커트 + 기모 타이즈",
+   "zIndex": 40,
+   "layer": "mini-skirt-tights",
+   "file": "parts/f_bottom_04.webp",
+   "box": [
+    75,
+    114,
+    117,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "f_bottom_05",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 5,
+   "nameKo": "크림 커브드 코듀로이 팬츠",
+   "brandTrend": "29CM · 커브드 코듀로이",
+   "zIndex": 40,
+   "layer": "curved-pants",
+   "file": "parts/f_bottom_05.webp",
+   "box": [
+    74,
+    114,
+    118,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "f_bottom_06",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 6,
+   "nameKo": "차콜 사선 미디 스커트",
+   "brandTrend": "미세키서울 · 사선 미디 스커트",
+   "zIndex": 40,
+   "layer": "midi-skirt",
+   "file": "parts/f_bottom_06.webp",
+   "box": [
+    73,
+    114,
+    119,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "f_bottom_07",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 7,
+   "nameKo": "멜란지 그레이 와이드 기모 스웻팬츠",
+   "brandTrend": "기모 와이드 스웻팬츠",
+   "zIndex": 40,
+   "layer": "wide-jogger",
+   "file": "parts/f_bottom_07.webp",
+   "box": [
+    73,
+    114,
+    119,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "f_bottom_08",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 8,
+   "nameKo": "연청 워시드 와이드 데님",
+   "brandTrend": "연청 와이드 데님",
+   "zIndex": 40,
+   "layer": "wide-pants",
+   "file": "parts/f_bottom_08.webp",
+   "box": [
+    72,
+    114,
+    120,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "f_bottom_09",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 9,
+   "nameKo": "블랙 롱 플레어 스커트",
+   "brandTrend": "블랙 롱 플레어 스커트",
+   "zIndex": 40,
+   "layer": "long-skirt",
+   "file": "parts/f_bottom_09.webp",
+   "box": [
+    68,
+    114,
+    124,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "f_bottom_10",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "bottom",
+   "slotKo": "하의",
+   "index": 10,
+   "nameKo": "다크브라운 코듀로이 일자 팬츠",
+   "brandTrend": "코듀로이 일자 팬츠",
+   "zIndex": 40,
+   "layer": "straight-pants",
+   "file": "parts/f_bottom_10.webp",
+   "box": [
+    75,
+    114,
+    117,
+    171
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_bottom.png",
+   "sheetCell": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "f_shoes_01",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 1,
+   "nameKo": "체스넛 어그 타즈먼 II",
+   "brandTrend": "무신사 킥스 1위 · 어그 타즈먼 II",
+   "zIndex": 45,
+   "layer": "slip-on",
+   "file": "parts/f_shoes_01.webp",
+   "box": [
+    70,
+    165,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    0,
+    0
+   ],
+   "boots": true
+  },
+  {
+   "id": "f_shoes_02",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 2,
+   "nameKo": "체스넛 어그 클래식 미니 II",
+   "brandTrend": "어그 클래식 미니 II",
+   "zIndex": 45,
+   "layer": "ankle-boot",
+   "file": "parts/f_shoes_02.webp",
+   "box": [
+    71,
+    157,
+    121,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    0,
+    1
+   ],
+   "boots": true
+  },
+  {
+   "id": "f_shoes_03",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 3,
+   "nameKo": "브라운 플랫 롱부츠",
+   "brandTrend": "2026 트렌드 · 플랫 롱부츠",
+   "zIndex": 45,
+   "layer": "long-boot",
+   "file": "parts/f_shoes_03.webp",
+   "box": [
+    73,
+    147,
+    119,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    0,
+    2
+   ],
+   "boots": true
+  },
+  {
+   "id": "f_shoes_04",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 4,
+   "nameKo": "블랙 버클 슬라우치 롱부츠",
+   "brandTrend": "버클 슬라우치 롱부츠",
+   "zIndex": 45,
+   "layer": "long-boot",
+   "file": "parts/f_shoes_04.webp",
+   "box": [
+    72,
+    143,
+    120,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    0,
+    3
+   ],
+   "boots": true
+  },
+  {
+   "id": "f_shoes_05",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 5,
+   "nameKo": "블랙 반스 플랫폼 셰르파 뮬",
+   "brandTrend": "12월 1위 · 플랫폼 셰르파 뮬",
+   "zIndex": 30,
+   "layer": "platform-mule",
+   "file": "parts/f_shoes_05.webp",
+   "box": [
+    70,
+    167,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    0,
+    4
+   ],
+   "boots": false
+  },
+  {
+   "id": "f_shoes_06",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 6,
+   "nameKo": "샌드쉘 노스페이스 눕시 뮬",
+   "brandTrend": "노스페이스 눕시 뮬",
+   "zIndex": 30,
+   "layer": "mule",
+   "file": "parts/f_shoes_06.webp",
+   "box": [
+    70,
+    168,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    1,
+    0
+   ],
+   "boots": false
+  },
+  {
+   "id": "f_shoes_07",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 7,
+   "nameKo": "블랙 메리제인 플랫 슈즈",
+   "brandTrend": "메리제인 플랫",
+   "zIndex": 30,
+   "layer": "flat",
+   "file": "parts/f_shoes_07.webp",
+   "box": [
+    71,
+    170,
+    121,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    1,
+    1
+   ],
+   "boots": false
+  },
+  {
+   "id": "f_shoes_08",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 8,
+   "nameKo": "화이트/실버 레트로 스니커즈",
+   "brandTrend": "레트로 스니커즈",
+   "zIndex": 30,
+   "layer": "sneaker",
+   "file": "parts/f_shoes_08.webp",
+   "box": [
+    70,
+    168,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    1,
+    2
+   ],
+   "boots": false
+  },
+  {
+   "id": "f_shoes_09",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 9,
+   "nameKo": "딥브라운 스웨이드 앵클 첼시부츠",
+   "brandTrend": "앵클 첼시부츠",
+   "zIndex": 45,
+   "layer": "ankle-boot",
+   "file": "parts/f_shoes_09.webp",
+   "box": [
+    71,
+    160,
+    121,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    1,
+    3
+   ],
+   "boots": true
+  },
+  {
+   "id": "f_shoes_10",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "shoes",
+   "slotKo": "슈즈",
+   "index": 10,
+   "nameKo": "아이보리 퍼 리본 통굽 뮬",
+   "brandTrend": "퍼 리본 통굽 뮬",
+   "zIndex": 30,
+   "layer": "platform-mule",
+   "file": "parts/f_shoes_10.webp",
+   "box": [
+    70,
+    168,
+    122,
+    187
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_shoes.png",
+   "sheetCell": [
+    1,
+    4
+   ],
+   "boots": false
+  },
+  {
+   "id": "f_acc_01",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 1,
+   "nameKo": "크림 니트 바라클라바/바부슈카",
+   "brandTrend": "에이블리 +95% · 니트 바라클라바",
+   "zIndex": 70,
+   "layer": "balaclava",
+   "file": "parts/f_acc_01.webp",
+   "box": [
+    62,
+    1,
+    130,
+    64
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    0,
+    0
+   ],
+   "anchor": "head"
+  },
+  {
+   "id": "f_acc_02",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 2,
+   "nameKo": "아이보리 캐시미어 블렌드 머플러",
+   "brandTrend": "블랭크공삼 · 캐시미어 머플러",
+   "zIndex": 70,
+   "layer": "scarf-loop",
+   "file": "parts/f_acc_02.webp",
+   "box": [
+    70,
+    63,
+    122,
+    124
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    0,
+    1
+   ],
+   "anchor": "neck"
+  },
+  {
+   "id": "f_acc_03",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 3,
+   "nameKo": "레드 미니 크로스백 (포인트)",
+   "brandTrend": "포인트 레드 미니 크로스백",
+   "zIndex": 70,
+   "layer": "crossbody",
+   "file": "parts/f_acc_03.webp",
+   "box": [
+    80,
+    86,
+    134,
+    126
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    0,
+    2
+   ],
+   "anchor": "chest"
+  },
+  {
+   "id": "f_acc_04",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 4,
+   "nameKo": "블랙 스웨이드 코지 백팩",
+   "brandTrend": "무신사 · 스웨이드 코지 백팩",
+   "zIndex": 10,
+   "layer": "backpack",
+   "file": "parts/f_acc_04.webp",
+   "box": [
+    52,
+    62,
+    140,
+    150
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    0,
+    3
+   ],
+   "anchor": "back"
+  },
+  {
+   "id": "f_acc_05",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 5,
+   "nameKo": "차콜 앙고라 뉴스보이 캡",
+   "brandTrend": "앙고라 뉴스보이 캡",
+   "zIndex": 70,
+   "layer": "newsboy-cap",
+   "file": "parts/f_acc_05.webp",
+   "box": [
+    64,
+    2,
+    128,
+    38
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    0,
+    4
+   ],
+   "anchor": "head"
+  },
+  {
+   "id": "f_acc_06",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 6,
+   "nameKo": "브라운 스웨이드 미니 숄더백",
+   "brandTrend": "브라운 스웨이드 미니 숄더백",
+   "zIndex": 70,
+   "layer": "shoulder-bag",
+   "file": "parts/f_acc_06.webp",
+   "box": [
+    82,
+    86,
+    130,
+    130
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    1,
+    0
+   ],
+   "anchor": "shoulder"
+  },
+  {
+   "id": "f_acc_07",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 7,
+   "nameKo": "버건디 니트 머플러",
+   "brandTrend": "버건디 니트 머플러",
+   "zIndex": 70,
+   "layer": "scarf-loop",
+   "file": "parts/f_acc_07.webp",
+   "box": [
+    70,
+    63,
+    122,
+    124
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    1,
+    1
+   ],
+   "anchor": "neck"
+  },
+  {
+   "id": "f_acc_08",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 8,
+   "nameKo": "아이보리 퍼 귀마개 (이어머프)",
+   "brandTrend": "퍼 이어머프",
+   "zIndex": 70,
+   "layer": "earmuffs",
+   "file": "parts/f_acc_08.webp",
+   "box": [
+    60,
+    2,
+    132,
+    54
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    1,
+    2
+   ],
+   "anchor": "head"
+  },
+  {
+   "id": "f_acc_09",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 9,
+   "nameKo": "블랙 핑거홀 니트 장갑",
+   "brandTrend": "블랙 핑거홀 니트 장갑",
+   "zIndex": 70,
+   "layer": "gloves",
+   "file": "parts/f_acc_09.webp",
+   "box": [
+    [
+     62,
+     112,
+     80,
+     138
+    ],
+    [
+     112,
+     112,
+     130,
+     138
+    ]
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    1,
+    3
+   ],
+   "anchor": "hands"
+  },
+  {
+   "id": "f_acc_10",
+   "bodyGroupId": "adult_f_slim",
+   "slot": "acc",
+   "slotKo": "악세사리",
+   "index": 10,
+   "nameKo": "골드/블랙 오벌 선글라스",
+   "brandTrend": "골드/블랙 오벌 선글라스",
+   "zIndex": 70,
+   "layer": "oval-sunglasses",
+   "file": "parts/f_acc_10.webp",
+   "box": [
+    72,
+    40,
+    120,
+    55
+   ],
+   "canvas": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "sheet": "sheets/f_acc.png",
+   "sheetCell": [
+    1,
+    4
+   ],
+   "anchor": "face"
+  }
+ ],
+ "proof": {
+  "adult_m_std": "attachments/2026-12-27/tp-v1035-modular-proof-m.png",
+  "adult_f_slim": "attachments/2026-12-27/tp-v1035-modular-proof-f.png"
+ },
+ "pipeline": {
+  "sheets": "sheets/<m|f>_<slot>.png (10장, 5×2 = 10종/장, #FF00FF)",
+  "raw": "raw/<id>.png (크로마키 제거·셀 컷, 192 캔버스 배치 전)",
+  "parts": "parts/<id>.webp (192×192 lossless RGBA WebP, 앵커 정렬 완료)",
+  "base": "base/mannequin_<group>.png (검수용 중립 마네킹 바디)",
+  "scripts": [
+   "gen_sheets_v1035.py",
+   "slice_v1035.py",
+   "build_parts_v1035.py",
+   "compose_v1035.py",
+   "proof_v1035.py",
+   "finalize_v1035.py"
+  ],
+  "compose": "각 파츠 zIndex 순으로 192×192 캔버스에 알파 합성 (compose_v1035.compose)"
+ },
+ "verification": {
+  "partsFiles": 100,
+  "partsValid192RGBA": 100,
+  "itemsInCatalog": 100,
+  "singleItemUncoveredBodyPxMax": {
+   "adult_m_std": 0,
+   "adult_f_slim": 0
+  },
+  "outfitUncoveredBodyPx": {
+   "adult_m_std / m_30s_1 / 시내·출근 — 벨티드 발마칸 롱 코트": 0,
+   "adult_m_std / m_20s_3 / 주말 캐주얼 — 카멜 무스탕 & 케이블 니트": 0,
+   "adult_m_std / m_50s_2 / 아웃도어 — 고어텍스 파카 & 카고 & 백팩": 0,
+   "adult_f_slim / f_30s_1 / 시내·출근 — 벨티드 발마칸 & 롱부츠": 0,
+   "adult_f_slim / f_20s_1 / 감성 카페 — 숏 퍼 & 미니스커트": 0,
+   "adult_f_slim / f_40s_3 / 주말 산책 — 체크 더플 & 뉴스보이 캡": 0
+  },
+  "note": "singleItemUncoveredBodyPxMax = 아이템 단독 착용 시 마네킹(몸판) 피부가 옷 밖으로 드러난 픽셀 최댓값(글러브 제외). 0 = 노출 없음."
+ }
+}

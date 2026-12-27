@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-T7xB8UvHF9iDXNch4d0BhWtKtV4Az6hlr45KFHU3Sow='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-HSYwdDHhhhQbeozt2YpQZn5Pj1rpXQJP2yxg7f7+1+Y='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="application-name" content="트립온">
 <meta name="mobile-web-app-capable" content="yes">
 <title>트립온</title>
-<link rel="manifest" href="manifest.webmanifest?v=10.34">
+<link rel="manifest" href="manifest.webmanifest?v=10.35">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=10.33.1">
@@ -4642,6 +4642,228 @@ html.v27-dark .v34fm-foot { background: #1c1f26; border-top-color: rgba(255, 255
 html.v27-dark .v34fm-btn { background: #262a34; border-color: #2e3542; color: #f1f4f8; }
 html.v27-dark .v34fm-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
 </style>
+<style id="v1035-css">
+/* ========================================================================
+   v10.35: 모듈러 분리 파츠 100종 옷장 · 추억 사진첩 개선 · 장소 상세 사진 갤러리 수정 · DAY 선택 시트
+   ======================================================================== */
+
+/* ---------- 1) 🧥 2026 겨울 코디 (부위별 모듈러 파츠 100종) ---------- */
+.v35-ward { display: grid; gap: 6px; border: 2px solid #7c8cf8; border-radius: 16px; background: linear-gradient(180deg, #ffffff 0%, #f1f2ff 100%); padding: 9px 9px 10px; min-width: 0; }
+.v35-wh { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.v35-badge { display: inline-flex; align-items: center; font-size: 0.58rem; font-weight: 900; color: #fff; background: #4f46e5; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+.v35-wh b { font-size: 0.86rem; font-weight: 900; color: #2e2a6b; }
+.v35-soon { margin: 0; padding: 9px 10px; border: 1.5px dashed #c8cdf0; border-radius: 12px; background: #f8f9ff; color: #4a5284; font-size: 0.74rem; font-weight: 800; line-height: 1.4; text-align: center; word-break: keep-all; }
+.v35-stage { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 9px; align-items: center; padding: 7px; border-radius: 14px; background: #ffffff; border: 1.5px solid #d9dcfb; min-width: 0; }
+.v35-prevwrap { width: 112px; height: 112px; border-radius: 12px; background: repeating-conic-gradient(#eef0fa 0% 25%, #ffffff 0% 50%) 50% / 16px 16px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e3e6f7; }
+.v35-prev { display: block; width: 108px; height: 108px; object-fit: contain; image-rendering: pixelated; }
+.v35-info { min-width: 0; display: grid; gap: 5px; align-content: center; }
+.v35-mode { margin: 0; font-size: 0.7rem; font-weight: 800; color: #4a5284; line-height: 1.3; }
+.v35-mode b { color: #2e2a6b; font-weight: 900; }
+.v35-mode.on b { color: #15803d; }
+.v35-sum { margin: 0; font-size: 0.62rem; font-weight: 700; color: #5a6188; line-height: 1.35; overflow-wrap: anywhere; }
+.v35-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.v35-toggle { min-height: 36px; padding: 5px 6px; border: 0; border-radius: 10px; background: #4f46e5; color: #fff; font-size: 0.7rem; font-weight: 900; line-height: 1.2; box-shadow: 0 3px 0 #3730a3; }
+.v35-toggle.on { background: #059669; box-shadow: 0 3px 0 #047857; }
+.v35-toggle:active { transform: translateY(2px); box-shadow: 0 1px 0 #3730a3; }
+.v35-rand { min-height: 36px; padding: 5px 6px; border: 1.5px solid #c7ccf5; border-radius: 10px; background: #f5f6ff; color: #3730a3; font-size: 0.7rem; font-weight: 900; line-height: 1.2; }
+.v35-rand:active { transform: translateY(1px); }
+.v35-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+.v35-tab { min-width: 0; min-height: 36px; padding: 4px 1px; border: 1.5px solid #d6daf7; border-radius: 10px; background: #fff; color: #4a5284; font-size: 0.62rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v35-tab b { display: inline-block; font-weight: 900; color: #7c83b8; }
+.v35-tab.on { border-color: #4f46e5; background: #4f46e5; color: #fff; }
+.v35-tab.on b { color: #dbe0ff; }
+.v35-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; min-width: 0; max-width: 100%; }
+.v35-chip { display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 0; max-width: 100%; padding: 4px 2px 5px; border: 2px solid #d6daf7; border-radius: 11px; background: #fff; color: #33386b; }
+.v35-chip.on { border-color: #4f46e5; background: #e6e8ff; color: #2e2a6b; box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.18); }
+.v35-chip:active { transform: translateY(1px); }
+.v35-chip-img { display: grid; place-items: center; width: 100%; height: 48px; }
+.v35-chip-img img { display: block; width: 100%; max-width: 46px; height: 46px; object-fit: contain; image-rendering: pixelated; }
+.v35-chip-t { display: block; width: 100%; font-size: 0.52rem; font-weight: 800; line-height: 1.15; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v35-chip-none { align-content: center; min-height: 96px; font-size: 0.66rem; font-weight: 900; color: #6b7196; background: #f7f8ff; border-style: dashed; }
+.v35-chip-none.on { border-style: solid; background: #e6e8ff; color: #2e2a6b; }
+.v35-note { margin: 0; font-size: 0.6rem; font-weight: 700; color: #5a6188; line-height: 1.35; }
+
+/* ---------- 2) 추억 사진첩: 헤더 가독성 · 구분 보기(지역별/날짜별) · 그룹 헤더 ---------- */
+/* 홈 상단 헤더: 벽지 휘도 가드(data-tp-lum) + 다크 모드에 따라 판·글자색이 자동으로 바뀐다 */
+.home-hub .ha-head, .home-hub .hc-head, .home-hub .tl-head { background: var(--tp-hub-head-bg, rgba(255,255,255,0.97)); border: 1px solid var(--tp-hub-head-border, rgba(18,32,59,0.08)); border-radius: 16px; padding: 9px 11px; box-shadow: 0 4px 12px rgba(10, 20, 40, 0.14); }
+.home-hub[data-tp-lum="light"] { --tp-hub-head-bg: rgba(255,255,255,0.97); --tp-hub-head-border: rgba(18,32,59,0.08); --tp-hub-head-fg: #12203b; --tp-hub-head-sub: #3a4d6b; }
+.home-hub[data-tp-lum="dark"] { --tp-hub-head-bg: rgba(14, 22, 40, 0.95); --tp-hub-head-border: rgba(255,255,255,0.24); --tp-hub-head-fg: #ffffff; --tp-hub-head-sub: #d9e5f6; }
+.home-hub .ha-head h2, .home-hub .hc-head h2, .home-hub .tl-title h2 { color: var(--tp-hub-head-fg, #12203b); }
+.home-hub .ha-head p, .home-hub .hc-head p, .home-hub .tl-title p { color: var(--tp-hub-head-sub, #3a4d6b); }
+.ha-groupbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 4px; border-radius: 13px; background: rgba(255, 255, 255, 0.86); box-shadow: 0 3px 10px rgba(20, 45, 90, 0.08); }
+html.v27-dark .ha-groupbar { background: #1c222d; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4); }
+.ha-gtab { min-height: 36px; border: 0; border-radius: 10px; background: transparent; color: #44546e; font-size: 0.74rem; font-weight: 900; white-space: nowrap; }
+.ha-gtab[aria-pressed="true"] { background: var(--tp-accent-bg); color: var(--tp-accent-fg); box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3); }
+html.v27-dark .ha-gtab { color: #b8c4d6; }
+html.v27-dark .ha-gtab[aria-pressed="true"], .ha-gtab[aria-pressed="true"] { background: var(--tp-accent-bg); color: var(--tp-accent-fg); }
+.ha-region-chips { padding: 2px 0; }
+.ha-group { display: grid; gap: 6px; }
+.ha-group-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 11px; background: rgba(255, 255, 255, 0.9); border-left: 4px solid #2563eb; box-shadow: 0 3px 8px rgba(20, 45, 90, 0.08); }
+.ha-group-h b { font-size: 0.8rem; font-weight: 900; color: #14284a; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.ha-group-h span { flex: none; font-size: 0.66rem; font-weight: 900; color: #2563eb; background: #e6f0ff; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+html.v27-dark .ha-group-h { background: #1c222d; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4); border-left-color: #60a5fa; }
+html.v27-dark .ha-group-h b { color: #eef3fa; }
+html.v27-dark .ha-group-h span { color: #93c5fd; background: rgba(59, 130, 246, 0.2); }
+.ha-group-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+html.v27-dark .ha-item { background: #262c38; }
+html.v27-dark .ha-empty { background: #1c222d; border-color: #384252; color: #a9b6c8; }
+
+/* ---------- 3) 사진 확대: 한 줄 메모 + 날짜·지역 편집 ---------- */
+.v35-lb-editor { width: 100%; display: grid; gap: 7px; padding: 9px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px); }
+.v35-lb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.v35-lb-memo { width: 100%; min-width: 0; height: 42px; padding: 0 11px; border-radius: 11px; border: 1.5px solid rgba(255, 255, 255, 0.35); background: #ffffff; color: #12203b; font-size: 16px; font-weight: 800; }
+.v35-lb-memo::placeholder { color: #8595ad; font-weight: 700; }
+.v35-lb-save { height: 42px; padding: 0 15px; border: 0; border-radius: 11px; background: #2563eb; color: #fff; font-size: 0.86rem; font-weight: 900; white-space: nowrap; }
+.v35-lb-save:active { transform: translateY(1px); background: #1d4ed8; }
+.v35-lb-stamp { margin: 0; font-size: 0.7rem; font-weight: 800; color: #cfe0f6; text-align: left; line-height: 1.3; }
+.v35-lb-stamp.has { color: #86efac; }
+.v35-lb-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.v35-lb-f { display: grid; gap: 2px; font-size: 0.64rem; font-weight: 800; color: #d5e3f7; min-width: 0; }
+.v35-lb-f input { width: 100%; min-width: 0; height: 40px; padding: 0 8px; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, 0.3); background: #ffffff; color: #12203b; font-size: 16px; font-weight: 800; }
+.v35-lb-meta { margin: 0; color: #cfe0f6; font-size: 0.74rem; font-weight: 700; text-align: center; }
+
+/* ---------- 4) 장소 상세 사진 갤러리: 빈 회색·아래 잘림 수정 ---------- */
+.v27pd-gallery { align-items: stretch; }
+.v27pd-photo { position: relative; display: block; padding: 0; min-width: 0; background: var(--v27-chip); }
+.v27pd-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+/* ---------- 5) [+ 일정에 등록] DAY 선택 시트 (다중 DAY 체크) ---------- */
+.v35dp { position: fixed; inset: 0; z-index: 1650; display: flex; flex-direction: column; justify-content: flex-end; }
+.v35dp[hidden] { display: none !important; }
+.v35dp-back { position: absolute; inset: 0; background: rgba(9, 18, 36, 0.55); }
+.v35dp-panel { position: relative; background: #ffffff; color: #101827; border-radius: 22px 22px 0 0; max-height: 86vh; display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(15, 28, 52, 0.3); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.v35dp-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 14px 16px 2px; }
+.v35dp-head h2 { flex: 1; margin: 0; font-size: 1.02rem; font-weight: 900; letter-spacing: -0.02em; color: #101827; }
+.v35dp-x { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #f1f5fb; color: #5b6b83; font-size: 14px; font-weight: 900; }
+.v35dp-place { flex: none; margin: 2px 16px 6px; font-size: 0.8rem; font-weight: 800; color: #2563eb; overflow-wrap: anywhere; line-height: 1.35; }
+.v35dp-days { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 14px 8px; display: grid; gap: 7px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.v35dp-day { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid #d5dfef; background: #ffffff; color: #101827; text-align: left; }
+.v35dp-day.on { border-color: #2563eb; background: #eef5ff; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+.v35dp-day.reg { background: #f4f6fa; border-color: #e1e7f1; color: #7c8aa0; }
+.v35dp-check { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid #b7c5db; background: #ffffff; display: grid; place-items: center; font-size: 14px; font-weight: 900; color: #ffffff; line-height: 1; }
+.v35dp-day.on .v35dp-check { border-color: #2563eb; background: #2563eb; color: #ffffff; }
+.v35dp-day.reg .v35dp-check { border-color: #aab8cc; background: #aab8cc; color: #ffffff; }
+.v35dp-daytx { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.v35dp-daytx b { font-size: 0.92rem; font-weight: 900; letter-spacing: -0.02em; color: #101827; }
+.v35dp-day.reg .v35dp-daytx b { color: #6b7a92; }
+.v35dp-daytx small { font-size: 0.68rem; font-weight: 700; color: #6b7a92; }
+.v35dp-badge { flex: none; font-size: 0.66rem; font-weight: 900; color: #047857; background: #d9f5e8; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.v35dp-note { flex: none; margin: 0; padding: 2px 16px 6px; font-size: 0.68rem; font-weight: 700; color: #6b7a92; line-height: 1.4; }
+.v35dp-foot { flex: none; display: grid; grid-template-columns: 0.7fr 1.7fr; gap: 8px; padding: 8px 16px 6px; border-top: 1px solid rgba(15, 30, 60, 0.10); background: #ffffff; }
+.v35dp-btn { min-height: 48px; border-radius: 14px; border: 1.5px solid #d5dfef; background: #ffffff; color: #101827; font-size: 0.9rem; font-weight: 800; }
+.v35dp-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 900; }
+.v35dp-btn[disabled] { opacity: 0.45; }
+.v35dp-btn:active { transform: translateY(1px); }
+html.v27-dark .v35dp-panel { background: #1c1f26; color: #f1f4f8; }
+html.v27-dark .v35dp-head h2 { color: #f1f4f8; }
+html.v27-dark .v35dp-x { background: #2e3442; color: #9aa5b7; }
+html.v27-dark .v35dp-place { color: #93c5fd; }
+html.v27-dark .v35dp-day { background: #262a34; border-color: #2e3542; color: #f1f4f8; }
+html.v27-dark .v35dp-day.on { border-color: #3b82f6; background: #1d2a44; }
+html.v27-dark .v35dp-day.reg { background: #20242d; border-color: #2a303b; color: #8b97aa; }
+html.v27-dark .v35dp-daytx b { color: #f1f4f8; }
+html.v27-dark .v35dp-day.reg .v35dp-daytx b { color: #7d8a9e; }
+html.v27-dark .v35dp-daytx small, html.v27-dark .v35dp-note { color: #9aa5b7; }
+html.v27-dark .v35dp-check { background: #1c1f26; border-color: #4b566a; }
+html.v27-dark .v35dp-day.on .v35dp-check { background: #3b82f6; border-color: #3b82f6; }
+html.v27-dark .v35dp-day.reg .v35dp-check { background: #3a4353; border-color: #3a4353; }
+html.v27-dark .v35dp-badge { color: #6ee7b7; background: rgba(16, 185, 129, 0.18); }
+html.v27-dark .v35dp-foot { background: #1c1f26; border-top-color: rgba(255, 255, 255, 0.10); }
+html.v27-dark .v35dp-btn { background: #262a34; border-color: #2e3542; color: #f1f4f8; }
+html.v27-dark .v35dp-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+/* ---------- 6) 의미 변수 --tp-*: 라이트/다크 × 5종 스타일에서 글자·표면·버튼 대비가 자동으로 따라간다 ---------- */
+html.v27-light, html:not(.v27-dark) {
+  --tp-text: #12203b; --tp-text-sub: #44546e;
+  --tp-surface: #ffffff; --tp-surface-2: #f2f6fc;
+  --tp-btn-bg: #ffffff; --tp-btn-fg: #12203b; --tp-btn-border: #c9d8ea;
+  --tp-accent: #1d4ed8; --tp-accent-bg: #2563eb; --tp-accent-fg: #ffffff; --tp-accent-soft: #e6f0ff;
+  --tp-danger-fg: #b3261e; --tp-danger-bg: #fff5f3; --tp-danger-border: #f6cfc8;
+  --tp-yellow-bg: #fff6c9; --tp-yellow-fg: #5c4a00; --tp-yellow-border: #f0dc7a;
+  --tp-yellow2-bg: #fff7dc; --tp-yellow2-fg: #5c4a00; --tp-yellow2-border: #f0d089;
+  --tp-fav-bg: #fffbeb; --tp-fav-fg: #8a4b00; --tp-fav-border: #f5d58b;
+}
+html.v27-dark {
+  --tp-text: #f1f4f8; --tp-text-sub: #b3bfd0;
+  --tp-surface: #1c2029; --tp-surface-2: #262c38;
+  --tp-btn-bg: #2a3140; --tp-btn-fg: #f1f4f8; --tp-btn-border: rgba(255,255,255,0.18);
+  --tp-accent: #93c5fd; --tp-accent-bg: #2563eb; --tp-accent-fg: #ffffff; --tp-accent-soft: rgba(147,197,253,0.16);
+  --tp-danger-fg: #fca5a5; --tp-danger-bg: #3a2020; --tp-danger-border: #6b3c33;
+  --tp-yellow-bg: #3a3418; --tp-yellow-fg: #ffe08a; --tp-yellow-border: #6b5c1f;
+  --tp-yellow2-bg: #3a3418; --tp-yellow2-fg: #ffe08a; --tp-yellow2-border: #6b5c1f;
+  --tp-fav-bg: #3a2f14; --tp-fav-fg: #fcd34d; --tp-fav-border: #8a6a1f;
+}
+/* 토스 */
+html[data-v28-style="toss"] { --tp-text: #191F28; --tp-text-sub: #4E5968; --tp-surface: #ffffff; --tp-surface-2: #F2F4F6; --tp-btn-bg: #ffffff; --tp-btn-fg: #191F28; --tp-btn-border: #D5DAE0; --tp-accent: #1b64da; --tp-accent-bg: #1b64da; --tp-accent-fg: #ffffff; --tp-accent-soft: #E8F3FF; --tp-danger-fg: #b3261e; --tp-danger-bg: #fff5f3; --tp-danger-border: #f6cfc8; }
+html.v27-dark[data-v28-style="toss"] { --tp-text: #F2F4F6; --tp-text-sub: #A9B4C2; --tp-surface: #202329; --tp-surface-2: #2A2E35; --tp-btn-bg: #2A2E35; --tp-btn-fg: #F2F4F6; --tp-btn-border: #3B424C; --tp-accent: #9CC4FF; --tp-accent-bg: #1b64da; --tp-accent-fg: #ffffff; --tp-accent-soft: rgba(156,196,255,0.16); --tp-danger-fg: #FF9B9B; --tp-danger-bg: #3B2224; --tp-danger-border: #6E3B3B; }
+/* 네이버 */
+html[data-v28-style="naver"] { --tp-text: #191919; --tp-text-sub: #4B4F55; --tp-surface: #ffffff; --tp-surface-2: #F5F6F7; --tp-btn-bg: #ffffff; --tp-btn-fg: #191919; --tp-btn-border: #D3D6DB; --tp-accent: #0B7A3E; --tp-accent-bg: #068442; --tp-accent-fg: #ffffff; --tp-accent-soft: #E5F5EC; --tp-danger-fg: #b3261e; --tp-danger-bg: #fff5f3; --tp-danger-border: #f6cfc8; }
+html.v27-dark[data-v28-style="naver"] { --tp-text: #F1F3F4; --tp-text-sub: #B7BDC3; --tp-surface: #202327; --tp-surface-2: #2A2E32; --tp-btn-bg: #2A2E32; --tp-btn-fg: #F1F3F4; --tp-btn-border: #3C4247; --tp-accent: #7EE2B0; --tp-accent-bg: #04703a; --tp-accent-fg: #ffffff; --tp-accent-soft: rgba(126,226,176,0.16); --tp-danger-fg: #FF9E9E; --tp-danger-bg: #3A2224; --tp-danger-border: #6E3B3B; }
+/* 카카오 */
+html[data-v28-style="kakao"] { --tp-text: #191919; --tp-text-sub: #4E4E52; --tp-surface: #ffffff; --tp-surface-2: #F5F5F5; --tp-btn-bg: #ffffff; --tp-btn-fg: #191919; --tp-btn-border: #D6D6D2; --tp-accent: #6B4E00; --tp-accent-bg: #FEE500; --tp-accent-fg: #191919; --tp-accent-soft: #FFF7C2; --tp-danger-fg: #b3261e; --tp-danger-bg: #fff5f3; --tp-danger-border: #f6cfc8; }
+html.v27-dark[data-v28-style="kakao"] { --tp-text: #F5F5F5; --tp-text-sub: #BFBFC4; --tp-surface: #27272B; --tp-surface-2: #313136; --tp-btn-bg: #313136; --tp-btn-fg: #F5F5F5; --tp-btn-border: #45454D; --tp-accent: #FEE500; --tp-accent-bg: #FEE500; --tp-accent-fg: #191919; --tp-accent-soft: rgba(254,229,0,0.16); --tp-danger-fg: #FF9E9E; --tp-danger-bg: #3B2424; --tp-danger-border: #6E3B3B; }
+/* 야놀자 */
+html[data-v28-style="yanolja"] { --tp-text: #1F1724; --tp-text-sub: #5E4F62; --tp-surface: #ffffff; --tp-surface-2: #FBF3F7; --tp-btn-bg: #ffffff; --tp-btn-fg: #1F1724; --tp-btn-border: #E6D3E0; --tp-accent: #B0124F; --tp-accent-bg: #C2185B; --tp-accent-fg: #ffffff; --tp-accent-soft: #FCE4EE; --tp-danger-fg: #b3261e; --tp-danger-bg: #fff5f3; --tp-danger-border: #f6cfc8; }
+html.v27-dark[data-v28-style="yanolja"] { --tp-text: #FAF5FF; --tp-text-sub: #C9BBD7; --tp-surface: #241C30; --tp-surface-2: #2F263D; --tp-btn-bg: #2F263D; --tp-btn-fg: #FAF5FF; --tp-btn-border: #4A3D5F; --tp-accent: #FFA6C9; --tp-accent-bg: #C2185B; --tp-accent-fg: #ffffff; --tp-accent-soft: rgba(255,166,201,0.16); --tp-danger-fg: #FF9EB5; --tp-danger-bg: #3C2030; --tp-danger-border: #6B3A55; }
+/* 여기어때 */
+html[data-v28-style="yeogi"] { --tp-text: #18181B; --tp-text-sub: #56565E; --tp-surface: #ffffff; --tp-surface-2: #F5F5F7; --tp-btn-bg: #ffffff; --tp-btn-fg: #18181B; --tp-btn-border: #D9D9E0; --tp-accent: #C62828; --tp-accent-bg: #C62828; --tp-accent-fg: #ffffff; --tp-accent-soft: #FDE8E8; --tp-danger-fg: #b3261e; --tp-danger-bg: #fff5f3; --tp-danger-border: #f6cfc8; }
+html.v27-dark[data-v28-style="yeogi"] { --tp-text: #FAFAFA; --tp-text-sub: #B4B4BD; --tp-surface: #1F1F23; --tp-surface-2: #2A2A30; --tp-btn-bg: #2A2A30; --tp-btn-fg: #FAFAFA; --tp-btn-border: #44444E; --tp-accent: #FFB4B8; --tp-accent-bg: #C62828; --tp-accent-fg: #ffffff; --tp-accent-soft: rgba(255,180,184,0.16); --tp-danger-fg: #FF9E9E; --tp-danger-bg: #3B2222; --tp-danger-border: #6B3A3A; }
+
+/* 다크 CTA 배경을 접근 가능한 색으로 (흰 글씨 대비 ≥ 4.5 · 카카오는 노랑+검정) */
+html.v27-dark[data-v28-style="toss"] .app { --v28-cta-bg: #1b64da; --v28-cta-ink: #ffffff; }
+html.v27-dark[data-v28-style="naver"] .app { --v28-cta-bg: #04703a; --v28-cta-ink: #ffffff; }
+html.v27-dark[data-v28-style="kakao"] .app { --v28-cta-bg: #FEE500; --v28-cta-ink: #191919; }
+html.v27-dark[data-v28-style="yanolja"] .app { --v28-cta-bg: #C2185B; --v28-cta-ink: #ffffff; }
+html.v27-dark[data-v28-style="yeogi"] .app { --v28-cta-bg: #C62828; --v28-cta-ink: #ffffff; }
+
+/* 버튼·제목·카드가 표면 변수를 자동으로 따른다 (하드코딩 흰 배경 + 밝은 글자 충돌 제거) */
+.app .tool, .app .px-btn { background: var(--tp-btn-bg); color: var(--tp-btn-fg); border-color: var(--tp-btn-border); }
+.app .tool.danger, .app .px-btn.danger { color: var(--tp-danger-fg); background: var(--tp-danger-bg); border-color: var(--tp-danger-border); }
+.app .px-btn.primary { background: var(--tp-accent-bg); border-color: var(--tp-accent-bg); color: var(--tp-accent-fg); }
+.app .px-btn.active { background: var(--tp-btn-fg); border-color: var(--tp-btn-fg); color: var(--tp-btn-bg); }
+.app .add-day { background: var(--tp-btn-bg); color: var(--tp-text); border-color: var(--tp-btn-border); }
+.app .cur-card { background: var(--tp-surface); border-color: var(--tp-btn-border); color: var(--tp-text); }
+.app .cur-title { color: var(--tp-text); }
+.app .cur-sub, .app .cur-addr, .app .cur-note { color: var(--tp-text-sub); }
+.app .cur-act { background: var(--tp-btn-bg); color: var(--tp-btn-fg); border-color: var(--tp-btn-border); }
+.app .cur-act.kakao { background: var(--tp-yellow-bg); border-color: var(--tp-yellow-border); color: var(--tp-yellow-fg); }
+.app .cur-act.sc { background: var(--tp-yellow2-bg); border-color: var(--tp-yellow2-border); color: var(--tp-yellow2-fg); }
+.app .cur-act.fav { background: var(--tp-fav-bg); border-color: var(--tp-fav-border); color: var(--tp-fav-fg); }
+.app .cur-leg { background: var(--tp-surface-2); border-color: var(--tp-btn-border); }
+.app .cur-leg-head b { color: var(--tp-accent); }
+.app .cur-leg-head span { color: var(--tp-text); }
+.app .cur-leg-modes .leg-opt[aria-pressed="true"] { background: var(--tp-accent-bg); border-color: var(--tp-accent-bg); color: var(--tp-accent-fg); }
+.app a.gmap.small { background: var(--tp-surface-2); color: var(--tp-text-sub); }
+.app .v26-sr-tag { color: var(--tp-accent); background: var(--tp-accent-soft); }
+.app .v26-sr-info small { color: var(--tp-text-sub); }
+.app .v27f-pbtn.danger { color: var(--tp-danger-fg); background: var(--tp-danger-bg); border-color: var(--tp-danger-border); }
+.app #stage-done { color: var(--tp-text-sub); }
+.app .leg-btn .leg-caret { color: var(--tp-text-sub); }
+.app .timeline li.origin.done > .n { color: #065f46; }
+html.v27-dark #stage-done, html.v27-dark .app #stage-done { color: var(--tp-text-sub); }
+html.v27-dark #sheet .timeline li.origin.done > .n { color: #065f46; }
+/* 현재 단계 번호 배지: 스타일별 강조색 위 흰 글씨가 묻히지 않게 */
+html.v27-dark #sheet .timeline li.current:not(.origin):not(.leg) > .n,
+html.v27-dark #sheet .timeline li.origin.current > .n { background: var(--tp-accent-bg); color: var(--tp-accent-fg); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28); }
+
+/* 홈 허브의 칩·구분 탭도 다크에서 표면 변수를 따른다 */
+#home-hub .tl-chip { background: var(--tp-btn-bg); border-color: var(--tp-btn-border); color: var(--tp-text); }
+#home-hub .tl-chip b { color: var(--tp-accent); }
+#home-hub .tl-chip[aria-pressed="true"] { background: var(--tp-accent-bg); border-color: var(--tp-accent-bg); color: var(--tp-accent-fg); }
+#home-hub .tl-chip[aria-pressed="true"] b { color: var(--tp-accent-fg); }
+#home-hub .ha-add-card .as-note { color: #3f5473; }
+
+/* 토스 다크: 번호 배지(--v27-blue-soft / --v27-blue) 대비 4.18 → 의미 변수로 보정 */
+html.v27-dark[data-v28-style="toss"] #sheet .timeline li:not(.origin):not(.leg):not(.current) > .n { background: var(--tp-accent-soft); color: var(--tp-accent); }
+
+/* 다크: 현재 단계 '장소 정보' 블록(.pinfo) — 밝은 판(#f6faff) 위 밝은 글씨 충돌 제거 */
+html.v27-dark .app .pinfo:not(.pinfo-lg) { background: var(--tp-surface-2); border-color: var(--tp-btn-border); }
+html.v27-dark .app .pinfo:not(.pinfo-lg) .pinfo-sum, html.v27-dark .app .pinfo:not(.pinfo-lg) .pinfo-hl-items { color: var(--tp-text); }
+html.v27-dark .app .pinfo:not(.pinfo-lg) .pinfo-hl-label { background: var(--tp-accent-soft); color: var(--tp-accent); }
+html.v27-dark .app .pinfo:not(.pinfo-lg) .pinfo-thumb { background: var(--tp-btn-bg); }
+html.v27-dark .app .pinfo:not(.pinfo-lg) .pinfo-src { color: var(--tp-text-sub); background: var(--tp-btn-bg); }
+html.v27-dark .app .pinfo:not(.pinfo-lg) .pinfo-mine { color: #7ee2b8; background: #12301f; border-color: #1e7a4d; }
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -4996,7 +5218,7 @@ html.v27-dark .v34fm-btn.primary { background: #2563eb; border-color: #2563eb; c
 <div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
   <div class="modal-panel ai-panel">
     <div class="modal-head">
-      <div><p class="setup-kicker">AI RECOMMEND · V10.34</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <div><p class="setup-kicker">AI RECOMMEND · V10.35</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
       <div class="v28-mtools"><button type="button" class="v28-help-btn" id="ai-help-btn" data-v28-help="ai-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="ai-help">!</button><button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button></div>
     </div>
     <div class="v28-help" id="ai-help" hidden>
@@ -11857,9 +12079,9 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.34';
+  var APP_VERSION = 'v10.35';
   var APP_VERSION_DATE = '2026-12-27';
-  var APP_VERSION_TIME = '22:47';
+  var APP_VERSION_TIME = '23:36';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -18215,7 +18437,9 @@ var TripStore = (function () {
       id: String(a.id), caption: String(a.caption || '사진').slice(0, 40), tripId: String(a.tripId || ''),
       tripTitle: String(a.tripTitle || '').slice(0, 40), date: validYMD(a.date) ? a.date : '',
       createdAt: Number(a.createdAt) || 0, w: Math.round(Number(a.w) || 0), h: Math.round(Number(a.h) || 0),
-      hasIdb: !!a.hasIdb, stamp: !!a.stamp
+      hasIdb: !!a.hasIdb, stamp: !!a.stamp,
+      memo: String(a.memo || '').slice(0, 40), memoUpdatedAt: Number(a.memoUpdatedAt) || 0,
+      region: String(a.region || '').slice(0, 20)
     };
     if (typeof a.src === 'string' && a.src.indexOf('data:') === 0) { rec.src = a.src; }
     return rec;
@@ -19012,7 +19236,7 @@ var TripStore = (function () {
       var caption = String((capEl && capEl.value) || '').trim() || String(file.name || '추억 사진').replace(/\.[a-z0-9]+$/i, '');
       var tripId = (tripSel && tripSel.value) || (v10ActiveId || '');
       var trec = v10FindTrip(tripId);
-      var rec = { id: id, caption: caption.slice(0, 40), tripId: trec ? trec.id : '', tripTitle: trec ? (trec.title || trec.region || '') : '', date: todayYMD(), createdAt: Date.now(), w: res.w, h: res.h, hasIdb: true };
+      var rec = { id: id, caption: caption.slice(0, 40), tripId: trec ? trec.id : '', tripTitle: trec ? (trec.title || trec.region || '') : '', date: todayYMD(), createdAt: Date.now(), w: res.w, h: res.h, hasIdb: true, memo: '', memoUpdatedAt: 0, region: trec ? String(v10RegionShort(trec) || '').slice(0, 20) : '' };
       v10AlbumSrc[id] = res.src;
       v10Album.unshift(rec);
       var totalChars = v10Album.reduce(function (sum, a) { return sum + (typeof a.src === 'string' ? a.src.length : 0); }, 0);
@@ -27688,7 +27912,7 @@ function initV1021() {
   /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
   v1021SetAISaveVisible(false);
   if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (eV) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.35'; } } catch (eV) { /* 무시 */ }
   try {
     window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
   } catch (eX) { /* 무시 */ }
@@ -28033,6 +28257,7 @@ function v1022RoomEditorHtml() {
   }
   try { if (typeof v1030WinterHtml === 'function') { h += v1030WinterHtml(info); } } catch (eW30) { /* 무시 */ }
   try { if (typeof v1032TravelHtml === 'function') { h += v1032TravelHtml(info); } } catch (eW32) { /* 무시 */ }
+  try { if (typeof v1035ModularHtml === 'function') { h += v1035ModularHtml(info); } } catch (eW35) { /* 무시 */ }
   try { if (typeof V10321 !== 'undefined' && V10321.onRoomRender) { V10321.onRoomRender(); } } catch (e21r) { /* 무시 */ }
   h += '<button type="button" class="v22-link" id="v22-go-char" data-v22-go-char="1">다른 인물로 바꾸려면 → 설정 › 내 여행 캐릭터에서 변경</button>';
   h += '</section></div>';
@@ -29060,7 +29285,7 @@ function v1024DiyBuildModal() {
   DIY_PALETTE.forEach(function (c) { pal += '<button type="button" class="diy-sw" data-diy-color="' + c + '" style="background:' + c + '" aria-label="색 ' + c + '"></button>'; });
   m.innerHTML =
     '<div class="modal-panel diy-panel">' +
-      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.34</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
+      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.35</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
       '<button type="button" class="modal-close" id="diy-close" aria-label="닫기">×</button></div>' +
       '<div id="diy-body">' +
         '<div class="diy-row">' +
@@ -31288,7 +31513,7 @@ function initV1026() {
   try { v1026LoadFavLists(); } catch (e0) { /* 무시 */ }
   try { v1026SanitizeFavLists(); } catch (e1) { /* 무시 */ }
   try { v1026EnsureListSheetDom(); } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.35'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1026 = {
       decorateHome: v1026DecorateHome,
@@ -32749,10 +32974,10 @@ function initV1027() {
     var at0 = byId('app-toast');
     if (at0) { at0.addEventListener('click', function () { at0.hidden = true; }); }
   } catch (eTm) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (e13) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.35'; } } catch (e13) { /* 무시 */ }
   try {
     window.__tp1027 = {
-      version: 'v10.34',
+      version: 'v10.35',
       theme: function () { return V1027.theme; },
       setTheme: function (t) { return v1027SetTheme(t, true); },
       sheet: function () { var m = v1027SheetMetrics(); return { mode: m.mode, h: V1027.sheetH, minH: m.minH, midH: m.midH, maxH: m.maxH, navH: m.navH }; },
@@ -33595,10 +33820,10 @@ function initV1028() {
   try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } }); } } catch (e6) { /* 무시 */ }
   window.addEventListener('hashchange', function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } });
   setTimeout(function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } }, 80);
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (e7) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.35'; } } catch (e7) { /* 무시 */ }
   try {
     window.__tp1028 = {
-      version: 'v10.34',
+      version: 'v10.35',
       style: function () { return V1028.style; },
       setStyle: function (k) { return v1028SetStyle(k, true); },
       styles: V1028_STYLES.map(function (x) { return x[0]; }),
@@ -33816,7 +34041,7 @@ function v1030Refresh() {
 /* 테스트 훅 */
 try {
   window.__tp1030 = {
-    version: 'v10.34',
+    version: 'v10.35',
     outfits: V1030_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: V1030_GROUPS,
     groupOf: v1030GroupOf,
@@ -33836,7 +34061,7 @@ var V1031 = { version: 'v10.31', previews: { light: '', dark: '' }, lastBase: []
 
 try {
   window.__tp1031 = {
-    version: 'v10.34',
+    version: 'v10.35',
     lastPreviews: function () { return { pass1: (V1031.previews && V1031.previews.light) || '', pass2: (V1031.previews && V1031.previews.dark) || '' }; },
     lastBase: function () { return V1031.lastBase || []; },
     lastRawExtra: function () { return V1031.rawExtra || []; },
@@ -33855,7 +34080,7 @@ try {
 /* v10.33: 실서버 OCR 조회 수정 검증용 훅 */
 try {
   window.__tp1033 = {
-    version: 'v10.34',
+    version: 'v10.35',
     synNorm: focrSynNorm,
     synVariants: focrSynVariants,
     jamo: focrJamo,
@@ -33879,7 +34104,7 @@ try {
      · 12/30 제주 겨울 여행용 — 공항·바닷바람·카페·야시장·미술관·오름·비·호캉스·드라이브·일몰
      · 모자·비니·고글 없음(머리카락 100% 보존) · 기존 1,000 스프라이트는 그대로 보존
    ======================================================================== */
-var V1032 = { version: 'v10.34' };
+var V1032 = { version: 'v10.35' };
 
 /* 겨울 여행룩 10벌 (v10.30 겨울 공용 옷장 w1~w10 과 겹치지 않는 신규 디자인) */
 var V1032_OUTFITS = [
@@ -33979,7 +34204,7 @@ function initV1032() {
 /* 테스트 훅 */
 try {
   window.__tp1032 = {
-    version: 'v10.34',
+    version: 'v10.35',
     outfits: V1032_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: (typeof V1030_GROUPS !== 'undefined') ? V1030_GROUPS : {},
     groupOf: v1032GroupOf,
@@ -34260,7 +34485,7 @@ var V10321 = (function () {
   /* 테스트 훅 */
   try {
     window.__tp10321 = {
-      version: 'v10.34',
+      version: 'v10.35',
       chin: CHIN,
       isHatOutfit: isHatOutfit,
       state: state,
@@ -34281,7 +34506,7 @@ var V10321 = (function () {
   } catch (eT) { /* 무시 */ }
 
   return {
-    version: 'v10.34', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
+    version: 'v10.35', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
     ensureComposite: ensureComposite, onChange: onChange, onRoomRender: onRoomRender, nowHtml: nowHtml,
     refreshViews: refreshViews, init: initV10321
   };
@@ -34790,10 +35015,10 @@ function initV1034() {
   try { v1034DedupeFavs(true); } catch (e0) { /* 무시 */ }
   try { doc.addEventListener('click', v1034DocClick, true); } catch (e1) { /* 무시 */ }
   try { fv19OpenFilter = function (section) { v1034OpenFilter(section || ''); }; } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.34'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.35'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1034 = {
-      version: 'v10.34',
+      version: 'v10.35',
       areaOf: v1034AreaOf,
       samePlace: v1034SamePlace,
       dedupe: function (silent) { return v1034DedupeFavs(silent !== false); },
@@ -34816,6 +35041,1115 @@ function initV1034() {
       regionList: function () { try { return fv19RegionList(); } catch (e9) { return []; } }
     };
   } catch (e4) { /* 무시 */ }
+}
+
+/* ========================================================================
+   v10.35: 🧥 모듈러 분리 파츠 100종 자유 조합 옷장 · 추억 사진첩 개선 · 장소 상세 사진 갤러리
+           · [+ 일정에 등록/추가] 다중 DAY 선택 시트 · 테마 대비(--tp-*) · 홈 배경 휘도 가드
+   ======================================================================== */
+var V1035 = { version: 'v10.35' };
+
+/* ======================= 0) 홈 배경 휘도 가드 (luminance-aware) ======================= */
+var V1035_LUM = { theme: '', val: null, cache: {}, pending: {}, hub: null };
+
+function v1035IsDarkApp() {
+  try { return !!(doc.documentElement && doc.documentElement.classList.contains('v27-dark')); } catch (e0) { return false; }
+}
+function v1035ParseRgbStr(s) {
+  var m = String(s || '').match(/rgba?\(([^)]+)\)/);
+  if (!m) { return null; }
+  var p = m[1].split(',').map(function (x) { return parseFloat(x); });
+  return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+}
+function v1035RelLum(c) {
+  function f(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  return (0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b)) * (c.a === undefined ? 1 : c.a);
+}
+/* 지금 홈 테마의 배경(벽지) 위쪽 띠의 평균 휘도(0~1)를 잰다. 그림 배경은 픽셀을 샘플링하고, 그라데이션은 첫 색을 읽는다. */
+function v1035MeasureWall(theme, cb) {
+  if (V1035_LUM.cache[theme] !== undefined) { cb(V1035_LUM.cache[theme]); return; }
+  var hub = byId('home-hub'), bg = byId('hh-bg');
+  var bi = '';
+  try { bi = bg ? (getComputedStyle(bg).backgroundImage || '') : ''; } catch (e0) { bi = ''; }
+  var um = bi.match(/url\(["']?([^"')]+)["']?\)/);
+  if (um) {
+    var url = um[1];
+    if (V1035_LUM.pending[url]) { V1035_LUM.pending[url].push(cb); return; }
+    V1035_LUM.pending[url] = [cb];
+    var im = new Image();
+    im.onload = function () {
+      var lv = 0.8;
+      try {
+        var cv = doc.createElement('canvas'); cv.width = 24; cv.height = 24;
+        var cx = cv.getContext('2d');
+        var w = im.naturalWidth || 1, h = im.naturalHeight || 1;
+        var sc = Math.max(24 / w, 24 / h), dw = w * sc, dh = h * sc;
+        cx.drawImage(im, (24 - dw) / 2, (24 - dh) / 2, dw, dh);
+        var d = cx.getImageData(0, 0, 24, 8).data, sum = 0, n = 0;
+        for (var i = 0; i < d.length; i += 4) { sum += v1035RelLum({ r: d[i], g: d[i + 1], b: d[i + 2], a: 1 }); n += 1; }
+        lv = n ? sum / n : 0.8;
+        /* 위쪽 어두운 그라데이션 오버레이(rgba(8,16,36,0.30))가 있으면 합성 */
+        var gm = bi.match(/linear-gradient\((?:[^,]+,\s*)?rgba?\(([^)]+)\)/);
+        if (gm) {
+          var oc = v1035ParseRgbStr('rgba(' + gm[1] + ')');
+          if (oc && oc.a > 0) { lv = v1035RelLum(oc) * oc.a + lv * (1 - oc.a); }
+        }
+      } catch (e1) { lv = 0.8; }
+      V1035_LUM.cache[theme] = lv;
+      var cbs = V1035_LUM.pending[url] || []; delete V1035_LUM.pending[url];
+      cbs.forEach(function (fn) { try { fn(lv); } catch (e2) { /* 무시 */ } });
+    };
+    im.onerror = function () { V1035_LUM.cache[theme] = 0.8; var cbs = V1035_LUM.pending[url] || []; delete V1035_LUM.pending[url]; cbs.forEach(function (fn) { try { fn(0.8); } catch (e2) { /* 무시 */ } }); };
+    im.src = url;
+    return;
+  }
+  /* 그림 없음 → 그라데이션 첫 색 또는 홈 배경색 */
+  var c = null;
+  var g1 = bi.match(/rgba?\([^)]+\)/);
+  if (g1) { c = v1035ParseRgbStr(g1[0]); }
+  if (!c) { try { c = v1035ParseRgbStr(hub ? getComputedStyle(hub).backgroundColor : ''); } catch (e3) { c = null; } }
+  var lv = c ? v1035RelLum(c) : 0.85;
+  V1035_LUM.cache[theme] = lv;
+  cb(lv);
+}
+function v1035ApplyLum() {
+  var hub = byId('home-hub');
+  if (!hub || !window.getComputedStyle) { return; }
+  var theme = hub.getAttribute('data-hh-theme') || v10Theme || 'camp';
+  V1035_LUM.theme = theme;
+  function set(lum) {
+    V1035_LUM.val = lum;
+    /* 벽지가 어둡거나(휘도 < 0.4) 앱이 다크 테마면 'dark' → 유리 카드(어두운 판 + 흰 글씨) */
+    var mode = (v1035IsDarkApp() || lum < 0.4) ? 'dark' : 'light';
+    if (hub.getAttribute('data-tp-lum') !== mode) { hub.setAttribute('data-tp-lum', mode); }
+  }
+  if (V1035_LUM.cache[theme] !== undefined) { set(V1035_LUM.cache[theme]); return; }
+  set(theme === 'airport' ? 0.2 : 0.85);   /* 샘플링 전 임시값(즉시 올바른 쪽으로) */
+  v1035MeasureWall(theme, set);
+}
+
+/* ======================= 1) 🧥 모듈러 분리 파츠 100종 옷장 ======================= */
+var V35M = (function () {
+  'use strict';
+  var BASE_URL = 'assets/modular-v1035/';
+  var STORE_KEY = 'travel-prep:v1035:modular';
+  var SLOTS = [['outer', '아우터', 10], ['top', '상의', 10], ['bottom', '하의', 10], ['shoes', '슈즈', 10], ['acc', '악세사리', 10]];
+  var SLOT_KO = { outer: '아우터', top: '상의', bottom: '하의', shoes: '슈즈', acc: '악세사리' };
+  var GROUPS = {
+    adult_m_std: { label: '성인 남성 기본 체형', short: '성인 남', base: 'base_m.webp', chin: 66 },
+    adult_f_slim: { label: '성인 여성 기본 체형', short: '성인 여', base: 'base_f.webp', chin: 59 }
+  };
+  /* 캐릭터별 턱끝 행 — v10.32.1 CHIN / compose_v1035.py CHIN_C 와 같은 값 */
+  var CHIN_C = {
+    m_20s_1: 68, m_20s_2: 66, m_20s_3: 68, m_20s_4: 68, m_20s_5: 68,
+    m_30s_1: 67, m_30s_2: 66, m_30s_3: 68, m_30s_4: 67, m_30s_5: 68,
+    m_40s_1: 68, m_40s_2: 68, m_40s_3: 68, m_40s_4: 68, m_40s_5: 68,
+    m_50s_1: 69, m_50s_2: 68, m_50s_3: 68, m_50s_4: 68, m_50s_5: 68,
+    f_20s_1: 67, f_20s_2: 67, f_20s_3: 68, f_20s_4: 77, f_20s_5: 74,
+    f_30s_1: 63, f_30s_2: 66, f_30s_3: 66, f_30s_4: 64, f_30s_5: 66,
+    f_40s_1: 68, f_40s_2: 66, f_40s_3: 66, f_40s_4: 68, f_40s_5: 68,
+    f_50s_1: 68, f_50s_2: 68, f_50s_3: 68, f_50s_4: 68, f_50s_5: 68
+  };
+  var DEFAULTS = {
+    adult_m_std: { outer: 'm_outer_03', top: 'm_top_08', bottom: 'm_bottom_03', shoes: 'm_shoes_09', acc: 'm_acc_02' },
+    adult_f_slim: { outer: 'f_outer_04', top: 'f_top_02', bottom: 'f_bottom_03', shoes: 'f_shoes_04', acc: 'f_acc_02' }
+  };
+  var S = {
+    loaded: false, loading: null, error: '', partsReady: false,
+    cat: null, byId: {}, slots: { adult_m_std: {}, adult_f_slim: {} },
+    on: false, sel: {}, tab: 'outer',
+    parts: {}, base: {}, heads: {}, comp: {}, headWait: {}
+  };
+
+  function normSel(group, raw) {
+    var out = {}, sl = S.slots[group] || {};
+    SLOTS.forEach(function (s) {
+      var k = s[0];
+      var v = (raw && typeof raw[k] === 'string') ? raw[k] : '';
+      var it = v ? S.byId[v] : null;
+      var ok = !!(it && it.slot === k && it.bodyGroupId === group);
+      if (k === 'outer' || k === 'acc') { out[k] = ok ? v : ''; }
+      else { out[k] = ok ? v : (DEFAULTS[group] && DEFAULTS[group][k]) || ((sl[k] && sl[k][0]) || ''); }
+    });
+    return out;
+  }
+  function loadState() {
+    var raw = null; try { raw = store.get(STORE_KEY); } catch (e0) { raw = null; }
+    S.on = !!(raw && raw.on);
+    var by = (raw && raw.sel && typeof raw.sel === 'object') ? raw.sel : {};
+    S.sel = {
+      adult_m_std: normSel('adult_m_std', by.adult_m_std || DEFAULTS.adult_m_std),
+      adult_f_slim: normSel('adult_f_slim', by.adult_f_slim || DEFAULTS.adult_f_slim)
+    };
+  }
+  function saveState() {
+    try { store.set(STORE_KEY, { v: 1, on: !!S.on, sel: S.sel, updatedAt: Date.now() }); } catch (e0) { /* 무시 */ }
+  }
+  function loadImg(url) {
+    return new Promise(function (res, rej) {
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { rej(new Error('img ' + url)); };
+      im.src = url;
+    });
+  }
+  function init() {
+    if (S.loading) { return S.loading; }
+    S.loading = fetch(BASE_URL + 'catalog.json', { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) { throw new Error('HTTP ' + r.status); }
+      return r.json();
+    }).then(function (cat) {
+      S.cat = cat;
+      (cat.items || []).forEach(function (it) { S.byId[it.id] = it; });
+      ['adult_m_std', 'adult_f_slim'].forEach(function (g) {
+        S.slots[g] = { outer: [], top: [], bottom: [], shoes: [], acc: [] };
+        (cat.items || []).forEach(function (it) { if (it.bodyGroupId === g && S.slots[g][it.slot]) { S.slots[g][it.slot].push(it.id); } });
+      });
+      S.loaded = true;
+      loadState();
+      var jobs = [];
+      Object.keys(GROUPS).forEach(function (g) {
+        jobs.push(loadImg(BASE_URL + GROUPS[g].base).then(function (im) { S.base[g] = im; }));
+      });
+      Object.keys(S.byId).forEach(function (id) {
+        jobs.push(loadImg(BASE_URL + 'parts/' + id + '.webp').then(function (im) { S.parts[id] = im; }));
+      });
+      return Promise.all(jobs).then(function () { S.partsReady = true; refreshAllViews(); });
+    }).catch(function (e) { S.error = String((e && e.message) || e); });
+    return S.loading;
+  }
+  function ensureHead(headId, cb) {
+    if (!headId || S.heads[headId]) { if (cb) { cb(); } return; }
+    if (S.headWait[headId]) { if (cb) { S.headWait[headId].push(cb); } return; }
+    S.headWait[headId] = cb ? [cb] : [];
+    var c = V1020.byId(headId) || V1020.byId(V1020.baseOf(headId));
+    if (!c) { delete S.headWait[headId]; return; }
+    var im = new Image();
+    function done(ok) {
+      if (ok) { S.heads[headId] = im; }
+      var cbs = S.headWait[headId] || []; delete S.headWait[headId];
+      cbs.forEach(function (fn) { try { fn(); } catch (e0) { /* 무시 */ } });
+    }
+    im.onload = function () { done(true); };
+    im.onerror = function () { done(false); };
+    im.src = (V1020.BASE || 'assets/pixel/chars_v1020/') + (c.file || (headId + '.webp'));
+  }
+  function partIds(sel) {
+    var out = [];
+    SLOTS.forEach(function (s) { var id = sel && sel[s[0]]; if (id && S.byId[id]) { out.push(id); } });
+    return out;
+  }
+  /* 192×192 합성: back(10) → base mannequin(20) → shoes(30) → bottom(40) → boots(45) → top(50) → outer(60)
+     → 턱 아래 몸통을 187-CHIN_C 로 세로 스케일 → 캐릭터 머리(0..CHIN_C) → acc(70, 머리 위) */
+  function compose(group, sel, headId, baseId) {
+    var g = GROUPS[group];
+    if (!g || !S.partsReady) { return ''; }
+    var chin = g.chin;
+    var cc = (CHIN_C[baseId] !== undefined) ? CHIN_C[baseId] : chin;
+    var key = group + '|' + headId + '|' + partIds(sel).join(',');
+    if (S.comp[key]) { return S.comp[key]; }
+    var bimg = S.base[group], him = S.heads[headId];
+    if (!bimg || !him) { return ''; }
+    var layers = partIds(sel).map(function (id) { return { id: id, z: Number(S.byId[id].zIndex) || 50 }; });
+    var under = layers.filter(function (x) { return x.z < 62; }).sort(function (a, b) { return a.z - b.z; });
+    var over = layers.filter(function (x) { return x.z >= 62; }).sort(function (a, b) { return a.z - b.z; });
+    var bodyCv = doc.createElement('canvas'); bodyCv.width = 192; bodyCv.height = 192;
+    var bctx = bodyCv.getContext('2d');
+    if (!bctx) { return ''; }
+    bctx.imageSmoothingEnabled = false;
+    bctx.drawImage(bimg, 0, chin + 1, 192, 187 - chin, 0, chin + 1, 192, 187 - chin);
+    under.forEach(function (x) { bctx.drawImage(S.parts[x.id], 0, 0); });
+    var outCv = doc.createElement('canvas'); outCv.width = 192; outCv.height = 192;
+    var octx = outCv.getContext('2d');
+    if (!octx) { return ''; }
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+    octx.drawImage(bodyCv, 0, chin + 1, 192, 187 - chin, 0, cc + 1, 192, 187 - cc);
+    octx.imageSmoothingEnabled = false;
+    octx.drawImage(him, 0, 0, 192, cc + 1, 0, 0, 192, cc + 1);
+    over.forEach(function (x) { octx.drawImage(S.parts[x.id], 0, 0); });
+    var url = '';
+    try { url = outCv.toDataURL('image/png'); } catch (e0) { url = ''; }
+    if (url) { S.comp[key] = url; }
+    return url;
+  }
+  function groupOfSprite(spriteId) {
+    try {
+      if (typeof v1030GroupOf === 'function') { return v1030GroupOf(spriteId) || ''; }
+      var c = V1020.byId(String(spriteId || ''));
+      if (!c) { return ''; }
+      if (c.bodyGroupId) { return c.bodyGroupId; }
+      var b = V1020.byId(c.base || c.id);
+      return (b && b.bodyGroupId) ? b.bodyGroupId : '';
+    } catch (e0) { return ''; }
+  }
+  function curChar() { return (typeof charState !== 'undefined' && charState) ? charState : null; }
+  function headIdFor(spriteId) {
+    var c = V1020.byId(String(spriteId || '')); if (!c) { return ''; }
+    var base = c.base || c.id;
+    var cs = curChar();
+    var h = String((cs && cs.hair) || '');
+    var hc = h ? V1020.byId(h) : null;
+    if (hc && hc.variant === 'hair' && hc.base === base) { return hc.id; }
+    if (c.variant === 'hair') { return c.id; }
+    var b = V1020.byId(base);
+    return (b && b.id) ? b.id : base;
+  }
+  function isLiveSprite(id) {
+    var cs = curChar();
+    if (!cs) { return false; }
+    if (cs.choice && String(cs.choice.sprite || '') === id) { return true; }
+    try {
+      var n = (typeof DAYS !== 'undefined' && DAYS) ? DAYS.length : 0;
+      for (var d = 0; d < n; d += 1) { if (String(v1013OotdSpriteId(d)) === id) { return true; } }
+    } catch (e0) { /* 무시 */ }
+    return false;
+  }
+  function urlForSprite(spriteId) {
+    if (!S.on || !S.partsReady) { return ''; }
+    var id = String(spriteId || '');
+    if (!id || id.indexOf('diy_') === 0) { return ''; }
+    if (!V1020.byId(id) || !isLiveSprite(id)) { return ''; }
+    var c = V1020.byId(id);
+    var base = c.base || c.id;
+    var grp = groupOfSprite(id);
+    if (!GROUPS[grp] || !S.sel[grp]) { return ''; }
+    var headId = headIdFor(id);
+    var ccBase = V1020.baseOf(headId) || base;
+    if (CHIN_C[ccBase] === undefined) { return ''; }
+    if (!S.heads[headId]) { ensureHead(headId, refreshAllViews); return ''; }
+    return compose(grp, S.sel[grp], headId, ccBase);
+  }
+  function previewUrl(grp, info) {
+    if (!S.partsReady || !GROUPS[grp] || !S.sel[grp]) { return ''; }
+    info = info || {};
+    var baseId = info.baseId || V1020.baseOf(info.spriteId);
+    var headId = info.hair || baseId;
+    if (!headId || !V1020.byId(headId)) { headId = baseId; }
+    if (CHIN_C[baseId] === undefined) { return ''; }
+    if (!S.heads[headId]) { ensureHead(headId, refreshAllViews); return ''; }
+    return compose(grp, S.sel[grp], headId, baseId);
+  }
+  function refreshAllViews() {
+    try { applyCharacter(); } catch (e0) { /* 무시 */ }
+    try {
+      if (byId('room-wardrobe') && !(byId('hh-view-room') && byId('hh-view-room').hidden)) {
+        var sc = byId('hh-scroll'); var st = sc ? sc.scrollTop : 0;
+        if (typeof v1019RoomRerender === 'function') { v1019RoomRerender(); }
+        if (sc) { sc.scrollTop = st; }
+      }
+    } catch (e1) { /* 무시 */ }
+  }
+  /* 합성 픽셀 검증용: 턱 아래 마네킹(피부)이 옷 밖으로 드러난 픽셀 수를 센다 (목 밴드 제외) */
+  function skinCheck(group, sel, baseId) {
+    var g = GROUPS[group];
+    if (!g || !S.partsReady) { return null; }
+    var chin = g.chin, cc = (CHIN_C[baseId] !== undefined) ? CHIN_C[baseId] : chin;
+    var bimg = S.base[group], him = S.heads[baseId || ''] || S.heads[headIdFor(baseId)];
+    if (!bimg || !him) { return null; }
+    var layers = partIds(sel).map(function (id) { return { id: id, z: Number(S.byId[id].zIndex) || 50 }; });
+    var under = layers.filter(function (x) { return x.z < 62; }).sort(function (a, b) { return a.z - b.z; });
+    var over = layers.filter(function (x) { return x.z >= 62; }).sort(function (a, b) { return a.z - b.z; });
+    function cv() { var c = doc.createElement('canvas'); c.width = 192; c.height = 192; return c; }
+    /* 1) 마네킹(피부)만 */
+    var b1 = cv(), x1 = b1.getContext('2d');
+    x1.imageSmoothingEnabled = false;
+    x1.drawImage(bimg, 0, chin + 1, 192, 187 - chin, 0, chin + 1, 192, 187 - chin);
+    var m1 = cv(), y1 = m1.getContext('2d');
+    y1.imageSmoothingEnabled = true; y1.imageSmoothingQuality = 'high';
+    y1.drawImage(b1, 0, chin + 1, 192, 187 - chin, 0, cc + 1, 192, 187 - cc);
+    /* 2) 옷 + 머리 + 액세서리 (마네킹 없이) */
+    var b2 = cv(), x2 = b2.getContext('2d');
+    x2.imageSmoothingEnabled = false;
+    under.forEach(function (x) { x2.drawImage(S.parts[x.id], 0, 0); });
+    var m2 = cv(), y2 = m2.getContext('2d');
+    y2.imageSmoothingEnabled = true; y2.imageSmoothingQuality = 'high';
+    y2.drawImage(b2, 0, chin + 1, 192, 187 - chin, 0, cc + 1, 192, 187 - cc);
+    y2.imageSmoothingEnabled = false;
+    y2.drawImage(him, 0, 0, 192, cc + 1, 0, 0, 192, cc + 1);
+    over.forEach(function (x) { y2.drawImage(S.parts[x.id], 0, 0); });
+    var a1 = y1.getImageData(0, 0, 192, 192).data, a2 = y2.getImageData(0, 0, 192, 192).data;
+    var total = 0, neck = 0, bleed = 0;
+    for (var yy = cc + 1; yy < 192; yy += 1) {
+      for (var xx = 0; xx < 192; xx += 1) {
+        var i = (yy * 192 + xx) * 4;
+        if (a1[i + 3] > 127 && a2[i + 3] <= 32) {
+          total += 1;
+          if (yy <= cc + 3) { neck += 1; } else { bleed += 1; }
+        }
+      }
+    }
+    return { total: total, neck: neck, bleed: bleed, cc: cc, chin: chin };
+  }
+  /* --- 옷장 섹션 HTML --- */
+  function shortName(it) { return String(it.nameKo || it.id).replace(/\s*\([^)]*\)\s*/g, ' ').trim(); }
+  function partUrl(id) { return BASE_URL + 'parts/' + id + '.webp'; }
+  function summaryText(grp) {
+    var sel = S.sel[grp] || {};
+    var out = [];
+    SLOTS.forEach(function (s) {
+      var id = sel[s[0]];
+      var it = id ? S.byId[id] : null;
+      out.push(s[1] + ' ' + (it ? ('#' + it.index + ' ' + shortName(it)) : (s[0] === 'outer' || s[0] === 'acc' ? '없음' : '-')));
+    });
+    return out.join(' · ');
+  }
+  function sectionHtml(info) {
+    info = info || {};
+    var spriteId = info.spriteId || '';
+    var grp = groupOfSprite(spriteId);
+    var g = grp ? GROUPS[grp] : null;
+    var h = '<section class="v35-ward" id="v1035-modular" aria-label="2026 겨울 코디 (부위별)" data-body-group="' + escAttr(grp || '') + '">';
+    h += '<div class="v35-wh"><span class="v35-badge">모듈러 분리 파츠 100종 · 남 50 + 여 50</span><b>🧥 2026 겨울 코디 (부위별)</b></div>';
+    if (!S.loaded) {
+      h += '<p class="v35-soon" id="v1035-soon">' + (S.error ? '🧥 부위별 파츠를 불러오지 못했어요. 잠시 후 다시 열어 주세요.' : '🧥 부위별 파츠 100종을 불러오는 중이에요…') + '</p></section>';
+      return h;
+    }
+    if (!grp || !g) {
+      h += '<p class="v35-soon" id="v1035-soon">🧥 이 캐릭터의 체형 그룹은 <b>부위별 코디 준비 중</b>이에요.<br><small>지금은 <b>성인 남성 기본 체형 · 성인 여성 기본 체형</b>(20·30·40·50대)에 아우터·상의·하의·슈즈·악세사리 각 10종이 열려 있어요.</small></p>';
+      h += '</section>';
+      return h;
+    }
+    var sel = S.sel[grp] || {};
+    var prev = previewUrl(grp, info);
+    var tab = S.tab || 'outer';
+    if (!S.slots[grp][tab]) { tab = 'outer'; }
+    h += '<div class="v35-stage">' +
+      '<div class="v35-prevwrap"><img id="v1035-preview" class="v35-prev" alt="내 부위별 겨울 코디 미리보기" width="192" height="192"' + (prev ? (' src="' + prev + '"') : '') + '></div>' +
+      '<div class="v35-info">' +
+        '<p class="v35-mode' + (S.on ? ' on' : '') + '" id="v1035-mode">' + (S.on ? '지금: <b>🧥 부위별 코디 착용 중</b>' : '지금: <b>기본 옷</b> (미리보기)') + '</p>' +
+        '<p class="v35-sum" id="v1035-sum">' + escHtml(summaryText(grp)) + '</p>' +
+        '<div class="v35-btns">' +
+          '<button type="button" class="v35-toggle' + (S.on ? ' on' : '') + '" id="v1035-toggle" data-v1035-toggle="1" aria-pressed="' + (S.on ? 'true' : 'false') + '">' + (S.on ? '↩ 기본 옷으로' : '이 코디 입히기') + '</button>' +
+          '<button type="button" class="v35-rand" id="v1035-random" data-v1035-random="1">🎲 랜덤 코디</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+    h += '<div class="v35-tabs" role="tablist" aria-label="부위 선택">';
+    SLOTS.forEach(function (s) {
+      var on = tab === s[0];
+      h += '<button type="button" role="tab" class="v35-tab' + (on ? ' on' : '') + '" data-v1035-slot="' + s[0] + '" aria-selected="' + (on ? 'true' : 'false') + '">' + s[1] + ' <b>' + (S.slots[grp][s[0]] || []).length + '</b></button>';
+    });
+    h += '</div>';
+    h += gridHtml(grp, tab, sel);
+    h += '<p class="v35-note">부위별로 골라 자유롭게 조합해요 · [이 코디 입히기]를 누르면 홈·지도 캐릭터에도 적용돼요 · ' + escHtml(g.label) + '</p>';
+    h += '</section>';
+    return h;
+  }
+  function gridHtml(grp, tab, sel) {
+    var ids = (S.slots[grp] && S.slots[grp][tab]) || [];
+    var cur = (sel || {})[tab] || '';
+    var h = '<div class="v35-grid" id="v1035-grid" role="group" aria-label="' + escAttr(SLOT_KO[tab] + ' ' + ids.length + '종') + '">';
+    if (tab === 'outer' || tab === 'acc') {
+      var onNone = !cur;
+      h += '<button type="button" class="v35-chip v35-chip-none' + (onNone ? ' on' : '') + '" data-v1035-part="" data-v1035-none="1" aria-pressed="' + (onNone ? 'true' : 'false') + '" aria-label="' + escAttr(SLOT_KO[tab] + ' 벗기 · 없음') + '"><span class="v35-chip-t">' + (tab === 'outer' ? '아우터<br>벗기 / 없음' : '악세사리<br>없음') + '</span></button>';
+    }
+    ids.forEach(function (id) {
+      var it = S.byId[id];
+      var on = cur === id;
+      h += '<button type="button" class="v35-chip' + (on ? ' on' : '') + '" data-v1035-part="' + escAttr(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + escAttr(it.nameKo) + '" aria-label="' + escAttr(SLOT_KO[tab] + ' ' + it.index + '번 ' + it.nameKo) + '">' +
+        '<span class="v35-chip-img"><img src="' + partUrl(id) + '" alt="" loading="lazy" draggable="false"></span>' +
+        '<span class="v35-chip-t">#' + it.index + ' ' + escHtml(shortName(it)) + '</span></button>';
+    });
+    h += '</div>';
+    return h;
+  }
+  function currentGroup() {
+    var info = (typeof v1020NowInfo === 'function') ? v1020NowInfo() : null;
+    return info ? groupOfSprite(info.spriteId) : '';
+  }
+  function afterChange() {
+    /* 옷장 섹션을 먼저 제자리에서 갱신한 뒤 모든 아바타(홈·헤더·지도·방) 갱신 */
+    try {
+      var sec = byId('v1035-modular');
+      if (sec) {
+        var tmp = doc.createElement('div');
+        tmp.innerHTML = sectionHtml(v1020NowInfo());
+        if (tmp.firstChild) { sec.parentNode.replaceChild(tmp.firstChild, sec); }
+      }
+    } catch (e0) { /* 무시 */ }
+    var sc = byId('hh-scroll'); var st = sc ? sc.scrollTop : 0;
+    try { applyCharacter(); } catch (e1) { /* 무시 */ }
+    if (sc) { sc.scrollTop = st; }
+  }
+  function onSelectPart(partId) {
+    var grp = currentGroup();
+    if (!grp || !GROUPS[grp]) { return; }
+    var tab = S.tab || 'outer';
+    var sel = S.sel[grp];
+    if (partId) {
+      var it = S.byId[partId];
+      if (!it || it.slot !== tab || it.bodyGroupId !== grp) { return; }
+      sel[tab] = partId;
+    } else {
+      if (tab !== 'outer' && tab !== 'acc') { return; }
+      sel[tab] = '';
+    }
+    saveState();
+    afterChange();
+  }
+  function onToggle() {
+    var grp = currentGroup();
+    if (!grp || !GROUPS[grp]) { showToast('이 체형 그룹은 부위별 코디가 아직 준비 중이에요'); return; }
+    S.on = !S.on;
+    saveState();
+    afterChange();
+    if (S.on) {
+      var id = headIdFor((v1020NowInfo() || {}).spriteId || '');
+      if (id && !S.heads[id]) { ensureHead(id, afterChange); }
+      showToast('🧥 2026 겨울 코디를 입혔어요 · 홈·지도 캐릭터에도 적용', 2200);
+    } else {
+      showToast('↩ 기본 옷으로 되돌렸어요', 1800);
+    }
+  }
+  function onRandom() {
+    var grp = currentGroup();
+    if (!grp || !GROUPS[grp]) { return; }
+    var sel = S.sel[grp], sl = S.slots[grp];
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    sel.top = pick(sl.top); sel.bottom = pick(sl.bottom); sel.shoes = pick(sl.shoes);
+    sel.outer = (Math.random() < 0.85) ? pick(sl.outer) : '';
+    sel.acc = (Math.random() < 0.7) ? pick(sl.acc) : '';
+    saveState();
+    afterChange();
+    showToast('🎲 랜덤 코디 · ' + (S.on ? '입혀진 코디를 바꿨어요' : '미리보기를 바꿨어요'), 1800);
+  }
+  function setPart(grp, slot, partId) {
+    if (!GROUPS[grp] || !S.sel[grp]) { return false; }
+    if (partId && (!S.byId[partId] || S.byId[partId].slot !== slot || S.byId[partId].bodyGroupId !== grp)) { return false; }
+    if (!partId && slot !== 'outer' && slot !== 'acc') { return false; }
+    S.sel[grp][slot] = partId || '';
+    saveState();
+    return true;
+  }
+  return {
+    version: 'v10.35', SLOTS: SLOTS, GROUPS: GROUPS, CHIN_C: CHIN_C, DEFAULTS: DEFAULTS,
+    init: init, sectionHtml: sectionHtml, previewUrl: previewUrl, compose: compose, skinCheck: skinCheck, urlForSprite: urlForSprite,
+    setPart: setPart, afterChange: afterChange, ensureHead: ensureHead, onToggle: onToggle, onRandom: onRandom, onSelectPart: onSelectPart,
+    state: function () {
+      return { loaded: S.loaded, partsReady: S.partsReady, error: S.error, on: S.on, tab: S.tab, sel: S.sel,
+        counts: { catalog: Object.keys(S.byId).length, parts: Object.keys(S.parts).length, heads: Object.keys(S.heads).length },
+        slots: { adult_m_std: { outer: (S.slots.adult_m_std.outer || []).length, top: (S.slots.adult_m_std.top || []).length, bottom: (S.slots.adult_m_std.bottom || []).length, shoes: (S.slots.adult_m_std.shoes || []).length, acc: (S.slots.adult_m_std.acc || []).length },
+                  adult_f_slim: { outer: (S.slots.adult_f_slim.outer || []).length, top: (S.slots.adult_f_slim.top || []).length, bottom: (S.slots.adult_f_slim.bottom || []).length, shoes: (S.slots.adult_f_slim.shoes || []).length, acc: (S.slots.adult_f_slim.acc || []).length } },
+        itemsOf: function (grp, slot) { return (S.slots[grp] && S.slots[grp][slot]) ? S.slots[grp][slot].slice() : []; },
+        item: function (id) { var it = S.byId[id]; return it ? { id: it.id, nameKo: it.nameKo, slot: it.slot, index: it.index, zIndex: it.zIndex, bodyGroupId: it.bodyGroupId } : null; } };
+    },
+    _internal: S
+  };
+}());
+
+function v1035ModularHtml(info) {
+  try { return V35M.sectionHtml(info); } catch (e0) { return ''; }
+}
+
+/* V1020.url 래퍼: 모듈러 코디가 켜져 있고 지금 착용 중인 스프라이트면 합성 이미지를 돌려준다 */
+(function () {
+  if (typeof V1020 === 'undefined' || !V1020 || !V1020.url) { return; }
+  var orig = V1020.url;
+  V1020.url = function (id) {
+    try { var u = V35M.urlForSprite(id); if (u) { return u; } } catch (e0) { /* 무시 */ }
+    return orig.apply(V1020, arguments);
+  };
+}());
+
+/* ======================= 2) 추억 사진첩 개선 ======================= */
+var V1035_ALB = { group: 'all', region: 'all' };
+
+function v1035YmdToTs(ymd) {
+  var m = String(ymd || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) { return 0; }
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+}
+function v1035FmtStamp(ts) {
+  var d = new Date(Number(ts) || 0);
+  if (!d.getTime()) { return ''; }
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function v1035AlbumRec(id) {
+  for (var i = 0; i < v10Album.length; i += 1) { if (v10Album[i] && v10Album[i].id === id) { return v10Album[i]; } }
+  return null;
+}
+function v1035PhotoRegion(a) {
+  if (!a) { return '지역 미지정'; }
+  var reg = String(a.region || '').trim();
+  if (reg) { return reg.slice(0, 20); }
+  var tr = null;
+  try { tr = (typeof v10FindTrip === 'function') ? v10FindTrip(a.tripId || '') : null; } catch (e0) { tr = null; }
+  if (tr) {
+    var s = '';
+    try { s = v10RegionShort(tr); } catch (e1) { s = ''; }
+    if (s) { return String(s).slice(0, 20); }
+  }
+  if (a.tripTitle) { return String(a.tripTitle).slice(0, 20); }
+  return '지역 미지정';
+}
+function v1035PhotoDate(a) {
+  if (a && validYMD(a.date)) { return a.date; }
+  var ts = Number(a && a.createdAt) || 0;
+  if (!ts) { return ''; }
+  var d = new Date(ts);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function v1035AlbumSort(a, b) {
+  var da = v1035PhotoDate(a), db = v1035PhotoDate(b);
+  if (da !== db) { return da < db ? 1 : -1; }
+  return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+}
+function v1035AlbumTileHtml(a) {
+  var src = v10AlbumSrc[a.id] || ((typeof a.src === 'string' && a.src.indexOf('data:') === 0) ? a.src : '');
+  var reg = v1035PhotoRegion(a);
+  var dd = v1035PhotoDate(a);
+  return '<button type="button" class="ha-item" data-album-open="' + escAttr(a.id) + '" aria-label="' + escAttr((a.caption || '사진') + ' · ' + reg + (dd ? ' · ' + dd : '') + ' 크게 보기') + '">' +
+    (src ? '<img src="' + escAttr(src) + '" alt="' + escAttr(a.caption) + '">' : '<span class="ha-ph" aria-hidden="true">🖼</span>') +
+    '<span class="ha-cap">' + escHtml(a.caption || '사진') + '</span>' +
+    '<small class="ha-trip">' + escHtml(reg) + (dd ? ' · ' + escHtml(dd.slice(5).replace('-', '.')) : '') + '</small></button>';
+}
+function v1035AlbumGroupSecHtml(key, label, items) {
+  return '<section class="ha-group" data-album-group-sec="' + escAttr(key) + '">' +
+    '<div class="ha-group-h"><b>' + label + '</b><span>' + items.length + '장</span></div>' +
+    '<div class="ha-group-grid">' + items.map(v1035AlbumTileHtml).join('') + '</div></section>';
+}
+function v1035AlbumRender() {
+  var box = byId('hh-view-album');
+  if (!box) { return; }
+  try { v1035ApplyLum(); } catch (eL) { /* 무시 */ }
+  var h = '';
+  h += '<div class="ha-head"><div><h2>🖼 추억 사진첩</h2><p>사진 ' + v10Album.length + '장 · 이 기기에만 안전하게 저장돼요</p></div></div>';
+  h += '<div class="ha-add-card"><label class="ha-add-btn" for="hh-album-file">📷 사진 추가 <span>저장 시 +25 XP</span></label><input type="file" id="hh-album-file" class="sr" accept="image/*" aria-label="사진 추가">' +
+    '<div class="field"><label for="hh-album-caption">한 줄 메모 (선택)</label><input class="input" id="hh-album-caption" type="text" maxlength="40" placeholder="예: 해운대 바다 🌊" autocomplete="off"></div>' +
+    '<div class="field"><label for="hh-album-trip">여행 선택</label><select class="input" id="hh-album-trip">' + v10AlbumTripOptions() + '</select></div>' +
+    '<p class="as-note">사진은 자동으로 900px·500KB 안팎으로 압축돼 기기 안(IndexedDB)에 저장되고, 저장이 끝난 사진에만 +25 XP를 한 번 지급해요(같은 사진은 중복 지급 없음).</p></div>';
+  h += '<div class="ha-chips" role="group" aria-label="여행별 사진 필터"><button type="button" class="tl-chip" data-album-filter="all" aria-pressed="' + (hhAlbumFilter === 'all') + '">전체 <b>' + v10Album.length + '</b></button>';
+  v10Trips.forEach(function (r) {
+    var n = v10PhotoCount(r.id);
+    h += '<button type="button" class="tl-chip" data-album-filter="' + escAttr(r.id) + '" aria-pressed="' + (hhAlbumFilter === r.id) + '">' + escHtml(v10RegionShort(r)) + ' <b>' + n + '</b></button>';
+  });
+  h += '</div>';
+  /* 지역별 / 날짜별 구분 보기 */
+  var grpMode = V1035_ALB.group || 'all';
+  h += '<div class="ha-groupbar" role="group" aria-label="사진 구분 보기">' +
+    '<button type="button" class="ha-gtab" data-album-group="all" aria-pressed="' + (grpMode === 'all') + '">전체</button>' +
+    '<button type="button" class="ha-gtab" data-album-group="region" aria-pressed="' + (grpMode === 'region') + '">📍 지역별</button>' +
+    '<button type="button" class="ha-gtab" data-album-group="date" aria-pressed="' + (grpMode === 'date') + '">📅 날짜별</button></div>';
+  var base = v10Album.filter(function (a) { return hhAlbumFilter === 'all' || a.tripId === hhAlbumFilter; });
+  base = base.slice().sort(v1035AlbumSort);
+  var regCount = {}, regOrder = [];
+  base.forEach(function (a) { var r = v1035PhotoRegion(a); if (!regCount[r]) { regCount[r] = 0; regOrder.push(r); } regCount[r] += 1; });
+  if (grpMode === 'region') {
+    if (V1035_ALB.region !== 'all' && !regCount[V1035_ALB.region]) { V1035_ALB.region = 'all'; }
+    h += '<div class="ha-chips ha-region-chips" role="group" aria-label="지역별 사진 필터">' +
+      '<button type="button" class="tl-chip" data-album-region="all" aria-pressed="' + (V1035_ALB.region === 'all') + '">전체 지역 <b>' + base.length + '</b></button>';
+    regOrder.forEach(function (r) {
+      h += '<button type="button" class="tl-chip" data-album-region="' + escAttr(r) + '" aria-pressed="' + (V1035_ALB.region === r) + '">' + escHtml(r) + ' <b>' + regCount[r] + '</b></button>';
+    });
+    h += '</div>';
+  }
+  var list = base;
+  if (grpMode === 'region' && V1035_ALB.region !== 'all') { list = list.filter(function (a) { return v1035PhotoRegion(a) === V1035_ALB.region; }); }
+  if (!list.length) {
+    h += '<div class="ha-grid" id="hh-album-grid"><div class="ha-empty"><p>' + (v10Album.length ? '이 조건에 맞는 사진이 없어요. 다른 여행·지역을 골라 보세요.' : '아직 사진이 없어요. 📷 사진 추가로 첫 추억을 남겨 보세요!') + '</p></div></div>';
+    box.innerHTML = h;
+    return;
+  }
+  if (grpMode === 'all') {
+    h += '<div class="ha-grid" id="hh-album-grid">' + list.map(v1035AlbumTileHtml).join('') + '</div>';
+  } else if (grpMode === 'region') {
+    regOrder.sort(function (a, b) { return regCount[b] - regCount[a]; }).forEach(function (r) {
+      var items = list.filter(function (a) { return v1035PhotoRegion(a) === r; });
+      if (!items.length) { return; }
+      var dd = [];
+      items.forEach(function (a) { var d0 = v1035PhotoDate(a); if (d0 && dd.indexOf(d0) < 0) { dd.push(d0); } });
+      dd.sort();
+      h += v1035AlbumGroupSecHtml('region:' + r, '📍 ' + escHtml(r) + (dd.length ? ' <small>· ' + escHtml(dd[0]) + (dd.length > 1 ? ' ~ ' + escHtml(dd[dd.length - 1]) : '') + '</small>' : ''), items);
+    });
+  } else {
+    var groups = {}, order = [];
+    list.forEach(function (a) { var dk = v1035PhotoDate(a) || '날짜 없음'; if (!groups[dk]) { groups[dk] = []; order.push(dk); } groups[dk].push(a); });
+    order.forEach(function (dk) {
+      var items = groups[dk], regs = [];
+      items.forEach(function (a) { var r = v1035PhotoRegion(a); if (regs.indexOf(r) < 0) { regs.push(r); } });
+      var regTxt = regs.length ? (' · ' + escHtml(regs.slice(0, 2).join('·')) + (regs.length > 2 ? ' 외 ' + (regs.length - 2) : '')) : '';
+      h += v1035AlbumGroupSecHtml('date:' + dk, '📅 ' + escHtml(dk) + regTxt, items);
+    });
+  }
+  box.innerHTML = h;
+}
+v10RenderAlbumView = v1035AlbumRender;
+
+/* --- 사진 확대 라이트박스: 한 줄 메모 + [저장] + 날짜·지역 편집 --- */
+function v1035EnsureLightboxEditor() {
+  var panel = doc.querySelector('#v10-lightbox .v10-lb-panel');
+  if (!panel || byId('v35-lb-editor')) { return; }
+  var ed = doc.createElement('div');
+  ed.className = 'v35-lb-editor';
+  ed.id = 'v35-lb-editor';
+  ed.innerHTML =
+    '<div class="v35-lb-row"><input type="text" id="v35-lb-memo" class="v35-lb-memo" maxlength="40" placeholder="한 줄 메모 (예: 공항 첫 식사 🍜)" aria-label="사진 한 줄 메모" autocomplete="off">' +
+    '<button type="button" class="v35-lb-save" id="v35-lb-save">저장</button></div>' +
+    '<p class="v35-lb-stamp" id="v35-lb-stamp">메모를 남겨 보세요</p>' +
+    '<div class="v35-lb-fields">' +
+      '<label class="v35-lb-f"><span>📅 날짜</span><input type="date" id="v35-lb-date" aria-label="사진 날짜"></label>' +
+      '<label class="v35-lb-f"><span>📍 지역·여행</span><input type="text" id="v35-lb-region" maxlength="20" placeholder="예: 제주" list="v35-lb-regions" aria-label="사진 지역·여행" autocomplete="off"></label>' +
+      '<datalist id="v35-lb-regions"></datalist>' +
+    '</div>';
+  var img = byId('v10-lb-img');
+  if (img && img.nextSibling) { panel.insertBefore(ed, img.nextSibling); } else { panel.insertBefore(ed, panel.firstChild); }
+  byId('v35-lb-save').addEventListener('click', function () { v1035LightboxSave('memo'); });
+  byId('v35-lb-memo').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); v1035LightboxSave('memo'); } });
+  byId('v35-lb-date').addEventListener('change', function () { v1035LightboxSave('date'); });
+  byId('v35-lb-region').addEventListener('change', function () { v1035LightboxSave('region'); });
+}
+function v1035LightboxMetaText(rec) {
+  return [v1035PhotoRegion(rec), v1035PhotoDate(rec) || '', (rec.w && rec.h) ? (rec.w + '×' + rec.h) : ''].filter(Boolean).join(' · ');
+}
+function v1035LightboxFill(id) {
+  v1035EnsureLightboxEditor();
+  var rec = v1035AlbumRec(id);
+  if (!rec) { return; }
+  var memo = byId('v35-lb-memo'), dt = byId('v35-lb-date'), rg = byId('v35-lb-region');
+  if (memo) { memo.value = String(rec.memo || rec.caption || '').slice(0, 40); }
+  if (dt) { dt.value = v1035PhotoDate(rec) || ''; }
+  if (rg) { rg.value = String(rec.region || ''); }
+  var dl = byId('v35-lb-regions');
+  if (dl) {
+    var seen = {}, opts = [];
+    v10Album.forEach(function (a) { var r = v1035PhotoRegion(a); if (r && r !== '지역 미지정' && !seen[r]) { seen[r] = 1; opts.push(r); } });
+    try { v10Trips.forEach(function (t) { var s = v10RegionShort(t); if (s && !seen[s]) { seen[s] = 1; opts.push(s); } }); } catch (eT) { /* 무시 */ }
+    dl.innerHTML = opts.map(function (o) { return '<option value="' + escAttr(o) + '"></option>'; }).join('');
+  }
+  var st = byId('v35-lb-stamp');
+  if (st) {
+    if (rec.memoUpdatedAt) { st.textContent = '✏️ ' + v1035FmtStamp(rec.memoUpdatedAt) + ' 메모'; st.classList.add('has'); }
+    else { st.textContent = '메모를 남기고 [저장]을 누르면 날짜·시간이 기록돼요'; st.classList.remove('has'); }
+  }
+  var meta = byId('v10-lb-meta');
+  if (meta) { meta.textContent = v1035LightboxMetaText(rec); }
+}
+function v1035LightboxIdbMeta(rec) {
+  try {
+    if (!rec || !rec.hasIdb) { return; }
+    var payload = { kind: 'albumMeta', v: 1, id: rec.id, caption: rec.caption || '', memo: rec.memo || '', memoUpdatedAt: Number(rec.memoUpdatedAt) || 0, date: rec.date || '', region: rec.region || '', updatedAt: Date.now() };
+    v10IdbPut('meta:v1035:' + rec.id, JSON.stringify(payload)).catch(function () { /* 무시 */ });
+  } catch (e0) { /* 무시 */ }
+}
+function v1035LightboxSave(source) {
+  var id = v10LightboxId;
+  var rec = v1035AlbumRec(id);
+  if (!rec) { return; }
+  var memoEl = byId('v35-lb-memo'), dtEl = byId('v35-lb-date'), rgEl = byId('v35-lb-region');
+  var memo = String((memoEl && memoEl.value) || '').trim().slice(0, 40);
+  var prevMemo = String(rec.memo || '');
+  rec.memo = memo;
+  rec.caption = memo || '사진';
+  if (source === 'memo' || memo !== prevMemo || !rec.memoUpdatedAt) { rec.memoUpdatedAt = Date.now(); }
+  if (dtEl) { var dv = String(dtEl.value || ''); rec.date = validYMD(dv) ? dv : ''; }
+  if (rgEl) { rec.region = String(rgEl.value || '').trim().slice(0, 20); }
+  var saved = v10SaveAlbum();
+  v1035LightboxIdbMeta(rec);
+  var cap = byId('v10-lb-cap'); if (cap) { cap.textContent = rec.caption; }
+  var meta = byId('v10-lb-meta'); if (meta) { meta.textContent = v1035LightboxMetaText(rec); }
+  var st = byId('v35-lb-stamp');
+  if (st) { st.textContent = '✓ ' + v1035FmtStamp(rec.memoUpdatedAt) + ' 메모'; st.classList.add('has'); }
+  if (saved && !saved.ok) { showToast('저장 공간이 부족해 저장하지 못했어요'); return; }
+  if (hubOpen && hhTab === 'album') { try { v1035AlbumRender(); } catch (e0) { /* 무시 */ } }
+  showToast(source === 'memo' ? '📝 메모를 저장했어요' : '✏️ 사진 정보를 저장했어요', 1600);
+}
+(function () {
+  var origOpen = v10OpenLightbox;
+  v10OpenLightbox = function (id) {
+    var r = origOpen.apply(this, arguments);
+    try { v1035LightboxFill(id); } catch (e0) { /* 무시 */ }
+    return r;
+  };
+  var origDel = v10DeleteAlbumPhoto;
+  v10DeleteAlbumPhoto = function (id) {
+    var existed = !!v1035AlbumRec(id);
+    var r = origDel.apply(this, arguments);
+    if (existed && !v1035AlbumRec(id)) {
+      try { v10IdbDel('meta:v1035:' + id).catch(function () { /* 무시 */ }); } catch (e0) { /* 무시 */ }
+    }
+    return r;
+  };
+}());
+
+/* ======================= 3) [+ 일정에 등록/추가] 다중 DAY 선택 시트 ======================= */
+var V1035DP = { open: false, place: null, checked: {}, days: [] };
+
+function v1035EnsureDayPicker() {
+  var m = byId('v35-day-picker');
+  if (m) { return m; }
+  m = doc.createElement('div');
+  m.id = 'v35-day-picker';
+  m.className = 'v35dp';
+  m.hidden = true;
+  m.innerHTML = '<div class="v35dp-back" data-v35dp-close="1"></div>' +
+    '<div class="v35dp-panel" role="dialog" aria-modal="true" aria-labelledby="v35dp-title">' +
+      '<div class="v35dp-head"><h2 id="v35dp-title">어느 DAY 일정에 추가할까요?</h2><button type="button" class="v35dp-x" data-v35dp-close="1" aria-label="닫기">✕</button></div>' +
+      '<p class="v35dp-place" id="v35dp-place"></p>' +
+      '<div class="v35dp-days" id="v35dp-days" role="group" aria-label="DAY 선택 — 여러 날 체크 가능"></div>' +
+      '<p class="v35dp-note" id="v35dp-note">여러 DAY를 한 번에 체크할 수 있어요 · 이미 등록된 DAY는 <b>등록됨</b>으로 표시돼요.</p>' +
+      '<div class="v35dp-foot"><button type="button" class="v35dp-btn ghost" data-v35dp-close="1">취소</button>' +
+      '<button type="button" class="v35dp-btn primary" id="v35dp-go" data-v35dp-go="1" disabled>DAY를 선택해 주세요</button></div>' +
+    '</div>';
+  doc.body.appendChild(m);
+  return m;
+}
+function v1035InDay(place, d) {
+  var day = (typeof DAYS !== 'undefined' && DAYS) ? DAYS[d] : null;
+  var steps = (day && day.steps) || [];
+  var pa = placeIdentity({ name: place.name, address: place.addr || place.place || '', geo: place.geo, placeUrl: place.placeUrl || '', kakaoId: place.kakaoId || '', phone: place.phone || '' });
+  for (var j = 0; j < steps.length; j += 1) {
+    var s = steps[j];
+    if (!s) { continue; }
+    if (place.favId && s.favId && s.favId === place.favId) { return true; }
+    var opt = s.options && s.options.length ? (s.options[chosen(s)] || {}) : null;
+    var stTitle = opt ? opt.title : (s.title || '');
+    var stGeo = opt ? opt.geo : s.geo;
+    var b = placeIdentity({ name: stTitle, address: s.address || s.place || '', geo: stGeo, placeUrl: s.kakaoUrl || s.placeUrl || '', kakaoId: s.kakaoId, phone: s.phone });
+    if (placeSameLoose(pa, b)) { return true; }
+  }
+  return false;
+}
+function v1035RenderDayPicker() {
+  var m = byId('v35-day-picker');
+  if (!m) { return; }
+  var ph = byId('v35dp-place');
+  if (ph && V1035DP.place) { ph.textContent = '「' + V1035DP.place.name + '」'; }
+  var wrap = byId('v35dp-days');
+  if (!wrap) { return; }
+  var active = clamp(Number(state.day) || 0, 0, Math.max((V1035DP.days || []).length - 1, 0));
+  var h = '';
+  (V1035DP.days || []).forEach(function (x) {
+    var on = !!V1035DP.checked[x.i];
+    h += '<button type="button" class="v35dp-day' + (on ? ' on' : '') + (x.reg ? ' reg' : '') + '" data-v35dp-day="' + x.i + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '"' + (x.reg ? ' aria-disabled="true"' : '') + '>' +
+      '<span class="v35dp-check" aria-hidden="true">' + ((on || x.reg) ? '✓' : '') + '</span>' +
+      '<span class="v35dp-daytx"><b>DAY ' + (x.i + 1) + (x.tab ? ' · ' + escHtml(x.tab) : '') + '</b>' +
+      '<small>' + (x.steps ? (x.steps + '곳 등록됨') : '비어 있음') + (x.i === active ? ' · 지금 보는 날' : '') + '</small></span>' +
+      (x.reg ? '<span class="v35dp-badge">등록됨</span>' : '') +
+    '</button>';
+  });
+  wrap.innerHTML = h;
+  var n = 0;
+  Object.keys(V1035DP.checked).forEach(function (k) { if (V1035DP.checked[k]) { n += 1; } });
+  var go = byId('v35dp-go');
+  if (go) {
+    go.disabled = n === 0;
+    go.textContent = n ? ('선택한 DAY에 추가 (' + n + '일)') : 'DAY를 선택해 주세요';
+  }
+  var note = byId('v35dp-note');
+  if (note) {
+    note.innerHTML = (V1035DP.days || []).every(function (x) { return x.reg; })
+      ? '이미 이 여행의 모든 DAY에 등록돼 있어요.'
+      : '여러 DAY를 한 번에 체크할 수 있어요 · 이미 등록된 DAY는 <b>등록됨</b>으로 표시돼요.';
+  }
+}
+function v1035OpenDayPicker(place) {
+  if (!place || !String(place.name || '').trim()) { return; }
+  v1035EnsureDayPicker();
+  try { if (typeof v1027CloseDayDd === 'function') { v1027CloseDayDd(); } } catch (e0) { /* 무시 */ }
+  var days = (typeof DAYS !== 'undefined' && DAYS) ? DAYS : [];
+  var active = clamp(Number(state.day) || 0, 0, Math.max(days.length - 1, 0));
+  V1035DP.place = place;
+  V1035DP.checked = {};
+  V1035DP.days = days.map(function (d, i) {
+    var reg = false;
+    try { reg = v1035InDay(place, i); } catch (e1) { reg = false; }
+    var steps = (d && d.steps) ? d.steps.length : 0;
+    if (i === active && !reg) { V1035DP.checked[i] = true; }
+    return { i: i, tab: (d && d.tab) || '', reg: reg, steps: steps };
+  });
+  var m = byId('v35-day-picker');
+  m.hidden = false;
+  V1035DP.open = true;
+  v1035RenderDayPicker();
+  var focusBtn = m.querySelector('[data-v35dp-day]:not(.reg)') || m.querySelector('#v35dp-go');
+  if (focusBtn && focusBtn.focus) { try { focusBtn.focus({ preventScroll: true }); } catch (e2) { /* 무시 */ } }
+}
+function v1035CloseDayPicker() {
+  var m = byId('v35-day-picker');
+  if (m) { m.hidden = true; }
+  V1035DP.open = false;
+  V1035DP.place = null;
+  V1035DP.checked = {};
+}
+function v1035DayPickerToggle(i) {
+  var row = null;
+  (V1035DP.days || []).forEach(function (x) { if (x.i === i) { row = x; } });
+  if (!row) { return; }
+  if (row.reg) { showToast('이미 DAY ' + (i + 1) + '에 등록돼 있어요'); return; }
+  if (V1035DP.checked[i]) { delete V1035DP.checked[i]; } else { V1035DP.checked[i] = true; }
+  v1035RenderDayPicker();
+}
+function v1035MarkSearchRow(li) {
+  if (!li) { return; }
+  var ab = li.querySelector ? li.querySelector('[data-v26-sr-add]') : null;
+  if (ab) { ab.textContent = '✓ 등록됨'; ab.disabled = true; ab.classList.add('is-added'); }
+  try { if (typeof v1026RefreshSearchRows === 'function') { v1026RefreshSearchRows(); } } catch (e0) { /* 무시 */ }
+}
+function v1035AddAfter(place, added) {
+  if (!added.length) { showToast('이미 선택한 DAY에 「' + place.name + '」이 등록돼 있어요', 2000); return; }
+  var label = added.map(function (d) { return 'DAY ' + (d + 1); }).join(' · ');
+  showToast('＋ 「' + place.name + '」을(를) ' + label + ' 일정에 추가했어요', 2400);
+  try { if (place.source === 'search' && place.rowEl) { v1035MarkSearchRow(place.rowEl); } } catch (e0) { /* 무시 */ }
+  try {
+    if (V1027.pd && byId('app') && byId('app').classList.contains('view-place')) {
+      V1027.pd.added = true;
+      v1027RefreshPlaceDetail();
+    }
+  } catch (e1) { /* 무시 */ }
+}
+function v1035AddPlaceToDays(place, days) {
+  var added = [];
+  try {
+    if (place.favId) {
+      var f = (typeof findFav === 'function') ? findFav(place.favId) : null;
+      if (!f) { showToast('즐겨찾기에서 그 장소를 찾지 못했어요'); return; }
+      var doAdd = function () {
+        days.forEach(function (d) {
+          if (v1035InDay({ favId: f.id, name: f.name, addr: f.address || f.place || '', geo: f.geo, phone: f.phone || '' }, d)) { return; }
+          var ok = false;
+          try { ok = favAddToDay(f.id, d); } catch (e0) { ok = false; }
+          if (ok) { added.push(d); }
+        });
+        try { refreshFavButtons(); renderFavMarkers(); } catch (eR) { /* 무시 */ }
+        try { if (curTab === 'favs') { v1027RenderFavs(); v1027DrawFavMarkers(); } } catch (eR2) { /* 무시 */ }
+        v1035AddAfter({ name: f.name, favId: f.id, source: 'fav' }, added);
+      };
+      if (!f.geo) {
+        favLookupFill(f).then(function () {
+          if (f.geo) { f.place = f.place || f.address || ''; store.set(KEY_FAV, favs); }
+          doAdd();
+        }, function () { doAdd(); });
+        return;
+      }
+      doAdd();
+      return;
+    }
+    days.forEach(function (d) {
+      if (v1035InDay(place, d)) { return; }
+      addSetupStep(d, place.kind || 'sight', place.name, place.addr || '', favNormalizeGeo(place.geo), { phone: place.phone || '', placeUrl: place.placeUrl || '', kakaoCat: place.kakaoCat || '' });
+      added.push(d);
+    });
+    v1035AddAfter(place, added);
+  } catch (eX) { showToast('일정에 등록하지 못했어요'); }
+}
+function v1035DayPickerGo() {
+  var place = V1035DP.place;
+  if (!place) { return; }
+  var days = Object.keys(V1035DP.checked).filter(function (k) { return V1035DP.checked[k]; }).map(Number).sort(function (a, b) { return a - b; });
+  if (!days.length) { return; }
+  v1035CloseDayPicker();
+  v1035AddPlaceToDays(place, days);
+}
+/* 기존 [+ 일정에 추가] 흐름을 다중 DAY 시트로 연결 */
+(function () {
+  var origOpenFav = openFavDayPick;
+  openFavDayPick = function (fid) {
+    try {
+      var f = (typeof findFav === 'function') ? findFav(fid) : null;
+      if (!f) { return origOpenFav.apply(this, arguments); }
+      v1035OpenDayPicker({ favId: f.id, name: f.name, addr: f.address || f.place || '', geo: f.geo || null, kind: favCatToKind(f.cat), cat: f.cat, phone: f.phone || '', placeUrl: f.placeUrl || '', kakaoCat: f.kakaoCat || '', kakaoId: f.kakaoId || '', source: 'fav' });
+    } catch (e0) { origOpenFav.apply(this, arguments); }
+  };
+  v1027ViaAddRow = function (li, name, addr, geo, r, kind) {
+    v1035OpenDayPicker({ name: name, addr: addr || '', geo: geo || null, kind: kind || 'sight', phone: (r && r.phone) || '', placeUrl: (r && r.placeUrl) || '', kakaoCat: (r && r.categoryName) || '', kakaoId: (r && r.id) || '', source: 'search', rowEl: li });
+  };
+  v1027PlaceDetailAdd = function () {
+    var p = V1027.pd;
+    if (!p) { return; }
+    var fav = v1027FavForPlace(p);
+    if (fav) { openFavDayPick(fav.id); return; }
+    v1035OpenDayPicker({ name: p.name, addr: p.addr || '', geo: favNormalizeGeo(p.geo), kind: (p.kind || favCatToKind(p.cat || 'other')), cat: p.cat || '', phone: p.phone || '', placeUrl: p.placeUrl || '', kakaoCat: p.kcat || '', kakaoId: p.kakaoId || '', source: 'detail' });
+  };
+}());
+
+/* ======================= 4) 테마 대비 감사 도구 (테스트·점검용) ======================= */
+function v1035ContrastAudit(rootSel) {
+  function parseColor(c) {
+    var m = String(c || '').match(/rgba?\(([^)]+)\)/);
+    if (!m) { return null; }
+    var p = m[1].split(',').map(function (x) { return parseFloat(x); });
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  }
+  function lum(rgb) {
+    function f(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(rgb.r) + 0.7152 * f(rgb.g) + 0.0722 * f(rgb.b);
+  }
+  function blend(top, bot) { var a = top.a; return { r: top.r * a + bot.r * (1 - a), g: top.g * a + bot.g * (1 - a), b: top.b * a + bot.b * (1 - a), a: 1 }; }
+  function ratio(fg, bg) { var l1 = lum(fg), l2 = lum(bg); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
+  function effBg(el) {
+    var layers = [], n = el, hasImg = false, cov = 1;
+    while (n && n.nodeType === 1) {
+      var cs = getComputedStyle(n);
+      var bc = parseColor(cs.backgroundColor);
+      if (bc && bc.a > 0) { layers.push(bc); cov *= (1 - bc.a); if (bc.a >= 0.999) { break; } }
+      if (cs.backgroundImage && cs.backgroundImage !== 'none' && cov > 0.1) { hasImg = true; }
+      n = n.parentElement;
+    }
+    if (!layers.length || layers[layers.length - 1].a < 0.999) { layers.push({ r: 255, g: 255, b: 255, a: 1 }); }
+    var base = layers[layers.length - 1];
+    for (var i = layers.length - 2; i >= 0; i -= 1) { base = blend(layers[i], base); }
+    return { bg: base, hasImg: hasImg };
+  }
+  function visible(el) {
+    var r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) { return false; }
+    var cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') { return false; }
+    var op = 1, n = el;
+    while (n && n.nodeType === 1) { var o = parseFloat(getComputedStyle(n).opacity); if (!isNaN(o)) { op *= o; } n = n.parentElement; }
+    if (op < 0.5) { return false; }
+    if (el.disabled || el.getAttribute('aria-disabled') === 'true') { return false; }
+    if (el.closest('.sr, [hidden], [aria-hidden="true"]')) { return false; }
+    return true;
+  }
+  function ownText(el) {
+    var t = '';
+    for (var i = 0; i < el.childNodes.length; i += 1) { var c = el.childNodes[i]; if (c.nodeType === 3) { t += c.textContent; } }
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  function path(el) {
+    var out = [], n = el;
+    for (var i = 0; i < 4 && n && n.nodeType === 1; i += 1) {
+      var s = n.tagName.toLowerCase();
+      if (n.id) { s += '#' + n.id; out.unshift(s); break; }
+      if (n.className && typeof n.className === 'string') { s += '.' + n.className.trim().split(/\s+/).slice(0, 3).join('.'); }
+      out.unshift(s); n = n.parentElement;
+    }
+    return out.join(' > ');
+  }
+  var root = rootSel ? doc.querySelector(rootSel) : doc.body;
+  if (!root) { return { error: 'no root ' + rootSel, violations: [], n: 0 }; }
+  var els = root.querySelectorAll('button, a, h1, h2, h3, h4, b, strong, p, span, small, label, li, div, dt, dd, em, i, th, td, summary');
+  var out = [], n = 0, skippedImg = 0;
+  for (var k = 0; k < els.length; k += 1) {
+    var el = els[k];
+    if (!visible(el)) { continue; }
+    var txt = (el.tagName === 'INPUT') ? String(el.value || '') : ownText(el);
+    if (!txt) { continue; }
+    var cs = getComputedStyle(el);
+    if (cs.webkitTextFillColor === 'rgba(0, 0, 0, 0)') { continue; }
+    var fg = parseColor(cs.color);
+    if (!fg || fg.a < 0.05) { continue; }
+    var e = effBg(el);
+    if (e.hasImg) { skippedImg += 1; continue; }
+    if (fg.a < 1) { fg = blend(fg, e.bg); }
+    var fs = parseFloat(cs.fontSize) || 14;
+    var fw = parseInt(cs.fontWeight, 10) || 400;
+    var large = fs >= 24 || (fs >= 18.66 && fw >= 700);
+    var r = ratio(fg, e.bg);
+    var need = large ? 3 : 4.5;
+    n += 1;
+    if (r < need) {
+      out.push({ p: path(el), t: txt.slice(0, 30), fg: cs.color, bg: 'rgb(' + Math.round(e.bg.r) + ',' + Math.round(e.bg.g) + ',' + Math.round(e.bg.b) + ')', r: Math.round(r * 100) / 100, need: need, fs: fs, fw: fw });
+    }
+  }
+  return { n: n, skippedImg: skippedImg, violations: out };
+}
+
+/* ======================= 5) 클릭 · 초기화 ======================= */
+function v1035DocClick(ev) {
+  var t = ev.target;
+  if (!t || !t.closest) { return; }
+  /* 데이 피커 */
+  if (t.closest('#v35-day-picker')) {
+    if (t.closest('[data-v35dp-close]')) { if (ev.preventDefault) { ev.preventDefault(); } v1035CloseDayPicker(); return; }
+    var db = t.closest('[data-v35dp-day]');
+    if (db) { if (ev.preventDefault) { ev.preventDefault(); } v1035DayPickerToggle(Number(db.getAttribute('data-v35dp-day'))); return; }
+    if (t.closest('[data-v35dp-go]')) { if (ev.preventDefault) { ev.preventDefault(); } v1035DayPickerGo(); return; }
+    return;
+  }
+  /* 사진첩 구분 보기 */
+  var gb = t.closest('[data-album-group]');
+  if (gb) {
+    V1035_ALB.group = gb.getAttribute('data-album-group') || 'all';
+    V1035_ALB.region = 'all';
+    v1035AlbumRender();
+    return;
+  }
+  var rb = t.closest('[data-album-region]');
+  if (rb) {
+    V1035_ALB.region = rb.getAttribute('data-album-region') || 'all';
+    v1035AlbumRender();
+    return;
+  }
+  /* 모듈러 옷장 */
+  if (t.closest('#v1035-modular')) {
+    var sl = t.closest('[data-v1035-slot]');
+    if (sl) {
+      V35M._internal.tab = sl.getAttribute('data-v1035-slot') || 'outer';
+      V35M.afterChange();
+      return;
+    }
+    if (t.closest('[data-v1035-toggle]')) { V35M.onToggle(); return; }
+    if (t.closest('[data-v1035-random]')) { V35M.onRandom(); return; }
+    var pt = t.closest('[data-v1035-part]');
+    if (pt) { V35M._internal.tab = V35M._internal.tab || 'outer'; V35M.onSelectPart(pt.getAttribute('data-v1035-part') || ''); return; }
+  }
+}
+function v1035DocKey(ev) {
+  if (ev.key !== 'Escape') { return; }
+  if (V1035DP.open) { v1035CloseDayPicker(); }
+}
+
+function initV1035() {
+  /* 1) 모듈러 옷장 카탈로그·파츠 로드 */
+  try { V35M.init(); } catch (e0) { /* 무시 */ }
+  try { doc.addEventListener('click', v1035DocClick); } catch (e1) { /* 무시 */ }
+  try { doc.addEventListener('keydown', v1035DocKey); } catch (e2) { /* 무시 */ }
+  /* 2) 라이트박스 편집기 미리 준비 */
+  try { v1035EnsureLightboxEditor(); } catch (e3) { /* 무시 */ }
+  /* 3) 홈 배경 휘도 가드 */
+  try {
+    v1035ApplyLum();
+    var hub = byId('home-hub');
+    if (hub && window.MutationObserver) {
+      var mo = new MutationObserver(function () { try { v1035ApplyLum(); } catch (eM) { /* 무시 */ } });
+      mo.observe(hub, { attributes: true, attributeFilter: ['data-hh-theme', 'class'] });
+      mo.observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+  } catch (e4) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.35'; } } catch (e5) { /* 무시 */ }
+  try {
+    window.__tp1035 = {
+      version: 'v10.35',
+      mod: {
+        version: 'v10.35', init: function () { return V35M.init(); },
+        state: function () { return V35M.state(); },
+        previewUrl: function (info) {
+          try {
+            var inf = info || (typeof v1020NowInfo === 'function' ? v1020NowInfo() : { spriteId: charState && charState.choice && charState.choice.sprite });
+            var g = V35M._internal;
+            var grp = '';
+            var c = V1020.byId(inf.spriteId || ''); if (c) { grp = (c.bodyGroupId || (V1020.byId(c.base) || {}).bodyGroupId || ''); }
+            return V35M.previewUrl(grp, inf);
+          } catch (e0) { return ''; }
+        },
+        compose: function (group, sel, baseId) { return V35M.compose(group, sel, baseId || (group === 'adult_m_std' ? 'm_30s_1' : 'f_30s_1'), baseId || (group === 'adult_m_std' ? 'm_30s_1' : 'f_30s_1')); },
+        skinCheck: function (group, sel, baseId) { return V35M.skinCheck(group, sel, baseId); },
+        urlFor: function (id) { return V35M.urlForSprite(id); },
+        setPart: function (grp, slot, id) { return V35M.setPart(grp, slot, id); },
+        toggle: function () { V35M.onToggle(); },
+        random: function () { V35M.onRandom(); },
+        ensureHead: function (id) { V35M.ensureHead(id); },
+        defaults: V35M.DEFAULTS,
+        groups: V35M.GROUPS
+      },
+      album: {
+        render: function () { v1035AlbumRender(); },
+        groupState: function () { return { group: V1035_ALB.group, region: V1035_ALB.region }; },
+        lightbox: function () { return { open: !!byId('v10-lightbox') && !byId('v10-lightbox').hidden, id: v10LightboxId }; },
+        records: function () { return (v10Album || []).map(function (a) { return { id: a.id, caption: a.caption, memo: a.memo || '', memoUpdatedAt: a.memoUpdatedAt || 0, date: a.date || '', region: a.region || '', tripId: a.tripId || '', w: a.w, h: a.h, hasIdb: !!a.hasIdb }; }); }
+      },
+      dayPicker: {
+        open: function () { return V1035DP.open; },
+        state: function () { return { open: V1035DP.open, place: V1035DP.place ? V1035DP.place.name : '', checked: Object.keys(V1035DP.checked).filter(function (k) { return V1035DP.checked[k]; }).map(Number), days: (V1035DP.days || []).map(function (x) { return { i: x.i, tab: x.tab, reg: x.reg, steps: x.steps }; }) }; },
+        openFor: v1035OpenDayPicker
+      },
+      lum: function () { return { theme: V1035_LUM.theme, val: V1035_LUM.val, attr: (byId('home-hub') || { getAttribute: function () { return ''; } }).getAttribute('data-tp-lum') }; },
+      contrastAudit: v1035ContrastAudit
+    };
+  } catch (e6) { /* 무시 */ }
 }
 
   function main() {
@@ -34871,6 +36205,7 @@ function initV1034() {
     initV1032();
     initV10321();
     initV1034();
+    initV1035();
   }
   main();
 }());
