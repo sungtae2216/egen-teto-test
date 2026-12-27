@@ -593,3 +593,32 @@
 - **스크린샷**(`attachments/2026-12-28/`): `tp-v1037-live-game-light-home.png`(게임형 라이트 홈 허브 — 우드/크림 카드·Lv 칩·줄무늬 진행 바) · `tp-v1037-live-game-light-trip.png`(지도 + 간단히 일정 + `STAGE 1 / 4` 배지·크림 시트·잎사귀초록 `[다음 →]`) · `tp-v1037-live-game-dark-detail.png`(게임형 다크 자세히 편집 — 우드 시트·꿀갈색 테두리·`≡` 핸들·`▲ 위로`/`▼ 아래로`/`수정`/`삭제` 도구) · `tp-v1037-live-game-settings.png`(설정 › 화면 스타일 6종 칩 — 게임형 선택·민트/크림/잎사귀초록 스와치) + 로컬 동일 세트 `tp-v1037-local-game-*.png`.
 - **패치/소스**: `work/travel-prep-build/patch_v1037.py` · `v1037_layer.js` · `v1037_layer.css` · `rebuild_v1037.py` · `test_v1037_game_style.py` · `v1037/template_v1036.html.bak`(백업) · `v1037/meta.json` · `v1037/test_v1037_{local,live}.log`.
 - **한계(정직하게)**: 검증은 Playwright Chromium 모바일(375×812)이며 실기기 iPhone Safari에서의 두꺼운 외곽선/그림자 렌더·누름 촉감은 사용자 확인 몫 · 지도 타일은 테스트에서 단색 더미라 실제 지도 위에서의 색 대비는 지도 자체와 무관(UI 오버레이만 감사) · 설정 모달은 5종과 같은 앱 정책으로 다크에서도 밝은 크림 판 유지 · 라이트 모드의 게임형 외곽선은 CSS 2.5px이지만 Chromium 계산상 2px로 보고될 수 있음(2× DPR에서 5px로 그려짐).
+
+## v10.37.1 (2026-12-28) — 🔐 초기화면 영구 1회 건너뛰기 · 소유자 Google 로그인 자동 🛠️ 관리자 모드 · 설정 › 계정 UI 정리
+
+- **① 초기화면 영구 1회 건너뛰기 (`v10371_layer.js` / `v10371_layer.css`)**:
+  - v10.36 은 `travel-prep:v10:*` 와 기본값이 아닌 `travel-prep:my-trip:*` 만 기존 사용자로 봤다 → **앱 키(`travel-prep:*` · `tp_*`) 중 비어 있지 않은 저장값이 하나라도 있으면** 기존 사용자로 판정해 초기화면을 건너뛰고 `onboardingDone='1' · onboardingMode='legacy'` 를 즉시 기록한다. (`tp_ui_style` · `travel-prep:v1035:modular` · `travel-prep:v10351:*` · `travel-prep:my-trip:character` · `travel-prep:v1027:ui-theme` · `travel-prep:v10:home-theme` · `travel-prep:my-trip:auth` 등 전부 포함, v1036/v10371 자체 키·빈 값은 제외.)
+  - 완료 · 게스트 시작 · Google 로그인 · 관리자 로그인 · 닫기 등 **어느 경로로 들어와도 즉시 `travel-prep:v1036:onboardingDone='1'`** + 쿠키 백업 `tp_v1036_onb=1`(`tp_v1036_mode`) → 새로고침 · 새 탭 · 재실행 · 초기화면 진행 중 새로고침에도 다시 뜨지 않는다. localStorage 가 비워져도 쿠키로 `onboardingDone`·모드를 복원한다.
+  - `설정 › 초기 화면 다시 보기`(replay)는 그대로 안전: 재생 중 [게스트로 먼저 둘러보기]·Esc 취소는 `onboardingMode`·프로필·여행 데이터를 바꾸지 않는다(onboardingDone 유지).
+
+- **② 소유자 Google 로그인 → 자동 `🛠️ 관리자` 모드**:
+  - 공개 JS 에 **원문 이메일·비밀번호 없음**. 소유자 이메일의 소문자·공백 제거 SHA-256 해시(`OWNER_EMAIL_HASHES = ['b65981fb…c1fe']`, n***@gmail.com · 볼트 google.com/google 계정 기준)만 두고, 순수 JS SHA-256(`v10371Sha256Hex`)으로 비교한다. (소스 내 `nzzang`·`@gmail.com` 문자열 0건 — 테스트 A9 로 검증.)
+  - `onFbUser` 가로채기: 스플래시 [Google 계정으로 시작하기] 또는 설정 › 계정 로그인으로 **소유자 계정**이 로그인되면 `adminMode='1' · onboardingMode='admin' · onboardingDone='1'` → 초기화면 자동 닫힘(스플래시에서 로그인 시 바로 홈) · 게스트 게이트 완전 우회 · 모든 기능 즉시 열림.
+  - 배지: 설정 › 계정 카드 `🛠️ 관리자` · 상단 탑바 프로필 칩 `🛠️` · 홈 허브 헤더 `🛠️ 관리자` · 탑승권(초기 화면 재생 Step ③) **`● 관리자 모드`**.
+  - `🛠️ 관리자 도구` 카드(관리자 본인에게만, `adminMode==='1'` 일 때만 DOM 에 존재): 앱 버전 · 모드 · 계정 · 화면 스타일(6종 중 현재)+라이트/다크 · 저장소 키 개수·KB · 최근 접속 + `[🔄 진단 새로고침]` · `[🚀 초기 화면 다시 보기]` · **`[👀 게스트 모드로 미리보기]` ⇄ `[🛠️ 관리자 모드로 복귀]`**(미리보기 중에는 게스트처럼 제한·🔐 로그인 전용 모달, 탑승권 배지도 `● 게스트 모드`).
+  - 일반 게스트·비소유자 Google 계정에는 관리자 카드·배지가 절대 보이지 않는다. 소유자 로그아웃 시 `adminMode='0'`·`onboardingMode='legacy'` 로 관리자 해제.
+
+- **③ 설정 › 내 정보 › 계정 UI 정리 (`IMG_0407` 피드백)**:
+  - 중복이던 `🔐 로그인 · 클라우드 백업`(G Google 로그인 · 프로필에서 로그인·동기화) 카드는 숨기고 **`👤 계정 · 로그인 / 가입` 카드 하나로 통합**.
+  - **로그인 중(Google/관리자)**: `● 로그인 중` 배지(+ `🛠️ 관리자`) · 아바타(이름 첫 글자/사진 있으면 사진) · 이름 · 이메일 · `로그인 방법 Google` · **`최근 접속 YYYY-MM-DD HH:MM`**(로그인 때와 로그인 상태로 페이지를 열 때마다 `localStorage travel-prep:v10371:lastAccess` 갱신 — 재실행 후에는 시안 빨리 변환) · 클라우드 저장 상태 · **`[로그아웃]`** 만 표시. `[로그인 · 가입하기]`·`[G Google 로그인]` 버튼은 숨긴다.
+  - **게스트/기존 사용자(비로그인)**: `게스트 모드`(또는 `기존 사용자 모드 · 모든 기능 사용 가능`) · **`[로그인 · 가입하기]`** + 간편 로그인 3종 — `G Google로 계속하기`(실제 Google 로그인) · `💬 카카오로 계속하기 [준비 중]` · `N 네이버로 계속하기 [준비 중]`(둘 다 `aria-disabled="true"` · **가짜 로그인·리다이렉트 없음**). 카카오/네이버를 누르면 정직한 준비 중 안내 시트(Kakao Developers 로그인 활성화·JavaScript 키·승인된 도메인 / Naver Developers·Client ID·Callback URL·Client Secret 은 서버 전용 안내 + `G Google로 계속하기` 대안)가 뜬다.
+  - 기존 v10.36 설정 카드 ID(`as-sec-account-mode` · `v36-acct-mode` · `v36-login-btn` · `v36-replay-btn`)는 그대로 유지.
+
+- **④ 버전·검증**: `APP_VERSION='v10.37.1'` · `DotChar.VERSION='v10.37.1'` · `version.json` `{"version":"v10.37.1","date":"2026-12-28","updatedAt":"2026-12-28 07:37"}` · manifest 링크 `?v=10.37.1` · 아이콘 `?v=10.33.1` 4종 유지 · 앱 이름 `트립온` · 모달 배지 `V10.37.1`. 배포 커밋 `328f065`.
+  - `work/travel-prep-build/test_v10371_admin_skip.py` — **로컬 68/68 · 라이브 68/68 PASS** (375×812 · A 9 · B 15 · C 19 · D 4 · E 10 · F 11; 콘솔/CSP 오류 0). 로그 `v10371/test_v10371_local.log` · `v10371/test_v10371_live.log`.
+  - 검증 내용: A 버전·manifest·레이어·원문 이메일 0건·SHA-256 해시 일치 · B 새 방문자 ①→게스트→완료→reload·새 탭에도 안 뜸 · 게스트 시작 즉시 done=1(+쿠키) · 쿠키만으로 복원 · 진행 중 reload · 기존 키 6종(`tp_ui_style`·`v1035:modular`·`v10351:hubTabOrder`·`my-trip:character`·`ui-theme`·`home-theme`) 하나만 있어도 legacy 우회+done=1 · 재생 취소 안전 · C 모의 Google 로그인(실제 `googleSignIn` 경로, `www.gstatic.com/firebasejs` 스텁)으로 소유자 → 자동 관리자·게이트 우회·계정 카드(● 로그인 중·🛠️ 관리자·최근 접속·로그아웃)·관리자 도구 카드·헤더 배지·게스트 미리보기⇄복귀·탑승권 `● 관리자 모드`·reload 유지·로그아웃 해제 · D 비소유자 로그인 → 관리자 아님·카드/배지 없음·로그아웃 시 게스트 복귀 · E 게스트 계정 카드([로그인 · 가입하기] + Google/카카오 준비 중/네이버 준비 중)·중복 카드 숨김·시트 안내·Google 버튼 실제 로그인 경로 · F 🎮 게임형 설정 계정/관리자 카드 라이트·다크 대비 0 위반 · 게임형 초기화면 3단계×라이트/다크 196요소 위반 0 · 게임형 여행(시트 56·지도 알약)·홈 허브 25요소 위반 0.
+  - 회귀: `V1036_ONLY=B~H test_v1036.py` 로컬 107/107 PASS(버전 문자열 A 제외 — B 34·C+D 28·E+F 24·G+H 12) · `V1037_ONLY=B~F test_v1037_game_style.py` 로컬 57/57 PASS(B 10·C+D 31·E+F 26 — 게임형 라이트/다크 12화면 606요소 위반 0 포함).
+  - **알려진 한계**: 실제 Google 팝업 로그인·실계정 RTDB 백업은 모의 스텁으로만 검증(실기기 실계정 확인 필요) · 소유자 판별은 클라이언트 SHA-256 해시 비교(공개 코드이므로 관리자 모드는 개발자 편의용 UI 소프트 모드 — 서버 권한 아님) · 관리자 모드는 기기 localStorage `adminMode` 와 저장된 Google auth 가 소유자 해시와 일치할 때만 유지(로그아웃 시 즉시 해제) · 최근 접속 시각은 기기 로컬 시간대 기준.
+
+- **스크린샷**(`attachments/2026-12-28/`): `tp-v10371-live-admin-settings.png`(설정 › 계정 카드 `● 로그인 중`+`🛠️ 관리자`·최근 접속·로그아웃 + `🛠️ 관리자 도구` 카드) · `tp-v10371-live-account-loggedin.png`(로그인 중 계정 카드) · `tp-v10371-live-admin-pass.png`(탑승권 `● 관리자 모드`) · `tp-v10371-live-admin-tools.png`(관리자 도구 카드) · `tp-v10371-live-account-guest.png`(게스트 계정 카드 + 간편 로그인 3종) · `tp-v10371-live-sso-kakao.png`(카카오 준비 중 안내 시트) · `tp-v10371-live-game-admin-settings.png`(🎮 게임형 설정 계정·관리자 카드) + 로컬 동일 세트 `tp-v10371-local-*.png`.
+- **패치/소스**: `work/travel-prep-build/patch_v10371.py` · `v10371_layer.js` · `v10371_layer.css` · `rebuild_v10371.py` · `test_v10371_admin_skip.py` · `v10371/template_v1037.html.bak`(백업) · `v10371/meta.json` · `v10371/test_v10371_{local,live}.log`.
