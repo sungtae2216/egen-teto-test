@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-gcurAcVLI+WFnEznfkn/2/5oXrVKmLO0lDuBai3rQzk='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-3Pgile2o0MCajiJsluI77iynkp2FPjDzIq0YiJ9UWuI='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3867,6 +3867,666 @@ html.v27-dark .v27pd-replay { background: #332c14; border-color: #8a6a1f; color:
 .app-toast { pointer-events: auto !important; cursor: pointer; }
 
 </style>
+<style id="v1028-css">
+/* ========================================================================
+   v10.28: 5종 UI 스타일(토스·네이버 지도·카카오·야놀자·여기어때) · [+ 등록 ▾] 드롭다운
+           · 모달 [!] 도움말 카드 · E~H HD 픽셀 홈 테마 · 일정 공유하기 · 키보드 시 하단 바 숨김
+   ======================================================================== */
+
+:root {
+  --v28-cta-bg: var(--v27-blue);
+  --v28-cta-ink: #fff;
+  --v28-cta-shadow: 0 3px 10px rgba(37, 99, 235, 0.30);
+}
+
+/* 다크: 이동 배지(leg) 흰 배경 고정 → 카드 색으로 (5종 공통) */
+html.v27-dark .sheet .leg-btn { background: var(--v27-card); border-color: var(--v27-hair); color: var(--v27-ink); box-shadow: none; }
+html.v27-dark .sheet .leg-btn[aria-expanded="true"] { background: var(--v27-blue-soft); border-color: var(--v27-blue); }
+html.v27-dark .sheet .leg-modes { background: var(--v27-card); border-color: var(--v27-hair); box-shadow: none; }
+html.v27-dark .sheet .leg-btn .leg-route, html.v27-dark .sheet .leg-btn em { color: var(--v27-ink); }
+html.v27-dark .sheet .leg-btn .leg-route b { color: var(--v27-blue); }
+html.v27-dark .sheet .leg-route-hint { color: var(--v27-sub); }
+html.v27-dark .sheet .leg-btn .leg-src.road { color: #6EE7B7; }
+
+/* ---------- 0) 공통 신규 요소 ---------- */
+.v28-mtools { display: flex; align-items: center; gap: 6px; flex: none; }
+.v28-help-btn {
+  flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--line);
+  background: #fff; color: var(--sub); font-size: 1.05rem; font-weight: 900; line-height: 1;
+  display: grid; place-items: center; box-shadow: 0 4px 12px rgba(20, 45, 90, 0.10);
+  -webkit-tap-highlight-color: transparent;
+}
+.v28-help-btn:active { transform: translateY(1px); }
+.v28-help {
+  margin: 8px 0 10px; padding: 11px 12px 10px; border-radius: 16px;
+  background: #f3f7ff; border: 1.5px solid #cfe0fb; color: var(--ink);
+  display: grid; gap: 6px;
+}
+.v28-help[hidden] { display: none !important; }
+.v28-help-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v28-help-head b { font-size: 0.82rem; font-weight: 900; }
+.v28-help-head span { font-size: 0.64rem; font-weight: 800; color: var(--sub); white-space: nowrap; }
+.v28-help-steps { margin: 0; padding: 0; list-style: none; counter-reset: v28hs; display: grid; gap: 5px; }
+.v28-help-steps li { position: relative; counter-increment: v28hs; padding-left: 24px; font-size: 0.78rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.v28-help-steps li::before {
+  content: counter(v28hs); position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--blue); color: #fff; font-size: 0.62rem; font-weight: 900; display: grid; place-items: center;
+}
+.v28-help-steps li b { font-weight: 900; }
+.v28-help-priv { margin: 0; padding: 7px 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.78); font-size: 0.7rem; font-weight: 700; color: var(--sub); line-height: 1.4; }
+
+/* 긴 안내 문단은 기본 숨김 — [!] 도움말로 대신 */
+html[data-v28-style] #ocr-modal .ocr-guide,
+html[data-v28-style] #fav-ocr-modal .ocr-guide,
+html[data-v28-style] #fav-ocr-modal .focr-memo-hint,
+html[data-v28-style] #fav-ocr-modal .focr-note,
+html[data-v28-style] #fav-ocr-modal .focr-lookup-note,
+html[data-v28-style] #ai-modal #ai-body > .as-sub,
+html[data-v28-style] #trip-setup .v26-block-lab,
+html[data-v28-style] #trip-setup .setup-note,
+html[data-v28-style] #trip-setup #v26-aux { display: none !important; }
+
+/* [+ 등록 ▾] 드롭다운 */
+#v27-chips > #trip-setup-btn { margin-left: auto; }
+.v28-add-dd {
+  position: absolute; top: calc(env(safe-area-inset-top) + 92px); right: 10px; z-index: 52;
+  width: min(304px, calc(100vw - 20px)); padding: 6px; display: grid; gap: 2px;
+  border-radius: 18px; border: 1px solid var(--v27-hair); background: var(--v27-glass-solid);
+  color: var(--v27-ink); box-shadow: 0 14px 34px rgba(10, 20, 40, 0.28);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.v28-add-dd[hidden] { display: none !important; }
+.v28-dd-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--v27-ink); text-align: left;
+}
+.v28-dd-item:active { transform: translateY(1px); }
+.v28-dd-ic { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.08rem; background: var(--v27-chip); color: var(--v27-ink); }
+.v28-dd-tx { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; line-height: 1.25; }
+.v28-dd-tx b { font-size: 0.88rem; font-weight: 900; letter-spacing: -0.02em; color: inherit; }
+.v28-dd-tx small { font-size: 0.68rem; font-weight: 600; color: var(--v27-sub); }
+#trip-setup-btn .v28-caret { margin-left: 1px; color: inherit !important; opacity: 0.85; }
+#v27-chips #trip-setup-btn .v27-caret { color: inherit !important; }
+
+/* 설정: 화면 스타일 (5종) */
+.v28-style-sec .v28-style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.v28-style-card {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px; min-height: 58px; border-radius: 14px;
+  border: 1.5px solid var(--line); background: var(--surface, #fff); color: var(--ink); text-align: left;
+}
+.v28-style-card[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+.v28-style-card .v28-sc-tx { display: grid; line-height: 1.25; min-width: 0; }
+.v28-style-card .v28-sc-tx b { font-size: 0.82rem; font-weight: 900; letter-spacing: -0.02em; }
+.v28-style-card .v28-sc-tx small { font-size: 0.6rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v28-sc-prev { flex: none; width: 46px; height: 36px; border-radius: 10px; display: grid; grid-template-rows: 13px 8px; gap: 4px; padding: 5px; align-content: center; }
+.v28-sc-prev i { display: block; border-radius: 999px; }
+.v28-sc-prev i:first-child { height: 13px; }
+.v28-sc-prev i:last-child { width: 56%; height: 8px; }
+.v28-sc-prev.p-toss { background: #F2F4F6; }
+.v28-sc-prev.p-toss i:first-child { background: #fff; border-radius: 4px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+.v28-sc-prev.p-toss i:last-child { background: #3182F6; border-radius: 4px; }
+.v28-sc-prev.p-naver { background: #fff; border: 1px solid #E5E8EB; }
+.v28-sc-prev.p-naver i:first-child { background: #fff; border: 1.5px solid #03C75A; border-radius: 3px; }
+.v28-sc-prev.p-naver i:last-child { background: #03C75A; border-radius: 3px; }
+.v28-sc-prev.p-kakao { background: #191919; }
+.v28-sc-prev.p-kakao i:first-child { background: #fff; }
+.v28-sc-prev.p-kakao i:last-child { background: #FEE500; }
+.v28-sc-prev.p-yanolja { background: #FFF0F5; }
+.v28-sc-prev.p-yanolja i:first-child { background: #fff; border: 1.5px solid #FFD1E1; }
+.v28-sc-prev.p-yanolja i:last-child { background: linear-gradient(135deg, #FF3478, #7C3AED); }
+.v28-sc-prev.p-yeogi { background: #FAFAFA; border: 1px solid #E4E4E7; }
+.v28-sc-prev.p-yeogi i:first-child { background: #F4F4F5; border-radius: 3px; }
+.v28-sc-prev.p-yeogi i:last-child { background: #18181B; border-radius: 3px; }
+
+/* 시트 상단: 보기 토글 + 공유 버튼 한 줄 */
+.v28-sticky-row { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; }
+.v28-sticky-row .stage-view-toggle { flex: 1 1 auto; margin: 0 !important; min-width: 0; }
+html[data-v28-style] .sheet .stage-view-toggle { background: var(--v27-chip); }
+.v28-share-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px 0 9px;
+  border-radius: 999px; border: 1px solid var(--v27-hair); background: var(--v27-card); color: var(--v27-ink);
+  font-size: 0.74rem; font-weight: 900; white-space: nowrap; box-shadow: 0 2px 8px rgba(20, 45, 90, 0.06);
+}
+.v28-share-btn .ic { width: 15px; height: 15px; color: var(--v27-blue); }
+.v28-share-btn:active { transform: translateY(1px); }
+.app.sheet-min .v28-share-btn { display: none !important; }
+
+/* 일정 공유 모달 · 공유받은 일정 불러오기 모달 */
+#v28-share-modal, #v28-share-import { z-index: 1016; }
+.v28-share-panel .v28-share-scope {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 10px 0 8px; padding: 4px;
+  border-radius: 14px; background: var(--blue-soft, #e6f0ff);
+}
+.v28-scope-btn { height: 40px; border: 0; border-radius: 11px; background: transparent; color: var(--sub); font-size: 0.82rem; font-weight: 900; }
+.v28-scope-btn[aria-pressed="true"] { background: #fff; color: var(--blue); box-shadow: 0 2px 8px rgba(20, 45, 90, 0.14); }
+.v28-share-sum { margin: 0 0 6px; font-size: 0.72rem; font-weight: 800; color: var(--sub); line-height: 1.4; }
+.v28-share-preview {
+  margin: 0 0 9px; padding: 11px 12px; border-radius: 14px; background: #fff; border: 1.5px solid var(--line);
+  font-size: 0.76rem; line-height: 1.52; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 216px; overflow-y: auto;
+}
+.v28-share-acts { display: grid; gap: 7px; }
+.v28-share-act { width: 100%; justify-content: center; min-height: 48px; font-weight: 900; font-size: 0.9rem; }
+.v28-share-filelab { cursor: pointer; }
+.v28-share-file { position: absolute; width: 1px !important; height: 1px !important; opacity: 0; overflow: hidden; pointer-events: none; }
+.v28-share-msg { margin: 9px 0 0; min-height: 1.2em; font-size: 0.76rem; font-weight: 800; color: var(--blue); line-height: 1.45; }
+.v28-si-card { margin: 10px 0 8px; padding: 12px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); display: grid; gap: 6px; }
+.v28-si-title { margin: 0; font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.v28-si-meta { margin: 0; font-size: 0.74rem; font-weight: 700; color: var(--sub); }
+.v28-si-days { display: grid; gap: 4px; max-height: 210px; overflow-y: auto; }
+.v28-si-day { padding: 7px 9px; border-radius: 10px; background: var(--blue-soft, #eef4ff); font-size: 0.74rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.v28-si-day b { display: block; font-weight: 900; }
+.v28-si-q { margin: 4px 0 2px; font-size: 0.94rem; font-weight: 900; }
+.v28-si-note { margin: 0; font-size: 0.74rem; font-weight: 700; color: var(--sub); line-height: 1.45; }
+.v28-si-acts { display: grid; gap: 7px; margin-top: 10px; }
+.v28-si-msg { margin: 8px 0 0; font-size: 0.76rem; font-weight: 800; color: #c2410c; min-height: 1.2em; line-height: 1.45; }
+
+/* 검색창 포커스 + 모바일 키보드: 떠 있는 하단 바(이전/다음 pad · 알약 탭바) 숨김 */
+.app.v28-kb .pad, .app.v28-kb #btabbar { display: none !important; }
+
+/* ========================================================================
+   1) 토스 스타일 — 여백·단정 · #F2F4F6 · #3182F6 · 18px 무테두리 카드 · 원형 번호
+   ======================================================================== */
+html[data-v28-style="toss"] {
+  --v27-blue: #3182F6; --v27-blue-soft: rgba(49, 130, 246, 0.12);
+  --v27-ink: #191F28; --v27-sub: #6B7684;
+  --v27-sheet: #F2F4F6; --v27-card: #FFFFFF; --v27-chip: #E9ECF0;
+  --v27-hair: rgba(0, 0, 0, 0.05);
+  --v27-glass: rgba(255, 255, 255, 0.95); --v27-glass-solid: #FFFFFF;
+  --v27-nav-bg: rgba(255, 255, 255, 0.97); --v27-nav-ink: #8B95A1;
+  --v27-grip: #C9D1DA; --v27-avatar-bg: #E8F3FF;
+  --v27-shadow-sm: 0 2px 10px rgba(25, 31, 40, 0.08); --v27-sheet-shadow: 0 -8px 28px rgba(25, 31, 40, 0.08);
+  --bg: #F2F4F6; --surface: #FFFFFF; --ink: #191F28; --sub: #6B7684; --muted: #6F7A88;
+  --blue: #3182F6; --blue-2: #3182F6; --blue-soft: #E8F3FF; --line: #E5E8EB;
+  --v28-cta-bg: #3182F6; --v28-cta-ink: #fff; --v28-cta-shadow: 0 3px 10px rgba(49, 130, 246, 0.30);
+}
+html.v27-dark[data-v28-style="toss"] .app {
+  --v27-blue: #4E9BFF; --v27-blue-soft: rgba(78, 155, 255, 0.18);
+  --v27-ink: #F2F4F6; --v27-sub: #9AA4B2;
+  --v27-sheet: #17191C; --v27-card: #202329; --v27-chip: #2A2E35;
+  --v27-hair: rgba(255, 255, 255, 0.07);
+  --v27-glass: rgba(23, 25, 28, 0.92); --v27-glass-solid: #17191C;
+  --v27-nav-bg: rgba(23, 25, 28, 0.96); --v27-nav-ink: #7E8896;
+  --v27-grip: #4A505A; --v27-avatar-bg: #243247;
+  --v27-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.4); --v27-sheet-shadow: 0 -10px 28px rgba(0, 0, 0, 0.45);
+  --bg: #121417; --surface: #1B1E23; --ink: #F2F4F6; --sub: #9AA4B2; --muted: #7E8896;
+  --blue: #4E9BFF; --blue-2: #6BA9FF; --blue-soft: rgba(78, 155, 255, 0.16); --line: #2A2F37;
+  --v28-cta-bg: #2F7BF0; --v28-cta-ink: #fff;
+}
+html[data-v28-style="toss"] .v27-search { height: 46px; border-radius: 14px; border: 0; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.08); padding-left: 14px; }
+html[data-v28-style="toss"] .v27-search .ic { color: var(--v27-blue); width: 19px; height: 19px; }
+html[data-v28-style="toss"] .v27-search input { font-weight: 800; }
+html[data-v28-style="toss"] .topbar #home-btn { border-radius: 14px; border: 0; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.08); width: 42px; height: 42px; }
+html[data-v28-style="toss"] .topbar .profile-chip { border: 0; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.08); }
+html[data-v28-style="toss"] .topbar .profile-lv { background: var(--v28-cta-bg); color: var(--v28-cta-ink); }
+html[data-v28-style="toss"] .v27-chip { border-radius: 14px; border: 0; height: 32px; padding: 0 11px; font-size: 0.72rem; box-shadow: 0 2px 8px rgba(25, 31, 40, 0.08); }
+html[data-v28-style="toss"] #v27-chips #trip-setup-btn { border-radius: 14px !important; height: 32px !important; padding: 0 12px !important; font-size: 0.72rem !important; }
+html[data-v28-style="toss"] .v28-add-dd { border: 0; border-radius: 20px; padding: 8px; box-shadow: 0 16px 36px rgba(25, 31, 40, 0.16); }
+html[data-v28-style="toss"] .v28-dd-item { border-radius: 14px; padding: 10px; }
+html[data-v28-style="toss"] .v28-dd-ic { border-radius: 50%; background: var(--v27-blue-soft); }
+html[data-v28-style="toss"] .v28-dd-tx b { font-size: 0.9rem; letter-spacing: -0.03em; }
+html[data-v28-style="toss"] #plan-bar.v27-open { border: 0; border-radius: 20px; box-shadow: 0 16px 36px rgba(25, 31, 40, 0.16); }
+html[data-v28-style="toss"] #v27-chips #tabs.v27-day-dd.v27-open { border: 0; border-radius: 20px; box-shadow: 0 16px 36px rgba(25, 31, 40, 0.16); }
+html[data-v28-style="toss"] #v27-chips #tabs.v27-day-dd.v27-open .tab { border-radius: 14px; }
+html[data-v28-style="toss"] #v27-chips #tabs.v27-day-dd.v27-open .tab[aria-selected="true"] { background: var(--v27-blue-soft); border-color: transparent; }
+html[data-v28-style="toss"] #sheet { border-radius: 26px 26px 0 0; padding-left: 18px; padding-right: 18px; }
+html[data-v28-style="toss"] #sheet > .sheet-toggle.sheet-bar { margin: 0 -18px 2px; border-radius: 26px 26px 0 0; }
+html[data-v28-style="toss"] .app.sheet-min #sheet > .sheet-toggle.sheet-bar { margin: 0 !important; }
+html[data-v28-style="toss"] #sheet .stage-sticky { margin: 0 -18px 2px; padding: 2px 18px 4px; }
+html[data-v28-style="toss"] .stage-view-toggle { border-radius: 14px; }
+html[data-v28-style="toss"] .svt-btn { border-radius: 10px; }
+html[data-v28-style="toss"] #sheet .stage-card { border: 0; border-radius: 18px; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.06); padding: 14px 16px; }
+html[data-v28-style="toss"] #sheet .timeline li:not(.origin):not(.leg) { border: 0; border-radius: 18px; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.06); padding: 15px 16px 15px 56px; }
+html[data-v28-style="toss"] #sheet .timeline li:not(.origin):not(.leg) .n { border-radius: 50%; background: var(--v27-blue-soft); color: var(--v27-blue); width: 30px; height: 30px; }
+html[data-v28-style="toss"] #sheet .timeline li.current:not(.origin):not(.leg) { box-shadow: 0 0 0 2px var(--v27-blue), 0 8px 20px rgba(49, 130, 246, 0.14); }
+html[data-v28-style="toss"] #sheet .timeline li.current:not(.origin):not(.leg) .n { background: var(--v27-blue); color: #fff; }
+html[data-v28-style="toss"] .v27f-seg, html[data-v28-style="toss"] .v27f-tool, html[data-v28-style="toss"] .v27s-close, html[data-v28-style="toss"] .v27f-back { border: 0; background: var(--v27-card); box-shadow: 0 2px 8px rgba(25, 31, 40, 0.06); border-radius: 14px; }
+html[data-v28-style="toss"] .v27f-folder, html[data-v28-style="toss"] .v27f-place, html[data-v28-style="toss"] #v27-s-list .sr-row.v26-sr { border: 0; border-radius: 18px; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.06); }
+html[data-v28-style="toss"] .v27f-folder { padding: 12px 14px; }
+html[data-v28-style="toss"] .v27f-addlist { border-radius: 16px; }
+html[data-v28-style="toss"] .v27pd-badge:not(.sub) { border-radius: 999px; }
+html[data-v28-style="toss"] .v27pd-act { border-radius: 14px; }
+html[data-v28-style="toss"] .btabbar { border: 0; border-radius: 28px; box-shadow: 0 8px 24px rgba(25, 31, 40, 0.12); padding: 5px 6px; }
+html[data-v28-style="toss"] .btab { border-radius: 22px; }
+html[data-v28-style="toss"] .pad { border: 0; box-shadow: 0 4px 14px rgba(25, 31, 40, 0.12); }
+html[data-v28-style="toss"] .v28-share-btn { border: 0; border-radius: 12px; box-shadow: 0 2px 8px rgba(25, 31, 40, 0.08); }
+html[data-v28-style="toss"] .v28-share-scope { border-radius: 16px; }
+html[data-v28-style="toss"] .v28-scope-btn[aria-pressed="true"] { border-radius: 12px; color: #3182F6; }
+html[data-v28-style="toss"] .v28-share-preview { border: 0; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05); }
+html[data-v28-style="toss"] .modal-panel { background: #F2F4F6; }
+html[data-v28-style="toss"] .modal-close, html[data-v28-style="toss"] .v28-help-btn { border: 0; background: #fff; box-shadow: 0 2px 8px rgba(25, 31, 40, 0.08); }
+html[data-v28-style="toss"] .v28-help-btn[aria-expanded="true"] { color: #3182F6; box-shadow: 0 0 0 2px #3182F6; }
+html[data-v28-style="toss"] .v28-help { background: #fff; border: 0; border-radius: 18px; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.06); }
+html[data-v28-style="toss"] .v28-help-steps li::before { background: #3182F6; }
+html[data-v28-style="toss"] .v28-help-priv { background: #F2F4F6; }
+html[data-v28-style="toss"] .modal-panel .px-btn { border-radius: 14px; }
+html[data-v28-style="toss"] .ocr-pick { border-radius: 18px; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.06); }
+
+/* ========================================================================
+   2) 네이버 지도 스타일 — 흰 배경 · #03C75A · 2px 초록 검색바 · 1px 카드 테두리 · 압축 간격
+   ======================================================================== */
+html[data-v28-style="naver"] {
+  --v27-blue: #03C75A; --v27-blue-soft: rgba(3, 199, 90, 0.10);
+  --v27-ink: #191919; --v27-sub: #66696E;
+  --v27-sheet: #FFFFFF; --v27-card: #FFFFFF; --v27-chip: #F5F6F8;
+  --v27-hair: #E5E8EB;
+  --v27-glass: rgba(255, 255, 255, 0.97); --v27-glass-solid: #FFFFFF;
+  --v27-nav-bg: rgba(255, 255, 255, 0.98); --v27-nav-ink: #66696E;
+  --v27-grip: #D5D9DE; --v27-avatar-bg: #E8F9EF;
+  --v27-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06); --v27-sheet-shadow: 0 -6px 18px rgba(0, 0, 0, 0.07);
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #191919; --sub: #66696E; --muted: #70747A;
+  --blue: #028A3F; --blue-2: #03C75A; --blue-soft: #E8F9EF; --line: #E5E8EB;
+  --v28-cta-bg: #03C75A; --v28-cta-ink: #fff; --v28-cta-shadow: none;
+  --v28-accent-text: #028A3F;
+}
+html.v27-dark[data-v28-style="naver"] .app {
+  --v27-blue: #04D06A; --v27-blue-soft: rgba(4, 208, 106, 0.16);
+  --v27-ink: #F1F3F4; --v27-sub: #9AA0A6;
+  --v27-sheet: #16191B; --v27-card: #1F2326; --v27-chip: #282D31;
+  --v27-hair: #32383D;
+  --v27-glass: rgba(22, 25, 27, 0.93); --v27-glass-solid: #16191B;
+  --v27-nav-bg: rgba(22, 25, 27, 0.97); --v27-nav-ink: #9AA0A6;
+  --v27-grip: #4B5258; --v27-avatar-bg: #173A2A;
+  --v27-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4); --v27-sheet-shadow: 0 -8px 22px rgba(0, 0, 0, 0.5);
+  --bg: #101314; --surface: #181B1D; --ink: #F1F3F4; --sub: #9AA0A6; --muted: #7C8489;
+  --blue: #04D06A; --blue-2: #04D06A; --blue-soft: rgba(4, 208, 106, 0.16); --line: #2C3236;
+  --v28-cta-bg: #04D06A; --v28-cta-ink: #062B17;
+  --v28-accent-text: #04D06A;
+}
+html[data-v28-style="naver"] .v27-search { height: 40px; border-radius: 8px; border: 2px solid #03C75A; box-shadow: 0 2px 6px rgba(3, 199, 90, 0.12); padding-left: 7px; }
+html[data-v28-style="naver"] .v27-search::before { content: "N"; flex: none; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 4px; background: #03C75A; color: #fff; font-size: 0.72rem; font-weight: 900; font-style: italic; line-height: 1; }
+html[data-v28-style="naver"] .v27-search .ic { order: 9; margin-left: auto; color: #03C75A; }
+html[data-v28-style="naver"] .v27-search-x { order: 8; border-radius: 4px; }
+html.v27-dark[data-v28-style="naver"] .v27-search { border-color: #04D06A; }
+html[data-v28-style="naver"] .topbar #home-btn { border-radius: 8px; border: 1px solid var(--v27-hair); box-shadow: none; width: 40px; height: 40px; }
+html[data-v28-style="naver"] .topbar .profile-chip { border: 1px solid var(--v27-hair); box-shadow: none; height: 40px; }
+html[data-v28-style="naver"] .topbar .profile-lv { background: var(--v27-blue-soft); color: var(--v28-accent-text, #028A3F); border-radius: 4px; }
+html[data-v28-style="naver"] .v27-chip { border-radius: 8px; border: 1px solid var(--v27-hair); box-shadow: none; height: 30px; padding: 0 9px; font-weight: 800; }
+html[data-v28-style="naver"] #v27-chips #trip-setup-btn { border-radius: 8px !important; border: 0 !important; height: 30px !important; padding: 0 11px !important; }
+html[data-v28-style="naver"] .v28-add-dd { border-radius: 10px; border: 1px solid var(--v27-hair); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12); padding: 5px; }
+html[data-v28-style="naver"] .v28-dd-item { border-radius: 6px; padding: 8px 9px; }
+html[data-v28-style="naver"] .v28-dd-ic { border-radius: 8px; background: var(--v27-blue-soft); }
+html[data-v28-style="naver"] #plan-bar.v27-open { border-radius: 10px; border: 1px solid var(--v27-hair); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12); }
+html[data-v28-style="naver"] #v27-chips #tabs.v27-day-dd.v27-open { border-radius: 10px; border: 1px solid var(--v27-hair); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12); }
+html[data-v28-style="naver"] #v27-chips #tabs.v27-day-dd.v27-open .tab { border-radius: 6px; height: 40px; min-height: 40px; }
+html[data-v28-style="naver"] #v27-chips #tabs.v27-day-dd.v27-open .tab[aria-selected="true"] { background: var(--v27-blue-soft); border-color: var(--v27-blue); }
+html[data-v28-style="naver"] #sheet { border-radius: 16px 16px 0 0; padding-left: 12px; padding-right: 12px; }
+html[data-v28-style="naver"] #sheet > .sheet-toggle.sheet-bar { margin: 0 -12px 2px; border-radius: 16px 16px 0 0; height: 24px; min-height: 24px; }
+html[data-v28-style="naver"] #sheet .stage-sticky { margin: 0 -12px 2px; padding: 2px 12px 4px; }
+html[data-v28-style="naver"] .stage-view-toggle { border-radius: 8px; padding: 2px; }
+html[data-v28-style="naver"] .svt-btn { border-radius: 6px; }
+html[data-v28-style="naver"] #sheet .stage-card { border: 1px solid var(--v27-hair); border-radius: 12px; box-shadow: none; padding: 10px 12px; }
+html[data-v28-style="naver"] #sheet .timeline li:not(.origin):not(.leg) { border: 1px solid var(--v27-hair); border-radius: 12px; box-shadow: none; padding: 11px 11px 11px 50px; margin-bottom: 8px; }
+html[data-v28-style="naver"] #sheet .timeline li:not(.origin):not(.leg) .n { border-radius: 6px; background: var(--v27-blue); color: #fff; width: 28px; height: 28px; left: 12px; top: 12px; }
+html.v27-dark[data-v28-style="naver"] #sheet .timeline li:not(.origin):not(.leg) .n { color: #062B17; }
+html[data-v28-style="naver"] #sheet .timeline li.current:not(.origin):not(.leg) { box-shadow: 0 0 0 2px var(--v27-blue); }
+html[data-v28-style="naver"] #sheet .timeline li.current:not(.origin):not(.leg) .n { background: var(--v27-blue); color: #fff; }
+html[data-v28-style="naver"] .v27f-seg, html[data-v28-style="naver"] .v27f-tool, html[data-v28-style="naver"] .v27s-close, html[data-v28-style="naver"] .v27f-back { border-radius: 8px; border: 1px solid var(--v27-hair); box-shadow: none; }
+html[data-v28-style="naver"] .v27f-seg { height: 30px; }
+html[data-v28-style="naver"] .v27f-addlist { border-radius: 9px; }
+html[data-v28-style="naver"] .v27f-folder, html[data-v28-style="naver"] .v27f-place, html[data-v28-style="naver"] #v27-s-list .sr-row.v26-sr { border: 1px solid var(--v27-hair); border-radius: 12px; box-shadow: none; }
+html[data-v28-style="naver"] .v27f-fstar { border-radius: 8px; }
+html[data-v28-style="naver"] .v27pd-badge:not(.sub) { border-radius: 6px; }
+html[data-v28-style="naver"] .v27pd-badge:not(.sub) { background: var(--v27-blue); color: #fff; }
+html[data-v28-style="naver"] .v27pd-act { border-radius: 9px; }
+html[data-v28-style="naver"] .btabbar { border-radius: 14px; border: 1px solid var(--v27-hair); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); }
+html[data-v28-style="naver"] .btab { border-radius: 10px; }
+html[data-v28-style="naver"] .pad { border-radius: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+html[data-v28-style="naver"] .pad-btn.main { border-radius: 9px; }
+html[data-v28-style="naver"] .btab[aria-selected="true"] { color: var(--v28-accent-text, var(--v27-blue)); background: var(--v27-blue-soft); }
+html[data-v28-style="naver"] .svt-btn.on { color: var(--v28-accent-text, var(--v27-blue)); }
+html[data-v28-style="naver"] .v27f-count { color: var(--v28-accent-text, var(--v27-blue)); }
+html[data-v28-style="naver"] .v28-share-btn { border-radius: 8px; box-shadow: none; height: 34px; }
+html[data-v28-style="naver"] .v28-share-scope { border-radius: 10px; padding: 3px; }
+html[data-v28-style="naver"] .v28-scope-btn { border-radius: 7px; height: 38px; }
+html[data-v28-style="naver"] .v28-share-preview { border-radius: 10px; }
+html[data-v28-style="naver"] .modal-panel { background: #fff; }
+html[data-v28-style="naver"] .modal-close, html[data-v28-style="naver"] .v28-help-btn { border-radius: 8px; border: 1px solid var(--line); background: #F5F6F8; box-shadow: none; }
+html[data-v28-style="naver"] .v28-help-btn[aria-expanded="true"] { background: #E8F9EF; border-color: #03C75A; color: #028A3F; }
+html[data-v28-style="naver"] .v28-help { background: #F4FBF7; border: 1px solid #BFECD0; border-radius: 10px; }
+html[data-v28-style="naver"] .v28-help-steps li::before { background: #03C75A; border-radius: 4px; }
+html[data-v28-style="naver"] .v28-help-priv { background: #fff; border: 1px solid #CDEFD9; border-radius: 6px; }
+html[data-v28-style="naver"] .px-btn, html[data-v28-style="naver"] .modal-panel .px-btn { border-radius: 9px; }
+html[data-v28-style="naver"] .ocr-pick { border-radius: 12px; border: 1px solid var(--line); box-shadow: none; }
+
+/* ========================================================================
+   3) 카카오 스타일 — 딥 차콜 다크 · #FEE500 · 흰 풀필 검색바 + 노란 K · 노란 번호/CTA
+   ======================================================================== */
+html[data-v28-style="kakao"] {
+  --v27-blue: #191919; --v27-blue-soft: rgba(254, 229, 0, 0.34);
+  --v27-ink: #191919; --v27-sub: #5B5B60;
+  --v27-sheet: #FFFFFF; --v27-card: #FFFFFF; --v27-chip: #F4F4F5;
+  --v27-hair: #E6E6E8;
+  --v27-glass: rgba(255, 255, 255, 0.96); --v27-glass-solid: #FFFFFF;
+  --v27-nav-bg: rgba(255, 255, 255, 0.97); --v27-nav-ink: #77777C;
+  --v27-grip: #D2D2D6; --v27-avatar-bg: #FBF3BF;
+  --v27-shadow-sm: 0 3px 10px rgba(25, 25, 28, 0.10); --v27-sheet-shadow: 0 -8px 22px rgba(25, 25, 28, 0.10);
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #191919; --sub: #5B5B60; --muted: #8A8A90;
+  --blue: #191919; --blue-2: #191919; --blue-soft: rgba(254, 229, 0, 0.34); --line: #E6E6E8;
+  --v28-cta-bg: #FEE500; --v28-cta-ink: #191919; --v28-cta-shadow: 0 3px 10px rgba(25, 25, 28, 0.14);
+}
+html.v27-dark[data-v28-style="kakao"] .app {
+  --v27-blue: #FEE500; --v27-blue-soft: rgba(254, 229, 0, 0.16);
+  --v27-ink: #F5F5F5; --v27-sub: #B6B6BC;
+  --v27-sheet: #191919; --v27-card: #27272B; --v27-chip: #2E2E33;
+  --v27-hair: #35353A;
+  --v27-glass: rgba(36, 36, 40, 0.95); --v27-glass-solid: #232327;
+  --v27-nav-bg: rgba(28, 28, 30, 0.97); --v27-nav-ink: #9E9EA5;
+  --v27-grip: #5A5A62; --v27-avatar-bg: #333338;
+  --v27-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45); --v27-sheet-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  --bg: #191919; --surface: #27272B; --ink: #F5F5F5; --sub: #B6B6BC; --muted: #8E8E95;
+  --blue: #FEE500; --blue-2: #FEE500; --blue-soft: rgba(254, 229, 0, 0.16); --line: #35353A;
+  --v28-cta-bg: #FEE500; --v28-cta-ink: #191919;
+}
+/* (카카오 라이트는 html[data-v28-style="kakao"] 기본값 = 위 팔레트) */
+html[data-v28-style="kakao"] .v27-search { height: 46px; border-radius: 999px; border: 0; background: #FFFFFF !important; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32); padding-left: 8px; }
+html[data-v28-style="kakao"] .v27-search::before { content: "K"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #FEE500; color: #191919; font-weight: 900; font-size: 0.86rem; display: grid; place-items: center; }
+html[data-v28-style="kakao"] .v27-search .ic { order: 9; margin-left: auto; color: #55555B; margin-right: 4px; }
+html[data-v28-style="kakao"] .v27-search-x { order: 8; background: #F1F1F3; color: #55555B; }
+html[data-v28-style="kakao"] .v27-search input { color: #191919 !important; font-weight: 800; }
+html[data-v28-style="kakao"] .v27-search input::placeholder { color: #6E6E74 !important; }
+html.v27-light[data-v28-style="kakao"] .v27-search { box-shadow: 0 2px 10px rgba(25, 25, 28, 0.10); border: 1px solid #E6E6E8; }
+html[data-v28-style="kakao"] .topbar #home-btn { border-radius: 50%; border: 1px solid var(--v27-hair); }
+html[data-v28-style="kakao"] .topbar .profile-chip { border: 1px solid var(--v27-hair); }
+html[data-v28-style="kakao"] .topbar .profile-lv { background: #FEE500; color: #191919; }
+html[data-v28-style="kakao"] .v27-chip { border-radius: 999px; border: 1px solid var(--v27-hair); background: var(--v27-chip); color: var(--v27-ink); box-shadow: none; height: 32px; padding: 0 11px; font-weight: 800; }
+html[data-v28-style="kakao"] #v27-chips #trip-setup-btn { border-radius: 999px !important; height: 32px !important; padding: 0 12px !important; box-shadow: 0 4px 14px rgba(254, 229, 0, 0.22) !important; }
+html[data-v28-style="kakao"] .v28-add-dd { border-radius: 22px; border: 1px solid var(--v27-hair); background: var(--v27-glass-solid); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5); padding: 8px; }
+html[data-v28-style="kakao"] .v28-dd-item { border-radius: 14px; padding: 10px; color: var(--v27-ink); }
+html[data-v28-style="kakao"] .v28-dd-ic { border-radius: 12px; background: var(--v27-chip); }
+html[data-v28-style="kakao"] .v28-dd-item:first-child { background: #FEE500; color: #191919; }
+html[data-v28-style="kakao"] .v28-dd-item:first-child .v28-dd-ic { background: rgba(25, 25, 25, 0.10); color: #191919; }
+html[data-v28-style="kakao"] .v28-dd-item:first-child .v28-dd-tx small { color: #4A3F00; }
+html[data-v28-style="kakao"] #plan-bar.v27-open { border-radius: 22px; background: var(--v27-glass-solid); border: 1px solid var(--v27-hair); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5); }
+html[data-v28-style="kakao"] #plan-bar.v27-open .plan-chip[aria-pressed="true"] { background: #FEE500; border-color: #FEE500; color: #191919; }
+html[data-v28-style="kakao"] #v27-chips #tabs.v27-day-dd.v27-open { border-radius: 22px; background: var(--v27-glass-solid); border: 1px solid var(--v27-hair); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5); }
+html[data-v28-style="kakao"] #v27-chips #tabs.v27-day-dd.v27-open .tab { border-radius: 14px; }
+html[data-v28-style="kakao"] #v27-chips #tabs.v27-day-dd.v27-open .tab[aria-selected="true"] { background: #FEE500; border-color: #FEE500; color: #191919; }
+html[data-v28-style="kakao"] #v27-chips #tabs.v27-day-dd.v27-open .tab[aria-selected="true"] b { color: #191919 !important; }
+html[data-v28-style="kakao"] #v27-chips #tabs.v27-day-dd.v27-open .tab[aria-selected="true"] span,
+html[data-v28-style="kakao"] #v27-chips #tabs.v27-day-dd.v27-open .tab[aria-selected="true"] .v27-dct { color: #3E3400; }
+html[data-v28-style="kakao"] #sheet { border-radius: 26px 26px 0 0; border-top: 1px solid var(--v27-hair); }
+html[data-v28-style="kakao"] #sheet > .sheet-toggle.sheet-bar { border-radius: 26px 26px 0 0; }
+html[data-v28-style="kakao"] #sheet .stage-card { border-radius: 18px; border: 1px solid var(--v27-hair); background: var(--v27-card); box-shadow: none; }
+html[data-v28-style="kakao"] #sheet .timeline li:not(.origin):not(.leg) { border-radius: 18px; border: 1px solid var(--v27-hair); background: var(--v27-card); box-shadow: none; }
+html[data-v28-style="kakao"] #sheet .timeline li:not(.origin):not(.leg) .n { border-radius: 50%; background: #FEE500; color: #191919; }
+html[data-v28-style="kakao"] #sheet .timeline li.current:not(.origin):not(.leg) { box-shadow: 0 0 0 2px #FEE500; }
+html[data-v28-style="kakao"] #sheet .timeline li.current:not(.origin):not(.leg) .n { background: #FEE500; color: #191919; }
+html[data-v28-style="kakao"] .stage-view-toggle { border-radius: 999px; }
+html[data-v28-style="kakao"] .svt-btn { border-radius: 999px; }
+html[data-v28-style="kakao"] .svt-btn.on { background: #FEE500; color: #191919; box-shadow: none; }
+html[data-v28-style="kakao"] .v27f-seg, html[data-v28-style="kakao"] .v27f-tool, html[data-v28-style="kakao"] .v27s-close, html[data-v28-style="kakao"] .v27f-back { border: 1px solid var(--v27-hair); background: var(--v27-card); box-shadow: none; }
+html[data-v28-style="kakao"] .v27f-folder, html[data-v28-style="kakao"] .v27f-place, html[data-v28-style="kakao"] #v27-s-list .sr-row.v26-sr { border: 1px solid var(--v27-hair); box-shadow: none; }
+html[data-v28-style="kakao"] .v27pd-badge:not(.sub) { color: #191919; }
+html[data-v28-style="kakao"] .btab[aria-selected="true"] { color: var(--v27-blue); }
+html[data-v28-style="kakao"] .v28-share-btn { border: 1px solid var(--v27-hair); box-shadow: none; }
+html[data-v28-style="kakao"] .v28-share-btn .ic { color: var(--v27-blue); }
+html[data-v28-style="kakao"] .v28-share-scope { background: var(--v27-chip); }
+html[data-v28-style="kakao"] .v28-scope-btn[aria-pressed="true"] { background: #FEE500; color: #191919; box-shadow: none; }
+html[data-v28-style="kakao"] .v28-share-preview { background: var(--v27-card); border-color: var(--v27-hair); }
+html[data-v28-style="kakao"] .v28-share-msg { color: var(--v27-blue); }
+html[data-v28-style="kakao"] .v28-si-card { background: var(--v27-card); border-color: var(--v27-hair); }
+html[data-v28-style="kakao"] .v28-si-day { background: var(--v27-chip); }
+html[data-v28-style="kakao"] .modal-panel { background: var(--bg); color: var(--ink); }
+html[data-v28-style="kakao"] .modal-panel .px-btn:not(.primary):not(.danger) { background: var(--v27-chip); border-color: var(--v27-hair); color: var(--v27-ink); }
+html[data-v28-style="kakao"] .modal-panel .ocr-pick, html[data-v28-style="kakao"] .modal-panel .ocr-raw { background: var(--v27-card); color: var(--v27-ink); }
+html[data-v28-style="kakao"] .modal-panel .input, html[data-v28-style="kakao"] .modal-panel textarea, html[data-v28-style="kakao"] .modal-panel select { background: var(--v27-chip); color: var(--v27-ink); border-color: var(--v27-hair); }
+html[data-v28-style="kakao"] .modal-panel .ocr-entry { background: var(--v27-card); border-color: var(--v27-hair); color: var(--v27-ink); }
+html[data-v28-style="kakao"] .modal-panel .setup-edit-link, html[data-v28-style="kakao"] .modal-panel .manual-toggle { background: var(--v27-chip); color: var(--v27-blue); border-color: var(--v27-hair); }
+html[data-v28-style="kakao"] .modal-close, html[data-v28-style="kakao"] .v28-help-btn { background: var(--v27-chip); color: var(--v27-sub); border: 1px solid var(--v27-hair); box-shadow: none; }
+html[data-v28-style="kakao"] .v28-help-btn[aria-expanded="true"] { background: #FEE500; color: #191919; border-color: #FEE500; }
+html[data-v28-style="kakao"] .v28-help { background: var(--v27-card); border: 1px solid var(--v27-hair); border-radius: 16px; }
+html[data-v28-style="kakao"] .v28-help-head b { color: var(--v27-blue); }
+html[data-v28-style="kakao"] .v28-help-steps li { color: var(--v27-ink); }
+html[data-v28-style="kakao"] .v28-help-steps li::before { background: #FEE500; color: #191919; }
+html[data-v28-style="kakao"] .v28-help-priv { background: var(--v27-chip); color: var(--v27-sub); }
+html[data-v28-style="kakao"] .v28-share-sum { color: var(--v27-sub); }
+
+/* ========================================================================
+   4) 야놀자 스타일 — 밝고 산뜻 · 핑크→바이올렛 그라데이션 · 분홍 테두리 검색바 · 둥근 카드
+   ======================================================================== */
+html[data-v28-style="yanolja"] {
+  --v27-blue: #FF3478; --v27-blue-soft: rgba(255, 52, 120, 0.11);
+  --v27-ink: #1F1724; --v27-sub: #7A6A7E;
+  --v27-sheet: #FFFFFF; --v27-card: #FFFFFF; --v27-chip: #FFF0F5;
+  --v27-hair: #FFE3EC;
+  --v27-glass: rgba(255, 255, 255, 0.96); --v27-glass-solid: #FFFFFF;
+  --v27-nav-bg: rgba(255, 255, 255, 0.97); --v27-nav-ink: #8F7E93;
+  --v27-grip: #FFC2D6; --v27-avatar-bg: #FFE4EE;
+  --v27-shadow-sm: 0 4px 14px rgba(255, 52, 120, 0.14); --v27-sheet-shadow: 0 -10px 30px rgba(124, 58, 237, 0.12);
+  --bg: #FFFAFC; --surface: #FFFFFF; --ink: #1F1724; --sub: #7A6A7E; --muted: #857190;
+  --blue: #FF3478; --blue-2: #FF6B9D; --blue-soft: #FFEAF2; --line: #FFE3EC;
+  --v28-cta-bg: linear-gradient(135deg, #FF3478 0%, #FF6B9D 100%);
+  --v28-cta-ink: #FFFFFF; --v28-cta-shadow: 0 5px 16px rgba(255, 52, 120, 0.30);
+}
+html.v27-dark[data-v28-style="yanolja"] .app {
+  --v27-blue: #FF5C93; --v27-blue-soft: rgba(255, 92, 147, 0.18);
+  --v27-ink: #FAF5FF; --v27-sub: #B9A8C8;
+  --v27-sheet: #17121D; --v27-card: #231C2C; --v27-chip: #2E2438;
+  --v27-hair: #3C2F4C;
+  --v27-glass: rgba(26, 20, 34, 0.93); --v27-glass-solid: #1D1726;
+  --v27-nav-bg: rgba(24, 18, 32, 0.97); --v27-nav-ink: #A897B8;
+  --v27-grip: #6A557E; --v27-avatar-bg: #3A2548;
+  --v27-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.42); --v27-sheet-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+  --bg: #0F0B14; --surface: #1D1726; --ink: #FAF5FF; --sub: #B9A8C8; --muted: #8E7D9E;
+  --blue: #FF5C93; --blue-2: #FF6B9D; --blue-soft: rgba(255, 92, 147, 0.16); --line: #3C2F4C;
+  --v28-cta-bg: linear-gradient(135deg, #FF3478 0%, #FF6B9D 100%); --v28-cta-ink: #FFFFFF;
+}
+html[data-v28-style="yanolja"] .v27-search { height: 44px; border-radius: 999px; border: 1.5px solid #FFD1E1; box-shadow: 0 4px 14px rgba(255, 52, 120, 0.10); padding-left: 10px; }
+html[data-v28-style="yanolja"] .v27-search::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #FF3478, #7C3AED); box-shadow: 0 0 0 3px rgba(255, 52, 120, 0.14); }
+html[data-v28-style="yanolja"] .v27-search .ic { color: #FF3478; }
+html.v27-dark[data-v28-style="yanolja"] .v27-search { border-color: #6B3B55; }
+html[data-v28-style="yanolja"] .topbar #home-btn { border-color: #FFD1E1; box-shadow: 0 4px 12px rgba(255, 52, 120, 0.12); }
+html[data-v28-style="yanolja"] .topbar .profile-chip { border-color: #FFD1E1; box-shadow: 0 4px 12px rgba(255, 52, 120, 0.12); }
+html[data-v28-style="yanolja"] .topbar .profile-lv { background: linear-gradient(135deg, #E0206B, #6B4CE6); color: #fff; }
+html.v27-dark[data-v28-style="yanolja"] .topbar #home-btn,
+html.v27-dark[data-v28-style="yanolja"] .topbar .profile-chip { border-color: #6B3B55; }
+html[data-v28-style="yanolja"] .v27-chip { border: 1.5px solid #FFD1E1; border-radius: 999px; box-shadow: 0 3px 10px rgba(255, 52, 120, 0.08); height: 32px; padding: 0 11px; }
+html.v27-dark[data-v28-style="yanolja"] .v27-chip { border-color: #6B3B55; }
+html[data-v28-style="yanolja"] #v27-chips #trip-setup-btn { border: 0 !important; border-radius: 999px !important; height: 32px !important; padding: 0 12px !important; }
+html[data-v28-style="yanolja"] .v28-add-dd { border-radius: 20px; border: 1.5px solid #FFD1E1; box-shadow: 0 16px 36px rgba(255, 52, 120, 0.16); padding: 8px; }
+html.v27-dark[data-v28-style="yanolja"] .v28-add-dd { border-color: #6B3B55; }
+html[data-v28-style="yanolja"] .v28-dd-item { border-radius: 14px; padding: 10px; }
+html[data-v28-style="yanolja"] .v28-dd-ic { border-radius: 12px; background: linear-gradient(135deg, #FFEAF2, #EFE7FF); }
+html.v27-dark[data-v28-style="yanolja"] .v28-dd-ic { background: linear-gradient(135deg, #3D2233, #2F2350); }
+html[data-v28-style="yanolja"] .v28-dd-item:first-child { background: #FFF0F5; }
+html.v27-dark[data-v28-style="yanolja"] .v28-dd-item:first-child { background: #2E2438; }
+html[data-v28-style="yanolja"] .v28-dd-item:first-child .v28-dd-tx b { color: #FF3478; }
+html[data-v28-style="yanolja"] #plan-bar.v27-open { border-radius: 20px; border: 1.5px solid #FFD1E1; box-shadow: 0 16px 36px rgba(255, 52, 120, 0.16); }
+html[data-v28-style="yanolja"] #v27-chips #tabs.v27-day-dd.v27-open { border-radius: 20px; border: 1.5px solid #FFD1E1; box-shadow: 0 16px 36px rgba(255, 52, 120, 0.16); }
+html.v27-dark[data-v28-style="yanolja"] #plan-bar.v27-open,
+html.v27-dark[data-v28-style="yanolja"] #v27-chips #tabs.v27-day-dd.v27-open { border-color: #6B3B55; }
+html[data-v28-style="yanolja"] #v27-chips #tabs.v27-day-dd.v27-open .tab { border-radius: 14px; }
+html[data-v28-style="yanolja"] #v27-chips #tabs.v27-day-dd.v27-open .tab[aria-selected="true"] { background: linear-gradient(90deg, #FFF0F5, #F1EBFF); border-color: #FFB3CC; }
+html[data-v28-style="yanolja"] #sheet { border-radius: 28px 28px 0 0; }
+html[data-v28-style="yanolja"] #sheet > .sheet-toggle.sheet-bar { border-radius: 28px 28px 0 0; }
+html[data-v28-style="yanolja"] #sheet .stage-card { border: 1.5px solid var(--v27-hair); border-radius: 20px; box-shadow: 0 4px 14px rgba(255, 52, 120, 0.08); }
+html[data-v28-style="yanolja"] #sheet .timeline li:not(.origin):not(.leg) { border: 1.5px solid var(--v27-hair); border-radius: 20px; box-shadow: 0 4px 14px rgba(255, 52, 120, 0.08); }
+html[data-v28-style="yanolja"] #sheet .timeline li:not(.origin):not(.leg) .n { border-radius: 10px; background: linear-gradient(135deg, #FF3478, #FF6B9D); color: #fff; width: 30px; height: 30px; }
+html[data-v28-style="yanolja"] #sheet .timeline li.current:not(.origin):not(.leg) { box-shadow: 0 0 0 2px #FF3478, 0 8px 20px rgba(255, 52, 120, 0.16); }
+html[data-v28-style="yanolja"] #sheet .timeline li.current:not(.origin):not(.leg) .n { background: linear-gradient(135deg, #FF3478, #7C3AED); color: #fff; }
+html[data-v28-style="yanolja"] .stage-view-toggle { border-radius: 999px; }
+html[data-v28-style="yanolja"] .svt-btn { border-radius: 999px; }
+html[data-v28-style="yanolja"] .svt-btn.on { color: #FF3478; }
+html[data-v28-style="yanolja"] .v27f-seg, html[data-v28-style="yanolja"] .v27f-tool, html[data-v28-style="yanolja"] .v27s-close, html[data-v28-style="yanolja"] .v27f-back { border: 1.5px solid var(--v27-hair); border-radius: 999px; box-shadow: 0 3px 10px rgba(255, 52, 120, 0.08); }
+html[data-v28-style="yanolja"] .v27f-folder, html[data-v28-style="yanolja"] .v27f-place, html[data-v28-style="yanolja"] #v27-s-list .sr-row.v26-sr { border: 1.5px solid var(--v27-hair); border-radius: 20px; box-shadow: 0 4px 14px rgba(255, 52, 120, 0.08); }
+html[data-v28-style="yanolja"] .v27f-addlist { border-radius: 16px; }
+html[data-v28-style="yanolja"] .v27f-fstar { background: var(--c, #FF3478); }
+html[data-v28-style="yanolja"] .v27pd-badge:not(.sub) { background: linear-gradient(135deg, #FF3478, #FF6B9D); color: #fff; }
+html[data-v28-style="yanolja"] .v27pd-act { border-radius: 14px; }
+html[data-v28-style="yanolja"] .btabbar { border: 1.5px solid var(--v27-hair); border-radius: 28px; box-shadow: 0 8px 24px rgba(255, 52, 120, 0.14); }
+html[data-v28-style="yanolja"] .btab { border-radius: 22px; }
+html[data-v28-style="yanolja"] .btab[aria-selected="true"] { background: #FFEAF2; color: #FF3478; }
+html.v27-dark[data-v28-style="yanolja"] .btab[aria-selected="true"] { background: rgba(255, 92, 147, 0.18); color: #FF7FA8; }
+html[data-v28-style="yanolja"] .pad { border-radius: 999px; box-shadow: 0 6px 18px rgba(255, 52, 120, 0.18); }
+html[data-v28-style="yanolja"] .pad-btn.main { border-radius: 999px; }
+html[data-v28-style="yanolja"] .v28-share-btn { border: 1.5px solid var(--v27-hair); box-shadow: 0 3px 10px rgba(255, 52, 120, 0.10); }
+html[data-v28-style="yanolja"] .v28-share-scope { border-radius: 999px; background: #FFEAF2; }
+html[data-v28-style="yanolja"] .v28-scope-btn { border-radius: 999px; }
+html[data-v28-style="yanolja"] .v28-scope-btn[aria-pressed="true"] { color: #FF3478; }
+html[data-v28-style="yanolja"] .v28-share-preview { border: 1.5px solid var(--line); border-radius: 18px; }
+html[data-v28-style="yanolja"] .v28-share-msg { color: #FF3478; }
+html[data-v28-style="yanolja"] .modal-panel { background: #FFFAFC; }
+html[data-v28-style="yanolja"] .modal-close, html[data-v28-style="yanolja"] .v28-help-btn { border: 1.5px solid #FFD1E1; background: #fff; color: #FF3478; box-shadow: 0 3px 10px rgba(255, 52, 120, 0.10); }
+html[data-v28-style="yanolja"] .v28-help-btn[aria-expanded="true"] { background: linear-gradient(135deg, #FF3478, #FF6B9D); color: #fff; border-color: transparent; }
+html[data-v28-style="yanolja"] .v28-help { background: #FFF5F8; border: 1.5px solid #FFD1E1; border-radius: 18px; }
+html[data-v28-style="yanolja"] .v28-help-head b { color: #FF3478; }
+html[data-v28-style="yanolja"] .v28-help-steps li::before { background: linear-gradient(135deg, #FF3478, #7C3AED); }
+html[data-v28-style="yanolja"] .v28-help-priv { background: #fff; border: 1px solid #FFD1E1; border-radius: 12px; }
+html[data-v28-style="yanolja"] .modal-panel .px-btn, html[data-v28-style="yanolja"] .ocr-pick { border-radius: 18px; }
+html[data-v28-style="yanolja"] .ocr-pick { border: 1.5px solid var(--line); box-shadow: 0 4px 14px rgba(255, 52, 120, 0.08); }
+
+/* ========================================================================
+   5) 여기어때 스타일 — 모노크롬 · #FAFAFA/#18181B · 코랄 #F7323F · 각진 6~10px · 검정 CTA
+   ======================================================================== */
+html[data-v28-style="yeogi"] {
+  --v27-blue: #F7323F; --v27-blue-soft: rgba(247, 50, 63, 0.10);
+  --v27-ink: #18181B; --v27-sub: #6B6B73;
+  --v27-sheet: #FAFAFA; --v27-card: #FFFFFF; --v27-chip: #F4F4F5;
+  --v27-hair: #E4E4E7;
+  --v27-glass: rgba(255, 255, 255, 0.96); --v27-glass-solid: #FFFFFF;
+  --v27-nav-bg: rgba(255, 255, 255, 0.97); --v27-nav-ink: #71717A;
+  --v27-grip: #D4D4D8; --v27-avatar-bg: #F4F4F5;
+  --v27-shadow-sm: none; --v27-sheet-shadow: 0 -6px 16px rgba(0, 0, 0, 0.06);
+  --bg: #FAFAFA; --surface: #FFFFFF; --ink: #18181B; --sub: #6B6B73; --muted: #77777F;
+  --blue: #F7323F; --blue-2: #F7323F; --blue-soft: #FFEBEC; --line: #E4E4E7;
+  --v28-cta-bg: #18181B; --v28-cta-ink: #FFFFFF; --v28-cta-shadow: none;
+}
+html.v27-dark[data-v28-style="yeogi"] .app {
+  --v27-blue: #FF4753; --v27-blue-soft: rgba(255, 71, 83, 0.16);
+  --v27-ink: #FAFAFA; --v27-sub: #A1A1AA;
+  --v27-sheet: #141416; --v27-card: #1C1C1F; --v27-chip: #26262A;
+  --v27-hair: #2E2E33;
+  --v27-glass: rgba(20, 20, 22, 0.94); --v27-glass-solid: #18181B;
+  --v27-nav-bg: rgba(20, 20, 22, 0.97); --v27-nav-ink: #A1A1AA;
+  --v27-grip: #52525B; --v27-avatar-bg: #2A2A2F;
+  --v27-shadow-sm: none; --v27-sheet-shadow: 0 -8px 20px rgba(0, 0, 0, 0.5);
+  --bg: #0E0E10; --surface: #18181B; --ink: #FAFAFA; --sub: #A1A1AA; --muted: #7C7C85;
+  --blue: #FF4753; --blue-2: #FF4753; --blue-soft: rgba(255, 71, 83, 0.16); --line: #2E2E33;
+  --v28-cta-bg: #FAFAFA; --v28-cta-ink: #18181B;
+}
+html[data-v28-style="yeogi"] .v27-search { height: 42px; border-radius: 12px; background: var(--v27-chip) !important; border: 0; box-shadow: none; }
+html[data-v28-style="yeogi"] .v27-search .ic { color: var(--v27-ink); }
+html[data-v28-style="yeogi"] .v27-search::after { content: "GO"; flex: none; padding: 0 8px 0 2px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.04em; color: #F7323F; }
+html.v27-dark[data-v28-style="yeogi"] .v27-search::after { color: #FF5A65; }
+html[data-v28-style="yeogi"] .topbar #home-btn { border-radius: 12px; border: 1px solid var(--v27-hair); box-shadow: none; background: var(--v27-card); width: 40px; height: 40px; }
+html[data-v28-style="yeogi"] .topbar .profile-chip { border-radius: 12px; border: 1px solid var(--v27-hair); box-shadow: none; background: var(--v27-card); }
+html[data-v28-style="yeogi"] .topbar .profile-lv { border-radius: 6px; background: #18181B; color: #fff; }
+html.v27-dark[data-v28-style="yeogi"] .topbar .profile-lv { background: #FAFAFA; color: #18181B; }
+html[data-v28-style="yeogi"] .v27-chip { border-radius: 8px; border: 1px solid var(--v27-hair); box-shadow: none; background: var(--v27-card); height: 32px; font-weight: 900; }
+html[data-v28-style="yeogi"] #v27-chips #trip-setup-btn { border-radius: 8px !important; height: 32px !important; }
+html[data-v28-style="yeogi"] .v28-add-dd { border-radius: 10px; border: 1px solid var(--v27-hair); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14); padding: 5px; }
+html[data-v28-style="yeogi"] .v28-dd-item { border-radius: 6px; padding: 9px 9px; }
+html[data-v28-style="yeogi"] .v28-dd-ic { border-radius: 6px; background: var(--v27-chip); }
+html[data-v28-style="yeogi"] .v28-dd-item:first-child .v28-dd-tx b { color: #F7323F; }
+html[data-v28-style="yeogi"] #plan-bar.v27-open { border-radius: 10px; border: 1px solid var(--v27-hair); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14); }
+html[data-v28-style="yeogi"] #v27-chips #tabs.v27-day-dd.v27-open { border-radius: 10px; border: 1px solid var(--v27-hair); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14); }
+html[data-v28-style="yeogi"] #v27-chips #tabs.v27-day-dd.v27-open .tab { border-radius: 6px; }
+html[data-v28-style="yeogi"] #v27-chips #tabs.v27-day-dd.v27-open .tab[aria-selected="true"] { background: #FFEBEC; border-color: #F7323F; }
+html[data-v28-style="yeogi"] #sheet { border-radius: 16px 16px 0 0; }
+html[data-v28-style="yeogi"] #sheet > .sheet-toggle.sheet-bar { border-radius: 16px 16px 0 0; }
+html[data-v28-style="yeogi"] #sheet .stage-card { border: 1px solid var(--v27-hair); border-radius: 10px; box-shadow: none; background: var(--v27-card); }
+html[data-v28-style="yeogi"] #sheet .timeline li:not(.origin):not(.leg) { border: 1px solid var(--v27-hair); border-radius: 10px; box-shadow: none; background: var(--v27-card); }
+html[data-v28-style="yeogi"] #sheet .timeline li:not(.origin):not(.leg) .n { border-radius: 6px; background: #18181B; color: #fff; }
+html.v27-dark[data-v28-style="yeogi"] #sheet .timeline li:not(.origin):not(.leg) .n { background: #FAFAFA; color: #18181B; }
+html[data-v28-style="yeogi"] #sheet .timeline li.current:not(.origin):not(.leg) { box-shadow: 0 0 0 2px #F7323F; }
+html[data-v28-style="yeogi"] #sheet .timeline li.current:not(.origin):not(.leg) .n { background: #F7323F; color: #fff; }
+html[data-v28-style="yeogi"] .stage-view-toggle { border-radius: 8px; }
+html[data-v28-style="yeogi"] .svt-btn { border-radius: 6px; }
+html[data-v28-style="yeogi"] .svt-btn.on { background: #18181B; color: #fff; box-shadow: none; }
+html.v27-dark[data-v28-style="yeogi"] .svt-btn.on { background: #FAFAFA; color: #18181B; }
+html[data-v28-style="yeogi"] .v27f-seg, html[data-v28-style="yeogi"] .v27f-tool, html[data-v28-style="yeogi"] .v27s-close, html[data-v28-style="yeogi"] .v27f-back { border-radius: 8px; border: 1px solid var(--v27-hair); box-shadow: none; background: var(--v27-card); }
+html[data-v28-style="yeogi"] .v27f-folder, html[data-v28-style="yeogi"] .v27f-place, html[data-v28-style="yeogi"] #v27-s-list .sr-row.v26-sr { border-radius: 10px; border: 1px solid var(--v27-hair); box-shadow: none; }
+html[data-v28-style="yeogi"] .v27f-addlist { border-radius: 8px; }
+html[data-v28-style="yeogi"] .v27f-fstar { border-radius: 6px; }
+html[data-v28-style="yeogi"] .v27pd-badge:not(.sub) { border-radius: 6px; }
+html[data-v28-style="yeogi"] .v27pd-act { border-radius: 8px; }
+html[data-v28-style="yeogi"] .btabbar { border-radius: 12px; border: 1px solid var(--v27-hair); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+html[data-v28-style="yeogi"] .btab { border-radius: 8px; }
+html[data-v28-style="yeogi"] .btab[aria-selected="true"] { background: #18181B; color: #fff; }
+html.v27-dark[data-v28-style="yeogi"] .btab[aria-selected="true"] { background: #FAFAFA; color: #18181B; }
+html[data-v28-style="yeogi"] .pad { border-radius: 10px; border: 1px solid var(--v27-hair); box-shadow: none; background: var(--v27-glass); }
+html[data-v28-style="yeogi"] .pad-btn.main { border-radius: 7px; }
+html[data-v28-style="yeogi"] .v28-share-btn { border-radius: 8px; box-shadow: none; height: 34px; }
+html[data-v28-style="yeogi"] .v28-share-scope { border-radius: 8px; background: var(--v27-chip); padding: 3px; }
+html[data-v28-style="yeogi"] .v28-scope-btn { border-radius: 6px; height: 38px; }
+html[data-v28-style="yeogi"] .v28-scope-btn[aria-pressed="true"] { color: #F7323F; box-shadow: none; }
+html[data-v28-style="yeogi"] .v28-share-preview { border-radius: 10px; }
+html[data-v28-style="yeogi"] .v28-share-msg { color: #F7323F; }
+html[data-v28-style="yeogi"] .modal-panel { background: #FAFAFA; }
+html[data-v28-style="yeogi"] .modal-close, html[data-v28-style="yeogi"] .v28-help-btn { border-radius: 8px; border: 1px solid var(--line); background: #fff; box-shadow: none; }
+html[data-v28-style="yeogi"] .v28-help-btn[aria-expanded="true"] { border-color: #F7323F; color: #F7323F; }
+html[data-v28-style="yeogi"] .v28-help { border-radius: 8px; border: 1px solid var(--line); border-left: 3px solid #F7323F; background: #fff; }
+html[data-v28-style="yeogi"] .v28-help-head b { color: #18181B; }
+html[data-v28-style="yeogi"] .v28-help-steps li::before { background: #18181B; border-radius: 4px; }
+html[data-v28-style="yeogi"] .v28-help-priv { background: #F4F4F5; border-radius: 6px; }
+html[data-v28-style="yeogi"] .px-btn, html[data-v28-style="yeogi"] .modal-panel .px-btn { border-radius: 8px; }
+html[data-v28-style="yeogi"] .ocr-pick { border-radius: 10px; border: 1px solid var(--line); box-shadow: none; }
+html[data-v28-style="yeogi"] .v28-si-card { border-radius: 10px; border: 1px solid var(--line); }
+html[data-v28-style="yeogi"] .v28-si-day { border-radius: 6px; background: var(--v27-chip); }
+
+/* ========================================================================
+   6) 5종 공통 CTA·강조 변수 적용 (--v28-cta-bg / --v28-cta-ink)
+   ======================================================================== */
+html[data-v28-style] #v27-chips #trip-setup-btn {
+  background: var(--v28-cta-bg, var(--v27-blue)) !important;
+  color: var(--v28-cta-ink, #fff) !important;
+  border-color: transparent !important;
+  box-shadow: var(--v28-cta-shadow, 0 3px 10px rgba(37, 99, 235, 0.30)) !important;
+}
+html[data-v28-style] .pad-btn.main { background: var(--v28-cta-bg, var(--v27-blue)); color: var(--v28-cta-ink, #fff); box-shadow: var(--v28-cta-shadow, 0 2px 8px rgba(37, 99, 235, 0.35)); }
+html[data-v28-style] .px-btn.primary,
+html[data-v28-style] .ocr-file-btn,
+html[data-v28-style] .v26-btn-add,
+html[data-v28-style] .v27f-addlist,
+html[data-v28-style] .v27f-seg.on,
+html[data-v28-style] .v27f-pbtn.primary,
+html[data-v28-style] .v27pd-badge:not(.sub),
+html[data-v28-style] .v27pd-act.go,
+html[data-v28-style] #plan-bar.v27-open .plan-chip[aria-pressed="true"],
+html[data-v28-style] .modal-panel .px-btn.primary {
+  background: var(--v28-cta-bg, var(--v27-blue)) !important;
+  color: var(--v28-cta-ink, #fff) !important;
+  border-color: transparent !important;
+}
+html.v27-dark[data-v28-style] .sheet .px-btn.primary { background: var(--v28-cta-bg, var(--v27-blue)) !important; color: var(--v28-cta-ink, #fff) !important; }
+html.v27-dark[data-v28-style] .sheet .px-btn:not(.primary) { color: var(--v27-ink); }
+html.v27-dark[data-v28-style] .sheet .stage-view-toggle button[aria-pressed="true"] { color: var(--v27-blue); }
+html.v27-dark[data-v28-style="kakao"] .sheet .px-btn:not(.primary) { background: var(--v27-chip); border-color: var(--v27-hair); color: var(--v27-ink); }
+html.v27-dark[data-v28-style="kakao"] .sheet .stage-view-toggle button[aria-pressed="true"] { background: #FEE500; color: #191919; }
+html.v27-dark[data-v28-style="yeogi"] .sheet .stage-view-toggle button[aria-pressed="true"] { background: #FAFAFA; color: #18181B; }
+
+/* ========================================================================
+   7) E~H HD 픽셀 홈 테마
+   ======================================================================== */
+.hh-hd-banner { position: relative; height: 236px; overflow: hidden; border-radius: 0 0 24px 24px; background: #10131c; box-shadow: 0 10px 24px rgba(10, 16, 30, 0.26); }
+.hh-hd-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; }
+.hh-hd-banner::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8, 10, 22, 0.42) 0%, rgba(8, 10, 22, 0.05) 30%, rgba(8, 10, 22, 0) 56%, rgba(8, 10, 22, 0.40) 100%); }
+.hh-hd-top { position: absolute; left: 12px; right: 12px; top: 10px; z-index: 4; }
+.hh-hd-plate { position: absolute; left: 12px; bottom: 12px; z-index: 4; max-width: calc(100% - 24px); padding: 7px 13px 9px; border-radius: 14px; background: rgba(14, 16, 28, 0.72); border: 1px solid rgba(255, 255, 255, 0.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; }
+.hh-hd-plate small { display: block; font-size: 0.58rem; font-weight: 900; letter-spacing: 0.1em; color: var(--hd-accent, #ffd166); line-height: 1.3; }
+.hh-hd-plate b { display: block; font-size: 1.04rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.25; }
+.hh-hd-nightmarket { --hd-accent: #FFB347; }
+.hh-hd-hanoksnow { --hd-accent: #BFE3FF; }
+.hh-hd-coasttrain { --hd-accent: #FFD08A; }
+.hh-hd-cityskyline { --hd-accent: #9EC5FF; }
+.hh-body-hd { min-height: 100%; background: #eef2f8; }
+.hh-hd-body { padding: 14px 14px 24px; display: grid; gap: 12px; background: #eef2f8; }
+.home-hub.hh-theme-nightmarket, .home-hub.hh-theme-hanoksnow, .home-hub.hh-theme-coasttrain, .home-hub.hh-theme-cityskyline { background: #eef2f8; }
+.home-hub[data-hh-theme="nightmarket"] .hh-bg, .home-hub[data-hh-theme="hanoksnow"] .hh-bg,
+.home-hub[data-hh-theme="coasttrain"] .hh-bg, .home-hub[data-hh-theme="cityskyline"] .hh-bg { background: #eef2f8; }
+.hh-theme-nightmarket .hh-tabbar, .hh-theme-hanoksnow .hh-tabbar, .hh-theme-coasttrain .hh-tabbar, .hh-theme-cityskyline .hh-tabbar { background: #ffffff; border-top-color: #e2e8f0; }
+.hh-theme-nightmarket .hh-tab[aria-selected="true"], .hh-theme-hanoksnow .hh-tab[aria-selected="true"],
+.hh-theme-coasttrain .hh-tab[aria-selected="true"], .hh-theme-cityskyline .hh-tab[aria-selected="true"] { color: #1d4ed8; background: #e3edff; }
+/* HD 테마 헤더: 흰 유리 알약 (한 줄 고정) */
+.hh-hd-top .v26-hh-me { background: rgba(255, 255, 255, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.7); border-radius: 999px; padding: 3px 10px 3px 4px; box-shadow: 0 4px 12px rgba(8, 12, 24, 0.28); }
+.hh-hd-top .v26-hh-av { width: 36px; height: 36px; border-radius: 50%; background: #e3f1ff; }
+.hh-hd-top .v26-hh-name { color: #16324f; }
+.hh-hd-top .v26-hh-lv { color: #1d4ed8; background: #e3f0ff; border: 1px solid #b7d5f0; }
+.hh-hd-top .v26-hh-r .hh-ver-badge { background: rgba(255, 255, 255, 0.94); color: #1d4ed8; border-color: rgba(255, 255, 255, 0.7); }
+.hh-hd-top .v26-hh-set { background: rgba(255, 255, 255, 0.94); color: #16324f; }
+
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -4131,7 +4791,16 @@ html.v27-dark .v27pd-replay { background: #332c14; border-color: #8a6a1f; color:
   <div class="modal-panel focr-panel">
     <div class="modal-head">
       <div><p class="setup-kicker">PHOTO PLACE IMPORT</p><h2 id="focr-h">📷 사진으로 맛집·장소 추가</h2></div>
-      <button type="button" class="modal-close" id="focr-close" aria-label="닫기">×</button>
+      <div class="v28-mtools"><button type="button" class="v28-help-btn" id="focr-help-btn" data-v28-help="focr-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="focr-help">!</button><button type="button" class="modal-close" id="focr-close" aria-label="닫기">×</button></div>
+    </div>
+    <div class="v28-help" id="focr-help" hidden>
+      <div class="v28-help-head"><b>💡 사용 방법</b><span>! 다시 누르면 닫혀요</span></div>
+      <ol class="v28-help-steps">
+        <li>네이버·카카오 지도 캡처나 가게 간판·명소 목록 사진을 여러 장 고르세요.</li>
+        <li>가게 이름·주소·전화번호를 자동으로 읽어 카드로 정리해요.</li>
+        <li>원하는 곳만 체크해서 <b>★ 즐겨찾기</b> 또는 <b>DAY 일정</b>에 한 번에 넣으세요.</li>
+      </ol>
+      <p class="v28-help-priv">🔒 사진은 서버에 올리지 않고 내 폰 안에서만 글자를 읽어요.</p>
     </div>
     <section class="ocr-pick" aria-label="맛집·장소 사진 고르기">
       <p class="ocr-guide">카카오맵·네이버 플레이스 캡처, 메모, 일러스트 지도, 식당 이름만 있는 사진 모두 좋아요. 사진에서 가게·장소 이름과 주소·전화·영업시간을 읽고, 이름만 있어도 카카오맵·네이버 정보에서 주소·전화·좌표를 찾아 즐겨찾기 후보로 모아요. 여러 장을 한 번에 고를 수 있고, 글자 인식은 이 브라우저 안에서만 무료로 처리돼요.</p>
@@ -4212,8 +4881,17 @@ html.v27-dark .v27pd-replay { background: #332c14; border-color: #8a6a1f; color:
 <div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
   <div class="modal-panel ai-panel">
     <div class="modal-head">
-      <div><p class="setup-kicker">AI RECOMMEND · V10.27.1</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
-      <button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button>
+      <div><p class="setup-kicker">AI RECOMMEND · V10.28</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <div class="v28-mtools"><button type="button" class="v28-help-btn" id="ai-help-btn" data-v28-help="ai-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="ai-help">!</button><button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button></div>
+    </div>
+    <div class="v28-help" id="ai-help" hidden>
+      <div class="v28-help-head"><b>💡 사용 방법</b><span>! 다시 누르면 닫혀요</span></div>
+      <ol class="v28-help-steps">
+        <li>ChatGPT·Gemini 추천 답변을 그대로 복사해 붙여넣어요. (캡처 사진도 OK)</li>
+        <li><b>[🔍 미리보기]</b>로 DAY별 일정·추천 장소를 확인해요.</li>
+        <li>저장할 플랜을 고르고 <b>[💾 저장]</b>을 누르면 한 번에 담겨요.</li>
+      </ol>
+      <p class="v28-help-priv">🔒 붙여넣은 글은 이 기기에만 저장되고 밖으로 보내지 않아요.</p>
     </div>
     <div id="ai-body">
       <p class="as-sub">ChatGPT·Gemini 답변을 <b>그대로 복사해 붙여넣으면</b> DAY별 일정 · 추천 음식/교통/숙박 메모 · 추천 장소 이유(즐겨찾기) · 숙소 최종 추천(체크리스트)까지 자동으로 나눠 담아요.</p>
@@ -4364,7 +5042,16 @@ html.v27-dark .v27pd-replay { background: #332c14; border-color: #8a6a1f; color:
   <div class="modal-panel setup-panel">
     <div class="modal-head">
       <div><p class="setup-kicker" id="setup-kicker">TRIP SETUP</p><h2 id="setup-h">여행 일정 · 가는 곳 · 여행 스케줄 등록</h2></div>
-      <button type="button" class="modal-close" id="setup-close" aria-label="닫기">×</button>
+      <div class="v28-mtools"><button type="button" class="v28-help-btn" id="setup-help-btn" data-v28-help="setup-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="setup-help">!</button><button type="button" class="modal-close" id="setup-close" aria-label="닫기">×</button></div>
+    </div>
+    <div class="v28-help" id="setup-help" hidden>
+      <div class="v28-help-head"><b>💡 사용 방법</b><span>! 다시 누르면 닫혀요</span></div>
+      <ol class="v28-help-steps">
+        <li>검색창에 장소 이름을 적고 <b>[검색]</b>을 눌러요.</li>
+        <li>결과 카드에서 <b>[★ 즐겨찾기]</b> 또는 <b>[＋ 일정에 등록]</b>을 골라요.</li>
+        <li><b>[＋ 일정에 등록]</b>은 아래 DAY · 카테고리 · 시간 · 메모 설정으로 들어가요.</li>
+      </ol>
+      <p class="v28-help-priv">🔒 검색어는 카카오 로컬·OpenStreetMap에만 전달돼요.</p>
     </div>
     <div class="setup-mode-bar">
       <button type="button" class="setup-edit-link" id="setup-edit-trip">✏️ 여행 정보 · 여행지 수정</button>
@@ -4443,7 +5130,16 @@ html.v27-dark .v27pd-replay { background: #332c14; border-color: #8a6a1f; color:
   <div class="modal-panel ocr-panel">
     <div class="modal-head">
       <div><p class="setup-kicker">PHOTO OCR</p><h2 id="ocr-h">📷 계획표 사진으로 자동 입력</h2></div>
-      <button type="button" class="modal-close" id="ocr-close" aria-label="닫기">×</button>
+      <div class="v28-mtools"><button type="button" class="v28-help-btn" id="ocr-help-btn" data-v28-help="ocr-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="ocr-help">!</button><button type="button" class="modal-close" id="ocr-close" aria-label="닫기">×</button></div>
+    </div>
+    <div class="v28-help" id="ocr-help" hidden>
+      <div class="v28-help-head"><b>💡 사용 방법</b><span>! 다시 누르면 닫혀요</span></div>
+      <ol class="v28-help-steps">
+        <li>여행 계획표·일정표 캡처나 사진을 골라요.</li>
+        <li>사진에서 글자를 읽어 날짜(DAY)·시간·장소별로 정리해요.</li>
+        <li>원하는 일정만 체크해 <b>[선택 일정 일괄 등록]</b>으로 한 번에 넣어요.</li>
+      </ol>
+      <p class="v28-help-priv">🔒 사진과 글자는 이 브라우저 안에서만 처리되고 어디에도 올라가지 않아요.</p>
     </div>
     <section class="ocr-pick" aria-label="계획표 사진 고르기">
       <p class="ocr-guide">여행 계획표·일정표 캡처나 사진을 고르면 글자를 읽어 날짜(DAY)·시간·장소별로 정리해요. 글자 인식은 이 브라우저 안에서만 무료로 처리되고 사진은 어디에도 올라가지 않아요.</p>
@@ -11038,9 +11734,9 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.27.1';
+  var APP_VERSION = 'v10.28';
   var APP_VERSION_DATE = '2026-12-27';
-  var APP_VERSION_TIME = '00:22';
+  var APP_VERSION_TIME = '11:22';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -17196,7 +17892,11 @@ var TripStore = (function () {
     ['camp', 'A. 해변 캠프', 'RPG 캠프 홈', '⛺'],
     ['airport', 'B. 공항 전광판', '보딩패스 홈', '🛫'],
     ['worldmap', 'C. 한국 월드맵', '스테이지 지도 홈', '🗺'],
-    ['passport', 'D. 여권 다이어리', '스탬프 여권 홈', '🛂']
+    ['passport', 'D. 여권 다이어리', '스탬프 여권 홈', '🛂'],
+    ['nightmarket', 'E. 심야 야시장', '포장마차 골목 · 야간 먹방', '🏮'],
+    ['hanoksnow', 'F. 한옥·설경 여관', '눈 내린 한옥 마을', '❄️'],
+    ['coasttrain', 'G. 노을 해안 기차', '석양 바다 열차 여행', '🚃'],
+    ['cityskyline', 'H. 세계 도시 스카이라인', '밤하늘 도시 야경', '🌃']
   ];
   var V10_REGION_COORDS = {
     '제주': [33.4996, 126.5312], '제주도': [33.4996, 126.5312], '제주시': [33.4996, 126.5312], '서귀포': [33.2541, 126.5601],
@@ -17306,7 +18006,7 @@ var TripStore = (function () {
 
   function v10LoadTheme() {
     var t = store.get(V10_THEME_KEY);
-    v10Theme = (t === 'camp' || t === 'airport' || t === 'worldmap' || t === 'passport') ? t : 'camp';
+    v10Theme = (t === 'camp' || t === 'airport' || t === 'worldmap' || t === 'passport' || t === 'nightmarket' || t === 'hanoksnow' || t === 'coasttrain' || t === 'cityskyline') ? t : 'camp';
   }
   function v10SaveTheme(t) { v10Theme = t; store.set(V10_THEME_KEY, t); }
   function v10SaveTrips() { return store.set(V10_TRIPS_KEY, v10Trips); }
@@ -17885,6 +18585,7 @@ var TripStore = (function () {
       if (v10Theme === 'airport') { home.innerHTML = v10ThemeAirportHtml(); }
       else if (v10Theme === 'worldmap') { home.innerHTML = v10ThemeWorldmapHtml(); }
       else if (v10Theme === 'passport') { home.innerHTML = v10ThemePassportHtml(); }
+      else if (typeof V10_HD_THEMES !== 'undefined' && V10_HD_THEMES[v10Theme]) { home.innerHTML = v10ThemeHdHtml(v10Theme); }
       else { home.innerHTML = v10ThemeCampHtml(); }
     } else if (hhTab === 'cal') { v10RenderCalView(); }
     else if (hhTab === 'album') { v10RenderAlbumView(); }
@@ -18408,11 +19109,11 @@ var TripStore = (function () {
   function v10ThemeSection() {
     var sec = el('section', 'as-card v10-theme-sec');
     sec.id = 'as-sec-theme';
-    sec.appendChild(el('h3', '', '🎨 메인 화면 테마 (4종)'));
-    sec.appendChild(el('p', 'as-sub', '탭하는 즉시 홈 화면이 바뀌고 저장돼요. 어떤 테마를 골라도 여행·사진·메모·캐릭터·Lv/XP는 하나의 저장소에서 똑같이 연동돼요.'));
+    sec.appendChild(el('h3', '', '🎨 메인 화면 테마 (8종)'));
+    sec.appendChild(el('p', 'as-sub', '탭하는 즉시 홈 화면이 바뀌고 저장돼요. A~D 픽셀 홈 + E~H HD 픽셀 홈 8종이며, 어떤 테마를 골라도 여행·사진·메모·캐릭터·Lv/XP는 하나의 저장소에서 똑같이 연동돼요.'));
     var grid = el('div', 'v10-theme-grid');
     grid.setAttribute('role', 'group');
-    grid.setAttribute('aria-label', '메인 화면 테마 4종');
+    grid.setAttribute('aria-label', '메인 화면 테마 8종');
     V10_THEMES.forEach(function (t) {
       var b = el('button', 'v10-theme-card' + (v10Theme === t[0] ? ' on' : ''));
       b.type = 'button';
@@ -18436,7 +19137,7 @@ var TripStore = (function () {
     return sec;
   }
   function v10PickTheme(t) {
-    if (['camp', 'airport', 'worldmap', 'passport'].indexOf(t) < 0) { return; }
+    if (['camp', 'airport', 'worldmap', 'passport', 'nightmarket', 'hanoksnow', 'coasttrain', 'cityskyline'].indexOf(t) < 0) { return; }
     v10SaveTheme(t);
     all('[data-home-theme]').forEach(function (b) {
       var on = b.getAttribute('data-home-theme') === t;
@@ -26233,7 +26934,7 @@ function initV1021() {
   /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
   v1021SetAISaveVisible(false);
   if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27.1'; } } catch (eV) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.28'; } } catch (eV) { /* 무시 */ }
   try {
     window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
   } catch (eX) { /* 무시 */ }
@@ -27599,7 +28300,7 @@ function v1024DiyBuildModal() {
   DIY_PALETTE.forEach(function (c) { pal += '<button type="button" class="diy-sw" data-diy-color="' + c + '" style="background:' + c + '" aria-label="색 ' + c + '"></button>'; });
   m.innerHTML =
     '<div class="modal-panel diy-panel">' +
-      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.27.1</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
+      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.28</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
       '<button type="button" class="modal-close" id="diy-close" aria-label="닫기">×</button></div>' +
       '<div id="diy-body">' +
         '<div class="diy-row">' +
@@ -29168,7 +29869,7 @@ function v1026DecorateHome() {
     var home = byId('hh-view-home');
     if (!home) { return; }
     var theme = String(v10Theme || 'camp');
-    var sel = theme === 'airport' ? '.hh-air-top' : (theme === 'worldmap' ? '.hh-wm-top' : (theme === 'passport' ? '.hh-pp-top' : '.hh-camp-top'));
+    var sel = theme === 'airport' ? '.hh-air-top' : (theme === 'worldmap' ? '.hh-wm-top' : (theme === 'passport' ? '.hh-pp-top' : ((typeof V10_HD_THEMES !== 'undefined' && V10_HD_THEMES[theme]) ? '.hh-hd-top' : '.hh-camp-top')));
     var slot = home.querySelector(sel);
     if (!slot) { return; }
     var info = xpLevelInfo(xpState.total);
@@ -29827,7 +30528,7 @@ function initV1026() {
   try { v1026LoadFavLists(); } catch (e0) { /* 무시 */ }
   try { v1026SanitizeFavLists(); } catch (e1) { /* 무시 */ }
   try { v1026EnsureListSheetDom(); } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27.1'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.28'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1026 = {
       decorateHome: v1026DecorateHome,
@@ -31269,10 +31970,10 @@ function initV1027() {
     var at0 = byId('app-toast');
     if (at0) { at0.addEventListener('click', function () { at0.hidden = true; }); }
   } catch (eTm) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.27.1'; } } catch (e13) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.28'; } } catch (e13) { /* 무시 */ }
   try {
     window.__tp1027 = {
-      version: 'v10.27.1',
+      version: 'v10.28',
       theme: function () { return V1027.theme; },
       setTheme: function (t) { return v1027SetTheme(t, true); },
       sheet: function () { var m = v1027SheetMetrics(); return { mode: m.mode, h: V1027.sheetH, minH: m.minH, midH: m.midH, maxH: m.maxH, navH: m.navH }; },
@@ -31311,6 +32012,854 @@ function initV1027() {
       fixFavCats: v1027FixFavCats
     };
   } catch (e14) { /* 무시 */ }
+}
+
+/* ========================================================================
+   v10.28: 5종 UI 스타일 · [+ 등록 ▾] 드롭다운 · [!] 설명 토글 · E~H HD 홈 테마 · 일정 공유하기
+   ======================================================================== */
+var V1028_STYLES = [
+  ['toss', '토스', '여백·단정 · 블루'],
+  ['naver', '네이버 지도', '익숙함 · 지도 중심'],
+  ['kakao', '카카오', '친근 · 고대비'],
+  ['yanolja', '야놀자', '경쾌 · 여행 특화'],
+  ['yeogi', '여기어때', '세련 · 에디토리얼']
+];
+var V1028_STYLE_KEY = 'tp_ui_style';
+var V1028_SHARE_MAX = 12000;
+var V1028 = { style: 'toss', shareScope: 'day', shared: null, lastLink: '', lastText: '', lastPayload: null, addOpen: false, noNativeShare: false, kb: false, kakaoAutoDark: false };
+var V10_HD_THEMES = {
+  nightmarket: { file: 'theme-e-nightmarket.webp', en: 'NIGHT MARKET', line: '야간 먹방 투어' },
+  hanoksnow: { file: 'theme-f-hanoksnow.webp', en: 'WINTER VILLAGE', line: '눈 내리는 겨울 여행' },
+  coasttrain: { file: 'theme-g-coasttrain.webp', en: 'SUNSET TRAIN', line: '노을 해안 열차 출발' },
+  cityskyline: { file: 'theme-h-cityskyline.webp', en: 'WORLD SKYLINE', line: '어디든 떠나는 도시 여행' }
+};
+function v1028Esc(s) {
+  return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/* ========================================================================
+   1) 5종 UI 스타일 (localStorage: tp_ui_style)
+   ======================================================================== */
+function v1028ReadStyle() {
+  try {
+    var s = localStorage.getItem(V1028_STYLE_KEY);
+    return V1028_STYLES.some(function (x) { return x[0] === s; }) ? s : 'toss';
+  } catch (e0) { return 'toss'; }
+}
+function v1028SyncStyleBtns() {
+  all('[data-v28-style-btn]').forEach(function (b) {
+    var on = b.getAttribute('data-v28-style-btn') === V1028.style;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('on', on);
+  });
+}
+function v1028ApplyStyle(key, persist, quiet) {
+  if (!V1028_STYLES.some(function (x) { return x[0] === key; })) { key = 'toss'; }
+  V1028.style = key;
+  var root = doc.documentElement;
+  root.setAttribute('data-v28-style', key);
+  V1028_STYLES.forEach(function (x) { root.classList.toggle('v28-s-' + x[0], x[0] === key); });
+  if (persist) { try { localStorage.setItem(V1028_STYLE_KEY, key); } catch (e0) { /* 무시 */ } }
+  v1028SyncStyleBtns();
+  return key;
+}
+function v1028SetStyle(key, quiet) {
+  if (!V1028_STYLES.some(function (x) { return x[0] === key; })) { return V1028.style; }
+  var prev = V1028.style;
+  v1028ApplyStyle(key, true);
+  var f = V1028_STYLES.filter(function (x) { return x[0] === key; })[0];
+  if (key === 'kakao' && prev !== 'kakao') {
+    try {
+      if (V1027.theme !== 'dark') {
+        v1027ApplyTheme('dark', true);
+        V1028.kakaoAutoDark = true;
+        if (!quiet) { showToast('🎨 카카오 스타일 · 고대비 다크로 맞췄어요', 2000); }
+      } else if (!quiet) { showToast('🎨 화면 스타일 · 카카오', 1500); }
+    } catch (e1) { /* 무시 */ }
+  } else if (prev === 'kakao' && V1028.kakaoAutoDark && key !== 'kakao') {
+    try { if (V1027.theme === 'dark') { v1027ApplyTheme('light', true); } } catch (e2) { /* 무시 */ }
+    V1028.kakaoAutoDark = false;
+    if (!quiet) { showToast('🎨 화면 스타일 · ' + (f ? f[1] : key), 1500); }
+  } else if (!quiet) {
+    showToast('🎨 화면 스타일 · ' + (f ? f[1] : key), 1500);
+  }
+  return V1028.style;
+}
+function v1028InjectSettings() {
+  var body = byId('editor-body');
+  if (!body) { return; }
+  if (byId('as-sec-uistyle')) { v1028SyncStyleBtns(); return; }
+  var cur = byId('as-sec-uitheme');
+  var anchor = cur ? cur.nextSibling : byId('as-sec-theme');
+  var sec = doc.createElement('section');
+  sec.className = 'as-card v28-style-sec';
+  sec.id = 'as-sec-uistyle';
+  var h = '<h3>🎨 화면 스타일 (5종)</h3>' +
+    '<p class="as-sub">토스·네이버 지도·카카오·야놀자·여기어때처럼 앱마다 다른 검색창·카드·버튼·드롭다운·도움말로 통째로 바꿔요. 누르는 즉시 적용되고 이 기기에 저장돼요.</p>' +
+    '<div class="v28-style-grid" role="group" aria-label="화면 스타일 5종">';
+  V1028_STYLES.forEach(function (x) {
+    h += '<button type="button" class="v28-style-card" data-v28-style-btn="' + x[0] + '" aria-pressed="false">' +
+      '<span class="v28-sc-prev p-' + x[0] + '" aria-hidden="true"><i></i><i></i></span>' +
+      '<span class="v28-sc-tx"><b>' + v1028Esc(x[1]) + '</b><small>' + v1028Esc(x[2]) + '</small></span></button>';
+  });
+  h += '</div>';
+  sec.innerHTML = h;
+  if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(sec, anchor); }
+  else { body.appendChild(sec); }
+  v1028SyncStyleBtns();
+}
+var _v1028OrigOpenAppSettings = openAppSettings;
+openAppSettings = function () {
+  var r = _v1028OrigOpenAppSettings.apply(this, arguments);
+  try { v1028InjectSettings(); } catch (e0) { /* 무시 */ }
+  return r;
+};
+
+/* ========================================================================
+   2) [+ 등록 ▾] 드롭다운 (장소 검색 · 계획표 사진 · 장소 사진 · AI 추천)
+   ======================================================================== */
+function v1028BuildAddDd() {
+  var app = byId('app');
+  if (!app) { return; }
+  var chips = byId('v27-chips');
+  var setupBtn = byId('trip-setup-btn');
+  var aiBar = byId('ai-bar');
+  if (aiBar && aiBar.parentNode) {
+    var holder = byId('v28-hidden-ai');
+    if (!holder) { holder = doc.createElement('div'); holder.id = 'v28-hidden-ai'; holder.hidden = true; holder.style.display = 'none'; app.appendChild(holder); }
+    holder.appendChild(aiBar);
+    aiBar.style.setProperty('display', 'none', 'important');
+  }
+  if (setupBtn) {
+    var tt = setupBtn.querySelector('.tb-pill-t');
+    if (tt) { tt.textContent = '등록'; }
+    if (!setupBtn.querySelector('.v28-caret')) {
+      var ca = doc.createElement('span');
+      ca.className = 'v27-caret v28-caret'; ca.setAttribute('aria-hidden', 'true'); ca.textContent = '▾';
+      setupBtn.appendChild(ca);
+    }
+    setupBtn.classList.add('v28-add-btn');
+    setupBtn.setAttribute('aria-label', '장소·일정 추가 메뉴 열기');
+    setupBtn.setAttribute('aria-haspopup', 'true');
+    setupBtn.setAttribute('aria-expanded', 'false');
+    setupBtn.setAttribute('aria-controls', 'v28-add-dd');
+    setupBtn.onclick = function (ev) {
+      if (ev && ev.preventDefault) { ev.preventDefault(); }
+      if (ev && ev.stopPropagation) { ev.stopPropagation(); }
+      v1028ToggleAddDd();
+    };
+  }
+  if (byId('v28-add-dd')) { return; }
+  var dd = doc.createElement('div');
+  dd.id = 'v28-add-dd'; dd.className = 'v28-add-dd';
+  dd.setAttribute('role', 'menu'); dd.setAttribute('aria-label', '장소·일정 추가'); dd.hidden = true;
+  var items = [
+    ['search', '🔍', '장소 검색 · 직접 추가', '검색 후 즐겨찾기·일정 저장'],
+    ['ocr', '📷', '계획표 사진 자동 입력', '일정표 캡처 → DAY별 자동 등록'],
+    ['photo', '🗂️', '장소 사진 불러오기', '맛집·명소 캡처 → 이름·주소 추출'],
+    ['ai', '✨', 'AI 추천 붙여넣기', 'ChatGPT·Gemini 답변 자동 정리']
+  ];
+  var ih = '';
+  items.forEach(function (it) {
+    ih += '<button type="button" class="v28-dd-item" role="menuitem" data-v28-add="' + it[0] + '">' +
+      '<span class="v28-dd-ic" aria-hidden="true">' + it[1] + '</span>' +
+      '<span class="v28-dd-tx"><b>' + it[2] + '</b><small>' + it[3] + '</small></span></button>';
+  });
+  dd.innerHTML = ih;
+  if (chips && chips.parentNode === app) { app.insertBefore(dd, chips.nextSibling); }
+  else { app.appendChild(dd); }
+  dd.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-v28-add]') : null;
+    if (!b) { return; }
+    var kind = b.getAttribute('data-v28-add');
+    v1028CloseAddDd();
+    v1028OpenAdd(kind);
+  });
+}
+function v1028ToggleAddDd(force) {
+  var dd = byId('v28-add-dd');
+  var btn = byId('trip-setup-btn');
+  if (!dd) { return false; }
+  var on = (typeof force === 'boolean') ? force : dd.hidden;
+  dd.hidden = !on;
+  V1028.addOpen = on;
+  if (btn) { btn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  if (on) {
+    try { if (typeof v1027ClosePlanBar === 'function') { v1027ClosePlanBar(); } } catch (e0) { /* 무시 */ }
+    try { if (typeof v1027CloseDayDd === 'function') { v1027CloseDayDd(); } } catch (e1) { /* 무시 */ }
+  }
+  return on;
+}
+function v1028CloseAddDd() { return v1028ToggleAddDd(false); }
+function v1028OpenAdd(kind) {
+  if (kind === 'search') {
+    try { openSetup(); } catch (e0) { /* 무시 */ }
+    setTimeout(function () { try { var q = byId('s-place-q'); if (q) { q.focus(); } } catch (e1) { /* 무시 */ } }, 240);
+  } else if (kind === 'ocr') {
+    try { openOcr(); } catch (e2) { /* 무시 */ }
+  } else if (kind === 'photo') {
+    try { openFavPhotoImport(); } catch (e3) { /* 무시 */ }
+  } else if (kind === 'ai') {
+    try { openAIPaste(); } catch (e4) { /* 무시 */ }
+  }
+  return kind;
+}
+
+/* ========================================================================
+   3) 모달 헤더 [!] 도움말 토글
+   ======================================================================== */
+function v1028ToggleHelp(btn) {
+  if (!btn) { return null; }
+  var pid = btn.getAttribute('data-v28-help');
+  var p = pid ? byId(pid) : null;
+  if (!p) { return null; }
+  var open = !!p.hidden;
+  p.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.classList.toggle('on', open);
+  return open;
+}
+function v1028WireHelp() {
+  all('[data-v28-help]').forEach(function (b) {
+    if (b.getAttribute('data-v28-wired') === '1') { return; }
+    b.setAttribute('data-v28-wired', '1');
+    b.addEventListener('click', function (ev) {
+      if (ev && ev.preventDefault) { ev.preventDefault(); }
+      if (ev && ev.stopPropagation) { ev.stopPropagation(); }
+      v1028ToggleHelp(b);
+    });
+  });
+}
+function v1028ResetHelp(root) {
+  if (!root) { return; }
+  Array.prototype.slice.call(root.querySelectorAll('.v28-help')).forEach(function (p) { p.hidden = true; });
+  Array.prototype.slice.call(root.querySelectorAll('.v28-help-btn')).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); b.classList.remove('on'); });
+}
+
+/* ========================================================================
+   4) 검색창 포커스 + 모바일 키보드: 떠 있는 하단 바 숨김
+   ======================================================================== */
+function v1028SyncKb() {
+  var app = byId('app');
+  if (!app) { return false; }
+  var active = false;
+  try {
+    var ae = doc.activeElement;
+    active = !!(ae && (ae.id === 'v27-q' || (ae.closest && ae.closest('#v27-search'))));
+  } catch (e0) { active = false; }
+  var kb = false;
+  try { var vv = window.visualViewport; if (vv) { kb = (window.innerHeight - vv.height) > 120; } } catch (e1) { kb = false; }
+  var touchish = false;
+  try { touchish = (window.innerWidth <= 560) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e2) { touchish = false; }
+  var on = !!(active && (kb || touchish));
+  app.classList.toggle('v28-kb', on);
+  V1028.kb = on;
+  return on;
+}
+
+/* ========================================================================
+   5) E~H HD 픽셀 홈 테마 (기존 A~D 의 hh-camp-body 재사용)
+   ======================================================================== */
+function v10ThemeHdHtml(key) {
+  var cfg = V10_HD_THEMES[key];
+  if (!cfg) { return v10ThemeCampHtml(); }
+  var main = v10MainTrip();
+  var st = main ? v10StatusOf(main) : null;
+  var camp = v10ThemeCampHtml();
+  var idx = camp.indexOf('<div class="hh-camp-body">');
+  var body = idx >= 0 ? camp.slice(idx) : '';
+  body = body.replace('class="hh-camp-body"', 'class="hh-hd-body"');
+  var dday = st ? ' · ' + escHtml(st.badge) : '';
+  var h = '';
+  h += '<div class="hh-body-hd hh-hd-' + key + '" data-home-body="' + key + '">';
+  h += '<div class="hh-hd-banner">';
+  h += '<img class="hh-hd-bg" src="assets/pixel/bg/' + cfg.file + '" alt="' + escAttr(cfg.en) + '" draggable="false">';
+  h += '<div class="hh-hd-top v26-hh-slot" data-v26-theme="' + key + '"></div>';
+  h += '<div class="hh-hd-plate"><small>' + escHtml(cfg.en) + dday + '</small><b>' + escHtml(cfg.line) + '</b></div>';
+  h += '</div>';
+  h += body;
+  h += '</div>';
+  return h;
+}
+
+/* ========================================================================
+   6) 일정 공유하기 — 텍스트 · #share= 링크 · .json · 공유받은 일정 새 플랜 불러오기
+   ======================================================================== */
+var V1028_KIND_LABEL = { stay: '숙소', food: '맛집', sight: '명소', other: '일정', flight: '항공', shop: '쇼핑', move: '교통' };
+function v1028KindLabel(k) { return V1028_KIND_LABEL[k] || '일정'; }
+function v1028SharePayload(scope) {
+  scope = (scope === 'all') ? 'all' : 'day';
+  var days = Array.isArray(DATA.days) ? DATA.days : [];
+  var cur = Math.max(0, Math.min(Math.max(days.length - 1, 0), Number(state.day) || 0));
+  var picked = scope === 'all' ? days : (days[cur] ? [days[cur]] : []);
+  var outDays = picked.map(function (d) {
+    var steps = Array.isArray(d && d.steps) ? d.steps : [];
+    return {
+      tab: String((d && d.tab) || '').slice(0, 20),
+      title: String((d && d.title) || '').slice(0, 40),
+      steps: steps.map(function (s) {
+        var o = { t: String((s && s.title) || '').slice(0, 80), k: (s && s.kind) || 'other' };
+        if (s && s.time) { o.tm = String(s.time).slice(0, 20); }
+        if (s && s.place) { o.p = String(s.place).slice(0, 100); }
+        if (s && s.note) { o.n = String(s.note).slice(0, 140); }
+        var g = v10Geo(s && s.geo);
+        if (g) { o.g = [Math.round(g[0] * 1e5) / 1e5, Math.round(g[1] * 1e5) / 1e5]; }
+        if (s && s.kakaoCat) { o.c = String(s.kakaoCat).slice(0, 60); }
+        return o;
+      }).filter(function (o) { return !!o.t; })
+    };
+  });
+  return {
+    app: 'travel-prep', kind: 'share', v: 1, scope: scope,
+    title: String(DATA.title || '').slice(0, 40), region: String(DATA.region || '').slice(0, 20),
+    depart: validYMD(DATA.depart) ? DATA.depart : '', ret: validYMD(DATA.ret) ? DATA.ret : '',
+    people: String(DATA.people || '').slice(0, 30),
+    day: scope === 'day' ? (cur + 1) : 0,
+    days: outDays, at: Date.now()
+  };
+}
+function v1028ShareText(payload) {
+  if (!payload) { payload = v1028SharePayload(V1028.shareScope); }
+  var lines = [];
+  var head = '🗺 ' + (payload.title || payload.region || '여행 일정');
+  if (payload.depart && payload.ret) { head += ' · ' + payload.depart + ' ~ ' + payload.ret; }
+  if (payload.people) { head += ' · ' + payload.people; }
+  lines.push(head);
+  (payload.days || []).forEach(function (d, i) {
+    lines.push('');
+    lines.push('📅 ' + (d.tab ? d.tab + (d.title ? ' · ' + d.title : '') : ('DAY ' + (i + 1) + (d.title ? ' · ' + d.title : ''))));
+    if (!d.steps.length) { lines.push('  · 아직 등록된 장소가 없어요'); return; }
+    d.steps.forEach(function (s, j) {
+      var row = (j + 1) + '. ' + (s.tm ? s.tm + ' ' : '') + s.t + ' [' + v1028KindLabel(s.k) + ']';
+      if (s.p) { row += ' · ' + s.p; }
+      if (s.n) { row += ' · 메모: ' + s.n; }
+      lines.push(row);
+      if (s.g) { lines.push('   🗺 https://www.google.com/maps/search/?api=1&query=' + s.g[0] + ',' + s.g[1]); }
+    });
+  });
+  lines.push('');
+  lines.push('✈ 여행 플래너 일정 공유');
+  return lines.join('\n');
+}
+function v1028B64UrlEncode(str) {
+  var bytes = new TextEncoder().encode(String(str));
+  var bin = '';
+  for (var i = 0; i < bytes.length; i += 1) { bin += String.fromCharCode(bytes[i]); }
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function v1028B64UrlDecode(s) {
+  s = String(s || '').replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');
+  while (s.length % 4) { s += '='; }
+  var bin = atob(s);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i += 1) { bytes[i] = bin.charCodeAt(i); }
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function v1028ShareLink(scope) {
+  var p = v1028SharePayload(scope);
+  var enc = v1028B64UrlEncode(JSON.stringify(p));
+  var base = location.origin + location.pathname;
+  var url = base + '#share=' + enc;
+  return { url: url, length: url.length, tooLong: url.length > V1028_SHARE_MAX, encoded: enc };
+}
+function v1028SanitizeShared(obj) {
+  if (!obj || typeof obj !== 'object' || obj.kind !== 'share' || obj.app !== 'travel-prep') { return null; }
+  if (!Array.isArray(obj.days) || !obj.days.length || obj.days.length > 31) { return null; }
+  function clean(v, n) { return String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n); }
+  var days = [];
+  obj.days.forEach(function (d, di) {
+    if (!d || typeof d !== 'object') { return; }
+    var steps = [];
+    (Array.isArray(d.steps) ? d.steps : []).slice(0, 60).forEach(function (s) {
+      if (!s || typeof s !== 'object') { return; }
+      var title = clean(s.t, 80);
+      if (!title) { return; }
+      var kind = ['stay', 'food', 'sight', 'other', 'flight', 'shop', 'move'].indexOf(s.k) >= 0 ? s.k : 'other';
+      var geo = null;
+      if (Array.isArray(s.g) && s.g.length === 2) {
+        var la = Number(s.g[0]), ln = Number(s.g[1]);
+        if (isFinite(la) && isFinite(ln) && Math.abs(la) <= 90 && Math.abs(ln) <= 180) { geo = [Math.round(la * 1e5) / 1e5, Math.round(ln * 1e5) / 1e5]; }
+      }
+      var step = {
+        title: title, kind: kind, meal: null, geo: geo, mode: 'walk', move: null,
+        time: clean(s.tm, 20), note: clean(s.n, 140), place: clean(s.p, 100),
+        gmap: geo ? { href: mapsHref(geo) } : null, fromSearch: true
+      };
+      var kc = clean(s.c, 60);
+      if (kc) { step.kakaoCat = kc; }
+      steps.push(step);
+    });
+    days.push({
+      tab: clean(d.tab, 20) || ('DAY ' + (di + 1)), title: clean(d.title, 40),
+      origin: '출발 지점', hidden_origin: null, steps: steps
+    });
+  });
+  if (!days.length) { return null; }
+  return {
+    title: clean(obj.title, 40), region: clean(obj.region, 20),
+    depart: validYMD(obj.depart) ? obj.depart : '', ret: validYMD(obj.ret) ? obj.ret : '',
+    people: clean(obj.people, 30), days: days
+  };
+}
+function v1028EnsureShareModal() {
+  if (!byId('v28-share-modal')) {
+    var d = doc.createElement('div');
+    d.className = 'modal v28-share-modal'; d.id = 'v28-share-modal';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'v28share-h');
+    d.innerHTML =
+      '<div class="modal-panel v28-share-panel">' +
+        '<div class="modal-head"><div><p class="setup-kicker">SHARE ITINERARY</p><h2 id="v28share-h">📤 일정 공유하기</h2></div>' +
+        '<div class="v28-mtools"><button type="button" class="v28-help-btn" id="v28share-help-btn" data-v28-help="v28share-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="v28share-help">!</button>' +
+        '<button type="button" class="modal-close" id="v28share-close" aria-label="닫기">×</button></div></div>' +
+        '<div class="v28-help" id="v28share-help" hidden>' +
+          '<div class="v28-help-head"><b>💡 사용 방법</b><span>! 다시 누르면 닫혀요</span></div>' +
+          '<ol class="v28-help-steps">' +
+            '<li><b>현재 DAY만</b> 또는 <b>전체 플랜</b> 중 공유할 범위를 골라요.</li>' +
+            '<li><b>[텍스트 복사 · 공유]</b>로 카카오톡·문자에 붙여넣거나, <b>[공유 링크 복사]</b>로 링크를 보내요.</li>' +
+            '<li>링크를 받은 사람이 열면 <b>공유받은 일정</b>이 새 플랜으로 추가돼요. 기존 플랜은 덮어쓰지 않아요.</li>' +
+          '</ol>' +
+          '<p class="v28-help-priv">🔒 제목·날짜·장소 이름·좌표만 담겨요. 로그인 정보·이메일·설정은 링크에 넣지 않아요.</p>' +
+        '</div>' +
+        '<div class="v28-share-scope" role="group" aria-label="공유 범위">' +
+          '<button type="button" class="v28-scope-btn" data-v28-scope="day" aria-pressed="true">📅 현재 DAY만</button>' +
+          '<button type="button" class="v28-scope-btn" data-v28-scope="all" aria-pressed="false">🗂 전체 플랜</button>' +
+        '</div>' +
+        '<p class="v28-share-sum" id="v28share-sum" role="status"></p>' +
+        '<div class="v28-share-preview" id="v28share-preview" aria-label="공유 텍스트 미리보기"></div>' +
+        '<div class="v28-share-acts">' +
+          '<button type="button" class="px-btn primary v28-share-act" id="v28share-copy">📋 텍스트 복사 · 공유</button>' +
+          '<button type="button" class="px-btn v28-share-act" id="v28share-link">🔗 공유 링크 복사</button>' +
+          '<button type="button" class="px-btn v28-share-act" id="v28share-json">⬇️ .json 파일로 저장</button>' +
+          '<label class="px-btn v28-share-act v28-share-filelab" for="v28share-file">📥 공유받은 .json 불러오기<input type="file" id="v28share-file" class="v28-share-file" accept="application/json,.json" aria-label="공유받은 일정 json 파일 고르기"></label>' +
+        '</div>' +
+        '<p class="v28-share-msg" id="v28share-msg" role="status" aria-live="polite"></p>' +
+      '</div>';
+    doc.body.appendChild(d);
+    d.addEventListener('click', function (ev) { if (ev.target === d) { v1028CloseShare(); } });
+  }
+  if (!byId('v28-share-import')) {
+    var im = doc.createElement('div');
+    im.className = 'modal v28-share-import-modal'; im.id = 'v28-share-import';
+    im.setAttribute('role', 'dialog'); im.setAttribute('aria-modal', 'true'); im.setAttribute('aria-labelledby', 'v28si-h');
+    im.innerHTML =
+      '<div class="modal-panel v28-si-panel">' +
+        '<div class="modal-head"><div><p class="setup-kicker">SHARED ITINERARY</p><h2 id="v28si-h">📥 공유받은 일정이 도착했어요</h2></div>' +
+        '<button type="button" class="modal-close" id="v28si-x" aria-label="닫기">×</button></div>' +
+        '<div class="v28-si-card" id="v28si-card"></div>' +
+        '<p class="v28-si-q" id="v28si-q">공유받은 일정을 새 플랜으로 추가할까요?</p>' +
+        '<p class="v28-si-note" id="v28si-note"></p>' +
+        '<div class="v28-si-acts"><button type="button" class="px-btn primary big" id="v28si-ok">불러오기</button><button type="button" class="px-btn big" id="v28si-no">닫기</button></div>' +
+        '<p class="v28-si-msg" id="v28si-msg" role="status" aria-live="polite"></p>' +
+      '</div>';
+    doc.body.appendChild(im);
+    im.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t === im) { v1028CloseShareImport(); return; }
+      if (!t || !t.closest) { return; }
+      if (t.closest('#v28si-ok')) { v1028ImportShared(); return; }
+      if (t.closest('#v28si-no') || t.closest('#v28si-x')) { v1028CloseShareImport(); }
+    });
+  }
+}
+function v1028WireShare() {
+  v1028EnsureShareModal();
+  var modal = byId('v28-share-modal');
+  if (modal && modal.getAttribute('data-v28-wired') !== '1') {
+    modal.setAttribute('data-v28-wired', '1');
+    modal.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) { return; }
+      if (t.closest('#v28share-close')) { v1028CloseShare(); return; }
+      var sb = t.closest('[data-v28-scope]');
+      if (sb) { v1028SetShareScope(sb.getAttribute('data-v28-scope')); return; }
+      if (t.closest('#v28share-copy')) { v1028ShareCopy(); return; }
+      if (t.closest('#v28share-link')) { v1028ShareLinkCopy(); return; }
+      if (t.closest('#v28share-json')) { v1028ShareJsonDownload(); }
+    });
+    var fi = byId('v28share-file');
+    if (fi) { fi.addEventListener('change', function () { var f = fi.files && fi.files[0]; if (f) { v1028ReadShareFile(f); } try { fi.value = ''; } catch (e0) { /* 무시 */ } }); }
+  }
+  v1028WireHelp();
+}
+function v1028RefreshShare() {
+  var p = v1028SharePayload(V1028.shareScope);
+  var text = v1028ShareText(p);
+  var pv = byId('v28share-preview');
+  if (pv) { pv.textContent = text; }
+  var sum = byId('v28share-sum');
+  if (sum) {
+    var nSteps = p.days.reduce(function (a, d) { return a + d.steps.length; }, 0);
+    var d0 = p.days[0] || null;
+    sum.textContent = (V1028.shareScope === 'all'
+      ? ('전체 플랜 · ' + p.days.length + '일 · 장소 ' + nSteps + '곳')
+      : ('DAY ' + (p.day || 1) + (d0 && d0.tab ? ' · ' + d0.tab : '') + ' · 장소 ' + nSteps + '곳')) +
+      ' — 링크·텍스트에 이 내용이 담겨요';
+  }
+  all('[data-v28-scope]').forEach(function (b) {
+    var on = b.getAttribute('data-v28-scope') === V1028.shareScope;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('on', on);
+  });
+  var msg = byId('v28share-msg');
+  if (msg) { msg.textContent = ''; }
+  V1028.lastText = text;
+  V1028.lastPayload = p;
+  return p;
+}
+function v1028OpenShare() {
+  v1028WireShare();
+  v1028ResetHelp(byId('v28-share-modal'));
+  V1028.shareScope = 'day';
+  v1028RefreshShare();
+  var m = byId('v28-share-modal');
+  m.classList.add('open');
+  try { syncInert(); navRecord(); } catch (e0) { /* 무시 */ }
+  try { holdFocus(m.querySelector('.modal-panel')); } catch (e1) { /* 무시 */ }
+  return true;
+}
+function v1028CloseShare() {
+  var m = byId('v28-share-modal');
+  if (!m) { return false; }
+  m.classList.remove('open');
+  try { syncInert(); } catch (e0) { /* 무시 */ }
+  try { navRecord(); } catch (e1) { /* 무시 */ }
+  return true;
+}
+function v1028SetShareScope(scope) {
+  V1028.shareScope = (scope === 'all') ? 'all' : 'day';
+  return v1028RefreshShare();
+}
+function v1028ShareCopy() {
+  var p = v1028RefreshShare();
+  var text = V1028.lastText;
+  var msg = byId('v28share-msg');
+  function done(ok, how) {
+    if (msg) {
+      msg.textContent = ok
+        ? (how === 'share' ? '📤 공유 창을 열었어요 — 카카오톡·문자를 골라 보내세요.' : '📋 공유 텍스트를 복사했어요 — 카카오톡·문자에 붙여넣어 보내세요.')
+        : '복사하지 못했어요. 미리보기를 길게 눌러 복사해 주세요.';
+    }
+    showToast(ok ? (how === 'share' ? '📤 공유 창을 열었어요' : '📋 공유 텍스트를 복사했어요') : '복사에 실패했어요', 2200);
+  }
+  if (typeof navigator.share === 'function' && V1028.noNativeShare !== true) {
+    try {
+      navigator.share({ title: (p.title || '여행 일정') + ' · 여행 플래너', text: text }).then(function () { done(true, 'share'); }, function (err) {
+        if (err && err.name === 'AbortError') { return; }
+        v1023CopyText(text).then(function (ok) { done(ok, 'copy'); });
+      });
+      return 'share';
+    } catch (e0) { /* 아래 복사로 */ }
+  }
+  v1023CopyText(text).then(function (ok) { done(ok, 'copy'); });
+  return 'copy';
+}
+function v1028ShareLinkCopy() {
+  var r = v1028ShareLink(V1028.shareScope);
+  var msg = byId('v28share-msg');
+  if (r.tooLong) {
+    V1028.lastLink = '';
+    if (msg) { msg.textContent = '⚠️ 일정이 길어 공유 링크가 너무 길어요(' + r.length.toLocaleString() + '자 > 12,000자). 텍스트 복사나 .json 저장을 써 주세요.'; }
+    showToast('⚠️ 공유 링크가 너무 길어요 · 텍스트나 .json으로 공유해 주세요', 2800);
+    return { ok: false, tooLong: true, length: r.length };
+  }
+  V1028.lastLink = r.url;
+  v1023CopyText(r.url).then(function (ok) {
+    if (msg) {
+      msg.textContent = ok
+        ? ('🔗 공유 링크를 복사했어요 (' + r.length.toLocaleString() + '자) — 받은 사람이 열면 새 플랜으로 불러와요.')
+        : ('공유 링크를 만들었어요 (' + r.length.toLocaleString() + '자). 복사가 막히면 길게 눌러 복사해 주세요.');
+    }
+    showToast(ok ? '🔗 공유 링크를 복사했어요' : '공유 링크를 만들었어요', 2200);
+  });
+  return { ok: true, tooLong: false, length: r.length, url: r.url };
+}
+function v1028ShareJsonDownload() {
+  var p = v1028RefreshShare();
+  var json = JSON.stringify(p, null, 1);
+  try {
+    var blob = new Blob([json], { type: 'application/json' });
+    var a = doc.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'travel-prep-share-' + String(p.title || 'trip').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 24) + '.json';
+    doc.body.appendChild(a);
+    a.click();
+    setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e0) { /* 무시 */ } }, 800);
+    var msg = byId('v28share-msg');
+    if (msg) { msg.textContent = '⬇️ .json 파일로 저장했어요 — 받는 사람은 [공유받은 .json 불러오기]로 열 수 있어요.'; }
+    showToast('⬇️ .json 파일로 저장했어요', 2200);
+    return true;
+  } catch (e1) { return false; }
+}
+function v1028ReadShareFile(file) {
+  if (!file) { return; }
+  var fr = new FileReader();
+  fr.onload = function () {
+    try {
+      var data = v1028SanitizeShared(JSON.parse(String(fr.result || '')));
+      if (!data) { showToast('공유 파일을 읽지 못했어요'); return; }
+      v1028CloseShare();
+      v1028ShowShareImport(data);
+    } catch (e0) { showToast('공유 파일을 읽지 못했어요'); }
+  };
+  fr.onerror = function () { showToast('파일을 열지 못했어요'); };
+  fr.readAsText(file, 'utf-8');
+}
+function v1028FreePlanSlot() {
+  try { v1017PlansNormalize(); } catch (e0) { /* 무시 */ }
+  var p = DATA.plans;
+  if (!p || !Array.isArray(p.slots)) { return -1; }
+  for (var i = 0; i < V1017_PLAN_SLOTS; i += 1) {
+    if (i === p.active) { continue; }
+    if (!v1017PlanSaved(i)) { return i; }
+  }
+  return -1;
+}
+function v1028ShowShareImport(data) {
+  v1028EnsureShareModal();
+  var card = byId('v28si-card');
+  card.textContent = '';
+  var title = doc.createElement('p'); title.className = 'v28-si-title';
+  title.textContent = '🗺 ' + (data.title || data.region || '공유된 여행');
+  card.appendChild(title);
+  var total = 0;
+  data.days.forEach(function (d) { total += d.steps.length; });
+  var metaBits = [];
+  if (data.depart && data.ret) { metaBits.push(data.depart + ' ~ ' + data.ret); }
+  metaBits.push(data.days.length + '일 · 장소 ' + total + '곳');
+  if (data.region) { metaBits.push(data.region); }
+  var meta = doc.createElement('p'); meta.className = 'v28-si-meta'; meta.textContent = metaBits.join(' · ');
+  card.appendChild(meta);
+  var list = doc.createElement('div'); list.className = 'v28-si-days';
+  data.days.forEach(function (d, i) {
+    var row = doc.createElement('div'); row.className = 'v28-si-day';
+    var b = doc.createElement('b');
+    b.textContent = 'DAY ' + (i + 1) + (d.tab ? ' · ' + d.tab : '') + (d.title ? ' · ' + d.title : '');
+    row.appendChild(b);
+    var span = doc.createElement('span');
+    span.textContent = d.steps.length
+      ? (d.steps.slice(0, 6).map(function (s) { return (s.time ? s.time + ' ' : '') + s.title; }).join(' / ') + (d.steps.length > 6 ? ' 외 ' + (d.steps.length - 6) + '곳' : ''))
+      : '등록된 장소 없음';
+    row.appendChild(span);
+    list.appendChild(row);
+  });
+  card.appendChild(list);
+  var msg = byId('v28si-msg'); if (msg) { msg.textContent = ''; }
+  var note = byId('v28si-note');
+  if (note) {
+    var free = v1028FreePlanSlot();
+    note.textContent = free >= 0
+      ? ('지금 쓰는 플랜은 그대로 두고, 비어 있는 「플랜 ' + (free + 1) + '」 슬롯에 새로 담아요.')
+      : '빈 플랜 슬롯(플랜 1~5)이 없어요 — 기존 플랜은 덮어쓰지 않아요.';
+  }
+  var m = byId('v28-share-import');
+  m.classList.add('open');
+  try { syncInert(); navRecord(); } catch (e0) { /* 무시 */ }
+  try { holdFocus(m.querySelector('.modal-panel')); } catch (e1) { /* 무시 */ }
+  return true;
+}
+function v1028CloseShareImport() {
+  var m = byId('v28-share-import');
+  if (!m) { return; }
+  m.classList.remove('open');
+  V1028.shared = null;
+  try { if (String(location.hash || '').indexOf('#share=') === 0) { history.replaceState(null, '', location.pathname + location.search); } } catch (e0) { /* 무시 */ }
+  try { syncInert(); navRecord(); } catch (e1) { /* 무시 */ }
+}
+function v1028ImportShared() {
+  var data = V1028.shared;
+  var msg = byId('v28si-msg');
+  if (!data) { if (msg) { msg.textContent = '불러올 공유 일정이 없어요.'; } return { ok: false, reason: 'empty' }; }
+  var idx = v1028FreePlanSlot();
+  if (idx < 0) {
+    if (msg) { msg.textContent = '빈 플랜 슬롯이 없어요(플랜 1~5 모두 사용 중). 기존 플랜은 덮어쓰지 않았어요. 하나를 비운 뒤 다시 불러와 주세요.'; }
+    return { ok: false, reason: 'no-slot' };
+  }
+  try {
+    v1017PlansNormalize();
+    var p = DATA.plans;
+    v1017SyncLegsToSlot(p.active);
+    p.slots[p.active].days = clone(DATA.days || []);
+    p.slots[p.active].at = Date.now();
+    var nm = String(data.title || '공유 일정').trim().slice(0, 16) || '공유 일정';
+    p.slots[idx] = { name: nm, days: clone(data.days), legs: {}, at: Date.now() };
+    p.active = idx;
+    var target = p.slots[idx];
+    DATA.days = clone(target.days);
+    delete target.days;
+    if (!Array.isArray(DATA.days) || !DATA.days.length) { DATA.days = clone(data.days); }
+    DAYS = DATA.days;
+    if (data.title) { DATA.title = data.title; }
+    if (data.region) { DATA.region = data.region; }
+    if (data.depart) { DATA.depart = data.depart; }
+    if (data.ret) { DATA.ret = data.ret; }
+    if (data.people) { DATA.people = data.people; }
+    DATA.registered = true;
+    var c = v10RegionCoord(DATA.region || DATA.title);
+    if (c) { DATA.center = c; }
+    legModes.legs = {};
+    try { store.set(KEY_LEG, legModes); } catch (eL) { /* 무시 */ }
+    state = { day: 0, step: -1 };
+    try { v1013AppliedDay = -1; } catch (eA) { /* 무시 */ }
+    commit();
+    try { if (hubOpen) { v10CloseHub(); } } catch (eH) { /* 무시 */ }
+    try { showTab('schedule'); } catch (eS) { /* 무시 */ }
+    try { if (typeof v1027SyncPlanLabel === 'function') { v1027SyncPlanLabel(); } } catch (eP) { /* 무시 */ }
+    try { if (typeof v1027SyncSheet === 'function') { v1027SyncSheet(); } } catch (eQ) { /* 무시 */ }
+  } catch (e0) {
+    if (msg) { msg.textContent = '불러오는 중 문제가 생겼어요 — 기존 플랜은 그대로예요.'; }
+    return { ok: false, reason: 'error', error: String(e0 && e0.message || e0) };
+  }
+  var slotNo = idx + 1;
+  V1028.shared = null;
+  try { var m = byId('v28-share-import'); if (m) { m.classList.remove('open'); } } catch (e1) { /* 무시 */ }
+  try { if (String(location.hash || '').indexOf('#share=') === 0) { history.replaceState(null, '', location.pathname + location.search); } } catch (e2) { /* 무시 */ }
+  try { syncInert(); navRecord(); } catch (e3) { /* 무시 */ }
+  showToast('📥 공유받은 일정을 플랜 ' + slotNo + '에 새로 담았어요', 2800);
+  return { ok: true, slot: idx, slotNo: slotNo, days: DAYS.length };
+}
+function v1028CheckShareHash() {
+  var h = '';
+  try { h = String(location.hash || ''); } catch (e0) { h = ''; }
+  if (h.indexOf('#share=') !== 0) { return false; }
+  var raw = h.slice(7);
+  var data = null;
+  try { data = v1028SanitizeShared(JSON.parse(v1028B64UrlDecode(raw))); } catch (e1) { data = null; }
+  if (!data) {
+    V1028.shared = null;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e2) { /* 무시 */ }
+    showToast('⚠️ 공유 링크를 읽지 못했어요 — 링크가 잘렸거나 오래된 형식이에요', 3000);
+    return false;
+  }
+  V1028.shared = data;
+  v1028ShowShareImport(data);
+  return true;
+}
+function v1028BuildShareBtn() {
+  var sticky = byId('stage-sticky') || doc.querySelector('#sheet .stage-sticky');
+  var tg = byId('stage-view-toggle');
+  if (!sticky || !tg || byId('v28-share-btn')) { return; }
+  var row = doc.createElement('div');
+  row.className = 'v28-sticky-row';
+  sticky.insertBefore(row, tg);
+  row.appendChild(tg);
+  var btn = doc.createElement('button');
+  btn.type = 'button'; btn.id = 'v28-share-btn'; btn.className = 'v28-share-btn';
+  btn.setAttribute('aria-label', '일정 공유하기');
+  btn.setAttribute('aria-haspopup', 'dialog');
+  btn.innerHTML = '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>공유</span>';
+  btn.addEventListener('click', function (ev) {
+    if (ev && ev.preventDefault) { ev.preventDefault(); }
+    v1028OpenShare();
+  });
+  row.appendChild(btn);
+}
+
+/* ========================================================================
+   7) 뒤로/닫기(Escape·뒤로가기)가 공유 모달도 알도록
+   ======================================================================== */
+var _v1028OrigCurrentModalId = currentModalId;
+currentModalId = function () {
+  if (byId('v28-share-import') && byId('v28-share-import').classList.contains('open')) { return 'v28-share-import'; }
+  if (byId('v28-share-modal') && byId('v28-share-modal').classList.contains('open')) { return 'v28-share-modal'; }
+  return _v1028OrigCurrentModalId();
+};
+var _v1028OrigTopLayer = topLayer;
+topLayer = function () {
+  if (byId('v28-share-import') && byId('v28-share-import').classList.contains('open')) { return 'v28-share-import'; }
+  if (byId('v28-share-modal') && byId('v28-share-modal').classList.contains('open')) { return 'v28-share-modal'; }
+  return _v1028OrigTopLayer();
+};
+var _v1028OrigCloseTopModal = closeTopModal;
+closeTopModal = function () {
+  if (byId('v28-share-import') && byId('v28-share-import').classList.contains('open')) { v1028CloseShareImport(); return true; }
+  if (byId('v28-share-modal') && byId('v28-share-modal').classList.contains('open')) { v1028CloseShare(); return true; }
+  return _v1028OrigCloseTopModal();
+};
+
+/* ========================================================================
+   8) 초기화
+   ======================================================================== */
+function initV1028() {
+  try { v1028ApplyStyle(v1028ReadStyle(), false); } catch (e0) { /* 무시 */ }
+  try { v1028BuildAddDd(); } catch (e1) { /* 무시 */ }
+  try { v1028WireShare(); } catch (e2) { /* 무시 */ }
+  try { v1028BuildShareBtn(); } catch (e3) { /* 무시 */ }
+  try { v1028WireHelp(); } catch (e4) { /* 무시 */ }
+  try {
+    var aux = byId('v26-aux');
+    if (aux) { aux.hidden = true; aux.style.setProperty('display', 'none', 'important'); }
+  } catch (e5) { /* 무시 */ }
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) { return; }
+    var sb = t.closest('[data-v28-style-btn]');
+    if (sb) { v1028SetStyle(sb.getAttribute('data-v28-style-btn')); return; }
+    if (t.closest('button[data-v27-theme]')) { V1028.kakaoAutoDark = false; }
+    if (t.closest('.modal-close')) {
+      var m = t.closest('.modal');
+      if (m) { v1028ResetHelp(m); }
+    }
+    if (byId('v28-add-dd') && !byId('v28-add-dd').hidden && !t.closest('#v28-add-dd') && !t.closest('#trip-setup-btn')) {
+      v1028CloseAddDd();
+    }
+    if (t.closest('#v27-plan-btn') || t.closest('#v27-day-btn')) { v1028CloseAddDd(); }
+  });
+  doc.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') { return; }
+    if (byId('v28-add-dd') && !byId('v28-add-dd').hidden) { v1028CloseAddDd(); }
+    if (byId('v28-share-import') && byId('v28-share-import').classList.contains('open')) { ev.stopPropagation(); v1028CloseShareImport(); }
+    else if (byId('v28-share-modal') && byId('v28-share-modal').classList.contains('open')) { ev.stopPropagation(); v1028CloseShare(); }
+  }, true);
+  doc.addEventListener('focusin', function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } });
+  doc.addEventListener('focusout', function () { setTimeout(function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } }, 40); });
+  window.addEventListener('resize', function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } });
+  try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } }); } } catch (e6) { /* 무시 */ }
+  window.addEventListener('hashchange', function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } });
+  setTimeout(function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } }, 80);
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.28'; } } catch (e7) { /* 무시 */ }
+  try {
+    window.__tp1028 = {
+      version: 'v10.28',
+      style: function () { return V1028.style; },
+      setStyle: function (k) { return v1028SetStyle(k, true); },
+      styles: V1028_STYLES.map(function (x) { return x[0]; }),
+      dd: function () {
+        var d = byId('v28-add-dd');
+        return {
+          exists: !!d, open: !!(d && !d.hidden),
+          items: d ? Array.prototype.map.call(d.querySelectorAll('[data-v28-add]'), function (b) { return b.textContent.replace(/\s+/g, ' ').trim(); }) : [],
+          kinds: d ? Array.prototype.map.call(d.querySelectorAll('[data-v28-add]'), function (b) { return b.getAttribute('data-v28-add'); }) : []
+        };
+      },
+      toggleDd: function () { return v1028ToggleAddDd(); },
+      closeDd: function () { return v1028CloseAddDd(); },
+      openAdd: v1028OpenAdd,
+      help: function (pid) { var p = byId(pid); return p ? !p.hidden : null; },
+      kb: function () {
+        var a = byId('app');
+        var pad = doc.querySelector('.pad'); var nav = byId('btabbar');
+        return { on: !!(a && a.classList.contains('v28-kb')), pad: pad ? getComputedStyle(pad).display : null, nav: nav ? getComputedStyle(nav).display : null };
+      },
+      syncKb: v1028SyncKb,
+      hdThemes: Object.keys(V10_HD_THEMES),
+      share: {
+        open: v1028OpenShare, close: v1028CloseShare,
+        scope: function () { return V1028.shareScope; }, setScope: v1028SetShareScope,
+        text: function (s) { return v1028ShareText(v1028SharePayload(s || V1028.shareScope)); },
+        payload: function (s) { return v1028SharePayload(s || V1028.shareScope); },
+        link: function (s) { return v1028ShareLink(s || V1028.shareScope); },
+        copy: v1028ShareCopy, linkCopy: v1028ShareLinkCopy, json: v1028ShareJsonDownload,
+        setNativeShare: function (on) { V1028.noNativeShare = !on; },
+        decode: function (enc) { try { return v1028SanitizeShared(JSON.parse(v1028B64UrlDecode(enc))); } catch (e0) { return null; } },
+        encode: function (obj) { return v1028B64UrlEncode(JSON.stringify(obj)); },
+        lastLink: function () { return V1028.lastLink; },
+        shared: function () { return V1028.shared; },
+        importShared: v1028ImportShared,
+        checkHash: v1028CheckShareHash,
+        freeSlot: v1028FreePlanSlot
+      }
+    };
+  } catch (e8) { /* 무시 */ }
 }
 
   function main() {
@@ -31361,6 +32910,7 @@ function initV1027() {
     initV1025();
     initV1026();
     initV1027();
+    initV1028();
   }
   main();
 }());
