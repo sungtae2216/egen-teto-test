@@ -430,3 +430,20 @@
 - **스크린샷**(`attachments/2026-12-27/`): `tp-v1032-winter-travel-proof.png` (3남×3여×10벌 합성 증거 시트) · `tp-v1032-live-travel-m.png` · `tp-v1032-live-travel-f.png` · `tp-v1032-live-ocr-clean-query.png`.
 - **패치/소스**: `work/travel-prep-build/patch_v1032.py` · `v1032/{v1032.css,v1032.js}` · `v1032/{gen_sheets_v1032.py,slice_v1032.py,compose_v1032.py,gen_data_v1032.py,make_proof_v1032.py}` · `v1032/v1032_variants.json` · 백업 `v1032/template_v1031.html.bak` · `v1032/sheets/*.png`(시트 4장) · `v1032/templates/*.png`(템플릿 20장) · `v1032/sprites/*.webp`(400).
 - **이미지 생성**: `images --edit refs/adult_{m_std,f_slim}_ref.png` 로 시트 4장(남 tA/tB · 여 tA/tB) 1회씩 생성(재시도 0 · `energy_exhausted` 없음), 자체 제작이라 별도 사진 출처 없음.
+
+## v10.32.1 (2026-12-27) — 💇 헤어 + 👕 옷 동시 착용 (런타임 턱선 합성 · 기존 1,400 스프라이트 그대로)
+
+- **버그 수정 (`#28251` "헤어 변경을 해도 기본머리로만 패션이 변경이되네")**: 스프라이트마다 머리와 옷이 한 장에 구워져 있고 선택값도 `charState.choice.sprite` 하나뿐이라, 헤어를 바꾼 뒤 패션·겨울·겨울 여행룩을 고르면 헤어가 기본 머리로 되돌아가던 문제.
+  - `charState.hair`(헤어 변신 스프라이트 id `…_h2~h4`, 기본 머리는 `''`)와 `charState.choice.sprite`(옷 스프라이트 id)를 **따로 저장** → 옷을 바꿔도 헤어 유지 · 헤어를 바꿔도 옷 유지 · `localStorage` 영속 · 새로고침 유지 · 클라우드 `character` 레코드에도 함께 저장(`normalizeCharRecord` 가 같은 인물의 헤어만 유효로 인정).
+  - 헤어 칩 클릭 → `setCharacter({ hair })` (옷 미변경) · 옷 칩 클릭 → `setCharacter({ sprite })` (헤어 미변경) · 다른 인물로 바꾸면(성별·나이·랜덤·기본 인물 선택) 헤어는 기본 머리로 초기화.
+- **런타임 턱선 합성 (`V10321` · 192×192 캔버스 · 기존 WebP 1,400개 변경 0)**:
+  - `[옷 스프라이트]`를 그린 뒤 행 `0..CHIN`(캐릭터별 턱끝 행 — v10.30·v10.32 합성과 같은 `CHIN_C` 40명 값)만 `[헤어 스프라이트]`로 교체 → 머리·헤어는 선택한 헤어, 턱선 아래 몸은 선택한 옷.
+  - key `${hairId}|${outfitId}` 메모리 캐시(dataURL PNG, 360개 상한) · 같은 합성 중복 방지 · `V1020.url` 래퍼 + `V1020.renderHtml` 내부 url 도 래퍼 경유 → **방 미리보기(130px) · 헤더 아바타 · 지도 핀 · DAY OOTD 카드 · 옷장 칩 썸네일(현재 헤어 반영 · 같은 인물 옷 30벌 미리 합성) · DIY 되돌리기**까지 전부 같은 그림.
+  - 기본 옷(인물 기본 스프라이트)일 때는 헤어 변신 스프라이트 자체가 '헤어+기본 옷'이라 합성 없이 그대로 사용.
+  - 옷장에 **"지금 코디"** 줄(`#v10321-now` · `💇 헤어` + `👕 옷` pill)과 헤어 칩 on 기준(`info.hair || baseId`) 추가.
+- **🧢 모자 규칙 (자르지 않음)**: 겨울 `w4`(비니) · `w9`(스키 고글), 패션 `m_40s_1_f7`(화이트 볼캡) · `f_30s_1_f2`(밀짚 썬햇)은 모자를 턱선에서 자르지 않고 옷 스프라이트를 그대로 표시(기본 머리 + 모자) + 칩 🧢 배지 + "모자 아이템은 기본 머리와 함께 표시돼요" 안내. 헤어 선택값은 그대로 유지되어 모자 없는 옷으로 돌아오면 자동으로 합성.
+- **이미지 생성 0 · 스프라이트 0 변경**: 새 WebP 없음 · `images` 호출 없음(`spr` 1,400개 원본 경로 직접 로드 192×192 전부 OK).
+- **버전·검증**: `APP_VERSION='v10.32.1'` · `DotChar.VERSION='v10.32.1'` · `version.json` `{"version":"v10.32.1","date":"2026-12-27","updatedAt":"2026-12-27 16:59"}`. `work/travel-prep-build/test_v10321.py` — **로컬 46/46 PASS** (A 7 · B 30 · C 6 · E 3) + v10.32 OCR 회귀 C 14/14 PASS · `make_proof_v10321.py` 3/3 PASS.
+- **스크린샷**(`attachments/2026-12-27/`): `tp-v10321-hair-outfit-proof.png` (2남+2여 × 기본머리+헤어 2종 × 패션 f1·겨울 w1·겨울 여행룩 t1·t5 = 48칸 합성 증거 시트) · `tp-v10321-hat-rule-proof.png` (모자 규칙 시트) · `tp-v10321-live-m-hair-combo.png` · `tp-v10321-live-f-hair-combo.png`.
+- **한계(정직하게)**: 여성 캐릭터의 턱 아래로 내려오는 긴 머리는 턱선 아래를 옷 스프라이트에서 가져오므로 — 겨울·겨울 여행룩은 기존 v10.30·v10.32 겨울 옷처럼 턱선에서 끝나고(합성된 상단만 선택 헤어), 패션 옷은 옷 스프라이트에 구워진 기본 머리 길이를 따라간다(머리카락 색·앞머리·정수리·포니테일 위치는 선택 헤어대로 바뀜). 턱 아래 머리카락까지 자동 분리·재합성은 색 분류 오차로 옷 침범이 생겨 이번 판에서는 넣지 않았다.
+- **패치/소스**: `work/travel-prep-build/patch_v10321.py` · `v10321/{v10321.css,v10321.js}` · `v10321/template_v1032.html.bak`(백업) · `make_proof_v10321.py` · `test_v10321.py`.
