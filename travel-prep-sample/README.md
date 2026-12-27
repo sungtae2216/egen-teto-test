@@ -365,6 +365,17 @@
 - **검증**: `work/travel-prep-build/test_v1026.py` — **로컬 119/119 · 라이브 119/119 PASS**(v10.25 76개 회귀 + K 헤더 4테마×390/375 11 + L 폴더 19 + M 장소 검색 13). 로그 `v1026/test_v1026_{local,live}.log`. 원본 백업 `template_v1026_backup.html`, 패치 `patch_v1026.py`, CSS/JS `v1026/v1026.css`·`v1026/v1026_fixes.js`.
 - **스크린샷**(`attachments/2026-12-26/`): `tp-v1026-live-home-passport.png` · `tp-v1026-live-home-camp.png` · `tp-v1026-live-fav-lists.png` · `tp-v1026-live-place-search.png` + `tp-v1026-live-home-{camp,passport,airport,worldmap}-{375,390}.png` · `tp-v1026-live-fav-lists-filter.png` · `tp-v1026-live-fav-lists-chips.png` · `tp-v1026-live-place-search-sheet.png` · `tp-v1026-live-settings-tabs.png` 등.
 
+## v10.30 (2026-12-27) — ❄️ 겨울 공용 옷장 파일럿 (체형 그룹 × 신규 겨울 여행옷 10종)
+
+- **체형 그룹별 공용 옷장 파일럿**: `bodyGroupId` 메타를 기존 20·30·40·50대 남·여 40명(기본 80 + 변신 520 = 600 엔트리)에 부여 — 성인 남 20명 = `adult_m_std`(성인 남성 기본 체형) · 성인 여 20명 = `adult_f_slim`(성인 여성 기본 체형). 그 밖의 40명(영유아·초등 저·10대·60·70대+)은 `bodyGroupId: ''`.
+- **신규 겨울 여행옷 10종 (기존 옷과 겹치지 않음)**: `w1_puffer` 아이보리 숏 푸퍼 · `w2_mustang` 브라운 시어링 무스탕 · `w3_duffle` 네이비 더플 코트·캐멀 체크 머플러 · `w4_fleece` 크림 셰르파 후리스·니트 비니 · `w5_tailored` (남)헤링본 울 블레이저·터틀넥/(여)크림 부클 트위드 자켓·롱부츠 · `w6_nordic` 노르딕 눈꽃 니트 · `w7_longcoat` 오트밀 롱 울코트·캐시미어 머플러 · `w8_vest` 올리브 퀼팅 패딩 조끼·후드티 · `w9_ski` 컬러블록 스키 아노락·비니·고글 · `w10_holiday` 버건디 케이블 니트·그린 체크 팬츠.
+  - 제작: 체형 그룹마다 1024px 기준 인물(m_30s_1·f_30s_1)로 `images` 시트 2장씩(5벌×2 = 총 4회 호출, 모두 성공) → `v1030/slice_v1030.py` 로 192×192 정렬 → `v1030/compose_v1030.py` 로 **얼굴 고정 합성**: 템플릿의 머리(피부·머리카락 색 분류 + 연결 성분)를 잘라내고 캐릭터의 턱끝 행까지 머리를 얹음 · 몸통은 턱끝~발밑(187행)에 맞춰 균등 스케일 · 목 피부색은 캐릭터 피부색에 맞춤 · 비니/고글(w4·w9)은 모자 레이어를 따로 분리해 캐릭터 머리 폭에 맞춰 스케일·착용(모자 쓰고 있던 5명은 옛 모자 제거) · 떠 있는 잔점은 최대 연결 성분만 남겨 제거.
+  - 카탈로그: `V1020_DATA.chars` 600 → **1000종**(기본 80 + 헤어 120 + 패션 400 + 겨울 공용 400 = 40명 × 10벌). 기존 600 스프라이트 파일은 그대로(수정 0).
+- **🏠 나의 공간 › 내 캐릭터 옷장에 `❄️ 겨울 공용 옷장 (10종)` 섹션 추가**: 배지 `체형 그룹 공용 · 같은 그룹 캐릭터 전부 착용 가능` · 지금 체형 그룹 표시 · 현재 캐릭터의 겨울옷 10칩(눌러 바로 착용 → `localStorage` 영속 · 새로고침 후 유지) · `↩ 기본 옷으로 되돌리기` 원터치 복귀 · 다른 캐릭터로 바꾸면 같은 그룹의 같은 10종이 그 얼굴로 그대로 열림 · 파일럿이 아닌 연령은 "준비 중" 안내.
+- **버전·검증**: `APP_VERSION='v10.30'` · `DotChar.VERSION='v10.30'` · `version.json` `{"version":"v10.30","date":"2026-12-27","updatedAt":"2026-12-27 13:00"}`. `work/travel-prep-build/test_v1030.py` — **로컬 53/53 · 라이브 53/53 PASS** (A 버전·배포물 7 · B 겨울 공용 옷장 18 · C OCR 정제 회귀 13 · D v10.28·v10.27.1 회귀 11 · E 375px 넘침 0·깨진 이미지 0·콘솔/CSP 0). 로그 `v1030/test_v1030_{local,live}.log`.
+- **스크린샷**(`attachments/2026-12-27/`): `tp-v1030-winter-pilot-proof.png` (3남+3여 얼굴 × 겨울옷 10종 파일럿 증명 그리드) · `tp-v1030-live-winter-m.png` · `tp-v1030-live-winter-f.png` · `tp-v1030-live-ocr-clean-query.png`.
+- **패치/소스**: `work/travel-prep-build/patch_v1030.py` · `v1030/v1030.{css,js}` · `v1030/{gen_sheets_v1030.py,slice_v1030.py,compose_v1030.py,gen_data_v1030.py}` · `v1030/v1030_variants.json` · 배포 스프라이트 `assets/pixel/chars_v1020/{m,f}_{20s,30s,40s,50s}_{1..5}_w{1..10}.webp` (400장).
+
 ## v10.29 (2026-12-27) — 50대 10명 얼굴 고정 옷장 완성(40/80명) · OCR 검색어 정제 · 제외 글자 인라인 수정
 
 - **50대 남 1~5번 · 50대 여 1~5번 (10명 · 변신 130종)**: 기존 50대 기본 스프라이트(`chars_v1020/{m,f}_50s_{1..5}.webp`, 192×192)를 1024px 흰 배경 ref 로 업스케일(`v1029/make_refs_v1029.py`, 1~2px 잔점은 가장 큰 연결 성분만 남겨 제거) → `images --edit` 시트 30장(`v1029/sheets/<base>_{fashionA,fashionB,hair}.png`, 1344×756) → `v1029/slice_v1029.py` 로 192×192 투명 WebP 130장(`{base}_f1~f10`, `{base}_h2~h4`). 얼굴·안경·수염·피부·헤어(기준) 고정, 옷/헤어만 변화.
