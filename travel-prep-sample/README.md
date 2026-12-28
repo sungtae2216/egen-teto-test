@@ -622,3 +622,42 @@
 
 - **스크린샷**(`attachments/2026-12-28/`): `tp-v10371-live-admin-settings.png`(설정 › 계정 카드 `● 로그인 중`+`🛠️ 관리자`·최근 접속·로그아웃 + `🛠️ 관리자 도구` 카드) · `tp-v10371-live-account-loggedin.png`(로그인 중 계정 카드) · `tp-v10371-live-admin-pass.png`(탑승권 `● 관리자 모드`) · `tp-v10371-live-admin-tools.png`(관리자 도구 카드) · `tp-v10371-live-account-guest.png`(게스트 계정 카드 + 간편 로그인 3종) · `tp-v10371-live-sso-kakao.png`(카카오 준비 중 안내 시트) · `tp-v10371-live-game-admin-settings.png`(🎮 게임형 설정 계정·관리자 카드) + 로컬 동일 세트 `tp-v10371-local-*.png`.
 - **패치/소스**: `work/travel-prep-build/patch_v10371.py` · `v10371_layer.js` · `v10371_layer.css` · `rebuild_v10371.py` · `test_v10371_admin_skip.py` · `v10371/template_v1037.html.bak`(백업) · `v10371/meta.json` · `v10371/test_v10371_{local,live}.log`.
+
+## v10.38 (2026-12-28) — 🗂️ 설정 4섹션 · 🖼️ 홈 테마 전체 배경(+I. 노을 해안도로 캠핑카) · 🧥 모듈러 100종 픽셀 기준점 정렬 · DIY 삭제
+
+- **① 설정 4섹션 재구성 (`#29285`, `v1038_layer.js` / `v1038_layer.css`)** — 기능·저장값 100% 유지, 화면만 4개 탭으로 정리:
+  - 상단 탭 2×2 (≤430px): **`👤 내 정보` · `🎨 테마·화면` · `🗺️ 여행·지도` · `⚙️ 사운드·앱`** — 기존 `v1025SettingsTab()` 그대로 사용, 그룹 4개(`as-group-me` · `as-group-visual` · `as-group-trip` · `as-group-manage`), 옛 `as-group-data` 는 빈 껍데기가 되어 제거.
+  - **`👤 내 정보`**: 계정/로그인 통합 카드(v10.37.1 그대로) → **🖼 프로필 사진** → **🪪 아이디 · 닉네임** → **💬 자기소개** → **🧥 캐릭터 꾸미기** → (관리자만) **`🛠️ 관리자 도구`**.
+    - 프로필 사진: 기기에서 고른 사진을 **144×144 센터 크롭 → JPEG DataURL(84%)** 로 줄여 `travel-prep:v1038:profile` 에 저장, 홈 헤더(`.v26-hh-av`) · 탑바(`#profile-avatar`) · 설정 카드 미리보기에 즉시 반영, `↺ 기본 도트 아바타로` 로 복귀. 12MB 초과·비이미지 파일은 안내 문구로 거절.
+    - 아이디/닉네임: 기존 `commitNick()`(live-nick 저장)과 같은 저장소를 쓰고 최대 12자, 홈 헤더·지도·위치 공유 이름에 바로 반영.
+    - 자기소개: 80자, `localStorage` 저장 + 캐릭터(프로필) 모달의 이름 박스 아래(`#v1038-char-bio`)에도 표시.
+  - **`🎨 테마 · 화면`**: 화면 테마(라이트/다크) → 화면 스타일 6종(토스·네이버·카카오·야놀자·여기어때·🎮 게임형) → 메인 화면 테마 9종.
+  - **`🗺️ 여행 · 지도`**: 🧰 여행 도구 바로가기(여행 도구 열기·준비물·경비·날씨·인쇄 / 여행 정보·날짜·인원수 / 여행 일정·여행지 편집) → 여행 정보(🧳) → 📍 실시간 위치 공유(ON/OFF).
+  - **`⚙️ 사운드 · 앱 관리`**: 새 버전·업데이트 → 사운드·배경음악(BGM 재생/볼륨) → 하단 탭 순서(`↺ 탭 순서 초기화`) → 초기 화면 다시 보기 → 데이터 백업/복원 → 앱 초기화 → 버전 → 도움말.
+  - **설정 안 `window.confirm()` 0건**: `빈 여행으로 비우기`(#f-blank)도 인페이지 확인 박스(`#f-blank-confirm`, 취소/비우기)로 바꿔 앱 초기화(`#as-reset-confirm`)와 같은 방식. (모든 기존 카드 id 유지)
+
+- **② 메인 화면 테마 전체 배경(풀블리드) + 9번째 테마 `I. 노을 해안도로 캠핑카` (`#29319`)**:
+  - `#hh-wall` 을 `#home-hub` 첫 자식으로 두고 `position:absolute; inset:0; z-index:0` — 허브 전체(상단 배너 뒤 ~ 하단 탭바 아래까지, 375×812 전면)를 `background-size:cover` 로 덮는다. `#hh-view-home` 안의 본문 판(`hh-body-hd` · `hh-hd-body` · `hh-camp-body` · `hh-body-camp/airport/worldmap/passport` · `hh-bg`)과 `.home-hub` 배경은 투명 처리.
+  - 은은한 대기 베일(`--v1038-veil`, 라이트 최대 30% / 다크 최대 46% / 게임형 다크 50%) 위에 **서리 유리 카드**(라이트 `rgba(255,253,248,.90)`, 다크 `rgba(22,26,38,.86)`, 게임형 다크 `rgba(34,26,20,.86)` + `backdrop-filter: blur(9px)`). `🎮 게임형`의 두꺼운 진갈색 외곽선(2.5px #4A3525)·하드 그림자(0 4px 0 #3E2A1C)는 그대로 두고 배경만 유리로 바꿨다(외곽선 규칙은 `:not([data-v28-style="game"])`에만 적용).
+  - 다크 모드: 카드 글자·작은 글씨·링크·진행바·스탬프·D-day 색을 유리 위에서 읽히도록 재정의(`--v1038-card-fg/sub/link`).
+  - **테마 I**: `coastcamper` — `V10_THEMES` 9번째(`I. 노을 해안도로 캠핑카 · 🚐`, 부제 '노을 해안도로 캠핑카 · 힐링 드라이브'), `V10_HD_THEMES.coastcamper = { src: 'assets/v1036/hero-pixel.webp', en: 'SUNSET COAST CAMPER', line: '노을 해안도로 캠핑카' }` (기존 v10.36 초기화면 일러스트 재사용, `v10ThemeHdHtml` 이 `cfg.src` 우선), `v10LoadTheme`·`v10PickTheme` 허용 목록에 추가, 설정 제목 `🎨 메인 화면 테마 (9종)`.
+  - 새 방문자(저장값·여행 데이터 없음) 기본 홈 테마 = **`I. 노을 해안도로 캠핑카`** (`v10371DetectBrandNew()`), 기존 사용자 기본값은 종전대로 `camp`.
+  - **초기화면 스플래시 배경 동기화**: `v1036OpenOnboarding()` 래핑 — Step ① `.v36-hero` 배경이 현재 선택한 홈 테마 이미지로 바뀐다(테마 변경 시·재생 시 즉시 반영, 새 방문자는 hero-pixel).
+
+- **③ 모듈러 100종 픽셀 기준점 감사·자동 정렬 (`#29335`, `align_v1038.py` → `assets/modular-v1035/calibration-v1038.json`)**:
+  - `align_v1038.py`: 베이스(`base_m.webp` · `base_f.webp`) 알파 실루엣·얼굴 픽셀에서 **정수리·눈선·입·턱·목폭·어깨선/넓이·허리·골반·무릎·발목·발바닥·귀 중심**을 측정하고, 파츠 100종의 알파 bbox·부위 규칙(머플러는 턱 아래 + 목폭에 맞춤, 비니/캡은 정수리, 선글라스는 눈선, 헤드폰은 귀 중심·머리띠는 정수리 위로 넘지 않게, 귀마개는 귀 중심, 바라클라바는 얼굴 프레임, 신발은 밑창=발바닥+4, 하의는 허리→발목)으로 아이템별 `dx·dy·sx·sy` 를 계산해 JSON 으로 저장. 전/후 대조 시트도 `v1038/work/` 에 생성.
+  - 측정 앵커 — **남 `adult_m_std`**: headTopY 4 · browTopY 40 · eyeLineY 46(44~48) · mouth 51~64 · chinY 67 · neckWidth 23 · shoulderTopY 69 / shoulderWidth 42 · chest 110/58 · waistY 120/40 · legSplit 133 · knee 160 · ankleY 174 · footBottomY 182 · armBottom 119 · earCenterY 49.5. **여 `adult_f_slim`**: headTopY 4 · browTopY 35 · eyeLineY 41(39~43) · mouth 46~55 · chinY 60 · shoulderTopY 61 / shoulderWidth 42 · chest 105/59 · waistY 114 · legSplit 126 · ankleY 172 · footBottomY 183 · armBottom 113 · earCenterY 47.5.
+  - **보정된 아이템 20종**(나머지 80종은 기준 정렬 유지): 남 머플러 `m_acc_02`·`m_acc_03` dy +3 · sx 0.90 / 여 머플러 `f_acc_02`·`f_acc_07` dy −1 · sx 0.90 · 헤드폰 `m_acc_09` dy +8 · 귀마개 `f_acc_08` dy +10 · 뉴스보이캡 `f_acc_05` dy −4 · 바라클라바 `f_acc_01` dy −5 · 남 신발 10종 dy −1 · 남 하의 `m_bottom_06`·`m_bottom_10` dx +1 · 비니 `m_acc_04` dy 0 · 선글라스 `m_acc_08`/`f_acc_10` dy 0(이미 눈선에 맞음).
+  - 런타임: `v1038Compose()` 가 v10.35 합성과 같은 순서로 그리되 턱 크롭을 측정 `chinY`(67/60)로 하고 각 파츠에 `translate(ax+dx, ay+dy)·scale(sx,sy)·translate(−ax,−ay)` 를 적용, 목·가슴에 걸치는 액세서리(scarf-loop·crossbody·strap·shoulder-bag·gloves)는 몸통 세로 스케일을 같이 따라가게 했다. `V1020.url` 최외곽 래퍼 + `v1035ModularHtml`/`V35M.afterChange`/클릭/MutationObserver 훅으로 미리보기(`#v1035-preview`)와 착용 캐릭터 이미지가 모두 보정 합성으로 바뀐다. 원본 이미지 `assets/modular-v1035/parts/*` 는 손대지 않음.
+  - 미리보기 배경: `repeating-conic-gradient` 체커보드를 빼고 **부드러운 방톤 그라데이션**(`--tp-surface-2`→`--tp-surface`, 게임형 다크는 우드톤) + 바닥 그림자.
+
+- **④ DIY 마네킹 스튜디오 삭제 (`#29335` `그리고 diy는 삭제해줘`)**: `v1038RemoveDIY()` 가 `#diy-modal` · `#room-diy-tabs` · `#room-diy-sec` · 모든 `[data-diy-open|tab|apply|del|revert]` 노드를 제거하고 `v1024DiyOpen`/`v1024InjectRoomDiy` 무력화, `__tp1024.diy` 훅 삭제. 게스트 게이트 목록(`V1036_GATE_SEL` · `V1036_GATE_LABEL`)의 DIY 항목 제거, CSS `display:none!important` 백업 규칙. DIY 로 만든 캐릭터를 쓰던 경우 기본 캐릭터로 복귀. **`모듈러 100종`·옷장(`room-wardrobe-sec`)·일반 코디는 그대로.**
+
+- **⑤ 버전·검증**: `APP_VERSION='v10.38'` · `DotChar.VERSION='v10.38'` · `version.json` `{"version":"v10.38","date":"2026-12-28","updatedAt":"2026-12-28 08:58"}` · manifest 링크 `?v=10.38`
+  - `work/travel-prep-build/test_v1038.py` — **로컬 57/57 · 라이브 57/57 PASS** (375×812 · A 7 · B 10 · C 9 · D 10 · E 8 · F 4 · G 7 · H 4; 콘솔/CSP 오류 0). 로그 `v1038/test_v1038_local.log` · `v1038/test_v1038_live.log`.
+  - 검증 내용: A 버전·`version.json`·`DotChar.VERSION`·manifest·`#v1038-css` 레이어·`calibration-v1038.json`(베이스 2·아이템 100·앵커) · B 설정 탭 4개·그룹 4개·카드 순서·테마 9종/스타일 6종·인페이지 확인(`window.confirm` 0회)·관리자 카드(비로그인 없음→소유자 로그인 시 표시) · C 사진 144×144 DataURL 저장→헤더/탑바 반영→새로고침 유지→기본 도트 복귀·닉네임 저장/반영·자기소개 저장/새로고침 유지/캐릭터 모달 표시 · D 테마 9종(I=coastcamper·hero-pixel)·`#hh-wall` 이 탭바 아래까지 덮음·본문 투명·카드 rgba+blur·게임형 외곽선 유지·초기화면 배경 동기화·새 방문자 기본 I · E 앵커 측정값·아이템 dx/dy/sx·미리보기=보정 합성·체커보드 제거·머플러가 입(0~68행)을 덮지 않음(변화 0픽셀, 목/가슴 76~130행 1,852픽셀 덮음)·착용 시 data:image/png 반영 · F DIY 탭/섹션/모달/글자 0건·모듈러 탭 5·파츠 칩 11 유지 · G 게임형 × 테마 F 한옥설경·E 야시장·I 해안도로 × 라이트/다크 6화면 132요소 **대비 위반 0** · H 회귀(스타일 6종·초기화면/게이트·관리자·탭순서·모듈러 코드·설정 항목 보존).
+  - 참고: 기본 토스 스타일 홈 허브는 월페이퍼 최악 배경 기준 감사에서 소형 링크/탭 색 등 기존부터 있던 8건이 잡힘(게임형은 0건). 설정 재구성으로 옛 테스트가 가정한 버튼 위치(`#v36-replay-btn` → `⚙️ 사운드·앱 관리`, 테마 카드 → `🎨 테마·화면`)가 옮겨졌으므로 v10.36/37/37.1 스위트의 해당 클릭 단계는 새 구조 기준으로 다시 눌러야 한다. (실행 확인: `V10371_ONLY=C,D,E,F test_v10371_admin_skip.py` 로컬 42/43 — 1건은 관리자 카드 표시 문자열이 `v10.37.1` 을 기대하는 C4뿐)
+
+- **스크린샷**(`attachments/2026-12-28/`): `tp-v1038-live-home-fullbleed-f.png`(🎮 게임형 × F. 한옥 설경 전체 배경 + 서리 카드) · `tp-v1038-live-home-fullbleed-i.png`(I. 노을 해안도로 캠핑카 전체 배경) · `tp-v1038-live-settings-4tabs.png`(설정 4섹션 2×2 합본) · `tp-v1038-live-modular-aligned.png`(정렬된 모듈러 미리보기 · 머플러 목에 · DIY 없음) · `tp-v1038-live-modular-accessories-sheet.png`(남/여 × 머플러·비니/캡·선글라스·헤드폰/귀마개·가방·장갑 12칸 대조 시트).
+- **패치/소스**: `work/travel-prep-build/patch_v1038.py` · `v1038_layer.js` · `v1038_layer.css` · `rebuild_v1038.py` · `align_v1038.py` · `v1038/calibration-v1038.json` · `v1038/work/`(전/후 대조 시트·앵커 시각화) · `test_v1038.py` · `v1038/template_v10371.html.bak`(백업) · 배포 `travel-prep-sample/assets/modular-v1035/calibration-v1038.json`.
+- **한계(정직하게)**: 정렬은 픽셀 앵커 기반 자동 보정 + 12종 액세서리 육안 대조까지이며 100종 전부를 개별 육안 검수한 것은 아니다(나머지 80종은 기준선 그대로) · 프로필 사진은 기기 로컬 저장만(계정 동기화 없음) · 초기화면 배경 동기화는 Step ① 스플래시 히어로에만 적용(②③ 단계 색은 그대로) · 토스 등 기본 스타일 홈의 소형 링크/탭 색 대비는 이번 범위 밖(게임형 0건) · 검증은 Playwright Chromium(375×812)이며 실기기 iPhone Safari의 `backdrop-filter` 블러 성능·색감은 사용자 확인 몫.
