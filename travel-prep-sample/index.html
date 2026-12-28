@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-rUobPwsi4Zy72ecoImKdh7891bBzBn+JYv7woefyRdU='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-Y4UFFMVc6RbNzK00as7wSG+M0J5hsyRJqvo+Fd52q7Y='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="application-name" content="트립온">
 <meta name="mobile-web-app-capable" content="yes">
 <title>트립온</title>
-<link rel="manifest" href="manifest.webmanifest?v=10.39.3">
+<link rel="manifest" href="manifest.webmanifest?v=10.39.4">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=10.33.1">
@@ -6803,6 +6803,42 @@ html.v27-dark .v10393-cs-dot { box-shadow: 0 0 0 2px #1c1f26, 0 0 0 3.5px #46506
 html.v27-dark .v10393-cs-sw[aria-pressed="true"] .v10393-cs-dot { box-shadow: 0 0 0 2px #1c1f26, 0 0 0 4px #f1f4f8; }
 html.v27-dark .v10393-cs-reset { background: #262a34; border-color: #3a4457; color: #f1f4f8; }
 </style>
+<style id="v10394-css">
+/* v10.39.4: 상세 카드 — 네이버 블로그 검색 기준 요약·키워드 배지·참고 링크 + 전화번호 자동 조회·원탭 전화 */
+.v394-blog { display: flex; flex-direction: column; gap: 5px; min-width: 0; margin: 1px 0 0; }
+.v394-blog[hidden] { display: none !important; }
+.v394-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.v394-lines[hidden] { display: none !important; }
+.v394-lines li { position: relative; padding-left: 9px; font-size: 0.8rem; font-weight: 700; line-height: 1.42; color: #12203b; overflow-wrap: anywhere; word-break: keep-all; }
+.v394-lines li::before { content: ""; position: absolute; left: 1px; top: 0.56em; width: 4px; height: 4px; border-radius: 50%; background: #2563eb; }
+.v394-kw { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.v394-kw[hidden] { display: none !important; }
+.v394-kw b { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 999px; background: #e8f1ff; color: #1d4ed8; font-size: 0.66rem; font-weight: 900; white-space: nowrap; }
+.v394-kw span { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; background: #fff4e5; color: #8a4b00; border: 1px solid #f2d7ae; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+.v394-src { font-size: 0.64rem; font-weight: 800; color: #5b6b83; line-height: 1.35; }
+.v394-src[hidden] { display: none !important; }
+.v394-links { display: flex; flex-wrap: wrap; gap: 5px; }
+.v394-links[hidden] { display: none !important; }
+.v394-links a { display: inline-flex; align-items: center; gap: 3px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #c9d8ee; background: #ffffff; color: #1d4ed8; font-size: 0.68rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.v394-links a:active { transform: translateY(1px); }
+/* 다크: 통합 상세 시트(#v27-place-detail)는 시트가 어두워지므로 어두운 색으로 전환 (★ 핀 팝업 #fav-sheet 은 다크에서도 흰 배경 유지라 그대로) */
+html.v27-dark #v27-place-detail .v394-lines li { color: #e7edf6; }
+html.v27-dark #v27-place-detail .v394-lines li::before { background: #60a5fa; }
+html.v27-dark #v27-place-detail .v394-kw b { background: #1e2a44; color: #93c5fd; }
+html.v27-dark #v27-place-detail .v394-kw span { background: #332c14; border-color: #8a6a1f; color: #fcd34d; }
+html.v27-dark #v27-place-detail .v394-src { color: #b6c2d4; }
+html.v27-dark #v27-place-detail .v394-links a { background: #1e2a44; border-color: #2f4570; color: #93c5fd; }
+/* 블로그 요약은 상세(큰 카드·상세 시트)에서만 — 작은 카드·현재 장소 카드 레이아웃 보존 */
+.pinfo:not(.pinfo-lg) .v394-blog, .cur-card .v394-blog { display: none !important; }
+.v27pd-blog { display: block; min-width: 0; }
+.v27pd-blog[hidden] { display: none !important; }
+/* 전화번호 자동 조회 결과 */
+.fav-pop .fav-pop-tel { display: inline-flex; align-items: center; gap: 4px; margin: -4px 0 8px; font-size: 0.88rem; font-weight: 800; color: #12203b; text-decoration: none; }
+.fav-pop .fav-pop-tel[hidden] { display: none !important; }
+.fav-pop a.fp-tel, .fav-pop .fp-row > a.fp-tel { background: #e7f9ee; color: #087a3c; border-color: #bfe8d0; font-weight: 900; }
+.v27pd-act.tel { background: #e7f9ee; border-color: #bfe8d0; color: #087a3c; font-weight: 900; }
+html.v27-dark #v27-place-detail .v27pd-act.tel { background: #12321f; border-color: #1f5a38; color: #6ee7b7; }
+</style>
 </head>
 <body>
 <audio id="bgm-audio" src="bgm-travel.mp3" loop preload="auto"></audio>
@@ -7157,7 +7193,7 @@ html.v27-dark .v10393-cs-reset { background: #262a34; border-color: #3a4457; col
 <div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
   <div class="modal-panel ai-panel">
     <div class="modal-head">
-      <div><p class="setup-kicker">AI RECOMMEND · V10.39.3</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <div><p class="setup-kicker">AI RECOMMEND · V10.39.4</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
       <div class="v28-mtools"><button type="button" class="v28-help-btn" id="ai-help-btn" data-v28-help="ai-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="ai-help">!</button><button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button></div>
     </div>
     <div class="v28-help" id="ai-help" hidden>
@@ -14206,9 +14242,9 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.39.3';
+  var APP_VERSION = 'v10.39.4';
   var APP_VERSION_DATE = '2026-12-28';
-  var APP_VERSION_TIME = '21:25';
+  var APP_VERSION_TIME = '21:57';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -17227,7 +17263,7 @@ var TripStore = (function () {
      — 캐시: 메모리(v10PlaceMem) + localStorage('travel-prep:v10:placeInfoCache', TTL 7일, 최대 200건)
      — 사용자가 직접 올린 사진(사진첩 캡션·도장 인증 사진)이 있으면 그 사진을 먼저 보여 준다.
      ======================================================================== */
-  var V10_PLACE_INFO_KEY = 'travel-prep:v10.27.1:placeInfoCache';
+  var V10_PLACE_INFO_KEY = 'travel-prep:v10.39.4:placeInfoCache';
   var V10_PLACE_INFO_TTL = 7 * 24 * 60 * 60 * 1000;
   var V10_PLACE_INFO_MAX = 200;
   var V10_PLACE_INFO_API = 'https://travel-naver-proxy.vercel.app/api/place-info';
@@ -17308,19 +17344,24 @@ var TripStore = (function () {
     if (!key) { cb(null); return; }
     var cache = v10PlaceCacheLoad();
     var hit = cache[key];
-    if (hit && (Date.now() - Number(hit.at || 0)) < V10_PLACE_INFO_TTL && !v1021PlacePlaceholder(hit)) { cb(hit); return; }
-    if (v10PlacePending[key]) { v10PlacePending[key].push(cb); return; }
-    v10PlacePending[key] = [cb];
+    /* v10.39.4: 전화번호 조회로 카카오 카테고리(kcat)가 새로 채워지면, kcat 없이 받아 둔 캐시·진행 중 요청과 섞지 않는다 */
+    if (hit && (Date.now() - Number(hit.at || 0)) < V10_PLACE_INFO_TTL && !v1021PlacePlaceholder(hit) && !(kcat && !hit.kcatAsked)) { cb(hit); return; }
+    var pkey = key + '|' + (kcat || '');
+    if (v10PlacePending[pkey]) { v10PlacePending[pkey].push(cb); return; }
+    v10PlacePending[pkey] = [cb];
     var region = v10PlaceRegion();
     var q = (region ? region + ' ' : '') + name;
-    var url = V10_PLACE_INFO_API + '?q=' + encodeURIComponent(q) + '&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(v10PlaceType(cat)) + (kcat ? '&cat=' + encodeURIComponent(kcat) : '') + (addr ? '&address=' + encodeURIComponent(addr) : '') + '&r=10271';
+    var url = V10_PLACE_INFO_API + '?q=' + encodeURIComponent(q) + '&name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(v10PlaceType(cat)) + (kcat ? '&cat=' + encodeURIComponent(kcat) : '') + (addr ? '&address=' + encodeURIComponent(addr) : '') + '&r=10394';
     var settled = false;
     function finish(entry) {
       if (settled) { return; }
       settled = true;
-      var cbs = v10PlacePending[key] || [];
-      delete v10PlacePending[key];
-      if (entry) { cache[key] = entry; v10PlaceCacheSave(); }
+      var cbs = v10PlacePending[pkey] || [];
+      delete v10PlacePending[pkey];
+      if (entry) {
+        entry.kcatAsked = kcat || '';
+        if (!cache[key] || !cache[key].kcatAsked || entry.kcatAsked) { cache[key] = entry; v10PlaceCacheSave(); }
+      }
       cbs.forEach(function (fn) { try { fn(entry); } catch (eC) { /* 무시 */ } });
     }
     var timer = setTimeout(function () { finish(null); }, 12000);
@@ -17329,7 +17370,11 @@ var TripStore = (function () {
         summary: v1019PlaceSanitize(j.summary || ''), summarySource: String(j.summarySource || ''),
         kind: String(j.kind || ''), tagline: v1019PlaceSanitize(j.tagline || ''),
         highlights: Array.isArray(j.highlights) ? j.highlights.map(function (x) { return v1019PlaceSanitize(String(x || '').trim()); }).filter(Boolean).slice(0, 4) : [],
-        highlightsLabel: String(j.highlightsLabel || '') };
+        highlightsLabel: String(j.highlightsLabel || ''),
+        blogMentions: Array.isArray(j.blogMentions) ? j.blogMentions.map(function (x) { if (!x) { return null; } var lb = v1019PlaceSanitize(String(x.label || '').trim()); if (!lb) { return null; } return { label: lb, count: Number(x.count || 0) || 0 }; }).filter(Boolean).slice(0, 6) : [],
+        blogSummary: Array.isArray(j.blogSummary) ? j.blogSummary.map(function (x) { return v1019PlaceSanitize(String(x || '').trim()); }).filter(Boolean).slice(0, 3) : [],
+        blogLinks: Array.isArray(j.blogLinks) ? j.blogLinks.filter(function (x) { return x && /^https:\/\//i.test(String(x.link || '')); }).slice(0, 2).map(function (x) { return { title: String(x.title || ''), link: String(x.link), source: String(x.source || '') }; }) : [],
+        blogCount: Number(j.blogCount || 0) || 0 };
     }
     function attempt(u, isRetry) {
       return fetch(u, { method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (res) {
@@ -17442,8 +17487,12 @@ var TripStore = (function () {
     mine.hidden = true;
     foot.appendChild(chip);
     foot.appendChild(mine);
+    var blog = el('div', 'v394-blog');
+    blog.hidden = true;
+    blog.innerHTML = v394BlogHtml();
     body.appendChild(sum);
     body.appendChild(hl);
+    body.appendChild(blog);
     body.appendChild(foot);
     wrap.appendChild(thumb);
     wrap.appendChild(body);
@@ -17510,7 +17559,9 @@ var TripStore = (function () {
         hl.hidden = false;
         hl.setAttribute('data-pinfo-label', hlabel);
       }
-      if (line1 || hls.length) {
+      var hasBlog = false;
+      try { hasBlog = v394FillBlog(blog, entry); } catch (eB) { hasBlog = false; }
+      if (line1 || hls.length || hasBlog) {
         var lbl = V10_PLACE_SRC_LABEL[entry.summarySource] || '';
         if (lbl) { chip.textContent = lbl; chip.hidden = false; }
         foot.hidden = false;
@@ -17521,7 +17572,7 @@ var TripStore = (function () {
         if (list.length) { showImg(list, false); }
       }
       var hasImg = !!userSrc || !!(entry.thumbnail || entry.imageLink);
-      var hasText = !!(line1 || hls.length);
+      var hasText = !!(line1 || hls.length || hasBlog);
       if (hasText || hasImg) {
         wrap.hidden = false;
         wrap.setAttribute('data-pinfo-state', 'ready');
@@ -17573,6 +17624,13 @@ var TripStore = (function () {
     head.appendChild(xb);
     node.appendChild(head);
     node.appendChild(el('small', '', ci[1] + (f.place ? ' · ' + f.place : '')));
+    if (f.phone) {
+      var ptel = el('a', 'fav-pop-tel', '📞 ' + f.phone);
+      ptel.id = 'fav-pop-tel';
+      ptel.href = 'tel:' + String(f.phone).replace(/[^\d+]/g, '');
+      ptel.setAttribute('aria-label', f.name + ' 전화번호 ' + f.phone);
+      node.appendChild(ptel);
+    }
     node.appendChild(v10PlaceInfoNode({ name: f.name, cat: f.cat, kcat: f.kakaoCat || '', addr: f.address || f.place || '', large: true }));
     var r1 = el('div', 'fp-row');
     var fb = el('button', 'fp-fav', '★ 즐겨찾기 해제');
@@ -17585,6 +17643,13 @@ var TripStore = (function () {
     r1.appendChild(addB);
     node.appendChild(r1);
     var r2 = el('div', 'fp-row');
+    if (f.phone) {
+      var pcall = el('a', 'fp-tel', '📞 전화');
+      pcall.id = 'fav-pop-call';
+      pcall.href = 'tel:' + String(f.phone).replace(/[^\d+]/g, '');
+      pcall.setAttribute('aria-label', f.name + ' 전화 걸기 ' + f.phone);
+      r2.appendChild(pcall);
+    }
     var q = f.name + (v1025SearchRegion() ? ' ' + v1025SearchRegion() : '');
     var links = [
       ['fp-nv', 'N 네이버 정보', 'https://search.naver.com/search.naver?query=' + enc(q)],
@@ -17608,6 +17673,7 @@ var TripStore = (function () {
     if (bdFav) { bdFav.hidden = false; }
     var mwFav = byId('map-wrap');
     if (mwFav) { mwFav.classList.add('fav-open'); }
+    try { v10394FavPopupPhone(f); } catch (ePh) { /* 무시 */ }
   }
 
   /* ---------- v8: 달력 + 날짜별/전체 메모 ---------- */
@@ -29738,6 +29804,8 @@ function v1021PlacePlaceholder(j) {
   if (!j) { return true; }
   var hls = Array.isArray(j.highlights) ? j.highlights.filter(Boolean) : [];
   if (hls.length) { return false; }
+  if (Array.isArray(j.blogSummary) && j.blogSummary.filter(Boolean).length) { return false; }
+  if (Array.isArray(j.blogMentions) && j.blogMentions.length) { return false; }
   var tg = String(j.tagline || j.summary || '').split('·')[0].trim();
   if (!tg) { return true; }
   var parts = tg.split(/\s+/);
@@ -30062,7 +30130,7 @@ function initV1021() {
   /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
   v1021SetAISaveVisible(false);
   if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (eV) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (eV) { /* 무시 */ }
   try {
     window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
   } catch (eX) { /* 무시 */ }
@@ -31435,7 +31503,7 @@ function v1024DiyBuildModal() {
   DIY_PALETTE.forEach(function (c) { pal += '<button type="button" class="diy-sw" data-diy-color="' + c + '" style="background:' + c + '" aria-label="색 ' + c + '"></button>'; });
   m.innerHTML =
     '<div class="modal-panel diy-panel">' +
-      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.39.3</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
+      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.39.4</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
       '<button type="button" class="modal-close" id="diy-close" aria-label="닫기">×</button></div>' +
       '<div id="diy-body">' +
         '<div class="diy-row">' +
@@ -33667,7 +33735,7 @@ function initV1026() {
   try { v1026LoadFavLists(); } catch (e0) { /* 무시 */ }
   try { v1026SanitizeFavLists(); } catch (e1) { /* 무시 */ }
   try { v1026EnsureListSheetDom(); } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1026 = {
       decorateHome: v1026DecorateHome,
@@ -34100,6 +34168,7 @@ function v1027RenderPlaceDetail() {
   h += '<div class="v27pd-gallery" id="v27pd-gallery"><span class="v27pd-ph" aria-hidden="true">' + emoji + '</span></div>';
   h += '<p class="v27pd-sum" id="v27pd-sum" hidden></p>';
   h += '<div class="v27pd-hl" id="v27pd-hl" hidden></div>';
+  h += '<div class="v27pd-blog" id="v27pd-blog" hidden>' + v394BlogHtml() + '</div>';
   var canReplay = false;
   try { canReplay = isItin && visitClaimed(p.day, p.j); } catch (e1) { canReplay = false; }
   if (canReplay) { h += '<button type="button" class="v27pd-replay" data-v27pd-replay="1">🎬 만화컷 다시 보기</button>'; }
@@ -34143,8 +34212,11 @@ function v1027RenderPlaceDetail() {
         hl.innerHTML = '<b>' + escHtml(entry.highlightsLabel || '특징') + '</b>' + hls.slice(0, 6).map(function (x) { return '<span>' + escHtml(x) + '</span>'; }).join('');
         hl.hidden = false;
       }
+      var bl = byId('v27pd-blog');
+      if (bl) { try { v394FillBlog(bl, entry); } catch (eBl) { /* 무시 */ } }
     }, p.kcat || '', p.addr || '');
   } catch (e2) { /* 무시 */ }
+  try { if (!p.phone) { v10394DetailPhone(p, fav, key); } } catch (ePh) { /* 무시 */ }
 }
 function v1027AutoCategory(p) {
   if (!p || p.kcat || !p.name) { return; }
@@ -35142,10 +35214,10 @@ function initV1027() {
     var at0 = byId('app-toast');
     if (at0) { at0.addEventListener('click', function () { at0.hidden = true; }); }
   } catch (eTm) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e13) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e13) { /* 무시 */ }
   try {
     window.__tp1027 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       theme: function () { return V1027.theme; },
       setTheme: function (t) { return v1027SetTheme(t, true); },
       sheet: function () { var m = v1027SheetMetrics(); return { mode: m.mode, h: V1027.sheetH, minH: m.minH, midH: m.midH, maxH: m.maxH, navH: m.navH }; },
@@ -35990,10 +36062,10 @@ function initV1028() {
   try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } }); } } catch (e6) { /* 무시 */ }
   window.addEventListener('hashchange', function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } });
   setTimeout(function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } }, 80);
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e7) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e7) { /* 무시 */ }
   try {
     window.__tp1028 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       style: function () { return V1028.style; },
       setStyle: function (k) { return v1028SetStyle(k, true); },
       styles: V1028_STYLES.map(function (x) { return x[0]; }),
@@ -36211,7 +36283,7 @@ function v1030Refresh() {
 /* 테스트 훅 */
 try {
   window.__tp1030 = {
-    version: 'v10.39.3',
+    version: 'v10.39.4',
     outfits: V1030_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: V1030_GROUPS,
     groupOf: v1030GroupOf,
@@ -36231,7 +36303,7 @@ var V1031 = { version: 'v10.31', previews: { light: '', dark: '' }, lastBase: []
 
 try {
   window.__tp1031 = {
-    version: 'v10.39.3',
+    version: 'v10.39.4',
     lastPreviews: function () { return { pass1: (V1031.previews && V1031.previews.light) || '', pass2: (V1031.previews && V1031.previews.dark) || '' }; },
     lastBase: function () { return V1031.lastBase || []; },
     lastRawExtra: function () { return V1031.rawExtra || []; },
@@ -36250,7 +36322,7 @@ try {
 /* v10.33: 실서버 OCR 조회 수정 검증용 훅 */
 try {
   window.__tp1033 = {
-    version: 'v10.39.3',
+    version: 'v10.39.4',
     synNorm: focrSynNorm,
     synVariants: focrSynVariants,
     jamo: focrJamo,
@@ -36274,7 +36346,7 @@ try {
      · 12/30 제주 겨울 여행용 — 공항·바닷바람·카페·야시장·미술관·오름·비·호캉스·드라이브·일몰
      · 모자·비니·고글 없음(머리카락 100% 보존) · 기존 1,000 스프라이트는 그대로 보존
    ======================================================================== */
-var V1032 = { version: 'v10.39.3' };
+var V1032 = { version: 'v10.39.4' };
 
 /* 겨울 여행룩 10벌 (v10.30 겨울 공용 옷장 w1~w10 과 겹치지 않는 신규 디자인) */
 var V1032_OUTFITS = [
@@ -36374,7 +36446,7 @@ function initV1032() {
 /* 테스트 훅 */
 try {
   window.__tp1032 = {
-    version: 'v10.39.3',
+    version: 'v10.39.4',
     outfits: V1032_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: (typeof V1030_GROUPS !== 'undefined') ? V1030_GROUPS : {},
     groupOf: v1032GroupOf,
@@ -36655,7 +36727,7 @@ var V10321 = (function () {
   /* 테스트 훅 */
   try {
     window.__tp10321 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       chin: CHIN,
       isHatOutfit: isHatOutfit,
       state: state,
@@ -36676,7 +36748,7 @@ var V10321 = (function () {
   } catch (eT) { /* 무시 */ }
 
   return {
-    version: 'v10.39.3', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
+    version: 'v10.39.4', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
     ensureComposite: ensureComposite, onChange: onChange, onRoomRender: onRoomRender, nowHtml: nowHtml,
     refreshViews: refreshViews, init: initV10321
   };
@@ -37185,10 +37257,10 @@ function initV1034() {
   try { v1034DedupeFavs(true); } catch (e0) { /* 무시 */ }
   try { doc.addEventListener('click', v1034DocClick, true); } catch (e1) { /* 무시 */ }
   try { fv19OpenFilter = function (section) { v1034OpenFilter(section || ''); }; } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1034 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       areaOf: v1034AreaOf,
       samePlace: v1034SamePlace,
       dedupe: function (silent) { return v1034DedupeFavs(silent !== false); },
@@ -37217,7 +37289,7 @@ function initV1034() {
    v10.35: 🧥 모듈러 분리 파츠 100종 자유 조합 옷장 · 추억 사진첩 개선 · 장소 상세 사진 갤러리
            · [+ 일정에 등록/추가] 다중 DAY 선택 시트 · 테마 대비(--tp-*) · 홈 배경 휘도 가드
    ======================================================================== */
-var V1035 = { version: 'v10.39.3' };
+var V1035 = { version: 'v10.39.4' };
 
 /* ======================= 0) 홈 배경 휘도 가드 (luminance-aware) ======================= */
 var V1035_LUM = { theme: '', val: null, cache: {}, pending: {}, hub: null };
@@ -37693,7 +37765,7 @@ var V35M = (function () {
     return true;
   }
   return {
-    version: 'v10.39.3', SLOTS: SLOTS, GROUPS: GROUPS, CHIN_C: CHIN_C, DEFAULTS: DEFAULTS,
+    version: 'v10.39.4', SLOTS: SLOTS, GROUPS: GROUPS, CHIN_C: CHIN_C, DEFAULTS: DEFAULTS,
     init: init, sectionHtml: sectionHtml, previewUrl: previewUrl, compose: compose, skinCheck: skinCheck, urlForSprite: urlForSprite,
     setPart: setPart, afterChange: afterChange, ensureHead: ensureHead, onToggle: onToggle, onRandom: onRandom, onSelectPart: onSelectPart,
     state: function () {
@@ -38279,12 +38351,12 @@ function initV1035() {
       mo.observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] });
     }
   } catch (e4) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e5) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e5) { /* 무시 */ }
   try {
     window.__tp1035 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       mod: {
-        version: 'v10.39.3', init: function () { return V35M.init(); },
+        version: 'v10.39.4', init: function () { return V35M.init(); },
         state: function () { return V35M.state(); },
         previewUrl: function (info) {
           try {
@@ -38837,10 +38909,10 @@ function initV10351() {
   try { doc.addEventListener('touchmove', v351OnTouchMove, { passive: false }); } catch (e7) { /* 무시 */ }
   try { doc.addEventListener('contextmenu', v351OnContextMenu, true); } catch (e8) { /* 무시 */ }
   try { v351InitTabOrders(); } catch (e9) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e10) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e10) { /* 무시 */ }
   try {
     window.__tp10351 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       sched: function () {
         var s = V10351.S;
         if (!s) { return null; }
@@ -38901,7 +38973,7 @@ function initV10351() {
    · 게스트 모드: 일정·지도·즐겨찾기만 허용, 사진 OCR·AI 추천·코디 꾸미기·추억 사진첩·위치 공유·백업·동행은 로그인 전용 모달
    ======================================================================== */
 var V1036 = {
-  version: 'v10.39.3',
+  version: 'v10.39.4',
   K_DONE: 'travel-prep:v1036:onboardingDone',
   K_MODE: 'travel-prep:v1036:onboardingMode',
   K_PROFILE: 'travel-prep:v1036:profile',
@@ -39932,10 +40004,10 @@ function initV1036() {
       }
     }
   } catch (e8) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e9) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e9) { /* 무시 */ }
   try {
     window.__tp1036 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       isOpen: function () { return !!V1036.open; },
       step: function () { return V1036.step; },
       replay: function () { return !!V1036.replay; },
@@ -40021,7 +40093,7 @@ function v1037StyleInfo(key) {
 function initV1037() {
   try {
     window.__tp1037 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       styleCount: function () { return (typeof V1028_STYLES !== 'undefined') ? V1028_STYLES.length : 0; },
       styles: function () {
         return (typeof V1028_STYLES !== 'undefined') ? V1028_STYLES.map(function (x) { return { key: x[0], label: x[1], sub: x[2] }; }) : [];
@@ -40045,7 +40117,7 @@ function initV1037() {
              중복이던 🔐 로그인 · 클라우드 백업 카드는 숨김.
    ======================================================================== */
 var V10371 = {
-  version: 'v10.39.3',
+  version: 'v10.39.4',
   /* sha256(lowercase(trim(email))) — n***@gmail.com (소유자 Google 계정, 볼트 google.com 항목 기준) */
   OWNER_EMAIL_HASHES: ['b65981fb35c5e12c0efc66240c45f3c2601a1fb0d9a835ff787a5cb53151c1fe'],
   K_ADMIN: 'travel-prep:v10371:adminMode',
@@ -40399,7 +40471,7 @@ function v10371Diag() {
     keys: keys, kb: Math.round(bytes / 102.4) / 10,
     style: styleKey, styleLabel: styleLabel, dark: dark, theme: dark ? '다크' : '라이트',
     email: u ? String(u.email || '') : '', admin: v10371IsAdmin(), preview: v10371Preview(),
-    version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v10.39.3'),
+    version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v10.39.4'),
     last: la ? v10371FmtTs(la.at) : ''
   };
 }
@@ -40666,10 +40738,10 @@ function initV10371() {
   try { doc.addEventListener('keydown', v10371OnKeyDown, false); } catch (e3) { /* 무시 */ }
   try { v10371VerifyAdminOnBoot(); } catch (e4) { /* 무시 */ }
   try { v10371SyncAll(); } catch (e5) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e6) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e6) { /* 무시 */ }
   try {
     window.__tp10371 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       ownerHashes: V10371.OWNER_EMAIL_HASHES.slice(),
       hashEmail: v10371HashEmail,
       isOwnerEmail: function (e) { return v10371IsOwnerEmail(e); },
@@ -40716,7 +40788,7 @@ try { v10371BootFlags(); } catch (eBoot371) { /* 무시 */ }
    4) DIY 마네킹 스튜디오 UI 완전 제거
    ======================================================================== */
 var V1038 = {
-  version: 'v10.39.3',
+  version: 'v10.39.4',
   K_PROFILE: 'travel-prep:v1038:profile',
   cal: null, calPromise: null, calError: '',
   profile: { photo: '', bio: '' }, profileLoaded: false,
@@ -41450,10 +41522,10 @@ function initV1038() {
       mo2.observe(hub, { attributes: true, attributeFilter: ['class', 'data-hh-theme', 'data-hh-view'] });
     }
   } catch (e10) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.3'; } } catch (e11) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e11) { /* 무시 */ }
   try {
     window.__tp1038 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       loadCal: v1038LoadCal,
       theme: function () {
         var hub = byId('home-hub'); var wall = byId('hh-wall');
@@ -41523,7 +41595,7 @@ function initV1038() {
    2) 9:16 세로 배경 9종 — 상단 배너 복제 제거 · 한 장의 도트 화면
    ======================================================================== */
 var V1039 = {
-  version: 'v10.39.3',
+  version: 'v10.39.4',
   MB: 'assets/modular-v1039/',
   Q: '?v=10.39.2',
   data: null, dataPromise: null, error: '',
@@ -41774,7 +41846,7 @@ function initV1039() {
   try { v1039Load(); } catch (e0) { /* 무시 */ }
   try {
     window.__tp1039 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       bg: V1039.BG,
       Q: V1039.Q,
       clipTop: function (t, o) { return v1039ClipTop(t, o); },
@@ -41802,7 +41874,7 @@ function initV1039() {
    ＋ ② 즐겨찾기 필터: AI 추천을 '상태' 축으로 분리 · 교차 조건 실시간 개수 · 0곳 비활성
    ======================================================================== */
 var V10391 = {
-  version: 'v10.39.3',
+  version: 'v10.39.4',
   snap: 'half',          /* collapsed | half | expanded */
   sel: '',               /* 선택된 여행 id (지도 핀 ↔ 카드 강조) */
   sheetH: 0,
@@ -42524,7 +42596,7 @@ function initV10391() {
   /* 4-4) 테스트 훅 */
   try {
     window.__tp10391 = {
-      version: 'v10.39.3',
+      version: 'v10.39.4',
       snap: function () { return V10391.snap; },
       selected: function () { return V10391.sel; },
       heights: function () { return v10391SnapPx(); },
@@ -42820,7 +42892,7 @@ function initV10391() {
     try { doc.addEventListener('keydown', v10393Key, true); } catch (e2) { /* 무시 */ }
     try {
       window.__tp10393 = {
-        version: 'v10.39.3',
+        version: 'v10.39.4',
         palette: function () { return V1026_LIST_COLORS.map(function (c) { return { color: c[0], name: c[1] }; }); },
         ink: v10393Ink,
         listColor: function (id) { return v10393ListColor(id); },
@@ -42841,6 +42913,217 @@ function initV10391() {
         }
       };
     } catch (e3) { /* 무시 */ }
+  }
+
+  /* ========================================================================
+     v10.39.4: 상세 카드 정보 보강
+       ① 카카오 로컬 키워드 API 로 전화번호 자동 조회(30일 캐시) + 원탭 [📞 전화](tel:)
+       ② 네이버 블로그 검색 스니펫 기반 2~3줄 요약 · 핵심 언급 키워드 배지 · 참고 블로그 링크
+          (프록시 place-info v10.39.4 의 blogMentions · blogSummary · blogLinks · blogCount)
+     ======================================================================== */
+  var V10394_PHONE_KEY = 'travel-prep:v10.39.4:phoneCache';
+  var V10394_PHONE_TTL = 30 * 24 * 3600 * 1000;
+  var V10394_PHONE_MISS_TTL = 24 * 3600 * 1000;
+  var V10394 = { pending: {}, last: '' };
+
+  function v394BlogHtml() {
+    return '<ul class="v394-lines" hidden></ul>' +
+      '<div class="v394-kw" hidden></div>' +
+      '<div class="v394-src" hidden>네이버 블로그 검색 기준 · 공식 정보 아님</div>' +
+      '<div class="v394-links" hidden></div>';
+  }
+  /* 블로그 검색 스니펫 요약·키워드 배지·참고 링크 채우기 (pinfo·v27 상세 공용) */
+  function v394FillBlog(host, entry) {
+    if (!host || !entry) { return false; }
+    var lines = Array.isArray(entry.blogSummary) ? entry.blogSummary.map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, 3) : [];
+    var hls = Array.isArray(entry.highlights) ? entry.highlights.filter(Boolean) : [];
+    var hlabel = String(entry.highlightsLabel || '').trim();
+    if (hls.length && hlabel) { lines = lines.filter(function (t) { return t.indexOf(hlabel + ':') !== 0; }); }
+    var ments = Array.isArray(entry.blogMentions) ? entry.blogMentions.filter(function (x) { return x && String(x.label || '').trim(); }).slice(0, 6) : [];
+    var links = Array.isArray(entry.blogLinks) ? entry.blogLinks.filter(function (x) { return x && /^https:\/\//i.test(String(x.link || '')); }).slice(0, 2) : [];
+    var ul = host.querySelector('.v394-lines'), kw = host.querySelector('.v394-kw'), src = host.querySelector('.v394-src'), lk = host.querySelector('.v394-links');
+    if (ul) {
+      ul.innerHTML = '';
+      lines.forEach(function (t) { var li = doc.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      ul.hidden = !lines.length;
+    }
+    if (kw) {
+      kw.innerHTML = '';
+      if (ments.length) {
+        var b = doc.createElement('b'); b.textContent = '블로그 키워드'; kw.appendChild(b);
+        ments.forEach(function (m) {
+          var s = doc.createElement('span'); s.textContent = String(m.label);
+          if (m.count) { s.title = '블로그 ' + m.count + '건에서 언급'; }
+          kw.appendChild(s);
+        });
+      }
+      kw.hidden = !ments.length;
+    }
+    if (lk) {
+      lk.innerHTML = '';
+      links.forEach(function (x, i) {
+        var a = doc.createElement('a');
+        a.href = String(x.link); a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = '참고 블로그 ' + (i + 1) + ' ↗';
+        a.title = String(x.title || x.source || '네이버 블로그 검색 결과');
+        lk.appendChild(a);
+      });
+      lk.hidden = !links.length;
+    }
+    if (src) {
+      var n = Number(entry.blogCount || 0);
+      src.textContent = (n > 0 ? ('네이버 블로그 검색 상위 ' + n + '건 기준') : '네이버 블로그 검색 기준') + ' · 공식 정보 아님';
+      src.hidden = !(lines.length || ments.length || links.length);
+    }
+    var any = !!(lines.length || ments.length || links.length);
+    host.hidden = !any;
+    return any;
+  }
+
+  function v10394PhoneCacheLoad() {
+    try { var v = JSON.parse(localStorage.getItem(V10394_PHONE_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; } catch (e0) { return {}; }
+  }
+  function v10394PhoneCacheSave(c) { try { localStorage.setItem(V10394_PHONE_KEY, JSON.stringify(c)); } catch (e0) { /* 무시 */ } }
+  function v10394QueryRegion(addr) {
+    try { var a = v1027AddrRegion(String(addr || '')); if (a) { return String(a).split(' ')[0]; } } catch (e0) { /* 무시 */ }
+    try { return v1025SearchRegion(); } catch (e1) { return ''; }
+  }
+  function v10394DropPlaceCache(name) {
+    var k = v10PlaceKey(name);
+    try { var c = v10PlaceCacheLoad(); if (c && c[k]) { delete c[k]; v10PlaceCacheSave(); } } catch (e0) { /* 무시 */ }
+  }
+  /* 조회 결과를 즐겨찾기/일정 단계/V1027.pd 에 반영(빈 칸만 채움). 새로 채운 kakaoCat 이 있으면 true */
+  function v10394ApplyToStore(place, entry) {
+    var phone = String(entry.phone || '').trim();
+    var kcat = String(entry.kcat || '').trim();
+    var addr = String(entry.address || '').trim();
+    var kcatFilled = false, changedFav = false, changedStep = false;
+    var fav = place.favId ? findFav(place.favId) : null;
+    if (!fav && place.name) { try { fav = v1027FavForPlace({ name: place.name, geo: place.geo || null, favId: place.favId || '' }); } catch (e0) { fav = null; } }
+    if (fav) {
+      if (phone && !String(fav.phone || '').trim()) { fav.phone = phone; changedFav = true; }
+      if (kcat && !fav.kakaoCat) {
+        fav.kakaoCat = kcat; changedFav = true; kcatFilled = true;
+        try { var ck0 = kakaoCatToKey(kcat, ''); if (ck0 && fav.cat !== ck0) { fav.cat = ck0; } } catch (e1) { /* 무시 */ }
+      }
+      if (entry.kakaoId && !fav.kakaoId) { fav.kakaoId = String(entry.kakaoId); changedFav = true; }
+      if (entry.placeUrl && !fav.placeUrl) { fav.placeUrl = String(entry.placeUrl); changedFav = true; }
+      if (addr && !String(fav.address || fav.place || '').trim()) { fav.address = addr; fav.place = fav.place || addr; changedFav = true; }
+      if (entry.name && fav.kakaoName !== entry.name) { fav.kakaoName = String(entry.name); changedFav = true; }
+      if (changedFav) { try { store.set(KEY_FAV, favs); } catch (e2) { /* 무시 */ } }
+    }
+    if (place.day !== null && place.day !== undefined && place.j !== null && place.j !== undefined) {
+      var day = DAYS[place.day]; var s = day && day.steps ? day.steps[place.j] : null;
+      if (s) {
+        if (phone && !String(s.phone || '').trim()) { s.phone = phone; changedStep = true; }
+        if (kcat && !s.kakaoCat) { s.kakaoCat = kcat; changedStep = true; kcatFilled = true; }
+        if (entry.placeUrl && !s.kakaoUrl) { s.kakaoUrl = String(entry.placeUrl); changedStep = true; }
+        if (addr && !String(s.place || '').trim()) { s.place = addr; changedStep = true; }
+        if (changedStep) {
+          try { store.set(TRIP_KEY, DATA); } catch (e3) { /* 무시 */ }
+          try { if (typeof v10SyncActiveTrip === 'function') { v10SyncActiveTrip(); } } catch (e4) { /* 무시 */ }
+        }
+      }
+    }
+    try {
+      if (V1027 && V1027.pd && v10PlaceKey(V1027.pd.name) === v10PlaceKey(place.name)) {
+        if (phone && !String(V1027.pd.phone || '').trim()) { V1027.pd.phone = phone; }
+        if (kcat && !V1027.pd.kcat) {
+          V1027.pd.kcat = kcat;
+          try { var ck1 = kakaoCatToKey(kcat, ''); if (ck1) { V1027.pd.cat = ck1; V1027.pd.kind = favCatToKind(ck1); } } catch (e5) { /* 무시 */ }
+        }
+      }
+    } catch (e6) { /* 무시 */ }
+    return kcatFilled;
+  }
+  /* 전화번호 없으면 카카오 로컬 키워드 API 로 공식 전화번호 조회(30일 캐시 · 실패/없음은 1일 캐시) */
+  function v10394EnsurePhone(place, cb) {
+    var name = String((place && place.name) || '').trim();
+    if (!name) { cb(null); return; }
+    if (String(place.phone || '').trim()) { cb({ phone: String(place.phone).trim(), existing: 1 }); return; }
+    var key = v10PlaceKey(name);
+    var cache = v10394PhoneCacheLoad();
+    var hit = cache[key];
+    if (hit && hit.at) {
+      var age = Date.now() - Number(hit.at);
+      if (hit.phone ? (age < V10394_PHONE_TTL) : (age < V10394_PHONE_MISS_TTL)) { cb(hit); return; }
+    }
+    if (V10394.pending[key]) { V10394.pending[key].push(cb); return; }
+    V10394.pending[key] = [cb];
+    function finish(entry) {
+      var cbs = V10394.pending[key] || [];
+      delete V10394.pending[key];
+      if (entry) { cache[key] = entry; v10394PhoneCacheSave(cache); }
+      cbs.forEach(function (fn) { try { fn(entry); } catch (e0) { /* 무시 */ } });
+    }
+    var reg = v10394QueryRegion(place.addr || '');
+    var qq = (reg && name.indexOf(reg) < 0) ? (reg + ' ' + name) : name;
+    try {
+      kakaoSearchPlaces(qq).then(function (list) {
+        var best = null, bestS = 0;
+        (list || []).forEach(function (r) {
+          if (!r || !r.name) { return; }
+          var sim = focrNameSim(name, r.name);
+          if (sim < 0.66) { return; }
+          var sc = sim + (r.phone ? 0.04 : 0);
+          if (sc > bestS) { bestS = sc; best = r; }
+        });
+        if (!best) { finish({ at: Date.now(), miss: 1, phone: '', name: name }); return; }
+        var entry = { at: Date.now(), name: String(best.name || ''), phone: String(best.phone || '').trim(),
+          address: String(best.addrText || best.addressName || '').trim(), kakaoId: String(best.id || ''),
+          placeUrl: String(best.placeUrl || ''), kcat: String(best.categoryName || '') };
+        if (!entry.phone) { entry.miss = 1; }
+        entry.kcatFilled = !!v10394ApplyToStore(place, entry);
+        V10394.last = entry.phone || 'no-phone';
+        finish(entry);
+      }).catch(function () { finish({ at: Date.now(), miss: 1, phone: '', name: name }); });
+    } catch (e1) { finish({ at: Date.now(), miss: 1, phone: '', name: name }); }
+  }
+  /* ★ 핀 팝업(#fav-sheet): 전화번호가 없으면 조회 후, 같은 팝업이 열려 있으면 다시 그린다 */
+  function v10394FavPopupPhone(f) {
+    if (!f || String(f.phone || '').trim()) { return; }
+    var fid = f.id;
+    v10394EnsurePhone({ name: f.name, addr: f.address || f.place || '', kcat: f.kakaoCat || '', favId: fid }, function (entry) {
+      if (!entry) { return; }
+      var box = byId('fav-sheet');
+      if (!box || box.hidden) { return; }
+      var cur = findFav(fid);
+      if (!cur) { return; }
+      var head = box.querySelector('.fav-pop-head b');
+      if (!head || head.textContent !== '★ ' + cur.name) { return; }
+      if (String(cur.phone || '').trim() || entry.kcatFilled) {
+        if (entry.kcatFilled) { v10394DropPlaceCache(cur.name); }
+        try { openFavPopup(cur); } catch (e0) { /* 무시 */ }
+      }
+    });
+  }
+  /* 통합 상세 시트(#v27-place-detail): 전화번호가 없으면 조회 후 카드를 다시 그린다 */
+  function v10394DetailPhone(p, fav, key) {
+    v10394EnsurePhone({ name: p.name, addr: p.addr || '', kcat: p.kcat || '', favId: fav ? fav.id : null, day: p.day, j: p.j, geo: p.geo || null }, function (entry) {
+      if (!entry || V1027PD.lastKey !== key) { return; }
+      var cur = V1027.pd;
+      if (!cur || ((cur.name + '|' + (cur.addr || '')) !== key)) { return; }
+      if (String(cur.phone || '').trim() || entry.kcatFilled) {
+        if (entry.kcatFilled) { v10394DropPlaceCache(cur.name); }
+        try { v1027RefreshPlaceDetail(); } catch (e0) { /* 무시 */ }
+      }
+    });
+  }
+  function initV10394() {
+    try { if (window.DotChar) { window.DotChar.VERSION = 'v10.39.4'; } } catch (e0) { /* 무시 */ }
+    try {
+      window.__tp10394 = {
+        version: 'v10.39.4',
+        blogHtml: v394BlogHtml,
+        fillBlog: v394FillBlog,
+        phoneKey: V10394_PHONE_KEY,
+        phoneCache: v10394PhoneCacheLoad,
+        clearPhoneCache: function () { try { localStorage.removeItem(V10394_PHONE_KEY); } catch (e1) { /* 무시 */ } },
+        lookupPhone: function (place) { return new Promise(function (res) { v10394EnsurePhone(place, function (entry) { res(entry || null); }); }); },
+        last: function () { return V10394.last; },
+        dropPlaceCache: v10394DropPlaceCache
+      };
+    } catch (e2) { /* 무시 */ }
   }
 
   function main() {
@@ -42905,6 +43188,7 @@ function initV10391() {
     initV1039();
     initV10391();
     initV10393();
+    initV10394();
   }
   main();
 }());
