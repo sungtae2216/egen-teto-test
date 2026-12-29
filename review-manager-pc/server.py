@@ -46,7 +46,7 @@ from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "리뷰헌터 PRO PC서버"
-APP_VERSION = "1.5.1"
+APP_VERSION = "1.6.0"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(os.environ.get("RH_DATA_DIR") or os.path.join(BASE_DIR, "data"))
 SESSIONS_DIR = os.path.join(DATA_DIR, "sessions")
@@ -407,7 +407,25 @@ CHANNELS = [
         "id": "revu", "name": "레뷰", "url": "https://www.revu.net/",
         "home": "https://www.revu.net/", "web": "live",
         "login": ["네이버", "카카오", "자체ID"], "paid": True,
-        "note": "V1.4: 홈 공개 API로 카테고리까지 모아 150건 안팎(중복 제거). 로그인하면 카테고리 전체 목록도 읽습니다.",
+        "note": "V1.4: 홈 공개 API로 카테고리까지 모아 150건 안팎(중복 제거). 내 신청 현황은 V1.6부터 레뷰 '내 캠페인' API로만 읽습니다.",
+    },
+    {
+        "id": "popomon", "name": "포포몬", "url": "https://popomon.com/",
+        "home": "https://popomon.com/", "web": "login",
+        "login": ["네이버", "카카오", "구글", "애플"], "paid": True,
+        "note": "V1.6 추가. PC 웹 로그인 후 마이페이지(https://popomon.com/next/mypage)에서 내 신청·선정 현황을 확인합니다. 자동 읽기는 미검증이라 직접 확인용입니다.",
+    },
+    {
+        "id": "assaview", "name": "아싸뷰", "url": "https://assaview.co.kr/campaign_list.php",
+        "home": "https://assaview.co.kr/", "web": "login",
+        "login": ["네이버", "카카오", "애플"], "paid": True,
+        "note": "V1.6 추가. PC 웹 로그인 후 마이페이지(https://assaview.co.kr/mypage.php)·내 캠페인(my_campaign.php)에서 확인합니다. 자동 읽기는 미검증이라 직접 확인용입니다.",
+    },
+    {
+        "id": "modan", "name": "모두의체험단", "url": "https://modan.kr/campaigns",
+        "home": "https://modan.kr/", "web": "login",
+        "login": ["이메일", "카카오"], "paid": False,
+        "note": "V1.6 추가. PC 웹 로그인 후 마이페이지(https://modan.kr/mypage)에서 신청·선정·리뷰 제출 현황을 확인합니다. 자동 읽기는 미검증이라 직접 확인용입니다.",
     },
     {
         "id": "musinsa", "name": "무신사 체험단", "url": "https://www.musinsa.com/preuser/main",
@@ -2956,10 +2974,9 @@ def collect_login_channel(channel_id):
 #   나머지는 로그인 후에만 열리는 주소(세션 없으면 로그인 페이지로 이동 → 사유만 표시).
 #   render=True 는 SPA(화면을 JS로 그리는 곳)라 저장된 세션으로 **임시 헤드리스 브라우저**로 한 번 더 읽는다는 뜻입니다.
 MY_STATUS_SOURCES = {
-    "revu": {"name": "레뷰", "urls": [
-        "https://www.revu.net/mypage/dashboard",
-        "https://www.revu.net/mypage/campaigns",
-        "https://www.revu.net/mypage"], "render": True},
+    "revu": {"name": "레뷰", "urls": [], "render": False, "api_only": True,
+             # V1.6: 레뷰 내 신청 현황은 HTML 파싱 없이 '내 캠페인' API(revu_my_api)로만 읽습니다.
+             "api": "https://api.weble.net/users/{id}/campaigns/{request|accepted|posted|complete|unselected}"},
     "reviewnote": {"name": "리뷰노트", "urls": [
         "https://www.reviewnote.co.kr/users/my_campaign",
         "https://www.reviewnote.co.kr/users/mypage"], "render": True},
@@ -3147,6 +3164,12 @@ _MY_RECRUIT_RE = re.compile(
 _MY_CONDITION_RE = re.compile(
     r"^(콘텐츠|신청|리뷰|사진|영상|릴스|클립|이미지|글자|글|포스팅|체험)\s*\d+\s*(개|장|자|건|편|명)?\s*"
     r"(이상|미만|이하|이내)?$")
+# V1.6: 제목이 아니라 화면의 '보상·조건' 문구만 덜렁 남은 조각(레뷰 오인식의 원인).
+#   예) "5만원 이용권", "3만6천원 이용권", "숙박+다이닝박스", "마감 임박", "신청 211 / 6명"
+_MY_REWARD_RE = re.compile(
+    r"^(?:\d[\d,]*\s*(?:만|천)?\s*(?:\d[\d,]*\s*(?:만|천)?\s*)?원\s*(?:이용권|상품권|쿠폰)|"
+    r"숙박\s*\+\s*다이닝\s*박스|마감\s*임박|예약\s*없음|선정\s*기준|"
+    r"신청\s*\d+\s*/\s*\d+\s*명|콘텐츠\s*\d+\s*개\s*이상)$")
 
 
 def _my_noise_title(t):
@@ -3155,6 +3178,8 @@ def _my_noise_title(t):
     if not tt:
         return True
     if _MY_CONDITION_RE.match(tt):
+        return True
+    if _MY_REWARD_RE.match(tt):
         return True
     if _MY_RECRUIT_RE.search(tt):
         return True
@@ -3511,11 +3536,17 @@ def _known_title_items(html, channel_id, titles):
 def parse_my_html(html, channel_id, titles, base_url=""):
     """마이페이지 HTML에서 신청 내역을 읽습니다.
 
-    0) V1.5.1: 상태 라벨이 붙은 '내 캠페인' 카드만 정확히 (레뷰 등 SPA 마이페이지)
+    V1.6: 레뷰(revu)는 HTML 파싱을 **완전히** 쓰지 않습니다(아래에서 바로 [] 반환).
+      레뷰는 Angular SPA라 마이페이지에도 추천·모집 카드가 같이 그려지고, 상태 라벨/단어를
+      보고 읽는 파서는 "5만원 이용권"·"숙박+다이닝박스" 같은 보상 문구를 선정으로 오인식했습니다.
+      레뷰 내 신청은 인증된 '내 캠페인' API(revu_my_api)가 실제 캠페인 객체를 돌려줄 때만 기록합니다.
+    0) V1.5.1: 상태 라벨이 붙은 '내 캠페인' 카드만 정확히 (다른 SPA 마이페이지)
     1) 리뷰헌터가 아는 제목과 일치하는 구간(정확한 URL·키를 확보)
     2) 페이지의 카드·표·목록을 **독립적으로** 읽어 모르는 캠페인까지 수집 (V1.5)
     카드 컨테이너가 있는 페이지에서는 0)+1)만 쓰고, 추천·모집 영역은 읽지 않습니다.
     """
+    if channel_id == "revu":
+        return []
     base = base_url or ""
     by = {}
     cards = _my_campaign_cards(html, channel_id, base)
@@ -3638,7 +3669,14 @@ def _revu_my_record(mytype, c, channel_id="revu"):
 
 
 def revu_my_api(channel_id="revu", state=None):
-    """저장된 레뷰 로그인으로 '내 캠페인' 실제 API를 읽습니다. (items, note)"""
+    """저장된 레뷰 로그인으로 '내 캠페인' 실제 API를 읽습니다. (items, note)
+
+    V1.6: 반환 규약
+      · 찾은 캠페인이 있으면 (list, "N건")
+      · API 응답은 정상인데 0건이면 ([], "빈 목록")
+      · 토큰 없음·만료(401)·거부(403)·응답 구조 이상·통신 오류는 (None, 사유)
+      호출부는 None 이면 항목을 만들지 않고 사유만 보여 줍니다.
+    """
     state = state if state is not None else load_session(channel_id)
     token, uid = _revu_auth(state)
     if not token or not uid:
@@ -3646,7 +3684,7 @@ def revu_my_api(channel_id="revu", state=None):
     headers = {"Accept": "application/json", "Authorization": "Bearer " + token,
                "Origin": "https://www.revu.net",
                "Referer": "https://www.revu.net/mypage/dashboard"}
-    found, errors, got = {}, [], 0
+    found, errors, got, ok_resp = {}, [], 0, 0
     for mytype in REVU_MY_TYPES:
         for page in (1, 2, 3):
             url = "%s/users/%s/campaigns/%s?page=%d&limit=40" % (
@@ -3664,9 +3702,16 @@ def revu_my_api(channel_id="revu", state=None):
             except Exception:
                 errors.append("%s 응답형식" % mytype)
                 break
-            items = data.get("items") if isinstance(data, dict) else None
+            if isinstance(data, list):
+                items = data
+            elif isinstance(data, dict):
+                items = data.get("items")
+            else:
+                items = None
             if not isinstance(items, list):
-                items = []
+                errors.append("%s 응답구조" % mytype)
+                break
+            ok_resp += 1
             got += len(items)
             for c in items:
                 if not isinstance(c, dict):
@@ -3683,10 +3728,18 @@ def revu_my_api(channel_id="revu", state=None):
                 found[k] = rec
             if len(items) < 40:
                 break
-    if errors and not found and any("401" in x for x in errors):
-        return None, "API 토큰 만료(401)"
-    note = "%d건" % len(found) if found else ("빈 목록" if not errors else "; ".join(errors[:2]))
-    return list(found.values()), note
+    if found:
+        return list(found.values()), "%d건" % len(found)
+    if not errors and ok_resp:
+        return [], "빈 목록"
+    if any("401" in x for x in errors):
+        return None, "API 토큰 만료(401) · 재로그인 필요"
+    if any("403" in x for x in errors):
+        return None, "API 접근 거부(403) · 재로그인 필요"
+    detail = "; ".join(errors[:3]) or "응답 없음"
+    if not ok_resp:
+        return None, "API 응답 구조가 예상과 다름(%s)" % detail
+    return None, "API 오류(%s)" % detail
 
 
 def my_status_channel(channel_id, titles):
@@ -3701,12 +3754,31 @@ def my_status_channel(channel_id, titles):
     attempts = []
     state = load_session(channel_id)
     if channel_id == "revu":
-        # V1.5.1: 레뷰는 앱이 쓰는 '내 캠페인' API를 먼저 읽습니다 — 추천·모집 영역이 섞일 수 없습니다.
+        # V1.6: 레뷰는 인증된 '내 캠페인' API 결과만 믿습니다.
+        #   1.5.1은 API 토큰이 없거나 만료되면 아래 HTML/렌더 폴백으로 넘어갔고,
+        #   거기서 추천·모집 카드의 "5만원 이용권" 같은 보상 문구가 선정으로 다시 들어왔습니다.
+        #   V1.6은 HTML 폴백을 완전히 끄고, API가 실패하면 항목 없이 정직한 사유만 돌려줍니다.
         api_items, api_note = revu_my_api(channel_id, state)
-        attempts.append(("레뷰 내 캠페인 API", api_note or "%d건" % len(api_items or [])))
+        note = str(api_note or "")
+        attempts.append(("레뷰 내 캠페인 API", note or ("%d건" % len(api_items or []))))
         if api_items:
             return {"channel": channel_id, "name": name, "status": "ok", "items": len(api_items),
-                    "reason": "레뷰 앱 API로 읽음 (신청·선정·등록·종료 탭)", "attempts": attempts}, api_items
+                    "reason": "레뷰 앱 API로 읽음 (신청·선정·등록·종료·미선정 탭)", "attempts": attempts}, api_items
+        if api_items is not None:
+            return {"channel": channel_id, "name": name, "status": "empty", "items": 0,
+                    "reason": "레뷰 내 캠페인 API 응답 0건 — 신청한 캠페인이 없습니다. (HTML 추측 없음)",
+                    "attempts": attempts}, None
+        if "토큰 만료" in note or "거부" in note:
+            return {"channel": channel_id, "name": name, "status": "login", "items": 0,
+                    "reason": "레뷰 API 인증 만료 · 재로그인 필요 (%s) — [채널] 탭의 🔑 PC 로그인 연결로 레뷰에 다시 로그인하세요. HTML 추측으로 항목을 만들지 않습니다." % note,
+                    "attempts": attempts}, None
+        if "토큰 없음" in note:
+            return {"channel": channel_id, "name": name, "status": "login", "items": 0,
+                    "reason": "레뷰 API 인증 토큰이 저장 세션에 없습니다 · 재로그인 필요 — [채널] 탭의 🔑 PC 로그인 연결로 레뷰에 로그인하세요. HTML 추측으로 항목을 만들지 않습니다.",
+                    "attempts": attempts}, None
+        return {"channel": channel_id, "name": name, "status": "error", "items": 0,
+                "reason": "레뷰 내 캠페인 API를 읽지 못했습니다(%s) — 추측으로 항목을 만들지 않습니다." % (note or "응답 없음"),
+                "attempts": attempts}, None
     for u in src.get("urls") or []:
         try:
             cookie = cookie_header(channel_id, u)

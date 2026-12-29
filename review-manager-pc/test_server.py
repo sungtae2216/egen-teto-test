@@ -152,10 +152,14 @@ def main():
         st, d, hdr = req("/api/health")
         check("health 200", st == 200, "status=%s" % st)
         check("health ok", d.get("ok") is True)
-        check("channels 15개", len(d.get("channels") or []) == 15, "n=%s" % len(d.get("channels") or []))
+        check("channels 18개(V1.6에서 포포몬·아싸뷰·모두의체험단 추가)", len(d.get("channels") or []) == 18,
+              "n=%s" % len(d.get("channels") or []))
+        _cids = {c.get("id") for c in (d.get("channels") or [])}
+        check("신규 3개 앱 채널 포함(포포몬·아싸뷰·모두의체험단)",
+              {"popomon", "assaview", "modan"} <= _cids, str(sorted(_cids))[:160])
         check("CORS 헤더", hdr.get("Access-Control-Allow-Origin") == "*")
         check("lan_urls", bool(d.get("lan_urls")), str(d.get("lan_urls")))
-        check("health 버전 1.5.1", d.get("version") == "1.5.1", str(d.get("version")))
+        check("health 버전 1.6.0", d.get("version") == "1.6.0", str(d.get("version")))
         check("health에 마이페이지·공지 채널 목록",
               len(d.get("my_status_channels") or []) == 10 and len(d.get("notice_channels") or []) == 10,
               "my=%s notice=%s" % (len(d.get("my_status_channels") or []), len(d.get("notice_channels") or [])))
@@ -1130,11 +1134,12 @@ def main():
         check("전체 조회 200·채널별 사유(10곳)", st == 200 and len(dmsall.get("results") or []) == 10,
               "channels=%d" % len(dmsall.get("results") or []))
 
-        # 13-1) V1.5.1 — 레뷰 마이페이지 오인식(추천·모집 캐러셀) 회귀
-        print("\n[13-1] 레뷰 내 신청 오인식 방지 (V1.5.1)")
+        # 13-1) V1.6 — 레뷰 가짜 선정 오인식 완전 차단 (HTML 파싱 중단 · API 전용 · 보상 문구 차단)
+        print("\n[13-1] 레뷰 내 신청 오인식 방지 (V1.6)")
         bad_titles = ["콘텐츠 2개이상", "신청 211 / 6명", "마감 임박", "예약없음",
-                      "선정 기준", "당첨 확률 높음", "모집 중"]
-        check("모집·추천 표지는 제목으로 인정 안 함",
+                      "선정 기준", "당첨 확률 높음", "모집 중",
+                      "5만원 이용권", "3만6천원 이용권", "숙박+다이닝박스"]
+        check("모집·추천 표지·보상 문구는 제목으로 인정 안 함",
               all(not srv._title_ok(t) for t in bad_titles),
               str({t: srv._title_ok(t) for t in bad_titles}))
         revu_page = """<html><body><div class="mypage-dashboard"><ul class="row clearfix">
@@ -1163,27 +1168,32 @@ def main():
       <span>선정 기준</span> <span>당첨 확률 높음</span></div>
   </div>
 </section></div></body></html>"""
+        # V1.6: 레뷰는 카드 라벨 파서까지 포함해 HTML 파싱을 완전히 쓰지 않는다(API 전용).
         rev_items = srv.parse_my_html(revu_page, "revu", [], "https://www.revu.net/mypage/dashboard")
-        rev_map = {i["title"]: i for i in rev_items}
-        check("레뷰 내 신청 카드 2건만 읽음(추천 카드 제외)",
-              set(rev_map) == {"[안산] 카페아셀_릴스", "[서울] 성수동 베이커리 체험단"},
-              str(list(rev_map))[:140])
-        check("레뷰 상태 라벨 매핑(마감일→선정 · 선정중→선정대기)",
-              (rev_map.get("[안산] 카페아셀_릴스") or {}).get("status") == "선정"
-              and (rev_map.get("[서울] 성수동 베이커리 체험단") or {}).get("status") == "선정대기",
-              str({k: v.get("status") for k, v in rev_map.items()}))
-        check("레뷰 카드 링크·키 확보",
-              all((i.get("url") or "").startswith("https://www.revu.net/campaign/") and i.get("key")
-                  for i in rev_items), str([(i.get("url"), i.get("key")) for i in rev_items])[:140])
-        check("추천 카드 제목·표지가 결과에 없음",
-              not any(("등촌샤브" in k or "콘텐츠 2개" in k or "신청 211" in k) for k in rev_map))
+        check("레뷰 마이페이지 HTML은 내 신청 카드도 읽지 않음(V1.6 API 전용)",
+              rev_items == [], str(rev_items)[:140])
+        check("레뷰 추천 카드 제목·보상 문구도 결과 없음",
+              not any(("등촌샤브" in (i.get("title") or "") or "5만원" in (i.get("title") or ""))
+                      for i in rev_items))
         rev_rec_only = ("<div class=\"campaign-card\"><a href=\"https://www.revu.net/campaign/77701\">"
                         "<div class=\"campaign-details\"><p class=\"campaign-title\">[강남] 등촌샤브칼국수 "
                         "강남역점 3만6천원 이용권</p></div></a><span>마감 임박</span>"
                         "<span>신청 211 / 6명</span><a href=\"https://www.revu.net/campaign/77701\">"
                         "콘텐츠 2개이상</a><span>선정 기준</span></div>")
-        check("추천 영역만 있는 페이지는 0건",
+        check("추천 영역만 있는 페이지는 0건(V1.6)",
               srv.parse_my_html(rev_rec_only, "revu", [], "https://www.revu.net/mypage") == [])
+        # 12/29 사용자 제보: 5만원 이용권(신청 12/29 13:26)이 선정으로 다시 들어온 화면 조각
+        rev_reward_page = ("<div class=\"new-mypage-campaign-list\"><div class=\"campaign-list link\">"
+                           "<div><strong class=\"blog mypage\"><div>마감일 3일 전</div></strong></div>"
+                           "<p class=\"campaign-title\">5만원 이용권</p>"
+                           "<p class=\"campaign-title\">숙박+다이닝박스</p>"
+                           "<p class=\"campaign-title\">콘텐츠 2개이상</p>"
+                           "<span>신청 211 / 6명</span><span>마감 임박</span></div></div>")
+        check("5만원 이용권·숙박+다이닝박스·콘텐츠 2개이상 레뷰 조각은 0건",
+              srv.parse_my_html(rev_reward_page, "revu", [], "https://www.revu.net/mypage/dashboard") == [])
+        check("레뷰 보상 문구는 _revu_my_record에서도 버림",
+              srv._revu_my_record("accepted", {"id": 99, "item": "5만원 이용권", "status": "ENTRY"}) is None
+              and srv._revu_my_record("accepted", {"id": 98, "item": "숙박+다이닝박스", "status": "ENTRY"}) is None)
 
         # 레뷰 '내 캠페인' API 수집 — 가짜 응답으로 요청 모양·상태 매핑·토큰 조건 검증
         rev_state = {"cookies": [{"name": "USER_ID", "value": "9001", "domain": ".revu.net",
@@ -1230,8 +1240,9 @@ def main():
               str({k: v.get("status") for k, v in api_map.items()}))
         check("레뷰 API 리뷰 마감일 확보",
               (api_map.get("[홍대] 파스타 다이닝 체험단") or {}).get("due_at") == "2026-12-22")
-        check("토큰 없으면 API 건너뛰고 HTML로",
-              srv.revu_my_api("revu", {"cookies": [], "origins": []})[0] is None)
+        check("토큰 없으면 API 건너뛰고 None+사유",
+              srv.revu_my_api("revu", {"cookies": [], "origins": []})[0] is None
+              and "토큰 없음" in str(srv.revu_my_api("revu", {"cookies": [], "origins": []})[1]))
 
         def fake_401(url, extra_headers=None, timeout=None):
             raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, None)
@@ -1240,7 +1251,55 @@ def main():
             bad_items, bad_note = srv.revu_my_api("revu", rev_state)
         finally:
             srv.http_get = orig_hg
-        check("레뷰 API 401이면 HTML 파서로 폴백", bad_items is None and "401" in str(bad_note), str(bad_note))
+        check("레뷰 API 401이면 None + 재로그인 필요 사유(HTML 폴백 없음)",
+              bad_items is None and "401" in str(bad_note) and "재로그인" in str(bad_note), str(bad_note))
+
+        # V1.6: API 응답은 정상인데 0건이면 ([], '빈 목록'), 구조가 이상하면 None+사유
+        def fake_empty(url, extra_headers=None, timeout=None):
+            mytype = url.split("/campaigns/")[1].split("?")[0]
+            return 200, json.dumps({"items": []}), url
+        srv.http_get = fake_empty
+        try:
+            empty_items, empty_note = srv.revu_my_api("revu", rev_state)
+        finally:
+            srv.http_get = orig_hg
+        check("레뷰 API 0건은 빈 목록([])으로 정직하게 반환", empty_items == [] and empty_note == "빈 목록",
+              "%r %r" % (empty_items, empty_note))
+
+        def fake_weird(url, extra_headers=None, timeout=None):
+            return 200, json.dumps({"unexpected": True}), url
+        srv.http_get = fake_weird
+        try:
+            weird_items, weird_note = srv.revu_my_api("revu", rev_state)
+        finally:
+            srv.http_get = orig_hg
+        check("레뷰 API 응답 구조가 다르면 항목 없이 None+사유",
+              weird_items is None and "구조" in str(weird_note), "%r %r" % (weird_items, weird_note))
+
+        # V1.6: my_status_channel('revu')는 API가 실패해도 HTML·렌더 폴백을 절대 호출하지 않는다
+        calls = []
+        orig_http, orig_render, orig_ls, orig_api = srv.http_get, srv._render_html, srv.load_session, srv.revu_my_api
+        srv.http_get = lambda *a, **k: calls.append("http_get") or (_ for _ in ()).throw(AssertionError("http_get called"))
+        srv._render_html = lambda *a, **k: calls.append("_render_html") or (_ for _ in ()).throw(AssertionError("render called"))
+        srv.load_session = lambda ch: rev_state
+        srv.revu_my_api = lambda ch="revu", st=None: (None, "API 토큰 만료(401) · 재로그인 필요")
+        try:
+            rres, ritems = srv.my_status_channel("revu", [])
+        finally:
+            srv.http_get, srv._render_html, srv.load_session, srv.revu_my_api = orig_http, orig_render, orig_ls, orig_api
+        check("레뷰 API 만료 시 HTML·렌더 폴백 없이 사유만 반환",
+              rres.get("status") == "login" and ritems is None and not calls
+              and "재로그인" in (rres.get("reason") or ""),
+              "%s %s calls=%s" % (rres.get("status"), (rres.get("reason") or "")[:70], calls))
+        srv.load_session = lambda ch: rev_state
+        srv.revu_my_api = lambda ch="revu", st=None: (None, "세션에 API 토큰 없음")
+        try:
+            rres2, ritems2 = srv.my_status_channel("revu", [])
+        finally:
+            srv.load_session, srv.revu_my_api = orig_ls, orig_api
+        check("레뷰 API 토큰 없음도 사유만 반환(가짜 0건)",
+              rres2.get("status") == "login" and ritems2 is None and "토큰" in (rres2.get("reason") or ""),
+              "%s %s" % (rres2.get("status"), (rres2.get("reason") or "")[:70]))
         # 14) 📊 V1.5 — 채널 공지·당첨 발표 수집 + 대시보드 통합 동기화
         print("\n[14] /api/notices · /api/notices/sync · /api/dashboard/sync")
         t0 = time.time()

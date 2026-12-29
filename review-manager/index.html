@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>리뷰헌터 PRO · 체험단 통합 매니저</title>
-<meta name="description" content="리뷰·체험단 15개 채널을 한곳에서. 무료/유료 분리, 신청글 자동 생성, PC서버 실시간 수집, 폰·PC 동기화.">
+<meta name="description" content="리뷰·체험단 18개 채널(내 체험앱 14곳 포함)을 한곳에서. 무료/유료 분리, 신청글 자동 생성, PC서버 실시간 수집, 폰·PC 동기화.">
 <meta name="theme-color" content="#0f1220">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -207,6 +207,10 @@ label.f{display:block;font-size:12px;color:var(--sub);font-weight:700;margin:0 0
   background:color-mix(in srgb,var(--ok) 16%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok);
   display:flex;align-items:center;gap:8px}
 .noticebar.warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));border-color:color-mix(in srgb,var(--warn) 45%,var(--line));color:var(--warn)}
+/* V1.6: .noticebar·.askbar 등에 display 가 지정돼 있으면 hidden 속성이 무시돼 빈 알림바가 보입니다 */
+[hidden]{display:none !important}
+/* V1.6: 내 체험앱 14곳 앱별 필터 칩은 한눈에 모두 보이도록 줄바꿈 */
+#mAppFilters,#dashAppFilters{flex-wrap:wrap;overflow-x:visible}
 .askbar{position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:60;
   background:var(--card2);border:1px solid var(--accent);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:520px;margin:0 auto}
 .askbar .q{font-size:13px;font-weight:800;line-height:1.4;margin-bottom:8px}
@@ -255,12 +259,15 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
 /* ---------- V1.5 📊 내 대시보드 ---------- */
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(min-width:760px){ .grid4{grid-template-columns:repeat(4,1fr)} }
+.grid5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:760px){ .grid5{grid-template-columns:repeat(5,1fr)} }
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 12px;cursor:pointer}
 .kpi .k{font-size:11px;color:var(--sub);font-weight:800;line-height:1.3}
 .kpi .v{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-top:3px}
 .kpi .v small{font-size:11px;font-weight:700;color:var(--sub)}
 .kpi.alert{border-color:color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 10%,var(--card))}
 .kpi.good{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.kpi.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .dashcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .tl{display:flex;gap:9px;padding:9px 0;border-top:1px dashed var(--line);align-items:flex-start}
 .tl:first-child{border-top:0}
@@ -285,7 +292,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
 .tab{min-width:60px}
 
 @media(max-width:430px){
-  .grid4{gap:6px} .kpi{padding:9px 10px} .kpi .v{font-size:17px} .kpi .k{font-size:10px}
+  .grid4{gap:6px} .grid5{gap:6px;grid-template-columns:repeat(3,1fr)} .kpi{padding:9px 10px} .kpi .v{font-size:17px} .kpi .k{font-size:10px}
 }
 @media(max-width:430px){
   .brand{font-size:15px;gap:6px}
@@ -442,14 +449,14 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     <div class="banner">
       <div class="b-ic">🔗</div>
       <div class="grow">
-        <div class="b-t">15개 채널 · 로그인 상태 관리</div>
-        <div class="b-s">가입 여부·로그인 상태를 체크하고, 웹 10곳은 PC서버에 <b>로그인 세션</b>을 한 번만 저장해 두면 캠페인 목록·자동 채우기·<b>내 신청내역 찾기</b>까지 이어집니다.</div>
+        <div class="b-t">18개 채널 · 내 체험앱 14곳 포함 · 로그인 상태 관리</div>
+        <div class="b-s">가입 여부·로그인 상태를 체크하고, 웹 10곳은 PC서버에 <b>로그인 세션</b>을 한 번만 저장해 두면 캠페인 목록·자동 채우기·<b>내 신청내역 찾기</b>까지 이어집니다. 포포몬·아싸뷰·모두의체험단은 PC 웹 마이페이지에서 직접 확인합니다.</div>
       </div>
     </div>
     <div id="chBrowserBanner"></div>
     <div class="grid3" style="margin:10px 0">
-      <div class="stat"><div class="k">가입 완료</div><div class="v" id="chJoined">0<small>/15</small></div></div>
-      <div class="stat"><div class="k">로그인됨</div><div class="v" id="chLogged">0<small>/15</small></div></div>
+      <div class="stat"><div class="k">가입 완료</div><div class="v" id="chJoined">0<small>/18</small></div></div>
+      <div class="stat"><div class="k">로그인됨</div><div class="v" id="chLogged">0<small>/18</small></div></div>
       <div class="stat"><div class="k">실시간 수집</div><div class="v" id="chLive">7<small>곳</small></div></div>
     </div>
     <div class="chips" id="chFilters"></div>
@@ -458,12 +465,14 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
 
   <!-- ============ MANAGER ============ -->
   <section class="view" id="view-manager">
-    <div class="grid3" style="margin-bottom:12px">
-      <div class="stat"><div class="k">신청·진행</div><div class="v" id="mStatN">0</div></div>
-      <div class="stat"><div class="k">선정</div><div class="v" id="mStatWin">0</div></div>
+    <div class="chips" id="mStatusTabs"></div>
+    <div class="grid3" style="margin:8px 0 10px">
+      <div class="stat"><div class="k">신청중</div><div class="v" id="mStatN">0</div></div>
+      <div class="stat"><div class="k">선정·당첨</div><div class="v" id="mStatWin">0</div></div>
       <div class="stat"><div class="k">리뷰 마감 임박</div><div class="v" id="mStatDue">0</div></div>
     </div>
-    <div class="chips" id="mFilters"></div>
+    <div class="tiny" style="margin:2px 0 4px;font-weight:700">🧩 앱별 현황 <span style="font-weight:600;opacity:.7">— 내 체험앱 14곳 전체</span></div>
+    <div class="chips" id="mAppFilters"></div>
     <button class="btn block" id="btnQuickAdd2" data-act="quickadd" style="margin:2px 0 10px">➕ 빠른 관리함 등록 (앱에서 신청한 캠페인)</button>
     <div id="managerList" style="margin-top:10px"></div>
 
@@ -488,7 +497,10 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     </div>
     <div id="dashBanner"></div>
 
-    <div class="grid4" id="dashKpi"></div>
+    <div class="grid5" id="dashKpi"></div>
+
+    <h2 class="sec">🧩 내 체험앱 14곳 현황 <span class="sp" id="dashAppsN"></span></h2>
+    <div class="dashcard dashapps" id="dashApps"></div>
 
     <h2 class="sec">🔔 알림 · 마감 임박 타임라인 <span class="sp" id="dashTlN"></span></h2>
     <div class="dashcard" id="dashTimeline"></div>
@@ -499,6 +511,7 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
     <div id="dashNoticeReasons"></div>
 
     <h2 class="sec">📋 채널별 내 신청 현황 <span class="sp" id="dashMineN"></span></h2>
+    <div class="chips" id="dashAppFilters"></div>
     <div class="dashcard dashmine" id="dashMine"></div>
 
     <div class="tiny" style="margin-top:8px;line-height:1.6">
@@ -711,9 +724,11 @@ footer.foot{text-align:center;color:var(--sub2);font-size:11px;padding:24px 0 10
            앱 전용 5곳(배민·카카오·토스·리뷰노마드·챌린저스) 원터치 열기 + 빠른 관리함 등록
    - V1.5: 📊 내 대시보드 탭 — 신청 현황·공지·알림 통합 보드,
            마이페이지 독립 파싱(따로 신청한·지난 내역까지), 채널 공지·당첨 발표 수집
+   - V1.6: 레뷰 가짜 선정 오인식 완전 차단(서버 레뷰 API 전용) + 내 체험앱 14곳(포포몬·아싸뷰·모두의체험단 추가),
+           상태 탭(전체·신청중·선정·당첨·미선정·무산·리뷰작성·완료)과 앱별 필터 칩, 신청/발표/마감일 표시
    - 저장: localStorage(rhpro.v1) + PC서버 /api/state + Firestore(users/{uid}/review_hunter/*)
    ============================================================ */
-const APP_VERSION = "1.5.1";
+const APP_VERSION = "1.6.0";
 const KEY = "rhpro.v1";
 const DEFAULT_SERVER = (function(){
   // PC서버가 직접 서빙하는 경우(/app/)에는 같은 주소를 그대로 쓰고,
@@ -732,31 +747,40 @@ const SUB_BLOG = {
   url: "https://m.blog.naver.com/reviewing_bear"
 };
 
+/* V1.6 — 내 체험앱 14곳(사용자 아이폰 '리뷰체험단' 폴더)을 mine:true 로 표시하고,
+   상태·앱 필터 칩에서 항상 볼 수 있게 합니다. 순서는 사용자 목록 순서. */
+const MINE_APP_IDS = ["dinnerqueen","reviewplace","reviewnote","stylec","chvu","reviewnomad","supermembers","solishop","ccup","assaview","challengers","revu","modan","popomon"];
 const CHANNELS = [
   {id:"reviewnote", name:"리뷰노트", url:"https://www.reviewnote.co.kr/campaigns", home:"https://www.reviewnote.co.kr/",
-   web:"live", login:["네이버","카카오","구글"], note:"국내 최대 규모. 블로그·릴스·클립과 페이백 상품.", paid:true},
+   web:"live", login:["네이버","카카오","구글"], note:"국내 최대 규모. 블로그·릴스·클립과 페이백 상품.", paid:true, mine:true},
   {id:"chvu", name:"체험뷰", url:"https://chvu.co.kr/campaign", home:"https://chvu.co.kr/",
-   web:"live", login:["네이버","카카오","휴대폰"], note:"모집중 캠페인이 많고 방문형·기자단이 강함.", paid:false},
+   web:"live", login:["네이버","카카오","휴대폰"], note:"모집중 캠페인이 많고 방문형·기자단이 강함.", paid:false, mine:true},
   {id:"stylec", name:"스타일씨", url:"https://www.stylec.co.kr/trials/", home:"https://www.stylec.co.kr/",
-   web:"attempt", login:["네이버","카카오","자체ID"], note:"제공형·구매평·페이백. 구매평은 정가/환급액 공개.", paid:true},
+   web:"attempt", login:["네이버","카카오","자체ID"], note:"제공형·구매평·페이백. 구매평은 정가/환급액 공개.", paid:true, mine:true},
   {id:"reviewplace", name:"리뷰플레이스", url:"https://reviewplace.co.kr/pr/", home:"https://www.reviewplace.co.kr/",
-   web:"live", login:["자체ID","네이버"], note:"블로그·인스타·구매평 캠페인.", paid:true},
+   web:"live", login:["자체ID","네이버"], note:"블로그·인스타·구매평 캠페인.", paid:true, mine:true},
   {id:"dinnerqueen", name:"디너의여왕", url:"https://dinnerqueen.net/taste", home:"https://dinnerqueen.net/",
-   web:"live", login:["네이버","카카오","자체ID"], note:"맛집·카페 방문형 중심. 프리미엄은 포인트 지급.", paid:false},
+   web:"live", login:["네이버","카카오","자체ID"], note:"맛집·카페 방문형 중심. 프리미엄은 포인트 지급.", paid:false, mine:true},
   {id:"ccup", name:"캐치업", url:"https://www.ccup.kr/campaigns", home:"https://www.ccup.kr/",
-   web:"live", login:["카카오","네이버"], note:"선정 없는 블로그 체험단. 미션·키워드가 자세함.", paid:false},
+   web:"live", login:["카카오","네이버"], note:"선정 없는 블로그 체험단. 미션·키워드가 자세함.", paid:false, mine:true},
   {id:"revu", name:"레뷰", url:"https://www.revu.net/", home:"https://www.revu.net/",
-   web:"live", login:["네이버","카카오","자체ID"], note:"카테고리까지 모아 150건 안팎(중복 제거). 로그인하면 카테고리 전체 목록도.", paid:true},
+   web:"live", login:["네이버","카카오","자체ID"], note:"카테고리까지 모아 150건 안팎(중복 제거). 내 신청 현황은 V1.6부터 레뷰 '내 캠페인' API로만 읽습니다.", paid:true, mine:true},
+  {id:"popomon", name:"포포몬", url:"https://popomon.com/", home:"https://popomon.com/",
+   web:"login", login:["네이버","카카오","구글","애플"], note:"PC 웹 로그인 후 마이페이지(popomon.com/next/mypage)에서 신청·선정 현황을 확인. 자동 읽기는 미검증이라 직접 확인용입니다.", paid:true, mine:true},
+  {id:"assaview", name:"아싸뷰", url:"https://assaview.co.kr/campaign_list.php", home:"https://assaview.co.kr/",
+   web:"login", login:["네이버","카카오","애플"], note:"PC 웹 로그인 후 마이페이지(assaview.co.kr/mypage.php)·내 캠페인(my_campaign.php)에서 확인. 자동 읽기는 미검증입니다.", paid:true, mine:true},
+  {id:"modan", name:"모두의체험단", url:"https://modan.kr/campaigns", home:"https://modan.kr/",
+   web:"login", login:["이메일","카카오"], note:"PC 웹 로그인 후 마이페이지(modan.kr/mypage)에서 신청·선정·리뷰 제출 현황을 확인. 자동 읽기는 미검증입니다.", paid:false, mine:true},
   {id:"musinsa", name:"무신사 체험단", url:"https://www.musinsa.com/preuser/main", home:"https://www.musinsa.com/",
    web:"live", login:["무신사"], note:"무신사 프리유저(체험단). 로그인 없이 공개 목록을 PC 브라우저로 읽습니다.", paid:false},
   {id:"supermembers", name:"슈퍼멤버스", url:"https://www.supermembers.co.kr/", home:"https://www.supermembers.co.kr/",
-   web:"login", login:["네이버","자체ID"], note:"음식점·카페 블로그 체험단. 로그인 후 열람.", paid:false},
+   web:"login", login:["네이버","자체ID"], note:"음식점·카페 블로그 체험단. 로그인 후 열람.", paid:false, mine:true},
   {id:"solishop", name:"솔리샵", url:"https://www.solishop.kr/", home:"https://www.solishop.kr/",
-   web:"login", login:["카카오","네이버"], note:"웹이 로그인 화면으로 이동. 앱 위주.", paid:true},
+   web:"login", login:["카카오","네이버"], note:"웹이 로그인 화면으로 이동. 앱 위주.", paid:true, mine:true},
   {id:"reviewnomad", name:"리뷰노마드", url:"", home:"",
-   web:"app", login:["앱 계정"], note:"모바일 앱 전용.", paid:false},
+   web:"app", login:["앱 계정"], note:"모바일 앱 전용.", paid:false, mine:true},
   {id:"challengers", name:"챌린저스", url:"https://challengers.app/", home:"https://challengers.app/",
-   web:"app", login:["앱 계정","카카오"], note:"만보기·미션 앱. 앱에서만 참여.", paid:true},
+   web:"app", login:["앱 계정","카카오"], note:"만보기·미션 앱. 앱에서만 참여.", paid:true, mine:true},
   {id:"baemin", name:"배민", url:"https://www.baemin.com/", home:"https://www.baemin.com/",
    web:"app", login:["배민 계정","카카오","네이버"], note:"배민 앱 안의 리뷰·체험 이벤트. 스타일씨에 배민·쿠팡 배달 리뷰 캐럽페인이 올라오기도 합니다.", paid:false},
   {id:"kakao", name:"카카오", url:"https://www.kakao.com/", home:"https://www.kakao.com/",
@@ -1396,20 +1420,23 @@ function allItems(){
   return LIVE.channels.flatMap(c => (c.items||[]).map(it => Object.assign({}, it, {_status:c.status, _reason:c.reason})));
 }
 
-/* ---------------- 📋 내 신청 현황 (V1.3) ---------------- */
+/* ---------------- 📋 내 신청 현황 (V1.3 → V1.6 사용자 표현 상태 그룹) ----------------
+   사용자가 바로 읽을 수 있는 4가지 현황: 신청중(신청완료·선정대기) / 선정·당첨 / 미선정·무산(탈락) / 리뷰작성·완료 */
 const MY_GROUPS = [
-  {key:"pending", label:"신청중", statuses:["관심","신청완료","선정대기"]},
-  {key:"won", label:"선정/당첨", statuses:["선정"]},
-  {key:"writing", label:"리뷰대기", statuses:["리뷰작성"]},
-  {key:"done", label:"완료", statuses:["리뷰완료"]},
-  {key:"out", label:"탈락", statuses:["탈락"]}
+  {key:"pending", label:"신청중", sub:"신청완료·선정대기", statuses:["관심","신청완료","선정대기"]},
+  {key:"won", label:"선정·당첨", sub:"선정", statuses:["선정"]},
+  {key:"out", label:"미선정·무산", sub:"탈락", statuses:["탈락"]},
+  {key:"review", label:"리뷰작성·완료", sub:"리뷰작성·리뷰완료", statuses:["리뷰작성","리뷰완료"]}
 ];
+const MY_STATUS_TABS = [{key:"all", label:"전체", sub:"", statuses:STATUSES}].concat(MY_GROUPS);
+function statusLabel(st){ return ({"선정":"선정·당첨","탈락":"미선정·무산"})[st] || st || ""; }
 function myGroupOf(st){ const g = MY_GROUPS.find(x=>x.statuses.includes(st)); return g ? g.key : "pending"; }
 function myItems(group){ return Object.values(S.applications||{}).filter(a=>a && myGroupOf(a.status)===group); }
 function myCounts(){
   const o = {};
   MY_GROUPS.forEach(g=>{ o[g.key] = myItems(g.key).length; });
   o.total = Object.keys(S.applications||{}).length;
+  o.all = o.total;
   return o;
 }
 function statusEmoji(st){
@@ -1417,8 +1444,7 @@ function statusEmoji(st){
 }
 function renderMyBar(){
   const c = myCounts();
-  const groups = MY_GROUPS.filter(g=>g.key!=="out" || c.out>0);
-  const bar = `<div class="ttl">📋 내 신청<br>현황</div>` + groups.map(g=>
+  const bar = `<div class="ttl">📋 내 신청<br>현황</div>` + MY_GROUPS.map(g=>
       `<button class="mychip ${UI.mine===g.key?"on":""} ${g.key==="won"&&c.won?"won":""}" data-my="${g.key}">
         <b>${c[g.key]||0}</b><span>${esc(g.label)}</span></button>`).join("") +
     `<button class="mychip" data-act="mysync" title="저장된 로그인 세션으로 내 신청·당첨 현황을 다시 읽어옵니다"><b>🔄</b><span>현황 동기화</span></button>`;
@@ -1437,10 +1463,10 @@ function myPanelHTML(group){
       <button class="btn sm ghost" data-my="">닫기 ✕</button></div>`;
   if(!list.length) return head + `<div class="tiny" style="padding:6px 0;line-height:1.6">해당하는 신청이 없습니다.<br>[🔄 현황 동기화]로 채널 마이페이지를 확인하거나, 캠페인 카드의 [신청완료 표시]로 직접 기록하세요.</div>`;
   return head + list.map(a=>{
-    const dd = a.dueAt ? ` · 마감 ${esc(a.dueAt)}` : "";
+    const dd = a.dueAt ? ` · 마감 ${esc(String(a.dueAt).slice(0,10))}` : "";
     return `<div class="mrow">
       <div class="grow"><div class="t">${statusEmoji(a.status)} ${esc(a.title||"")}</div>
-        <div class="tiny">${esc(a.channelName||a.channelId||"")} · ${esc(a.status)}${dd}</div></div>
+        <div class="tiny">${esc(a.channelName||(CH[a.channelId]||{}).name||a.channelId||"")} · ${esc(statusLabel(a.status))}${dd}</div></div>
       ${a.url?`<button class="btn sm ghost" data-act="openurl" data-url="${esc(a.url)}" data-ch="${esc(a.channelId||"")}">공식</button>`:("<span class=\"tiny\">기록</span>")}
     </div>`;
   }).join("");
@@ -1456,11 +1482,19 @@ const MY_NOISE_RES = [
   /신청\s*\d+\s*\/\s*\d+\s*명/, /마감\s*임박/, /예약\s*없음/, /선정\s*기준/, /선정\s*인원/,
   /선정\s*시(?!\s*[간])/, /당첨\s*확률/, /모집\s*중/, /모집\s*마감/, /리뷰어\s*모집/, /체험단\s*모집/
 ];
+/* V1.6: 레뷰 화면 조각(보상·조건 문구만 덜렁 남은 제목). 12/29 사용자 제보
+   "5만원 이용권"(신청 12/29 13:26), "숙박+다이닝박스", "콘텐츠 2개이상" … */
+const MY_REWARD_RES = [
+  /^\d[\d,]*\s*(?:만|천)?\s*(?:\d[\d,]*\s*(?:만|천)?\s*)?원\s*(?:이용권|상품권|쿠폰)$/,
+  /^숙박\s*\+\s*다이닝\s*박스$/, /^콘텐츠\s*\d+\s*개\s*이상$/, /^신청\s*\d+\s*\/\s*\d+\s*명$/,
+  /^마감\s*임박$/, /^예약\s*없음$/, /^선정\s*기준$/, /^당첨\s*확률/, /^모집\s*중$/
+];
 const MY_CONDITION_RE = /^(콘텐츠|신청|리뷰|사진|영상|릴스|클립|이미지|글자|글|포스팅|체험)\s*\d+\s*(개|장|자|건|편|명)?\s*(이상|미만|이하|이내)?$/;
 function isMypageNoiseTitle(t){
   const s = String(t||"").replace(/\s+/g," ").trim();
   if(!s) return true;
   if(MY_CONDITION_RE.test(s)) return true;
+  if(MY_REWARD_RES.some(re=>re.test(s))) return true;
   return MY_NOISE_RES.some(re=>re.test(s));
 }
 function cleanupMypageNoise(d){
@@ -1484,13 +1518,18 @@ function cleanupMypageNoise(d){
   }
   Object.keys(S.applications||{}).forEach(k=>{
     const a = S.applications[k];
-    if(!a || a.source !== "mypage" || a.manual) return;      // 수동 기록은 보존
-    const noise = isMypageNoiseTitle(a.title);
+    if(!a || a.manual || a.source === "manual") return;      // 수동 기록은 보존
+    const src = a.source || "";
+    if(src !== "mypage" && src !== "matched") return;          // 서버 동기화로 들어온 기록만 대상
     const ch = a.channelId || "";
-    // 정확한 소스(내 캠페인 카드/레뷰 API)로 읽은 채널에서만 '사라짐'을 판정합니다.
+    const noise = isMypageNoiseTitle(a.title);
+    // V1.6: 레뷰는 '내 캠페인' API(found_by api:*)로 확인된 항목만 남깁니다.
+    //   예전 HTML 파싱(단어·상태 라벨 추정)으로 들어온 레뷰 기록은 추천·모집 카드 오인식이므로 정리.
+    const revuUnverified = (ch === "revu") && String(a.foundBy||"").indexOf("api:") !== 0;
+    // 정확한 소스(카드/레뷰 API)로 읽은 채널에서만 '사라짐'을 판정합니다.
     const gone = okCh.has(ch) && precise.has(ch) && !fresh.get(ch).has(normTitle(a.title));
-    if(!(noise || gone)) return;
-    if(!noise && (a.draft || a.memo)) return;                // 사용자가 손댄 기록은 보존
+    if(!(noise || revuUnverified || gone)) return;
+    if((a.draft || a.memo) && !noise) return;                 // 사용자가 손댄 기록은 보존
     delete S.applications[k];
     S.meta.tomb = S.meta.tomb || {};
     S.meta.tomb.applications = S.meta.tomb.applications || {};
@@ -1522,7 +1561,7 @@ function titleHash(s){
 }
 function upsertAppFromStatus(m){
   if(!m || !m.title) return null;
-  if(m.source === "mypage" && isMypageNoiseTitle(m.title)) return null;   // V1.5.1: 모집·추천 카드 표지 차단
+  if(m.source === "mypage" && isMypageNoiseTitle(m.title)) return null;   // V1.5.1: 모집·추천 카드 표지·보상 문구 차단
   const nt = normTitle(m.title);
   const hit = allItems().find(x=>normTitle(x.title)===nt) || null;
   let key = m.key ? String(m.key) : null;          // PC서버가 확인한 키(캠페인 id)를 우선
@@ -1541,16 +1580,21 @@ function upsertAppFromStatus(m){
       title: m.title, offer: (hit&&hit.offer) || "", url: m.url || (hit&&hit.url) || "",
       costType: (hit&&hit.cost_type) || "", status: m.status,
       appliedAt: m.applied_at || new Date().toISOString(), dueAt: m.due_at || "", draft:"",
-      source: m.source || "matched", discovered: m.source === "mypage"
+      source: m.source || "matched", foundBy: m.found_by || "", discovered: m.source === "mypage",
+      announcedAt: (m.status === "선정" || m.status === "탈락") ? new Date().toISOString() : ""
     });
     return {key, created:true, prev:null, discovered: m.source === "mypage"};
   }
   const prev = cur.status;
   let changed = false;
-  if(m.status && m.status!==cur.status){ cur.status = m.status; changed = true; }
+  if(m.status && m.status!==cur.status){
+    cur.status = m.status; changed = true;
+    if(m.status === "선정" || m.status === "탈락") cur.announcedAt = new Date().toISOString();
+  }
   if(m.due_at && m.due_at!==cur.dueAt){ cur.dueAt = m.due_at; changed = true; }
   if(m.url && !cur.url){ cur.url = m.url; changed = true; }
   if(!cur.channelId && m.channel){ cur.channelId = m.channel; changed = true; }
+  if(m.found_by && cur.foundBy !== m.found_by){ cur.foundBy = m.found_by; changed = true; }
   if(changed) touch(cur);
   return {key, created:false, prev, changed, discovered:false};
 }
@@ -1624,6 +1668,29 @@ function appDueDday(a){
   const t = new Date(); t.setHours(0,0,0,0);
   return Math.round((d - t) / 86400000);
 }
+function appNameOf(a){ return (a && (a.channelName || (CH[a.channelId]||{}).name || a.channelId)) || ""; }
+function appCounts(){
+  const o = {};
+  Object.values(S.applications||{}).forEach(a=>{ if(!a) return; const c = a.channelId || "etc"; o[c] = (o[c]||0) + 1; });
+  return o;
+}
+/* V1.6 — 앱(채널)별 필터 칩: 전체 앱 + 내 14개 앱(항상 표시) + 기록이 있는 나머지 앱. 건수 배지 포함. */
+function renderAppChips(el, current, attr){
+  if(!el) return;
+  const cnt = appCounts();
+  const total = Object.keys(S.applications||{}).length;
+  const seen = new Set();
+  const ids = [];
+  MINE_APP_IDS.forEach(id=>{ if(!seen.has(id)){ seen.add(id); ids.push(id); } });
+  Object.keys(cnt).forEach(id=>{ if(!seen.has(id)){ seen.add(id); ids.push(id); } });
+  el.innerHTML = [`<button class="fchip ${current==="all"?"active":""}" data-${attr}="all">전체 앱 <span class="n">${total}</span></button>`]
+    .concat(ids.map(id=>{
+      const ch = CH[id] || {};
+      const n = cnt[id] || 0;
+      const nm = ch.name || ((Object.values(S.applications||{}).find(a=>a && a.channelId===id)||{}).channelName) || id;
+      return `<button class="fchip ${current===id?"active":""}" data-${attr}="${esc(id)}" style="${n?"":"opacity:.55"}">${esc(nm)} <span class="n">${n}</span></button>`;
+    })).join("");
+}
 function dashDueSoon(){ return Object.values(S.applications||{}).filter(a=>{ const n = appDueDday(a); return n!=null && n>=0 && n<=3 && ["신청완료","선정대기","선정","리뷰작성"].includes(a.status); }); }
 function dashUnread(){ return noticesData().filter(n=>!noticeRead(n)); }
 function dashTimelineItems(){
@@ -1638,11 +1705,11 @@ function dashTimelineItems(){
     if(soon){
       const dk = "d:" + (a.key || normTitle(a.title));
       out.push({type:"due", key:dk, icon: n===0?"⏰":"📌", title:a.title,
-                sub:`${a.channelName||a.channelId||""} · ${a.status} · ${n===0?"오늘 마감":"D-"+n+" 마감"}`,
+                sub:`${appNameOf(a)} · ${statusLabel(a.status)} · ${n===0?"오늘 마감":"D-"+n+" 마감"}`,
                 at:a.dueAt ? String(a.dueAt).slice(0,10) : "", read:!!R[dk], order:1, app:a});
     }else if(a.status === "선정"){
       out.push({type:"win", key:ak, icon:"🎉", title:a.title,
-                sub:`${a.channelName||a.channelId||""} · 선정·당첨${a.dueAt?` · 마감 ${a.dueAt}`:""}`,
+                sub:`${appNameOf(a)} · 선정·당첨${a.dueAt?` · 마감 ${String(a.dueAt).slice(0,10)}`:""}`,
                 at:a.updatedAt || a.appliedAt || "", read:!!R[ak], order:2, app:a});
     }
   });
@@ -1672,17 +1739,40 @@ function renderDashKpi(){
   const due = dashDueSoon();
   const unread = dashUnread();
   const mine = Object.keys(S.applications||{}).length;
+  UI.dashStatus = UI.dashStatus || "all";
   const cards = [
-    {k:"pending", cls:"", ic:"📝", label:"신청중", v:c.pending||0, small:"건", act:"dashkpi"},
-    {k:"won", cls:(c.won?"good":""), ic:"🎉", label:"선정·당첨", v:c.won||0, small:"건", act:"dashkpi"},
-    {k:"due", cls:(due.length?"alert":""), ic:"⏰", label:"리뷰 마감 임박(D-3)", v:due.length, small:"건", act:"dashkpi"},
-    {k:"new", cls:(unread.length?"alert":""), ic:"🔔", label:"새 알림·공지", v:unread.length, small:"건", act:"dashkpi"}
+    {k:"all", cls:"", ic:"📋", label:"전체", v:mine},
+    {k:"pending", cls:"", ic:"📝", label:"신청중", sub:"신청완료·선정대기", v:c.pending||0},
+    {k:"won", cls:(c.won?"good":""), ic:"🎉", label:"선정·당첨", v:c.won||0},
+    {k:"out", cls:"", ic:"❌", label:"미선정·무산", v:c.out||0},
+    {k:"review", cls:"", ic:"✍️", label:"리뷰작성·완료", v:c.review||0}
   ];
   const el = $("#dashKpi");
-  if(el) el.innerHTML = cards.map(cd=>`<div class="kpi ${cd.cls}" data-act="${cd.act}" data-k="${cd.k}">
-      <div class="k">${cd.ic} ${esc(cd.label)}</div>
-      <div class="v">${cd.v}<small>${cd.small}</small></div></div>`).join("") +
-    `<div class="tiny" style="grid-column:1/-1;margin-top:2px">관리함 전체 <b>${mine}</b>건 · ${S.notices && S.notices.at ? "공지 " + noticesData().length + "건 수집" : "공지 아직 안 읽음"}</div>`;
+  if(el) el.innerHTML = cards.map(cd=>`<div class="kpi ${cd.cls} ${UI.dashStatus===cd.k?"sel":""}" data-act="dashkpi" data-k="${cd.k}">
+      <div class="k">${cd.ic} ${esc(cd.label)}${cd.sub?`<span style="display:block;font-weight:600;opacity:.75;font-size:10px">${esc(cd.sub)}</span>`:""}</div>
+      <div class="v">${cd.v}<small>건</small></div></div>`).join("") +
+    `<div class="tiny" style="grid-column:1/-1;margin-top:2px">⏰ 리뷰 마감 임박(D-3) <b>${due.length}</b>건 · 🔔 새 알림·공지 <b>${unread.length}</b>건 · ${S.notices && S.notices.at ? "공지 " + noticesData().length + "건 수집" : "공지 아직 안 읽음"}</div>`;
+}
+function renderDashApps(){
+  const el = $("#dashApps"); if(!el) return;
+  const apps = Object.values(S.applications||{});
+  const counts = {};
+  MY_GROUPS.forEach(g=>{ counts[g.key] = apps.filter(a=>a && g.statuses.includes(a.status)).length; });
+  const nEl = $("#dashAppsN");
+  const withData = new Set(apps.map(a=>a && a.channelId));
+  if(nEl) nEl.textContent = `14곳 중 ${MINE_APP_IDS.filter(id=>withData.has(id)).length}곳에 기록 · 전체 ${apps.length}건`;
+  el.innerHTML = MINE_APP_IDS.map(id=>{
+    const ch = CH[id] || {name:id};
+    const list = apps.filter(a=>a && a.channelId===id);
+    const cc = {}; MY_GROUPS.forEach(g=>{ cc[g.key] = list.filter(a=>g.statuses.includes(a.status)).length; });
+    const link = ch.home || ch.url || "";
+    return `<div class="mrow">
+      <div class="grow"><div class="t">${esc(ch.name||id)} <span class="badge">${list.length}건</span></div>
+        <div class="s">신청중 ${cc.pending||0} · 선정·당첨 ${cc.won||0} · 미선정·무산 ${cc.out||0} · 리뷰작성·완료 ${cc.review||0}${ch.web==="app"?" · 앱 전용":(ch.web==="login"?" · PC 마이페이지 직접 확인":"")}</div></div>
+      ${link?`<button class="btn sm ghost" data-act="openurl" data-url="${esc(link)}" data-ch="${esc(id)}">열기</button>`:""}
+      <button class="btn sm ghost" data-act="quickadd" data-ch="${esc(id)}">➕ 기록</button>
+    </div>`;
+  }).join("");
 }
 function renderDashTimeline(){
   const list = dashTimelineItems();
@@ -1759,11 +1849,19 @@ function nStatusLabel(s){
            "no_notice_page":"공개 공지 없음","empty":"0건","error":"오류"})[s] || s;
 }
 function renderDashMine(){
+  if(!MY_STATUS_TABS.some(t=>t.key===UI.dashStatus)) UI.dashStatus = "all";
+  if(!UI.dashApp) UI.dashApp = "all";
+  renderAppChips($("#dashAppFilters"), UI.dashApp, "dapp");
+  const stTab = MY_STATUS_TABS.find(t=>t.key===UI.dashStatus) || MY_STATUS_TABS[0];
   const groups = {};
+  let shown = 0;
   Object.values(S.applications||{}).forEach(a=>{
     if(!a) return;
-    const c = a.channelId || "etc";
-    (groups[c] = groups[c] || []).push(a);
+    const cid = a.channelId || "etc";
+    if(UI.dashApp !== "all" && cid !== UI.dashApp) return;
+    if(stTab.key !== "all" && !stTab.statuses.includes(a.status)) return;
+    (groups[cid] = groups[cid] || []).push(a);
+    shown++;
   });
   const ids = Object.keys(groups).sort((a,b)=>{
     const fa = APP_ONLY.some(x=>x.id===a), fb = APP_ONLY.some(x=>x.id===b);
@@ -1771,10 +1869,16 @@ function renderDashMine(){
     return groups[b].length - groups[a].length;
   });
   const nEl = $("#dashMineN");
-  if(nEl) nEl.textContent = ids.length ? `${ids.length}개 채널 · ${Object.keys(S.applications||{}).length}건` : "";
+  if(nEl) nEl.textContent = `${shown}건`
+    + (stTab.key!=="all" ? ` · ${stTab.label}` : "")
+    + (UI.dashApp!=="all" ? ` · ${(CH[UI.dashApp]||{}).name || UI.dashApp}` : "")
+    + (Object.keys(S.applications||{}).length ? ` (전체 ${Object.keys(S.applications||{}).length}건)` : "");
   const el = $("#dashMine"); if(!el) return;
   if(!ids.length){
-    el.innerHTML = `<div class="tiny" style="padding:8px 0;line-height:1.6">아직 기록된 신청이 없습니다.<br>[🔄 현황·공지 새로고침]으로 채널 마이페이지를 읽거나, 앱에서 신청한 캠페인은 [➕ 빠른 관리함 등록]으로 남겨 두세요.</div>`;
+    const hasAny = Object.keys(S.applications||{}).length > 0;
+    el.innerHTML = hasAny
+      ? `<div class="tiny" style="padding:8px 0;line-height:1.6">이 조건에 맞는 신청이 없습니다. <button class="btn sm ghost" data-dreset="1">전체 보기</button></div>`
+      : `<div class="tiny" style="padding:8px 0;line-height:1.6">아직 기록된 신청이 없습니다.<br>[🔄 현황·공지 새로고침]으로 채널 마이페이지를 읽거나, 앱에서 신청한 캠페인은 [➕ 빠른 관리함 등록]으로 남겨 두세요.</div>`;
     return;
   }
   el.innerHTML = ids.map(cid=>{
@@ -1793,7 +1897,7 @@ function renderDashMine(){
         </span></div>
       ${list.map(a=>`<div class="mrow">
         <div class="grow"><div class="t">${statusEmoji(a.status)} ${esc(a.title||"")} ${a.discovered?`<span class="badge live">새로 찾음</span>`:""}</div>
-          <div class="s">${esc(a.status||"")}${a.dueAt?` · 마감 ${esc(a.dueAt)}${(appDueDday(a)!=null && appDueDday(a)>=0 && appDueDday(a)<=3)?` (${ddayText(appDueDday(a))})`:''}`:""}${a.source==="mypage"?" · 마이페이지에서 읽음":""}</div></div>
+          <div class="s">${esc(statusLabel(a.status))}${a.appliedAt?` · 신청 ${fmtWhen(a.appliedAt)}`:''}${a.announcedAt?` · 발표 ${fmtWhen(a.announcedAt)}`:''}${a.dueAt?` · 마감 ${esc(String(a.dueAt).slice(0,10))}${(appDueDday(a)!=null && appDueDday(a)>=0 && appDueDday(a)<=3)?` (${ddayText(appDueDday(a))})`:''}`:""}${a.source==="mypage"?" · 마이페이지에서 읽음":""}</div></div>
         <button class="btn sm ghost" data-act="dashstatus" data-key="${esc(a.key)}">상태</button>
         ${a.url?`<button class="btn sm ghost" data-act="openurl" data-url="${esc(a.url)}" data-ch="${esc(cid)}">공식</button>`:""}
       </div>`).join("")}
@@ -1803,6 +1907,7 @@ function renderDashMine(){
 function renderDash(){
   if(!$("#view-dash")) return;
   renderDashKpi();
+  renderDashApps();
   renderDashTimeline();
   renderDashNotices();
   renderDashMine();
@@ -1875,8 +1980,8 @@ async function dashSync(silent){
 function openDashStatus(key){
   const a = S.applications[key]; if(!a) return;
   openSheet(`<h3>상태 · 마감일 기록</h3>
-    <div class="muted" style="margin-bottom:8px">${esc(a.channelName||a.channelId||"")} · ${esc(a.title||"")}</div>
-    <div class="field"><label class="f">상태</label><select id="dsStatus">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select></div>
+    <div class="muted" style="margin-bottom:8px">${esc(appNameOf(a))} · ${esc(a.title||"")}</div>
+    <div class="field"><label class="f">상태</label><select id="dsStatus">${STATUSES.map(s=>`<option value="${esc(s)}" ${s===a.status?"selected":""}>${esc(statusLabel(s))}</option>`).join("")}</select></div>
     <div class="field"><label class="f">리뷰 마감일</label><input type="date" id="dsDue" value="${esc((a.dueAt||"").slice(0,10))}"></div>
     <div class="row" style="gap:6px"><button class="btn primary" data-act="dashstatusave" data-key="${esc(key)}">저장</button>
       <button class="btn ghost" data-act="close">닫기</button></div>`);
@@ -1884,7 +1989,8 @@ function openDashStatus(key){
 function saveDashStatus(key){
   const a = S.applications[key]; if(!a) return;
   const st = ($("#dsStatus")||{}).value, due = ($("#dsDue")||{}).value;
-  if(st) a.status = st;
+  const prev = a.status;
+  if(st){ a.status = st; if(prev !== st && (st === "선정" || st === "탈락")) a.announcedAt = new Date().toISOString(); }
   a.dueAt = due || "";
   touch(a); save(true); cloudMark("dash");
   closeSheet(); renderAll(); renderDash();
@@ -2176,43 +2282,61 @@ function renderChannels(){
 function renderManager(){
   const apps = Object.values(S.applications||{}).sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")));
   const now = Date.now();
-  $("#mStatN").textContent = apps.filter(a=>!["탈락","리뷰완료"].includes(a.status)).length;
-  $("#mStatWin").textContent = apps.filter(a=>["선정","리뷰작성","리뷰완료"].includes(a.status)).length;
+  if(!MY_STATUS_TABS.some(t=>t.key===UI.mFilter)) UI.mFilter = "all";
+  if(!UI.mApp) UI.mApp = "all";
+  const c = myCounts();
+  $("#mStatN").textContent = c.pending||0;
+  $("#mStatWin").textContent = c.won||0;
   $("#mStatDue").textContent = apps.filter(a=>{
     if(!a.dueAt) return false; const d=(new Date(a.dueAt)-now)/86400000; return d>=0 && d<=3 && a.status!=="리뷰완료";
   }).length;
 
-  const fs=[["all","전체"]].concat(STATUSES.map(s=>[s,s]));
-  $("#mFilters").innerHTML = fs.map(([k,l])=>`<button class="fchip ${UI.mFilter===k?"active":""}" data-mfilter="${k}">${esc(l)}</button>`).join("");
+  // V1.6: 상태 탭 — 전체 / 신청중(신청완료·선정대기) / 선정·당첨 / 미선정·무산(탈락) / 리뷰작성·완료
+  const stTabs = $("#mStatusTabs");
+  if(stTabs) stTabs.innerHTML = MY_STATUS_TABS.map(t=>{
+    const n = t.key==="all" ? apps.length : apps.filter(a=>t.statuses.includes(a.status)).length;
+    return `<button class="fchip ${UI.mFilter===t.key?"active":""}" data-mfilter="${t.key}" title="${esc(t.sub||t.label)}">${esc(t.label)} <span class="n">${n}</span></button>`;
+  }).join("");
+  // V1.6: 앱(채널)별 필터 칩 — 내 체험앱 14곳 + 기록이 있는 앱, 건수 배지
+  renderAppChips($("#mAppFilters"), UI.mApp, "mapp");
 
-  const list = UI.mFilter==="all" ? apps : apps.filter(a=>a.status===UI.mFilter);
+  const stTab = MY_STATUS_TABS.find(t=>t.key===UI.mFilter) || MY_STATUS_TABS[0];
+  let list = apps;
+  if(stTab.key!=="all") list = list.filter(a=>stTab.statuses.includes(a.status));
+  if(UI.mApp!=="all") list = list.filter(a=>(a.channelId||"etc")===UI.mApp);
   const el = $("#managerList");
   if(!list.length){
-    el.innerHTML = `<div class="empty"><div class="big">📋</div><div style="font-weight:700">아직 등록한 신청이 없습니다</div>
-      <div class="muted" style="margin-top:6px">캠페인 카드에서 [신청글] → [관리함에 추가]를 누르면 여기에 쌓입니다.</div></div>`;
+    const hasAny = apps.length > 0;
+    el.innerHTML = hasAny
+      ? `<div class="empty"><div class="big">🔎</div><div style="font-weight:700">이 조건에 맞는 신청이 없습니다</div>
+          <div class="muted" style="margin-top:6px">전체 보기를 누르거나 다른 상태·앱을 골라 보세요.</div>
+          <button class="btn sm" data-mfilter="all" style="margin-top:8px">전체 보기</button></div>`
+      : `<div class="empty"><div class="big">📋</div><div style="font-weight:700">아직 등록한 신청이 없습니다</div>
+          <div class="muted" style="margin-top:6px">캠페인 카드에서 [신청글] → [관리함에 추가]를 누르거나, 위 [➕ 빠른 관리함 등록]으로 앱에서 신청한 캠페인을 남겨 보세요.</div></div>`;
     return;
   }
   el.innerHTML = list.map(a=>{
-    const dd = a.dueAt ? Math.ceil((new Date(a.dueAt)-now)/86400000) : null;
+    const dd = a.dueAt ? Math.ceil((new Date(String(a.dueAt).slice(0,10)+"T00:00:00")-now)/86400000) : null;
     const ddBadge = dd==null?"":(dd<0?`<span class="badge hot">마감 지남</span>`:(dd<=3?`<span class="badge dday">마감 D-${dd}</span>`:`<span class="badge">D-${dd}</span>`));
+    const appNm = appNameOf(a) || "앱 미지정";
     return `<div class="appitem">
       <div class="h">
         <div class="grow">
           <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:3px">
-            <span class="badge">${esc(a.channelName||"")}</span>
-            <span class="status s-${esc(a.status)}">${esc(a.status)}</span>
+            <span class="badge app">${esc(appNm)}</span>
+            <span class="status s-${esc(a.status)}">${statusEmoji(a.status)} ${esc(statusLabel(a.status))}</span>
             ${ddBadge}
           </div>
           <div class="t">${esc(a.title)}</div>
-          <div class="tiny" style="margin-top:3px">신청 ${fmtWhen(a.appliedAt)}${a.offer?" · "+esc(a.offer):""}</div>
+          <div class="tiny" style="margin-top:3px">신청 ${a.appliedAt?fmtWhen(a.appliedAt):"–"}${a.announcedAt?` · 발표 ${fmtWhen(a.announcedAt)}`:''} · 마감 ${a.dueAt?esc(String(a.dueAt).slice(0,10)):"–"}${a.offer?" · "+esc(a.offer):""}</div>
         </div>
       </div>
       <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
         <select data-status="${esc(a.key)}" style="height:30px;font-size:12px;width:auto;padding:0 8px">
-          ${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}
+          ${STATUSES.map(s=>`<option value="${esc(s)}" ${s===a.status?"selected":""}>${esc(statusLabel(s))}</option>`).join("")}
         </select>
         <label class="row" style="gap:4px;font-size:11.5px;color:var(--sub);font-weight:700">리뷰마감
-          <input type="date" data-due="${esc(a.key)}" value="${esc(a.dueAt||"")}" style="width:auto;height:30px;font-size:12px;padding:0 6px">
+          <input type="date" data-due="${esc(a.key)}" value="${esc(String(a.dueAt||"").slice(0,10))}" style="width:auto;height:30px;font-size:12px;padding:0 6px">
         </label>
         ${a.draft?`<button class="btn sm" data-act="viewdraft" data-key="${esc(a.key)}">신청글 보기</button>`:""}
         ${a.draft?`<button class="btn sm ghost" data-act="copydraft" data-key="${esc(a.key)}">복사</button>`:""}
@@ -2304,25 +2428,30 @@ function openAppScheme(id){
 /* ---------------- V1.4: 빠른 관리함 등록 (앱에서 신청한 캠페인) ---------------- */
 function openQuickAdd(preset){
   preset = preset || {};
-  const chId = preset.ch || (APP_ONLY[0]||{}).id || (CHANNELS[0]||{}).id;
-  const chOpts = CHANNELS.map(c=>`<option value="${c.id}" ${c.id===chId?"selected":""}>${esc(c.name)}</option>`).join("");
+  const chId = preset.ch || MINE_APP_IDS[0] || (CHANNELS[0]||{}).id;
+  // V1.6: 내 체험앱 14곳을 먼저(사용자 목록 순서), 나머지 앱은 뒤에
+  const chOpts = MINE_APP_IDS.map(id=>CH[id]).filter(Boolean)
+    .concat(CHANNELS.filter(c=>!MINE_APP_IDS.includes(c.id)))
+    .map(c=>`<option value="${c.id}" ${c.id===chId?"selected":""}>${esc(c.name)}</option>`).join("");
   openSheet(`<h3>➕ 빠른 관리함 등록</h3>
     <div class="muted" style="margin-bottom:8px">앱에서 직접 신청한 캠페인을 한 줄로 남겨 두면 마감일·현황을 이어서 볼 수 있습니다.</div>
-    <div class="field"><label class="f">채널</label><select id="qaCh">${chOpts}</select></div>
+    <div class="field"><label class="f">앱(채널)</label><select id="qaCh">${chOpts}</select></div>
     <div class="field"><label class="f">캠페인 제목</label><input type="text" id="qaTitle" value="${esc(preset.title||"")}" placeholder="예: ○○ 치킨 리뷰 이벤트"></div>
     <div class="field"><label class="f">메모 (선택)</label><input type="text" id="qaMemo" placeholder="예: 12/15 발표 · 배송형"></div>
-    <div class="field"><label class="f">상태</label><select id="qaStatus">${STATUSES.map(s=>`<option ${s==="신청완료"?"selected":""}>${s}</option>`).join("")}</select></div>
+    <div class="field"><label class="f">상태</label><select id="qaStatus">${STATUSES.map(s=>`<option value="${esc(s)}" ${s==="신청완료"?"selected":""}>${esc(statusLabel(s))}</option>`).join("")}</select></div>
+    <div class="field"><label class="f">리뷰 마감일 (선택 · 비우면 오늘+7일)</label><input type="date" id="qaDue"></div>
     <div class="row" style="gap:6px;margin-top:6px">
       <button class="btn primary" data-act="qasave">기록하기</button>
       <button class="btn ghost" data-act="close">닫기</button>
     </div>
-    <div class="tiny" style="margin-top:10px;line-height:1.6">리뷰 마감일은 오늘부터 7일로 잡힙니다.등록 뒤 관리함에서 바로 바꿀 수 있어요.</div>`);
+    <div class="tiny" style="margin-top:10px;line-height:1.6">기록 뒤 관리함에서 상태·마감일을 바로 바꿀 수 있어요.</div>`);
 }
 function quickAddSave(){
   const ch = ($("#qaCh")||{}).value || "";
   const title = (($("#qaTitle")||{}).value||"").trim();
   const memo = (($("#qaMemo")||{}).value||"").trim();
   const status = ($("#qaStatus")||{}).value || "신청완료";
+  const due = ($("#qaDue")||{}).value || new Date(Date.now()+7*86400000).toISOString().slice(0,10);
   if(!title){ toast("캠페인 제목을 입력하세요"); return; }
   const c = CH[ch] || {};
   const key = "manual:" + Date.now();
@@ -2330,10 +2459,11 @@ function quickAddSave(){
     key, channelId:ch, channelName:c.name||ch, title, offer:memo,
     url:(c.home||c.url||""), costType:"free", status,
     appliedAt:new Date().toISOString(),
-    dueAt:new Date(Date.now()+7*86400000).toISOString().slice(0,10),
+    dueAt: due,
+    announcedAt: (status==="선정"||status==="탈락") ? new Date().toISOString() : "",
     memo, manual:true, draft:""
   });
-  save(true); renderManager(); renderHome(); renderPaid();
+  save(true); renderManager(); renderHome(); renderPaid(); renderDash();
   closeSheet(); go("manager");
   toast("관리함에 기록했어요");
 }
@@ -2724,9 +2854,11 @@ function go(tab){
 }
 
 document.addEventListener("click", async (e)=>{
-  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl],[data-automedia],[data-autoplace],[data-my],[data-dnf]");
+  const t = e.target.closest("[data-tab],[data-go],[data-filter],[data-pfilter],[data-cfilter],[data-mfilter],[data-mapp],[data-dapp],[data-dreset],[data-act],[data-status],[data-media],[data-place],[data-chf],[data-sort],[data-qrurl],[data-automedia],[data-autoplace],[data-my],[data-dnf]");
   if(!t) return;
   if(t.dataset.dnf){ UI.dashNotice = t.dataset.dnf; renderDash(); return; }
+  if(t.dataset.dreset){ UI.dashStatus="all"; UI.dashApp="all"; renderDash(); return; }
+  if(t.dataset.dapp){ UI.dashApp = (UI.dashApp===t.dataset.dapp || t.dataset.dapp==="all") ? "all" : t.dataset.dapp; renderDash(); return; }
   if(t.dataset.tab){ go(t.dataset.tab); return; }
   if(t.dataset.go){ go(t.dataset.go); return; }
   if(t.dataset.my !== undefined){
@@ -2739,6 +2871,7 @@ document.addEventListener("click", async (e)=>{
   if(t.dataset.pfilter){ UI.paidFilter=t.dataset.pfilter; renderPaid(); cloudMark("filters"); return; }
   if(t.dataset.cfilter){ UI.chFilter=t.dataset.cfilter; renderChannels(); cloudMark("filters"); return; }
   if(t.dataset.mfilter){ UI.mFilter=t.dataset.mfilter; renderManager(); cloudMark("filters"); return; }
+  if(t.dataset.mapp){ UI.mApp = (UI.mApp===t.dataset.mapp || t.dataset.mapp==="all") ? "all" : t.dataset.mapp; renderManager(); cloudMark("filters"); return; }
   if(t.dataset.media){
     const k = t.dataset.media;
     if(k==="all") UI.media.clear();
@@ -2799,9 +2932,9 @@ document.addEventListener("click", async (e)=>{
   if(act==="dashstatusave"){ saveDashStatus(t.dataset.key); return; }
   if(act==="dashkpi"){
     const k = t.dataset.k;
-    if(k==="new"){ const el=$("#dashTimeline"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"center"}); }
-    else if(k==="due"){ const el=$("#dashMine"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); }
-    else go("manager");
+    UI.dashStatus = (UI.dashStatus===k && k!=="all") ? "all" : k;
+    renderDash();
+    const el=$("#dashMine"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"});
     return;
   }
   if(act==="pcupdatego"){ pcUpdateGo(); return; }
@@ -2872,7 +3005,12 @@ document.addEventListener("change", (e)=>{
   }
   if(el.matches("[data-status]")){
     const k = el.dataset.status;
-    if(S.applications[k]){ S.applications[k].status = el.value; touch(S.applications[k]); save(true); renderManager(); toast("상태를 바꿨어요"); }
+    if(S.applications[k]){
+      const prev = S.applications[k].status;
+      S.applications[k].status = el.value;
+      if(prev !== el.value && (el.value==="선정" || el.value==="탈락")) S.applications[k].announcedAt = new Date().toISOString();
+      touch(S.applications[k]); save(true); renderManager(); cloudMark("applications"); toast("상태를 바꿨어요");
+    }
   }
   if(el.matches("[data-due]")){
     const k = el.dataset.due;
@@ -3158,7 +3296,7 @@ const RH_CLOUD = (function(){
   /* ---------- 로컬 → 클라우드 문서 ---------- */
   function cloudFilters(){
     return {media:Array.from(UI.media||[]), place:UI.place, channel:UI.channel, sort:UI.sort,
-            paidFilter:UI.paidFilter, chFilter:UI.chFilter, mFilter:UI.mFilter};
+            paidFilter:UI.paidFilter, chFilter:UI.chFilter, mFilter:UI.mFilter, mApp:UI.mApp||"all"};
   }
   /* V1.5: 📊 대시보드 알림 읽음 상태 — 값은 '읽은 시각'만(문자열 키 + 숫자). 세션·토큰과 무관합니다. */
   function dashReadRows(){
@@ -3312,6 +3450,7 @@ const RH_CLOUD = (function(){
     if(f.paidFilter) UI.paidFilter = f.paidFilter;
     if(f.chFilter) UI.chFilter = f.chFilter;
     if(f.mFilter) UI.mFilter = f.mFilter;
+    if(f.mApp) UI.mApp = f.mApp;
     S.meta.filters = cloudFilters();
     if(mark){ try{ save(); }catch(e){} }
   }
@@ -3672,11 +3811,12 @@ RH_CLOUD.boot();
 
 /* 시작 */
 hydrateSettings();
-/* V1.5.1 — 이 버전으로 처음 열 때 한 번: 이미 저장된 마이페이지 오인식 항목 청소 */
+/* V1.6 — 이 버전으로 처음 열 때 한 번: 이미 저장된 마이페이지 오인식 항목 청소
+   (레뷰 5만원 이용권·숙박+다이닝박스 같은 조각 + API로 확인되지 않은 레뷰 기록) */
 try{
-  if(((S.meta||{}).noiseCleanup) !== "1.5.1"){
+  if(((S.meta||{}).noiseCleanup) !== "1.6.0"){
     const _c = cleanupMypageNoise(null);
-    S.meta.noiseCleanup = "1.5.1";
+    S.meta.noiseCleanup = "1.6.0";
     save(true);
     if(_c) setTimeout(()=>toast(`🧹 마이페이지에서 잘못 읽힌 항목 ${_c}건을 정리했어요`), 900);
   }
@@ -3690,12 +3830,12 @@ setTimeout(showPendingAsk, 1500);
 if("serviceWorker" in navigator){
   window.addEventListener("load", ()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
-/* V1.5.1 — 이 버전으로 처음 서버에 붙을 때 한 번, 조용히 마이페이지 현황을 다시 읽습니다.
-   (새로 저장된 오인식 항목을 서버가 준 실제 목록과 맞춰 정리하기 위해) */
+/* V1.6 — 이 버전으로 처음 서버에 붙을 때 한 번, 조용히 마이페이지 현황을 다시 읽습니다.
+   (서버 1.6은 레뷰를 API로만 읽으므로, 예전 오인식이 다시 들어오지 않고 실제 API 결과로 맞춰집니다) */
 function onceMyStatusReconcile(){
   try{
-    if(((S.meta||{}).noiseCleanupSync) === "1.5.1") return;
-    S.meta.noiseCleanupSync = "1.5.1";
+    if(((S.meta||{}).noiseCleanupSync) === "1.6.0") return;
+    S.meta.noiseCleanupSync = "1.6.0";
     save(true);
     setTimeout(()=>{ try{ syncMyStatus(true); }catch(e){} }, 800);
   }catch(e){}
