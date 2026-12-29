@@ -1,0 +1,611 @@
+{
+ "version": "v10.40",
+ "title": "트립온 아바타 V2.0 — 인기 10종 부위별 파츠 (5개 체형그룹 HQ 레이어)",
+ "createdAt": "2026-12-29",
+ "canvas": {
+  "w": 192,
+  "h": 192,
+  "chin": 68,
+  "cx": 95.5,
+  "headTop": 5,
+  "footBottom": 186
+ },
+ "layerOrder": [
+  "back",
+  "base",
+  "bottom",
+  "top",
+  "shoes",
+  "outer",
+  "acc",
+  "head",
+  "hair",
+  "over"
+ ],
+ "headShift": "yOffset = 68 - chin (modular-v1039/head/<cid>.webp · hair/<cid>.webp)",
+ "groups": {
+  "M_NORMAL": {
+   "sex": "M",
+   "label": "M_NORMAL",
+   "master": "masters/M_NORMAL.webp",
+   "n": 8,
+   "width": 60,
+   "scaleX": 1.0
+  },
+  "M_BROAD": {
+   "sex": "M",
+   "label": "M_BROAD",
+   "master": "masters/M_BROAD.webp",
+   "n": 12,
+   "width": 66,
+   "scaleX": 1.1
+  },
+  "F_SLIM": {
+   "sex": "F",
+   "label": "F_SLIM",
+   "master": "masters/F_SLIM.webp",
+   "n": 9,
+   "width": 52,
+   "scaleX": 0.85
+  },
+  "F_NORMAL": {
+   "sex": "F",
+   "label": "F_NORMAL",
+   "master": "masters/F_NORMAL.webp",
+   "n": 10,
+   "width": 60,
+   "scaleX": 0.98
+  },
+  "F_CURVY": {
+   "sex": "F",
+   "label": "F_CURVY",
+   "master": "masters/F_CURVY.webp",
+   "n": 1,
+   "width": 70,
+   "scaleX": 1.15
+  }
+ },
+ "chars": {
+  "m_40s_1": "M_NORMAL",
+  "m_40s_5": "M_NORMAL",
+  "m_20s_3": "M_NORMAL",
+  "m_40s_2": "M_NORMAL",
+  "m_50s_2": "M_NORMAL",
+  "m_30s_3": "M_NORMAL",
+  "m_20s_5": "M_NORMAL",
+  "m_50s_4": "M_NORMAL",
+  "m_30s_4": "M_BROAD",
+  "m_20s_1": "M_BROAD",
+  "m_20s_2": "M_BROAD",
+  "m_20s_4": "M_BROAD",
+  "m_40s_3": "M_BROAD",
+  "m_40s_4": "M_BROAD",
+  "m_50s_1": "M_BROAD",
+  "m_50s_3": "M_BROAD",
+  "m_50s_5": "M_BROAD",
+  "m_30s_1": "M_BROAD",
+  "m_30s_2": "M_BROAD",
+  "m_30s_5": "M_BROAD",
+  "f_20s_4": "F_SLIM",
+  "f_30s_2": "F_SLIM",
+  "f_30s_3": "F_SLIM",
+  "f_30s_4": "F_SLIM",
+  "f_50s_1": "F_SLIM",
+  "f_50s_5": "F_SLIM",
+  "f_50s_4": "F_SLIM",
+  "f_20s_2": "F_SLIM",
+  "f_20s_5": "F_SLIM",
+  "f_50s_2": "F_NORMAL",
+  "f_20s_3": "F_NORMAL",
+  "f_40s_3": "F_NORMAL",
+  "f_40s_1": "F_NORMAL",
+  "f_40s_5": "F_NORMAL",
+  "f_30s_5": "F_NORMAL",
+  "f_20s_1": "F_NORMAL",
+  "f_30s_1": "F_NORMAL",
+  "f_40s_2": "F_NORMAL",
+  "f_40s_4": "F_NORMAL",
+  "f_50s_3": "F_CURVY"
+ },
+ "items": {
+  "m_outer_05": {
+   "slot": "outer",
+   "index": 5,
+   "z": 60,
+   "overlay": true,
+   "kind": "open-outer",
+   "sex": "M",
+   "nameKo": "카멜 하프 스웨이드 무스탕",
+   "thumbGroup": "M_NORMAL"
+  },
+  "m_top_08": {
+   "slot": "top",
+   "index": 8,
+   "z": 50,
+   "overlay": false,
+   "kind": "standalone",
+   "sex": "M",
+   "nameKo": "블랙 터틀넥 리브 니트",
+   "thumbGroup": "M_NORMAL"
+  },
+  "m_bottom_02": {
+   "slot": "bottom",
+   "index": 2,
+   "z": 40,
+   "overlay": false,
+   "kind": "standalone",
+   "sex": "M",
+   "nameKo": "워시드 중청 와이드 스트레이트 데님",
+   "thumbGroup": "M_NORMAL"
+  },
+  "m_shoes_09": {
+   "slot": "shoes",
+   "index": 9,
+   "z": 45,
+   "overlay": false,
+   "kind": "standalone",
+   "sex": "M",
+   "nameKo": "브라운 가죽 첼시 부츠",
+   "thumbGroup": "M_NORMAL"
+  },
+  "m_acc_02": {
+   "slot": "acc",
+   "index": 2,
+   "z": 70,
+   "overlay": true,
+   "kind": "scarf",
+   "sex": "M",
+   "nameKo": "캐시미어 체크 머플러 (그레이/레드)",
+   "thumbGroup": "M_NORMAL"
+  },
+  "f_outer_07": {
+   "slot": "outer",
+   "index": 7,
+   "z": 60,
+   "overlay": true,
+   "kind": "open-outer",
+   "sex": "F",
+   "nameKo": "크림 베이지 하프 퍼 코트",
+   "thumbGroup": "F_NORMAL"
+  },
+  "f_top_07": {
+   "slot": "top",
+   "index": 7,
+   "z": 50,
+   "overlay": false,
+   "kind": "standalone",
+   "sex": "F",
+   "nameKo": "오트밀 앙고라 라운드 니트",
+   "thumbGroup": "F_NORMAL"
+  },
+  "f_bottom_01": {
+   "slot": "bottom",
+   "index": 1,
+   "z": 40,
+   "overlay": false,
+   "kind": "standalone",
+   "sex": "F",
+   "nameKo": "중청 슬림 일자 데님",
+   "thumbGroup": "F_NORMAL"
+  },
+  "f_shoes_09": {
+   "slot": "shoes",
+   "index": 9,
+   "z": 45,
+   "overlay": false,
+   "kind": "standalone",
+   "sex": "F",
+   "nameKo": "딥브라운 스웨이드 앵클 첼시부츠",
+   "thumbGroup": "F_NORMAL"
+  },
+  "f_acc_02": {
+   "slot": "acc",
+   "index": 2,
+   "z": 70,
+   "overlay": true,
+   "kind": "scarf",
+   "sex": "F",
+   "nameKo": "아이보리 캐시미어 블렌드 머플러",
+   "thumbGroup": "F_NORMAL"
+  }
+ },
+ "sprites": {
+  "m_outer_05": {
+   "M_NORMAL": "parts/m_outer_05__M_NORMAL.webp",
+   "M_BROAD": "parts/m_outer_05__M_BROAD.webp"
+  },
+  "m_top_08": {
+   "M_NORMAL": "parts/m_top_08__M_NORMAL.webp",
+   "M_BROAD": "parts/m_top_08__M_BROAD.webp"
+  },
+  "m_bottom_02": {
+   "M_NORMAL": "parts/m_bottom_02__M_NORMAL.webp",
+   "M_BROAD": "parts/m_bottom_02__M_BROAD.webp"
+  },
+  "m_shoes_09": {
+   "M_NORMAL": "parts/m_shoes_09__M_NORMAL.webp",
+   "M_BROAD": "parts/m_shoes_09__M_BROAD.webp"
+  },
+  "m_acc_02": {
+   "M_NORMAL": "parts/m_acc_02__M_NORMAL.webp",
+   "M_BROAD": "parts/m_acc_02__M_BROAD.webp"
+  },
+  "f_outer_07": {
+   "F_SLIM": "parts/f_outer_07__F_SLIM.webp",
+   "F_NORMAL": "parts/f_outer_07__F_NORMAL.webp",
+   "F_CURVY": "parts/f_outer_07__F_CURVY.webp"
+  },
+  "f_top_07": {
+   "F_SLIM": "parts/f_top_07__F_SLIM.webp",
+   "F_NORMAL": "parts/f_top_07__F_NORMAL.webp",
+   "F_CURVY": "parts/f_top_07__F_CURVY.webp"
+  },
+  "f_bottom_01": {
+   "F_SLIM": "parts/f_bottom_01__F_SLIM.webp",
+   "F_NORMAL": "parts/f_bottom_01__F_NORMAL.webp",
+   "F_CURVY": "parts/f_bottom_01__F_CURVY.webp"
+  },
+  "f_shoes_09": {
+   "F_SLIM": "parts/f_shoes_09__F_SLIM.webp",
+   "F_NORMAL": "parts/f_shoes_09__F_NORMAL.webp",
+   "F_CURVY": "parts/f_shoes_09__F_CURVY.webp"
+  },
+  "f_acc_02": {
+   "F_SLIM": "parts/f_acc_02__F_SLIM.webp",
+   "F_NORMAL": "parts/f_acc_02__F_NORMAL.webp",
+   "F_CURVY": "parts/f_acc_02__F_CURVY.webp"
+  }
+ },
+ "stats": {
+  "m_outer_05__M_NORMAL": {
+   "call": 2,
+   "colors": 35,
+   "bbox": [
+    63,
+    69,
+    128,
+    146
+   ],
+   "cx": 95.5,
+   "px": 3426,
+   "ring_kept": 69,
+   "ring_set": 348
+  },
+  "m_outer_05__M_BROAD": {
+   "call": 6,
+   "colors": 32,
+   "bbox": [
+    60,
+    69,
+    131,
+    133
+   ],
+   "cx": 95.5,
+   "px": 3266,
+   "ring_kept": 88,
+   "ring_set": 235
+  },
+  "m_top_08__M_NORMAL": {
+   "call": 27,
+   "colors": 17,
+   "bbox": [
+    65,
+    68,
+    126,
+    135
+   ],
+   "cx": 95.5,
+   "px": 3484,
+   "ring_kept": 234,
+   "ring_set": 46
+  },
+  "m_top_08__M_BROAD": {
+   "call": 7,
+   "colors": 14,
+   "bbox": [
+    62,
+    68,
+    129,
+    135
+   ],
+   "cx": 95.5,
+   "px": 3840,
+   "ring_kept": 233,
+   "ring_set": 59
+  },
+  "m_bottom_02__M_NORMAL": {
+   "call": 3,
+   "colors": 25,
+   "bbox": [
+    66,
+    118,
+    125,
+    173
+   ],
+   "cx": 95.5,
+   "px": 2086,
+   "ring_kept": 228,
+   "ring_set": 51
+  },
+  "m_bottom_02__M_BROAD": {
+   "call": 8,
+   "colors": 24,
+   "bbox": [
+    64,
+    118,
+    127,
+    173
+   ],
+   "cx": 95.5,
+   "px": 1979,
+   "ring_kept": 174,
+   "ring_set": 103
+  },
+  "m_shoes_09__M_NORMAL": {
+   "call": 4,
+   "colors": 25,
+   "bbox": [
+    76,
+    159,
+    116,
+    186
+   ],
+   "cx": 96.0,
+   "px": 631,
+   "ring_kept": 85,
+   "ring_set": 121
+  },
+  "m_shoes_09__M_BROAD": {
+   "call": 9,
+   "colors": 22,
+   "bbox": [
+    74,
+    159,
+    117,
+    186
+   ],
+   "cx": 95.5,
+   "px": 604,
+   "ring_kept": 112,
+   "ring_set": 66
+  },
+  "m_acc_02__M_NORMAL": {
+   "call": 5,
+   "colors": 27,
+   "bbox": [
+    76,
+    66,
+    115,
+    117
+   ],
+   "cx": 95.5,
+   "px": 1190,
+   "ring_kept": 128,
+   "ring_set": 22
+  },
+  "m_acc_02__M_BROAD": {
+   "call": 10,
+   "colors": 26,
+   "bbox": [
+    76,
+    66,
+    115,
+    115
+   ],
+   "cx": 95.5,
+   "px": 1421,
+   "ring_kept": 176,
+   "ring_set": 35
+  },
+  "f_outer_07__F_SLIM": {
+   "call": 11,
+   "colors": 33,
+   "bbox": [
+    67,
+    69,
+    125,
+    145
+   ],
+   "cx": 96.0,
+   "px": 3058,
+   "ring_kept": 0,
+   "ring_set": 408
+  },
+  "f_outer_07__F_NORMAL": {
+   "call": 16,
+   "colors": 35,
+   "bbox": [
+    63,
+    69,
+    128,
+    142
+   ],
+   "cx": 95.5,
+   "px": 3139,
+   "ring_kept": 0,
+   "ring_set": 360
+  },
+  "f_outer_07__F_CURVY": {
+   "call": 21,
+   "colors": 35,
+   "bbox": [
+    58,
+    69,
+    133,
+    146
+   ],
+   "cx": 95.5,
+   "px": 3776,
+   "ring_kept": 7,
+   "ring_set": 406
+  },
+  "f_top_07__F_SLIM": {
+   "call": 12,
+   "colors": 27,
+   "bbox": [
+    69,
+    68,
+    122,
+    133
+   ],
+   "cx": 95.5,
+   "px": 3012,
+   "ring_kept": 0,
+   "ring_set": 197
+  },
+  "f_top_07__F_NORMAL": {
+   "call": 17,
+   "colors": 25,
+   "bbox": [
+    65,
+    68,
+    126,
+    135
+   ],
+   "cx": 95.5,
+   "px": 3449,
+   "ring_kept": 0,
+   "ring_set": 298
+  },
+  "f_top_07__F_CURVY": {
+   "call": 26,
+   "colors": 23,
+   "bbox": [
+    60,
+    68,
+    131,
+    136
+   ],
+   "cx": 95.5,
+   "px": 4102,
+   "ring_kept": 0,
+   "ring_set": 271
+  },
+  "f_bottom_01__F_SLIM": {
+   "call": 13,
+   "colors": 20,
+   "bbox": [
+    70,
+    118,
+    121,
+    173
+   ],
+   "cx": 95.5,
+   "px": 1723,
+   "ring_kept": 176,
+   "ring_set": 81
+  },
+  "f_bottom_01__F_NORMAL": {
+   "call": 18,
+   "colors": 20,
+   "bbox": [
+    67,
+    118,
+    123,
+    173
+   ],
+   "cx": 95.0,
+   "px": 1945,
+   "ring_kept": 144,
+   "ring_set": 111
+  },
+  "f_bottom_01__F_CURVY": {
+   "call": 23,
+   "colors": 22,
+   "bbox": [
+    70,
+    118,
+    119,
+    173
+   ],
+   "cx": 94.5,
+   "px": 2255,
+   "ring_kept": 158,
+   "ring_set": 86
+  },
+  "f_shoes_09__F_SLIM": {
+   "call": 14,
+   "colors": 17,
+   "bbox": [
+    76,
+    159,
+    115,
+    186
+   ],
+   "cx": 95.5,
+   "px": 559,
+   "ring_kept": 112,
+   "ring_set": 68
+  },
+  "f_shoes_09__F_NORMAL": {
+   "call": 19,
+   "colors": 23,
+   "bbox": [
+    75,
+    159,
+    116,
+    186
+   ],
+   "cx": 95.5,
+   "px": 635,
+   "ring_kept": 84,
+   "ring_set": 86
+  },
+  "f_shoes_09__F_CURVY": {
+   "call": 24,
+   "colors": 22,
+   "bbox": [
+    74,
+    159,
+    117,
+    186
+   ],
+   "cx": 95.5,
+   "px": 696,
+   "ring_kept": 129,
+   "ring_set": 61
+  },
+  "f_acc_02__F_SLIM": {
+   "call": 15,
+   "colors": 28,
+   "bbox": [
+    80,
+    66,
+    112,
+    108
+   ],
+   "cx": 96.0,
+   "px": 959,
+   "ring_kept": 0,
+   "ring_set": 187
+  },
+  "f_acc_02__F_NORMAL": {
+   "call": 20,
+   "colors": 25,
+   "bbox": [
+    78,
+    66,
+    113,
+    114
+   ],
+   "cx": 95.5,
+   "px": 1229,
+   "ring_kept": 0,
+   "ring_set": 206
+  },
+  "f_acc_02__F_CURVY": {
+   "call": 25,
+   "colors": 32,
+   "bbox": [
+    72,
+    66,
+    119,
+    121
+   ],
+   "cx": 95.5,
+   "px": 1932,
+   "ring_kept": 37,
+   "ring_set": 212
+  }
+ }
+}
