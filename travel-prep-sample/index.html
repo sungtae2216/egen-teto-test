@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-M8LFO7T6F9Cjw52xFatpCGNfpf9Qgg+GDd5zbN0JzOk='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-D1l3QPZ7dHNRTTzTdrjKFIoxjknBdfk1h4tQwzS5IPM='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8165,6 +8165,27 @@ html[data-v28-style] #sheet[data-stage-view="brief"] .timeline li:not(.origin):n
   background: #fff; border-top: 1px solid rgba(15, 30, 60, 0.06); z-index: 3;
   box-shadow: 0 -8px 14px -10px rgba(20, 45, 90, 0.28);
 }
+
+/* ---------- 8) [스티어링] 실시간 토글 → 하단 플로팅 바(.pad) 우측 끝 컴팩트 ---------- */
+.pad { width: -webkit-max-content; width: max-content; max-width: calc(100vw - 10px); flex-wrap: nowrap; white-space: nowrap; }
+.pad > .pad-btn, .pad > #v10431-rt-toggle { flex: 0 0 auto; white-space: nowrap; }
+.pad > .pad-btn.side.v27-prev, .pad > .pad-btn.main, .pad > .pad-btn#play { width: auto; min-width: 0; }
+.pad > .pad-btn#play { width: 30px; }
+.pad #v10431-rt-toggle.rt-toggle-bar {
+  position: static; left: auto; top: auto; right: auto; bottom: auto; transform: none; flex: none;
+  height: 30px; min-height: 30px; padding: 0 8px 0 7px; margin: 0; gap: 3px;
+  border: 1px solid var(--v27-hair, rgba(15, 30, 60, 0.10)); border-radius: 999px;
+  background: transparent; color: var(--v27-ink, #101827);
+  font-size: 0.68rem; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.pad #v10431-rt-toggle.rt-toggle-bar .rt-tg-state { min-width: 24px; padding: 0 4px; font-size: 0.56rem; line-height: 1.5; }
+.pad #v10431-rt-toggle.rt-toggle-bar[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.pad #v10431-rt-toggle.rt-toggle-bar[aria-pressed="true"] .rt-tg-state { background: #fff; color: #2563eb; }
+.pad #v10431-rt-toggle.rt-toggle-bar.is-live .rt-tg-state { background: #16a34a; color: #fff; }
+.pad #v10431-rt-toggle.rt-toggle-bar:active { transform: translateY(1px); }
+html.v27-dark .pad #v10431-rt-toggle.rt-toggle-bar .rt-tg-state { background: #2e3442; color: #9aa5b7; }
+html.v27-dark .pad #v10431-rt-toggle.rt-toggle-bar[aria-pressed="true"] .rt-tg-state { background: #fff; color: #2563eb; }
 </style>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
@@ -15304,7 +15325,7 @@ var TripStore = (function () {
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
   var APP_VERSION = 'v10.44';
   var APP_VERSION_DATE = '2026-12-30';
-  var APP_VERSION_TIME = '11:45';
+  var APP_VERSION_TIME = '11:58';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -46608,7 +46629,18 @@ function initV10391() {
         tg.title = '실시간 모드 — 켜고 [출발]을 누르면 내 위치로 실시간 안내해요';
         tg.innerHTML = '<span aria-hidden="true">🛰</span><span>실시간</span><span class="rt-tg-state" id="v10431-rt-tgstate">OFF</span>';
         tg.onclick = function (ev) { if (ev && ev.preventDefault) { ev.preventDefault(); } try { v10431SetOn(!RT.on); } catch (e0) { /* 무시 */ } };
-        notes.appendChild(tg);
+        /* v10.44: 스티어링 — 지도 좌상단 → 하단 플로팅 바(< 이전 · 다음 → · ▶) 우측 끝 컴팩트 토글 */
+        var pad44 = wrap.querySelector('.pad');
+        if (pad44) {
+          var sep44 = doc.createElement('span');
+          sep44.className = 'v27-pad-sep';
+          sep44.setAttribute('aria-hidden', 'true');
+          tg.className = 'rt-toggle rt-toggle-bar';
+          pad44.appendChild(sep44);
+          pad44.appendChild(tg);
+        } else {
+          notes.appendChild(tg);
+        }
       }
     }
     if (!byId('v10431-rt-card')) {
