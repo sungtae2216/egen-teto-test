@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리뷰노트 PRO V1.0 · 체험단 현장 리뷰노트</title>
+<meta name="description" content="체험단 매장 방문 현장에서 메뉴·사진·맛 평가·메모를 실시간으로 적고, 그대로 복사해 ChatGPT에 붙여넣는 리뷰노트. 네이버 검색 자동 채움, 메뉴판 OCR, IndexedDB 사진, 공정위 체험단 문구까지 1탭 복사.">
+<meta name="theme-color" content="#faf4e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="리뷰노트 PRO">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-ico" aria-hidden="true">📝</span>
+      <b class="brand-name">리뷰노트</b>
+      <span class="pro-badge">PRO</span>
+      <span class="ver">V1.0</span>
+    </div>
+    <span class="grow"></span>
+    <a id="linkReviewCam" class="tb-link" href="../review-cam/" title="리뷰캠 PRO · 체험단 매장방문 카메라 열기">📷 리뷰캠</a>
+  </header>
+
+  <!-- ───────────── 홈: 가게 리스트 · 방문 기록 ───────────── -->
+  <main id="viewHome" class="view">
+    <section class="home-top">
+      <div class="home-head-row">
+        <h1 class="home-title">가게 방문 기록</h1>
+        <span class="home-stats" id="homeStats"></span>
+      </div>
+      <button id="btnNewPlace" class="btn-primary big block">＋ 새 가게 등록 · 네이버 검색</button>
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="placeSearch" type="search" placeholder="상호명 · 주소 · 메모 검색" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="filter-row" id="statusFilter" role="tablist" aria-label="상태 필터">
+        <button class="fchip active" data-f="all">전체</button>
+        <button class="fchip" data-f="draft">작성중</button>
+        <button class="fchip" data-f="copied">복사완료</button>
+        <button class="fchip" data-f="published">발행완료</button>
+      </div>
+    </section>
+    <section id="placeList" class="place-list" aria-live="polite"></section>
+    <section id="homeEmpty" class="empty hidden">
+      <div class="empty-ico">📝</div>
+      <p class="empty-title">아직 기록한 가게가 없어요</p>
+      <p class="empty-sub">위 <b>＋ 새 가게 등록</b>을 눌러 상호명을 검색하면<br>주소·카테고리·지도 링크를 자동으로 채워 드려요.</p>
+    </section>
+  </main>
+
+  <!-- ───────────── 가게 상세 ───────────── -->
+  <main id="viewDetail" class="view hidden">
+    <div class="d-head">
+      <button id="btnBack" class="tb-btn">‹ 목록</button>
+      <span class="grow"></span>
+      <button id="btnEditPlace" class="tb-btn">✏️ 편집</button>
+      <button id="btnDeletePlace" class="tb-btn danger">🗑 삭제</button>
+    </div>
+    <div id="detailBody" class="d-body"></div>
+    <div class="copy-bar" id="copyBar">
+      <button id="btnQuickCopy" class="btn-primary big copy-main">📋 ChatGPT용 1탭 복사</button>
+      <button id="btnOpenCopySheet" class="btn-ghost copy-eye" aria-label="복사할 내용 미리보기·수정">👁 미리보기</button>
+    </div>
+  </main>
+</div>
+
+<!-- ═══════════ 시트(모달) 공통 backdrop ═══════════ -->
+<div id="sheetBack" class="backdrop hidden"></div>
+
+<!-- 1) 가게 등록·편집 시트 -->
+<section id="placeSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="가게 등록·편집">
+  <header class="sheet-head">
+    <h3 id="psTitle">가게 등록</h3>
+    <span class="grow"></span>
+    <button class="sheet-close" data-close="placeSheet" aria-label="닫기">✕</button>
+  </header>
+  <div class="sheet-body" id="psBody">
+    <div class="naver-box">
+      <div class="nb-title">🟢 네이버 검색으로 자동 채우기</div>
+      <div class="nb-row">
+        <input id="npQuery" type="text" placeholder="상호명 (예: 돈사돈)" autocomplete="off" enterkeyhint="search">
+        <select id="npType" aria-label="검색 분류">
+          <option value="맛집">맛집</option>
+          <option value="카페">카페</option>
+          <option value="명소">명소</option>
+          <option value="숙소">숙소</option>
+        </select>
+      </div>
+      <button id="npSearchBtn" class="btn-ghost nb-search">🔍 네이버 검색</button>
+      <div id="npStatus" class="nb-status">상호명을 검색하면 카테고리·대표 메뉴·요약·네이버 지도 링크를 채워요.</div>
+      <div id="npResult" class="nb-result hidden"></div>
+    </div>
+
+    <label class="field">
+      <span class="f-label">상호명 <b class="req">*</b></span>
+      <input id="pfName" type="text" placeholder="예: 자매국수" autocomplete="off">
+    </label>
+    <div class="field-row">
+      <label class="field">
+        <span class="f-label">카테고리</span>
+        <select id="pfCategory">
+          <option value="맛집">맛집</option>
+          <option value="카페">카페</option>
+          <option value="명소">명소</option>
+          <option value="숙소">숙소</option>
+          <option value="기타">기타</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="f-label">방문 날짜</span>
+        <input id="pfDate" type="date">
+      </label>
+      <label class="field">
+        <span class="f-label">시간</span>
+        <input id="pfTime" type="time">
+      </label>
+    </div>
+    <label class="field">
+      <span class="f-label">주소</span>
+      <input id="pfAddress" type="text" placeholder="네이버 지도에서 복사해 붙여넣기" autocomplete="off">
+    </label>
+    <label class="field">
+      <span class="f-label">전화번호</span>
+      <input id="pfPhone" type="tel" placeholder="예: 064-753-0000" autocomplete="off">
+    </label>
+    <label class="field">
+      <span class="f-label">네이버 지도 링크</span>
+      <input id="pfNaverUrl" type="url" placeholder="https://map.naver.com/p/search/상호명" autocomplete="off">
+    </label>
+    <p class="field-hint" id="pfNaverHint">🔎 네이버 프록시(place-info)는 상호명·카테고리·대표 메뉴·요약·지도 링크를 자동으로 채워요. 주소·전화번호는 <a id="lnkNaverMapFromSheet" href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도에서 확인 ↗</a> 후 붙여넣어 주세요.</p>
+  </div>
+  <footer class="sheet-foot">
+    <button class="btn-ghost" data-close="placeSheet">취소</button>
+    <button id="npSave" class="btn-primary grow-btn">저장</button>
+  </footer>
+</section>
+
+<!-- 2) 메뉴 직접 추가·수정 시트 (iOS 키보드: 본문 스크롤 + 하단 버튼은 흐름 배치) -->
+<section id="menuSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="메뉴 추가">
+  <header class="sheet-head">
+    <h3 id="msTitle">메뉴 추가</h3>
+    <span class="grow"></span>
+    <button class="sheet-close" data-close="menuSheet" aria-label="닫기">✕</button>
+  </header>
+  <div class="sheet-body" id="msBody">
+    <label class="field">
+      <span class="f-label">메뉴명 <b class="req">*</b></span>
+      <input id="mfName" type="text" placeholder="예: 고기국수" autocomplete="off" enterkeyhint="next">
+    </label>
+    <div class="field-row">
+      <label class="field">
+        <span class="f-label">가격 (원)</span>
+        <input id="mfPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="9000" enterkeyhint="next">
+      </label>
+      <label class="field">
+        <span class="f-label">인원·수량</span>
+        <input id="mfQty" type="number" inputmode="numeric" min="1" step="1" value="1" enterkeyhint="next">
+      </label>
+    </div>
+    <div class="field">
+      <span class="f-label">메뉴 별점</span>
+      <div class="mstar-row" id="mfStars" role="group" aria-label="메뉴 별점"></div>
+    </div>
+    <label class="field">
+      <span class="f-label">한줄평</span>
+      <input id="mfNote" type="text" placeholder="예: 국물이 진하고 면이 쫄깃" autocomplete="off" enterkeyhint="done">
+    </label>
+  </div>
+  <footer class="sheet-foot">
+    <button class="btn-ghost" data-close="menuSheet">취소</button>
+    <button id="msSave" class="btn-primary grow-btn">저장</button>
+  </footer>
+</section>
+
+<!-- 3) 사진으로 메뉴 추가 (OCR) 시트 -->
+<section id="ocrSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="사진으로 메뉴 추가">
+  <header class="sheet-head">
+    <h3>📷 사진으로 메뉴 추가</h3>
+    <span class="grow"></span>
+    <button class="sheet-close" data-close="ocrSheet" aria-label="닫기">✕</button>
+  </header>
+  <div class="sheet-body" id="ocrBody">
+    <p class="field-hint">메뉴판·영수증 사진을 찍으면 글자를 읽어 <b>가격이 붙은 줄</b>을 메뉴 후보 칩으로 만들어요. (무료 Tesseract.js · 오프라인 땐 직접 입력 안내)</p>
+    <div class="two-btn">
+      <label class="btn-primary big" for="fileOcrCam">📷 메뉴판 촬영</label>
+      <label class="btn-ghost big" for="fileOcrAlbum">🖼 앨범에서 선택</label>
+    </div>
+    <div id="ocrPreviewWrap" class="ocr-preview-wrap hidden"><img id="ocrPreview" alt="인식할 사진"></div>
+    <div id="ocrProg" class="ocr-prog hidden">
+      <div class="bar"><i id="ocrBarFill"></i></div>
+      <div id="ocrProgText">글자 읽을 준비 중…</div>
+    </div>
+    <div id="ocrMsg" class="ocr-msg"></div>
+    <div id="ocrCands" class="cand-list"></div>
+    <details id="ocrRawWrap" class="ocr-raw hidden">
+      <summary>인식된 원문 보기</summary>
+      <pre id="ocrRaw"></pre>
+    </details>
+  </div>
+  <footer class="sheet-foot">
+    <button class="btn-ghost" data-close="ocrSheet">닫기</button>
+    <button id="ocrAddBtn" class="btn-primary grow-btn" disabled>선택한 메뉴 추가 (0)</button>
+  </footer>
+</section>
+
+<!-- 4) ChatGPT용 복사 미리보기·수정 시트 -->
+<section id="copySheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="ChatGPT용 복사 미리보기">
+  <header class="sheet-head">
+    <h3>📋 ChatGPT용 복사 미리보기</h3>
+    <span class="grow"></span>
+    <button class="sheet-close" data-close="copySheet" aria-label="닫기">✕</button>
+  </header>
+  <div class="sheet-body" id="copyBody">
+    <div class="copy-modes" id="copyModes" role="tablist" aria-label="복사 모드">
+      <button class="cmode" data-mode="promo">체험단 후기용</button>
+      <button class="cmode" data-mode="money">돈읽는곰 스타일</button>
+      <button class="cmode" data-mode="memo">메모 원문만</button>
+    </div>
+    <div id="copyPromoNotice" class="copy-notice hidden">⚠️ <b>체험단</b> 글에는 공정위 문구(제공 내역 표시)가 필수예요. 지시문에 자동으로 넣었어요.</div>
+    <textarea id="copyText" class="copy-text" spellcheck="false" aria-label="복사할 내용 (수정 가능)"></textarea>
+    <p class="field-hint">내용은 자유롭게 고쳐도 돼요. 고친 그대로 복사돼요.</p>
+  </div>
+  <footer class="sheet-foot">
+    <button class="btn-ghost" data-close="copySheet">닫기</button>
+    <button id="copyDoBtn" class="btn-primary grow-btn">📋 이 내용 복사</button>
+  </footer>
+</section>
+
+<!-- 5) 사진 추가 시트 (태그 선택) -->
+<section id="photoSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="사진 추가">
+  <header class="sheet-head">
+    <h3>📷 사진 추가</h3>
+    <span class="grow"></span>
+    <button class="sheet-close" data-close="photoSheet" aria-label="닫기">✕</button>
+  </header>
+  <div class="sheet-body">
+    <p class="field-hint">사진 태그를 고르고 촬영하거나 앨범에서 선택하세요. 사진은 이 기기의 IndexedDB에 저장돼요.</p>
+    <div class="tagpick" id="photoTagPick" role="group" aria-label="사진 태그"></div>
+    <div class="two-btn">
+      <label class="btn-primary big" for="filePhotoCam">📷 사진 찍기</label>
+      <label class="btn-ghost big" for="filePhotoAlbum">🖼 앨범에서 선택</label>
+    </div>
+  </div>
+  <footer class="sheet-foot">
+    <button class="btn-ghost block" data-close="photoSheet">닫기</button>
+  </footer>
+</section>
+
+<!-- 6) 삭제 확인 시트 -->
+<section id="confirmSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="삭제 확인">
+  <header class="sheet-head">
+    <h3 id="cfTitle">삭제할까요?</h3>
+    <span class="grow"></span>
+    <button class="sheet-close" data-close="confirmSheet" aria-label="닫기">✕</button>
+  </header>
+  <div class="sheet-body">
+    <p id="cfDesc" class="cf-desc"></p>
+  </div>
+  <footer class="sheet-foot">
+    <button class="btn-ghost" data-close="confirmSheet">취소</button>
+    <button id="cfOk" class="btn-danger grow-btn">삭제</button>
+  </footer>
+</section>
+
+<!-- 7) 사진 확대 보기 (전체 화면) -->
+<div id="photoViewer" class="photo-viewer hidden" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
+  <div class="pv-top">
+    <span class="pv-tag" id="pvTag">음식</span>
+    <span class="pv-count" id="pvCount">1 / 3</span>
+    <span class="grow"></span>
+    <button id="pvClose" class="pv-x" aria-label="닫기">✕</button>
+  </div>
+  <div class="pv-img-wrap"><img id="pvImg" alt="현장 사진"></div>
+  <div class="pv-bottom">
+    <button id="pvPrev" class="pv-btn" aria-label="이전 사진">‹</button>
+    <button id="pvSave" class="pv-btn primary">💾 저장</button>
+    <button id="pvDel" class="pv-btn danger">🗑 삭제</button>
+    <button id="pvNext" class="pv-btn" aria-label="다음 사진">›</button>
+  </div>
+</div>
+
+<!-- 숨김 파일 입력들 -->
+<input type="file" id="filePhotoCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="filePhotoAlbum" accept="image/*" multiple hidden>
+<input type="file" id="fileOcrCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="fileOcrAlbum" accept="image/*" hidden>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>

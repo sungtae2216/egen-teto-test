@@ -1,0 +1,17 @@
+{
+  "name": "리뷰노트 PRO · 체험단 현장 리뷰노트",
+  "short_name": "리뷰노트 PRO",
+  "description": "체험단 매장 방문 현장에서 메뉴·사진·맛 평가·메모를 실시간으로 적고, 그대로 복사해 ChatGPT에 붙여넣는 리뷰노트. 네이버 검색 자동 채움, 메뉴판 OCR, IndexedDB 사진, 체험단 공정위 문구까지 1탭 복사.",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf4e9",
+  "theme_color": "#faf4e9",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
