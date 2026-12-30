@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>리뷰노트 PRO V1.0 · 체험단 현장 리뷰노트</title>
+<title>리뷰노트 PRO V1.1 · 체험단 현장 리뷰노트</title>
 <meta name="description" content="체험단 매장 방문 현장에서 메뉴·사진·맛 평가·메모를 실시간으로 적고, 그대로 복사해 ChatGPT에 붙여넣는 리뷰노트. 네이버 검색 자동 채움, 메뉴판 OCR, IndexedDB 사진, 공정위 체험단 문구까지 1탭 복사.">
 <meta name="theme-color" content="#faf4e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,7 +23,7 @@
       <span class="brand-ico" aria-hidden="true">📝</span>
       <b class="brand-name">리뷰노트</b>
       <span class="pro-badge">PRO</span>
-      <span class="ver">V1.0</span>
+      <span class="ver">V1.1</span>
     </div>
     <span class="grow"></span>
     <a id="linkReviewCam" class="tb-link" href="../review-cam/" title="리뷰캠 PRO · 체험단 매장방문 카메라 열기">📷 리뷰캠</a>
@@ -47,12 +47,34 @@
         <button class="fchip" data-f="copied">복사완료</button>
         <button class="fchip" data-f="published">발행완료</button>
       </div>
+      <div class="filter-row cat-row" id="catFilter" role="tablist" aria-label="카테고리 필터">
+        <button class="fchip active" data-cat="all">전체</button>
+        <button class="fchip" data-cat="맛집">맛집</button>
+        <button class="fchip" data-cat="카페">카페</button>
+        <button class="fchip" data-cat="명소">명소</button>
+        <button class="fchip" data-cat="숙소">숙소</button>
+        <button class="fchip" data-cat="제품·기타">기타</button>
+      </div>
+      <div class="mini-filter-row">
+        <select id="visitFilter" aria-label="이용 방식 필터">
+          <option value="all">전체 방식</option>
+          <option value="방문">방문</option>
+          <option value="배달">배달</option>
+          <option value="포장">포장</option>
+          <option value="배송">배송</option>
+        </select>
+        <select id="regionFilter" aria-label="지역 필터">
+          <option value="all">전체 지역</option>
+        </select>
+        <button id="filterReset" class="filter-reset hidden" aria-label="필터 초기화">↺ 초기화</button>
+      </div>
     </section>
     <section id="placeList" class="place-list" aria-live="polite"></section>
     <section id="homeEmpty" class="empty hidden">
       <div class="empty-ico">📝</div>
       <p class="empty-title">아직 기록한 가게가 없어요</p>
       <p class="empty-sub">위 <b>＋ 새 가게 등록</b>을 눌러 상호명을 검색하면<br>주소·카테고리·지도 링크를 자동으로 채워 드려요.</p>
+      <button id="btnShowAllPlaces" class="btn-primary big show-all-btn hidden">전체 보기</button>
     </section>
   </main>
 
@@ -61,13 +83,17 @@
     <div class="d-head">
       <button id="btnBack" class="tb-btn">‹ 목록</button>
       <span class="grow"></span>
+      <button id="btnSaveListTop" class="tb-btn save">💾 저장하고 목록으로</button>
       <button id="btnEditPlace" class="tb-btn">✏️ 편집</button>
-      <button id="btnDeletePlace" class="tb-btn danger">🗑 삭제</button>
+      <button id="btnDeletePlace" class="tb-btn danger" aria-label="가게 삭제">🗑</button>
     </div>
     <div id="detailBody" class="d-body"></div>
     <div class="copy-bar" id="copyBar">
-      <button id="btnQuickCopy" class="btn-primary big copy-main">📋 ChatGPT용 1탭 복사</button>
-      <button id="btnOpenCopySheet" class="btn-ghost copy-eye" aria-label="복사할 내용 미리보기·수정">👁 미리보기</button>
+      <div class="copy-row">
+        <button id="btnQuickCopy" class="btn-primary big copy-main">📋 ChatGPT용 1탭 복사</button>
+        <button id="btnOpenCopySheet" class="btn-ghost copy-eye" aria-label="복사할 내용 미리보기·수정">👁 미리보기</button>
+      </div>
+      <button id="btnSaveListBottom" class="btn-save-list">💾 저장하고 목록으로</button>
     </div>
   </main>
 </div>
@@ -103,17 +129,33 @@
       <span class="f-label">상호명 <b class="req">*</b></span>
       <input id="pfName" type="text" placeholder="예: 자매국수" autocomplete="off">
     </label>
+    <div class="field">
+      <span class="f-label">카테고리</span>
+      <div class="chip-pick" id="pfCategoryChips" role="group" aria-label="카테고리 선택">
+        <button type="button" class="chip sm on" data-val="맛집">맛집</button>
+        <button type="button" class="chip sm" data-val="카페">카페</button>
+        <button type="button" class="chip sm" data-val="명소">명소</button>
+        <button type="button" class="chip sm" data-val="숙소">숙소</button>
+        <button type="button" class="chip sm" data-val="제품·기타">제품·기타</button>
+      </div>
+      <input type="hidden" id="pfCategory" value="맛집">
+    </div>
+    <div class="field">
+      <span class="f-label">이용 방식</span>
+      <div class="chip-pick" id="pfVisitChips" role="group" aria-label="이용 방식 선택">
+        <button type="button" class="chip sm on" data-val="방문">방문</button>
+        <button type="button" class="chip sm" data-val="배달">배달</button>
+        <button type="button" class="chip sm" data-val="포장">포장</button>
+        <button type="button" class="chip sm" data-val="배송">배송</button>
+      </div>
+      <input type="hidden" id="pfVisitType" value="방문">
+    </div>
+    <label class="field">
+      <span class="f-label">지역</span>
+      <input id="pfRegion" type="text" placeholder="예: 제주 (주소를 입력하면 자동으로 채워요)" autocomplete="off">
+    </label>
+    <div class="chip-pick region-pick" id="pfRegionChips" role="group" aria-label="지역 선택"></div>
     <div class="field-row">
-      <label class="field">
-        <span class="f-label">카테고리</span>
-        <select id="pfCategory">
-          <option value="맛집">맛집</option>
-          <option value="카페">카페</option>
-          <option value="명소">명소</option>
-          <option value="숙소">숙소</option>
-          <option value="기타">기타</option>
-        </select>
-      </label>
       <label class="field">
         <span class="f-label">방문 날짜</span>
         <input id="pfDate" type="date">

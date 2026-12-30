@@ -1,8 +1,15 @@
-# 리뷰노트 PRO V1.0 — 체험단 현장 리뷰노트 (사파리 독립 PWA)
+# 리뷰노트 PRO V1.1 — 체험단 현장 리뷰노트 (사파리 독립 PWA)
 
 - 라이브: https://sungtae2216.github.io/egen-teto-test/review-note/
 - 체험단 매장 방문 현장에서 **가게 등록·메뉴·사진·맛 평가·메모**를 실시간으로 적고, 그대로 복사해 ChatGPT에 붙여넣는 노트 앱. 외부 유료 API 0원 · AI 이미지 0회 · 순수 브라우저 기술(localStorage, IndexedDB, Service Worker) + 기존 `travel-naver-proxy` 재사용 + 무료 Tesseract.js(CDN).
 - 아이폰 사파리에서 열고 **공유 → 홈 화면에 추가**하면 전체 화면 앱처럼 쓸 수 있어요. 헤더의 **📷 리뷰캠** 버튼으로 `../review-cam/`(리뷰캠 PRO)과 바로 오갑니다.
+
+## V1.1 추가 (2026-12-30)
+
+- **빈 필터 안내 + 원탭 전체 보기**: 상태·카테고리·방식·지역 필터 결과가 0곳인데 전체 가게가 있으면 “조건에 맞는 가게가 없어요 (전체 N곳 있음)” + **`전체 N곳 보기`** 버튼으로 바로 전체 목록 복귀.
+- **도중 튕김 자동 복원 (`rn_v11_session`)**: 상세 화면·가게 등록/편집 시트·메뉴 시트에서 입력하던 화면(`view`·`activeNoteId`)과 미저장 드래프트(상호명·주소·카테고리·방식·지역·메뉴 입력칸·메모 등)를 `localStorage`에 디바운스(220ms)+즉시 저장 → 앱을 다시 열거나 새로고침하면 그대로 복원하고 상단 토스트 “이전 작성 내용을 이어서 열었어요”. `💾 저장하고 목록으로`·`← 목록`으로 정상 복귀할 때만 목록으로 초기화.
+- **`💾 저장하고 목록으로`**: 상세 상단·하단 고정 바에 추가. 탭 시 모든 입력 즉시 저장 → 토스트 “저장했어요!” → 메인 목록을 `전체` 필터로 자동 전환, 방금 저장한 가게를 맨 위에 표시.
+- **카테고리 · 이용 방식 · 지역 분류 & 필터**: `category`(맛집/카페/명소/숙소/제품·기타), `visitType`(방문/배달/포장/배송), `region`(주소에서 자동 추출 + 칩/직접 입력). 상세·등록 시트는 원탭 칩, 메인 목록은 카테고리 칩 행 + 방식/지역 드롭다운(지역은 데이터에서 동적), 카드에 `맛집 · 방문 · 제주` 컬러 배지. `ChatGPT용 1탭 복사` 문에는 `카테고리: 맛집 · 방문 · 제주` 한 줄 포함. 기존 V1.0 데이터는 맛집/방문/주소 추정 지역으로 자동 보완(원본 값 유지).
 
 ## 기능
 
@@ -33,12 +40,13 @@
 
     review-note/
       index.html · styles.css · app.js
-      manifest.webmanifest · sw.js (캐시 reviewnote-v1.0.0) · version.json
+      manifest.webmanifest · sw.js (캐시 reviewnote-v1.1.0) · version.json (1.1)
       icons/icon-192.png · icons/icon-512.png (PIL 제작)
       README.md
 
 ## 데이터 저장 위치
 
-- 가게·메뉴·메모·평가: `localStorage` `rnpro_v1_places` (JSON 배열)
+- 가게·메뉴·메모·평가: `localStorage` `rnpro_v1_places` (JSON 배열, V1.0 데이터 그대로 호환)
+- 자동 복원 세션(열린 화면·미저장 드래프트): `localStorage` `rn_v11_session`
 - 사진: IndexedDB `reviewnote-pro-v1` → `photos` (placeId 인덱스)
 - 외부 전송 없음 · 서버 없음 · 이 기기에만 저장.
