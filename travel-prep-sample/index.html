@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-CDYfrwklo/DSkmhjnymPA5j+q+yTQ0ER3CtTpX/D0aw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://server.arcgisonline.com https://*.basemaps.cartocdn.com https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-iRIQceRk3krUOotgFBGSkMwMdPGpY4IUaqnL4bk3ysw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://server.arcgisonline.com https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8503,6 +8503,8 @@ html.v27-dark .hh-fp-chip, html.v27-dark .fp-entry { box-shadow: 0 8px 22px rgba
 .fp-ov[hidden] { display: none !important; }
 .fp-map { position: absolute; inset: 0; z-index: 0; background: #060a18; isolation: isolate; }
 .fp-map .leaflet-container { background: transparent !important; font: inherit; }
+.fp-map .fp-shade { position: absolute; inset: 0; z-index: 450; pointer-events: none; display: none; background: rgba(9, 18, 46, 0.66); mix-blend-mode: multiply; }
+.fp-map.fp-has-tiles .fp-shade { display: block; }
 .fp-map.fp-osm-dark .leaflet-tile-pane { filter: invert(1) hue-rotate(195deg) saturate(0.5) brightness(0.72) contrast(1.05); }
 .fp-base { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 .fp-map .leaflet-map-pane { z-index: 400; }
@@ -15732,7 +15734,7 @@ var TripStore = (function () {
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
   var APP_VERSION = 'v10.46';
   var APP_VERSION_DATE = '2026-12-30';
-  var APP_VERSION_TIME = '18:46';
+  var APP_VERSION_TIME = '18:54';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -51615,7 +51617,7 @@ window.FP_LAND_RINGS=[[180.0,-16.17,179.56,-16.64,179.57,-16.75,179.93,-16.52,17
   function fpOverlayHtml() {
     var h = '';
     h += '<div class="fp-ov" id="fp-ov" hidden role="dialog" aria-modal="true" aria-label="내 발자취 역마살 뽐내기">';
-    h += '<div class="fp-map" id="fp-map"><canvas class="fp-base" id="fp-base" aria-hidden="true"></canvas></div>';
+    h += '<div class="fp-map" id="fp-map"><canvas class="fp-base" id="fp-base" aria-hidden="true"></canvas><div class="fp-shade" aria-hidden="true"></div></div>';
     h += '<canvas class="fp-cv" id="fp-cv" aria-hidden="true"></canvas>';
     h += '<div class="fp-vig" aria-hidden="true"></div>';
     h += '<div class="fp-top">';
@@ -51630,7 +51632,7 @@ window.FP_LAND_RINGS=[[180.0,-16.17,179.56,-16.64,179.57,-16.75,179.93,-16.52,17
     h += '<div class="fp-ctrl"><button type="button" class="fp-play" id="fp-play" aria-pressed="false">▶ 재생</button><button type="button" class="fp-speed" id="fp-speed" data-speed="1" aria-label="재생 속도 1배속에서 2배속으로 전환">1x</button><input type="range" class="fp-prog" id="fp-prog" min="0" max="1000" value="0" step="1" aria-label="재생 진행 바"></div>';
     h += '<div class="fp-acts"><button type="button" class="fp-act fp-card-btn" id="fp-card-btn">📸 스레드용 카드 저장</button></div>';
     h += '<div class="fp-acts2"><button type="button" class="fp-act fp-add-btn" id="fp-add-btn">＋ 추억 여행 추가</button><button type="button" class="fp-act fp-sample-btn" id="fp-sample-btn" aria-pressed="false">🎬 샘플 미리보기</button></div>';
-    h += '<span class="fp-credit">지도 © OpenStreetMap · © CARTO</span>';
+    h += '<span class="fp-credit">지도 © Esri, HERE, Garmin · © OpenStreetMap contributors</span>';
     h += '</div></div>';
     /* 추억 여행 추가 모달 */
     h += '<div class="fp-modal" id="fp-add-modal" hidden role="dialog" aria-modal="true" aria-label="추억 여행 추가">';
@@ -51680,11 +51682,12 @@ window.FP_LAND_RINGS=[[180.0,-16.17,179.56,-16.64,179.57,-16.75,179.93,-16.52,17
         fpDrawBase();
         if (!FP.playing) { try { fpUpdateCanvas(); } catch (eC) { /* 무시 */ } }
       });
-      /* 다크 지도 타일 — ① CartoDB Dark Matter → ② Esri Dark Gray Canvas → ③ OSM 타일 다크 필터 → ④ 한반도/세계 윤곽 캔버스 */
+      /* 다크 지도 타일 — ① Esri Dark Gray Canvas → ② OSM 타일 다크 필터 → ③ 한반도/세계 윤곽 캔버스
+         (CartoDB dark_all은 API 키 없이 워터마크 타일을 돌려줘서 쓰지 않는다) */
       FP.tileErrs = 0; FP.tileOk = false; FP.osmFallback = false; FP.tileStage = 0;
-      var tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd', maxZoom: 19, minZoom: 2, className: 'fp-tiles',
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+      var tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16, minZoom: 2, className: 'fp-tiles',
+        attribution: '&copy; Esri, HERE, Garmin &copy; OpenStreetMap contributors'
       });
       fpTileHandlers(tiles);
       tiles.addTo(map);
@@ -51693,7 +51696,10 @@ window.FP_LAND_RINGS=[[180.0,-16.17,179.56,-16.64,179.57,-16.75,179.93,-16.52,17
     } catch (eM) { FP.map = null; }
   }
   function fpTileHandlers(layer) {
-    layer.on('tileload', function () { FP.tileOk = true; });
+    layer.on('tileload', function () {
+      FP.tileOk = true;
+      var el = byId('fp-map'); if (el && el.className.indexOf('fp-has-tiles') < 0) { el.className += ' fp-has-tiles'; }
+    });
     layer.on('tileerror', function () {
       FP.tileErrs = (FP.tileErrs || 0) + 1;
       if (!FP.tileOk && FP.tileErrs >= 2) { fpSwitchTiles(); }
@@ -51702,20 +51708,14 @@ window.FP_LAND_RINGS=[[180.0,-16.17,179.56,-16.64,179.57,-16.75,179.93,-16.52,17
   function fpSwitchTiles() {
     if (!FP.map || !window.L) { return; }
     var stage = FP.tileStage || 0;
-    if (FP.switching) { return; }
-    if (stage >= 2) { return; }
+    if (FP.switching || stage >= 1) { return; }
     FP.switching = true;
     try {
       if (FP.tile) { FP.map.removeLayer(FP.tile); }
-      FP.tileOk = false; FP.tileErrs = 0; FP.tileStage = stage + 1;
-      var nt;
-      if (stage === 0) {
-        nt = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, minZoom: 2, className: 'fp-tiles' });
-      } else {
-        var el = byId('fp-map'); if (el) { el.className = (el.className || '') + ' fp-osm-dark'; }
-        FP.osmFallback = true;
-        nt = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'fp-tiles' });
-      }
+      FP.tileOk = false; FP.tileErrs = 0; FP.tileStage = 1;
+      var el2 = byId('fp-map'); if (el2) { el2.className = (el2.className || '').replace(/\s*fp-has-tiles/g, '') + ' fp-osm-dark'; }
+      FP.osmFallback = true;
+      var nt = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'fp-tiles' });
       fpTileHandlers(nt);
       nt.addTo(FP.map);
       FP.tile = nt;
