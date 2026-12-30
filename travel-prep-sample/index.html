@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-vurilYfYXoa94PgghcW6n4RwQnhLG7gA+gGNP34L6oc='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-M8LFO7T6F9Cjw52xFatpCGNfpf9Qgg+GDd5zbN0JzOk='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="application-name" content="트립온">
 <meta name="mobile-web-app-capable" content="yes">
 <title>트립온</title>
-<link rel="manifest" href="manifest.webmanifest?v=10.43.1">
+<link rel="manifest" href="manifest.webmanifest?v=10.44">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10.33.1">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=10.33.1">
@@ -3604,6 +3604,7 @@ html.v27-dark .map-fail { background: #18202c; color: #a6b0c0; }
 .app.view-calendar #sheet > :not(#sheet-toggle):not(#screen-calendar),
 .app.view-favs #sheet > :not(#sheet-toggle):not(#screen-favs),
 .app.view-tools #sheet > :not(#sheet-toggle):not(#screen-tools),
+.app.view-expense #sheet > :not(#sheet-toggle):not(#screen-expense),
 .app.view-search #sheet > :not(#sheet-toggle):not(#v27-search-panel) { display: none !important; }
 #sheet > .screen { display: block; padding: 2px 0 calc(var(--v27-navh, 66px) + 20px); overflow: visible; min-height: 0; }
 #sheet > .screen[hidden] { display: none !important; }
@@ -7186,11 +7187,13 @@ html.v27-dark .v42-focr-note { background: #1b2a44; border-color: #37598f; color
   <section class="screen" id="screen-calendar" aria-label="여행 달력과 메모" hidden></section>
   <section class="screen" id="screen-favs" aria-label="장소 즐겨찾기" hidden></section>
   <section class="screen" id="screen-tools" aria-label="여행 도구" hidden></section>
+  <section class="screen" id="screen-expense" aria-label="여행 경비" hidden></section>
   <nav class="btabbar" id="btabbar" role="tablist" aria-label="주요 화면 전환">
     <button type="button" class="btab" data-btab="schedule" role="tab" aria-selected="true"><span class="btab-ic" aria-hidden="true">🗺️</span><span class="btab-t">일정</span></button>
-    <button type="button" class="btab" data-btab="calendar" role="tab" aria-selected="false"><span class="btab-ic" aria-hidden="true">📅</span><span class="btab-t">달력</span></button>
     <button type="button" class="btab" data-btab="favs" role="tab" aria-selected="false"><span class="btab-ic btab-star" aria-hidden="true">★</span><span class="btab-t">즐겨찾기</span></button>
-    <button type="button" class="btab" data-btab="tools" role="tab" aria-selected="false"><span class="btab-ic" aria-hidden="true">🧰</span><span class="btab-t">도구</span></button>
+    <button type="button" class="btab v1044-cam" data-btab="camera" role="tab" aria-selected="false" aria-haspopup="dialog" aria-controls="v1044-camera-sheet" aria-label="촬영 — 영수증 찍기 · 여행 사진 찍기"><span class="btab-ic v1044-cam-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 8.6h3.1l1.3-2.1h6.8l1.3 2.1h3.1a1.8 1.8 0 0 1 1.8 1.8v8.1a1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8v-8.1a1.8 1.8 0 0 1 1.8-1.8z"/><circle cx="12" cy="13.9" r="3.7"/></svg></span><span class="btab-t">촬영</span></button>
+    <button type="button" class="btab" data-btab="calendar" role="tab" aria-selected="false"><span class="btab-ic" aria-hidden="true">📅</span><span class="btab-t">달력</span></button>
+    <button type="button" class="btab" data-btab="expense" role="tab" aria-selected="false"><span class="btab-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a2 2 0 0 1 2 2V20l-2.4-1.5L14.2 20l-2.2-1.5L9.8 20l-2.4-1.5L5 20V5.5a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></svg></span><span class="btab-t">경비</span></button>
   </nav>
 </div>
 
@@ -7334,6 +7337,64 @@ html.v27-dark .v42-focr-note { background: #1b2a44; border-color: #37598f; color
     <p class="fdp-note">DAY를 누르면 그날 일정 끝에 바로 추가돼요. 즐겨찾기에는 그대로 남아 있어요.</p>
   </div>
 </div>
+<div class="modal v1044-sheet-modal" id="v1044-camera-sheet" role="dialog" aria-modal="true" aria-labelledby="v1044-cs-h">
+  <div class="modal-panel v1044-sheet-panel">
+    <span class="v1044-sheet-grip" aria-hidden="true"></span>
+    <div class="v1044-cs-head">
+      <div><p class="v1044-kicker">CAMERA · v10.44</p><h2 id="v1044-cs-h">무엇을 찍을까요?</h2></div>
+      <button type="button" class="modal-close" id="v1044-cs-close" aria-label="닫기">×</button>
+    </div>
+    <div class="v1044-cs-opts">
+      <div class="v1044-cs-card receipt">
+        <button type="button" class="v1044-cs-main" id="v1044-cs-receipt" aria-label="영수증 찍기 — 경비에 자동 입력">
+          <span class="v1044-cs-emoji" aria-hidden="true">🧾</span>
+          <span class="v1044-cs-tx"><b>[영수증] 경비에 자동 입력</b><small>날짜·시간·상호명·금액 자동 추출 → 경비 탭</small></span>
+        </button>
+        <div class="v1044-cs-sub"><button type="button" class="v1044-cs-alt" id="v1044-cs-receipt-album" aria-label="앨범에서 영수증 사진 고르기">🖼 앨범에서 영수증 고르기</button></div>
+        <input type="file" id="v1044-receipt-cam" class="v1044-file" accept="image/*" capture="environment" aria-label="영수증 촬영">
+        <input type="file" id="v1044-receipt-album" class="v1044-file" accept="image/*" aria-label="앨범에서 영수증 선택">
+      </div>
+      <div class="v1044-cs-card photo">
+        <button type="button" class="v1044-cs-main" id="v1044-cs-photo" aria-label="여행 사진 찍기 — 메인 지도·DAY에 바로 표시">
+          <span class="v1044-cs-emoji" aria-hidden="true">📸</span>
+          <span class="v1044-cs-tx"><b>[여행 사진] 메인 지도·DAY에 바로 표시</b><small>날짜·시간·현재 위치로 추억 핀</small></span>
+        </button>
+        <div class="v1044-cs-sub"><button type="button" class="v1044-cs-alt" id="v1044-cs-photo-album" aria-label="앨범에서 여행 사진 고르기">🖼 앨범에서 사진 고르기</button></div>
+        <input type="file" id="v1044-photo-cam" class="v1044-file" accept="image/*" capture="environment" aria-label="여행 사진 촬영">
+        <input type="file" id="v1044-photo-album" class="v1044-file" accept="image/*" aria-label="앨범에서 여행 사진 선택">
+      </div>
+    </div>
+    <p class="v1044-cs-note">영수증 글자 인식은 무료 Tesseract.js(한국어+영어)로 이 브라우저 안에서만 처리돼요 · 외부 유료 API 0원</p>
+  </div>
+</div>
+
+<div class="modal v1044-sheet-modal" id="v1044-receipt-modal" role="dialog" aria-modal="true" aria-labelledby="v1044-rc-h" data-source="receipt">
+  <div class="modal-panel v1044-rc-panel">
+    <div class="v1044-cs-head">
+      <div><p class="v1044-kicker" id="v1044-rc-kicker">RECEIPT · v10.44</p><h2 id="v1044-rc-h">영수증 인식 결과</h2><p class="v1044-rc-sub" id="v1044-rc-sub">틀린 숫자만 고치고 바로 저장해요</p></div>
+      <button type="button" class="modal-close" id="v1044-rc-close" aria-label="닫기">×</button>
+    </div>
+    <div class="v1044-rc-preview" id="v1044-rc-preview" hidden><img id="v1044-rc-thumb" alt="영수증 미리보기"></div>
+    <div class="v1044-rc-progress" id="v1044-rc-progress" hidden><span class="v1044-spin" aria-hidden="true"></span><p id="v1044-rc-progress-tx">영수증 글자 읽는 중…</p></div>
+    <div class="v1044-rc-fields">
+      <div class="field"><label for="v1044-rc-name">상호명</label><input class="input" id="v1044-rc-name" type="text" maxlength="40" placeholder="예: 함덕닭해장국" autocomplete="off"></div>
+      <div class="field"><label for="v1044-rc-amount">금액 (원)</label><input class="input" id="v1044-rc-amount" type="text" inputmode="numeric" placeholder="예: 17,000" autocomplete="off"></div>
+      <div class="v1044-rc-row2">
+        <div class="field"><label for="v1044-rc-date">날짜</label><input class="input" id="v1044-rc-date" type="date"></div>
+        <div class="field"><label for="v1044-rc-time">시간</label><input class="input" id="v1044-rc-time" type="time"></div>
+      </div>
+      <div class="field"><label for="v1044-rc-cat">카테고리 <small>이름으로 자동 추정 · 바꿀 수 있어요</small></label><select class="input" id="v1044-rc-cat"><option value="food">🍚 식비</option><option value="cafe">☕ 카페</option><option value="transport">🚌 교통</option><option value="stay">🏨 숙소</option><option value="shop">🛍 쇼핑</option><option value="etc">🧾 기타</option></select></div>
+      <div class="field"><label for="v1044-rc-day">DAY <small>날짜로 자동 연결</small></label><select class="input" id="v1044-rc-day"></select></div>
+      <p class="v1044-rc-honest" id="v1044-rc-note">무료 인식은 흐린 영수증에서 숫자를 틀릴 수 있어요. 저장 전 꼭 확인해 주세요.</p>
+      <p class="v1044-rc-status" id="v1044-rc-status" role="status" aria-live="polite"></p>
+      <div class="v1044-rc-actions">
+        <button type="button" class="px-btn primary big" id="v1044-rc-save">경비에 저장</button>
+        <button type="button" class="px-btn" id="v1044-rc-cancel">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="quest" role="dialog" aria-modal="true" aria-labelledby="quest-h">
   <div class="modal-panel" id="quest-panel">
     <div class="modal-head"><h2 id="quest-h">예약 · 여행 정보</h2><button type="button" class="modal-close" id="quest-close" aria-label="닫기">×</button></div>
@@ -7358,7 +7419,7 @@ html.v27-dark .v42-focr-note { background: #1b2a44; border-color: #37598f; color
 <div class="modal" id="ai-modal" role="dialog" aria-modal="true" aria-labelledby="ai-h">
   <div class="modal-panel ai-panel">
     <div class="modal-head">
-      <div><p class="setup-kicker">AI RECOMMEND · V10.43.1</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
+      <div><p class="setup-kicker">AI RECOMMEND · V10.44</p><h2 id="ai-h">✨ AI 추천 붙여넣기</h2></div>
       <div class="v28-mtools"><button type="button" class="v28-help-btn" id="ai-help-btn" data-v28-help="ai-help" aria-label="사용 방법 보기" aria-expanded="false" aria-controls="ai-help">!</button><button type="button" class="modal-close" id="ai-close" aria-label="닫기">×</button></div>
     </div>
     <div class="v28-help" id="ai-help" hidden>
@@ -7677,7 +7738,7 @@ html.v27-dark .v42-focr-note { background: #1b2a44; border-color: #37598f; color
 <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
 
 <style id="v1043-css">
-/* v10.43.1: 행정안전부 착한가격업소 배지·대표 메뉴·가격·출처 */
+/* v10.44: 행정안전부 착한가격업소 배지·대표 메뉴·가격·출처 */
 .gp-badge { display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0 8px; border-radius: 999px; background: #e6f6ea; border: 1px solid #b9e3c4; color: #147a3d; font-size: 0.68rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; vertical-align: middle; }
 .gp-badge[hidden] { display: none !important; }
 .gp-badge.gp-sm { height: 20px; padding: 0 7px; font-size: 0.64rem; }
@@ -7707,7 +7768,7 @@ html[data-v28-style="game"] .gp-chip { border-radius: 10px; }
 </style>
 <style id="v10431-css">
 /* ========================================================================
-   v10.43.1: ① 실시간 모드(라이브 GPS 안내 — 내 캐릭터/이동수단 · 발자취 점선 ·
+   v10.44: ① 실시간 모드(라이브 GPS 안내 — 내 캐릭터/이동수단 · 발자취 점선 ·
    출발/도착 배지 핀 · 하단 미니 카드 · 도착 배너)
    ② 홈 상단 날씨 칩(☁ 10° ▾) + 드롭다운 + 네이버 날씨 [자세히 →]
    ======================================================================== */
@@ -7852,6 +7913,258 @@ html.v27-dark .wxd-grid b, html.v27-dark .wxd-day .wxd-t { color: #f1f4f8; }
 html.v27-dark .wxd-head span, html.v27-dark .wxd-temp small, html.v27-dark .wxd-day em, html.v27-dark .wxd-foot small, html.v27-dark .wxd-mm i, html.v27-dark .wxd-msg { color: #9aa5b7; }
 html.v27-dark .wxd-day .wxd-desc { color: #cbd5e1; }
 html.v27-dark .wxd-retry { background: #2e3442; color: #f1f4f8; border-color: rgba(255, 255, 255, 0.12); }
+</style>
+
+<style id="v1044-css">
+/* ========================================================================
+   v10.44: ① 하단 5칸 탭바(일정 · 즐겨찾기 · [촬영] · 달력 · 경비) — 도구는 홈으로 이동
+          ② 가운데 [촬영] 핑크 원형 카메라 → 액션시트(영수증 / 여행 사진)
+          ③ 영수증 자동 인식(Tesseract.js 무료) → 1초 확인·수정 카드 → 경비 저장
+          ④ [경비] 탭 — 총 지출 · 오늘(선택 DAY) 합계 · 카테고리 칩 · 목록(수정/삭제/썸네일)
+          ⑤ 여행 사진 — 날짜·시간·GPS(없으면 선택 스톱)로 지도 사진 핀 + DAY 썸네일 + 사진첩
+          ⑥ 홈 화면 도구 진입 카드
+   ======================================================================== */
+
+/* ---------- 1) 하단 5칸 탭바 ---------- */
+#btabbar { gap: 1px; padding-left: 4px; padding-right: 4px; }
+#btabbar .btab { min-width: 0; padding-left: 1px; padding-right: 1px; }
+#btabbar .btab-t { white-space: nowrap; letter-spacing: -0.03em; }
+#btabbar .btab.v1044-cam { color: #e11d5f; font-weight: 900; overflow: visible; }
+#btabbar .btab.v1044-cam .v1044-cam-ic {
+  width: 46px; height: 46px; margin-top: -12px; border-radius: 50%;
+  background: linear-gradient(140deg, #ff6b9d 0%, #ff2d6b 68%, #f01559 100%);
+  color: #fff; font-size: 0; line-height: 0; display: grid; place-items: center;
+  box-shadow: 0 6px 14px rgba(255, 45, 107, 0.42), 0 0 0 4px #ffffff;
+  transition: transform 0.12s ease;
+}
+#btabbar .btab.v1044-cam .v1044-cam-ic svg { width: 25px; height: 25px; display: block; }
+#btabbar .btab.v1044-cam[aria-selected="true"] { background: transparent; color: #e11d5f; }
+#btabbar .btab.v1044-cam:active .v1044-cam-ic { transform: scale(0.94); }
+html[data-v28-style="game"] #btabbar .btab.v1044-cam { border-radius: 18px; }
+html[data-v28-style="game"] #btabbar .btab.v1044-cam[aria-selected="true"] {
+  background: transparent; border: 0; box-shadow: none; color: #e11d5f;
+}
+html[data-v28-style="game"] #btabbar .btab.v1044-cam .v1044-cam-ic { border: 2px solid #4A3525; }
+html.v27-dark #btabbar .btab.v1044-cam .v1044-cam-ic { box-shadow: 0 6px 14px rgba(255, 45, 107, 0.5), 0 0 0 4px #1c1f26; }
+
+/* ---------- 2) [경비] 탭 화면 ---------- */
+.app.view-expense #sheet > :not(#sheet-toggle):not(#screen-expense) { display: none !important; }
+#screen-expense { color: var(--v27-ink, #101827); }
+.v1044-ex { display: grid; gap: 11px; padding: 4px 0 10px; }
+.v1044-ex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 2px 2px 0; }
+.v1044-ex-head h2 { margin: 0; font-size: 1.16rem; font-weight: 900; letter-spacing: -0.03em; }
+.v1044-ex-kicker { margin: 0 0 2px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.09em; color: var(--v27-sub, #5b6b83); }
+.v1044-ex-sub { margin: 3px 0 0; font-size: 0.74rem; font-weight: 700; color: var(--v27-sub, #5b6b83); }
+.v1044-ex-add {
+  flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--v27-hair, rgba(15,30,60,.10)); background: #ff2d6b; color: #fff;
+  font-size: 0.76rem; font-weight: 900; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255, 45, 107, 0.32);
+}
+.v1044-ex-add:active { transform: translateY(1px); }
+.v1044-ex-sum {
+  background: linear-gradient(135deg, #ffe7f1 0%, #fff4f8 58%, #ffffff 100%);
+  border: 1.5px solid #ffcfe1; border-radius: 20px; padding: 15px 16px 13px;
+  box-shadow: 0 6px 18px rgba(255, 45, 107, 0.12);
+}
+.v1044-ex-sum-lab { margin: 0; font-size: 0.72rem; font-weight: 900; color: #e11d5f; letter-spacing: 0.01em; }
+.v1044-ex-sum-num { margin: 2px 0 3px; font-size: 1.92rem; line-height: 1.1; font-weight: 900; letter-spacing: -0.035em; color: #101827; font-variant-numeric: tabular-nums; }
+.v1044-ex-sum-sub { margin: 0; font-size: 0.76rem; font-weight: 800; color: #5b6b83; }
+html.v27-dark .v1044-ex-sum { background: linear-gradient(135deg, #3b2231 0%, #2a1d27 100%); border-color: rgba(255, 111, 155, 0.35); }
+html.v27-dark .v1044-ex-sum-num { color: #f1f4f8; }
+html.v27-dark .v1044-ex-sum-sub { color: #c9b7c1; }
+
+.v1044-ex-cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.v1044-ex-cat {
+  display: grid; gap: 1px; padding: 8px 8px 7px; border-radius: 14px; min-width: 0;
+  background: var(--v27-card, #fff); border: 1px solid var(--v27-hair, rgba(15,30,60,.10));
+  box-shadow: 0 2px 8px rgba(20, 45, 90, 0.05);
+}
+.v1044-ex-cat small { display: flex; align-items: center; gap: 3px; font-size: 0.66rem; font-weight: 800; color: var(--v27-sub, #5b6b83); }
+.v1044-ex-cat b { font-size: 0.8rem; font-weight: 900; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v1044-ex-cat[data-zero="1"] b { color: var(--v27-sub, #5b6b83); opacity: 0.75; }
+
+.v1044-ex-list { display: grid; gap: 10px; }
+.v1044-ex-group { display: grid; gap: 6px; }
+.v1044-ex-ghead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 2px 0; font-size: 0.78rem; font-weight: 900; color: var(--v27-ink, #101827); }
+.v1044-ex-ghead span { font-size: 0.72rem; font-weight: 800; color: var(--v27-sub, #5b6b83); font-variant-numeric: tabular-nums; }
+.v1044-ex-item {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 10px; border-radius: 16px; background: var(--v27-card, #fff);
+  border: 1px solid var(--v27-hair, rgba(15,30,60,.10)); box-shadow: 0 2px 8px rgba(20, 45, 90, 0.05);
+}
+.v1044-ex-thumb {
+  flex: none; width: 42px; height: 42px; border-radius: 11px; padding: 0; overflow: hidden;
+  border: 1px solid var(--v27-hair, rgba(15,30,60,.10)); background: var(--v27-chip, #f1f5fb);
+  display: grid; place-items: center; font-size: 1.05rem; color: var(--v27-sub, #5b6b83);
+}
+.v1044-ex-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v1044-ex-main { flex: 1 1 90px; min-width: 0; display: grid; gap: 1px; }
+.v1044-ex-name { font-size: 0.9rem; font-weight: 900; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v1044-ex-meta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 0.67rem; font-weight: 700; color: var(--v27-sub, #5b6b83); }
+.v1044-ex-src { font-style: normal; padding: 1px 6px; border-radius: 999px; font-size: 0.58rem; font-weight: 900; line-height: 1.5; white-space: nowrap; }
+.v1044-ex-src.receipt { background: #ffe1ec; color: #c2185b; }
+.v1044-ex-src.manual { background: var(--v27-chip, #f1f5fb); color: var(--v27-sub, #5b6b83); }
+html.v27-dark .v1044-ex-src.receipt { background: rgba(255, 64, 129, 0.22); color: #ff9dbb; }
+.v1044-ex-amt { flex: none; font-size: 0.86rem; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v1044-ex-edit, .v1044-ex-del {
+  flex: none; width: 30px; height: 30px; padding: 0; border-radius: 9px;
+  border: 1px solid var(--v27-hair, rgba(15,30,60,.10)); background: var(--v27-chip, #f1f5fb);
+  color: var(--v27-sub, #5b6b83); font-size: 0.8rem; display: grid; place-items: center;
+}
+.v1044-ex-del { color: #dc2626; }
+.v1044-ex-big { display: none; flex: 1 1 100%; padding: 6px 0 2px; }
+.v1044-ex-item.thumb-open .v1044-ex-big { display: block; }
+.v1044-ex-big img { width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; background: #f6f9fe; display: block; }
+.v1044-ex-big small { display: block; margin-top: 4px; font-size: 0.66rem; font-weight: 700; color: var(--v27-sub, #5b6b83); }
+.v1044-ex-empty {
+  display: grid; gap: 4px; justify-items: center; text-align: center; padding: 26px 14px;
+  border-radius: 18px; border: 1.5px dashed var(--v27-hair, rgba(15,30,60,.14)); background: var(--v27-card, #fff);
+  font-size: 0.82rem; font-weight: 700; color: var(--v27-sub, #5b6b83);
+}
+.v1044-ex-empty b { font-size: 0.92rem; font-weight: 900; color: var(--v27-ink, #101827); }
+.v1044-ex-tip { margin: 0 2px; font-size: 0.68rem; font-weight: 700; color: var(--v27-sub, #5b6b83); line-height: 1.5; }
+
+/* ---------- 3) 촬영 액션시트 · 영수증 확인 카드 ---------- */
+.v1044-sheet-modal { z-index: 1020; }
+.v1044-sheet-modal .modal-panel.v1044-sheet-panel,
+.v1044-sheet-modal .modal-panel.v1044-rc-panel {
+  padding: 8px 16px calc(22px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0;
+  background: #ffffff; color: #101827; border: 1px solid rgba(15, 30, 60, 0.08);
+  max-height: 92vh; max-height: 92dvh;
+}
+.v1044-sheet-grip { display: block; width: 42px; height: 4px; border-radius: 999px; background: #c9d4e3; margin: 2px auto 12px; }
+.v1044-kicker { margin: 0 0 2px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.1em; color: #ff2d6b; }
+.v1044-cs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.v1044-cs-head h2 { margin: 0; font-size: 1.18rem; font-weight: 900; letter-spacing: -0.03em; color: #101827; }
+.v1044-cs-head .modal-close { width: 38px; height: 38px; font-size: 1.25rem; }
+.v1044-cs-opts { display: grid; gap: 10px; }
+.v1044-cs-card { border-radius: 18px; border: 1.5px solid #ffb4cd; background: #fff5f9; padding: 10px 10px 8px; position: relative; }
+.v1044-cs-card.photo { border-color: #bcd4f7; background: #f2f8ff; }
+.v1044-cs-main { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; padding: 3px 2px; text-align: left; color: #101827; }
+.v1044-cs-emoji { flex: none; width: 40px; height: 40px; border-radius: 13px; background: #fff; display: grid; place-items: center; font-size: 1.15rem; box-shadow: 0 2px 8px rgba(20, 45, 90, 0.08); }
+.v1044-cs-tx { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.v1044-cs-tx b { font-size: 0.9rem; font-weight: 900; letter-spacing: -0.02em; color: #e11d5f; }
+.v1044-cs-card.photo .v1044-cs-tx b { color: #1d4ed8; }
+.v1044-cs-tx small { font-size: 0.68rem; font-weight: 700; color: #5b6b83; }
+.v1044-cs-sub { display: flex; justify-content: flex-end; margin-top: 4px; }
+.v1044-cs-alt { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(15, 30, 60, 0.14); background: #fff; color: #334155; font-size: 0.68rem; font-weight: 800; white-space: nowrap; }
+.v1044-cs-note { margin: 10px 0 0; font-size: 0.64rem; font-weight: 700; color: #5b6b83; line-height: 1.5; text-align: center; }
+.v1044-file { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.v1044-rc-sub { margin: 2px 0 0; font-size: 0.76rem; font-weight: 700; color: #5b6b83; }
+.v1044-rc-preview { position: relative; margin: 0 0 10px; border-radius: 16px; border: 1px solid #e2eaf5; background: #f6f9fe; padding: 8px; display: grid; place-items: center; max-height: 172px; overflow: hidden; }
+.v1044-rc-preview img { max-width: 100%; max-height: 152px; border-radius: 10px; display: block; box-shadow: 0 3px 10px rgba(20, 45, 90, 0.12); }
+.v1044-rc-preview[hidden], .v1044-rc-progress[hidden] { display: none; }
+.v1044-rc-progress { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin: 0 0 10px; border-radius: 12px; background: #fff3f8; border: 1px solid #ffd1e2; }
+.v1044-rc-progress p { margin: 0; font-size: 0.74rem; font-weight: 800; color: #c2185b; }
+.v1044-spin { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid #ffc7dc; border-top-color: #ff2d6b; animation: v1044spin 0.8s linear infinite; }
+@keyframes v1044spin { to { transform: rotate(360deg); } }
+.v1044-rc-fields .field { margin-bottom: 9px; }
+.v1044-rc-fields .field > label { display: flex; align-items: baseline; gap: 4px; margin: 0 0 4px; font-size: 0.74rem; font-weight: 800; color: #334155; }
+.v1044-rc-fields .field > label small { font-size: 0.64rem; font-weight: 700; color: #5b6b83; }
+.v1044-rc-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.v1044-rc-honest { margin: 2px 0 8px; padding: 8px 10px; border-radius: 11px; background: #f1f5fb; color: #44546e; font-size: 0.7rem; font-weight: 700; line-height: 1.45; }
+.v1044-rc-status { margin: 0 0 8px; font-size: 0.72rem; font-weight: 800; color: #c2185b; line-height: 1.45; }
+.v1044-rc-status:empty { display: none; }
+.v1044-rc-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+#v1044-rc-save {
+  min-height: 50px; width: 100%; border: 0; border-radius: 15px;
+  background: linear-gradient(135deg, #ff5f8f 0%, #ff2d6b 100%); color: #ffffff;
+  font-size: 0.96rem; font-weight: 900; letter-spacing: -0.01em;
+  box-shadow: 0 6px 16px rgba(255, 45, 107, 0.34);
+}
+#v1044-rc-save:active { transform: translateY(1px); }
+#v1044-rc-cancel { min-height: 50px; padding: 0 16px; border-radius: 15px; border: 1px solid rgba(15, 30, 60, 0.14); background: #fff; color: #334155; font-size: 0.84rem; font-weight: 800; }
+
+/* ---------- 4) 지도 사진 핀 · DAY 사진 썸네일 ---------- */
+.v1044-photo-pin { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); width: 46px; height: 52px; cursor: pointer; }
+.v1044-photo-pin .v1044-pp-img {
+  position: absolute; left: 3px; top: 0; width: 40px; height: 40px; border-radius: 12px; overflow: hidden;
+  border: 3px solid #fff; background: #fff; display: block;
+  box-shadow: 0 4px 10px rgba(15, 28, 52, 0.34), 0 0 0 2px rgba(255, 45, 107, 0.6);
+}
+.v1044-photo-pin .v1044-pp-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v1044-photo-pin::after {
+  content: ""; position: absolute; left: 50%; bottom: 4px; width: 11px; height: 11px; margin-left: -5.5px;
+  background: #fff; transform: rotate(45deg); border-radius: 2px; box-shadow: 2px 2px 4px rgba(15, 28, 52, 0.16);
+  z-index: -1;
+}
+.v1044-photo-pin .v1044-pp-time {
+  position: absolute; left: 50%; top: -13px; transform: translateX(-50%); padding: 1px 6px; border-radius: 999px;
+  background: #ff2d6b; color: #fff; font-size: 0.56rem; font-weight: 900; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(255, 45, 107, 0.35);
+}
+.v1044-day-photos { margin: 2px 0 8px; }
+.v1044-day-photos-lab { margin: 0 0 5px; font-size: 0.68rem; font-weight: 800; color: var(--v27-sub, #5b6b83); }
+.v1044-dp-row { display: flex; gap: 6px; overflow-x: auto; padding: 1px 1px 4px; scrollbar-width: none; }
+.v1044-dp-row::-webkit-scrollbar { display: none; }
+.v1044-day-photo {
+  flex: none; position: relative; width: 64px; height: 64px; padding: 0; border-radius: 12px; overflow: hidden;
+  border: 2px solid #fff; background: var(--v27-chip, #f1f5fb);
+  box-shadow: 0 3px 10px rgba(20, 45, 90, 0.18);
+}
+.v1044-day-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v1044-day-photo span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 0; background: rgba(15, 28, 52, 0.58); color: #fff; font-size: 0.56rem; font-weight: 800; text-align: center; }
+
+/* ---------- 5) 홈 화면 도구 진입 카드 (기존 도구 화면 그대로 열기) ---------- */
+.v1044-home-tools {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 14px; text-align: left;
+  border-radius: 18px; border: 1.5px solid #d7e3f2; background: #ffffff; color: #12203b;
+  box-shadow: 0 6px 16px rgba(20, 45, 90, 0.09); cursor: pointer;
+}
+.v1044-home-tools .v1044-ht-ic { flex: none; width: 38px; height: 38px; border-radius: 12px; background: #eef5ff; display: grid; place-items: center; font-size: 1.1rem; }
+.v1044-home-tools .v1044-ht-tx { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.v1044-home-tools b { font-size: 0.94rem; font-weight: 900; letter-spacing: -0.02em; }
+.v1044-home-tools small { font-size: 0.68rem; font-weight: 700; color: #5b6b83; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v1044-home-tools .v1044-ht-go { flex: none; font-size: 0.72rem; font-weight: 900; color: #2563eb; white-space: nowrap; }
+.v1044-home-tools:active { transform: translateY(1px); }
+.v1044-home-tools-pill {
+  min-height: 34px; padding: 0 11px; border-radius: 999px; border: 1.5px solid #d7e3f2; background: #fff; color: #12203b;
+  font-size: 0.74rem; font-weight: 900; white-space: nowrap;
+}
+html.v27-dark .v1044-home-tools { background: #262a34; color: #f1f4f8; border-color: rgba(255, 255, 255, 0.12); }
+html.v27-dark .v1044-home-tools .v1044-ht-ic { background: #2e3442; }
+html.v27-dark .v1044-home-tools small { color: #9aa5b7; }
+html.v27-dark .v1044-home-tools-pill { background: #262a34; color: #f1f4f8; border-color: rgba(255, 255, 255, 0.12); }
+html[data-v28-style="game"] .v1044-home-tools { border: 2px solid #4A3525; border-radius: 16px; box-shadow: 0 3px 0 #3E2A1C; }
+
+/* ---------- 6) 간단히(브리프) 보기 — 상단 현재 스톱 카드 ✏️ 수정 · 하단 행 빠른 수정 · 겹침 정리 ---------- */
+.cur-act .cur-sc-short { display: none; }
+.cur-act.cur-edit-brief { display: none !important; }
+.sheet[data-stage-view="brief"] .stage-sticky #cur-card .cur-acts-main { grid-template-columns: 1fr 0.84fr 0.84fr 1.32fr; gap: 4px; }
+.sheet[data-stage-view="brief"] .stage-sticky #cur-card .cur-act.cur-edit-brief { display: inline-flex !important; background: #eef5ff; border-color: #bfd6f7; color: #1d4ed8; }
+.sheet[data-stage-view="brief"] .stage-sticky #cur-card .cur-act .cur-sc-full { display: none; }
+.sheet[data-stage-view="brief"] .stage-sticky #cur-card .cur-act .cur-sc-short { display: inline; }
+.sheet[data-stage-view="brief"] .stage-sticky #cur-card .cur-acts-main .cur-act { min-width: 0; padding: 0 5px; font-size: 0.74rem; gap: 3px; overflow: hidden; }
+
+.v1044-row-edit { display: none; }
+.sheet[data-stage-view="brief"] .timeline li:not(.origin):not(.leg) .v1044-row-edit {
+  display: inline-flex; align-items: center; justify-content: center;
+  position: absolute; right: 43px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 34px; min-width: 30px; padding: 0; margin: 0;
+  border: 1px solid var(--tp-btn-border, #c9d8ea); border-radius: 10px;
+  background: var(--tp-surface-2, #f2f6fc); color: var(--tp-text, #12203b);
+  font-size: 13px; line-height: 1; z-index: 2; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sheet[data-stage-view="brief"] .timeline li:not(.origin):not(.leg) .v1044-row-edit:active { transform: translateY(-50%) scale(0.94); }
+html[data-v28-style] #sheet[data-stage-view="brief"] .timeline li:not(.origin):not(.leg) .v1044-row-edit { right: 43px; width: 30px; min-width: 30px; height: 34px; font-size: 13px; }
+.sheet[data-stage-view="brief"] .timeline li:not(.origin):not(.leg) { padding-right: 80px; }
+html[data-v28-style] #sheet[data-stage-view="brief"] .timeline li:not(.origin):not(.leg) { padding-right: 80px; }
+
+#sheet[data-stage-view="brief"] .stage-sticky { padding-bottom: 8px; box-shadow: 0 8px 14px -10px rgba(20, 45, 90, 0.22); }
+#sheet[data-stage-view="brief"] #stage-card { margin-top: 2px; }
+
+/* ---------- 7) 영수증 확인 카드 — [경비에 저장] 하단 고정(스크롤해도 항상 보임) ---------- */
+.v1044-sheet-modal .modal-panel.v1044-rc-panel { padding-bottom: 0; }
+.v1044-rc-preview { max-height: 138px; }
+.v1044-rc-preview img { max-height: 120px; }
+.v1044-rc-fields .v1044-rc-actions {
+  position: sticky; bottom: 0; margin: 0 -16px; padding: 9px 16px calc(16px + env(safe-area-inset-bottom));
+  background: #fff; border-top: 1px solid rgba(15, 30, 60, 0.06); z-index: 3;
+  box-shadow: 0 -8px 14px -10px rgba(20, 45, 90, 0.28);
+}
 </style>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
@@ -12662,7 +12975,7 @@ var TripStore = (function () {
     if (typeof v1013Arrived === 'function') { v1013Arrived(); }
     drawMap();
     var to = pointAt(state.day, state.step);
-    /* v10.43.1: 이전/다음 화살표로 도착하면 줌과 상관없이 '상단 UI 아래 ~ 바텀시트 위' 가시 영역 정중앙에 핀을 앉힌다 */
+    /* v10.44: 이전/다음 화살표로 도착하면 줌과 상관없이 '상단 UI 아래 ~ 바텀시트 위' 가시 영역 정중앙에 핀을 앉힌다 */
     if (tm && to && state.step >= 0) { v10423FocusStep(state.day, state.step); }
     scheduleAuto();
   }
@@ -13141,7 +13454,7 @@ var TripStore = (function () {
       pinfoSlot.setAttribute('data-pinfo-slot', '1');
       more.appendChild(pinfoSlot);
     }
-    /* v10.43.1: 착한가격업소 배지·대표 메뉴 — 현재 단계 카드에만 지연 마운트 */
+    /* v10.44: 착한가격업소 배지·대표 메뉴 — 현재 단계 카드에만 지연 마운트 */
     var gpSlot43 = el('div', 'gp-slot');
     gpSlot43.setAttribute('data-gp-slot', '1');
     gpSlot43.hidden = true;
@@ -13229,6 +13542,14 @@ var TripStore = (function () {
     addDayBtn.setAttribute('title', '다른 날 일정에도 추가 (여러 DAY 선택)');
     more.appendChild(addDayBtn);
     li.appendChild(more);
+    /* v10.44: 간단히 보기 빠른 수정 버튼 (자세히에서는 숨김 · ≡ 드래그 핸들과 별개) */
+    var qedit44 = el('button', 'v1044-row-edit', '✏️');
+    qedit44.type = 'button';
+    qedit44.setAttribute('data-act', 'edit-step');
+    qedit44.setAttribute('data-j', String(j));
+    qedit44.setAttribute('aria-label', (j + 1) + '번 ' + stepTitle(d, j) + ' 빠른 수정 — 시간·장소명·제목·메모·카테고리');
+    qedit44.title = '빠른 수정';
+    li.appendChild(qedit44);
     var tools = el('div', 'item-tools');
     var up = actBtn('up', j, '위로', 'tool', 'ic-up');
     up.setAttribute('aria-label', (j + 1) + '번 일정 위로 옮기기');
@@ -13547,7 +13868,7 @@ var TripStore = (function () {
     if (V10421_PIN.suppressHideUntil && Date.now() < V10421_PIN.suppressHideUntil) { return; }
     v10421HidePinPop();
   }
-  /* v10.43.1: 숫자 핀을 눌러도 현재 단계(current step)도, 지도 중심·줌도 그대로 —
+  /* v10.44: 숫자 핀을 눌러도 현재 단계(current step)도, 지도 중심·줌도 그대로 —
      그 핀 바로 위에 상호명 팝오버 글자만 띄운다. 실제 이동은 하단 < 이전 / 다음 → 화살표,
      바텀시트 일정 카드, 팝오버 안 번호 칩에서만 한다. */
   function v10421PinClick(p) {
@@ -13556,7 +13877,7 @@ var TripStore = (function () {
     try { stopAuto(); } catch (e0) { /* 무시 */ }
     try { v10421OpenPinPop(p); } catch (e2) { /* 무시 */ }
   }
-  /* v10.43.1: 그 단계가 속한 지도 핀(통합 핀이면 그 핀 전체) */
+  /* v10.44: 그 단계가 속한 지도 핀(통합 핀이면 그 핀 전체) */
   function v10423PinOf(d, j) {
     var list = null;
     try { list = pinList(d); } catch (e0) { list = null; }
@@ -13566,7 +13887,7 @@ var TripStore = (function () {
     }
     return null;
   }
-  /* v10.43.1: 단계 이동 후 도착 핀을 가시 지도 영역 정중앙에 앉힌다 */
+  /* v10.44: 단계 이동 후 도착 핀을 가시 지도 영역 정중앙에 앉힌다 */
   function v10423FocusStep(d, j) {
     if (typeof v10423FocusPoint !== 'function' || !DAYS[d] || state.step < 0) { return false; }
     var t = v10423PinOf(d, j);
@@ -14981,9 +15302,9 @@ var TripStore = (function () {
     };
   }
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
-  var APP_VERSION = 'v10.43.1';
+  var APP_VERSION = 'v10.44';
   var APP_VERSION_DATE = '2026-12-30';
-  var APP_VERSION_TIME = '11:09';
+  var APP_VERSION_TIME = '11:45';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -18861,14 +19182,30 @@ var TripStore = (function () {
     }
     weather = { key: key, status: 'loading', data: null, msg: '' };
     renderWeatherInto();
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(c[0]) + '&longitude=' + encodeURIComponent(c[1]) +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16';
+    var wxBase44 = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(c[0]) + '&longitude=' + encodeURIComponent(c[1]) +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=auto&forecast_days=16';
+    var url = wxBase44 + '&models=kma_seamless';
     var myKey = key;
-    fetch(url, { headers: { Accept: 'application/json' } }).then(function (res) {
-      if (!res.ok) { throw new Error('HTTP ' + res.status); }
-      return res.json();
+    function wxValid44(data) {
+      if (!data || !data.daily || !Array.isArray(data.daily.time) || !data.daily.time.length) { return false; }
+      var cs = data.daily.weather_code || [];
+      for (var i = 0; i < cs.length; i += 1) { if (cs[i] !== null && cs[i] !== undefined) { return true; } }
+      return false;
+    }
+    function wxGet44(u) {
+      return fetch(u, { headers: { Accept: 'application/json' } }).then(function (res) {
+        if (!res.ok) { throw new Error('HTTP ' + res.status); }
+        return res.json();
+      });
+    }
+    wxGet44(url).then(function (kdata) {
+      if (wxValid44(kdata)) { kdata.__model = 'kma_seamless'; return kdata; }
+      return wxGet44(wxBase44).then(function (bdata) {
+        if (!wxValid44(bdata)) { throw new Error('bad data'); }
+        bdata.__model = 'best_match';
+        return bdata;
+      });
     }).then(function (data) {
-      if (!data || !data.daily || !Array.isArray(data.daily.time) || !data.daily.time.length) { throw new Error('bad data'); }
       weatherCache[myKey] = data;
       if (weather.key !== myKey) { return; }
       weather = { key: myKey, status: 'ok', data: data, msg: '' };
@@ -19761,6 +20098,8 @@ var TripStore = (function () {
   var navRestoring = false;
   var nav = { list: [], i: 0 };
   function currentModalId() {
+    if (byId('v1044-receipt-modal') && byId('v1044-receipt-modal').classList.contains('open')) { return 'v1044-receipt-modal'; }
+    if (byId('v1044-camera-sheet') && byId('v1044-camera-sheet').classList.contains('open')) { return 'v1044-camera-sheet'; }
     if (byId('v26-favlist-sheet') && byId('v26-favlist-sheet').classList.contains('open')) { return 'v26-favlist-sheet'; }
     if (byId('stamp-modal') && byId('stamp-modal').classList.contains('open')) { return 'stamp-modal'; }
     if (byId('fav-day-pick') && byId('fav-day-pick').classList.contains('open')) { return 'fav-day-pick'; }
@@ -19792,15 +20131,16 @@ var TripStore = (function () {
     nav.i = nav.list.length - 1;
   }
   function showTab(tab, fromNav) {
-    if (['schedule', 'calendar', 'favs', 'tools'].indexOf(tab) < 0) { tab = 'schedule'; }
+    if (['schedule', 'calendar', 'favs', 'tools', 'expense'].indexOf(tab) < 0) { tab = 'schedule'; }
     closeFavSheet();
     if (tab !== 'schedule') { closePickSheet(); }
     curTab = tab;
     var app = byId('app');
-    ['schedule', 'calendar', 'favs', 'tools'].forEach(function (t) { app.classList.toggle('view-' + t, t === tab); });
+    ['schedule', 'calendar', 'favs', 'tools', 'expense'].forEach(function (t) { app.classList.toggle('view-' + t, t === tab); });
     byId('screen-calendar').hidden = tab !== 'calendar';
     byId('screen-favs').hidden = tab !== 'favs';
     byId('screen-tools').hidden = tab !== 'tools';
+    byId('screen-expense').hidden = tab !== 'expense';
     all('.btab').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-btab') === tab ? 'true' : 'false'); });
     if (tab === 'schedule') {
       if (tm) { setTimeout(function () { if (tm) { tm.invalidate(); } }, 30); travel(null, 'jump', false); }
@@ -19809,6 +20149,7 @@ var TripStore = (function () {
     } else if (tab === 'calendar') { renderCalendarScreen(); }
     else if (tab === 'favs') { renderFavsScreen(); }
     else if (tab === 'tools') { renderToolsScreen(); }
+    else if (tab === 'expense') { v1044RenderExpense(); }
     if (!fromNav) { navRecord(); }
   }
   function navApply(entry) {
@@ -19835,6 +20176,8 @@ var TripStore = (function () {
   function closeTopModal() {
     var m = currentModalId();
     if (!m) { return false; }
+    if (m === 'v1044-receipt-modal') { v1044CloseReceiptModal(); return true; }
+    if (m === 'v1044-camera-sheet') { v1044CloseCameraSheet(); return true; }
     if (m === 'v26-favlist-sheet') { v1026CloseListSheet(); }
     if (m === 'stamp-modal') { closeStampSheet(); }
     if (m === 'fav-day-pick') { closeFavDayPick(); }
@@ -19936,6 +20279,7 @@ var TripStore = (function () {
     if (curTab === 'calendar') { renderCalendarScreen(); }
     else if (curTab === 'favs') { renderFavsScreen(); }
     else if (curTab === 'tools') { renderToolsScreen(); }
+    else if (curTab === 'expense') { v1044RenderExpense(); }
     renderFavMarkers();
   }
   function loadV8State() {
@@ -21402,6 +21746,10 @@ var TripStore = (function () {
       region: String(a.region || '').slice(0, 20)
     };
     if (typeof a.src === 'string' && a.src.indexOf('data:') === 0) { rec.src = a.src; }
+    var g44 = v10Geo(a.geo); if (g44) { rec.geo = g44; }
+    var d44 = Math.round(Number(a.day)); if (isFinite(d44) && d44 >= 0) { rec.day = d44; }
+    if (a.time) { rec.time = String(a.time).slice(0, 5); }
+    if (a.photoSource === 'camera') { rec.photoSource = 'camera'; }
     return rec;
   }
 
@@ -22573,6 +22921,7 @@ var TripStore = (function () {
       if (focusMemo) { v10CalFocusedMemo = true; v10RenderCalView(); }
       return;
     }
+    if (t.closest('[data-hh-tools]')) { v10CloseHub(); syncInert(); showTab('tools'); return; }
     var setB = t.closest('[data-hh-settings]');
     if (setB) { openAppSettings(); return; }
     var profB = t.closest('[data-hh-profile]');
@@ -26941,6 +27290,8 @@ var TripStore = (function () {
     if (btns[k]) { btns[k].focus(); }
   }
   function topLayer() {
+    if (byId('v1044-receipt-modal') && byId('v1044-receipt-modal').classList.contains('open')) { return 'v1044-receipt-modal'; }
+    if (byId('v1044-camera-sheet') && byId('v1044-camera-sheet').classList.contains('open')) { return 'v1044-camera-sheet'; }
     if (byId('stamp-modal') && byId('stamp-modal').classList.contains('open')) { return 'stamp-modal'; }
     if (byId('fav-day-pick') && byId('fav-day-pick').classList.contains('open')) { return 'fav-day-pick'; }
     if (byId('fav-ocr-modal') && byId('fav-ocr-modal').classList.contains('open')) { return 'fav-ocr-modal'; }
@@ -26958,7 +27309,7 @@ var TripStore = (function () {
   }
   function syncInert() {
     var top = topLayer();
-    ['cover', 'app', 'home-hub', 'quest', 'char-modal', 'ai-modal', 'editor', 'trip-setup', 'ocr-modal', 'overlay', 'station-modal', 'v10-trip-new', 'fav-ocr-modal', 'fav-day-pick', 'stamp-modal', 'v26-favlist-sheet'].forEach(function (id) {
+    ['cover', 'app', 'home-hub', 'quest', 'char-modal', 'ai-modal', 'editor', 'trip-setup', 'ocr-modal', 'overlay', 'station-modal', 'v10-trip-new', 'fav-ocr-modal', 'fav-day-pick', 'stamp-modal', 'v26-favlist-sheet', 'v1044-receipt-modal', 'v1044-camera-sheet'].forEach(function (id) {
       var node = byId(id);
       if (node) { node.inert = id !== top; }
     });
@@ -26974,7 +27325,7 @@ var TripStore = (function () {
   }
   function trapTab(ev) {
     var top = topLayer();
-    if (top !== 'v26-favlist-sheet' && top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal' && top !== 'ai-modal' && top !== 'trip-setup' && top !== 'ocr-modal' && top !== 'station-modal' && top !== 'v10-trip-new' && top !== 'fav-ocr-modal' && top !== 'fav-day-pick' && top !== 'stamp-modal') { return; }
+    if (top !== 'v26-favlist-sheet' && top !== 'quest' && top !== 'overlay' && top !== 'editor' && top !== 'char-modal' && top !== 'ai-modal' && top !== 'trip-setup' && top !== 'ocr-modal' && top !== 'station-modal' && top !== 'v10-trip-new' && top !== 'fav-ocr-modal' && top !== 'fav-day-pick' && top !== 'stamp-modal' && top !== 'v1044-receipt-modal' && top !== 'v1044-camera-sheet') { return; }
     var box = byId(top);
     var list = focusables(box);
     if (!list.length) { ev.preventDefault(); holdFocus(box); return; }
@@ -26987,6 +27338,8 @@ var TripStore = (function () {
   function onKey(ev) {
     if (ev.key === 'Tab') { trapTab(ev); return; }
     if (ev.key !== 'Escape') { return; }
+    if (byId('v1044-receipt-modal') && byId('v1044-receipt-modal').classList.contains('open')) { v1044CloseReceiptModal(); return; }
+    if (byId('v1044-camera-sheet') && byId('v1044-camera-sheet').classList.contains('open')) { v1044CloseCameraSheet(); return; }
     if (byId('v26-favlist-sheet') && byId('v26-favlist-sheet').classList.contains('open')) { v1026CloseListSheet(); return; }
     if (byId('stamp-view') && !byId('stamp-view').hidden) { closeStampView(); return; }
     if (byId('stamp-modal') && byId('stamp-modal').classList.contains('open')) { closeStampSheet(); return; }
@@ -27177,7 +27530,8 @@ var TripStore = (function () {
     h += '<div class="cur-acts cur-acts-main">' +
       '<a class="cur-act kakao" href="' + escAttr(kakaoHref) + '" target="_blank" rel="noopener noreferrer" data-cur-nav="kakao">🧭 길찾기</a>' +
       '<button type="button" class="cur-act" data-cur-detail="1">🔎 상세</button>' +
-      '<button type="button" class="cur-act sc" data-sc-replay="1">🎬 만화컷 다시 보기</button>' +
+      '<button type="button" class="cur-act cur-edit-brief" data-cur-edit="1" aria-label="이 장소 수정 — 시간·장소명·제목·메모·카테고리">✏️ 수정</button>' +
+      '<button type="button" class="cur-act sc" data-sc-replay="1" aria-label="만화컷 다시 보기">🎬 <span class="cur-sc-full">만화컷 다시 보기</span><span class="cur-sc-short">만화컷</span></button>' +
       '</div>';
     h += '<div class="cur-acts cur-acts-sub">' +
       '<a class="cur-act" href="' + escAttr(naverHref) + '" target="_blank" rel="noopener noreferrer" data-cur-nav="naver">N 지도</a>' +
@@ -30907,7 +31261,7 @@ function initV1021() {
   /* 모달이 열리면 상단 저장 버튼은 숨김 상태로 시작 */
   v1021SetAISaveVisible(false);
   if (charState) { try { v1018SyncAgeUi(charState); } catch (e2) { /* 무시 */ } }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (eV) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (eV) { /* 무시 */ }
   try {
     window.__tp1021 = { back: navBack, forward: navForward, setSheet: setSheet, sheetNow: function () { return sheetNow(byId('app')); }, clearPlan: v1021ClearActivePlan, farFromTrip: v1021FarFromTrip, aiRead: v1021AIReadFiles, mapCenter: function () { return (tm && tm.map) ? [tm.map.getCenter().lat, tm.map.getCenter().lng, tm.map.getZoom()] : null; }, mapSet: function (ll, z) { if (tm && tm.map) { tm.map.setView(ll, z || 8, { animate: false }); } }, fv19: function () { return { scope: fv19.scope, map: !!fv19.map }; } };
   } catch (eX) { /* 무시 */ }
@@ -31355,6 +31709,8 @@ function v1022ApplyStageView(view, quiet) {
   V1022.stageView = view;
   var sheet = byId('sheet');
   if (sheet) { sheet.setAttribute('data-stage-view', view); }
+  /* v10.44: 보기 전환 시 시트를 맨 위로 — 간단히 상단 카드가 STAGE 카드·목록을 반쯤 덮지 않게 */
+  if (sheet) { try { sheet.scrollTop = 0; } catch (eSV44) { /* 무시 */ } }
   all('[data-stage-view-pick]').forEach(function (b) {
     var on = b.getAttribute('data-stage-view-pick') === view;
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -32281,7 +32637,7 @@ function v1024DiyBuildModal() {
   DIY_PALETTE.forEach(function (c) { pal += '<button type="button" class="diy-sw" data-diy-color="' + c + '" style="background:' + c + '" aria-label="색 ' + c + '"></button>'; });
   m.innerHTML =
     '<div class="modal-panel diy-panel">' +
-      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.43.1</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
+      '<div class="diy-head"><div><p class="setup-kicker">DIY DOT STUDIO · V10.44</p><h2 id="diy-h">🎨 DIY 마네킹 도트 스튜디오</h2></div>' +
       '<button type="button" class="modal-close" id="diy-close" aria-label="닫기">×</button></div>' +
       '<div id="diy-body">' +
         '<div class="diy-row">' +
@@ -33138,22 +33494,47 @@ function renderFavsScreen() {
 }
 
 /* ---------- 3) 날씨: 기준 위치·출처·시각 + 장기 추정 배지 + 약한 이슬비 완화 ---------- */
-function wmoInfo(code, rain) {
+function wmoInfo(code, rain, precip, temp) {
+  /* v10.44: 기상청 스타일 WMO 보정 — 낮은 강수확률에 이슬비/비 금지 (공통: 홈 드롭다운 + 도구 날씨 카드) */
   var c = Number(code);
-  var r = (rain === null || rain === undefined || !isFinite(Number(rain))) ? null : Number(rain);
+  var r = (rain === null || rain === undefined || rain === '' || !isFinite(Number(rain))) ? null : Number(rain);
+  var p = (precip === null || precip === undefined || precip === '' || !isFinite(Number(precip))) ? null : Number(precip);
+  var t = (temp === null || temp === undefined || temp === '' || !isFinite(Number(temp))) ? null : Number(temp);
   if (c === 0) { return ['☀️', '맑음']; }
   if (c === 1) { return ['🌤️', '대체로 맑음']; }
   if (c === 2) { return ['⛅', '구름 조금']; }
   if (c === 3) { return ['☁️', '흐림']; }
   if (c === 45 || c === 48) { return ['🌫️', '안개']; }
-  if (c >= 51 && c <= 57) {
-    if ((c === 51 || c === 53 || c === 55) && r !== null && r < 30) { return ['⛅', '구름 많음']; }
-    return ['🌦️', '이슬비'];
+  var isDrizzle = (c >= 51 && c <= 57);
+  var isRain = (c >= 61 && c <= 67);
+  var isShower = (c >= 80 && c <= 82);
+  var isSnow = ((c >= 71 && c <= 77) || c === 85 || c === 86);
+  var isThunder = (c >= 95);
+  if (isDrizzle || isRain || isShower || isSnow || isThunder) {
+    var weak = (c === 51 || c === 53 || c === 55 || c === 61 || c === 80);
+    var lowPop = (r !== null && r < 50);
+    var thinLow = (weak && p !== null && p < 0.5 && (r === null || r < 60));
+    var noAmt = (p !== null && p < 0.1);
+    var noInfo = (r === null && p === null);
+    var chanceOk = (r !== null) ? (r >= 60) : (p !== null && p >= 0.5);
+    if (lowPop || thinLow || noAmt || noInfo || !chanceOk) {
+      if (((r !== null && r < 50) && (p === null || p < 0.5)) || noInfo) { return ['⛅', '구름 많음']; }
+      return ['☁️', '흐림'];
+    }
+    if (isDrizzle) {
+      if (c === 55) { return ['🌦️', '이슬비']; }
+      if (p !== null && p >= 3) { return t !== null && t <= 2 ? ['🌨️', '비·눈'] : ['🌧️', '비']; }
+      return ['🌦️', '이슬비'];
+    }
+    if (isRain) {
+      if (t !== null && t <= 2) { return ['🌨️', '비·눈']; }
+      if (c === 61 && r !== null && r < 75) { return ['🌦️', '한때 비']; }
+      return ['🌧️', '비'];
+    }
+    if (isShower) { return ['🌦️', '소나기']; }
+    if (isSnow) { return ['🌨️', '눈']; }
+    if (isThunder) { return ['⛈️', '천둥번개']; }
   }
-  if (c >= 61 && c <= 67) { return ['🌧️', '비']; }
-  if ((c >= 71 && c <= 77) || (c >= 85 && c <= 86)) { return ['🌨️', '눈']; }
-  if (c >= 80 && c <= 82) { return ['🌦️', '소나기']; }
-  if (c >= 95) { return ['⛈️', '천둥번개']; }
   return ['🌤️', '구름'];
 }
 function renderWeatherInto() {
@@ -33221,7 +33602,8 @@ function renderWeatherInto() {
   var hh = ('0' + at.getHours()).slice(-2) + ':' + ('0' + at.getMinutes()).slice(-2);
   var regName = String(DATA.region || '').trim();
   if (!regName || regName.length > 10 || /(빌리지|호텔|아파트|펜션|리조트|게스트|모텔|&|·|\d)/.test(regName)) { regName = v1024GeoRegion(); }
-  elBox.appendChild(el('p', 'wx-meta', '📍 ' + regName + ' 기준 · 출처 Open-Meteo · ' + hh + ' 업데이트'));
+  var wxModel44 = (weather.data && weather.data.__model === 'kma_seamless') ? 'KMA(기상청)' : '기본 모델(best_match)';
+  elBox.appendChild(el('p', 'wx-meta', '📍 ' + regName + ' 기준 · 출처 Open-Meteo · ' + wxModel44 + ' · ' + hh + ' 업데이트'));
   if (note) { elBox.appendChild(el('p', 'wx-note', note)); }
   var longAfter = addDays(today, 8);
   var list = el('div', 'wx-list');
@@ -33230,7 +33612,8 @@ function renderWeatherInto() {
     if (i === undefined) { return; }
     var dt = ymdToDate(ymd);
     var rain = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null;
-    var wi = wmoInfo(daily.weather_code[i], rain);
+    var precip44 = daily.precipitation_sum ? daily.precipitation_sum[i] : null;
+    var wi = wmoInfo(daily.weather_code[i], rain, precip44, daily.temperature_2m_max ? daily.temperature_2m_max[i] : null);
     var isLong = ymd > longAfter;
     var card = el('div', 'wx-card' + (isTripMap[ymd] ? ' trip' : '') + (isLong ? ' long-term' : ''));
     card.setAttribute('data-wx-date', ymd);
@@ -33285,7 +33668,7 @@ function renderWeatherInto() {
 
 /* ---------- 0.5) 스택 모달 최상단 순서 (v10.24): 일정 등록 위에 AI·OCR·장소사진 모달이 열려도 inert로 막히지 않게 ---------- */
 function topLayer() {
-  var ids = ['v26-favlist-sheet', 'stamp-modal', 'fav-day-pick', 'fav-ocr-modal', 'v10-trip-new', 'station-modal', 'ai-modal', 'ocr-modal', 'editor', 'trip-setup', 'char-modal', 'quest'];
+  var ids = ['v1044-receipt-modal', 'v1044-camera-sheet', 'v26-favlist-sheet', 'stamp-modal', 'fav-day-pick', 'fav-ocr-modal', 'v10-trip-new', 'station-modal', 'ai-modal', 'ocr-modal', 'editor', 'trip-setup', 'char-modal', 'quest'];
   for (var i = 0; i < ids.length; i += 1) {
     var nd = byId(ids[i]);
     if (nd && nd.classList.contains('open')) { return ids[i]; }
@@ -34522,7 +34905,7 @@ function initV1026() {
   try { v1026LoadFavLists(); } catch (e0) { /* 무시 */ }
   try { v1026SanitizeFavLists(); } catch (e1) { /* 무시 */ }
   try { v1026EnsureListSheetDom(); } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1026 = {
       decorateHome: v1026DecorateHome,
@@ -34722,7 +35105,7 @@ function v1027FitPoints(pts, kind) {
   var pad = [26, topPad];
   var pad2 = [26, bottomPad];
   if (list.length === 1) {
-    /* v10.43.1: panBy([0, (topPad-bottomPad)/2]) 는 부호가 반대라 핀이 시트 뒤(y≈615)로 내려갔다.
+    /* v10.44: panBy([0, (topPad-bottomPad)/2]) 는 부호가 반대라 핀이 시트 뒤(y≈615)로 내려갔다.
        project/unproject 로 [상단 UI 아래 ~ 시트 윗변] 정중앙에 정확히 앉힌다. */
     if (typeof v10423FocusPoint === 'function' && v10423FocusPoint(list[0], { zoom: kind === 'stage' ? 12 : 15 })) { return true; }
     try { tm.map.setView(list[0], kind === 'stage' ? 12 : 15, { animate: false }); return true; } catch (e0) { /* 아래 fitBounds 로 폴백 */ }
@@ -34752,7 +35135,7 @@ function v1027PanUpForSheet() {
   try { tm.map.panBy([0, dy], { animate: false }); } catch (e0) { /* 무시 */ }
 }
 
-/* ---------- v10.43.1: 도착 핀을 가시 지도 영역 정중앙에 정확히 (project/unproject) ----------
+/* ---------- v10.44: 도착 핀을 가시 지도 영역 정중앙에 정확히 (project/unproject) ----------
    가시 영역 = 상단 플로팅 검색바·플랜/DAY 칩 줄의 아래 끝 ~ 바텀시트(#sheet) 윗변.
    지도 전체화면(.map-wrap.full)일 때는 화면 전체. */
 var V10423 = { last: null };
@@ -35159,7 +35542,7 @@ function openPlaceDetailSheet(place) {
   var app = byId('app');
   V1027.pdFromTab = curTab || 'schedule';
   V1027.pdFromSearch = app.classList.contains('view-search');
-  ['view-favs', 'view-calendar', 'view-tools', 'view-search'].forEach(function (c) { app.classList.remove(c); });
+  ['view-favs', 'view-calendar', 'view-tools', 'view-search', 'view-expense'].forEach(function (c) { app.classList.remove(c); });
   V1027.pd = place;
   app.classList.add('view-place');
   if (app.classList.contains('sheet-min')) { v1027SetSheetMode('mid'); }
@@ -35371,7 +35754,9 @@ function v1027BtabIcons() {
     schedule: '<svg ' + S + '><path d="M9 4.5 3.5 6.4v13l5.5-1.9 6 2 5.5-1.9v-13L15 6.5l-6-2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>',
     calendar: '<svg ' + S + '><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.8h17M8.2 3.2v3.6M15.8 3.2v3.6"/><path d="M8 14h2M14 14h2M8 17.2h2"/></svg>',
     favs: '<svg ' + S + '><path d="M12 3.8l2.55 5.2 5.7.82-4.12 4.02.97 5.68L12 16.84l-5.1 2.68.97-5.68L3.75 9.82l5.7-.82L12 3.8z"/></svg>',
-    tools: '<svg ' + S + '><path d="M4 7.2h9M18 7.2h2M4 16.8h2M10 16.8h10"/><circle cx="15.5" cy="7.2" r="2.2"/><circle cx="8" cy="16.8" r="2.2"/></svg>'
+    tools: '<svg ' + S + '><path d="M4 7.2h9M18 7.2h2M4 16.8h2M10 16.8h10"/><circle cx="15.5" cy="7.2" r="2.2"/><circle cx="8" cy="16.8" r="2.2"/></svg>',
+    expense: '<svg ' + S + '><path d="M7 3.5h10a2 2 0 0 1 2 2V20l-2.4-1.5L14.2 20l-2.2-1.5L9.8 20l-2.4-1.5L5 20V5.5a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></svg>',
+    camera: '<svg ' + S + '><path d="M4.2 8.6h3.1l1.3-2.1h6.8l1.3 2.1h3.1a1.8 1.8 0 0 1 1.8 1.8v8.1a1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8v-8.1a1.8 1.8 0 0 1 1.8-1.8z"/><circle cx="12" cy="13.9" r="3.7"/></svg>'
   };
   all('.btab').forEach(function (b) {
     var k = b.getAttribute('data-btab');
@@ -36072,7 +36457,7 @@ function initV1027() {
   /* 달력·즐겨찾기·도구 패널을 같은 바텀시트(#sheet) 안으로 이동 */
   try {
     var sheet = byId('sheet');
-    ['screen-calendar', 'screen-favs', 'screen-tools'].forEach(function (id) {
+    ['screen-calendar', 'screen-favs', 'screen-tools', 'screen-expense'].forEach(function (id) {
       var n = byId(id);
       if (sheet && n && n.parentNode !== sheet) { sheet.appendChild(n); }
     });
@@ -36115,10 +36500,10 @@ function initV1027() {
     var at0 = byId('app-toast');
     if (at0) { at0.addEventListener('click', function () { at0.hidden = true; }); }
   } catch (eTm) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e13) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e13) { /* 무시 */ }
   try {
     window.__tp1027 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       theme: function () { return V1027.theme; },
       setTheme: function (t) { return v1027SetTheme(t, true); },
       sheet: function () { var m = v1027SheetMetrics(); return { mode: m.mode, h: V1027.sheetH, minH: m.minH, midH: m.midH, maxH: m.maxH, navH: m.navH }; },
@@ -36973,10 +37358,10 @@ function initV1028() {
   try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', function () { try { v1028SyncKb(); } catch (e0) { /* 무시 */ } }); } } catch (e6) { /* 무시 */ }
   window.addEventListener('hashchange', function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } });
   setTimeout(function () { try { v1028CheckShareHash(); } catch (e0) { /* 무시 */ } }, 80);
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e7) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e7) { /* 무시 */ }
   try {
     window.__tp1028 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       style: function () { return V1028.style; },
       setStyle: function (k) { return v1028SetStyle(k, true); },
       styles: V1028_STYLES.map(function (x) { return x[0]; }),
@@ -37194,7 +37579,7 @@ function v1030Refresh() {
 /* 테스트 훅 */
 try {
   window.__tp1030 = {
-    version: 'v10.43.1',
+    version: 'v10.44',
     outfits: V1030_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: V1030_GROUPS,
     groupOf: v1030GroupOf,
@@ -37214,7 +37599,7 @@ var V1031 = { version: 'v10.31', previews: { light: '', dark: '' }, lastBase: []
 
 try {
   window.__tp1031 = {
-    version: 'v10.43.1',
+    version: 'v10.44',
     lastPreviews: function () { return { pass1: (V1031.previews && V1031.previews.light) || '', pass2: (V1031.previews && V1031.previews.dark) || '' }; },
     lastBase: function () { return V1031.lastBase || []; },
     lastRawExtra: function () { return V1031.rawExtra || []; },
@@ -37233,7 +37618,7 @@ try {
 /* v10.33: 실서버 OCR 조회 수정 검증용 훅 */
 try {
   window.__tp1033 = {
-    version: 'v10.43.1',
+    version: 'v10.44',
     synNorm: focrSynNorm,
     synVariants: focrSynVariants,
     jamo: focrJamo,
@@ -37257,7 +37642,7 @@ try {
      · 12/30 제주 겨울 여행용 — 공항·바닷바람·카페·야시장·미술관·오름·비·호캉스·드라이브·일몰
      · 모자·비니·고글 없음(머리카락 100% 보존) · 기존 1,000 스프라이트는 그대로 보존
    ======================================================================== */
-var V1032 = { version: 'v10.43.1' };
+var V1032 = { version: 'v10.44' };
 
 /* 겨울 여행룩 10벌 (v10.30 겨울 공용 옷장 w1~w10 과 겹치지 않는 신규 디자인) */
 var V1032_OUTFITS = [
@@ -37357,7 +37742,7 @@ function initV1032() {
 /* 테스트 훅 */
 try {
   window.__tp1032 = {
-    version: 'v10.43.1',
+    version: 'v10.44',
     outfits: V1032_OUTFITS.map(function (o) { return { key: o.key, id: o.id, name: o.name, short: o.short }; }),
     groups: (typeof V1030_GROUPS !== 'undefined') ? V1030_GROUPS : {},
     groupOf: v1032GroupOf,
@@ -37638,7 +38023,7 @@ var V10321 = (function () {
   /* 테스트 훅 */
   try {
     window.__tp10321 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       chin: CHIN,
       isHatOutfit: isHatOutfit,
       state: state,
@@ -37659,7 +38044,7 @@ var V10321 = (function () {
   } catch (eT) { /* 무시 */ }
 
   return {
-    version: 'v10.43.1', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
+    version: 'v10.44', CHIN: CHIN, isHatOutfit: isHatOutfit, state: state, ruleFor: ruleFor,
     ensureComposite: ensureComposite, onChange: onChange, onRoomRender: onRoomRender, nowHtml: nowHtml,
     refreshViews: refreshViews, init: initV10321
   };
@@ -38168,10 +38553,10 @@ function initV1034() {
   try { v1034DedupeFavs(true); } catch (e0) { /* 무시 */ }
   try { doc.addEventListener('click', v1034DocClick, true); } catch (e1) { /* 무시 */ }
   try { fv19OpenFilter = function (section) { v1034OpenFilter(section || ''); }; } catch (e2) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e3) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e3) { /* 무시 */ }
   try {
     window.__tp1034 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       areaOf: v1034AreaOf,
       samePlace: v1034SamePlace,
       dedupe: function (silent) { return v1034DedupeFavs(silent !== false); },
@@ -38200,7 +38585,7 @@ function initV1034() {
    v10.35: 🧥 모듈러 분리 파츠 100종 자유 조합 옷장 · 추억 사진첩 개선 · 장소 상세 사진 갤러리
            · [+ 일정에 등록/추가] 다중 DAY 선택 시트 · 테마 대비(--tp-*) · 홈 배경 휘도 가드
    ======================================================================== */
-var V1035 = { version: 'v10.43.1' };
+var V1035 = { version: 'v10.44' };
 
 /* ======================= 0) 홈 배경 휘도 가드 (luminance-aware) ======================= */
 var V1035_LUM = { theme: '', val: null, cache: {}, pending: {}, hub: null };
@@ -38680,7 +39065,7 @@ var V35M = (function () {
     return true;
   }
   return {
-    version: 'v10.43.1', SLOTS: SLOTS, GROUPS: GROUPS, CHIN_C: CHIN_C, DEFAULTS: DEFAULTS,
+    version: 'v10.44', SLOTS: SLOTS, GROUPS: GROUPS, CHIN_C: CHIN_C, DEFAULTS: DEFAULTS,
     init: init, sectionHtml: sectionHtml, previewUrl: previewUrl, compose: compose, skinCheck: skinCheck, urlForSprite: urlForSprite,
     setPart: setPart, afterChange: afterChange, ensureHead: ensureHead, onToggle: onToggle, onRandom: onRandom, onSelectPart: onSelectPart,
     state: function () {
@@ -39266,12 +39651,12 @@ function initV1035() {
       mo.observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] });
     }
   } catch (e4) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e5) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e5) { /* 무시 */ }
   try {
     window.__tp1035 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       mod: {
-        version: 'v10.43.1', init: function () { return V35M.init(); },
+        version: 'v10.44', init: function () { return V35M.init(); },
         state: function () { return V35M.state(); },
         previewUrl: function (info) {
           try {
@@ -39325,7 +39710,7 @@ var V10351 = {
   HUB_KEY: 'travel-prep:v10351:hubTabOrder',
   TRIP_KEY: 'travel-prep:v10351:tripTabOrder',
   HUB_DEFAULT: ['home', 'room', 'cal', 'album'],
-  TRIP_DEFAULT: ['schedule', 'calendar', 'favs', 'tools']
+  TRIP_DEFAULT: ['schedule', 'favs', 'camera', 'calendar', 'expense']
 };
 
 function v351Toast(text, ms) {
@@ -39674,6 +40059,7 @@ function v351OnPointerDown(ev) {
   /* (b) 하단 탭바 길게 누르기 (350ms) */
   var tab = t.closest('#hh-tabbar .hh-tab, #btabbar .btab');
   if (tab) {
+    if (tab.getAttribute('data-btab') === 'camera') { return; }
     var cfg = v351TabConfigFor(tab.closest('nav'));
     if (!cfg) { return; }
     if (V10351.tabPend) { clearTimeout(V10351.tabPend.timer); V10351.tabPend = null; }
@@ -39824,10 +40210,10 @@ function initV10351() {
   try { doc.addEventListener('touchmove', v351OnTouchMove, { passive: false }); } catch (e7) { /* 무시 */ }
   try { doc.addEventListener('contextmenu', v351OnContextMenu, true); } catch (e8) { /* 무시 */ }
   try { v351InitTabOrders(); } catch (e9) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e10) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e10) { /* 무시 */ }
   try {
     window.__tp10351 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       sched: function () {
         var s = V10351.S;
         if (!s) { return null; }
@@ -39888,7 +40274,7 @@ function initV10351() {
    · 게스트 모드: 일정·지도·즐겨찾기만 허용, 사진 OCR·AI 추천·코디 꾸미기·추억 사진첩·위치 공유·백업·동행은 로그인 전용 모달
    ======================================================================== */
 var V1036 = {
-  version: 'v10.43.1',
+  version: 'v10.44',
   K_DONE: 'travel-prep:v1036:onboardingDone',
   K_MODE: 'travel-prep:v1036:onboardingMode',
   K_PROFILE: 'travel-prep:v1036:profile',
@@ -40919,10 +41305,10 @@ function initV1036() {
       }
     }
   } catch (e8) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e9) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e9) { /* 무시 */ }
   try {
     window.__tp1036 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       isOpen: function () { return !!V1036.open; },
       step: function () { return V1036.step; },
       replay: function () { return !!V1036.replay; },
@@ -41008,7 +41394,7 @@ function v1037StyleInfo(key) {
 function initV1037() {
   try {
     window.__tp1037 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       styleCount: function () { return (typeof V1028_STYLES !== 'undefined') ? V1028_STYLES.length : 0; },
       styles: function () {
         return (typeof V1028_STYLES !== 'undefined') ? V1028_STYLES.map(function (x) { return { key: x[0], label: x[1], sub: x[2] }; }) : [];
@@ -41032,7 +41418,7 @@ function initV1037() {
              중복이던 🔐 로그인 · 클라우드 백업 카드는 숨김.
    ======================================================================== */
 var V10371 = {
-  version: 'v10.43.1',
+  version: 'v10.44',
   /* sha256(lowercase(trim(email))) — n***@gmail.com (소유자 Google 계정, 볼트 google.com 항목 기준) */
   OWNER_EMAIL_HASHES: ['b65981fb35c5e12c0efc66240c45f3c2601a1fb0d9a835ff787a5cb53151c1fe'],
   K_ADMIN: 'travel-prep:v10371:adminMode',
@@ -41386,7 +41772,7 @@ function v10371Diag() {
     keys: keys, kb: Math.round(bytes / 102.4) / 10,
     style: styleKey, styleLabel: styleLabel, dark: dark, theme: dark ? '다크' : '라이트',
     email: u ? String(u.email || '') : '', admin: v10371IsAdmin(), preview: v10371Preview(),
-    version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v10.43.1'),
+    version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v10.44'),
     last: la ? v10371FmtTs(la.at) : ''
   };
 }
@@ -41653,10 +42039,10 @@ function initV10371() {
   try { doc.addEventListener('keydown', v10371OnKeyDown, false); } catch (e3) { /* 무시 */ }
   try { v10371VerifyAdminOnBoot(); } catch (e4) { /* 무시 */ }
   try { v10371SyncAll(); } catch (e5) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e6) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e6) { /* 무시 */ }
   try {
     window.__tp10371 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       ownerHashes: V10371.OWNER_EMAIL_HASHES.slice(),
       hashEmail: v10371HashEmail,
       isOwnerEmail: function (e) { return v10371IsOwnerEmail(e); },
@@ -41703,7 +42089,7 @@ try { v10371BootFlags(); } catch (eBoot371) { /* 무시 */ }
    4) DIY 마네킹 스튜디오 UI 완전 제거
    ======================================================================== */
 var V1038 = {
-  version: 'v10.43.1',
+  version: 'v10.44',
   K_PROFILE: 'travel-prep:v1038:profile',
   cal: null, calPromise: null, calError: '',
   profile: { photo: '', bio: '' }, profileLoaded: false,
@@ -42437,10 +42823,10 @@ function initV1038() {
       mo2.observe(hub, { attributes: true, attributeFilter: ['class', 'data-hh-theme', 'data-hh-view'] });
     }
   } catch (e10) { /* 무시 */ }
-  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e11) { /* 무시 */ }
+  try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e11) { /* 무시 */ }
   try {
     window.__tp1038 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       loadCal: v1038LoadCal,
       theme: function () {
         var hub = byId('home-hub'); var wall = byId('hh-wall');
@@ -42510,7 +42896,7 @@ function initV1038() {
    2) 9:16 세로 배경 9종 — 상단 배너 복제 제거 · 한 장의 도트 화면
    ======================================================================== */
 var V1039 = {
-  version: 'v10.43.1',
+  version: 'v10.44',
   MB: 'assets/modular-v1039/',
   Q: '?v=10.39.2',
   data: null, dataPromise: null, error: '',
@@ -42761,7 +43147,7 @@ function initV1039() {
   try { v1039Load(); } catch (e0) { /* 무시 */ }
   try {
     window.__tp1039 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       bg: V1039.BG,
       Q: V1039.Q,
       clipTop: function (t, o) { return v1039ClipTop(t, o); },
@@ -42793,9 +43179,9 @@ function initV1039() {
        하나도 없으면 기존 v10.39 합성 그대로 (기존 90종·완성형 옷장/여행룩 무변경)
    ======================================================================== */
 var V1040 = {
-  version: 'v10.43.1',
+  version: 'v10.44',
   MB: 'assets/modular-v1041/',
-  Q: '?v=10.43.1',
+  Q: '?v=10.44',
   data: null, dataPromise: null, error: '', ready: false,
   masters: {}, parts: {}, comp: {}, compOrder: [], clip: {}
 };
@@ -43301,7 +43687,7 @@ function initV1040() {
   try { v1040Load(); } catch (e0) { /* 무시 */ }
   try {
     window.__tp1040 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       MB: V1040.MB,
       Q: V1040.Q,
       load: v1040Load,
@@ -43319,7 +43705,7 @@ function initV1040() {
       groups: function () { var d = V1040.data; return (d && d.groups) ? d.groups : {}; },
       chars: function () { var d = V1040.data; return (d && d.chars) ? d.chars : {}; },
       maskInfo: function (sel, headId) { var r = v10411Dbg(sel, headId); if (!r) { return null; }
-        return { group: r.grp, version: 'v10.43.1', shoeSolid: r.solid, core: r.core, erased: r.erased }; },
+        return { group: r.grp, version: 'v10.44', shoeSolid: r.solid, core: r.core, erased: r.erased }; },
       maskEraseUrl: function (sel, headId) { var r = v10411Dbg(sel, headId); if (!r || !r.em) { return ''; } try { return r.em.toDataURL('image/png'); } catch (e0) { return ''; } }
     };
   } catch (e1) { /* 무시 */ }
@@ -43332,7 +43718,7 @@ function initV1040() {
    ＋ ② 즐겨찾기 필터: AI 추천을 '상태' 축으로 분리 · 교차 조건 실시간 개수 · 0곳 비활성
    ======================================================================== */
 var V10391 = {
-  version: 'v10.43.1',
+  version: 'v10.44',
   snap: 'half',          /* collapsed | half | expanded */
   sel: '',               /* 선택된 여행 id (지도 핀 ↔ 카드 강조) */
   sheetH: 0,
@@ -44054,7 +44440,7 @@ function initV10391() {
   /* 4-4) 테스트 훅 */
   try {
     window.__tp10391 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       snap: function () { return V10391.snap; },
       selected: function () { return V10391.sel; },
       heights: function () { return v10391SnapPx(); },
@@ -44350,7 +44736,7 @@ function initV10391() {
     try { doc.addEventListener('keydown', v10393Key, true); } catch (e2) { /* 무시 */ }
     try {
       window.__tp10393 = {
-        version: 'v10.43.1',
+        version: 'v10.44',
         palette: function () { return V1026_LIST_COLORS.map(function (c) { return { color: c[0], name: c[1] }; }); },
         ink: v10393Ink,
         listColor: function (id) { return v10393ListColor(id); },
@@ -44570,10 +44956,10 @@ function initV10391() {
     });
   }
   function initV10394() {
-    try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e0) { /* 무시 */ }
+    try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e0) { /* 무시 */ }
     try {
       window.__tp10394 = {
-        version: 'v10.43.1',
+        version: 'v10.44',
         blogHtml: v394BlogHtml,
         fillBlog: v394FillBlog,
         phoneKey: V10394_PHONE_KEY,
@@ -44595,7 +44981,7 @@ function initV10391() {
        아바타 상태 전환(부위별 ↔ 헤어 ↔ 완성형) 동기화/무한 렌더링 수정
      ======================================================================== */
   var V1042 = {
-    version: 'v10.43.1',
+    version: 'v10.44',
     K_TUT: 'travel-prep:v1042:tutorialDone',
     K_COMIC: 'travel-prep:v1042:comic',
     K_MEMBER: 'travel-prep:v1042:memberId',
@@ -45635,10 +46021,10 @@ function initV10391() {
     try { setInterval(function () { try { v1042PollShareRequests(); } catch (e0) { /* 무시 */ } }, 8000); } catch (e9) { /* 무시 */ }
     try { setInterval(function () { var sd = byId('v1042-sd-list'); if (sd && sd.offsetParent) { try { v1042ShareDashFetch(); } catch (e0) { /* 무시 */ } } }, 6000); } catch (e10) { /* 무시 */ }
     try { setTimeout(function () { try { v1042PollShareRequests(); } catch (e0) { /* 무시 */ } }, 1500); } catch (e11) { /* 무시 */ }
-    try { if (window.DotChar) { window.DotChar.VERSION = 'v10.43.1'; } } catch (e12) { /* 무시 */ }
+    try { if (window.DotChar) { window.DotChar.VERSION = 'v10.44'; } } catch (e12) { /* 무시 */ }
     try {
       window.__tp1042 = {
-        version: 'v10.43.1',
+        version: 'v10.44',
         tutorial: {
           open: function (kind) { return v1042TutOpen(kind || 'replay'); },
           close: function () { return v1042TutFinish(); },
@@ -45760,7 +46146,7 @@ function initV10391() {
   }
 
   /* =====================================================================
-     v10.43.1: 행정안전부 착한가격업소(공공데이터포털 3045247 · 2026-09-30 기준) 연동
+     v10.44: 행정안전부 착한가격업소(공공데이터포털 3045247 · 2026-09-30 기준) 연동
      · assets/good-price/<시도>.json — 장소가 속한 지역 JSON만 lazy fetch 후 메모리 캐시
      · 업소명 정규화 + 주소(도로명/읍면동/시군) 검증 매칭 — 동명 다른 가게 오매칭 방지
      · 데이터에 없는 정보(영업시간·별점·전화 등)는 표시하지 않는다
@@ -46103,7 +46489,7 @@ function initV10391() {
 
   try {
     window.__tp1043 = {
-      version: 'v10.43.1',
+      version: 'v10.44',
       norm: v1043NormName, keys: v1043NameKeys, addrInfo: v1043AddrInfo,
       regionFor: v1043RegionFor, regionOf: function (addr, geo) { return v1043RegionFor(addr, geo); },
       match: v1043Match, lookup: v1043Lookup,
@@ -46139,14 +46525,14 @@ function initV10391() {
   } catch (eExp43) { /* 무시 */ }
 
   /* =====================================================================
-     v10.43.1: ① 실시간 모드(라이브 GPS 안내) ② 홈 상단 날씨 칩 + 드롭다운(네이버 날씨)
+     v10.44: ① 실시간 모드(라이브 GPS 안내) ② 홈 상단 날씨 칩 + 드롭다운(네이버 날씨)
        ① 지도 좌상단 🛰 실시간 OFF/ON 토글 → [출발] → navigator.geolocation.watchPosition
           · 내 캐릭터/이동수단 마커 · 지나온 발자취 점선(trail) · 출발/도착 배지 핀
           · 하단 미니 카드(OO분 남음 · 오전/오후 OO:OO 도착 · 진행 막대 · [도착] · [✕])
        ② 도착 판정 하이브리드: 목적지 100m 이내 → "📍 OO 도착하신 것 같아요!" 배너
           → [도착 완료 → 다음 행선지] 를 눌러야만 다음 스톱으로 (자동 전환 절대 없음)
           · 수동 [도착] 버튼은 언제나 가능 · 도착 전 다른 장소 카드 클릭 = 정보만 열람(안내 유지)
-       ③ 홈 상단 헤더: 김성태 Lv.N ↔ v10.43.1/⚙ 사이 빈 공간에 ☁ 10° ▾ 날씨 알약
+       ③ 홈 상단 헤더: 김성태 Lv.N ↔ v10.44/⚙ 사이 빈 공간에 ☁ 10° ▾ 날씨 알약
           → 드롭다운: 오늘 상세(기온·최고/최저·강수확률·풍속·습도·체감) + 3일 요약
           → [자세히 →] = https://m.search.naver.com/search.naver?query=<지역> 날씨 새 탭
      ===================================================================== */
@@ -46156,7 +46542,7 @@ function initV10391() {
     pos: null, acc: null, posAt: 0, trail: [], legStart: null, legTotalKm: 0,
     arriveShown: false, msg: '', layer: null
   };
-  var V10431_WX = { open: false, key: '', at: 0, data: null, status: 'idle', err: '', region: '', coords: null, loadingKey: '', reqUrl: '' };
+  var V10431_WX = { open: false, key: '', at: 0, data: null, status: 'idle', err: '', region: '', coords: null, loadingKey: '', reqUrl: '', model: '' };
   var V10431_WX_TTL = 15 * 60 * 1000;
   var V10431_WX_KEY = BASE + 'v10431-wx-cache';
 
@@ -46675,7 +47061,8 @@ function initV10391() {
     if (!d || !d.current || !d.daily || !d.daily.time || !d.daily.time.length) { return null; }
     var cur = d.current, daily = d.daily;
     var rain = (daily.precipitation_probability_max && daily.precipitation_probability_max.length) ? daily.precipitation_probability_max[0] : null;
-    var wi = wmoInfo(cur.weather_code, rain);
+    var precip0 = (daily.precipitation_sum && daily.precipitation_sum.length) ? daily.precipitation_sum[0] : null;
+    var wi = wmoInfo(cur.weather_code, rain, precip0, (daily.temperature_2m_max && daily.temperature_2m_max.length) ? daily.temperature_2m_max[0] : null);
     var f = function (v) { var n = Number(v); return isFinite(n) ? Math.round(n) : null; };
     return {
       temp: f(cur.temperature_2m), code: cur.weather_code, emoji: wi[0], desc: wi[1],
@@ -46701,6 +47088,7 @@ function initV10391() {
       try { c = store.get(V10431_WX_KEY); } catch (e0) { c = null; }
       if (c && c.key === key && c.data && (now - Number(c.at || 0)) < V10431_WX_TTL) {
         V10431_WX.key = key; V10431_WX.at = Number(c.at); V10431_WX.data = c.data; V10431_WX.status = 'ok'; V10431_WX.err = '';
+        V10431_WX.model = (c.data && c.data.__model) || '';
         v10431WxRender();
         return;
       }
@@ -46713,19 +47101,37 @@ function initV10391() {
     V10431_WX.key = key;
     if (!keepShown) { V10431_WX.status = 'loading'; }
     v10431WxRender();
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(ctx.coords[0].toFixed(4)) +
+    var wxBase44 = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(ctx.coords[0].toFixed(4)) +
       '&longitude=' + encodeURIComponent(ctx.coords[1].toFixed(4)) +
       '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&wind_speed_unit=ms' +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4';
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=auto&forecast_days=4';
+    var url = wxBase44 + '&models=kma_seamless';
     V10431_WX.reqUrl = url;
-    fetch(url, { headers: { Accept: 'application/json' } }).then(function (res) {
-      if (!res || !res.ok) { throw new Error('HTTP ' + (res && res.status)); }
-      return res.json();
+    function v10431WxValid44(j) {
+      if (!j || !j.current || !j.daily || !Array.isArray(j.daily.time) || !j.daily.time.length) { return false; }
+      if (j.current.weather_code !== null && j.current.weather_code !== undefined) { return true; }
+      var cs = j.daily.weather_code || [];
+      for (var vi = 0; vi < cs.length; vi += 1) { if (cs[vi] !== null && cs[vi] !== undefined) { return true; } }
+      return false;
+    }
+    function v10431WxGet44(u) {
+      return fetch(u, { headers: { Accept: 'application/json' } }).then(function (res) {
+        if (!res || !res.ok) { throw new Error('HTTP ' + (res && res.status)); }
+        return res.json();
+      });
+    }
+    v10431WxGet44(url).then(function (j) {
+      if (v10431WxValid44(j)) { j.__model = 'kma_seamless'; return j; }
+      return v10431WxGet44(wxBase44).then(function (j2) {
+        if (!v10431WxValid44(j2)) { throw new Error('bad data'); }
+        j2.__model = 'best_match';
+        return j2;
+      });
     }).then(function (j) {
-      if (!j || !j.current || !j.daily || !Array.isArray(j.daily.time) || !j.daily.time.length) { throw new Error('bad data'); }
       if (V10431_WX.loadingKey !== key) { return; }
       V10431_WX.loadingKey = '';
       V10431_WX.key = key; V10431_WX.at = Date.now(); V10431_WX.data = j; V10431_WX.status = 'ok'; V10431_WX.err = '';
+      V10431_WX.model = j.__model || '';
       try { store.set(V10431_WX_KEY, { key: key, at: V10431_WX.at, data: j }); } catch (e1) { /* 무시 */ }
       v10431WxRender();
     }).catch(function () {
@@ -46797,7 +47203,8 @@ function initV10391() {
         if (!d.daily.time || !d.daily.time[i]) { break; }
         var code = d.daily.weather_code ? d.daily.weather_code[i] : null;
         var rn = d.daily.precipitation_probability_max ? d.daily.precipitation_probability_max[i] : null;
-        var wi = wmoInfo(code, rn);
+        var pc44 = d.daily.precipitation_sum ? d.daily.precipitation_sum[i] : null;
+        var wi = wmoInfo(code, rn, pc44, d.daily.temperature_2m_max ? d.daily.temperature_2m_max[i] : null);
         var mx = Math.round(Number(d.daily.temperature_2m_max[i])), mn = Math.round(Number(d.daily.temperature_2m_min[i]));
         h += '<div class="wxd-day"><em>' + names[i] + '</em><span aria-hidden="true">' + wi[0] + '</span><span class="wxd-desc">' + escHtml(wi[1]) + '</span>' +
           '<span class="wxd-t">' + (isFinite(mx) ? mx : '-') + '° <i>/ ' + (isFinite(mn) ? mn : '-') + '°</i>' +
@@ -46806,7 +47213,8 @@ function initV10391() {
       h += '</div>';
       var at = new Date(V10431_WX.at || Date.now());
       var hh = v10431Pad2(at.getHours()) + ':' + v10431Pad2(at.getMinutes());
-      h += '<div class="wxd-foot"><small>출처 Open-Meteo · ' + hh + ' 기준</small>' +
+      var wxModelLbl = (V10431_WX.model === 'kma_seamless') ? 'KMA' : '기본 모델(best_match)';
+      h += '<div class="wxd-foot"><small>출처 Open-Meteo · ' + wxModelLbl + ' · ' + hh + ' 기준</small>' +
         '<a class="wxd-more" id="v10431-wx-more" href="' + escAttr(v10431WxNaverHref(reg)) + '" target="_blank" rel="noopener noreferrer">자세히 →</a></div>';
     } else if (V10431_WX.status === 'error') {
       h += '<div class="wxd-head"><b>📍 ' + escHtml(reg) + ' 날씨</b></div>' +
@@ -46950,7 +47358,7 @@ function initV10391() {
       ddRect: dr ? { l: dr.left, r: dr.right, t: dr.top, b: dr.bottom, w: dr.width, h: dr.height } : null,
       moreHref: more ? more.getAttribute('href') : '', moreTarget: more ? more.getAttribute('target') : '', moreRel: more ? more.getAttribute('rel') : '',
       days: Array.prototype.map.call(days, function (x) { return String(x.textContent).replace(/\s+/g, ' ').trim(); }),
-      reqUrl: V10431_WX.reqUrl, at: V10431_WX.at, err: V10431_WX.err
+      reqUrl: V10431_WX.reqUrl, at: V10431_WX.at, err: V10431_WX.err, model: V10431_WX.model || ''
     };
   }
 
@@ -47020,7 +47428,7 @@ function initV10391() {
     } catch (e7) { /* 무시 */ }
     try {
       window.__tp10431 = {
-        version: 'v10.43.1',
+        version: 'v10.44',
         rt: {
           state: v10431State,
           on: v10431SetOn,
@@ -47045,6 +47453,1065 @@ function initV10391() {
     } catch (e8) { /* 무시 */ }
   }
 
+  /* =====================================================================
+     v10.44: ① 하단 5칸 탭바(일정 · 즐겨찾기 · [촬영] · 달력 · 경비) — 도구는 홈으로
+             ② 가운데 [촬영] → 액션시트(영수증 찍기 / 여행 사진 찍기 + 앨범 선택)
+             ③ 영수증 자동 인식(Tesseract.js 무료 kor+eng) → 1초 확인·수정 카드 → 경비 저장
+                · 실패·미지원·빈 글자 → 직접 입력 폼으로 깔끔하게 폴백
+             ④ [경비] 탭 — 총 지출 · 오늘(선택 DAY) 합계 · 영수증 N건 · 카테고리 6칩
+                · DAY/날짜별 목록(상호명·시간·카테고리·영수증/직접입력·썸네일·수정·삭제)
+                · [+ 직접 입력] · localStorage v1044_expenses_<여행id>
+             ⑤ 여행 사진 — 날짜·시간·GPS(권한 없으면 선택 스톱 좌표) → 메인 지도 사진 핀
+                + 해당 DAY 썸네일 + 추억 사진첩(v10Album/IndexedDB) · canvas 리사이즈·JPEG 압축
+             ⑥ 홈 화면 카드 영역에 도구 진입 카드 → 기존 도구 시트 그대로 열기
+             테스트 훅 __tp1044.parseReceiptText / openReceiptConfirm / state ...
+     ===================================================================== */
+  var V1044_CATS = [
+    ['food', '식비', '🍚'], ['cafe', '카페', '☕'], ['transport', '교통', '🚌'],
+    ['stay', '숙소', '🏨'], ['shop', '쇼핑', '🛍'], ['etc', '기타', '🧾']
+  ];
+  var V1044_HONEST = '무료 인식은 흐린 영수증에서 숫자를 틀릴 수 있어요. 저장 전 꼭 확인해 주세요.';
+  var V1044_RC = { open: false, editId: '', source: 'receipt', thumb: '', loading: false };
+  var V1044_OCR = { worker: null, promise: null, busy: false, seq: 0, lastText: '', status: '' };
+  var V1044_PHOTO_LAYER = null;
+  var V1044_PHOTO_MAP = null;
+
+  function v1044CatMeta(k) {
+    for (var i = 0; i < V1044_CATS.length; i += 1) { if (V1044_CATS[i][0] === k) { return V1044_CATS[i]; } }
+    return V1044_CATS[V1044_CATS.length - 1];
+  }
+  function v1044CatKey(k) {
+    for (var i = 0; i < V1044_CATS.length; i += 1) { if (V1044_CATS[i][0] === k) { return k; } }
+    return 'etc';
+  }
+  function v1044CatName(k) { return v1044CatMeta(k)[1]; }
+  function v1044CatEmoji(k) { return v1044CatMeta(k)[2]; }
+  function v1044NowHM() { var n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
+  function v1044MD(ymd) {
+    if (!validYMD(ymd)) { return ''; }
+    var p = String(ymd).split('-');
+    return Number(p[1]) + '/' + Number(p[2]);
+  }
+  function v1044MdWd(ymd) {
+    if (!validYMD(ymd)) { return ''; }
+    var dt = ymdToDate(ymd);
+    return (dt.getMonth() + 1) + '/' + dt.getDate() + ' (' + WK[dt.getDay()] + ')';
+  }
+  function v1044OkTime(t) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ''));
+    if (!m) { return ''; }
+    var h = Number(m[1]), mi = Number(m[2]);
+    if (!(h >= 0 && h <= 23 && mi >= 0 && mi <= 59)) { return ''; }
+    return pad2(h) + ':' + pad2(mi);
+  }
+  function v1044Digits(v) { return Number(String(v === undefined || v === null ? '' : v).replace(/[^\d]/g, '')) || 0; }
+
+  /* ------------------------------ 카테고리 자동 추정 ------------------------------ */
+  function v1044CatInfer(text) {
+    var t = String(text || '');
+    if (!t) { return 'etc'; }
+    var rules = [
+      ['cafe', /(카페|커피|스타벅스|투썸|메가커피|메가MGC|빽다방|컴포즈|이디야|베이커리|제과|빵집|빵|디저트|빙수|아이스크림|요거트|주스|juice|coffee|caf[eé]|bakery|dessert|latte|아메리카노)/i],
+      ['stay', /(호텔|숙소|펜션|리조트|모텔|게스트하우스|민박|콘도|호스텔|hotel|resort|stay|inn\b)/i],
+      ['transport', /(버스|택시|주유|주차|기차|열차|지하철|공항철도|렌터카|여객선|셔틀|교통|주차장|칼텍스|에스오일|S-?OIL|SK에너지|고속버스|시외버스|KTX|SRT|하이패스|톨게이트|taxi|bus\b|parking|ferry)/i],
+      ['shop', /(마트|편의점|GS25|CU\b|세븐일레븐|이마트24|올리브영|다이소|쇼핑|아울렛|백화점|면세점|면세|기념품|슈퍼|미니스톱|market|mart\b|store\b|shop\b|outlet)/i],
+      ['food', /(식당|해장국|곰탕|육개장|국밥|치킨|피자|분식|김밥|라면|고기|삼겹|횟집|초밥|우동|돈까스|한식|중식|일식|양식|밥|면|반점|포차|호프|주점|주막|버거|패스트푸드|떡볶이|족발|보쌈|갈비|국수|냉면|커리|카레|스테이크|고등어|전복|흑돼지|돼지|닭|생선|해물|조개|국|탕|찌개|덮밥|비빔밥|칼국수|만두|빵집|호떡|에이드)/i]
+    ];
+    for (var i = 0; i < rules.length; i += 1) { if (rules[i][1].test(t)) { return rules[i][0]; } }
+    return 'etc';
+  }
+
+  /* ------------------------------ 영수증 텍스트 파싱(결정론) ------------------------------ */
+  function v1044ParseReceiptText(text) {
+    var raw = String(text || '').replace(/\r/g, '\n');
+    var lines = raw.split('\n').map(function (l) {
+      return l.replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim();
+    }).filter(Boolean);
+    var flat = lines.join('\n');
+    var date = '', time = '';
+    var dm = /(20\d{2})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?/.exec(flat);
+    if (dm) {
+      var mo = Number(dm[2]), da = Number(dm[3]);
+      if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+        var cand = dm[1] + '-' + pad2(mo) + '-' + pad2(da);
+        if (validYMD(cand)) { date = cand; }
+      }
+    }
+    var tm2 = /(오전|오후|am|pm)?\s*(\d{1,2})\s*[:시]\s*(\d{1,2})\s*분?/i.exec(flat);
+    if (tm2) {
+      var hh = Number(tm2[2]), mi = Number(tm2[3]);
+      var ap = String(tm2[1] || '').toLowerCase();
+      if ((ap === '오후' || ap === 'pm') && hh < 12) { hh += 12; }
+      if (hh === 12 && (ap === '오전' || ap === 'am')) { hh = 0; }
+      if (hh >= 0 && hh <= 23 && mi >= 0 && mi <= 59) { time = pad2(hh) + ':' + pad2(mi); }
+    }
+    function stripDT(line) {
+      return String(line || '')
+        .replace(/(20\d{2})\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}\s*일?/g, ' ')
+        .replace(/(오전|오후|am|pm)?\s*\d{1,2}\s*[:시]\s*\d{1,2}\s*분?/ig, ' ');
+    }
+    function amountsIn(line) {
+      var out = [], re = /(\d{1,3}(?:,\d{3})+|\d{2,})(?:\s*원)?/g, m;
+      while ((m = re.exec(line))) {
+        var s = m[1];
+        if (/^0\d/.test(s.replace(/,/g, ''))) { continue; }
+        var v = Number(s.replace(/,/g, ''));
+        if (isFinite(v) && v >= 100) { out.push(v); }
+      }
+      return out;
+    }
+    var totalKw = /(합\s*계|총\s*액|총\s*금액|결제\s*금액|결제금액|받을\s*금액|받은\s*금액|청구\s*금액|합계\s*금액|금액\s*합계|TOTAL|Total|total|승인\s*금액)/;
+    var total = 0;
+    lines.forEach(function (ln) {
+      if (!totalKw.test(ln)) { return; }
+      var arr = amountsIn(stripDT(ln));
+      if (arr.length) {
+        var v = Math.max.apply(null, arr);
+        if (v > total) { total = v; }
+      }
+    });
+    if (!total) {
+      lines.forEach(function (ln) {
+        if (/(사업자|등록번호|전화|TEL|tel|번호|카드|승인|주문|No\.|영수증\s*번|할부|개월)/.test(ln)) { return; }
+        var arr = amountsIn(stripDT(ln));
+        arr.forEach(function (v) { if (v > total) { total = v; } });
+      });
+    }
+    var name = '';
+    var skipNameRe = /(영수증|receipt|합\s*계|총\s*액|총\s*금액|결제|승인|카드|현금|거스름|받은|받을|주문|매출|감사합니다|감사|전화|tel|주소|사업자|대표|번호|테이블|일시|시간|날짜|금액|수량|단가|품명|메뉴|항목|total|subtotal|vat|부가세|면세|cash|change|할부|포인트|적립)/i;
+    for (var i = 0; i < lines.length; i += 1) {
+      var ln = lines[i];
+      var bare = stripDT(ln).replace(/[0-9,.\-()\/:원₩%]/g, '').trim();
+      if (bare.length < 2) { continue; }
+      if (/^(19|20)\d{2}\s*[-./]/.test(ln)) { continue; }
+      if (skipNameRe.test(ln)) { continue; }
+      name = ln.replace(/\s*\d{3}-\d{2}-\d{5}\s*/g, ' ').replace(/^[\s\[\](){}·•\-*]+|[\s\[\](){}·•\-*]+$/g, '').trim().slice(0, 40);
+      if (name) { break; }
+    }
+    if (!name) { name = '영수증 지출'; }
+    var cat = v1044CatInfer(name);
+    if (cat === 'etc') { cat = v1044CatInfer(flat); }
+    var day = v1044DayForDate(date || todayYMD());
+    return {
+      ok: !!(date || total || (name && name !== '영수증 지출')), name: name, amount: total,
+      date: date, time: time, cat: cat, catLabel: v1044CatName(cat), day: day,
+      text: lines.join('\n')
+    };
+  }
+  function v1044DayForDate(date) {
+    if (validYMD(date) && validYMD(DATA.depart)) {
+      var idx = Math.round((ymdToDate(date) - ymdToDate(DATA.depart)) / 86400000);
+      if (idx >= 0 && idx < DAYS.length) { return idx; }
+    }
+    return Math.max(0, Math.min(Math.max(DAYS.length - 1, 0), Number(state.day) || 0));
+  }
+
+  /* ------------------------------ 경비 저장소 (여행 plan id 분리) ------------------------------ */
+  function v1044TripIdForExpense() {
+    var id = '';
+    try { id = (typeof v10ActiveId === 'string' && v10ActiveId) ? v10ActiveId : ''; } catch (e0) { id = ''; }
+    return id || 'default';
+  }
+  function v1044ExpenseKey() { return BASE + 'v1044_expenses_' + v1044TripIdForExpense(); }
+  function v1044NewExpenseId() { return 'ex' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function v1044NormExpense(x) {
+    if (!x || typeof x !== 'object' || !x.id) { return null; }
+    var amount = Math.max(0, Math.round(Number(x.amount) || 0));
+    var day = Math.round(Number(x.day));
+    if (!isFinite(day)) { day = -1; }
+    return {
+      id: String(x.id), name: String(x.name || '지출').slice(0, 40), amount: amount,
+      date: validYMD(x.date) ? x.date : '', time: v1044OkTime(x.time),
+      cat: v1044CatKey(x.cat), day: day,
+      source: x.source === 'manual' ? 'manual' : 'receipt',
+      thumb: (typeof x.thumb === 'string' && x.thumb.indexOf('data:image/') === 0) ? x.thumb : '',
+      createdAt: Number(x.createdAt) || 0, updatedAt: Number(x.updatedAt) || 0
+    };
+  }
+  function v1044LoadExpenses() {
+    var raw = null;
+    try { raw = store.get(v1044ExpenseKey()); } catch (e0) { raw = null; }
+    return Array.isArray(raw) ? raw.map(v1044NormExpense).filter(Boolean) : [];
+  }
+  function v1044SaveExpenses(list) {
+    var res = null;
+    try { res = store.set(v1044ExpenseKey(), list); } catch (e0) { res = { ok: false }; }
+    if (res && res.ok) { return res; }
+    try {
+      var lean = list.map(function (x) {
+        var c = {}; Object.keys(x).forEach(function (k) { c[k] = x[k]; }); c.thumb = ''; return c;
+      });
+      res = store.set(v1044ExpenseKey(), lean);
+      if (res && res.ok) { showToast('저장 공간이 부족해 썸네일은 빼고 경비를 저장했어요'); }
+    } catch (e1) { /* 무시 */ }
+    return res || { ok: false };
+  }
+  function v1044FindExpense(id) {
+    var list = v1044LoadExpenses();
+    for (var i = 0; i < list.length; i += 1) { if (list[i].id === id) { return list[i]; } }
+    return null;
+  }
+  function v1044SaveExpense(rec) {
+    var list = v1044LoadExpenses();
+    var now = Date.now();
+    var item = v1044NormExpense(rec);
+    if (!item) { return { ok: false }; }
+    var idx = -1;
+    for (var i = 0; i < list.length; i += 1) { if (list[i].id === item.id) { idx = i; break; } }
+    if (idx >= 0) {
+      item.createdAt = list[idx].createdAt || now;
+      item.updatedAt = now;
+      list[idx] = item;
+    } else {
+      if (!item.createdAt) { item.createdAt = now; }
+      item.updatedAt = now;
+      list.unshift(item);
+    }
+    var res = v1044SaveExpenses(list);
+    if (!res || !res.ok) { return { ok: false, id: item.id }; }
+    v1044AfterExpenseChanged();
+    return { ok: true, id: item.id, expense: item };
+  }
+  function v1044DeleteExpense(id) {
+    var list = v1044LoadExpenses();
+    var before = list.length;
+    list = list.filter(function (x) { return x.id !== id; });
+    if (list.length === before) { return false; }
+    v1044SaveExpenses(list);
+    v1044AfterExpenseChanged();
+    showToast('경비를 삭제했어요');
+    return true;
+  }
+  function v1044AfterExpenseChanged() {
+    try { if (curTab === 'expense') { v1044RenderExpense(); } } catch (e0) { /* 무시 */ }
+  }
+  function v1044ExpenseSummary(list) {
+    list = list || v1044LoadExpenses();
+    var cur = Math.max(0, Math.min(Math.max(DAYS.length - 1, 0), Number(state.day) || 0));
+    var selDate = dayDateYMD(cur) || todayYMD();
+    var out = { total: 0, count: list.length, dayTotal: 0, dayReceipts: 0, day: cur, date: selDate, cats: {}, key: v1044ExpenseKey() };
+    V1044_CATS.forEach(function (c) { out.cats[c[0]] = 0; });
+    list.forEach(function (x) {
+      var amt = x.amount || 0;
+      out.total += amt;
+      if (out.cats[x.cat] === undefined) { out.cats[x.cat] = 0; }
+      out.cats[x.cat] += amt;
+      var inDay = false;
+      if (x.day >= 0) { inDay = x.day === cur; }
+      else if (x.date) { inDay = x.date === selDate; }
+      if (inDay) {
+        out.dayTotal += amt;
+        if (x.source === 'receipt') { out.dayReceipts += 1; }
+      }
+    });
+    return out;
+  }
+  function v1044ExTripSub() {
+    var parts = [];
+    var reg = '';
+    try { reg = String(DATA.region || DATA.title || '').trim(); } catch (e0) { reg = ''; }
+    if (reg) { parts.push(reg); }
+    if (validYMD(DATA.depart) && validYMD(DATA.ret)) { parts.push(v1044MD(DATA.depart) + ' ~ ' + v1044MD(DATA.ret)); }
+    if (DATA.people) { parts.push(String(DATA.people)); }
+    return parts.join(' · ') || '내 여행 경비';
+  }
+  function v1044ExpenseGroups(list) {
+    var groups = [], byKey = {};
+    list.slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }).forEach(function (x) {
+      var d = x.day, gk = '', title = '', ord = 900;
+      if (d >= 0 && d < DAYS.length) {
+        gk = 'd' + d; ord = d;
+        var dd = x.date || dayDateYMD(d);
+        title = (dd ? v1044MdWd(dd) + ' · ' : '') + 'DAY ' + (d + 1);
+      } else if (x.date) { gk = 'date:' + x.date; title = v1044MdWd(x.date); }
+      else { gk = 'nodate'; title = '날짜 미지정'; }
+      if (!byKey[gk]) { byKey[gk] = { key: gk, title: title, items: [], sum: 0, ord: ord }; groups.push(byKey[gk]); }
+      byKey[gk].items.push(x);
+      byKey[gk].sum += x.amount || 0;
+    });
+    groups.forEach(function (g) {
+      g.items.sort(function (a, b) {
+        var ta = a.time || '00:00', tb = b.time || '00:00';
+        if (ta === tb) { return (b.createdAt || 0) - (a.createdAt || 0); }
+        return tb < ta ? -1 : 1;
+      });
+    });
+    groups.sort(function (a, b) { if (a.ord !== b.ord) { return a.ord - b.ord; } return a.key < b.key ? -1 : 1; });
+    return groups;
+  }
+
+  /* ------------------------------ [경비] 탭 렌더 ------------------------------ */
+  function v1044RenderExpense() {
+    var box = byId('screen-expense');
+    if (!box) { return; }
+    var top0 = box.scrollTop;
+    var list = v1044LoadExpenses();
+    var s = v1044ExpenseSummary(list);
+    var dayN = s.day + 1;
+    var h = '';
+    h += '<div class="v1044-ex" id="v1044-expense-root">';
+    h += '<div class="v1044-ex-head"><div><p class="v1044-ex-kicker">TRIP EXPENSES · ' + escHtml(APP_VERSION) + '</p><h2>이번 여행 경비</h2><p class="v1044-ex-sub">' + escHtml(v1044ExTripSub()) + '</p></div>';
+    h += '<button type="button" class="v1044-ex-add" id="v1044-ex-add" aria-label="경비 직접 입력">＋ 직접 입력</button></div>';
+    h += '<section class="v1044-ex-sum" aria-label="총 지출 요약"><p class="v1044-ex-sum-lab">총 지출</p><p class="v1044-ex-sum-num" id="v1044-ex-total">' + escHtml(won(s.total)) + '</p><p class="v1044-ex-sum-sub" id="v1044-ex-sub">오늘(DAY ' + dayN + ') ' + escHtml(won(s.dayTotal)) + ' · 영수증 ' + s.dayReceipts + '건</p></section>';
+    h += '<div class="v1044-ex-cats" id="v1044-ex-cats" role="list" aria-label="카테고리별 요약">';
+    V1044_CATS.forEach(function (c) {
+      var amt = s.cats[c[0]] || 0;
+      h += '<div class="v1044-ex-cat" role="listitem" data-cat="' + c[0] + '" data-zero="' + (amt ? '0' : '1') + '"><small><span aria-hidden="true">' + c[2] + '</span>' + escHtml(c[1]) + '</small><b>' + escHtml(won(amt)) + '</b></div>';
+    });
+    h += '</div>';
+    if (!list.length) {
+      h += '<div class="v1044-ex-empty" id="v1044-ex-empty"><b>아직 기록한 경비가 없어요</b><span>＋ 직접 입력하거나 가운데 [촬영]으로 영수증을 찍어 보세요.</span></div>';
+    } else {
+      var groups = v1044ExpenseGroups(list);
+      h += '<div class="v1044-ex-list" id="v1044-ex-list">';
+      groups.forEach(function (g) {
+        h += '<section class="v1044-ex-group" data-group="' + escAttr(g.key) + '"><p class="v1044-ex-ghead">' + escHtml(g.title) + '<span>' + escHtml(won(g.sum)) + '</span></p>';
+        g.items.forEach(function (x) {
+          var hasThumb = !!x.thumb;
+          h += '<article class="v1044-ex-item" data-exp-id="' + escAttr(x.id) + '" data-cat="' + escAttr(x.cat) + '" data-source="' + escAttr(x.source) + '">';
+          h += '<button type="button" class="v1044-ex-thumb" data-ex-thumb="' + escAttr(x.id) + '" data-has-thumb="' + (hasThumb ? '1' : '0') + '" aria-label="' + escAttr(x.name + (hasThumb ? ' 영수증 썸네일 보기' : ' 썸네일 없음')) + '">' + (hasThumb ? '<img src="' + escAttr(x.thumb) + '" alt="' + escAttr(x.name + ' 영수증 썸네일') + '">' : '<span aria-hidden="true">' + v1044CatEmoji(x.cat) + '</span>') + '</button>';
+          h += '<div class="v1044-ex-main"><b class="v1044-ex-name">' + escHtml(x.name) + '</b><small class="v1044-ex-meta">' + (x.time ? escHtml(x.time) + ' · ' : '') + escHtml(v1044CatName(x.cat)) + ' · <em class="v1044-ex-src ' + escAttr(x.source) + '">' + (x.source === 'receipt' ? '영수증' : '직접입력') + '</em></small></div>';
+          h += '<b class="v1044-ex-amt">' + escHtml(won(x.amount)) + '</b>';
+          h += '<button type="button" class="v1044-ex-edit" data-ex-edit="' + escAttr(x.id) + '" aria-label="' + escAttr(x.name + ' 수정') + '">✎</button>';
+          h += '<button type="button" class="v1044-ex-del" data-ex-del="' + escAttr(x.id) + '" aria-label="' + escAttr(x.name + ' 삭제') + '">🗑</button>';
+          if (hasThumb) {
+            h += '<div class="v1044-ex-big"><img src="' + escAttr(x.thumb) + '" alt="' + escAttr(x.name + ' 영수증 사진') + '"><small>' + escHtml(String(x.date || '') + (x.time ? ' ' + x.time : '') + ' · ' + x.name) + '</small></div>';
+          }
+          h += '</article>';
+        });
+        h += '</section>';
+      });
+      h += '</div>';
+    }
+    h += '<p class="v1044-ex-tip">영수증 인식은 무료 브라우저 글자 인식(Tesseract.js · 한국어+영어)으로 이 기기 안에서만 처리하고 외부 유료 API는 쓰지 않아요. 인식 결과는 저장 전에 꼭 확인해 주세요. 경비는 이 기기에만 저장돼요.</p>';
+    h += '</div>';
+    box.innerHTML = h;
+    box.scrollTop = top0;
+  }
+
+  /* ------------------------------ 영수증 확인·수정 카드 ------------------------------ */
+  function v1044RcEls() {
+    return {
+      box: byId('v1044-receipt-modal'), name: byId('v1044-rc-name'), amount: byId('v1044-rc-amount'),
+      date: byId('v1044-rc-date'), time: byId('v1044-rc-time'), cat: byId('v1044-rc-cat'), day: byId('v1044-rc-day'),
+      thumb: byId('v1044-rc-thumb'), preview: byId('v1044-rc-preview'), note: byId('v1044-rc-note'),
+      status: byId('v1044-rc-status'), title: byId('v1044-rc-h'), kicker: byId('v1044-rc-kicker'), sub: byId('v1044-rc-sub'),
+      progress: byId('v1044-rc-progress'), progressTx: byId('v1044-rc-progress-tx'), save: byId('v1044-rc-save')
+    };
+  }
+  function v1044FillDaySelect(sel, day) {
+    if (!sel) { return; }
+    var h = '';
+    for (var i = 0; i < DAYS.length; i += 1) {
+      var ymd = dayDateYMD(i);
+      h += '<option value="' + i + '"' + (i === day ? ' selected' : '') + '>DAY ' + (i + 1) + (ymd ? ' · ' + v1044MdWd(ymd) : '') + '</option>';
+    }
+    sel.innerHTML = h || '<option value="0">DAY 1</option>';
+    sel.value = String(Math.max(0, Math.min(Math.max(DAYS.length - 1, 0), day)));
+  }
+  function v1044RcProgress(on, text) {
+    var p = byId('v1044-rc-progress'), tx = byId('v1044-rc-progress-tx');
+    if (p) { p.hidden = !on; }
+    if (tx && text) { tx.textContent = text; }
+  }
+  function v1044RcStatus(text) { var s = byId('v1044-rc-status'); if (s) { s.textContent = text || ''; } }
+  function v1044BlankValues() {
+    var d = todayYMD();
+    return { name: '', amount: 0, date: d, time: v1044NowHM(), cat: 'etc', day: v1044DayForDate(d) };
+  }
+  function v1044OpenReceiptModal(opts) {
+    opts = opts || {};
+    var e = v1044RcEls();
+    if (!e.box) { return null; }
+    V1044_RC.open = true;
+    V1044_RC.editId = opts.editId || '';
+    V1044_RC.source = opts.source === 'manual' ? 'manual' : 'receipt';
+    V1044_RC.thumb = typeof opts.thumb === 'string' ? opts.thumb : '';
+    V1044_RC.loading = !!opts.loading;
+    e.box.setAttribute('data-source', V1044_RC.source);
+    e.box.setAttribute('data-mode', V1044_RC.editId ? 'edit' : 'new');
+    if (e.title) { e.title.textContent = opts.title || (V1044_RC.source === 'manual' ? (V1044_RC.editId ? '경비 수정' : '경비 직접 입력') : '영수증 인식 결과'); }
+    if (e.kicker) { e.kicker.textContent = opts.kicker || (V1044_RC.source === 'manual' ? 'MANUAL · v10.44' : 'RECEIPT · v10.44'); }
+    if (e.sub) { e.sub.textContent = opts.sub || (V1044_RC.source === 'manual' ? '틀린 곳만 고치고 바로 저장해요' : '틀린 숫자만 고치고 바로 저장해요'); }
+    var v = opts.values || {};
+    e.name.value = String(v.name || '');
+    e.amount.value = v.amount ? Number(v.amount).toLocaleString('ko-KR') : '';
+    e.date.value = validYMD(v.date) ? v.date : todayYMD();
+    e.time.value = v1044OkTime(v.time) || v1044NowHM();
+    e.cat.value = v1044CatKey(v.cat);
+    var dsel = (typeof v.day === 'number' && v.day >= 0 && v.day < DAYS.length) ? v.day : v1044DayForDate(v.date && validYMD(v.date) ? v.date : todayYMD());
+    v1044FillDaySelect(e.day, dsel);
+    if (V1044_RC.thumb) { e.thumb.src = V1044_RC.thumb; e.preview.hidden = false; }
+    else { e.thumb.removeAttribute('src'); e.preview.hidden = true; }
+    e.note.textContent = V1044_HONEST;
+    e.status.textContent = opts.status || '';
+    v1044RcProgress(!!opts.loading, opts.progressText || '영수증 글자 읽는 중…');
+    e.box.classList.add('open');
+    try { syncInert(); } catch (e0) { /* 무시 */ }
+    try { holdFocus(e.box.querySelector('.modal-panel')); } catch (e1) { /* 무시 */ }
+    return v1044RcState();
+  }
+  function v1044RcState() {
+    var e = v1044RcEls();
+    if (!e.box) { return null; }
+    return {
+      open: e.box.classList.contains('open'), source: e.box.getAttribute('data-source') || '', mode: e.box.getAttribute('data-mode') || '',
+      title: e.title ? e.title.textContent : '', kicker: e.kicker ? e.kicker.textContent : '', sub: e.sub ? e.sub.textContent : '',
+      name: e.name ? e.name.value : '', amount: e.amount ? e.amount.value : '', date: e.date ? e.date.value : '', time: e.time ? e.time.value : '',
+      cat: e.cat ? e.cat.value : '', catLabel: e.cat ? (e.cat.options[e.cat.selectedIndex] || {}).textContent || '' : '',
+      day: e.day ? e.day.value : '', dayLabel: e.day ? ((e.day.options[e.day.selectedIndex] || {}).textContent || '') : '',
+      note: e.note ? e.note.textContent : '', status: e.status ? e.status.textContent : '',
+      thumbShown: !!(e.preview && !e.preview.hidden), thumbSrc: e.thumb ? (e.thumb.getAttribute('src') || '') : '',
+      loading: !!(e.progress && !e.progress.hidden), progressText: e.progressTx ? e.progressTx.textContent : '',
+      saveText: e.save ? String(e.save.textContent || '').trim() : ''
+    };
+  }
+  function v1044CloseReceiptModal() {
+    var box = byId('v1044-receipt-modal');
+    if (box) { box.classList.remove('open'); }
+    V1044_RC.open = false;
+    try { syncInert(); } catch (e0) { /* 무시 */ }
+  }
+  function v1044OpenReceiptConfirm(parsed, thumb) {
+    parsed = parsed || {};
+    var d0 = validYMD(parsed.date) ? parsed.date : todayYMD();
+    var values = {
+      name: parsed.name || '', amount: parsed.amount || 0, date: d0,
+      time: v1044OkTime(parsed.time) || v1044NowHM(), cat: v1044CatKey(parsed.cat || 'etc'),
+      day: (typeof parsed.day === 'number' && parsed.day >= 0 && parsed.day < DAYS.length) ? parsed.day : v1044DayForDate(d0)
+    };
+    return v1044OpenReceiptModal({ title: '영수증 인식 결과', kicker: 'RECEIPT · v10.44', sub: '틀린 숫자만 고치고 바로 저장해요', source: 'receipt', thumb: thumb || '', values: values, loading: false });
+  }
+  function v1044OpenManualEntry(rec) {
+    var d = todayYMD();
+    var values = rec ? { name: rec.name, amount: rec.amount, date: rec.date || d, time: rec.time || v1044NowHM(), cat: rec.cat, day: rec.day } : { name: '', amount: 0, date: d, time: v1044NowHM(), cat: 'etc', day: v1044DayForDate(d) };
+    return v1044OpenReceiptModal({
+      title: rec ? '경비 수정' : '경비 직접 입력', kicker: rec ? 'EDIT · v10.44' : 'MANUAL · v10.44',
+      sub: '틀린 곳만 고치고 바로 저장해요', source: rec ? rec.source : 'manual',
+      thumb: rec ? rec.thumb : '', values: values, editId: rec ? rec.id : '', loading: false
+    });
+  }
+  function v1044SaveReceiptForm() {
+    var e = v1044RcEls();
+    if (!e.box) { return { ok: false }; }
+    var name = String(e.name.value || '').trim().slice(0, 40);
+    var amount = v1044Digits(e.amount.value);
+    if (!amount) {
+      if (e.status) { e.status.textContent = '금액을 입력해 주세요.'; }
+      try { e.amount.focus(); } catch (e0) { /* 무시 */ }
+      return { ok: false, error: 'amount' };
+    }
+    if (!name) { name = V1044_RC.source === 'manual' ? '지출' : '영수증 지출'; }
+    var date = validYMD(e.date.value) ? e.date.value : todayYMD();
+    var time = v1044OkTime(e.time.value) || v1044NowHM();
+    var cat = v1044CatKey(e.cat.value);
+    var day = Math.round(Number(e.day.value));
+    if (!(day >= 0 && day < DAYS.length)) { day = v1044DayForDate(date); }
+    var wasEdit = !!V1044_RC.editId;
+    var rec = { id: V1044_RC.editId || v1044NewExpenseId(), name: name, amount: amount, date: date, time: time, cat: cat, day: day, source: V1044_RC.source, thumb: V1044_RC.thumb || '', createdAt: 0, updatedAt: Date.now() };
+    var res = v1044SaveExpense(rec);
+    if (!res.ok) {
+      if (e.status) { e.status.textContent = '저장 공간이 부족해 저장하지 못했어요. 오래된 사진을 정리해 주세요.'; }
+      return { ok: false, error: 'save' };
+    }
+    v1044CloseReceiptModal();
+    try { showToast((wasEdit ? '경비를 수정했어요 · ' : '경비에 저장했어요 · ') + won(amount)); } catch (e1) { /* 무시 */ }
+    return { ok: true, id: res.id, expense: res.expense };
+  }
+
+  /* ------------------------------ 촬영 액션시트 ------------------------------ */
+  function v1044OpenCameraSheet() {
+    var box = byId('v1044-camera-sheet');
+    if (!box) { return false; }
+    box.classList.add('open');
+    try { syncInert(); } catch (e0) { /* 무시 */ }
+    try { holdFocus(box.querySelector('.modal-panel')); } catch (e1) { /* 무시 */ }
+    return true;
+  }
+  function v1044CloseCameraSheet() {
+    var box = byId('v1044-camera-sheet');
+    if (!box) { return; }
+    box.classList.remove('open');
+    try { syncInert(); } catch (e0) { /* 무시 */ }
+  }
+
+  /* ------------------------------ 영수증 OCR (Tesseract.js 무료) ------------------------------ */
+  function v1044OcrWorker() {
+    if (V1044_OCR.worker) { return Promise.resolve(V1044_OCR.worker); }
+    if (V1044_OCR.promise) { return V1044_OCR.promise; }
+    if (!window.Tesseract || typeof window.Tesseract.createWorker !== 'function') {
+      return Promise.reject(new Error('OCR_ENGINE'));
+    }
+    V1044_OCR.promise = window.Tesseract.createWorker('kor+eng', 1, {
+      logger: function (m) { try { v1044OcrLog(m); } catch (e0) { /* 무시 */ } }
+    }).then(function (w) {
+      V1044_OCR.worker = w; V1044_OCR.promise = null; return w;
+    }, function (err) {
+      V1044_OCR.promise = null; V1044_OCR.worker = null; throw err;
+    });
+    return V1044_OCR.promise;
+  }
+  function v1044OcrLog(m) {
+    if (!V1044_OCR.busy || !m) { return; }
+    var pct = m.progress ? Math.round(m.progress * 100) : null;
+    var t = '';
+    if (m.status === 'recognizing text') { t = '영수증 글자 읽는 중… ' + (pct || 0) + '%'; }
+    else if (m.status && /traineddata/.test(m.status)) { t = '한국어·영어 글자 데이터 불러오는 중…' + (pct !== null ? ' ' + pct + '%' : ''); }
+    else if (m.status && /core/.test(m.status)) { t = '글자 인식 엔진 불러오는 중…' + (pct !== null ? ' ' + pct + '%' : ''); }
+    else if (m.status && /initializ/.test(m.status)) { t = '글자 읽을 준비 중…'; }
+    if (t) { V1044_OCR.status = t; v1044RcProgress(true, t); }
+  }
+  function v1044MakeThumb(src, cb) {
+    try {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width || 1, h = img.naturalHeight || img.height || 1;
+          var sc = Math.min(1, 260 / Math.max(w, h));
+          var cv = doc.createElement('canvas');
+          cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+          var cx = cv.getContext('2d');
+          cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cv.width, cv.height);
+          cx.drawImage(img, 0, 0, cv.width, cv.height);
+          cb(cv.toDataURL('image/jpeg', 0.62));
+        } catch (e0) { cb(''); }
+      };
+      img.onerror = function () { cb(''); };
+      img.src = src;
+    } catch (e1) { cb(''); }
+  }
+  function v1044FillReceiptForm(parsed, thumb) {
+    var e = v1044RcEls();
+    if (!e.box) { return; }
+    if (thumb) { V1044_RC.thumb = thumb; e.thumb.src = thumb; e.preview.hidden = false; }
+    e.name.value = parsed.name || '';
+    e.amount.value = parsed.amount ? Number(parsed.amount).toLocaleString('ko-KR') : '';
+    e.date.value = validYMD(parsed.date) ? parsed.date : todayYMD();
+    e.time.value = v1044OkTime(parsed.time) || v1044NowHM();
+    e.cat.value = v1044CatKey(parsed.cat || 'etc');
+    var dsel = (typeof parsed.day === 'number' && parsed.day >= 0 && parsed.day < DAYS.length) ? parsed.day : v1044DayForDate(e.date.value);
+    v1044FillDaySelect(e.day, dsel);
+    if (e.sub) { e.sub.textContent = '틀린 숫자만 고치고 바로 저장해요'; }
+  }
+  function v1044OcrReceipt(src, thumb) {
+    V1044_OCR.busy = true;
+    V1044_OCR.seq += 1;
+    var seq = V1044_OCR.seq;
+    V1044_OCR.status = '영수증 글자 읽는 중…';
+    v1044RcProgress(true, V1044_OCR.status);
+    return v1044OcrWorker().then(function (w) {
+      if (seq !== V1044_OCR.seq) { return null; }
+      return w.recognize(src).then(function (r) {
+        var text = (r && r.data && r.data.text) || '';
+        V1044_OCR.lastText = text;
+        return text;
+      });
+    }).then(function (text) {
+      if (seq !== V1044_OCR.seq) { return; }
+      V1044_OCR.busy = false;
+      v1044RcProgress(false, '');
+      if (!text || !String(text).trim()) {
+        v1044RcStatus('영수증 글자를 읽지 못했어요. 무료 인식은 흐린 영수증에서 숫자를 틀릴 수 있어요 — 아래에 직접 입력해 주세요.');
+        try { showToast('글자를 읽지 못했어요 · 직접 입력해 주세요'); } catch (e0) { /* 무시 */ }
+        return;
+      }
+      var parsed = v1044ParseReceiptText(text);
+      v1044FillReceiptForm(parsed, thumb);
+      if (!parsed.amount) {
+        v1044RcStatus('금액을 확실히 찾지 못했어요. 무료 인식은 흐린 영수증에서 숫자를 틀릴 수 있어요 — 저장 전 꼭 확인해 주세요.');
+      }
+    }).catch(function () {
+      if (seq !== V1044_OCR.seq) { return; }
+      V1044_OCR.busy = false;
+      v1044RcProgress(false, '');
+      v1044RcStatus('무료 글자 인식 엔진을 불러오지 못했어요(인터넷 연결 확인). 아래에 직접 입력해 주세요.');
+      try { showToast('글자 인식을 못 했어요 · 직접 입력해 주세요'); } catch (e1) { /* 무시 */ }
+    });
+  }
+  function v1044OnReceiptFile(input) {
+    if (!input || !input.files || !input.files.length) { return; }
+    var file = input.files[0];
+    input.value = '';
+    v1044CloseCameraSheet();
+    v10CompressImage(file, function (err, res) {
+      if (err) { showToast('영수증 사진을 읽지 못했어요. 다른 사진을 골라 주세요'); return; }
+      v1044MakeThumb(res.src, function (thumb) {
+        v1044OpenReceiptModal({
+          title: '영수증 인식 결과', kicker: 'RECEIPT · v10.44', sub: '무료 글자 인식으로 읽는 중이에요…',
+          source: 'receipt', thumb: thumb, values: v1044BlankValues(), loading: true, progressText: '영수증 글자 읽는 중…'
+        });
+        v1044OcrReceipt(res.src, thumb);
+      });
+    });
+  }
+
+  /* ------------------------------ 여행 사진 (지도 핀 · DAY 썸네일 · 사진첩) ------------------------------ */
+  function v1044CurrentGeo() {
+    try {
+      if (state.step >= 0) { var g = stepGeo(state.day, state.step); if (g) { return g; } }
+      if (DAYS[state.day] && DAYS[state.day].steps) {
+        for (var j = 0; j < DAYS[state.day].steps.length; j += 1) {
+          var g2 = stepGeo(state.day, j);
+          if (g2) { return g2; }
+        }
+      }
+    } catch (e0) { /* 무시 */ }
+    var c = v10Geo(DATA.center);
+    if (c) { return c; }
+    return [33.4996, 126.5312];
+  }
+  function v1044GeoAsync(cb) {
+    var done = false;
+    function fin(g, how) {
+      if (done) { return; }
+      done = true;
+      cb(v10Geo(g) || v1044CurrentGeo(), how || 'fallback');
+    }
+    try {
+      if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') { fin(v1044CurrentGeo(), 'fallback'); return; }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude, lng = pos.coords.longitude;
+        if (isFinite(lat) && isFinite(lng)) { fin([Math.round(lat * 1e5) / 1e5, Math.round(lng * 1e5) / 1e5], 'gps'); }
+        else { fin(v1044CurrentGeo(), 'fallback'); }
+      }, function () { fin(v1044CurrentGeo(), 'fallback'); }, { enableHighAccuracy: true, timeout: 3500, maximumAge: 60000 });
+      setTimeout(function () { fin(v1044CurrentGeo(), 'fallback'); }, 4200);
+    } catch (e0) { fin(v1044CurrentGeo(), 'fallback'); }
+  }
+  function v1044PhotoDayOf(a) {
+    if (a && typeof a.day === 'number' && isFinite(a.day) && a.day >= 0 && a.day < DAYS.length) { return a.day; }
+    if (a && validYMD(a.date) && validYMD(DATA.depart)) {
+      var idx = v10DaysBetween(a.date, DATA.depart);
+      if (idx >= 0 && idx < DAYS.length) { return idx; }
+    }
+    return -1;
+  }
+  function v1044PhotoTripOk(a) {
+    var cur = '';
+    try { cur = v10ActiveId || ''; } catch (e0) { cur = ''; }
+    if (!a) { return false; }
+    if (!a.tripId) { return true; }
+    return !cur || a.tripId === cur;
+  }
+  function v1044PhotosForDay(d) {
+    return (v10Album || []).filter(function (a) {
+      if (!a || a.photoSource !== 'camera') { return false; }
+      if (!v10Geo(a.geo)) { return false; }
+      if (!v1044PhotoTripOk(a)) { return false; }
+      return v1044PhotoDayOf(a) === d;
+    });
+  }
+  function v1044AddPhotoRec(opts) {
+    opts = opts || {};
+    var src = String(opts.src || '');
+    if (src.slice(0, 11) !== 'data:image/') { return Promise.resolve({ ok: false, error: 'src' }); }
+    var geo = v10Geo(opts.geo) || v1044CurrentGeo();
+    var d = (typeof opts.day === 'number' && opts.day >= 0 && opts.day < DAYS.length) ? opts.day : Math.max(0, Math.min(Math.max(DAYS.length - 1, 0), Number(state.day) || 0));
+    var id = 'ph' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var trec = null;
+    try { trec = v10FindTrip(v10ActiveId); } catch (e0) { trec = null; }
+    var cap = String(opts.caption || '').trim();
+    if (!cap) {
+      try { if (state.step >= 0) { cap = v10421StepPlaceLabel(state.day, state.step) || ''; } } catch (e1) { cap = ''; }
+    }
+    if (!cap) { cap = '여행 사진'; }
+    var now = Date.now();
+    var rec = {
+      id: id, caption: cap.slice(0, 40), tripId: trec ? trec.id : '', tripTitle: trec ? String(trec.title || trec.region || '').slice(0, 40) : '',
+      date: todayYMD(), createdAt: now, w: Math.round(Number(opts.w) || 0), h: Math.round(Number(opts.h) || 0), hasIdb: true,
+      memo: '', memoUpdatedAt: 0, region: trec ? String(v10RegionShort(trec) || '').slice(0, 20) : '',
+      geo: geo, day: d, time: v1044OkTime(opts.time) || v1044NowHM(), photoSource: 'camera'
+    };
+    v10AlbumSrc[id] = src;
+    v10Album.unshift(rec);
+    return new Promise(function (resolve) {
+      var done = function (hasIdb) {
+        rec.hasIdb = !!hasIdb;
+        if (!hasIdb) { rec.src = src; }
+        var saved = v10SaveAlbum();
+        if (!saved || !saved.ok) {
+          v10Album = v10Album.filter(function (a) { return a.id !== id; });
+          delete v10AlbumSrc[id];
+          try { if (hasIdb) { v10IdbDel(id).catch(function () { /* 무시 */ }); } } catch (e2) { /* 무시 */ }
+          showToast('사진첩 저장 공간이 부족해요. 오래된 사진을 지워 주세요');
+          resolve({ ok: false, error: 'save' });
+          return;
+        }
+        v1044RefreshPhotos();
+        try { if (hubOpen) { v10RenderHub(); } } catch (e3) { /* 무시 */ }
+        showToast('📸 여행 사진을 지도·DAY에 표시했어요');
+        resolve({ ok: true, id: id, photo: { id: id, day: d, geo: geo, time: rec.time, date: rec.date, caption: rec.caption, w: rec.w, h: rec.h } });
+      };
+      try {
+        v10IdbPut(id, src).then(function () { done(true); }, function () { done(false); });
+      } catch (e4) { done(false); }
+    });
+  }
+  function v1044OnPhotoFile(input) {
+    if (!input || !input.files || !input.files.length) { return; }
+    var file = input.files[0];
+    input.value = '';
+    v1044CloseCameraSheet();
+    v10CompressImage(file, function (err, res) {
+      if (err) { showToast('사진을 읽지 못했어요. 다른 사진을 골라 주세요'); return; }
+      v1044GeoAsync(function (geo, how) {
+        v1044AddPhotoRec({ src: res.src, w: res.w, h: res.h, geo: geo, day: state.day, how: how });
+      });
+    });
+  }
+  function v1044RenderPhotoPins() {
+    if (!tm || !tm.map || !window.L) { return; }
+    var L = window.L, map = tm.map;
+    if (V1044_PHOTO_LAYER && V1044_PHOTO_MAP === map) { V1044_PHOTO_LAYER.clearLayers(); }
+    else { V1044_PHOTO_LAYER = L.layerGroup().addTo(map); V1044_PHOTO_MAP = map; }
+    var list = v1044PhotosForDay(state.day);
+    list.forEach(function (a) {
+      var src = v10AlbumSrc[a.id] || '';
+      if (!src) { return; }
+      var marker = L.marker(a.geo, {
+        icon: L.divIcon({
+          className: '', iconSize: [0, 0],
+          html: '<div class="v1044-photo-pin" data-v1044-photo-pin="' + escAttr(a.id) + '">' +
+            (a.time ? '<span class="v1044-pp-time">' + escHtml(a.time) + '</span>' : '') +
+            '<span class="v1044-pp-img"><img src="' + escAttr(src) + '" alt="' + escAttr(a.caption || '여행 사진') + '"></span></div>'
+        }),
+        keyboard: false, title: '📷 ' + (a.caption || '여행 사진'), zIndexOffset: 1300
+      });
+      marker.on('click', function () { try { v10OpenLightbox(a.id); } catch (e0) { /* 무시 */ } });
+      marker.addTo(V1044_PHOTO_LAYER);
+    });
+  }
+  function v1044RenderDayPhotos() {
+    var secs = doc.querySelectorAll('#days .day');
+    Array.prototype.forEach.call(secs, function (sec) {
+      var d = Number(sec.getAttribute('data-d'));
+      var list = v1044PhotosForDay(d);
+      var old = sec.querySelector(':scope > .v1044-day-photos');
+      if (!list.length) { if (old && old.parentNode) { old.parentNode.removeChild(old); } return; }
+      var sig = list.map(function (a) { return a.id + (v10AlbumSrc[a.id] ? '1' : '0'); }).join(',');
+      if (old && old.getAttribute('data-sig') === sig) { return; }
+      if (!old) {
+        old = doc.createElement('div');
+        old.className = 'v1044-day-photos';
+        var head = sec.querySelector('.day-h');
+        if (head && head.parentNode === sec) { sec.insertBefore(old, head.nextSibling); }
+        else { sec.insertBefore(old, sec.firstChild); }
+      }
+      old.setAttribute('data-sig', sig);
+      old.setAttribute('data-v1044-day-photos', String(d));
+      var h = '<p class="v1044-day-photos-lab">📷 이 날 사진 ' + list.length + '장 · 지도에 표시</p><div class="v1044-dp-row">';
+      list.forEach(function (a) {
+        var src = v10AlbumSrc[a.id] || '';
+        if (!src) { return; }
+        h += '<button type="button" class="v1044-day-photo" data-v1044-photo-open="' + escAttr(a.id) + '" aria-label="' + escAttr((a.time ? a.time + ' ' : '') + (a.caption || '여행 사진') + ' 크게 보기') + '">' +
+          '<img src="' + escAttr(src) + '" alt="' + escAttr(a.caption || '여행 사진') + '">' +
+          (a.time ? '<span>' + escHtml(a.time) + '</span>' : '') + '</button>';
+      });
+      h += '</div>';
+      old.innerHTML = h;
+    });
+  }
+  function v1044RefreshPhotos() {
+    try { v1044RenderPhotoPins(); } catch (e0) { /* 무시 */ }
+    try { v1044RenderDayPhotos(); } catch (e1) { /* 무시 */ }
+  }
+  function v1044HydratePhotos() {
+    (v10Album || []).forEach(function (a) {
+      if (!a || a.photoSource !== 'camera' || v10AlbumSrc[a.id] || !a.hasIdb) { return; }
+      v10IdbGet(a.id).then(function (v) {
+        var src = (typeof v === 'string') ? v : (v && typeof v === 'object' && typeof v.dataUrl === 'string' ? v.dataUrl : '');
+        if (src) {
+          v10AlbumSrc[a.id] = src;
+          v1044RefreshPhotos();
+          try { if (hubOpen) { v10RenderHub(); } } catch (e0) { /* 무시 */ }
+        }
+      }).catch(function () { /* 무시 */ });
+    });
+  }
+
+  /* ------------------------------ 홈 화면 도구 진입 카드 ------------------------------ */
+  function v1044MountHomeTools(home) {
+    home = home || byId('hh-view-home');
+    if (!home) { return; }
+    if (home.querySelector('[data-hh-tools]')) { return; }
+    var card = '<button type="button" class="v1044-home-tools" id="v1044-home-tools-btn" data-hh-tools="1" aria-label="여행 도구 열기 — 준비물 · 경비 더치페이 · 날씨 · 일정표 인쇄">' +
+      '<span class="v1044-ht-ic" aria-hidden="true">🧰</span>' +
+      '<span class="v1044-ht-tx"><b>여행 도구</b><small>준비물 · 경비 더치페이 · 날씨 · 일정표 인쇄</small></span>' +
+      '<span class="v1044-ht-go" aria-hidden="true">열기 →</span></button>';
+    var camp = home.querySelector('.hh-camp-body, .hh-hd-body');
+    if (camp) {
+      var grid = camp.querySelector('.hh-grid2');
+      if (grid && grid.parentNode === camp) { grid.insertAdjacentHTML('afterend', card); return; }
+      camp.insertAdjacentHTML('beforeend', card);
+      return;
+    }
+    var air = home.querySelector('.hh-air-body');
+    if (air) {
+      var rows = air.querySelector('#hh-trip-rows') || air.querySelector('.hh-trip-rows');
+      if (rows && rows.parentNode === air) { rows.insertAdjacentHTML('beforebegin', card); }
+      else { air.insertAdjacentHTML('beforeend', card); }
+      return;
+    }
+    var pp = home.querySelector('.hh-pp-grid');
+    if (pp) {
+      pp.insertAdjacentHTML('beforeend', '<button type="button" class="hh-pp-tile t-blue v1044-home-tools-pp" id="v1044-home-tools-btn" data-hh-tools="1" aria-label="여행 도구 열기"><span class="hh-pp-ic" aria-hidden="true">🧰</span><span><b>여행 도구</b><small>준비물 · 경비 · 날씨 · 인쇄</small></span></button>');
+      return;
+    }
+    var pills = home.querySelector('.hh-pill-row');
+    if (pills) {
+      pills.insertAdjacentHTML('beforeend', '<button type="button" class="v1044-home-tools-pill" id="v1044-home-tools-btn" data-hh-tools="1">🧰 여행 도구</button>');
+      return;
+    }
+    home.insertAdjacentHTML('beforeend', '<div style="padding:0 14px 14px">' + card + '</div>');
+  }
+
+  /* ------------------------------ 이벤트 바인딩 / 초기화 ------------------------------ */
+  function v1044Bind() {
+    var cs = byId('v1044-camera-sheet');
+    if (cs) {
+      cs.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) { return; }
+        if (t === cs || t.closest('#v1044-cs-close')) { v1044CloseCameraSheet(); return; }
+        var i = null;
+        if (t.closest('#v1044-cs-receipt')) { i = byId('v1044-receipt-cam'); }
+        else if (t.closest('#v1044-cs-receipt-album')) { i = byId('v1044-receipt-album'); }
+        else if (t.closest('#v1044-cs-photo')) { i = byId('v1044-photo-cam'); }
+        else if (t.closest('#v1044-cs-photo-album')) { i = byId('v1044-photo-album'); }
+        if (i) { try { i.click(); } catch (e0) { /* 무시 */ } }
+      });
+    }
+    var rcCam = byId('v1044-receipt-cam');
+    var rcAlb = byId('v1044-receipt-album');
+    if (rcCam) { rcCam.addEventListener('change', function () { v1044OnReceiptFile(rcCam); }); }
+    if (rcAlb) { rcAlb.addEventListener('change', function () { v1044OnReceiptFile(rcAlb); }); }
+    var phCam = byId('v1044-photo-cam');
+    var phAlb = byId('v1044-photo-album');
+    if (phCam) { phCam.addEventListener('change', function () { v1044OnPhotoFile(phCam); }); }
+    if (phAlb) { phAlb.addEventListener('change', function () { v1044OnPhotoFile(phAlb); }); }
+
+    var rm = byId('v1044-receipt-modal');
+    if (rm) {
+      rm.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) { return; }
+        if (t === rm || t.closest('#v1044-rc-close') || t.closest('#v1044-rc-cancel')) { v1044CloseReceiptModal(); return; }
+        if (t.closest('#v1044-rc-save')) { v1044SaveReceiptForm(); return; }
+      });
+      var dEl = byId('v1044-rc-date');
+      if (dEl) {
+        dEl.addEventListener('change', function () {
+          var daySel = byId('v1044-rc-day');
+          if (daySel && validYMD(dEl.value)) { v1044FillDaySelect(daySel, v1044DayForDate(dEl.value)); }
+        });
+      }
+      var aEl = byId('v1044-rc-amount');
+      if (aEl) {
+        aEl.addEventListener('blur', function () {
+          var n = v1044Digits(aEl.value);
+          if (n) { aEl.value = n.toLocaleString('ko-KR'); }
+        });
+      }
+    }
+    var ex = byId('screen-expense');
+    if (ex) {
+      ex.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) { return; }
+        if (t.closest('#v1044-ex-add')) { v1044OpenManualEntry(); return; }
+        var ed = t.closest('[data-ex-edit]');
+        if (ed) { var it = v1044FindExpense(ed.getAttribute('data-ex-edit')); if (it) { v1044OpenManualEntry(it); } return; }
+        var dl = t.closest('[data-ex-del]');
+        if (dl) {
+          var did = dl.getAttribute('data-ex-del');
+          if (window.confirm('이 경비를 삭제할까요?')) { v1044DeleteExpense(did); }
+          return;
+        }
+        var th = t.closest('[data-ex-thumb]');
+        if (th) {
+          if (th.getAttribute('data-has-thumb') === '1') {
+            var item = th.closest('.v1044-ex-item');
+            if (item) { item.classList.toggle('thumb-open'); }
+          }
+          return;
+        }
+      });
+    }
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) { return; }
+      var po = t.closest('[data-v1044-photo-open]');
+      if (po) { try { v10OpenLightbox(po.getAttribute('data-v1044-photo-open')); } catch (e0) { /* 무시 */ } }
+    }, false);
+  }
+
+  function v1044AfterShowTab(tab) {
+    if (tab === 'expense') { v1044RenderExpense(); }
+    else if (tab === 'schedule') { v1044RefreshPhotos(); }
+  }
+
+  function v1044ApiState() {
+    var cs = byId('v1044-camera-sheet'), rm = byId('v1044-receipt-modal'), ex = byId('screen-expense'), bar = byId('btabbar');
+    var e = v1044RcEls();
+    var tabs = [];
+    if (bar) {
+      Array.prototype.forEach.call(bar.querySelectorAll('.btab'), function (b) {
+        var r = b.getBoundingClientRect(), tr = (b.querySelector('.btab-t') || b).getBoundingClientRect();
+        var ic = b.querySelector('.btab-ic'); var ir = ic ? ic.getBoundingClientRect() : null;
+        var ics = ic ? getComputedStyle(ic) : null;
+        tabs.push({
+          key: b.getAttribute('data-btab'), text: String(b.textContent).replace(/\s+/g, ' ').trim(), sel: b.getAttribute('aria-selected'),
+          l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height,
+          tl: tr.left, tr: tr.right, tt: tr.top, tb: tr.bottom,
+          ic: ir ? { l: ir.left, r: ir.right, t: ir.top, b: ir.bottom, w: ir.width, h: ir.height, bg: ics ? ics.backgroundImage || ics.backgroundColor : '', radius: ics ? ics.borderRadius : '' } : null,
+          svg: !!(ic && ic.querySelector('svg')),
+          labelLines: Math.max(1, Math.round((tr.height || 1) / Math.max(1, parseFloat(getComputedStyle(b).fontSize || '10'))))
+        });
+      });
+    }
+    var br = bar ? bar.getBoundingClientRect() : null;
+    return {
+      curTab: curTab, day: state.day, step: state.step,
+      cameraSheetOpen: !!(cs && cs.classList.contains('open')),
+      receiptOpen: !!(rm && rm.classList.contains('open')),
+      receipt: v1044RcState(),
+      expenseVisible: !!(ex && !ex.hidden && byId('app').classList.contains('view-expense')),
+      total: (byId('v1044-ex-total') || {}).textContent || '',
+      sub: (byId('v1044-ex-sub') || {}).textContent || '',
+      expenseRoot: !!byId('v1044-expense-root'),
+      cats: Array.prototype.map.call(doc.querySelectorAll('#v1044-ex-cats .v1044-ex-cat'), function (c) { return { cat: c.getAttribute('data-cat'), text: String(c.textContent).replace(/\s+/g, ' ').trim() }; }),
+      items: Array.prototype.map.call(doc.querySelectorAll('#v1044-ex-list .v1044-ex-item'), function (x) {
+        var th = x.querySelector('.v1044-ex-thumb');
+        return {
+          id: x.getAttribute('data-exp-id'), cat: x.getAttribute('data-cat'), source: x.getAttribute('data-source'),
+          name: String((x.querySelector('.v1044-ex-name') || {}).textContent || ''),
+          meta: String((x.querySelector('.v1044-ex-meta') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
+          amt: String((x.querySelector('.v1044-ex-amt') || {}).textContent || ''),
+          hasThumb: !!(th && th.getAttribute('data-has-thumb') === '1'),
+          thumbOpen: x.classList.contains('thumb-open')
+        };
+      }),
+      tabs: tabs,
+      bar: br ? { l: br.left, r: br.right, t: br.top, b: br.bottom, h: br.height, pos: getComputedStyle(bar).position, pb: getComputedStyle(bar).paddingBottom, z: getComputedStyle(bar).zIndex } : null,
+      vw: window.innerWidth, vh: window.innerHeight,
+      homeTools: (function () { var b = byId('v1044-home-tools-btn'); if (!b) { return null; } var r = b.getBoundingClientRect(); return { text: String(b.textContent).replace(/\s+/g, ' ').trim(), l: r.left, r: r.right, t: r.top, b: r.bottom, inHome: !!b.closest('#hh-view-home') }; })(),
+      toolsScreenVisible: !!(byId('screen-tools') && !byId('screen-tools').hidden && byId('app').classList.contains('view-tools')),
+      photoPins: doc.querySelectorAll('#map .v1044-photo-pin').length,
+      dayPhotos: doc.querySelectorAll('#days .day:not([hidden]) .v1044-day-photo').length,
+      dayPhotosAll: doc.querySelectorAll('#days .v1044-day-photo').length,
+      barHidden: bar ? (bar.offsetParent === null) : true
+    };
+  }
+
+  function initV1044() {
+    try { v1044Bind(); } catch (e0) { /* 무시 */ }
+    /* v10NormAlbum: 촬영 사진 메타(geo·day·time·photoSource) 유지 (기존 앨범 레코드는 그대로) */
+    try {
+      var __origNormAlbum44 = v10NormAlbum;
+      v10NormAlbum = function (a) {
+        var rec = __origNormAlbum44.apply(this, arguments);
+        if (rec && a && typeof a === 'object') {
+          var g = v10Geo(a.geo);
+          if (g) { rec.geo = g; }
+          var dd = Math.round(Number(a.day));
+          if (isFinite(dd) && dd >= 0) { rec.day = dd; }
+          if (a.time) { rec.time = v1044OkTime(a.time); }
+          if (a.photoSource === 'camera') { rec.photoSource = 'camera'; }
+        }
+        return rec;
+      };
+    } catch (e1) { /* 무시 */ }
+    /* renderTimeline / renderDays / drawMap → 사진 핀·DAY 썸네일 갱신 */
+    try {
+      var __origRenderTimeline44 = renderTimeline;
+      renderTimeline = function () {
+        var r = __origRenderTimeline44.apply(this, arguments);
+        try { v1044RenderDayPhotos(); } catch (eT) { /* 무시 */ }
+        return r;
+      };
+      var __origRenderDays44 = renderDays;
+      renderDays = function () {
+        var r = __origRenderDays44.apply(this, arguments);
+        try { v1044RenderDayPhotos(); } catch (eD) { /* 무시 */ }
+        return r;
+      };
+      var __origDrawMap44 = drawMap;
+      drawMap = function () {
+        var r = __origDrawMap44.apply(this, arguments);
+        try { v1044RenderPhotoPins(); } catch (eM) { /* 무시 */ }
+        return r;
+      };
+      var __origShowTab44 = showTab;
+      showTab = function (tab, fromNav) {
+        if (tab === 'camera') { v1044OpenCameraSheet(); return; }
+        var r = __origShowTab44.apply(this, arguments);
+        try { v1044AfterShowTab(tab); } catch (eS) { /* 무시 */ }
+        return r;
+      };
+      var __origHub44 = v10RenderHub;
+      v10RenderHub = function () {
+        var r = __origHub44.apply(this, arguments);
+        try { v1044MountHomeTools(byId('hh-view-home')); } catch (eH) { /* 무시 */ }
+        return r;
+      };
+    } catch (e2) { /* 무시 */ }
+    try { v1044MountHomeTools(); } catch (e3) { /* 무시 */ }
+    try { v1044RefreshPhotos(); } catch (e3b) { /* 무시 */ }
+    try { v1044HydratePhotos(); } catch (e4) { /* 무시 */ }
+    /* v10.44: 간단히 보기에서 시트를 살짝 스크롤했을 때 상단 카드가 STAGE 카드를 반쯤 덮지 않게
+       스크롤이 멈추면 0(완전히 보임) 또는 sticky 높이(완전히 지나감)로 정리한다 */
+    try {
+      var sheet44 = byId('sheet');
+      if (sheet44) {
+        var snapT44 = 0;
+        sheet44.addEventListener('scroll', function () {
+          clearTimeout(snapT44);
+          snapT44 = setTimeout(function () {
+            if (!sheet44 || sheet44.getAttribute('data-stage-view') !== 'brief') { return; }
+            var a44 = doc.activeElement;
+            if (a44 && /^(INPUT|TEXTAREA|SELECT)$/.test(a44.tagName || '')) { return; }
+            var stk44 = byId('stage-sticky');
+            if (!stk44) { return; }
+            var hh44 = stk44.getBoundingClientRect().height || 0;
+            var top44 = sheet44.scrollTop;
+            if (hh44 > 40 && top44 > 0 && top44 < hh44 - 2) {
+              sheet44.scrollTop = top44 < hh44 * 0.5 ? 0 : Math.ceil(hh44);
+            }
+          }, 160);
+        }, { passive: true });
+      }
+    } catch (eSG) { /* 무시 */ }
+    try {
+      window.__tp1044 = {
+        version: 'v10.44',
+        parseReceiptText: v1044ParseReceiptText,
+        wmo: function (code, rain, precip, temp) { return wmoInfo(code, rain, precip, temp); },
+        openReceiptConfirm: v1044OpenReceiptConfirm,
+        openManual: function () { return v1044OpenManualEntry(); },
+        openManualFor: function (id) { var it = v1044FindExpense(id); return it ? v1044OpenManualEntry(it) : null; },
+        saveReceiptForm: v1044SaveReceiptForm,
+        closeReceipt: v1044CloseReceiptModal,
+        openCameraSheet: v1044OpenCameraSheet,
+        closeCameraSheet: v1044CloseCameraSheet,
+        expenses: function () { return v1044LoadExpenses(); },
+        summary: function () { return v1044ExpenseSummary(); },
+        state: v1044ApiState,
+        addPhotoDataUrl: function (dataUrl, opts) {
+          opts = opts || {};
+          return v1044AddPhotoRec({ src: dataUrl, geo: opts.geo, w: opts.w || 640, h: opts.h || 480, day: typeof opts.day === 'number' ? opts.day : state.day, caption: opts.caption, time: opts.time });
+        },
+        photos: function () {
+          return (v10Album || []).filter(function (a) { return a.photoSource === 'camera'; }).map(function (a) {
+            return { id: a.id, caption: a.caption, day: v1044PhotoDayOf(a), geo: a.geo || null, time: a.time || '', date: a.date || '', tripId: a.tripId || '', hasSrc: !!v10AlbumSrc[a.id], hasIdb: !!a.hasIdb };
+          });
+        },
+        clearExpenses: function () { try { store.remove(v1044ExpenseKey()); } catch (e0) { /* 무시 */ } v1044AfterExpenseChanged(); return true; },
+        ocr: function () { return { hasTesseract: !!(window.Tesseract && typeof window.Tesseract.createWorker === 'function'), busy: V1044_OCR.busy, lastText: V1044_OCR.lastText, worker: !!V1044_OCR.worker }; },
+        csp: function () { var m = doc.querySelector('meta[http-equiv="Content-Security-Policy"]'); return m ? String(m.getAttribute('content') || '') : ''; },
+        refreshPhotos: v1044RefreshPhotos,
+        expenseKey: v1044ExpenseKey
+      };
+    } catch (e5) { /* 무시 */ }
+  }
   function main() {
     doc.documentElement.classList.add('js-app');
     loadStateFromStorage();
@@ -47111,6 +48578,7 @@ function initV10391() {
     initV10394();
     initV1042();
     initV10431();
+    initV1044();
   }
   main();
 }());
