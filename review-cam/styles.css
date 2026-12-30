@@ -1,0 +1,225 @@
+/* 리뷰캠 PRO V1.0 — 다크 PRO 처방 카메라 UI */
+:root{
+  --bg:#0a0c11; --bg2:#0f1219; --panel:#12151d; --panel2:#171b25; --line:#232a38; --line2:#343d50;
+  --txt:#eef1f7; --sub:#8b94a8; --dim:#5d6679;
+  --amber:#f5b63f; --amber2:#ffcb63; --cyan:#35d3e8; --green:#3ddc84; --red:#ff5d5d;
+  --blue:#9cc2ff; --blueBg:rgba(16,36,74,.9);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; height:100%; background:#05060a; color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+button{font-family:inherit; color:inherit; cursor:pointer; touch-action:manipulation}
+input{ -webkit-user-select:auto; user-select:auto }
+.hidden{display:none !important}
+
+#app{position:relative; height:100vh; height:100dvh; max-width:520px; margin:0 auto; display:flex; flex-direction:column;
+  background:linear-gradient(180deg,#0b0e15 0%, #090b10 100%);
+  padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); overflow:hidden}
+
+/* ── 상단 바 ── */
+.topbar{display:flex; align-items:center; gap:5px; height:42px; padding:0 10px; flex:0 0 auto}
+.pro-badge{font-size:10.5px; font-weight:800; letter-spacing:.6px; color:var(--amber); border:1px solid var(--amber);
+  border-radius:6px; padding:2px 7px; background:rgba(245,182,63,.08)}
+.ver{font-size:9.5px; color:var(--dim); letter-spacing:.3px}
+.grow{flex:1}
+.tb-btn{height:27px; padding:0 8px; border-radius:8px; background:var(--panel); border:1px solid var(--line);
+  color:#cdd4e2; font-size:10.5px; display:flex; align-items:center; gap:3px; white-space:nowrap}
+.tb-btn.on{border-color:var(--amber); color:var(--amber2); background:rgba(245,182,63,.12)}
+.raw-pill{font-family:var(--mono); font-size:10px; color:var(--sub); letter-spacing:.2px; white-space:nowrap; margin-left:2px}
+
+/* ── 6컷 칩 ── */
+.cuts{display:flex; gap:4px; padding:2px 10px 6px; flex:0 0 auto}
+.chip{flex:1; min-width:0; height:28px; border-radius:999px; border:1px solid var(--line); background:var(--panel);
+  color:var(--sub); font-size:11px; display:flex; align-items:center; justify-content:center; gap:1px; padding:0 1px; white-space:nowrap}
+.chip.active{border-color:var(--amber); color:var(--amber2); font-weight:700; background:rgba(245,182,63,.14)}
+.chip .tick{font-style:normal; font-size:9px; color:var(--green); margin-left:1px; font-weight:800}
+.chip.done:not(.active){color:#c6cddb}
+
+/* ── 뷰파인더 ── */
+.vf-wrap{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 8px; position:relative}
+.vf{position:relative; border-radius:14px; overflow:hidden; background:#10141c;
+  box-shadow:0 0 0 1px #1c2230, 0 10px 30px rgba(0,0,0,.45); touch-action:manipulation}
+#video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none}
+#preview{position:absolute; inset:0; width:100%; height:100%; display:block}
+.guides{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.vf.flash::after{content:""; position:absolute; inset:0; background:#fff; animation:flash .28s ease-out forwards; pointer-events:none; z-index:30}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+
+/* 빈 상태 / 카메라 시작 패널 */
+.vf-empty{position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; padding:18px; text-align:center; background:radial-gradient(120% 90% at 50% 30%, #182031 0%, #10141c 70%)}
+.vf-empty .ico{font-size:30px; filter:grayscale(.15)}
+.vf-empty .title{font-size:13px; color:#dfe4ee; margin:0; line-height:1.5; max-width:260px}
+.vf-empty .note{font-size:10.5px; color:var(--sub); margin:2px 0 0; line-height:1.5; max-width:270px}
+.vf-empty .btns{display:flex; flex-direction:column; gap:7px; width:200px; margin-top:4px}
+.amber-btn{height:42px; padding:0 14px; border-radius:12px; border:none; background:var(--amber); color:#1a1203;
+  font-weight:800; font-size:13px; white-space:nowrap}
+.amber-btn:active{background:var(--amber2)}
+.amber-btn.sm{height:38px; font-size:12.5px}
+.ghost-btn{height:42px; padding:0 12px; border-radius:12px; background:var(--panel); border:1px solid var(--line2);
+  color:#dfe4ee; font-size:12px; white-space:nowrap}
+.ghost-btn.sm{height:38px; font-size:12.5px}
+.ghost-btn:active{background:var(--panel2)}
+
+/* pill 요소들 */
+.pill{position:absolute; z-index:6; font-size:11px; line-height:1.25; padding:5px 10px; border-radius:999px;
+  background:rgba(9,11,17,.82); border:1px solid rgba(255,255,255,.14); color:#dfe4ee; white-space:nowrap;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); font-family:inherit}
+.pill.amber{border-color:rgba(245,182,63,.75); color:var(--amber2)}
+.pill.cyan{border-color:rgba(53,211,232,.65); color:#8fe9f5}
+.pill.blue{background:var(--blueBg); border-color:rgba(94,150,240,.55); color:var(--blue)}
+.pill.red{background:rgba(46,15,18,.92); border-color:rgba(255,93,93,.65); color:#ff9a9a}
+.pill.tl{top:8px; left:8px}
+.pill.tr{top:8px; right:8px}
+.pill.bl{bottom:8px; left:8px}
+.pill.ratio{font-size:10.5px; padding:4px 9px; color:var(--sub)}
+.pill.ratio b{font-weight:600; color:var(--sub)}
+.pill.ratio i{font-style:normal; margin:0 3px; color:var(--dim)}
+.pill.ratio b.on{color:var(--amber2); font-weight:800}
+.pill.ratio:active{background:rgba(20,26,38,.95)}
+.pill.angle{top:38px; left:8px; font-size:10.5px; padding:5px 9px}
+.pill.guide{top:38px; right:8px; color:var(--sub); font-size:10.5px; padding:5px 9px}
+.pill.guide b{font-weight:600; color:var(--sub)}
+.pill.guide i{font-style:normal; margin:0 3px; color:var(--dim)}
+.pill.guide b.on{color:var(--amber2); font-weight:800}
+.pill.level{top:calc(40% - 36px); left:50%; transform:translateX(-50%); font-size:11px}
+.pill.level .st{color:var(--dim); font-size:9.5px}
+.pill.skin, .pill.mirror{position:static}
+.bl-wrap{position:absolute; left:8px; bottom:8px; z-index:6; display:flex; gap:6px}
+.pill.album-flag{top:8px; right:8px; border-color:rgba(245,182,63,.55); color:var(--amber2)}
+
+/* 체험단 6컷 체크 카드 (블로그 1:1 모드) */
+.blog-card{position:absolute; left:8px; right:8px; bottom:8px; z-index:6; background:rgba(11,14,21,.88);
+  border:1px solid var(--line); border-radius:12px; padding:9px 11px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  font-size:11px; line-height:1.55}
+.blog-card .chk-title{font-size:12px; font-weight:800; color:#f2f5fb}
+.blog-card .chk-title span{color:#cfd6e4; font-weight:600}
+.blog-card .chk-items{display:flex; flex-wrap:wrap; gap:2px 7px; margin-top:2px}
+.blog-card .chk-meta{color:var(--sub); font-size:10.5px; margin-top:2px}
+.chk-item.done{color:var(--green); font-weight:600}
+.chk-item.todo{color:var(--amber2); font-weight:600}
+
+/* 탭-투-포커스 링 */
+.focus-ring{position:absolute; z-index:7; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%;
+  border:2px solid #ffd23f; pointer-events:none; animation:focusPulse .9s ease-out forwards; box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+@keyframes focusPulse{0%{transform:scale(1.5); opacity:0}25%{transform:scale(1); opacity:1}75%{opacity:1}100%{opacity:0}}
+
+/* ── 프로 보정 다이얼 행 ── */
+.dials{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:8px 10px 4px; flex:0 0 auto}
+.dial{height:46px; border-radius:11px; background:var(--panel); border:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:0 2px; min-width:0}
+.dial small{font-size:9.5px; color:var(--sub); letter-spacing:.2px; white-space:nowrap}
+.dial b{font-size:12.5px; color:#e9edf5; font-weight:700; letter-spacing:.2px; white-space:nowrap}
+.dial.alter small{color:var(--amber2)}
+.dial.alter b{color:var(--amber2)}
+.dial:active{background:var(--panel2)}
+
+/* ── 5개 모드 행 ── */
+.modes{display:flex; padding:0 4px; flex:0 0 auto}
+.mode{flex:1; background:none; border:none; color:var(--sub); font-size:11.5px; height:42px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; white-space:nowrap; padding:0}
+.mode .dot{width:5px; height:5px; border-radius:50%; background:transparent}
+.mode.active{color:var(--amber2); font-weight:800}
+.mode.active .dot{background:var(--amber)}
+
+/* ── 하단 바 ── */
+.bottombar{height:84px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:0 28px 4px}
+.gbtn{position:relative; width:52px; height:48px; border-radius:13px; background:var(--panel); border:1px solid var(--line2);
+  display:flex; align-items:center; justify-content:center; padding:0}
+.gbtn:active{background:var(--panel2)}
+.gallery-btn .cnt{font-size:13.5px; font-weight:800; color:#e3e8f2; letter-spacing:.2px}
+.gallery-btn .chk-dot{position:absolute; top:-6px; right:-6px; width:18px; height:18px; border-radius:50%;
+  background:#10351f; color:var(--green); border:1px solid rgba(61,220,132,.55); font-size:10px; font-weight:800;
+  display:flex; align-items:center; justify-content:center}
+.gallery-btn.all-done{border-color:rgba(61,220,132,.65)}
+.hist-btn{width:58px; padding:4px}
+#histMini{width:48px; height:32px; display:block}
+.shutter{width:68px; height:68px; border-radius:50%; border:3px solid #fff; background:transparent; padding:4px;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px rgba(255,255,255,.10), 0 4px 18px rgba(0,0,0,.5)}
+.shutter span{display:block; width:100%; height:100%; border-radius:50%; background:#fff; transition:transform .08s}
+.shutter:active span{transform:scale(.88)}
+
+/* 히스토그램 팝오버 */
+.hist-pop{position:absolute; right:10px; bottom:calc(96px + env(safe-area-inset-bottom)); z-index:95; width:282px;
+  background:#10131b; border:1px solid var(--line2); border-radius:14px; padding:10px 12px; display:none; box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.hist-pop.show{display:block}
+#histBig{width:100%; height:88px; display:block}
+.hist-info{font-size:11px; color:var(--sub); margin-top:4px; line-height:1.5}
+.hist-info b{color:var(--amber2)}
+
+/* 토스트 */
+.toast{position:absolute; left:50%; bottom:calc(150px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:300;
+  background:rgba(14,17,25,.96); border:1px solid var(--line2); color:#eef1f7; font-size:12px; padding:8px 14px;
+  border-radius:999px; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis; pointer-events:none;
+  opacity:0; transition:opacity .18s; box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.toast.show{opacity:1}
+
+/* ── 보정 시트 ── */
+.backdrop{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:110}
+.sheet{position:fixed; left:50%; bottom:0; width:min(520px,100%); transform:translate(-50%, 110%); transition:transform .22s ease;
+  background:#10131b; border:1px solid var(--line); border-bottom:none; border-radius:18px 18px 0 0; z-index:120;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet.open{transform:translate(-50%, 0)}
+.sheet header{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
+.sheet header h3{margin:0; font-size:13.5px; font-weight:800}
+.sheet .ds-close{background:var(--panel); border:1px solid var(--line); color:var(--sub); width:28px; height:28px; border-radius:50%; font-size:12px}
+.ds-val{display:flex; align-items:baseline; gap:8px; margin:4px 0 4px}
+.ds-val b{font-size:24px; color:var(--amber2); font-weight:800}
+.ds-val span{font-size:10.5px; color:var(--sub)}
+#dsRange{width:100%; accent-color:var(--amber); height:30px}
+.ds-presets{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px}
+.ds-presets button{height:32px; padding:0 11px; border-radius:999px; background:var(--panel); border:1px solid var(--line);
+  color:#cdd4e2; font-size:11.5px}
+.ds-presets button.on{border-color:var(--amber); color:var(--amber2); font-weight:700; background:rgba(245,182,63,.12)}
+.ds-foot{display:flex; gap:8px}
+.ds-foot .ghost-btn{flex:0 0 auto}
+.ds-foot .amber-btn{flex:1}
+
+/* ── 후기 마무리 편집기 ── */
+.editor{position:fixed; inset:0; z-index:150; max-width:520px; margin:0 auto; background:var(--bg); display:none; flex-direction:column;
+  padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom)}
+.editor.open{display:flex}
+.ed-head{display:flex; align-items:center; justify-content:space-between; height:46px; padding:0 10px; flex:0 0 auto}
+.ed-head h2{font-size:13.5px; margin:0; font-weight:800; letter-spacing:.1px}
+.ed-close, .ed-undo{height:30px; padding:0 10px; border-radius:9px; background:var(--panel); border:1px solid var(--line); color:#cdd4e2; font-size:11.5px}
+.ed-undo:disabled{opacity:.4}
+.chk-card{margin:4px 10px 2px; padding:9px 12px; background:#131722; border:1px solid var(--line); border-radius:12px; font-size:11.5px; flex:0 0 auto}
+.chk-card .chk-title{font-size:12.5px; font-weight:800}
+.chk-card .chk-title span{font-weight:600; color:#cfd6e4}
+.chk-card .chk-items{display:flex; flex-wrap:wrap; gap:2px 8px; margin-top:3px}
+.chk-card .chk-meta{color:var(--sub); font-size:10.5px; margin-top:3px}
+.ed-thumbs{display:flex; gap:6px; padding:8px 10px 6px; overflow-x:auto; flex:0 0 auto; min-height:70px; align-items:center}
+.ed-thumbs .empty{font-size:11px; color:var(--sub); padding:0 4px}
+.thumb{position:relative; width:54px; height:54px; border-radius:10px; overflow:hidden; flex:0 0 54px; border:2px solid transparent; background:#151a24; padding:0}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.thumb.sel{border-color:var(--amber)}
+.thumb .tl{position:absolute; left:0; right:0; bottom:0; font-size:8.5px; text-align:center; background:rgba(0,0,0,.62); color:#e5e9f2; padding:1px 0; line-height:1.3}
+.ed-stage{position:relative; flex:1; min-height:120px; margin:0 10px; border-radius:12px; background:#0d1017; border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; overflow:hidden}
+#edCanvas{max-width:100%; max-height:100%; display:block; touch-action:none; cursor:crosshair}
+.ed-empty{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px; text-align:center; color:var(--sub); font-size:11.5px; line-height:1.55}
+.ed-pill{position:absolute; top:8px; z-index:4; font-size:10.5px; padding:5px 9px; border-radius:999px; background:rgba(9,11,17,.85);
+  border:1px solid rgba(255,255,255,.16); color:#dfe4ee; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.ed-pill.cmp{left:8px}
+.ed-pill.cmp.on{border-color:var(--cyan); color:#8fe9f5; background:rgba(10,34,42,.9)}
+.ed-pill.info{right:8px; pointer-events:none; max-width:58%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ed-tools{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:8px 10px 2px; flex:0 0 auto}
+.ed-tool{height:44px; border-radius:10px; background:var(--panel); border:1px solid var(--line); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1px; padding:0 2px}
+.ed-tool small{font-size:9.5px; color:var(--sub); white-space:nowrap}
+.ed-tool b{font-size:12px; color:var(--amber2); font-weight:700; white-space:nowrap}
+.ed-tool.off b{color:var(--dim)}
+.ed-tool.off small{color:var(--dim)}
+.ed-blur-row{display:flex; align-items:center; gap:8px; padding:5px 10px 2px; flex:0 0 auto}
+.seg{display:flex; background:var(--panel); border:1px solid var(--line); border-radius:9px; overflow:hidden; flex:0 0 auto}
+.seg button{background:none; border:none; color:var(--sub); font-size:11px; padding:6px 10px}
+.seg button.on{background:rgba(245,182,63,.18); color:var(--amber2); font-weight:700}
+.brush{flex:1; display:flex; align-items:center; gap:6px; font-size:10.5px; color:var(--sub); min-width:0}
+.brush input{flex:1; min-width:0; accent-color:var(--amber); height:24px}
+.brush span{color:var(--amber2); font-weight:700; font-size:10.5px; width:34px; text-align:right}
+.ed-actions{display:flex; gap:6px; padding:6px 10px 10px; flex:0 0 auto}
+.ed-actions .amber-btn{flex:1}
+.ed-actions .ghost-btn{flex:0 0 auto; padding:0 10px}

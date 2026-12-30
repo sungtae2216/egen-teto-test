@@ -1,0 +1,17 @@
+{
+  "name": "리뷰캠 PRO · 체험단 매장방문 카메라",
+  "short_name": "리뷰캠 PRO",
+  "description": "매장 방문 체험단 후기를 매거진 퀄리티로. 외관 수직 가이드·2축 수평계, 음식 45°/90° 각도계와 노란조명 보정, 메뉴판 정렬, 셀카 피부톤, 블로그 1:1 안전영역, 체험단 필수 6컷 체크, 손님 얼굴 터치 블러, EXIF 제거 1080px 저장.",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0d13",
+  "theme_color": "#0b0d13",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

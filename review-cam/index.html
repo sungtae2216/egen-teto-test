@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리뷰캠 PRO V1.0 · 체험단 매장방문 카메라</title>
+<meta name="description" content="매장 방문 체험단 후기를 매거진 퀄리티로. 외관 수직 가이드·2축 수평계, 음식 45°/90° 각도계와 노란조명 보정, 메뉴판 정렬, 셀카 피부톤, 블로그 1:1 안전영역, 체험단 필수 6컷 체크, 손님 얼굴 터치 블러, EXIF 제거 1080px 저장.">
+<meta name="theme-color" content="#0b0d13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="리뷰캠 PRO">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <span class="pro-badge">PRO</span>
+    <span class="ver">V1.0</span>
+    <span class="grow"></span>
+    <button id="btnSensor" class="tb-btn" title="수평 자동 안내 · 기기 센서 권한" aria-label="수평 자동 안내">수평</button>
+    <button id="btnAlbum" class="tb-btn" title="사진 불러오기(앨범)" aria-label="사진 불러오기(앨범)">앨범</button>
+    <button id="btnFlip" class="tb-btn" title="전면·후면 카메라 전환" aria-label="전면·후면 카메라 전환">전환</button>
+    <span id="rawPill" class="raw-pill">RAW·4:3·1x</span>
+  </header>
+
+  <nav class="cuts" id="cutRow" aria-label="체험단 필수 6컷"></nav>
+
+  <main class="vf-wrap" id="vfWrap">
+    <div class="vf" id="vf">
+      <video id="video" playsinline autoplay muted></video>
+      <canvas id="preview" aria-label="실시간 보정 미리보기"></canvas>
+
+      <div class="vf-empty hidden" id="camPanel"></div>
+
+      <svg id="guides" class="guides" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+
+      <button id="ratioPill" class="pill ratio tl" aria-label="촬영 비율 변경">비율: <b data-r="1:1">1:1</b><i>·</i><b data-r="4:3">4:3</b><i>·</i><b data-r="16:9">16:9</b></button>
+      <button id="anglePill" class="pill amber angle hidden">현재 각도 45° · 음식 최적!</button>
+      <button id="guidePill" class="pill guide tr hidden">삼각구도 · 대각선 · 원형 45° · 90° 탑뷰</button>
+      <button id="levelPill" class="pill cyan level hidden">수평 0.0° · 기울기 0°</button>
+      <button id="clipBadge" class="pill red clip bl hidden">간판 빛번짐 -0.3EV 추천</button>
+      <button id="wbPill" class="pill blue wb bl hidden">노란조명 자동 보정 (WB -400K)</button>
+      <button id="menuPill" class="pill amber menu bl hidden">문서 선명·대비 프리셋</button>
+      <div class="bl-wrap hidden" id="selfiePills">
+        <button id="skinPill" class="pill amber skin">피부톤 보정 프리셋</button>
+        <button id="mirrorPill" class="pill cyan mirror">좌우반전 ON</button>
+      </div>
+      <div id="blogCard" class="blog-card hidden"></div>
+      <button id="albumFlag" class="pill album-flag tr hidden" aria-label="앨범 사진 닫고 카메라로">앨범 사진 · ✕</button>
+      <div id="focusRing" class="focus-ring hidden"></div>
+    </div>
+  </main>
+
+  <section class="dials" id="dialRow" aria-label="프로 보정 다이얼"></section>
+  <nav class="modes" id="modeRow" aria-label="촬영 모드"></nav>
+
+  <footer class="bottombar">
+    <button id="btnGallery" class="gbtn gallery-btn" aria-label="갤러리 · 후기 마무리 편집기 열기">
+      <span class="chk-dot">✓</span><span class="cnt" id="cutCount">0/6</span>
+    </button>
+    <button id="btnShutter" class="shutter" aria-label="촬영"><span></span></button>
+    <button id="btnHist" class="gbtn hist-btn" aria-label="히스토그램 크게 보기"><canvas id="histMini" width="112" height="44"></canvas></button>
+  </footer>
+
+  <div id="histPop" class="hist-pop" role="dialog" aria-label="히스토그램 상세">
+    <canvas id="histBig" width="520" height="176"></canvas>
+    <div id="histInfo" class="hist-info"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- 프로 보정 다이얼 시트 -->
+<div id="sheetBack" class="backdrop hidden"></div>
+<section id="dialSheet" class="sheet" role="dialog" aria-label="프로 보정">
+  <header>
+    <h3 id="dsTitle">노출 (EV)</h3>
+    <button id="dsClose" class="ds-close" aria-label="닫기">✕</button>
+  </header>
+  <div class="ds-val"><b id="dsValue">0.0</b><span id="dsHint">-1.0 ~ +1.0</span></div>
+  <input type="range" id="dsRange" min="-1" max="1" step="0.1" value="0">
+  <div class="ds-presets" id="dsPresets"></div>
+  <div class="ds-foot">
+    <button id="dsReset" class="ghost-btn">기본값</button>
+    <button id="dsDone" class="amber-btn">완료</button>
+  </div>
+</section>
+
+<!-- 후기 마무리 편집기 -->
+<section id="editor" class="editor" role="dialog" aria-label="후기 마무리 편집기">
+  <header class="ed-head">
+    <button id="edClose" class="ed-close">✕ 닫기</button>
+    <h2>후기 마무리 편집기</h2>
+    <button id="edUndo" class="ed-undo" disabled>↶ 되돌리기</button>
+  </header>
+  <div class="chk-card" id="edCheckCard"></div>
+  <div class="ed-thumbs" id="edThumbs"></div>
+  <div class="ed-stage" id="edStage">
+    <canvas id="edCanvas" aria-label="사진 편집 캔버스"></canvas>
+    <div class="ed-empty" id="edEmpty"></div>
+    <button id="edCompare" class="ed-pill cmp">전/후 비교</button>
+    <div id="edSpotInfo" class="ed-pill info">터치해서 손님 얼굴 블러</div>
+  </div>
+  <div class="ed-tools" id="edTools">
+    <button class="ed-tool" id="edToolBlur" data-on="1"><small>블러 터치</small><b>켜짐</b></button>
+    <button class="ed-tool" id="edToolExif" data-on="1"><small>EXIF 제거</small><b>제거</b></button>
+    <button class="ed-tool" id="edToolSize"><small>크기</small><b>1080px</b></button>
+    <button class="ed-tool" id="edToolBatch"><small>일괄저장</small><b>0장</b></button>
+  </div>
+  <div class="ed-blur-row">
+    <div class="seg" id="edBlurType"><button data-type="gaussian" class="on">가우시안</button><button data-type="mosaic">모자이크</button></div>
+    <label class="brush">굵기<input type="range" id="edBrush" min="18" max="120" value="60"><span id="edBrushVal">60px</span></label>
+  </div>
+  <div class="ed-actions">
+    <button id="edSave" class="amber-btn">1080px 저장</button>
+    <button id="edShare" class="ghost-btn">공유</button>
+    <button id="edZip" class="ghost-btn">전체 ZIP</button>
+  </div>
+</section>
+
+<input type="file" id="albumInput" accept="image/*" hidden>
+<script src="./app.js"></script>
+</body>
+</html>
