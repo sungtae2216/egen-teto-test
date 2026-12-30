@@ -17,7 +17,8 @@ input{ -webkit-user-select:auto; user-select:auto }
 
 #app{position:relative; height:100vh; height:100dvh; max-width:520px; margin:0 auto; display:flex; flex-direction:column;
   background:linear-gradient(180deg,#0b0e15 0%, #090b10 100%);
-  padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); overflow:hidden}
+  padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
+  padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right); overflow:hidden}
 
 /* ── 상단 바 ── */
 .topbar{display:flex; align-items:center; gap:5px; height:42px; padding:0 10px; flex:0 0 auto}
