@@ -3,8 +3,8 @@ const CACHE = "reviewnote-v1.1.0";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=1.1",
+  "./app.js?v=1.1",
   "./manifest.webmanifest",
   "./version.json",
   "./icons/icon-192.png",
