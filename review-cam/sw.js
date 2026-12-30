@@ -1,5 +1,5 @@
-/* 리뷰캠 PRO V1.0 서비스워커 — 앱 껍데기 오프라인 캐시, 버전 파일은 항상 네트워크 우선 */
-const CACHE = "reviewcam-v1.0.0";
+/* 리뷰캠 PRO V2.0 서비스워커 — 앱 껍데기 오프라인 캐시, 버전 파일은 항상 네트워크 우선 */
+const CACHE = "reviewcam-v2.0.0";
 const ASSETS = [
   "./",
   "./index.html",

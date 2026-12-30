@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>리뷰캠 PRO V1.0 · 체험단 매장방문 카메라</title>
-<meta name="description" content="매장 방문 체험단 후기를 매거진 퀄리티로. 외관 수직 가이드·2축 수평계, 음식 45°/90° 각도계와 노란조명 보정, 메뉴판 정렬, 셀카 피부톤, 블로그 1:1 안전영역, 체험단 필수 6컷 체크, 손님 얼굴 터치 블러, EXIF 제거 1080px 저장.">
-<meta name="theme-color" content="#0b0d13">
+<title>리뷰캠 PRO V2.0 · 체험단 매장방문 카메라</title>
+<meta name="description" content="진짜 아이폰 카메라처럼 풀스크린 뷰파인더. 모드·구도 20종(전문 18종)·비율·보정 시트, 노란조명 WB 보정, 수평계, 히스토그램, 체험단 6컷 체크, 손님 얼굴 터치 블러, EXIF 제거 1080px 저장.">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,78 +18,74 @@
 </head>
 <body>
 <div id="app">
-  <header class="topbar">
-    <span class="pro-badge">PRO</span>
-    <span class="ver">V1.0</span>
-    <span class="grow"></span>
-    <button id="btnSensor" class="tb-btn" title="수평 자동 안내 · 기기 센서 권한" aria-label="수평 자동 안내">수평</button>
-    <button id="btnAlbum" class="tb-btn" title="사진 불러오기(앨범)" aria-label="사진 불러오기(앨범)">앨범</button>
-    <button id="btnFlip" class="tb-btn" title="전면·후면 카메라 전환" aria-label="전면·후면 카메라 전환">전환</button>
-    <span id="rawPill" class="raw-pill">RAW·4:3·1x</span>
-  </header>
 
-  <nav class="cuts" id="cutRow" aria-label="체험단 필수 6컷"></nav>
-
-  <main class="vf-wrap" id="vfWrap">
-    <div class="vf" id="vf">
-      <video id="video" playsinline autoplay muted></video>
-      <canvas id="preview" aria-label="실시간 보정 미리보기"></canvas>
-
-      <div class="vf-empty hidden" id="camPanel"></div>
-
-      <svg id="guides" class="guides" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
-
-      <button id="ratioPill" class="pill ratio tl" aria-label="촬영 비율 변경">비율: <b data-r="1:1">1:1</b><i>·</i><b data-r="4:3">4:3</b><i>·</i><b data-r="16:9">16:9</b></button>
-      <button id="anglePill" class="pill amber angle hidden">현재 각도 45° · 음식 최적!</button>
-      <button id="guidePill" class="pill guide tr hidden">삼각구도 · 대각선 · 원형 45° · 90° 탑뷰</button>
-      <button id="levelPill" class="pill cyan level hidden">수평 0.0° · 기울기 0°</button>
-      <button id="clipBadge" class="pill red clip bl hidden">간판 빛번짐 -0.3EV 추천</button>
-      <button id="wbPill" class="pill blue wb bl hidden">노란조명 자동 보정 (WB -400K)</button>
-      <button id="menuPill" class="pill amber menu bl hidden">문서 선명·대비 프리셋</button>
-      <div class="bl-wrap hidden" id="selfiePills">
-        <button id="skinPill" class="pill amber skin">피부톤 보정 프리셋</button>
-        <button id="mirrorPill" class="pill cyan mirror">좌우반전 ON</button>
-      </div>
-      <div id="blogCard" class="blog-card hidden"></div>
-      <button id="albumFlag" class="pill album-flag tr hidden" aria-label="앨범 사진 닫고 카메라로">앨범 사진 · ✕</button>
-      <div id="focusRing" class="focus-ring hidden"></div>
-    </div>
+  <!-- ① 100dvh 풀스크린 뷰파인더 -->
+  <main id="stage" aria-label="풀스크린 뷰파인더">
+    <video id="video" class="media" playsinline autoplay muted></video>
+    <img id="albumImg" class="media hidden" alt="앨범에서 불러온 사진">
+    <div id="wbTint" aria-hidden="true"></div>
+    <svg id="guides" class="guides" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <div id="focusRing" class="focus-ring hidden"></div>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div id="camPanel" class="cam-panel hidden"></div>
   </main>
 
-  <section class="dials" id="dialRow" aria-label="프로 보정 다이얼"></section>
-  <nav class="modes" id="modeRow" aria-label="촬영 모드"></nav>
-
-  <footer class="bottombar">
-    <button id="btnGallery" class="gbtn gallery-btn" aria-label="갤러리 · 후기 마무리 편집기 열기">
-      <span class="chk-dot">✓</span><span class="cnt" id="cutCount">0/6</span>
+  <!-- ② 상단 투명 플로팅 바 -->
+  <header id="topBar" class="float-bar top" aria-label="촬영 설정">
+    <button id="btnMode" class="tb-btn" aria-haspopup="dialog" aria-label="촬영 모드 선택"><span id="modeLabel" class="lbl">매장</span><i class="car">▾</i></button>
+    <button id="btnGuide" class="tb-btn" aria-haspopup="dialog" aria-label="구도 가이드 선택"><span id="guideLabel" class="lbl">수직기둥</span><i class="car">▾</i></button>
+    <button id="btnRatio" class="tb-btn" aria-haspopup="dialog" aria-label="촬영 비율 선택"><span id="ratioLabel" class="lbl">전체</span><i class="car">▾</i></button>
+    <span class="grow"></span>
+    <button id="btnLevel" class="icon-btn" aria-label="수평계" aria-pressed="false" title="수평계 ON/OFF">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h6.4M14.6 12H21"/><circle cx="12" cy="12" r="2.6"/><path d="M6 6.5h12" opacity=".45"/></svg>
     </button>
-    <button id="btnShutter" class="shutter" aria-label="촬영"><span></span></button>
-    <button id="btnHist" class="gbtn hist-btn" aria-label="히스토그램 크게 보기"><canvas id="histMini" width="112" height="44"></canvas></button>
+    <button id="btnAlbum" class="icon-btn" aria-label="앨범에서 사진 불러오기" title="앨범">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.2" cy="10" r="1.4"/><path d="M4.5 17l4.6-3.8 3.6 2.8 3-2.1 3.8 3.1"/></svg>
+    </button>
+  </header>
+
+  <button id="albumChip" class="album-chip hidden" aria-label="앨범 사진 닫고 카메라로">앨범 사진 · ✕</button>
+
+  <!-- ③ 하단 투명 플로팅 바 -->
+  <footer id="bottomBar" class="float-bar bottom" aria-label="촬영">
+    <div class="chip-row">
+      <button id="btnCuts" class="chip" aria-haspopup="dialog" aria-label="체험단 6컷 체크"><b id="cutCount">0/6</b> 컷 <span id="curCut" class="sub">외관</span><i class="car">▾</i></button>
+      <button id="btnAdjust" class="chip" aria-haspopup="dialog" aria-label="보정">보정</button>
+      <button id="btnCompare" class="chip" aria-pressed="false" aria-label="보정 전후 비교">전/후</button>
+      <button id="btnHist" class="chip hist-chip" aria-haspopup="dialog" aria-label="히스토그램 상세"><canvas id="histMini" width="112" height="40"></canvas></button>
+    </div>
+    <div class="shutter-row">
+      <button id="btnGallery" class="round-btn gallery-btn" aria-label="갤러리 · 후기 마무리 편집기 열기">
+        <span id="galThumb" class="gal-thumb"></span>
+        <svg id="galIcon" class="gal-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.4" cy="9.4" r="1.6"/><path d="M4 17.5l4.8-4 3.6 2.9 3.2-2.4 4.4 3.6"/></svg>
+      </button>
+      <button id="btnShutter" class="shutter" aria-label="촬영"><span></span></button>
+      <button id="btnFlip" class="round-btn flip-btn" aria-label="전면·후면 카메라 전환" title="전면·후면 전환">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5A8 8 0 0 1 18 5l2 2.4"/><path d="M20 3.6V7.4h-3.8"/><path d="M19.5 14.5A8 8 0 0 1 6 19l-2-2.4"/><path d="M4 20.4v-3.8h3.8"/></svg>
+      </button>
+    </div>
   </footer>
 
-  <div id="histPop" class="hist-pop" role="dialog" aria-label="히스토그램 상세">
-    <canvas id="histBig" width="520" height="176"></canvas>
-    <div id="histInfo" class="hist-info"></div>
-  </div>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-</div>
 
-<!-- 프로 보정 다이얼 시트 -->
-<div id="sheetBack" class="backdrop hidden"></div>
-<section id="dialSheet" class="sheet" role="dialog" aria-label="프로 보정">
-  <header>
-    <h3 id="dsTitle">노출 (EV)</h3>
-    <button id="dsClose" class="ds-close" aria-label="닫기">✕</button>
-  </header>
-  <div class="ds-val"><b id="dsValue">0.0</b><span id="dsHint">-1.0 ~ +1.0</span></div>
-  <input type="range" id="dsRange" min="-1" max="1" step="0.1" value="0">
-  <div class="ds-presets" id="dsPresets"></div>
-  <div class="ds-foot">
-    <button id="dsReset" class="ghost-btn">기본값</button>
-    <button id="dsDone" class="amber-btn">완료</button>
+  <!-- ④ 공용 반투명 시트 (모드·구도·비율·6컷·보정) -->
+  <div id="sheetBack" class="sheet-back hidden"></div>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="선택" aria-hidden="true">
+    <header class="sheet-head">
+      <span class="grab" aria-hidden="true"></span>
+      <h3 id="sheetTitle">선택</h3>
+      <button id="sheetClose" class="sheet-close" aria-label="닫기">✕</button>
+    </header>
+    <div id="sheetBody" class="sheet-body"></div>
+  </section>
+
+  <!-- ⑤ 히스토그램 팝오버 -->
+  <div id="histPop" class="hist-pop" role="dialog" aria-label="히스토그램 상세">
+    <canvas id="histBig" width="420" height="150"></canvas>
+    <div id="histInfo" class="hist-info"></div>
+    <button id="histFix" class="hist-fix hidden">빛번짐 보정 · EV -0.3 적용</button>
   </div>
-</section>
+</div>
 
 <!-- 후기 마무리 편집기 -->
 <section id="editor" class="editor" role="dialog" aria-label="후기 마무리 편집기">
