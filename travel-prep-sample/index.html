@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-EEob3yHSI6Ol8CNDS4d7SjAdL2c6g67hhupy52eJMXE='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net 'wasm-unsafe-eval' 'unsafe-eval' 'sha256-AF6/Fyb0QWLlK6n0Tdkv9gmJyCsDtYuK/3ArK7l1GSw='; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; font-src https://cdn.jsdelivr.net/npm/pretendard@1.3.9/ https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net; img-src 'self' blob: https://tile.openstreetmap.org https://tile.openstreetmap.de https://unpkg.com/leaflet@1.9.4/dist/ data: https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.pstatic.net https://search.pstatic.net https://*.naver.net; media-src 'self'; manifest-src 'self'; worker-src blob:; child-src blob:; connect-src 'self' https://nominatim.openstreetmap.org https://dapi.kakao.com https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://field-manager-sync-default-rtdb.asia-southeast1.firebasedatabase.app https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://router.project-osrm.org https://routing.openstreetmap.de https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://field-manager-sync.firebaseapp.com https://www.gstatic.com https://apis.google.com https://content.googleapis.com https://travel-naver-proxy.vercel.app; frame-src https://field-manager-sync.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#eef5fd">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8283,6 +8283,22 @@ html.v27-dark .v1045-ex-alb { background: #22314d; border-color: #3b5b8a; color:
 .v1045-pe-status:empty { display: none; }
 .v1045-pe-acts { display: grid; grid-template-columns: 1.2fr 1fr 0.8fr; gap: 6px; }
 .v1045-pe-acts .px-btn { min-height: 44px; }
+
+/* ---------- 9) (#32582) iOS 키보드가 올라와도 [경비에 저장] 바가 입력칸을 덮지 않게 — sticky 해제(스크롤 맨 아래 일반 블록) · 날짜|시간 간격 ---------- */
+#v1044-receipt-modal .v1044-rc-fields .v1044-rc-actions {
+  position: static; bottom: auto; left: auto; right: auto; z-index: auto;
+  margin: 12px 0 0; padding: 12px 0 calc(8px + env(safe-area-inset-bottom));
+  background: transparent; border-top: 1px solid rgba(15, 30, 60, 0.08); box-shadow: none;
+}
+#v1044-receipt-modal .modal-panel.v1044-rc-panel { scroll-padding-top: 56px; scroll-padding-bottom: 120px; }
+#v1044-receipt-modal .v1044-rc-fields .field,
+#v1044-receipt-modal .v1044-rc-fields .input { scroll-margin-top: 64px; scroll-margin-bottom: 110px; }
+#v1044-receipt-modal .v1044-rc-row2 { gap: 10px; }
+#v1044-receipt-modal .v1044-rc-row2 > .field { min-width: 0; }
+#v1044-receipt-modal .v1044-rc-row2 .input { min-width: 0; width: 100%; box-sizing: border-box; }
+.v1045-pe-row2 { gap: 10px; }
+.v1045-pe-row2 > .field { min-width: 0; }
+.v1045-pe-row2 .input { min-width: 0; width: 100%; box-sizing: border-box; }
 </style>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
@@ -15422,7 +15438,7 @@ var TripStore = (function () {
   /* ---------- v7: 전용 설정 (버전·업데이트 / 백업 · 복원 / BGM / 여행 정보) ---------- */
   var APP_VERSION = 'v10.45';
   var APP_VERSION_DATE = '2026-12-30';
-  var APP_VERSION_TIME = '14:49';
+  var APP_VERSION_TIME = '15:25';
   var APP_VERSION_STAMP = APP_VERSION + ' · ' + APP_VERSION_DATE + ' ' + APP_VERSION_TIME;
   var SETTINGS_KEY = BASE + 'settings';
   var BGM_DEFAULT_VOLUME = 45;
@@ -48668,6 +48684,7 @@ function initV10391() {
   var V1045_GP = { calls: 0, lastError: '', seq: 0, pendingKey: '' };
   var V1045_PHOTO = { seq: 0, pending: null };
   var V1045_AN_T = 0;
+  var V1045_FOCUS_T = 0;
   var V1045_TOAST_T = 0;
   var V1045_ALB = { editId: '', groupInit: false };
   var V1045_RECEIPT_KW = ['영수증', '합계', '총액', '총 금액', '결제', '승인', '신용카드', '체크카드', '카드번호', '사업자',
@@ -49336,10 +49353,7 @@ function initV10391() {
         v1045SyncReceiptModalMode(p);
         var seq = (V1045_PHOTO.seq += 1);
         V1044_OCR.busy = true;
-        v1044OcrWorker().then(function (w) {
-          if (seq !== V1045_PHOTO.seq) { return null; }
-          return w.recognize(res.src);
-        }).then(function (r) {
+        v1045RunOcr(res.src, seq).then(function (r) {
           if (seq !== V1045_PHOTO.seq || !r) { return; }
           V1044_OCR.busy = false;
           var text = (r.data && r.data.text) || '';
@@ -49395,10 +49409,7 @@ function initV10391() {
     V1045_PHOTO.pending = p;
     v1045ShowAnalyzing(true);
     V1044_OCR.busy = true;
-    v1044OcrWorker().then(function (w) {
-      if (seq !== V1045_PHOTO.seq) { return null; }
-      return w.recognize(p.src);
-    }).then(function (r) {
+    v1045RunOcr(p.src, seq).then(function (r) {
       if (seq !== V1045_PHOTO.seq) { return; }
       V1044_OCR.busy = false;
       V1044_OCR.lastText = (r && r.data && r.data.text) || '';
@@ -49628,6 +49639,17 @@ function initV10391() {
       if (t.closest('#v1045-cam-shot')) { var cs1 = byId('v1045-cam-shot-input'); if (cs1) { try { cs1.click(); } catch (e0) { /* 무시 */ } } return; }
       if (t.closest('#v1045-cam-album')) { var cs2 = byId('v1045-cam-album-input'); if (cs2) { try { cs2.click(); } catch (e0) { /* 무시 */ } } return; }
     }, false);
+    /* (#32582) 영수증/수동입력 카드 안 인풋 포커스(iOS 키보드) → 포커스 칸을 스크롤 영역 가운데로 자연스럽게 */
+    doc.addEventListener('focusin', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest || !t.matches) { return; }
+      if (!t.matches('input, select, textarea')) { return; }
+      if (!t.closest('#v1044-receipt-modal .v1044-rc-panel')) { return; }
+      clearTimeout(V1045_FOCUS_T);
+      V1045_FOCUS_T = setTimeout(function () {
+        try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e0) { /* 무시 */ }
+      }, 320);
+    }, true);
     /* 모달 바깥(배경) 탭 → 사진 수정 모달 닫기 */
     var pm = byId('v1045-photo-modal');
     if (pm) {
@@ -49647,6 +49669,193 @@ function initV10391() {
     bind('v1045-ex-alb-input', 'expense');
     bind('v1045-rc-cam-input', 'expense');
     bind('v1045-rc-alb-input', 'expense');
+  }
+
+  /* ------------------------------ v10.45 (#32560): 영수증 OCR 전처리 · 파서 3중 개선 ------------------------------ */
+  /* ① OCR 전 Canvas 전처리 — 그레이스케일 → 국소 배경(박스 평균) 차감으로 조명 불균일 완화 → 상하 10% 컷 고대비 스트레칭 */
+  function v1045PreprocessImage(src, cb) {
+    if (!src) { cb(''); return; }
+    try {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+          if (!w0 || !h0) { cb(''); return; }
+          var sc = Math.min(1, 1100 / Math.max(w0, h0));
+          var W = Math.max(1, Math.round(w0 * sc)), H = Math.max(1, Math.round(h0 * sc));
+          var cv = doc.createElement('canvas'); cv.width = W; cv.height = H;
+          var cx = cv.getContext('2d');
+          cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, W, H);
+          cx.drawImage(img, 0, 0, W, H);
+          var im = cx.getImageData(0, 0, W, H), d = im.data, n = W * H;
+          var gray = new Uint8Array(n);
+          for (var i = 0, p = 0; i < n; i += 1, p += 4) { gray[i] = (d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114) | 0; }
+          var iw = W + 1, integ = new Float64Array(iw * (H + 1));
+          for (var y = 0; y < H; y += 1) {
+            var rs = 0;
+            for (var x = 0; x < W; x += 1) { rs += gray[y * W + x]; integ[(y + 1) * iw + (x + 1)] = integ[y * iw + (x + 1)] + rs; }
+          }
+          var rad = Math.max(10, Math.round(Math.min(W, H) / 12));
+          var hist = new Uint32Array(256), vals = new Uint8Array(n);
+          for (var y2 = 0; y2 < H; y2 += 1) {
+            var y0 = Math.max(0, y2 - rad), y1 = Math.min(H - 1, y2 + rad);
+            for (var x2 = 0; x2 < W; x2 += 1) {
+              var x0 = Math.max(0, x2 - rad), x1 = Math.min(W - 1, x2 + rad);
+              var area = (x1 - x0 + 1) * (y1 - y0 + 1);
+              var s = integ[(y1 + 1) * iw + (x1 + 1)] - integ[y0 * iw + (x1 + 1)] - integ[(y1 + 1) * iw + x0] + integ[y0 * iw + x0];
+              var v = (gray[y2 * W + x2] - s / area) * 2.2 + 200;   /* 배경 대비 강조(감열지 비침·어두운 배경 억제) */
+              v = v < 0 ? 0 : (v > 255 ? 255 : v) | 0;
+              var idx = y2 * W + x2; vals[idx] = v; hist[v] += 1;
+            }
+          }
+          function pct(q) { var t = n * q, acc = 0; for (var k = 0; k < 256; k += 1) { acc += hist[k]; if (acc >= t) return k; } return 255; }
+          var lo = pct(0.10), hi = pct(0.92);
+          if (hi - lo < 40) { hi = Math.min(255, lo + 40); }
+          var span = Math.max(1, hi - lo);
+          for (var i2 = 0, p2 = 0; i2 < n; i2 += 1, p2 += 4) {
+            var v2 = Math.round((vals[i2] - lo) * 255 / span);
+            v2 = v2 < 0 ? 0 : (v2 > 255 ? 255 : v2);
+            d[p2] = d[p2 + 1] = d[p2 + 2] = v2; d[p2 + 3] = 255;
+          }
+          cx.putImageData(im, 0, 0);
+          cb(cv.toDataURL('image/png'));
+        } catch (e1) { cb(''); }
+      };
+      img.onerror = function () { cb(''); };
+      img.src = src;
+    } catch (e0) { cb(''); }
+  }
+  /* OCR 실행: 전처리본(실패 시 원본)으로 Tesseract recognize */
+  function v1045RunOcr(src, seq) {
+    return new Promise(function (resolve, reject) {
+      v1045PreprocessImage(src, function (pp) {
+        if (seq !== V1045_PHOTO.seq) { resolve(null); return; }
+        var use = pp || src;
+        v1044OcrWorker().then(function (w) { return w.recognize(use); }).then(resolve, function (e) { reject(e); });
+      });
+    });
+  }
+  /* ②③④ 엄격 파서 — 금액(승인번호 등 제외 줄 · 합계 우선 · 7자리 무쉼표 금지) · 상호명(사업자/대표/전화/주소 위 1~4줄) · 날짜·시간(오전/오후 12시간제 → 24시간제) */
+  function v1045ParseReceiptText(text) {
+    var raw = String(text || '').replace(/\r/g, '\n');
+    var lines = raw.split('\n').map(function (l) {
+      return l.replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim();
+    }).filter(Boolean);
+    var flat = lines.join('\n');
+
+    /* 날짜 */
+    var date = '';
+    var dm = /(20\d{2})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?/.exec(flat);
+    if (dm) {
+      var mo = Number(dm[2]), da = Number(dm[3]);
+      if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+        var cand = dm[1] + '-' + pad2(mo) + '-' + pad2(da);
+        if (validYMD(cand)) { date = cand; }
+      }
+    }
+    /* 시간 — 오전/오후 12시간제 → 24시간제 (예: 2026-12-30 오후 2:54:55 → 14:54) */
+    function v45to24(ap, hh, mm) {
+      hh = Number(hh); mm = Number(mm);
+      var a = String(ap || '').toLowerCase();
+      if ((a === '오후' || a === 'pm') && hh < 12) { hh += 12; }
+      if (hh === 12 && (a === '오전' || a === 'am')) { hh = 0; }
+      if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) { return pad2(hh) + ':' + pad2(mm); }
+      return '';
+    }
+    var time = '';
+    var dtm = /(20\d{2})\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}\s*일?\s*(?:(오전|오후|AM|PM)\s*)?(\d{1,2})\s*[:시]\s*(\d{1,2})/i.exec(flat);
+    if (dtm) { time = v45to24(dtm[1], dtm[2], dtm[3]); }
+    if (!time) {
+      var tm2 = /(오전|오후|am|pm)?\s*(\d{1,2})\s*[:시]\s*(\d{1,2})\s*분?/i.exec(flat);
+      if (tm2) { time = v45to24(tm2[1], tm2[2], tm2[3]); }
+    }
+
+    function stripDT(line) {
+      return String(line || '')
+        .replace(/(20\d{2})\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}\s*일?/g, ' ')
+        .replace(/(오전|오후|am|pm)?\s*\d{1,2}\s*[:시]\s*\d{1,2}(?:\s*[:분]\s*\d{1,2})?\s*분?/ig, ' ');
+    }
+    /* ② 승인번호|사업자|전화|카드번호|포스|주문번호|거래번호|일시|날짜|시간|TID|VAN|NO 가 들어간 줄은 금액 후보에서 무조건 제외 */
+    var exclAmountRe = /(승인\s*번호|사업자|전화|카드\s*번호|포스|주문\s*번호|거래\s*번호|일시|날짜|시간|TID|VAN|(?:^|[^A-Za-z])NO\.?(?![A-Za-z])|번호)/i;
+    /* 쉼표·점 천 단위 금액 또는 원 붙은 금액 · 7자리 이상 쉼표 없는 숫자(71172275 등) 절대 금지 · 100원~5,000,000원 */
+    function amtTokens(line) {
+      var out = [], re = /(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(원)?/g, m;
+      while ((m = re.exec(line))) {
+        var s0 = m[1];
+        var grouped = /[.,]/.test(s0);
+        var digits = s0.replace(/[.,]/g, '');
+        if (/^0\d/.test(digits)) { continue; }
+        if (!grouped && digits.length >= 7) { continue; }
+        var v = Number(digits);
+        if (!isFinite(v) || v < 100 || v > 5000000) { continue; }
+        out.push({ v: v, strong: grouped || !!m[2] });
+      }
+      return out;
+    }
+    var p1Re = /(합계\s*금액|합계금액|총\s*합계|합\s*계|총\s*액|결제\s*금액|결제금액|승인\s*금액|받을\s*금액|받은\s*금액|청구\s*금액|금액\s*합계|TOTAL)/i;
+    var total = 0;
+    /* 우선순위 1 — 합계/총액 키워드 줄 (제외 키워드 있는 줄은 무조건 제외) */
+    lines.forEach(function (ln) {
+      if (exclAmountRe.test(ln)) { return; }
+      if (!p1Re.test(ln)) { return; }
+      var arr = amtTokens(stripDT(ln)).map(function (t2) { return t2.v; });
+      if (!arr.length) { return; }
+      var v = Math.max.apply(null, arr);
+      if (v > total) { total = v; }
+    });
+    /* 우선순위 2 — 제외 키워드 없는 줄의 '원' 또는 쉼표(점) 천 단위 합리적 금액 */
+    if (!total) {
+      lines.forEach(function (ln) {
+        if (exclAmountRe.test(ln)) { return; }
+        var arr = amtTokens(stripDT(ln)).filter(function (t2) { return t2.strong; }).map(function (t2) { return t2.v; });
+        arr.forEach(function (v) { if (v > total) { total = v; } });
+      });
+    }
+
+    /* ③ 상호명 — 한글/영문 글자가 2자 이상 없는 줄(기호·구두점 '= } ;' 등) 무조건 탈락 · 사업자/대표/전화/주소 줄 바로 위 1~4줄 우선 */
+    var skipNameRe = /(영수증|receipt|합\s*계|총\s*액|총\s*금액|결제|승인|카드|현금|거스름|받은|받을|주문|매출|감사합니다|감사|전화|tel|주소|사업자|대표|번호|테이블|일시|시간|날짜|금액|수량|단가|품명|메뉴|항목|total|subtotal|vat|부가세|면세|cash|change|할부|포인트|적립|고객용|매장용|가맹점|신용카드|지불|완료|발행|약관)/i;
+    function v45cleanName(ln) {
+      return String(ln || '').replace(/\s*\d{3}-\d{2}-\d{5}\s*/g, ' ')
+        .replace(/^[\s*~•·:;\-–—=+|_[\](){}<>「」『』"'`]+|[\s*~•·:;\-–—=+|_[\](){}<>「」『』"'`]+$/g, '')
+        .replace(/\s{2,}/g, ' ').trim();
+    }
+    function v45nameOK(ln) {
+      var c = v45cleanName(ln);
+      if (!c) { return ''; }
+      var letters = c.match(/[가-힣A-Za-z]/g) || [];
+      if (letters.length < 2) { return ''; }
+      if (letters.length / c.length < 0.5) { return ''; }   /* 기호·구두점 위주('= } ;', '총 -_ a J') 탈락 */
+      var digits = c.match(/\d/g) || [];
+      if (digits.length > 3 && digits.length >= letters.length) { return ''; }   /* 사업자번호·전화번호 잔해('버후 1043605548') 탈락 */
+      if (!letters.some(function (ch) { return /[가-힣]/.test(ch); }) && (c.match(/[A-Za-z]/g) || []).length < 3) { return ''; }
+      if (/^(19|20)\d{2}\s*[-./]/.test(c)) { return ''; }
+      if (skipNameRe.test(c)) { return ''; }
+      return c.slice(0, 40);
+    }
+    var name = '';
+    var anchorIdx = -1;
+    for (var ai = 0; ai < lines.length; ai += 1) { if (/(사업자|대표|전화|주소)/.test(lines[ai])) { anchorIdx = ai; break; } }
+    if (anchorIdx > 0) {
+      for (var k = anchorIdx - 1; k >= Math.max(0, anchorIdx - 4); k -= 1) {
+        var cn = v45nameOK(lines[k]);
+        if (cn) { name = cn; break; }
+      }
+    }
+    if (!name) {
+      for (var i3 = 0; i3 < lines.length; i3 += 1) {
+        var cn2 = v45nameOK(lines[i3]);
+        if (cn2) { name = cn2; break; }
+      }
+    }
+    if (!name) { name = '영수증 지출'; }
+    var cat = v1044CatInfer(name);
+    if (cat === 'etc') { cat = v1044CatInfer(flat); }
+    var day = v1044DayForDate(date || todayYMD());
+    return {
+      ok: !!(date || total || (name && name !== '영수증 지출')), name: name, amount: total,
+      date: date, time: time, cat: cat, catLabel: v1044CatName(cat), day: day,
+      text: lines.join('\n')
+    };
   }
 
   function v1045State() {
@@ -49770,6 +49979,11 @@ function initV10391() {
         return r;
       };
     } catch (e3) { /* 무시 */ }
+    /* #32560: v1044ParseReceiptText 를 엄격 파서로 교체 (v1044 내부 호출 · __tp1044.parseReceiptText 도 새 파서로) */
+    try {
+      v1044ParseReceiptText = v1045ParseReceiptText;
+      if (window.__tp1044) { window.__tp1044.parseReceiptText = v1045ParseReceiptText; }
+    } catch (ePR) { /* 무시 */ }
     try { v1045EnsureAlbumGroupDefault(); } catch (e4) { /* 무시 */ }
     try { v1045DecorateCards(); } catch (e5) { /* 무시 */ }
     try {
@@ -49788,6 +50002,8 @@ function initV10391() {
         },
         classify: v1045Classify,
         isReceipt: v1045IsReceipt,
+        parseReceiptText: v1045ParseReceiptText,
+        preprocess: v1045PreprocessImage,
         mountDetail: v1045MountDetail,
         decorate: v1045DecorateCards,
         state: v1045State,
