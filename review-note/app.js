@@ -1198,7 +1198,9 @@ function buildCopyText(place, modeOverride) {
   if (p.address) L.push('주소: ' + p.address);
   if (p.phone) L.push('전화: ' + p.phone);
   if (p.category) L.push('카테고리: ' + p.category);
-  const link = p.naverUrl || (p.name ? naverMapUrl(p.name) : '');
+  let link = p.naverUrl || (p.name ? naverMapUrl(p.name) : '');
+  try { link = decodeURIComponent(link); } catch (e) { /* 인코딩 깨짐 무시 */ }
+  link = link.replace(/\s/g, '%20');
   if (link) L.push('네이버 지도: ' + link);
   L.push('방문: ' + fmtVisit(p));
   if (p.isPromo) L.push('체험단: 협찬·제공' + (p.promoDetail ? ' — ' + p.promoDetail : ''));
