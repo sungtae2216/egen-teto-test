@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>리뷰노트 PRO V1.1 · 체험단 현장 리뷰노트</title>
-<meta name="description" content="체험단 매장 방문 현장에서 메뉴·사진·맛 평가·메모를 실시간으로 적고, 그대로 복사해 ChatGPT에 붙여넣는 리뷰노트. 네이버 검색 자동 채움, 메뉴판 OCR, IndexedDB 사진, 공정위 체험단 문구까지 1탭 복사.">
+<title>리뷰노트 PRO V1.2 · 체험단 현장 리뷰노트</title>
+<meta name="description" content="체험단 매장 방문 현장에서 메뉴·사진·유형별 맞춤 평가(맛집·카페·숙소·명소·쇼핑·체험/기타)·메모를 실시간으로 적고, 그대로 복사해 ChatGPT에 붙여넣는 리뷰노트. 네이버 검색 자동 채움, 메뉴판 OCR, IndexedDB 사진, 공정위 체험단 문구까지 1탭 복사.">
 <meta name="theme-color" content="#faf4e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./styles.css?v=1.1">
+<link rel="stylesheet" href="./styles.css?v=1.2">
 </head>
 <body>
 <div id="app">
@@ -23,7 +23,7 @@
       <span class="brand-ico" aria-hidden="true">📝</span>
       <b class="brand-name">리뷰노트</b>
       <span class="pro-badge">PRO</span>
-      <span class="ver">V1.1</span>
+      <span class="ver">V1.2</span>
     </div>
     <span class="grow"></span>
     <a id="linkReviewCam" class="tb-link" href="../review-cam/" title="리뷰캠 PRO · 체험단 매장방문 카메라 열기">📷 리뷰캠</a>
@@ -51,9 +51,10 @@
         <button class="fchip active" data-cat="all">전체</button>
         <button class="fchip" data-cat="맛집">맛집</button>
         <button class="fchip" data-cat="카페">카페</button>
-        <button class="fchip" data-cat="명소">명소</button>
         <button class="fchip" data-cat="숙소">숙소</button>
-        <button class="fchip" data-cat="제품·기타">기타</button>
+        <button class="fchip" data-cat="명소">명소</button>
+        <button class="fchip" data-cat="쇼핑">쇼핑</button>
+        <button class="fchip" data-cat="제품·기타">체험/기타</button>
       </div>
       <div class="mini-filter-row">
         <select id="visitFilter" aria-label="이용 방식 필터">
@@ -134,9 +135,10 @@
       <div class="chip-pick" id="pfCategoryChips" role="group" aria-label="카테고리 선택">
         <button type="button" class="chip sm on" data-val="맛집">맛집</button>
         <button type="button" class="chip sm" data-val="카페">카페</button>
-        <button type="button" class="chip sm" data-val="명소">명소</button>
         <button type="button" class="chip sm" data-val="숙소">숙소</button>
-        <button type="button" class="chip sm" data-val="제품·기타">제품·기타</button>
+        <button type="button" class="chip sm" data-val="명소">명소</button>
+        <button type="button" class="chip sm" data-val="쇼핑">쇼핑</button>
+        <button type="button" class="chip sm" data-val="제품·기타">체험/기타</button>
       </div>
       <input type="hidden" id="pfCategory" value="맛집">
     </div>
@@ -337,6 +339,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=1.1"></script>
+<script src="./app.js?v=1.2"></script>
 </body>
 </html>

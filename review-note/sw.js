@@ -1,10 +1,10 @@
-/* 리뷰노트 PRO V1.1 서비스워커 — 앱 껍데기 오프라인 캐시, 버전 파일은 항상 네트워크 우선 */
-const CACHE = "reviewnote-v1.1.0";
+/* 리뷰노트 PRO V1.2 서비스워커 — 앱 껍데기 오프라인 캐시, 버전 파일은 항상 네트워크 우선 */
+const CACHE = "reviewnote-v1.2.0";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=1.1",
-  "./app.js?v=1.1",
+  "./styles.css?v=1.2",
+  "./app.js?v=1.2",
   "./manifest.webmanifest",
   "./version.json",
   "./icons/icon-192.png",

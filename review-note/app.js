@@ -1,6 +1,8 @@
-/* 리뷰노트 PRO V1.1 — 체험단 현장 리뷰노트
+/* 리뷰노트 PRO V1.2 — 체험단 현장 리뷰노트
  * 순수 브라우저 기술(localStorage + IndexedDB + Service Worker) + 기존 travel-naver-proxy 재사용 + 무료 Tesseract.js(CDN)
  * V1.1: 빈 필터 CTA · 도중 튕김 자동 복원(rn_v11_session) · 💾 저장하고 목록으로 · 카테고리/이용 방식/지역 분류·필터
+ * V1.2: 유형(맛집·카페·숙소·명소·쇼핑·체험/기타)별 맞춤 실시간 평가 문항·태그 · 유형 전환에도 evalByType으로 선택 보존
+ *       맛집·카페 배달 시 '포장/배달' 보조 문항 · 복사문/미리보기 현재 유형 라벨 출력 · V1.1 데이터 100% 호환
  * 외부 유료 API 0원 · AI 이미지 0회
  */
 'use strict';
@@ -20,7 +22,7 @@ const DB_STORE = 'photos';
 const STATUS = { draft: '작성중', copied: 'ChatGPT 복사완료', published: '발행완료' };
 const STATUS_SHORT = { draft: '작성중', copied: '복사완료', published: '발행완료' };
 const STATUS_NEXT = { draft: 'copied', copied: 'published', published: 'draft' };
-const CATS = ['맛집', '카페', '명소', '숙소', '제품·기타']; // V1.1: 기타 → 제품·기타
+const CATS = ['맛집', '카페', '숙소', '명소', '쇼핑', '제품·기타']; // V1.2: 쇼핑 추가 · '제품·기타'는 저장값 유지(화면 표시는 체험/기타)
 const CATS_FILTER = ['all'].concat(CATS);
 const VISIT_TYPES = ['방문', '배달', '포장', '배송'];
 const REGIONS = ['제주', '서울', '경기', '부산', '강원', '인천', '대구', '대전', '광주', '울산', '경북', '경남', '전북', '전남', '충북', '충남', '세종'];
@@ -52,18 +54,144 @@ function inferRegion(address) {
 function normCategory(c) {
   if (!c) return '맛집';
   const s = String(c).trim();
-  if (s === '기타' || s === '제품' || s === '제품·기타') return '제품·기타';
+  // V1.2: 체험/기타·기타·제품은 모두 V1.1 저장값 '제품·기타'로 매핑(기존 데이터 그대로 호환)
+  if (s === '기타' || s === '제품' || s === '제품·기타' || s === '체험/기타' || s === '체험') return '제품·기타';
   return CATS.includes(s) ? s : '맛집';
 }
 function normVisitType(v) { return VISIT_TYPES.includes(v) ? v : '방문'; }
-function catLabel(c) { const n = normCategory(c); return n === '제품·기타' ? '기타' : n; }
+function catLabel(c) { const n = normCategory(c); return n === '제품·기타' ? '체험/기타' : n; }
 
-const QUICK = {
-  taste: { label: '맛', items: ['존맛', '맛있음', '무난', '아쉬움'] },
-  salt: { label: '간', items: ['딱좋음', '짭짤', '싱거움', '달달'] },
-  amount: { label: '양', items: ['푸짐', '적당', '아쉬움'] },
+/* V1.2: 유형별 맞춤 실시간 평가 정의 — 유형(카테고리)마다 3줄 핵심 문항 + 맞춤 태그 + (배달 시) 보조 문항 */
+const EVAL_TYPES = {
+  '맛집': {
+    icon: '⭐', title: '⭐ 실시간 맛 평가', evalLabel: '맛 평가',
+    fields: [
+      { key: 'taste', label: '맛', items: ['존맛', '맛있음', '무난', '아쉬움'] },
+      { key: 'salt', label: '간', items: ['딱좋음', '짭짤', '싱거움', '달달'] },
+      { key: 'amount', label: '양', items: ['푸짐', '적당', '아쉬움'] },
+    ],
+    delivery: { key: 'delivery', label: '포장/배달', items: ['깔끔', '신속', '보통', '아쉬움'] },
+    tags: ['친절', '분위기', '재방문', '주차', '혼밥 가능', '웨이팅', '가성비', '뷰 좋음', '조용함', '포장 가능'],
+  },
+  '카페': {
+    icon: '☕', title: '☕ 실시간 카페 평가', evalLabel: '카페 평가',
+    fields: [
+      { key: 'drink', label: '음료/커피', items: ['인생맛', '맛있음', '무난', '아쉬움'] },
+      { key: 'dessert', label: '디저트', items: ['훌륭', '맛있음', '보통', '아쉬움'] },
+      { key: 'seat', label: '좌석/공간', items: ['넉넉', '적당', '협소'] },
+    ],
+    delivery: { key: 'delivery', label: '포장/배달', items: ['깔끔', '신속', '보통', '아쉬움'] },
+    tags: ['분위기', '인테리어', '콘센트', '조용함', '뷰 좋음', '주차', '테이크아웃', '가성비', '재방문'],
+  },
+  '숙소': {
+    icon: '🏨', title: '🏨 실시간 숙소 평가', evalLabel: '숙소 평가',
+    fields: [
+      { key: 'clean', label: '청결', items: ['아주깨끗', '깨끗', '보통', '아쉬움'] },
+      { key: 'noise', label: '방음/침구', items: ['꿀잠', '좋음', '보통', '아쉬움'] },
+      { key: 'location', label: '위치/접근성', items: ['최고', '편함', '보통', '멀음'] },
+    ],
+    tags: ['가성비', '친절', '뷰 좋음', '주차', '조식', '어메니티', '수압/온수', '체크인 편함', '조용함', '재방문'],
+  },
+  '명소': {
+    icon: '🏞', title: '🏞 실시간 명소 평가', evalLabel: '명소 평가',
+    fields: [
+      { key: 'sight', label: '볼거리', items: ['최고', '좋음', '무난', '아쉬움'] },
+      { key: 'crowd', label: '혼잡도', items: ['한적', '적당', '붐빔'] },
+      { key: 'course', label: '동선/체력', items: ['편함', '보통', '힘듦'] },
+    ],
+    tags: ['인생샷', '뷰 좋음', '주차', '가족추천', '커플추천', '무료/가성비', '화장실', '재방문'],
+  },
+  '쇼핑': {
+    icon: '🛍', title: '🛍 실시간 매장 평가', evalLabel: '매장 평가',
+    fields: [
+      { key: 'goods', label: '상품 구성', items: ['알참', '좋음', '보통', '아쉬움'] },
+      { key: 'price', label: '가격대', items: ['가성비', '적당', '비쌈'] },
+      { key: 'kindness', label: '친절도', items: ['아주친절', '친절', '보통', '아쉬움'] },
+    ],
+    tags: ['분위기', '주차', '포장/선물', '접근성', '신상/트렌디', '재방문'],
+  },
+  '체험/기타': {
+    icon: '✨', title: '✨ 실시간 체험 평가', evalLabel: '체험 평가',
+    fields: [
+      { key: 'satisfy', label: '만족도', items: ['최고', '좋음', '보통', '아쉬움'] },
+      { key: 'facility', label: '시설/위생', items: ['아주깨끗', '깨끗', '보통', '아쉬움'] },
+      { key: 'service', label: '응대/설명', items: ['친절', '보통', '아쉬움'] },
+    ],
+    tags: ['가성비', '예약 편함', '주차', '분위기', '초보추천', '재방문'],
+  },
 };
-const TAGS = ['친절', '분위기', '재방문', '주차', '혼밥 가능', '웨이팅', '가성비', '뷰 좋음', '조용함', '포장 가능'];
+const EVAL_TYPE_KEYS = ['맛집', '카페', '숙소', '명소', '쇼핑', '체험/기타']; // 빠른 전환 칩 순서
+function evalTypeOf(category) { const c = normCategory(category); return c === '제품·기타' ? '체험/기타' : c; }
+function evalTypeVal(t) { return t === '체험/기타' ? '제품·기타' : t; }
+function copyEvalLabel(label) { return String(label || '').replace(/\//g, '·'); }
+
+/* 유형별 평가 저장: p.evalByType[유형] = { fields:{문항키:값}, tags:[] } — 유형을 바꿔도 다른 유형의 선택은 그대로 남는다 */
+function evalRecord(p, type, create) {
+  const t = type || evalTypeOf(p.category);
+  const map = (p.evalByType && typeof p.evalByType === 'object') ? p.evalByType : null;
+  let rec = map ? map[t] : null;
+  if (!rec && t === '맛집') {
+    // V1.1 예전 맛 평가(taste / salt·seasoning / amount·portion / tags) 그대로 이어받기
+    const legacySalt = p.salt || p.seasoning || '';
+    const legacyAmount = p.amount || p.portion || '';
+    if (p.taste || legacySalt || legacyAmount || (Array.isArray(p.tags) && p.tags.length)) {
+      rec = { fields: {}, tags: (p.tags || []).slice() };
+      if (p.taste) rec.fields.taste = p.taste;
+      if (legacySalt) rec.fields.salt = legacySalt;
+      if (legacyAmount) rec.fields.amount = legacyAmount;
+      if (map) map[t] = rec;
+      else if (create) { p.evalByType = {}; p.evalByType[t] = rec; }
+    }
+  }
+  if (!rec && create) {
+    if (!p.evalByType || typeof p.evalByType !== 'object') p.evalByType = {};
+    rec = { fields: {}, tags: [] };
+    p.evalByType[t] = rec;
+  }
+  if (rec) {
+    if (!rec.fields || typeof rec.fields !== 'object') rec.fields = {};
+    if (!Array.isArray(rec.tags)) rec.tags = [];
+  }
+  return rec;
+}
+function evalFieldValue(p, t, rec, key) {
+  if (rec && rec.fields && rec.fields[key]) return rec.fields[key];
+  if (t === '맛집') {
+    if (key === 'taste') return p.taste || '';
+    if (key === 'salt') return p.salt || p.seasoning || '';
+    if (key === 'amount') return p.amount || p.portion || '';
+  }
+  return '';
+}
+function evalTagsOf(p, t, rec) {
+  if (rec && Array.isArray(rec.tags) && rec.tags.length) return rec.tags;
+  if (t === '맛집' && Array.isArray(p.tags)) return p.tags;
+  return [];
+}
+function typeChipsHTML(p, chipClass) {
+  const curType = evalTypeOf(p.category);
+  return EVAL_TYPE_KEYS.map((t) =>
+    '<button type="button" class="chip ' + chipClass + (curType === t ? ' on' : '') + '" data-act="classify" data-field="category" data-val="' + esc(evalTypeVal(t)) + '">' + esc(t) + '</button>'
+  ).join('');
+}
+/* V1.2: 현재 유형 기준 평가 요약(복사문·미리보기 공용) — 예: 청결: 아주깨끗 / 방음·침구: 좋음 / 위치·접근성: 편함 / 태그: 가성비, 조용함 */
+function evalSummaryParts(p) {
+  const t = evalTypeOf(p.category);
+  const def = EVAL_TYPES[t];
+  const rec = evalRecord(p, t, false);
+  const parts = [];
+  def.fields.forEach((f) => {
+    const v = evalFieldValue(p, t, rec, f.key);
+    if (v) parts.push(copyEvalLabel(f.label) + ': ' + v);
+  });
+  if (def.delivery && normVisitType(p.visitType) === '배달') {
+    const dv = evalFieldValue(p, t, rec, def.delivery.key);
+    if (dv) parts.push(copyEvalLabel(def.delivery.label) + ': ' + dv);
+  }
+  const tags = evalTagsOf(p, t, rec);
+  if (tags.length) parts.push('태그: ' + tags.join(', '));
+  return parts;
+}
 const PHOTO_TAGS = ['외관', '내부', '메뉴', '음식', '영수증'];
 const COPY_MODES = [
   { id: 'promo', label: '체험단 후기용' },
@@ -173,6 +301,10 @@ function loadPlaces() {
     p.category = normCategory(p.category);
     p.visitType = normVisitType(p.visitType);
     if (p.region == null) p.region = inferRegion(p.address);
+    // V1.2: 유형별 평가 저장소 + V1.1 별칭(seasoning/portion) 호환 — 기존 값은 지우지 않음
+    if (!p.evalByType || typeof p.evalByType !== 'object') p.evalByType = {};
+    if (!p.salt && p.seasoning) p.salt = p.seasoning;
+    if (!p.amount && p.portion) p.amount = p.portion;
   });
 }
 function savePlaces() {
@@ -190,7 +322,7 @@ function newPlace(fields) {
     name: '', address: '', phone: '', category: '맛집', visitType: '방문', region: '', naverUrl: '', naverSummary: '', highlights: [], thumbUrl: '',
     visitDate: todayStr(), visitTime: nowTimeStr(),
     status: 'draft', isPromo: false, promoDetail: '',
-    rating: 0, taste: '', salt: '', amount: '', tags: [],
+    rating: 0, taste: '', salt: '', amount: '', tags: [], evalByType: {},
     memo: '', menus: [], copyMode: '', copyCount: 0, lastCopiedAt: null,
   }, fields || {});
 }
@@ -620,6 +752,10 @@ function infoCardHTML(p) {
       '</div>' +
       '<button class="badge st-' + esc(p.status) + '" id="dStatus" data-act="cycleStatus" title="눌러서 상태 변경 (작성중 → 복사완료 → 발행완료)">' + esc(STATUS[p.status] || STATUS.draft) + '</button>' +
     '</div>' +
+    '<div class="type-bar" id="dTypeBar">' +
+      '<span class="type-now" id="dTypeBadge">' + esc(EVAL_TYPES[evalTypeOf(p.category)].icon + ' ' + catLabel(p.category)) + '</span>' +
+      '<div class="type-chips" id="dTypeChips" role="group" aria-label="유형 빠른 전환">' + typeChipsHTML(p, 'sm') + '</div>' +
+    '</div>' +
     '<div class="info-rows">' +
       '<div class="irow"><span class="ik">주소</span><span class="iv' + (p.address ? '' : ' muted') + '">' + esc(p.address || '주소를 입력해 주세요') + '</span>' +
         (p.address ? '' : '<button class="iv-edit" data-act="editPlace">입력</button>') + '</div>' +
@@ -687,21 +823,31 @@ function menuCardHTML(p) {
   '</section>';
 }
 
+function evalChipGroupHTML(p, t, rec, g, extra) {
+  const cur = evalFieldValue(p, t, rec, g.key);
+  const items = g.items.map((it) => '<button class="chip' + (cur === it ? ' on' : '') + '" data-act="chip" data-field="' + g.key + '" data-val="' + esc(it) + '">' + esc(it) + '</button>').join('');
+  return '<div class="chip-group' + (extra ? ' eval-extra' : '') + '" data-field="' + g.key + '"' + (extra ? ' data-delivery-extra="1"' : '') + '><span class="cg-label">' + esc(g.label) + '</span><div class="cg-chips">' + items + '</div></div>';
+}
+
 function rateCardHTML(p) {
+  const t = evalTypeOf(p.category);
+  const def = EVAL_TYPES[t];
+  const rec = evalRecord(p, t, false) || { fields: {}, tags: [] };
   const stars = [1, 2, 3, 4, 5].map((n) =>
     '<button class="star-btn' + (n <= (p.rating || 0) ? ' on' : '') + '" data-act="star" data-val="' + n + '" aria-label="전체 별점 ' + n + '점">★</button>').join('');
-  const groups = Object.keys(QUICK).map((field) => {
-    const g = QUICK[field];
-    const cur = p[field] || '';
-    return '<div class="chip-group" data-field="' + field + '"><span class="cg-label">' + g.label + '</span><div class="cg-chips">' +
-      g.items.map((it) => '<button class="chip' + (cur === it ? ' on' : '') + '" data-act="chip" data-field="' + field + '" data-val="' + esc(it) + '">' + esc(it) + '</button>').join('') +
-      '</div></div>';
-  }).join('');
-  const tagChips = TAGS.map((t) => '<button class="chip multi' + ((p.tags || []).includes(t) ? ' on' : '') + '" data-act="tag" data-val="' + esc(t) + '">' + esc(t) + '</button>').join('');
-  return '<section class="card rate-card" id="secRate">' +
-    '<div class="sec-head"><h3>⭐ 실시간 맛 평가</h3><span class="saved-hint" id="rateHint" style="color:#a89c8a">누르는 즉시 저장</span></div>' +
+  const groups = def.fields.map((f) => evalChipGroupHTML(p, t, rec, f, false)).join('');
+  const deliveryGroup = (def.delivery && normVisitType(p.visitType) === '배달') ? evalChipGroupHTML(p, t, rec, def.delivery, true) : '';
+  const recTags = evalTagsOf(p, t, rec);
+  const tagChips = def.tags.map((tag) => '<button class="chip multi' + (recTags.includes(tag) ? ' on' : '') + '" data-act="tag" data-val="' + esc(tag) + '">' + esc(tag) + '</button>').join('');
+  return '<section class="card rate-card" id="secRate" data-eval-type="' + esc(t) + '">' +
+    '<div class="sec-head"><h3 id="rateTitle">' + esc(def.title) + '</h3><span class="saved-hint" id="rateHint" style="color:#a89c8a">누르는 즉시 저장</span></div>' +
+    '<div class="eval-type-row" id="evalTypeRow">' +
+      '<span class="eval-type-now" id="evalTypeBadge">' + esc(def.icon + ' ' + t) + '</span>' +
+      '<div class="eval-type-chips" id="evalTypeChips" role="group" aria-label="평가 유형 빠른 전환">' + typeChipsHTML(p, 'xs') + '</div>' +
+    '</div>' +
     '<div class="rate-overall"><span class="ro-label">전체 별점</span><div class="stars" id="starRow">' + stars + '</div><span class="ro-val" id="rateVal">' + (p.rating ? p.rating + '/5' : '-') + '</span></div>' +
     groups +
+    deliveryGroup +
     '<div class="chip-group" data-field="tags"><span class="cg-label">태그</span><div class="cg-chips">' + tagChips + '</div></div>' +
   '</section>';
 }
@@ -717,7 +863,7 @@ function classifyCardHTML(p) {
   const cat = normCategory(p.category);
   const vt = normVisitType(p.visitType);
   const reg = p.region || '';
-  const catChips = CATS.map((c) => '<button class="chip sm' + (cat === c ? ' on' : '') + '" data-act="classify" data-field="category" data-val="' + esc(c) + '">' + esc(c) + '</button>').join('');
+  const catChips = CATS.map((c) => '<button class="chip sm' + (cat === c ? ' on' : '') + '" data-act="classify" data-field="category" data-val="' + esc(c) + '">' + esc(catLabel(c)) + '</button>').join('');
   const visitChips = VISIT_TYPES.map((v) => '<button class="chip sm' + (vt === v ? ' on' : '') + '" data-act="classify" data-field="visitType" data-val="' + esc(v) + '">' + esc(v) + '</button>').join('');
   const regionList = REGIONS.slice();
   if (reg && !regionList.includes(reg)) regionList.unshift(reg);
@@ -839,23 +985,43 @@ function onDetailClick(e) {
     return;
   }
   if (act === 'chip') {
-    const f = el.dataset.field, v = el.dataset.val;
-    p[f] = (p[f] === v) ? '' : v;
+    // V1.2: 현재 유형의 평가 레코드(evalByType[유형])에 저장 — 맛집은 V1.1 필드(taste/salt/amount)도 같이 맞춰 둔다
+    const field = el.dataset.field, v = el.dataset.val;
+    const t = evalTypeOf(p.category);
+    const rec = evalRecord(p, t, true);
+    const cur = evalFieldValue(p, t, rec, field);
+    const next = (cur === v) ? '' : v;
+    if (next) rec.fields[field] = next; else delete rec.fields[field];
+    if (t === '맛집' && (field === 'taste' || field === 'salt' || field === 'amount')) {
+      p[field] = next;
+      if (field === 'salt' && 'seasoning' in p) p.seasoning = next;
+      if (field === 'amount' && 'portion' in p) p.portion = next;
+    }
     touch(p); persist(); renderDetail();
     return;
   }
   if (act === 'classify') {
     const f = el.dataset.field, v = el.dataset.val;
-    if (f === 'category') p.category = normCategory(v);
+    let changedType = '';
+    if (f === 'category') {
+      const prevType = evalTypeOf(p.category);
+      p.category = normCategory(v);
+      if (evalTypeOf(p.category) !== prevType) changedType = evalTypeOf(p.category);
+    }
     else if (f === 'visitType') p.visitType = normVisitType(v);
     else if (f === 'region') p.region = v;
     touch(p); persist(); renderDetail();
+    if (changedType) toast('유형: ' + catLabel(p.category) + ' — ' + EVAL_TYPES[changedType].evalLabel + ' 문항으로 바뀌었어요 (이전 선택은 그대로 보관)');
     return;
   }
   if (act === 'tag') {
+    // V1.2: 유형별 맞춤 태그도 evalByType[유형].tags에 저장(맛집은 기존 p.tags와 동기화)
     const v = el.dataset.val;
-    const i = p.tags.indexOf(v);
-    if (i >= 0) p.tags.splice(i, 1); else p.tags.push(v);
+    const t = evalTypeOf(p.category);
+    const rec = evalRecord(p, t, true);
+    const i = rec.tags.indexOf(v);
+    if (i >= 0) rec.tags.splice(i, 1); else rec.tags.push(v);
+    if (t === '맛집') p.tags = rec.tags.slice();
     touch(p); persist(); renderDetail();
     return;
   }
@@ -1058,7 +1224,7 @@ function applyNaverResult(q, type, d) {
 
   const nameInput = $('#pfName');
   if (!nameInput.value.trim() || nameInput.value.trim() === q) nameInput.value = q;
-  if (CATS.includes(cat)) { setSheetChip('#pfCategoryChips', '#pfCategory', cat); if (cat !== '제품·기타') $('#npType').value = cat; }
+  if (CATS.includes(cat)) { setSheetChip('#pfCategoryChips', '#pfCategory', cat); if (['맛집', '카페', '명소', '숙소'].includes(cat)) $('#npType').value = cat; }
   const urlInput = $('#pfNaverUrl');
   if (!urlInput.value.trim()) urlInput.value = naverMapUrl(nameInput.value.trim() || q);
 
@@ -1619,15 +1785,12 @@ function buildCopyText(place, modeOverride) {
   }
   L.push('');
 
-  const evals = [];
-  if (p.taste) evals.push('맛 ' + p.taste);
-  if (p.salt) evals.push('간 ' + p.salt);
-  if (p.amount) evals.push('양 ' + p.amount);
-  if (p.tags && p.tags.length) evals.push(p.tags.join(', '));
+  // V1.2: 현재 유형에 맞는 라벨로 평가 요약 출력 (숙소면 청결/방음·침구/위치·접근성, 맛집이면 맛/간/양)
+  const evals = evalSummaryParts(p);
   if (p.rating || evals.length) {
     L.push('■ 평가');
     if (p.rating) L.push('전체: ' + starsStr(p.rating) + ' (' + p.rating + '/5)');
-    if (evals.length) L.push(evals.join(' · '));
+    if (evals.length) L.push(evals.join(' / ')); // V1.2: 청결: 아주깨끗 / 방음·침구: 좋음 / 위치·접근성: 편함 / 태그: 가성비, 조용함
     L.push('');
   }
 
@@ -1953,9 +2116,15 @@ async function init() {
     parseMenuCandidates,
     inferRegion,
     REGIONS,
+    CATS,
+    EVAL_TYPES,
+    EVAL_TYPE_KEYS,
+    evalTypeOf,
+    evalRecord,
+    evalSummaryParts,
     readSession,
     lastCopied: '',
-    version: '1.1',
+    version: '1.2',
   };
 }
 
